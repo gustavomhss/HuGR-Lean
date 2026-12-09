@@ -89,3 +89,48 @@ sidecar is not stdout and must not be counted as native command coverage.
 All 42 observations remain visible; no failed or mixed output transformation.
 Fresh actual runner captures are a separate gate. No runtime modification,
 installed route qualification or product promotion follows.
+
+
+## Fresh controlled runners — initial result
+
+[Run 48206935624, fresh job 147973080889](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48206935624/job/147973080889)
+passed at `e4606525af6050140a20d67eed86a183f53230e4`. Both jobs passed;
+all 12 fresh observations were captured and scored, no errors.
+[Artifact 16239342786](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48206935624/artifacts/16239342786)
+ZIP SHA-256 independently checked:
+`4158dbd4a41cca00d2f50133ff769ce6360e35c663e951f7c32d30c8807c57f3`.
+An independent Python read of the ZIP verified all 12 stdout/stderr hashes
+against the report, parsed every raw JSON report and checked actual test counts:
+4 tests in the small/failure controls, 192 in each large report, 16 skips in
+each large report, exactly one failure in each failure control and zero unexpected
+failures in success cases. This is not model-utility qualification.
+
+| Family | Scope | Original stdout tokens | Effective stdout tokens | Stdout reduction | Combined reduction |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Jest | eligible, 3/3 | 34,500 | 16,574 | 51.96% | 51.55% |
+| Vitest | eligible, 3/3 | 23,615 | 15,198 | 35.64% | 35.64% |
+| Playwright | eligible, 3/3 | 97,251 | 28,923 | 70.26% | 70.26% |
+| All | eligible, 9/9 | 155,366 | 60,695 | 60.93% | 60.83% |
+| All | global, 12/12 | 160,036 | 65,365 | 59.16% | 58.97% |
+
+| Family | Small | Repeated | Varied | Nonzero control |
+| --- | ---: | ---: | ---: | ---: |
+| Jest | 0.00% | 53.69% | 51.97% | 0.00% |
+| Vitest | 0.00% | 36.92% | 35.71% | 0.00% |
+| Playwright | 32.43% | 70.66% | 71.20% | 0.00% |
+
+All three nonzero controls remained exact. No candidate output changed stderr.
+The three runner package versions and actual resolution lock are retained in
+the fresh artifact, not added to the product manifest.
+
+Disposition: Playwright TARGET on fresh eligible cohort (historical 42.08%),
+Jest minimum reached on fresh cohort (historical sidecar remains 0%),
+Vitest HOLD below floor on both cohorts. The selected large reports are
+deliberately generated, not customer/production or complete-task measurements.
+Jest stderr is nonempty on the successful invocations, so its stdout study does
+not meet the existing empty-stderr generic document admission contract. Do not
+weaken that contract or alter reporter selection to create a native route.
+Next: independent holdouts, source-lexeme and model-utility gates, and actual
+native route qualification before registration. For Vitest, investigate
+reversible schema factoring instead of removing assertion identity or retry facts.
+No product registration or release.
