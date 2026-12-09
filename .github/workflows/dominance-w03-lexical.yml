@@ -1,0 +1,59 @@
+name: dominance W03 lexical factoring replay
+on:
+  push:
+    branches:
+      - dominance/w03-test-reports
+    paths:
+      - .github/workflows/dominance-w03-lexical.yml
+      - scripts/dominance/w03-lexical-*.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lexical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify frozen representations and product tree
+        run: |
+          git diff --exit-code 624da70d48e601b9e602790db987ecf7e57284d3 HEAD -- src package.json package-lock.json
+          git diff --exit-code e4606525af6050140a20d67eed86a183f53230e4 HEAD -- scripts/dominance/w03-test-report-pilot.mjs
+          git diff --exit-code 93e68760adb68a410aecdeb9d6e4c4654c7b0860 HEAD -- scripts/dominance/w03-schema-codec.mjs scripts/dominance/w03-schema-study.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/dominance-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          node --check scripts/dominance/w03-lexical-codec.mjs
+          node --check scripts/dominance/w03-lexical-study.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w03-fresh-e4606525af6050140a20d67eed86a183f53230e4
+          run-id: 48206935624
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/w03-fresh
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w03-holdout-df47651d785e85e048a502f0ab679095bf011aef
+          run-id: 48208180195
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/w03-holdout
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w03-schema-93e68760adb68a410aecdeb9d6e4c4654c7b0860
+          run-id: 48207591206
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/w03-schema
+      - name: Score both frozen lexical candidates on all original captures
+        run: node --import tsx scripts/dominance/w03-lexical-study.mjs "$RUNNER_TEMP/w03-fresh" "$RUNNER_TEMP/w03-holdout" "$RUNNER_TEMP/w03-schema" "$RUNNER_TEMP/w03-lexical" "$RUNNER_TEMP/dominance-deps"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w03-lexical-${{ github.sha }}
+          path: ${{ runner.temp }}/w03-lexical/
+          if-no-files-found: warn
