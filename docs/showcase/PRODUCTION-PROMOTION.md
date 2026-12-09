@@ -419,3 +419,33 @@ raw documents in one record; no second index. Do not claim fresh holdout,
 provider semantic utility, portable admission or cross-platform support
 from this Linux-only run. Review the new API/schema/lock changes before
 any production use. Portable remains 15/19 HOLD.
+
+### V18 result and V19 consolidation
+
+V18 passed 113 focused raw/plugin tests, zero failures/skips, typecheck,
+structure, build and the 19-document keyed cross-process replay at
+70b5e8a45298f115af86f2d1cd5efaa10e82b622; run 48229833823, artifact
+16249462257, SHA-256
+465ffc7e12bacc8dd32d2851bc7118ed59cb428ce5840d85fda9057003984d0f.
+The delivery-baseline run 48229833227 also passed. Keyed records occupy
+118,767 serialized bytes. 64 duplicate writes retained exactly 19
+records. The target recovery median is 60.31 ms across nine cold Linux
+processes at 19 records; this is not the earlier known-ID control or a
+64-record keyed measurement. Conflict and changed-view refusals passed.
+No model utility, cross-platform or installed native recovery claim.
+
+V19 freezes a new small deterministic research encoder with three grammars:
+shared running seconds, shared-field grouped table, and ordered column
+runs with at most one numeric row formula per run. Each input yields at
+most one candidate per grammar. The independent reader imports neither
+the encoder nor any earlier pilot. The current Docker grammar must admit
+the whole native output; row association, original IDs and fields,
+line endings and exact native padding remain intact. The pinned local
+tokenizer counts complete views including the recovery instruction.
+Every selected proposal must exactly reconstruct native text and TSV;
+the 70% gate and keyed readback are mandatory, without fallback to
+historical compact dialects. Unsupported or failed cases remain
+recorded, not falsely admitted. The retained development corpus is
+not a fresh holdout. A fresh native capture campaign, model-utility plan
+and installed recovery integration remain separate work. Portable
+remains 15/19 HOLD. No provider calls, activation or merge.
