@@ -1,0 +1,68 @@
+name: dominance W00 native-volume pilot
+on:
+  push:
+    branches:
+      - dominance/w00-foundation
+    paths:
+      - .github/workflows/dominance-w00-pilot.yml
+      - scripts/dominance/w00-pilot.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-volume:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Check out frozen Lean source
+        uses: actions/checkout@v4
+        with:
+          ref: 624da70d48e601b9e602790db987ecf7e57284d3
+          path: sources/hugr-lean
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out frozen ripgrep source
+        uses: actions/checkout@v4
+        with:
+          repository: BurntSushi/ripgrep
+          ref: 3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f
+          path: sources/ripgrep
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out frozen Flask source
+        uses: actions/checkout@v4
+        with:
+          repository: pallets/flask
+          ref: 49943b5a94413a530761350f04e896f76e8d620e
+          path: sources/flask
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out frozen Vite source
+        uses: actions/checkout@v4
+        with:
+          repository: vitejs/vite
+          ref: e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6
+          path: sources/vite
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install pinned benchmark-only tokenizer outside repository
+        run: npm install --prefix "$RUNNER_TEMP/dominance-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+      - name: Validate script and matrix shape
+        run: |
+          node --check scripts/dominance/w00-pilot.mjs
+          node --input-type=module -e 'import fs from "node:fs"; const m=JSON.parse(fs.readFileSync("docs/plans/operation-dominance/W00-OPERATIONS.json")); if (!m.operations.length || new Set(m.operations.map(x=>x.id)).size!==m.operations.length || new Set(m.operations.map(x=>x.operation)).size!==m.operations.length || m.operations.some(x=>x.measuredTokens!==null || x.measuredReduction!==null)) process.exit(1);'
+      - name: Record fixed native volume observations
+        run: node scripts/dominance/w00-pilot.mjs "$GITHUB_WORKSPACE/sources" "$RUNNER_TEMP/dominance-w00" "$RUNNER_TEMP/dominance-deps"
+      - name: Retain measurement metadata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dominance-w00-native-volume-${{ github.sha }}
+          path: ${{ runner.temp }}/dominance-w00/
+          if-no-files-found: error
