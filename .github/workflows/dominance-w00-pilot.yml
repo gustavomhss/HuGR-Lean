@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/dominance-w00-pilot.yml
       - scripts/dominance/w00-pilot.mjs
+      - scripts/dominance/w02-path-pilot.mjs
   workflow_dispatch:
 permissions:
   contents: read
@@ -56,9 +57,12 @@ jobs:
       - name: Validate script and matrix shape
         run: |
           node --check scripts/dominance/w00-pilot.mjs
+          node --check scripts/dominance/w02-path-pilot.mjs
           node --input-type=module -e 'import fs from "node:fs"; const m=JSON.parse(fs.readFileSync("docs/plans/operation-dominance/W00-OPERATIONS.json")); if (!m.operations.length || new Set(m.operations.map(x=>x.id)).size!==m.operations.length || new Set(m.operations.map(x=>x.operation)).size!==m.operations.length || m.operations.some(x=>x.measuredTokens!==null || x.measuredReduction!==null)) process.exit(1);'
       - name: Record fixed native volume observations
         run: node scripts/dominance/w00-pilot.mjs "$GITHUB_WORKSPACE/sources" "$RUNNER_TEMP/dominance-w00" "$RUNNER_TEMP/dominance-deps"
+      - name: Evaluate reversible path/search representations on pinned original captures
+        run: node scripts/dominance/w02-path-pilot.mjs "$GITHUB_WORKSPACE/sources" "$RUNNER_TEMP/dominance-w00" "$RUNNER_TEMP/dominance-deps"
       - name: Retain measurement metadata
         if: always()
         uses: actions/upload-artifact@v4
