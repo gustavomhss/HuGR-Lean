@@ -91,19 +91,33 @@ try{
       stdio:["pipe","pipe","pipe",turbo?"ignore":"pipe","ipc"]});
     const chunks=[],errors=[];
     child.stdout.on("data",c=>chunks.push(c));child.stderr.on("data",c=>errors.push(c));
-    let drained=false;
+    let drained=false, ready=false, producerExit=null, producer;
+    const messages=[];
     await new Promise((resolve,reject)=>{
-      const timer=setTimeout(()=>{child.kill("SIGKILL");reject(Error("relay cancellation deadline"));},10000);
+      const timer=setTimeout(()=>{producer?.kill("SIGKILL");child.kill("SIGKILL");reject(Error("relay cancellation deadline: "+JSON.stringify({command,disconnect,ready,drained,producerExit,messages,stdout:Buffer.concat(chunks).length,stderr:Buffer.concat(errors).toString()})));},10000);
       child.once("error",e=>{clearTimeout(timer);reject(e);});
       child.on("message",m=>{
-        if(m==="ready"){child.stdin.end(Buffer.from(raw));if(!turbo)child.stdio[3].end();}
+        messages.push(m);
+        if(m==="ready"){
+          ready=true;
+          // Reproduce runner.ts: the producer inherits the actual relay sockets
+          // and the controlling process destroys its copies, without shutdown.
+          const input=join(work,"relay-cancellation-input");
+          writeFileSync(input,raw);
+          producer=spawn(process.execPath,["-e",'process.stdout.write(require("node:fs").readFileSync(process.argv[1]))',input],
+            {cwd:work,env,stdio:["ignore",child.stdin,turbo?"ignore":child.stdio[3]]});
+          producer.once("exit",code=>{producerExit=code;});
+          producer.once("error",e=>{clearTimeout(timer);child.kill("SIGKILL");reject(e);});
+          child.stdin.destroy();if(!turbo)child.stdio[3].destroy();
+        }
         if(m==="drained"){drained=true;child.send({code:0},()=>{
           if(disconnect)child.disconnect();else child.send({cancel:true},()=>{});
         });}
       });
       child.once("close",(code,signal)=>{clearTimeout(timer);try{assert.equal(code,0);assert.equal(signal,null);resolve();}catch(e){reject(e);}});
     });
-    assert.equal(drained,true);assert.deepEqual(Buffer.concat(chunks),Buffer.from(raw));
+    assert.equal(ready,true);assert.equal(drained,true);assert.equal(producerExit,0);
+    assert.deepEqual(Buffer.concat(chunks),Buffer.from(raw));
     assert.equal(Buffer.concat(errors).length,0);
   }
   await cancelledRelay(original.command,raw);

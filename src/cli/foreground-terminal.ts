@@ -314,7 +314,8 @@ export async function runForegroundTerminal(executable: string, args: string[], 
     await terminal?.finish(exit, drained && result?.code === 0 && outcome?.code === 0 && !pending, interrupted.signal);
     // The broker has finished writing the original before we return this flag.
     // A stalled asynchronous reducer must not keep the invoking shell waiting.
-    return abandoned ? { ...exit, abandonPendingReduction: true } : exit;
+    const deliveredExit = observedExit(exit, afterNativeExit);
+    return abandoned ? { ...deliveredExit, abandonPendingReduction: true } : deliveredExit;
   } finally {
     clearTimeout(startDeadline);
     messages.close();
