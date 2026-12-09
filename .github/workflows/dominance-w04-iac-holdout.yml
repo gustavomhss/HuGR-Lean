@@ -1,0 +1,65 @@
+name: dominance W04 indexed nested IaC holdout
+on:
+  push:
+    branches:
+      - dominance/w04-iac-reports
+    paths:
+      - .github/workflows/dominance-w04-iac-holdout.yml
+      - scripts/dominance/w04-holdout-iac-*.mjs
+      - scripts/dominance/w04-holdout-iac-*.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-iac:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify frozen J1, E1 and original capture lifecycle
+        run: |
+          git diff --exit-code 624da70d48e601b9e602790db987ecf7e57284d3 HEAD -- src package.json package-lock.json
+          git diff --exit-code a34ad9a987c8427c78140515294fd497243f081a HEAD -- scripts/dominance/w04-iac-capture.py scripts/dominance/w04-iac-study.mjs
+          git diff --exit-code b8cd177c7a1f543d282f62579e307f2fe1078535 HEAD -- scripts/dominance/w04-iac-event-codec.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/iac-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          node --check scripts/dominance/w04-holdout-iac-score.mjs
+          python3 -m py_compile scripts/dominance/w04-holdout-iac-capture.py
+      - name: Verify official release archive checksums and extract binaries
+        run: |
+          mkdir -p "$RUNNER_TEMP/iac-bin" "$RUNNER_TEMP/iac-captures" "$RUNNER_TEMP/iac-download"
+          cd "$RUNNER_TEMP/iac-download"
+          curl --fail --silent --show-error --location --max-time 120 --retry 2 https://releases.hashicorp.com/terraform/1.11.4/terraform_1.11.4_linux_amd64.zip -o terraform_1.11.4_linux_amd64.zip
+          printf '%s\n' '1ce994251c00281d6845f0f268637ba50c0005657eb3cf096b92f753b42ef4dc  terraform_1.11.4_linux_amd64.zip' | sha256sum --check
+          curl --fail --silent --show-error --location --max-time 120 --retry 2 https://github.com/opentofu/opentofu/releases/download/v1.9.1/tofu_1.9.1_SHA256SUMS -o tofu_1.9.1_SHA256SUMS
+          curl --fail --silent --show-error --location --max-time 120 --retry 2 https://github.com/opentofu/opentofu/releases/download/v1.9.1/tofu_1.9.1_linux_amd64.zip -o tofu_1.9.1_linux_amd64.zip
+          grep -E '^[a-f0-9]{64}  tofu_1\.9\.1_linux_amd64\.zip$' tofu_1.9.1_SHA256SUMS > tofu-selected.sha256
+          test "$(wc -l < tofu-selected.sha256)" = 1
+          sha256sum --check tofu-selected.sha256
+          printf '%s\n' '19eda43eaa45bef3e21d87c58f31a6df73e8534ea30e78619a463bdfdb889cd2  tofu_1.9.1_linux_amd64.zip' | sha256sum --check
+          sha256sum terraform_1.11.4_linux_amd64.zip tofu_1.9.1_linux_amd64.zip > "$RUNNER_TEMP/iac-captures/release-archive-hashes.txt"
+          cp tofu-selected.sha256 "$RUNNER_TEMP/iac-captures/tofu-official-checksum.txt"
+          unzip -p terraform_1.11.4_linux_amd64.zip terraform > "$RUNNER_TEMP/iac-bin/terraform"
+          unzip -p tofu_1.9.1_linux_amd64.zip tofu > "$RUNNER_TEMP/iac-bin/tofu"
+          chmod 700 "$RUNNER_TEMP/iac-bin/terraform" "$RUNNER_TEMP/iac-bin/tofu"
+          sha256sum "$RUNNER_TEMP/iac-bin/terraform" "$RUNNER_TEMP/iac-bin/tofu" > "$RUNNER_TEMP/iac-captures/binary-hashes.txt"
+      - name: Capture new indexed and nested reports plus diagnostic controls
+        id: capture
+        run: python3 scripts/dominance/w04-holdout-iac-capture.py "$RUNNER_TEMP/iac-captures" "$RUNNER_TEMP/iac-bin"
+      - name: Score complete exact outputs and preserve failures
+        if: steps.capture.outcome == 'success' || steps.capture.outcome == 'failure'
+        run: node --import tsx scripts/dominance/w04-holdout-iac-score.mjs "$RUNNER_TEMP/iac-captures" "$RUNNER_TEMP/iac-results" "$RUNNER_TEMP/iac-deps"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w04-iac-holdout-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/iac-captures/
+            ${{ runner.temp }}/iac-results/
+          if-no-files-found: warn
