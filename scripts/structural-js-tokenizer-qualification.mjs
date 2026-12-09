@@ -52,7 +52,7 @@ if (!isMainThread) {
   const esbuild=esbuildReq("esbuild");
   assert.equal(esbuild.version,"0.28.2");
   const entry=join(depRoot,"lean-tokenizer-entry.cjs");
-  writeFileSync(entry,'const {Tiktoken}=require("js-tiktoken/lite");\nconst ranks=require("js-tiktoken/ranks/o200k_base").default;\nexports.open=()=>new Tiktoken(ranks);\n');
+  writeFileSync(entry,'const {Tiktoken}=require("js-tiktoken/lite");\nconst ranks=require("js-tiktoken/ranks/o200k_base");\nif(typeof ranks.pat_str!=="string"||typeof ranks.bpe_ranks!=="string")throw Error("rank module shape");\nexports.open=()=>new Tiktoken(ranks);\n');
   const opts={entryPoints:[entry],absWorkingDir:depRoot,bundle:true,platform:"node",format:"cjs",target:"node22",minify:true,
     legalComments:"inline",metafile:true,write:false,logLevel:"silent",charset:"utf8"};
   const first=await esbuild.build(opts),second=await esbuild.build(opts);
