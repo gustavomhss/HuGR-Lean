@@ -14,8 +14,14 @@ export async function recoverStructural(args: readonly string[]): Promise<void> 
     size += chunk.length;
   }
   const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(Buffer.concat(chunks, size));
-  const original = decodeStructuralDocument(text);
-  if (original === undefined) throw new Error("Incomplete, altered or unsupported recovery document");
+  let original = decodeStructuralDocument(text);
+  // A portable v1 document still needs no local store. Bound Docker views
+  // require both the independent inverse and the matching private record.
+  if (original === undefined) {
+    const { recoverBoundDocker, defaultBoundDockerDirectory } = await import("./structural-bound-docker.js");
+    original = await recoverBoundDocker(text, defaultBoundDockerDirectory());
+  }
+  if (original === undefined) throw new Error("Incomplete, altered, unavailable or unsupported recovery document");
   await new Promise<void>((resolve, reject) => {
     process.stdout.write(Buffer.from(original, "utf8"), error => error ? reject(error) : resolve());
   });

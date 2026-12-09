@@ -839,3 +839,47 @@ declare all-case admission until actually proved. Fresh holdout,
 installed recovery command and native preservation, independent
 review and model utility remain required before promotion. No external
 provider requests or merge.
+
+### V30 result and V31 installed recovery/fresh holdout
+
+V30 typed candidate qualification passed at
+b659d2d38f26b3d99d8ca8902f6d361b69c56032, run 48392041949,
+artifact 16329453877, ZIP SHA-256
+8227e5f7a7e96da5e6000228f18261eb7f0417498299909a2337bfd450d6cfaf.
+124/124 focused regression tests passed. A deliberate mutation from
+70% to 60% failed the protecting test, and restoring the original
+gate passed it. All 21 prior admissions reproduced in the compiled
+and clean-installed package; all 25 exact; 21 independent
+cross-process local readbacks. Four below-floor cases returned
+native bytes (including any higher-cost candidate than the archived
+research winner). Mixed 64 retained 702/2485 tokens, 71.75%.
+Warm selection was 0.99–32.73 ms on this retained corpus; these
+are not cold process-boundary timings. Strict promotion remains HOLD.
+
+V31 freezes all three typed codec/admission source hashes. It registers
+the matching reader as a fallback of the existing installed
+`hugr-lean recover structural < view.txt` command; portable v1 remains
+self-contained and is tried first. Bound Docker recovery uses the
+separate `~/.cache/hugr-lean/structural-docker/view-bound-v1` namespace,
+with the existing RawStore TTL, 8 MiB cap, no eviction and exact
+view/raw digest and independent inverse checks. Do not interpret this
+as automatic preparation or new native activation. Missing, expired,
+changed or invalid documents refuse before the first stdout byte.
+No extra CLI argument, environment switch, registry or harness route
+is introduced. The existing candidate footer is kept byte-for-byte;
+`hugr-lean recover structural<v` means reading the exact view from a
+file named v.
+
+Reproduce the V30 25 exact selected hashes from immutable evidence;
+verify installed CLI recovery for every admitted view, including
+missing/changed/truncated/expired/invalid UTF-8/oversized documents
+and the unchanged portable v1 behavior in an empty HOME. The six
+new native workloads are fixed before capture and use fresh daemon
+IDs, ordinary names, two images, varied states, commands and loopback
+ports. Independent table comparison checks original identities and
+fields. Count each native output and complete selected document
+with the installed tokenizer. Preserve every miss; upload receipts
+before enforcing the unchanged all-six 70% holdout gate. This is
+actual recovery CLI qualification of an internal candidate, not
+native wrapper admission, fresh model utility evidence or a release
+gate override. No provider calls or merge.

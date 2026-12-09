@@ -528,3 +528,19 @@ make `dist/cli/shell.js` executable. Version 0.5.0 installs the `hugr-lean-shell
   and the relay continues streaming.
 - Process-group protection uses POSIX semantics. On Windows the executable delegates the
   invocation to `HUGR_LEAN_REAL_SHELL` or `ComSpec`.
+
+### Unreleased bound Docker recovery candidate
+
+The existing `hugr-lean recover structural < view.txt` command accepts
+the previously qualified self-contained v1 document, or a bound Docker
+candidate view with an exact corresponding local record. Bound records
+are separate from legacy raw IDs under
+`~/.cache/hugr-lean/structural-docker/view-bound-v1`.
+Save the complete candidate output without edits or newline changes.
+Recovery verifies both the independent inverse and stored original
+before emitting bytes. Missing, expired or changed records fail with
+no recovered stdout. The candidate has the existing RawStore privacy
+limitations, seven-day default TTL and 8 MiB aggregate cap without
+eviction. Do not share the private local directory. The native capture
+route has not been switched to the bound codec; this is recovery
+qualification only, not a new coverage or release claim.

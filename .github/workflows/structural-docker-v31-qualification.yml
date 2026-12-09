@@ -1,0 +1,101 @@
+name: Docker bound V31 — installed recovery and fresh holdout (strict HOLD)
+on:
+  push:
+    branches: [integration/structural-promotion-20261208]
+    paths:
+      - 'src/cli/structural-recover.ts'
+      - 'src/cli/structural-bound-docker.ts'
+      - 'scripts/structural-docker-format-v31-pilot.mjs'
+      - '.github/workflows/structural-docker-v31-qualification.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  installed-holdout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Freeze typed codec and verify V30 archived originals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git hash-object src/profiles/structural/docker-bound-encode.ts)" = 004fb6cc2c07551860242a872d2480307a919ab7
+          test "$(git hash-object src/profiles/structural/docker-bound-decode.ts)" = 3eddf73dfb900144ca9a5b10be3af5428d09ba80
+          test "$(git hash-object src/profiles/structural/docker-bound-admission.ts)" = ee236bee498c9a7c42dde6d1369a05044d61539b
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16329453877/zip" > "$RUNNER_TEMP/v30.zip"
+          printf '%s  %s\n' 8227e5f7a7e96da5e6000228f18261eb7f0417498299909a2337bfd450d6cfaf "$RUNNER_TEMP/v30.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import pathlib,stat,sys,zipfile,json,hashlib
+          root=pathlib.Path(sys.argv[1]);out=root/"v31-archive";out.mkdir()
+          with zipfile.ZipFile(root/"v30.zip") as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              def copy(source,dest):
+                  info=z.getinfo(source)
+                  assert not info.is_dir() and not stat.S_ISLNK(info.external_attr>>16) and info.file_size<=262144
+                  data=z.read(info);dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data);return data
+              r=json.loads(copy("v30-receipt.json",out/"v30-receipt.json"))
+              assert len(r["rows"])==25 and r["admitted"]==21 and r["exact"]==25 and r["strictHold"]
+              copy("v30-evidence/v26-receipt.json",out/"v26-receipt.json")
+              copy("v30-evidence/v20-receipt.json",out/"v20-receipt.json")
+              for i,row in enumerate(r["rows"]):
+                  assert row["caseIndex"]==i
+                  base=f"v30-evidence/cases/{i:02}/";folder=out/"cases"/f"{i:02}"
+                  raw=copy(base+"native.stdout",folder/"native.stdout")
+                  assert hashlib.sha256(raw).hexdigest()==row["rawHash"]
+                  if row["cohort"]=="v20-development":copy(base+"native.tsv",folder/"native.tsv")
+          PY
+      - name: Compile and qualify focused regressions
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npm run typecheck
+          npm run structure
+          node --import tsx --test tests/structural-bound-docker.test.ts tests/raw*.test.ts tests/plugin.test.ts tests/architecture-ledger.test.ts
+          npm run build
+          mkdir "$RUNNER_TEMP/pack" "$RUNNER_TEMP/consumer"
+          npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/pack" > "$RUNNER_TEMP/pack/pack.json"
+          archive=$(find "$RUNNER_TEMP/pack" -maxdepth 1 -type f -name '*.tgz')
+          test -n "$archive"
+          sha256sum "$archive"
+          npm install --prefix "$RUNNER_TEMP/consumer" --offline --ignore-scripts --no-fund --no-audit --package-lock=false "$archive"
+      - name: Installed CLI recovery and six fresh native Docker captures
+        run: |
+          set -euo pipefail
+          node scripts/structural-docker-format-v31-pilot.mjs "$RUNNER_TEMP/v31-archive" "$RUNNER_TEMP/consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/v31-evidence"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: docker-bound-installed-recovery-holdout
+          path: |
+            ${{ runner.temp }}/v31-evidence/
+            ${{ runner.temp }}/pack/pack.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Enforce fresh per-workload floor without changing strict HOLD
+        run: |
+          node --input-type=module - "$RUNNER_TEMP/v31-evidence/receipt.json" <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync} from "node:fs";
+          const r=JSON.parse(readFileSync(process.argv[2],"utf8"));
+          assert.equal(r.finished,true);assert.equal(r.strictHold,true);
+          assert.equal(r.registeredRecoveryCommand,true);assert.equal(r.nativeActivation,false);
+          assert.equal(r.archivedExact,25);assert.equal(r.archivedAdmissions,21);
+          assert.equal(r.floorPct,70);assert.equal(r.holdoutCount,6);
+          assert.equal(Object.keys(r.controls).length,10);assert.ok(Object.values(r.controls).every(Boolean));
+          for(const x of r.rows){
+            assert.equal(x.exact,true);
+            if(x.admitted){assert.equal(x.readback,true);assert.ok(x.selectedTokens*10<=x.nativeTokens*3);}
+            else{
+              assert.equal(x.selectedTokens,x.nativeTokens);assert.equal(x.selectedSha256,x.nativeSha256);
+              console.error("FRESH HOLDOUT REFUSED",x.name,x.candidateReductionPct,x.reason);
+            }
+          }
+          assert.equal(r.allHoldoutPass,true,"fresh holdout misses remain a failed compression gate, not excluded coverage");
+          JS

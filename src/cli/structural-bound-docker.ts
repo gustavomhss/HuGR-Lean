@@ -1,10 +1,15 @@
-// Internal local candidate composition, not a registered native route or
-// public package entry. Save and exact readback precede any replacement.
+// Local candidate composition. Recovery uses the existing structural CLI;
+// preparation is not registered with any native capture route.
 import type { Observation } from "../core/types.js";
-import { RawStore } from "../raw/index.js";
+import { dirname, join } from "node:path";
+import { RawStore, defaultRawDirectory } from "../raw/index.js";
 import { decodeBoundDocker } from "../profiles/structural/docker-bound-decode.js";
 import { selectBoundDocker, type BoundDockerSelection } from "../profiles/structural/docker-bound-admission.js";
 
+// Keep bound candidate records outside the legacy random-ID raw directory.
+export function defaultBoundDockerDirectory():string{
+  return join(dirname(defaultRawDirectory()),"structural-docker");
+}
 const openStore=(directory:string)=>new RawStore({directory,viewBound:true,maxBytes:8*1024*1024});
 export async function recoverBoundDocker(view:string,directory:string):Promise<string|undefined>{
   try{
