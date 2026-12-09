@@ -1,0 +1,59 @@
+name: Docker bound recovery — persistent cross-process lifecycle
+on:
+  push:
+    branches: [integration/structural-promotion-20261208]
+    paths:
+      - 'scripts/structural-docker-format-v16-pilot.mjs'
+      - '.github/workflows/structural-docker-v16-qualification.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lifecycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify immutable V15 evidence and select the exact documents
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16249626332/zip" > "$RUNNER_TEMP/v15.zip"
+          printf '%s  %s\n' 1ce39808081660a1a784b02fc788c40b1dff7b31f79bad140aa8fb84bceaac95 "$RUNNER_TEMP/v15.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP/v15.zip" "$RUNNER_TEMP/v16-input" <<'PY'
+          import pathlib,re,stat,sys,zipfile,json
+          src,out=map(pathlib.Path,sys.argv[1:])
+          out.mkdir()
+          with zipfile.ZipFile(src) as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              r=json.loads(z.read("v15-receipt.json"))
+              assert r["schema"]=="hugr-lean/docker-v15-qualification/1"
+              assert r["portablePassed"]==15 and r["boundPassed"]==19
+              assert len(r["rows"])==19 and all(x["boundPass"] and x["exactInverse"] and x["boundReadback"] for x in r["rows"])
+              count=0
+              for info in z.infolist():
+                  m=re.fullmatch(r"v15-input/(earlier|failure1|failure2|qualified)/(docker-real-[a-z0-9-]+\.(?:native\.stdout|v15-bound\.txt))",info.filename)
+                  if not m: continue
+                  assert not info.is_dir() and not stat.S_ISLNK(info.external_attr >> 16) and info.file_size<=131072
+                  d=out/m[1];d.mkdir(exist_ok=True);(d/m[2]).write_bytes(z.read(info));count+=1
+              assert count==38
+          PY
+      - name: Qualify separate-process publication, recovery and expiry
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npm run build
+          node scripts/structural-docker-format-v16-pilot.mjs qualify "$RUNNER_TEMP/v16-input" "$RUNNER_TEMP/v16-receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: docker-bound-lifecycle-evidence
+          path: ${{ runner.temp }}/v16-receipt.json
+          if-no-files-found: error
+          retention-days: 90

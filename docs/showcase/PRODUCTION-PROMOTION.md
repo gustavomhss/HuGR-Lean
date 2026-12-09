@@ -303,3 +303,30 @@ not a production codec design. A local floor pass will not establish
 portable admission, runtime lifecycle support or model semantic parity.
 Any remaining portable deficit requires a materially different approved
 contract or further meaningful encoding gains, not endless relabeling.
+
+### V15 frozen result: local floor achieved; portable remains HOLD
+
+V15 exact inverse, bound readback and negative controls passed all 19 retained
+observations. All 19 local-bound views meet the exact integer 70% floor.
+The final small observation is 436 -> 130 tokens (70.18348623853211%).
+Portable remains 15/19, with the four eight-row observations below the floor
+by 23–30 tokens. Evidence artifact 16249626332 (SHA-256
+1ce39808081660a1a784b02fc788c40b1dff7b31f79bad140aa8fb84bceaac95),
+run 48228587649; the CI is intentionally red on portable admission.
+These are complete local-output token counts on the retained corpus only,
+not provider usage, fresh holdout utility, or production enablement.
+
+V16 is a separate research lifecycle experiment, not a new codec or product
+route. It tests one atomic RawStore record containing exact view, full
+view SHA-256, exact raw text and full raw SHA-256 in a dedicated namespace.
+No second receipt directory or independent index is required. A bounded
+scan refuses unavailable, expired, corrupt or ambiguous recovery and verifies
+exact inverse before compact emission. The existing RawStore owns byte
+limits, TTL and cooperative publication. Research lookup has a 64-record
+refusal bound, not an atomic record-count quota; performance and storage
+lifecycle still require production design review. Distinct processes test
+persistent recovery, concurrent duplicate records, expiry, mutation,
+capacity and corrupt data. The recovery command counted by V15 remains
+unregistered in the installed CLI. Do not use this pilot for activation.
+The portable gate stays unchanged; the local lifecycle is evaluated in a
+separate research-only job. No provider calls, merge or release.
