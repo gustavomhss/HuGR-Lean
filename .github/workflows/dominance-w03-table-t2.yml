@@ -50,7 +50,7 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/w03-table-t1
       - name: Score direct table candidate on all archived outputs
-        run: node --import tsx scripts/dominance/w03-table-t2-study.mjs "$RUNNER_TEMP/w03-fresh" "$RUNNER_TEMP/w03-holdout" "$RUNNER_TEMP/w03-lexical" "$RUNNER_TEMP/w03-table-t2" "$RUNNER_TEMP/dominance-deps"
+        run: node --import tsx scripts/dominance/w03-table-t2-study.mjs "$RUNNER_TEMP/w03-fresh" "$RUNNER_TEMP/w03-holdout" "$RUNNER_TEMP/w03-table-t1" "$RUNNER_TEMP/w03-table-t2" "$RUNNER_TEMP/dominance-deps"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
