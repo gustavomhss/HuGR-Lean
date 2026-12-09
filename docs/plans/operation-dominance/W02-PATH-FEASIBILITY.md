@@ -149,3 +149,40 @@ For grep/tree, separately report the token volume of all matched body or object-
 fields, and unique typed fields as a diagnostic of remaining redundancy; these are
 standalone field token counts, not a mathematical lower bound or product savings.
 Do not drop source content or shorten unique object IDs to force a gate.
+
+
+## P5 disposition: proceed to independent holdout; no product promotion
+
+[Run 48198634741](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48198634741)
+passed 56 candidate observations with zero capture/reconstruction errors.
+Exact candidate `3a5a13d987d0085a2578253bf501c1a3c7d09bc5`.
+[Artifact 16235690836](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48198634741/artifacts/16235690836)
+independently verified SHA-256
+`a9516f26f81f8df6c1df43d456d320d783416ad020ff3cf6d0ad69e7f1521322`.
+
+| Operation | Candidate | Original tokens | Effective tokens | Reduction | Excluding Lean |
+| --- | --- | ---: | ---: | ---: | ---: |
+| git ls-files | P5 | 136,310 | 67,860 | 50.22% | 44.36% |
+| git ls-tree | P5 | 385,831 | 284,383 | 26.29% | 22.55% |
+| git grep | P4 (unchanged control) | 1,599,487 | 1,136,298 | 28.96% | 34.08% |
+
+Field diagnostics from the same artifact:
+
+| Operation | Typed field occurrences (standalone tokens) | Unique exact typed fields (standalone tokens) |
+| --- | ---: | ---: |
+| git grep, P4 | 1,174,512 | 934,052 |
+| git ls-tree, P5 | 207,687 | 173,490 |
+
+Unique field tokens are about 58.40% and 44.97% of native totals respectively,
+before paths, line numbers, modes, framing and opaque rows. These are
+standalone token counts, not mathematical bounds or evidence that a better
+semantic representation is impossible. They explain why whole-line/path
+factoring alone has limited headroom. Do not shorten full IDs or omit unique
+source text merely to improve this number.
+
+P5 ls-files: numerical floor reached on the development cohort; preferred
+target missed. Next gate is independently pinned representative holdout and
+native process-boundary feasibility, not more cosmetic notation changes.
+P5 ls-tree and P4 grep: HOLD below floor. Consider different structural
+representations only after an independently frozen utility contract. Retain
+all negative evidence; these operations do not count as effective coverage.
