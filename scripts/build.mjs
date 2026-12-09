@@ -9,5 +9,7 @@ if (result.error) throw result.error;
 if (result.status === 0) {
   const { stageLaunchShims } = await import(new URL("dist/cli/launch.js", root));
   await stageLaunchShims();
+  const { stageStructuralTokenizer } = await import("./stage-structural-tokenizer.mjs");
+  await stageStructuralTokenizer();
 }
 process.exitCode = result.status ?? 1;

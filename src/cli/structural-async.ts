@@ -13,7 +13,7 @@ export const structuralReplyMs = 1500;
 export function structuralRouteEnabled(command: string): boolean {
   const argv = tokenizeCommand(command);
   return !!argv && (dockerPsProfile.match(argv) || turboProfile.match(argv)) &&
-    existsSync(new URL("./structural-tokenizer-assets/lite/tiktoken.cjs", import.meta.url));
+    existsSync(new URL("./structural-tokenizer-assets/tokenizer.cjs", import.meta.url));
 }
 
 /** A one-shot worker never owns a producer or a stdout descriptor. */

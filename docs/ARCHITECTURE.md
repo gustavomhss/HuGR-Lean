@@ -1,6 +1,6 @@
 # Architecture and repository map
 
-This is a modular monolith: one MIT TypeScript package, zero runtime dependencies,
+This is a modular monolith: one MIT TypeScript package, zero external npm runtime dependencies,
 five production modules and two root compatibility/entrypoint files. Do not split
 it into services or separately deployed packages simply to reduce file counts.
 [Feature ledger](FEATURES.md) describes what is registered, native, research-only
@@ -164,3 +164,5 @@ host proof in addition to these mechanical tests. No source or published API
 change is required by this architecture/documentation audit.
 
 The historical counts above predate the #217 GH Actions integration. Its bounded terminal route and the separately qualified, integrated #233 Linux generic captured-shell route share `gh-actions.ts`, the pure view and the isolated RawStore namespace; the existing CLI foreground broker and shell relay own admission and delivery. See the [generic qualification record](plans/GH-GENERIC-CAPTURE-CANDIDATE.md). The architecture guard and feature ledger continue to check the same five modules and existing activation registry. No new public executable, adapter, registry profile or host-specific activation is added.
+
+The structural candidate builds one integrity-pinned, self-contained local JavaScript tokenizer asset from locked development dependencies, with embedded MIT notices and no WASM or runtime package installation. It is loaded only by the bounded one-shot worker after an eligible completed observation. See [tokenizer provenance](showcase/TOKENIZER-PROVENANCE.md).

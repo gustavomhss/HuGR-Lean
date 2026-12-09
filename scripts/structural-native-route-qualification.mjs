@@ -134,7 +134,7 @@ try{
   const turboRow=rows.find(r=>r.admitted&&r.family==="turbo");
   await cancelledRelay(frozen.get(turboRow.name).command,read(turboRow.name+".native.txt"));
   const old=filter(obs(original.command,raw));const expected="replacement" in old?old.replacement:raw;
-  const asset=join(root,"cli/structural-tokenizer-assets/lite/tiktoken.cjs"),saved=asset+".saved";
+  const asset=join(root,"cli/structural-tokenizer-assets/tokenizer.cjs"),saved=asset+".saved";
   renameSync(asset,saved);
   try{
     for(const state of ["missing","corrupt"]){

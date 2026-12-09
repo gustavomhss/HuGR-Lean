@@ -72,3 +72,10 @@ checks pinned npm identity, package notices, source gitHead when present and exa
 token IDs for the pure-JS alternative on the frozen requests. Package license
 metadata is not proof of all redistribution obligations. No production packaging
 decision or new release follows from the experiment.
+
+The successor pure-JS packaging candidate replaces the trial WASM bundle
+with a single exact build asset and explicit MIT notice closure. See
+[TOKENIZER-PROVENANCE.md](TOKENIZER-PROVENANCE.md) for the upstream source,
+fixed content hashes and feasibility proof. Normal-build and installed
+route qualification are required on the successor commit. No 0.8.0
+publication, model dispatch, or merge is implied.
