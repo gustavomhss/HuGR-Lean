@@ -449,3 +449,31 @@ recorded, not falsely admitted. The retained development corpus is
 not a fresh holdout. A fresh native capture campaign, model-utility plan
 and installed recovery integration remain separate work. Portable
 remains 15/19 HOLD. No provider calls, activation or merge.
+
+### V19 frozen result and V20 fresh holdout
+
+V19 passed all 19 retained development observations with exact native and
+TSV inverse and keyed readback, no older pilot imports, at
+28ca587507cfa8b01ba7424b6efdea3669b85f4e; run 48231008329, artifact
+16249608432, SHA-256
+aac1b574cde677b916c24ef21ae8773194de273abb3d2a72d3f2150833c14b74.
+Fifteen selected documents are two tokens smaller than V15 and four
+retain their token counts. The retained floor is 19/19, not independent
+generalization. The encoder and reader are now frozen by Git blob SHA.
+
+V20 precommits six new controlled Docker daemon workloads: short running
+names, irregular running names, mixed jobs, short replicas, heterogeneous
+replicas, and irregular service names. It uses ordinary short names,
+real daemon-generated IDs, two images, varied commands, created/exited/
+running states and loopback-only published port mappings where relevant.
+It refuses a nonempty daemon and removes only its own disposable containers.
+Capture stdout directly, verify all observed IDs/names/images and expected
+states, retain native bytes, independent TSV, exact proposed documents,
+selected output, token counts and hashes. No older-dialect substitution.
+A refusal or a below-70% exact proposal remains a failed observation;
+actual selected fallback retains native bytes and records zero reduction.
+Negative controls include truncated output, duplicate IDs, unsupported
+command presentation and an unrecognized trailer. The unchanged 70% gate
+runs after evidence upload. No model requests, installed command proof,
+portable admission or production activation. Frozen-codec failure is
+evidence for further work, not a reason to redefine the corpus.
