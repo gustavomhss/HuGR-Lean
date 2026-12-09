@@ -1,0 +1,67 @@
+name: dominance W02 ls-files holdout
+on:
+  push:
+    branches:
+      - dominance/w00-foundation
+    paths:
+      - .github/workflows/dominance-w02-holdout.yml
+      - scripts/dominance/w02-ls-files-holdout.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  holdout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - uses: actions/checkout@v4
+        with:
+          repository: apache/datafusion
+          ref: d97e368e5c5e33ef855a718db1dab3284c871732
+          path: sources/datafusion
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: kubernetes/kubernetes
+          ref: 3884014a41b3ce9c736bec6831b1b711229e4b75
+          path: sources/kubernetes
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: junit-team/junit-framework
+          ref: c77327041996475e26c0ef225c9598d8cfeabba9
+          path: sources/junit
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: fastapi/fastapi
+          ref: 23f37aecf66e23d027c0603f9f04b40a400b9f1b
+          path: sources/fastapi
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Install pinned benchmark tokenizer
+        run: npm install --prefix "$RUNNER_TEMP/dominance-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+      - name: Verify unchanged P5 codec against its qualified source
+        run: |
+          node --check scripts/dominance/w02-path-pilot.mjs
+          node --check scripts/dominance/w02-ls-files-holdout.mjs
+          git fetch --no-tags origin 3a5a13d987d0085a2578253bf501c1a3c7d09bc5
+          git show 3a5a13d987d0085a2578253bf501c1a3c7d09bc5:scripts/dominance/w02-path-pilot.mjs > "$RUNNER_TEMP/p5-reference.mjs"
+          python3 -c 'import pathlib,sys; a=pathlib.Path(sys.argv[1]).read_text(); b=pathlib.Path(sys.argv[2]).read_text(); assert a.split("const results=[];")[0]==b.split("const results=[];")[0], "P5 codec or controls changed"' "$RUNNER_TEMP/p5-reference.mjs" scripts/dominance/w02-path-pilot.mjs
+      - name: Execute frozen holdout once
+        run: node scripts/dominance/w02-path-pilot.mjs "$GITHUB_WORKSPACE/sources" "$RUNNER_TEMP/dominance-holdout" "$RUNNER_TEMP/dominance-deps" --holdout
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w02-holdout-${{ github.sha }}
+          path: ${{ runner.temp }}/dominance-holdout/
+          if-no-files-found: error
