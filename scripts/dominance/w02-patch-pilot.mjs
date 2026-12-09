@@ -2,12 +2,14 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { TextDecoder } from "node:util";
 import assert from "node:assert/strict";
 
-const [sources,output,deps]=process.argv.slice(2);
+const [sources,output,deps,pinFile]=process.argv.slice(2);
+const frozen=pinFile?JSON.parse(readFileSync(resolve(pinFile),"utf8")):null;
+if(frozen&&(frozen.cohort!=="full-oid-v1"||!Array.isArray(frozen.observations)||frozen.observations.length!==20))throw Error("invalid full-OID freeze");
 if (!sources||!output||!deps) throw Error("usage: <sources> <output> <tokenizer-prefix>");
 const require=createRequire(join(resolve(deps),"package.json"));
 const encoder=require("@dqbd/tiktoken").get_encoding("o200k_base");
@@ -56,7 +58,7 @@ const args={
   "diff-stat-10":["diff","--stat","--no-ext-diff","--no-textconv","HEAD~10","HEAD"],
   "show-patch":["show","--no-ext-diff","--no-textconv","HEAD"],
 };
-const prefix=["--no-pager","-c","color.ui=false","-c","core.quotepath=true",
+const prefix=["--no-pager","-c","color.ui=false","-c","core.quotepath=true","-c","core.abbrev=40",
   "-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false"];
 const env={PATH:process.env.PATH,HOME:process.env.HOME,LANG:"C",LC_ALL:"C",TZ:"UTC",
   GIT_CONFIG_NOSYSTEM:"1",GIT_CONFIG_GLOBAL:"/dev/null",GIT_OPTIONAL_LOCKS:"0",GIT_TERMINAL_PROMPT:"0"};
@@ -145,7 +147,7 @@ function controls(){
   assert.equal(encode("","D1"),null);
   assert.equal(encode("incomplete","D2"),null);
 }
-const results=[];let failures=0;
+const results=[],observations=[];let failures=0;
 try {
   controls();
   for(const [repo,id,expectedTokens,expectedSha] of baseline){
@@ -155,16 +157,20 @@ try {
       assert.equal(h.status,0);assert.equal(utf8(h.stdout).trim(),pins[repo]);
       const r=run(cwd,args[id]);
       if(r.error||r.signal||r.status!==0||r.stderr.length!==0)throw Error("capture boundary mismatch");
-      const original=utf8(r.stdout),n=tokens(original);
-      assert.equal(sha(r.stdout),expectedSha,"capture drift");assert.equal(n,expectedTokens,"token drift");
+      const original=utf8(r.stdout),n=tokens(original),originalSha=sha(r.stdout);
+      const gitVersion=run(cwd,["--version"]);
+      assert.equal(gitVersion.status,0);
+      const receipt={repo,id,sourceSha:pins[repo],gitVersion:utf8(gitVersion.stdout).trim(),argv:[...prefix,...args[id]],exit:r.status,stderrSha:sha(r.stderr),nativeTokens:n,originalSha,previousW00:{nativeTokens:expectedTokens,originalSha:expectedSha}};
+      observations.push(receipt);
+      if(frozen){const match=frozen.observations.filter(x=>x.repo===repo&&x.id===id);assert.equal(match.length,1,"missing or duplicate frozen observation");for(const key of ["sourceSha","gitVersion","argv","exit","stderrSha","nativeTokens","originalSha"])assert.deepEqual(receipt[key],match[0][key],"full-OID freeze drift: "+key);}
       for(const variant of ["D1","D2"]){
         const v=encode(original,variant);
-        if(!v){results.push({repo,id,variant,state:"PASSTHROUGH",nativeTokens:n,effectiveTokens:n,originalSha:expectedSha});continue;}
+        if(!v){results.push({repo,id,variant,state:"PASSTHROUGH",nativeTokens:n,effectiveTokens:n,originalSha});continue;}
         const restored=Buffer.from(decode(v.view,variant));
         assert.ok(restored.equals(r.stdout),"inverse mismatch");
         const c=tokens(v.view);
         results.push({repo,id,variant,state:c<n?"REDUCED":"NOT_SMALLER",nativeTokens:n,
-          candidateTokens:c,effectiveTokens:Math.min(n,c),originalSha:expectedSha,viewSha:sha(v.view),
+          candidateTokens:c,effectiveTokens:Math.min(n,c),originalSha,viewSha:sha(v.view),
           reconstructedSha:sha(restored),factored:v.factored,references:v.references,dictionaryEntries:v.dictionaryEntries});
       }
     }catch(e){failures++;results.push({repo,id,state:"ERROR",error:String(e),expectedSha,expectedTokens});}
@@ -179,10 +185,11 @@ try {
   }
   const report={schema:"hugr-lean/dominance/w02-patch-research/1",scope:"offline feasibility, not product",
     sourceRun:48196457603,sourceArtifact:16233859261,tokenizer:"@dqbd/tiktoken@1.0.22/o200k_base",
-    candidate:process.env.GITHUB_SHA||null,failures,results,summary};
+    candidate:process.env.GITHUB_SHA||null,cohort:"full-oid-v1",captureMode:frozen?"FROZEN_REPLAY":"FRESH_BASELINE",qualified:failures===0&&results.length===40,failures,observations,results,summary};
   mkdirSync(resolve(output),{recursive:true});
   writeFileSync(join(resolve(output),"w02-patch-research.json"),JSON.stringify(report,null,2)+"\n");
-  const md=["# W02-A reversible patch feasibility","","| Variant | Scope | Exclude Lean | Cases | Native tokens | Effective tokens | Reduction |",
+  if(!failures&&observations.length===20)writeFileSync(join(resolve(output),"w02-patch-full-oid-pins.json"),JSON.stringify({cohort:"full-oid-v1",observations},null,2)+"\n");
+  const md=["# W02-A reversible patch feasibility","","Capture mode: "+report.captureMode+"; cohort: full-oid-v1; incomplete summaries are not acceptance evidence.","","| Variant | Scope | Exclude Lean | Cases | Native tokens | Effective tokens | Reduction |",
     "| --- | --- | --- | ---: | ---: | ---: | ---: |",
     ...summary.map(s=>"| "+s.variant+" | "+s.scope+" | "+s.excludeSelf+" | "+s.cases+" | "+s.nativeTokens+" | "+s.effectiveTokens+" | "+(s.reductionPercent===null?"n/a":s.reductionPercent.toFixed(2)+"%")+" |"),
     "","Patch capture/reconstruction errors: "+failures+"; intended variants: 40."].join("\n")+"\n";
