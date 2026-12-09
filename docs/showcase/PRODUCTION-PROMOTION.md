@@ -944,3 +944,36 @@ also require separate semantic contract and utility qualification;
 V27–V29 initial-view savings do not establish full-field parity.
 Any future promotion requires the appropriate owner/independent
 review, actual installed native route proof and fresh evidence.
+
+### V32 separate component-pattern experiment
+
+V31 froze the typed candidate and confirmed five of six new reports
+still miss the 70% floor. Re-inspection of the exact V31 ZIP confirms
+the native/selected SHA-256 values for all six and byte-identical
+fallbacks for all five refusals. The large irregular reports contain
+independent repeating name components, cycling commands and sparse
+consecutive port mappings. The six V31 reports are now development
+data; any later claim of generalization needs a different holdout.
+
+Instead of adding more whole-field dialects to the typed codec, test
+one separate component-pattern grammar. Each literal field may contain
+independently varying lexical components, bounded cycles, runs,
+inclusive numeric ranges, and optional digit/dictionary vectors.
+Multiple components in a field share the same original row index.
+Exact state-conditioned durations and exit codes, explicit command
+templates only where every original exit command matches, and sparse
+port positions are candidates. All full literal IDs and field values
+remain represented. Applicable grammar explanations and the complete
+recovery instruction are counted. The independent reader is bounded,
+does not import the encoder, and must reproduce raw and independent
+TSV exactly. The search is finite and memoized. No per-task choice,
+corpus-specific identities, ID aliases, projection or native
+activation. The earlier V30/V31 typed selected outputs remain immutable
+controls and all 22 earlier admissions must remain admitted without
+increased token cost. Preserve every refusal as native bytes.
+Report the 25 archived and six V31 development cases separately;
+include standalone literal ID token counts as diagnostics only, not
+an additive or mathematical lower bound. Upload all evidence before
+the unchanged all-case gate. The experimental reader is not registered
+with installed recovery; no change to the existing V31 native
+promotion HOLD, no model requests, release or merge.
