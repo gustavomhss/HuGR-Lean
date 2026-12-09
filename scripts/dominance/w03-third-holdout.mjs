@@ -223,8 +223,9 @@ try{
         }
         const t0=performance.now(),t3=head?encodeTable3(source,tokens):undefined,t3Ms=performance.now()-t0;
         if(t3!==undefined)assert.equal(decodeTable3(t3),source);
-        const t4start=performance.now(),t4=t3?encodeTable4(t3,tokens):undefined,t4Ms=performance.now()-t4start;
-        if(t4!==undefined){assert.equal(expandTable4(t4),t3);assert.equal(decodeTable4(t4),source);}
+        const t4start=performance.now();let t4=t3?encodeTable4(t3,tokens):undefined;
+        if(t4!==undefined){assert.equal(expandTable4(t4),t3);assert.equal(decodeTable4(t4),source);if(tokens(head+t4)>=tokens(head+t3)||bytes(head+t4)>=bytes(head+t3))t4=undefined;}
+        const t4Ms=performance.now()-t4start;
         const t5start=performance.now(),t5=head?encodeTable5(source,tokens):undefined,t5Ms=performance.now()-t5start;
         if(t5!==undefined)assert.equal(decodeTable5(t5),source);
         for(const [arm,body,elapsedMs] of [["T3",t3,t3Ms],["T4",t4??t3,t3Ms+t4Ms],["T5",t5,t5Ms]]){
@@ -235,13 +236,15 @@ try{
           results.push({...meta,state:reduced?"REDUCED":"NOT_SMALLER",effectiveTokens:reduced?c:n,candidateTokens:c,
             viewSha:sha(view),recoveredSha:originalSha,definitionFallback:arm==="T4"&&t4===undefined});
         }
-      }catch(error){errors++;captures.push({...base,state:"ERROR",error:String(error)});}
+      }catch(error){errors++;const record=captures.find(x=>x.id===id);if(record){record.state="ERROR";record.error=String(error);}else captures.push({...base,state:"ERROR",error:String(error)});
+        for(const arm of arms)if(!results.some(x=>x.id===id&&x.arm===arm))results.push({...base,arm,state:"ERROR",error:String(error)});
+      }
     }
   }
   const summary=[];
   for(const arm of arms)for(const family of ["all",...families])for(const scope of ["eligible","retry","global"]){
     const planned=captures.filter(x=>(family==="all"||x.family===family)&&(scope==="global"||(scope==="retry"?x.scenario==="retry-dense":x.eligible)));
-    const measured=results.filter(x=>x.arm===arm&&(family==="all"||x.family===family)&&(scope==="global"||(scope==="retry"?x.scenario==="retry-dense":x.eligible)));
+    const measured=results.filter(x=>Number.isInteger(x.effectiveTokens)&&x.arm===arm&&(family==="all"||x.family===family)&&(scope==="global"||(scope==="retry"?x.scenario==="retry-dense":x.eligible)));
     const sum=k=>measured.reduce((a,x)=>a+x[k],0),n=sum("nativeTokens"),e=sum("stderrTokens"),c=sum("effectiveTokens");
     summary.push({arm,family,scope,planned:planned.length,measured:measured.length,before:n,after:c,stderr:e,
       reduction:n?100*(1-c/n):null,combinedReduction:n+e?100*(1-(c+e)/(n+e)):null});
