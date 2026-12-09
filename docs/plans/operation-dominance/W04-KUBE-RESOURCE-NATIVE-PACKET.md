@@ -62,3 +62,46 @@ and measured latency; (6) independently evaluated model task utility.
 No paid provider calls without explicit authorization. Floor remains 40%,
 target 70–90%, and the actual-cluster misses below target stay visible.
 No feature-ledger promotion, release, or merge before all relevant gates.
+
+
+## Isolated implementation — initial qualification
+
+Implementation branch `dominance/w04-resource-native`, [PR #240](https://github.com/gustavomhss/HuGR-Lean/pull/240),
+stacked on #239. Concurrent #237 modifies the shared runner, shell relay and
+CLI dispatch; keep this packet isolated until those shared seams are reviewed
+against the final integrated tree. No registration or native activation yet.
+The new pure resource profile, finite command report, and bounded recovery
+entrypoint are built and testable without changing the existing process layer.
+The profile validates source lexemes, identities, namespace and counts, rejects
+Services, and verifies a complete canonical view and exact source bytes.
+
+[Run 48205546792](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48205546792)
+passed at `1ede5a53cd3744da11bf5b151d1794ec746993f0`: structure, typecheck,
+34 focused tests (including existing Pod/codec/admission regressions), build
+and all nine exact archived cluster cases; zero errors. The archive-based test
+invoked the built recovery implementation directly in a subprocess and checked
+the recovered bytes, as well as rejection of a modified index. This does not
+exercise the public CLI dispatch or an installed native shell route.
+
+[Artifact 16237742042](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48205546792/artifacts/16237742042),
+ZIP SHA-256 independently verified:
+`6b869e54b42c235512cc770304e7605b5369d0c7118fb87a407d4c8178dcf238`.
+
+| Family | Eligible cases | Native tokens | Effective tokens | Reduction |
+| --- | ---: | ---: | ---: | ---: |
+| Deployment | 2 | 25,004 | 6,106 | 75.58% |
+| ReplicaSet | 2 | 23,160 | 7,135 | 69.19% |
+| Node | 1 | 5,138 | 1,995 | 61.17% |
+| Eligible total | 5 | 53,302 | 15,236 | 71.42% |
+| Global, including Services and small/empty controls | 9 | 63,696 | 25,630 | 59.76% |
+
+The recovery instruction is included in every compressed output. Services and
+single/empty inventory controls remain exact. All three eligible families
+pass the numerical floor; only Deployment meets the preferred range.
+Five warm samples per eligible case give medians of 12.51–57.56 ms; they are
+exploratory local timings, not a p95 qualification or proof of interactive
+overhead. The implementation performs redundant encoding during verification;
+a subsequent optimization at `1f0d8f26ada0baf3a4f29e3c1c138c3b62487477`
+preserves the representation and serialized index/exact-inverse check while
+avoiding the redundant encode on generation. Qualification of that new commit
+is separate. External recovery still validates the canonical full document.
