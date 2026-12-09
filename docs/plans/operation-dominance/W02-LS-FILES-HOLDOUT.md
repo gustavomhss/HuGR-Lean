@@ -34,3 +34,32 @@ miss; do not exclude a naturally concise case after seeing it. Verify each
 replacement reconstructs the exact original bytes. Run the independent decoder
 controls from the development pilot. No claim of agent comprehension, safe
 native capture, installed-package reach or completed W02-B from this holdout.
+
+
+## Result — unchanged P5, independent holdout
+
+[Run 48199497361](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48199497361)
+passed, exact workflow candidate `d96745b68f19a3e2aa8564e7369f21a859e9b690`.
+The source-equivalence check confirmed the frozen P5 codec and controls were
+unchanged. All 24 observations were accounted for, zero errors.
+[Artifact 16234968322](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48199497361/artifacts/16234968322);
+CI-reported ZIP SHA-256 `7be9475333dd7329030356ebb4848be526a7e6b1c607247db34d11a7f1a15692`.
+
+| Repository / scope | Cases | Native tokens | Effective tokens | Reduction |
+| --- | ---: | ---: | ---: | ---: |
+| DataFusion eligible | 3 | 76,045 | 35,741 | 53.00% |
+| Kubernetes eligible | 3 | 975,116 | 369,496 | 62.11% |
+| JUnit eligible | 3 | 87,168 | 33,252 | 61.85% |
+| FastAPI eligible | 3 | 66,461 | 41,238 | 37.95% |
+| All eligible | 12 | 1,204,790 | 479,727 | 60.18% |
+| Empty controls | 4 | 0 | 0 | n/a |
+| Preservation controls | 8 | 2,752,169 | 2,752,169 | 0.00% |
+| Global | 24 | 3,956,959 | 3,231,896 | 18.32% |
+
+Disposition: aggregate numerical floor PASS; preferred target not reached.
+FastAPI per-repository sensitivity remains below floor, explicitly retained.
+The eligible cohort is Kubernetes-heavy; do not interpret its weighted mean as
+a universal workload result. P5 remains a candidate: no production registration,
+model utility evidence, or installed native process qualification. Do not
+optimize this holdout and reuse it as unseen data. Move to the next families
+while keeping W02-B pending the remaining gates.
