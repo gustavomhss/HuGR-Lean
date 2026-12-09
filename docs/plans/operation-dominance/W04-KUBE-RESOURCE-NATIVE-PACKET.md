@@ -105,3 +105,31 @@ a subsequent optimization at `1f0d8f26ada0baf3a4f29e3c1c138c3b62487477`
 preserves the representation and serialized index/exact-inverse check while
 avoiding the redundant encode on generation. Qualification of that new commit
 is separate. External recovery still validates the canonical full document.
+
+
+## Optimized candidate — exact output parity
+
+[Run 48205755620](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48205755620)
+passed at `1f0d8f26ada0baf3a4f29e3c1c138c3b62487477` with 34/34 focused tests,
+nine archived observations, zero errors and unchanged shared-runtime diff gate.
+[Artifact 16236604664](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48205755620/artifacts/16236604664)
+ZIP SHA-256 independently checked:
+`b879a5d1b0c9d0f9bd71683e3bdaf1ef2bc41d57d4257ce213ba3f8914743121`.
+Independent comparison of both downloaded reports confirms identical output
+SHA-256 for all five reduced cases, identical dispositions and token counts for
+all nine cases. Recovery byte checks and modified-index refusal passed again.
+
+| Case | Initial warm median (ms) | Optimized warm median (ms) |
+| --- | ---: | ---: |
+| Deployment similar | 57.56 | 29.30 |
+| Deployment varied | 43.08 | 24.73 |
+| ReplicaSet similar | 46.88 | 28.36 |
+| ReplicaSet varied | 38.71 | 22.46 |
+| Node all | 12.51 | 7.65 |
+
+These are five samples per case from separate CI runs, not a controlled speedup
+or p95 claim. Compression numbers are unchanged: Deployment 75.58%,
+ReplicaSet 69.19%, Node 61.17%, eligible aggregate 71.42%; global 59.76%.
+The profile is still unregistered. Native wrapper wiring awaits shared-file
+integration review with #237; installed route proof and independent model
+utility remain pending. No merge or release.
