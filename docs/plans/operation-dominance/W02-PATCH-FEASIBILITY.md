@@ -83,3 +83,30 @@ independent run with frozen expected hashes is necessary before claiming
 cross-run stability. The comparison arms use the same single capture each.
 Report the new results separately; preserve all cases, including failures and
 empty/stat observations. No product command rewriting is proposed.
+
+
+## full-oid-v1 first measurement — complete, below floor
+
+[Run 48199172999](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48199172999)
+passed the fresh capture and reconstruction gate: 20/20 native observations,
+40/40 candidate observations, zero errors. Exact candidate
+`5b49261bd48fdd6e8d2a459f18a8ad5b3fa56dd4`.
+[Artifact 16233124897](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48199172999/artifacts/16233124897)
+ZIP SHA-256 independently verified:
+`f4381cd4a44651519bcfabf2c516516e491f3df7da5f31de24e1e4c8787801e2`.
+The generated full-OID pin manifest SHA-256 is
+`3935e39ff950a3bf1ee2ac1f4723619630d31f51dc07bfb0bd9f8b03075c53d6`.
+
+| Candidate | Scope | Native tokens | Effective tokens | Reduction |
+| --- | --- | ---: | ---: | ---: |
+| D1 | All 20 observations | 1,626,929 | 1,621,882 | 0.31% |
+| D2 | All 20 observations | 1,626,929 | 1,426,433 | 12.32% |
+| D2 | Patch subset, including empties | 1,616,791 | 1,416,337 | 12.40% |
+| D2 | All excluding Lean | 201,229 | 189,380 | 5.89% |
+
+**HOLD: both candidates are below the floor.** Neither is a viable feature
+promotion. The fresh baseline is not a replay of W00 and is not yet an
+independently pinned cross-run qualification. The failed old-abbreviation run
+remains negative evidence. Prefer a different, independently justified
+representation or another operation rather than cosmetic tuning of D1/D2.
+The original patch records remain intact and no production registration changes.
