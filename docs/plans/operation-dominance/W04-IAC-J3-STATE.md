@@ -46,3 +46,49 @@ views. Report per engine/scenario, eligible/global and both index choices.
 is required for each reduced view. This is development research, not a fresh
 holdout, installed feature or runtime qualification. No production source,
 dependency, provider, shared tokenizer, merge or release change.
+
+
+## J3 result — rejected representation
+
+[Run 48221061761](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48221061761)
+passed at `ecd794f9352c8e586197fbbb75a2f0b607ed5863`: ten original state captures,
+20 arm observations, seven controls, zero errors. [Artifact 16244329411](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48221061761/artifacts/16244329411)
+ZIP SHA-256 independently checked:
+`f75306c113224fddcb493e621db14c4a89f3aae174db70c2f80383b567c148db`.
+
+| Cohort | J2 full index | J3 full index | J3 compact index |
+| --- | ---: | ---: | ---: |
+| Initial eligible | 74.14% | 52.66% | 53.81% |
+| Indexed | 54.51% | 48.64% | 52.03% |
+| Nested | 64.69% | 43.88% | 51.25% |
+| Former holdout aggregate | 60.05% | 46.05% | 51.60% |
+
+All 16 reduced views recovered the original; four small arm observations
+remained native. The compact index is deliberately not a like-for-like
+comparison to the full index. Reject J3 as a replacement for J2.
+No independent holdout or production claim.
+
+Inspection of the archived indexed state view shows the exact address and
+sibling-equality rules in use but nested input objects reverted to literal
+JSON. The inherited emitter chooses repeated subtree references before
+sibling equality and column selection are finalized; the weak-reference
+cleanup then substitutes the raw literal for a reference, discarding any
+structural alternative previously available for that subtree.
+
+## J4 — bounded re-planning freeze
+
+Keep J3 syntax, decoder, schema rules, headers and scoring unchanged.
+Change only the emitter's weak standalone dictionary-reference cleanup:
+disable entries whose final reference count fails the existing token-cost
+test, clear node/column render memoization, and recompute the body with
+the remaining dictionary. Repeat at most three times after the original
+render, using the same cumulative planning budget; do not reset the
+planning-work counter. Prefix references are not disabled by the existing
+weak-standalone rule. After three passes, keep any remaining references
+rather than replacing their encoded subtree with raw JSON. Continue
+canonical renumbering of only actually used definitions. Verify exact
+source with unchanged J3 decoder. Compare independently against J2 and J3
+on all ten archived captures and both index modes; all controls retained.
+No target waiver, producer rerun, native admission, product code or
+dependency change. This is a development correction, not fresh holdout
+evidence.
