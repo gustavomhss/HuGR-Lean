@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { readFileSync,readdirSync,writeFileSync,mkdtempSync,mkdirSync,rmSync,lstatSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -133,6 +133,8 @@ function decode(doc,expectedHash){
   assert.equal(ls.pop(),call);
   return h.layout==="G"?readGroups(ls,h):readColumns(ls,h);
 }
+export { decode, getRows, assignments, readView, restore, nameRange, expandNames, hash, call, fields, fromDigest, digestValue };
+if(process.argv[1] && fileURLToPath(import.meta.url)===resolve(process.argv[1])){
 const [root,out,dir]=process.argv.slice(2);
 if(root==="--recover"){
   const doc=readFileSync(dir,"utf8"),key=hash(doc),file=join(out,"receipts",key+".json"),st=lstatSync(file);
@@ -204,4 +206,5 @@ if(root==="--recover"){
       allPortablePass:rows.every(r=>r.portablePass),allBoundPass:rows.every(r=>r.boundPass),rows,providerCalls:0};
     writeFileSync(out,JSON.stringify(receipt,null,2)+"\n");console.log(JSON.stringify(receipt));
   }finally{rmSync(sandbox,{recursive:true,force:true})}
+}
 }

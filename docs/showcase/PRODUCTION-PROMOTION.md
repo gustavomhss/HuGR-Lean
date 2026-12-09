@@ -173,3 +173,18 @@ Local-bound measurements use the same isolated temporary receipt/RawStore
 experiment, not a qualified runtime lifecycle. The previous decoder is
 importable without invoking its CLI driver; no production path is changed.
 The 70% portable per-observation gate remains fail-closed.
+
+### V7 result and V8 compact units
+
+V7 retained exact recovery for all 19 observations and improved or preserved
+each V6 output. Its portable floor remains 13/19; local-bound 15/19.
+Evidence artifact 16245925700 (SHA-256
+fda9927db6d59052665c628a972cb37638fb7eea9585dee651c416f16ce60623).
+V8 tests shared-field headers with explicit numeric time units, status groups,
+folded repeated column labels and compact recovery framing. All IDs and all
+operational fields remain available in the model-visible representation.
+The full SHA-256 and recovery instruction are counted in portable mode;
+local mode remains an isolated temporary digest-bound experiment.
+Both retain the previous best valid candidate. Receipts record exact integer
+token budgets and residual gaps, as well as component costs for diagnosis,
+not additive or theoretical lower bounds. No runtime or release changes.
