@@ -7,6 +7,7 @@ import { filterBunSession, knownBunSessionLine, matchBunSession } from "../profi
 import { matchTurboCommand, turboLineGate, turboMaxLineLength } from "../profiles/turbo.js";
 import { admitKubectlPodsJson, kubectlPodsJsonTerminalReport } from "./kubectl-native.js";
 import { ghActionsShellReport } from "./gh-actions.js";
+import { nativeStructuralView } from "./structural-native.js";
 
 const limit = 4 * 1024 * 1024;
 
@@ -30,6 +31,8 @@ function reduced(command: string, chunks: readonly Buffer[], size: number): stri
     const output = decode(chunks, size);
     const argv = tokenizeCommand(command);
     if (argv && admitKubectlPodsJson(argv)) return kubectlPodsJsonTerminalReport(argv)?.reduce(output);
+    const structural = nativeStructuralView(command, output);
+    if (structural !== undefined) return structural;
     const result = filter({ source: "shell", command, output, termination: { kind: "exited", code: 0 },
       completeness: "complete", presentation: "unknown" });
     if ("replacement" in result) return result.replacement;

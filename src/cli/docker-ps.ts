@@ -1,4 +1,5 @@
 import { filter, getProfiles } from "../core/index.js";
+import { nativeStructuralView } from "./structural-native.js";
 import type { TerminalReport } from "./foreground-terminal.js";
 
 /** The foreground route changes output only after the shared profile validates every cell. */
@@ -13,6 +14,8 @@ export function dockerPsTerminalReport(argv: readonly string[]): TerminalReport 
           /^[0-9a-f]{12} {2,}/u.test(line));
     },
     reduce(output) {
+      const structural = nativeStructuralView(command, output);
+      if (structural !== undefined) return structural;
       const result = filter({ source: "shell", command, output, termination: { kind: "exited", code: 0 },
         completeness: "complete", presentation: "unknown" });
       return result.status === "reduced" && result.profile === "docker-ps" ? result.replacement : undefined;

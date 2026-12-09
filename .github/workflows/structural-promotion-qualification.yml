@@ -108,6 +108,8 @@ jobs:
         run: node scripts/structural-document-qualification.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/tokenizer" dist "$RUNNER_TEMP/admission-evidence/document-receipt.json"
       - name: Measure exact local tokenizer feasibility
         run: node scripts/structural-tokenizer-feasibility.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/tokenizer" "$RUNNER_TEMP/admission-evidence/tokenizer-receipt.json"
+      - name: Stage the minimal integrity-pinned tokenizer for candidate-only route tests
+        run: node scripts/stage-structural-tokenizer-candidate.mjs "$RUNNER_TEMP/tokenizer" dist "$RUNNER_TEMP/admission-evidence/tokenizer-receipt.json"
       - name: Check independently installed candidate archive
         run: |
           set -euo pipefail
@@ -121,6 +123,8 @@ jobs:
           cmp "$RUNNER_TEMP/admission-evidence/compiled-receipt.json" "$RUNNER_TEMP/admission-evidence/installed-receipt.json"
           node scripts/structural-document-qualification.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/tokenizer" "$RUNNER_TEMP/structural-consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/admission-evidence/installed-document-receipt.json"
           cmp "$RUNNER_TEMP/admission-evidence/document-receipt.json" "$RUNNER_TEMP/admission-evidence/installed-document-receipt.json"
+      - name: Qualify actual installed native capture routes and refusal controls
+        run: node scripts/structural-native-route-qualification.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/structural-consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/admission-evidence/native-route-receipt.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: fixed-policy-receipt
