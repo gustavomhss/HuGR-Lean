@@ -113,3 +113,39 @@ Do not transfer gains to a different route or change the 40% floor. If a candida
 remains below the floor, retain the evidence and reconsider representation or
 scope. The entire cohort remains in the denominator. Before any production
 proposal, independently validate model utility and the native process contract.
+
+
+## P3/P4 disposition and P5 follow-up
+
+[Run 48197891974](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48197891974),
+candidate `e16e56f179019dbd6a1d228618f519ee5d6b3de9`, completed all 48
+candidate observations with zero capture/reconstruction errors.
+[Artifact 16233264755](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48197891974/artifacts/16233264755)
+SHA-256 independently verified:
+`5e1a6012f7047deb6e8eb3cc03f9028eebac79e027b5cc49006b51fe919f8226`.
+
+| Operation | Candidate | Original tokens | Effective tokens | Reduction | Without Lean |
+| --- | --- | ---: | ---: | ---: | ---: |
+| git ls-files | P3 | 136,310 | 70,992 | 47.92% | 40.58% |
+| git ls-tree | P3 | 385,831 | 292,664 | 24.15% | 20.24% |
+| git grep | P3 | 1,599,487 | 1,264,115 | 20.97% | 32.70% |
+| git grep | P4 | 1,599,487 | 1,136,298 | 28.96% | 34.08% |
+
+P3 ls-files reaches the numerical floor in this pilot, including the external-only
+sensitivity; it does not reach the target and is not production-qualified.
+P3 tree and P4 grep remain HOLD. The Lean and Vite paths include 64 and 7
+opaque rows in their file/tree listings; the Lean broad search includes 32.
+The mixed representation recovers all bytes without discarding these cases.
+No declaration that opaque rows are semantically parsed.
+
+P5 is a predeclared notation experiment for files/tree only: use the same P3
+directory-delta and exact opaque-row grammar, but represent each ordinary filename
+or tree record by a leading tab rather than the per-record "F " marker. Safe paths
+exclude tabs and directory records keep explicit tags. A separate decoding branch
+requires the tab and rejects malformed rows. This is a bounded syntax improvement,
+not an extra product operation. Compare on identical original hashes; retain P1–P4
+results and report P5 separately. All 56 candidate observations must be accounted for.
+For grep/tree, separately report the token volume of all matched body or object-ID
+fields, and unique typed fields as a diagnostic of remaining redundancy; these are
+standalone field token counts, not a mathematical lower bound or product savings.
+Do not drop source content or shorten unique object IDs to force a gate.
