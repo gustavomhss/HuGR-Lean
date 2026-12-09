@@ -119,3 +119,23 @@ runtime registration. No unrelated operation-dominance changes.
 The v4 job retains receipts even if the 70% promotion gate fails. New
 research-only script/workflow edits do not trigger full structural runtime
 qualification; any actual runtime or shared qualification changes still do.
+
+### V4 result and V5 experiment
+
+V4 retained 19/19 exact inverses, 13/19 portable observations at or above 70%,
+and 15/19 separately measured local-recall observations at or above 70%.
+All four eight-row observations failed both routes. Two mixed sixteen-row
+observations remained below the portable floor. Evidence artifact 16243318230
+SHA-256 69f7454c42cf85d25118fa0e5b183d6bd5eb468c9fe77a6535132ee0eece70b9.
+
+V5 measures compact framing against the same immutable corpus. The separate
+local-bound experiment uses a full SHA-256 of the exact visible document as
+lookup key in an isolated temporary private receipt directory; the receipt
+binds the full raw SHA-256 and full existing RawStore identifier. A separate
+process verifies record bytes, document inverse and receipt, and rejects
+changed/truncated documents and corrupt raw hashes without emitting raw bytes.
+The candidate CLI instruction is included in measured view tokens but not
+registered in the production CLI. No IDs or operational fields may disappear.
+This temporary research receipt is not a persistent index or qualified
+lifecycle implementation. Do not substitute local results for portable
+promotion or merge before explicit contract review and full qualification.

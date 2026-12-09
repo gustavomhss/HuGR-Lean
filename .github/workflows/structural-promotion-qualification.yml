@@ -3,6 +3,8 @@ on:
   push:
     branches: [integration/structural-promotion-20261208]
     paths-ignore:
+      - 'scripts/structural-docker-format-v5-pilot.mjs'
+      - '.github/workflows/structural-docker-v5-qualification.yml'
       - 'scripts/structural-docker-format-pilot.mjs'
       - 'scripts/structural-docker-format-v3-pilot.mjs'
       - 'scripts/structural-docker-format-v4-pilot.mjs'
