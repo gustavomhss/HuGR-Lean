@@ -50,3 +50,25 @@ capture/holdout proposal only. It is not registered product coverage.
 Before product promotion: actual representative native captures, independent
 oracle and model utility, bounded performance, fail-open, exact recovery and
 existing native process route qualification on the installed package.
+
+
+## First controlled-data disposition
+
+[Run 48200448622](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48200448622)
+completed successfully at `ca0fef789de0817f0be0df0a5686f6313db291db`.
+16/16 observations, zero errors. Unchanged runtime verified by the CI diff gate.
+[Artifact 16236121219](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48200448622/artifacts/16236121219),
+CI-reported ZIP SHA-256 `ab7d878314bbc466ec6f3b8194a0cbc6342a007498e8601a4aa8ea0a3cf1077b`.
+
+| Family | Large cohort native → effective tokens | Reduction | Global reduction | Disposition |
+| --- | ---: | ---: | ---: | --- |
+| Deployment | 72,028 → 11,124 | 84.56% | 83.75% | TARGET on synthetic cohort |
+| ReplicaSet | 73,899 → 13,726 | 81.43% | 80.66% | TARGET on synthetic cohort |
+| Node | 82,796 → 19,368 | 76.61% | 75.89% | TARGET on synthetic cohort |
+| Service | 29,070 → 18,123 | 37.66% | 37.10% | HOLD below floor |
+| All | 257,793 → 62,341 | 75.82% | 75.07% | Diagnostic aggregate only |
+
+The all-family average does not waive the Service miss. No runtime activation.
+The three stronger families can proceed to a separate real-client controlled API
+capture experiment, then representative real-cluster capture and model utility
+qualification. The existing Pod codec and release contracts remain unchanged.
