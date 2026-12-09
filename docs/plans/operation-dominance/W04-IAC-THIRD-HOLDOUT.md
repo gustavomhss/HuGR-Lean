@@ -127,3 +127,30 @@ literal tail content. Include negative controls for unknown/duplicate/
 malformed tails and altered digest/truncation. No producer rerun or change
 to saved plan/state studies. The third cohort is now development data for
 E2, not a new independent E2 holdout. No production registration or merge.
+
+
+## E2 output-tail replay result
+
+[Run 48222487117](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48222487117)
+passed at `c700b18d8f48f38ea9d08677586afceb9c88c573`: 18/18 observations,
+ten explicit controls, zero errors. E1 source and previous E1 view hashes
+were verified; previous accepted streams remain unchanged. [Artifact 16244689864](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48222487117/artifacts/16244689864),
+CI-reported ZIP SHA-256
+`7a195982c03e3a8ec93dddcae9a6c258a7188312f4c4f8360aac6330fd6d6fe7`.
+
+| Cohort | Native | E1 | E1+E2 | Reduction |
+| --- | ---: | ---: | ---: | ---: |
+| Initial eligible | 9,093 | 2,696 | 2,696 | 70.35% |
+| Indexed/nested eligible | 13,568 | 3,117 | 3,117 | 77.03% |
+| Third eligible | 11,649 | 6,523 | 3,030 | 73.99% |
+| Third dependency only | 4,977 | 4,977 | 1,484 | 70.18% |
+| All eligible | 34,310 | 12,336 | 8,843 | 74.23% |
+| All including small/diagnostic | 35,595 | 13,621 | 10,128 | 71.55% |
+
+The two previously refused dependency streams now reduce with the complete
+outputs event retained literally. All four diagnostic controls and two small
+native reports remain unchanged. This is a development replay of E2, not
+independent qualification of the extension. No producer rerun. The J2 and J4
+state and J2 saved-plan results remain unchanged. Retain E1+E2 as a candidate
+for subsequent independent/installed qualification; do not present the
+extension as shipped or the replay as a new holdout.
