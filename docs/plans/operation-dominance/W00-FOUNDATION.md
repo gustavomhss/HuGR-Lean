@@ -156,3 +156,29 @@ registration from these experiments.
 | W00 overall | INVENTORIED, not PASS |
 
 Keep this as a living execution record. Do not edit the frozen roadmap gates.
+
+
+## 7. Execution status overlay — W02 and W04 selection studies
+
+This table records evidence, not completed coverage. It does not change the
+frozen roadmap order or acceptance thresholds.
+
+| Packet / operation | Latest measured scope | Reduction | Disposition |
+| --- | --- | ---: | --- |
+| W02-B ls-files P5 | independent 12-output holdout | 60.18% | aggregate floor reached; FastAPI 37.95%; native route/model utility pending |
+| W02-B ls-tree P5 | development cohort | 26.29% | HOLD below floor |
+| W02-C git grep P4 | development cohort | 28.96% | HOLD below floor |
+| W02-A patch D2 | fresh full-OID patch cohort | 12.40% | HOLD below floor |
+| W04-A Deployment | controlled synthetic large lists | 84.56% | target reached; real-client follow-up |
+| W04-A ReplicaSet | controlled synthetic large lists | 81.43% | target reached; real-client follow-up |
+| W04-A Node | controlled synthetic large lists | 76.61% | target reached; real-client follow-up |
+| W04-A Service | controlled synthetic large lists | 37.66% | HOLD below floor |
+
+Evidence: [path study](W02-PATH-FEASIBILITY.md),
+[independent ls-files holdout](W02-LS-FILES-HOLDOUT.md),
+[patch study](W02-PATCH-FEASIBILITY.md),
+[resource feasibility](W04-KUBE-RESOURCE-FEASIBILITY.md),
+[controlled real-client contract](W04-KUBE-RESOURCE-CLIENT.md).
+The real-client test is a separate selection study, not native Lean interception.
+No shipped feature, default registry, package dependency, or production source
+has been changed by these lanes. W00 remains INVENTORIED, not PASS.
