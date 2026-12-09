@@ -155,6 +155,32 @@ def output_write(body):
     return fd, payload[:max(0, written)]
 
 
+def restart_transition(event, process, pending):
+    """Admit only the observed shared-trace Go SIGURG / exact full-write restart."""
+    pid, body = event["pid"], event["body"]
+    if pid in pending:
+        call, count, previous, signalled = pending[pid]
+        assert event["start"] > previous, "Overlapping restarted write"
+        if not signalled:
+            assert event["start"] == event["finish"], "Ambiguous restart signal"
+            signal = re.fullmatch(r"--- SIGURG \{si_signo=SIGURG, si_code=SI_TKILL, si_pid=(\d+), si_uid=\d+\} ---", body)
+            assert signal and int(signal[1]) == process, "Restart lacks same-process SIGURG"
+            pending[pid] = (call, count, event["finish"], True)
+            return True
+        assert re.fullmatch(re.escape(call) + r"\s+= " + str(count), body), "Restart lacks exact successful write"
+        del pending[pid]
+        return False  # Count bytes only at the successful return.
+    suffix = " = ? ERESTARTSYS (To be restarted if SA_RESTART is set)"
+    if not body.endswith(suffix):
+        return False
+    match = re.fullmatch(r'(write\(([12]), "(' + HEX + r')", (\d+)\s*\))\s+= \? ERESTARTSYS \(To be restarted if SA_RESTART is set\)', body)
+    assert event["shared"] and event["start"] == event["finish"] and match, "Unknown restart observation"
+    count = int(match[4])
+    assert count > 0 and len(decode(match[3])) == count, "Truncated restart buffer"
+    pending[pid] = (match[1], count, event["finish"], False)
+    return True
+
+
 def child_pid(body):
     if not body.startswith(("clone(", "clone3(", "fork(", "vfork(")):
         return None
@@ -236,12 +262,15 @@ def docker_executions(prefix, docker):
         members, threads, retired = {begin["pid"]}, {begin["pid"]}, set()
         native_records = set()
         writes, exit_code, boundary = {1: [], 2: []}, None, None
+        pending_restarts = {}
         for event in observed[position:]:
             assert event["pid"] not in retired, "Native TID reused after exit; attribution declined"
             if event["pid"] not in members:
                 continue
             native_records.update(((event["pid"], event["start"]), (event["pid"], event["finish"])))
             body = event["body"]
+            if restart_transition(event, begin["pid"], pending_restarts):
+                continue
             if "cancelledEntry" in event:
                 continue
             current_exec = executable(event)
@@ -263,6 +292,7 @@ def docker_executions(prefix, docker):
                 continue
             exit_event = re.fullmatch(r"exit_group\((\d+)\)\s+= \?", body)
             if exit_event:
+                assert not pending_restarts, "Unresolved native write restart at group exit"
                 exit_code = int(exit_event[1])
                 boundary = event
                 break

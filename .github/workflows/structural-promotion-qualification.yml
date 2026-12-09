@@ -140,6 +140,8 @@ jobs:
         run: node scripts/structural-native-route-qualification.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/structural-consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/admission-evidence/native-route-receipt.json"
       - name: Measure isolated installed tokenizer time and memory
         run: node scripts/structural-installed-cost.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/structural-consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/admission-evidence/installed-cost.json"
+      - name: Qualify observer restart and existing trace controls
+        run: python3 scripts/docker-ps-trace-test.py -v
       - name: Real Docker scale and same-invocation foreground preservation
         id: docker_scale
         run: |
