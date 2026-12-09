@@ -1,0 +1,103 @@
+name: Docker architecture study — fixed operational views and actual recall
+on:
+  push:
+    branches: [integration/structural-promotion-20261208]
+    paths:
+      - 'scripts/structural-docker-format-v34-*-pilot.mjs'
+      - '.github/workflows/structural-docker-v34-qualification.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  architecture-study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Freeze and verify all 31 strict control observations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16330429575/zip" > "$RUNNER_TEMP/v33.zip"
+          printf '%s  %s\n' 8e0f6a9d428ec7145f24875731524aa66f1c150f7ac7ca8c5905413049e2526e "$RUNNER_TEMP/v33.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import pathlib,stat,sys,zipfile,json,hashlib
+          root=pathlib.Path(sys.argv[1]);out=root/"operational-archive";out.mkdir()
+          with zipfile.ZipFile(root/"v33.zip") as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              def copy(source,dest):
+                  info=z.getinfo(source)
+                  assert not info.is_dir() and not stat.S_ISLNK(info.external_attr>>16) and info.file_size<=262144
+                  data=z.read(info);dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data);return data
+              r=json.loads(copy("v33-receipt.json",out/"v33-receipt.json"))
+              assert r["cases"]==31 and r["exact"]==31 and r["archivedPassed"]==21 and r["v31DevelopmentPassed"]==2
+              for i,row in enumerate(r["rows"]):
+                  key=f"a{i:02}" if i<25 else f"h{i-25:02}"
+                  assert row["key"]==key
+                  base=f"v33-evidence/cases/{key}/";folder=out/"cases"/key
+                  raw=copy(base+"native.stdout",folder/"native.stdout")
+                  selected=copy(base+"selected.stdout",folder/"baseline.stdout")
+                  assert hashlib.sha256(raw).hexdigest()==row["rawHash"]
+                  assert hashlib.sha256(selected).hexdigest()==row["selectedHash"]
+                  if not row["admitted"]:assert raw==selected
+              assert len(list((out/"cases").iterdir()))==31
+          PY
+      - name: Compile, install and qualify existing storage and recall
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npm run typecheck
+          npm run structure
+          node --import tsx --test tests/raw*.test.ts tests/recall.test.ts tests/structural-bound-docker.test.ts tests/architecture-ledger.test.ts
+          npm run build
+          mkdir "$RUNNER_TEMP/pack" "$RUNNER_TEMP/consumer"
+          npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/pack" > "$RUNNER_TEMP/pack/pack.json"
+          archive=$(find "$RUNNER_TEMP/pack" -maxdepth 1 -type f -name '*.tgz')
+          test -n "$archive"
+          sha256sum "$archive"
+          npm install --prefix "$RUNNER_TEMP/consumer" --offline --ignore-scripts --no-fund --no-audit --package-lock=false "$archive"
+      - name: Complete fixed design comparison and new six-case holdout
+        run: |
+          set -euo pipefail
+          node scripts/structural-docker-format-v34-operational-study-pilot.mjs "$RUNNER_TEMP/operational-archive" "$RUNNER_TEMP/consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/operational-study"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: docker-operational-architecture-evidence
+          path: |
+            ${{ runner.temp }}/operational-study/
+            ${{ runner.temp }}/operational-archive/
+            ${{ runner.temp }}/pack/pack.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Report integrity and enforce unchanged floor without promotion
+        run: |
+          node --input-type=module - "$RUNNER_TEMP/operational-study/receipt.json" <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync} from "node:fs";
+          const r=JSON.parse(readFileSync(process.argv[2],"utf8"));
+          assert.equal(r.finished,true);assert.equal(r.strictHold,true);
+          assert.equal(r.changedNativeRoute,false);assert.equal(r.modelUtilityProved,false);
+          assert.equal(r.rows.length,37);assert.equal(r.cohorts.archived.count,31);assert.equal(r.cohorts.fresh.count,6);
+          assert.equal(r.cohorts.archived.arms.strict.initialFloorPassed,23);
+          assert.equal(Object.keys(r.controls).length,7);assert.ok(Object.values(r.controls).every(Boolean));
+          for(const x of r.rows){
+            assert.ok(x.allVisibleFactsExact&&x.allRawReadbacks&&x.strictExact&&x.tasks.length===11);
+            for(const k of ["no-id","operations","roster"]){
+              assert.equal(x.arms[k].sampleTokens.length,3);
+              if(x.arms[k].pass)assert.ok(x.arms[k].sampleTokens.every(n=>n*10<=x.nativeTokens*3));
+            }
+            if(!x.arms.hybrid.pass)console.error("HYPOTHETICAL POLICY REFUSED",x.cohort,x.name,x.nativeTokens,x.arms.roster.worstTokens);
+          }
+          console.log(JSON.stringify(r.cohorts));
+          // Neither a successful partial policy nor an all-case strict
+          // research pass changes the production semantic contract.
+          assert.equal(r.cohorts.archived.arms.hybrid.initialFloorPassed,31,"even hypothetical recovery-backed policy misses archived floor");
+          assert.equal(r.cohorts.fresh.arms.hybrid.initialFloorPassed,6,"even hypothetical recovery-backed policy misses fresh floor");
+          JS

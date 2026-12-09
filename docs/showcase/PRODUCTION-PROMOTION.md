@@ -1011,3 +1011,77 @@ including the eight misses, and charge full instructions and framing.
 No new native activation, installed recovery registration, provider
 calls, contract relaxation, or release. These are development results,
 not a fresh holdout.
+
+### V33 disposition and architectural reset
+
+V33 run 48396457542, artifact 16330429575, ZIP SHA-256
+8e0f6a9d428ec7145f24875731524aa66f1c150f7ac7ca8c5905413049e2526e.
+All 31 full-field pattern proposals were exact; the six controls passed,
+but coverage stayed 23/31 (21/25 archived and 2/6 V31 development).
+The 48-service proposal reached 603/1848 tokens (67.37%, 49 tokens
+over budget); the 64 mixed case reached 707/2514 (71.88%). No new
+admission. All eight refusals selected byte-exact native output.
+The downloaded V33 archive digest was verified independently. Stop
+the incremental full-field syntax campaign; freeze those controls.
+
+### Operational architecture study — separate candidate contract
+
+The owner requested a substantive design cycle, not repeated micro
+increments. This study compares one simple column vocabulary with
+three predetermined information levels, against the exact strict
+controls. It is not a relaxation of strict admission.
+
+- **No-ID**: all six exact named Docker fields other than the literal
+  container ID remain visible, associated in original order.
+- **Operations**: every exact, unambiguous container name, operational
+  state (including health/pause/exit code), exact image and ports.
+  Creation/elapsed times, exact command and ID are recovered.
+- **Roster**: every exact name and operational state (including
+  health/pause/exit code). All other fields remain recoverable.
+- Existing strict candidate: retain all 23 archived admissions and
+  all native fallbacks; run the frozen typed and V33 controls on the
+  fresh cohort, not new strict grammar searches.
+
+The three partial levels explicitly label themselves partial and use
+only constants, literal lists, exact cycles, counted runs, inclusive
+name ranges, exact name products and sparse port entries. Original
+row order identifies the native line (header is line 1). Aliased or
+ambiguous names refuse; no fake IDs. A distinct independent reader
+checks the visible facts for every row. The view does not independently
+reconstruct omitted fields.
+
+Use the existing installed `hugr-lean recall ID` and
+`--lines N` commands and the existing private raw store. No new
+storage engine, index, hook, tool schema, harness integration, provider
+call or native activation. Before considering substitution, save the
+original, verify readback in a separate installed CLI process, and
+charge the actual full random 128-bit locator and recovery instruction.
+Measure three independent saved records per workload; each must meet
+the 70% initial-output floor, not the best of three. This research
+uses isolated HOME directories; the legacy raw store does not claim
+cryptographic tamper evidence for valid record rewriting.
+
+Measure eleven fixed tasks per report: state counts, all names,
+operational state, image, ports, ID, command, created value, exact
+status, all seven row fields, and original report. Use actual recalled
+row/full bytes when necessary, compare exact oracle answers, and
+account for question, display, shell call, response, final answer and
+framing. Report initial-output cost separately from complete serialized
+task cost. No model-utility claim. Do not select a view using the task:
+the hypothetical hybrid policy prefers already qualified strict
+views, then the richest partial tier whose three actual locators all
+meet the same floor, otherwise returns native. It remains hypothetical
+and requires explicit separate semantic-contract approval.
+
+Single Linux campaign: replay 31 immutable original reports and
+strict output hashes, then capture six predeclared new Docker
+workloads (1, 3, 9, 20, 40, 72 rows), including small/irregular,
+paused, failed, running, created and port-mapped examples. Freeze
+formats and capture plan before the run. Test actual packaged recall,
+missing records, wrong namespace, expiry, bad ranges, truncation,
+exact visible association and invalid association refusals.
+Report every workload and all task types separately by cohort.
+Upload evidence before enforcing 70% for the hypothetical policy.
+A passing partial policy would not clear the strict HOLD or approve
+production activation. No modification of runtime files or native
+process boundaries, no provider requests, merge or release.
