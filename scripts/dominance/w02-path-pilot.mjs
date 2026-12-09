@@ -64,7 +64,7 @@ const parent = p => p.slice(0,p.lastIndexOf("/")+1);
 const baseName = p => p.slice(p.lastIndexOf("/")+1);
 const modePattern = /^[0-7]{6} (?:blob|tree|commit)$/u;
 const oidPattern = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/u;
-const mixedVariant = variant => variant === "P3" || variant === "P4";
+const mixedVariant = variant => variant === "P3" || variant === "P4" || variant === "P5";
 const dictVariant = variant => variant === "P2" || variant === "P4";
 function parse(kind, text, known, mixed=false) {
   const lines = rows(text); if (!lines) return null;
@@ -91,7 +91,7 @@ function parse(kind, text, known, mixed=false) {
 }
 const header = (kind, variant) => {
   if (mixedVariant(variant)) {
-    const fields=kind==="files"?"F=filename":kind==="tree"?"T=mode and type, F=object ID and filename":
+    const fields=kind==="files"?(variant==="P5"?"tab-prefixed filename":"F=filename"):kind==="tree"?(variant==="P5"?"T=mode and type, tab-prefixed object ID and filename":"T=mode and type, F=object ID and filename"):
       "F=filename, numbered rows=source matches"+(dictVariant(variant)?"; V=id:exact text, R=line:id reference":"");
     return "[Research: D=directory prefix, S=retained directory component count and suffix, "+fields+"; O=literal original row and reset. Original order.]";
   }
@@ -130,10 +130,11 @@ function encode(kind, variant, records) {
       if (!shared) lines.push("D "+d);
       dir=d; path=null;
     }
-    if (kind === "files") lines.push("F "+baseName(r.path));
+    const fileTag=variant==="P5"?"\t":"F ";
+    if (kind === "files") lines.push(fileTag+baseName(r.path));
     else if (kind === "tree") {
       if (r.mode!==mode) { lines.push("T "+r.mode); mode=r.mode; }
-      lines.push("F "+r.oid+"\t"+baseName(r.path));
+      lines.push(fileTag+r.oid+"\t"+baseName(r.path));
     } else {
       if (r.path!==path) { lines.push("F "+baseName(r.path)); path=r.path; }
       const ref = dict.get(r.body);
@@ -174,8 +175,8 @@ function decode(kind, variant, view) {
       if (dir && (!dir.endsWith("/") || !safePath(dir.slice(0,-1)))) throw Error("bad directory");
     } else if (line.startsWith("T ")) {
       mode=line.slice(2); if (kind!=="tree" || !modePattern.test(mode)) throw Error("bad mode");
-    } else if (line.startsWith("F ")) {
-      const tail=line.slice(2);
+    } else if (variant==="P5"?line.startsWith("\t"):line.startsWith("F ")) {
+      const tail=line.slice(variant==="P5"?1:2);
       if (kind==="tree") {
         const m=/^([0-9a-f]+)\t(.+)$/u.exec(tail);
         if (!m || !mode || !oidPattern.test(m[1])) throw Error("bad object");
@@ -233,6 +234,11 @@ function controls() {
   assert.ok(view4.includes("\nR 1:1\n"));
   const mixedTree="100644 blob "+"a".repeat(40)+"\tsrc/a/x\nunrecognized\n100644 blob "+"b".repeat(40)+"\tsrc/a/y\n";
   assert.equal(decode("tree","P3",encode("tree","P3",parse("tree",mixedTree,known,true))),mixedTree);
+  for (const [kind,original] of [["files",mixedFiles],["tree",mixedTree]]) {
+    const v5=encode(kind,"P5",parse(kind,original,known,true));
+    assert.equal(decode(kind,"P5",v5),original);
+    assert.throws(()=>decode(kind,"P5",v5.replace("\n\t","\nF ")));
+  }
 }
 const results=[]; let failures=0;
 try {
@@ -241,7 +247,7 @@ try {
   for (const [repo,id,expectedExit,expectedTokens,expectedHash] of baseline) {
     const cwd=join(resolve(sourcesArg),repo), operation=id.startsWith("grep")?"git grep":"git "+id;
     const kind=id==="ls-files"?"files":id==="ls-tree"?"tree":"grep";
-    const variants=kind==="grep"?["P1","P2","P3","P4"]:["P1","P3"];
+    const variants=kind==="grep"?["P1","P2","P3","P4"]:["P1","P3","P5"];
     try {
       const head=run(cwd,["rev-parse","HEAD"]);
       assert.equal(head.status,0); assert.equal(utf8(head.stdout).trim(),pins[repo]);
@@ -267,10 +273,13 @@ try {
         const reconstructed=Buffer.from(decode(kind,variant,view));
         assert.ok(reconstructed.equals(r.stdout),"independent inverse mismatch");
         const candidateTokens=tokens(view);
+        const field=kind==="grep"?"body":kind==="tree"?"oid":null;
+        const typedFields=field?records.filter(r=>typeof r[field]==="string").map(r=>r[field]):[];
+        const fieldDiagnostics=field?{field,standaloneTokens:typedFields.reduce((sum,v)=>sum+tokens(v),0),uniqueStandaloneTokens:[...new Set(typedFields)].reduce((sum,v)=>sum+tokens(v),0),occurrences:typedFields.length,unique:new Set(typedFields).size}:null;
         results.push({repo,id,operation,variant,nativeTokens:count,candidateTokens,
           effectiveTokens:Math.min(count,candidateTokens),state:candidateTokens<count?"REDUCED":"NOT_SMALLER",
           originalSha:expectedHash,viewSha:digest(view),reconstructedSha:digest(reconstructed),
-          recordCount:records.length,opaqueCount:records.filter(r=>Object.hasOwn(r,"opaque")).length});
+          fieldDiagnostics,recordCount:records.length,opaqueCount:records.filter(r=>Object.hasOwn(r,"opaque")).length});
       }
     } catch (e) {
       failures++;
@@ -301,9 +310,9 @@ try {
     "| Operation | Variant | Exclude Lean | Cases | Native tokens | Effective tokens | Reduction |",
     "| --- | --- | --- | ---: | ---: | ---: | ---: |",
     ...summary.map(s=>"| "+s.operation+" | "+s.variant+" | "+s.excludeSelf+" | "+s.cases+" | "+s.nativeTokens+" | "+s.effectiveTokens+" | "+(s.reductionPercent===null?"n/a":s.reductionPercent.toFixed(2)+"%")+" |"),
-    "", "Capture/reconstruction errors: "+failures+"; intended variants: 48."].join("\n")+"\n";
+    "", "Capture/reconstruction errors: "+failures+"; intended variants: 56."].join("\n")+"\n";
   writeFileSync(join(output,"w02-path-research.md"),md);
   if (process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY,md,{flag:"a"});
   console.log(md);
-  if(failures || results.length!==48) process.exitCode=1;
+  if(failures || results.length!==56) process.exitCode=1;
 } finally { encoder.free(); }
