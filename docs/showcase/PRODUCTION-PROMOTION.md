@@ -219,3 +219,19 @@ recovery commands still include the input file. Local-bound remains a
 separate temporary research contract; no runtime registration. No claim that
 70% is attained before measurement, or that local results satisfy portable
 promotion. Reusing the V9 reader as an import does not invoke its driver.
+
+### V10 result and V11 targeted status runs
+
+V10 exact-recovery and corruption tests passed for all 19 retained observations.
+Portable threshold remains 15/19; local-bound threshold improves to 17/19.
+Evidence artifact 16246777939, SHA-256
+fe22dee7dfd6e51c47bd4892276076ec07a03e4149940a866f8159a5ae2a1ec5.
+The two remaining local eight-row observations require three and five fewer
+tokens. All four small portable observations remain below 70%. V11 measures
+explicit adjacent status groups, count-by-status runs, shared time units and
+compact table labels, retaining every full ID and every field, full portable
+digest and explicit recovery command. All selected candidates must decode to
+the original native bytes; nonmatching workloads keep the previous valid
+representation. Separate local readback and corruption refusal remain mandatory.
+Local recovery does not replace portable promotion or establish installed
+runtime lifecycle support. No production activation or release change.
