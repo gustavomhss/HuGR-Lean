@@ -1,0 +1,45 @@
+name: dominance W04 exact IaC events
+on:
+  push:
+    branches:
+      - dominance/w04-iac-reports
+    paths:
+      - .github/workflows/dominance-w04-iac-events.yml
+      - scripts/dominance/w04-iac-event-*.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  event-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify unchanged product sources and install pinned measurement tokenizer
+        run: |
+          git diff --exit-code 624da70d48e601b9e602790db987ecf7e57284d3 HEAD -- src package.json package-lock.json
+          git diff --exit-code a34ad9a987c8427c78140515294fd497243f081a HEAD -- scripts/dominance/w04-iac-capture.py scripts/dominance/w04-iac-study.mjs
+          npm install --prefix "$RUNNER_TEMP/iac-event-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          node --check scripts/dominance/w04-iac-event-codec.mjs
+          node --check scripts/dominance/w04-iac-event-study.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w04-iac-a34ad9a987c8427c78140515294fd497243f081a
+          run-id: 48217228615
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/iac-source
+      - name: Replay six native event streams and check action identities
+        run: node scripts/dominance/w04-iac-event-study.mjs "$RUNNER_TEMP/iac-source" "$RUNNER_TEMP/iac-event-results" "$RUNNER_TEMP/iac-event-deps"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w04-iac-events-${{ github.sha }}
+          path: ${{ runner.temp }}/iac-event-results/
+          if-no-files-found: warn
