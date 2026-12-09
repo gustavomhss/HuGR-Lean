@@ -1234,3 +1234,33 @@ serialized task costs and freeze real-model utility inputs. Native
 worker/relay dispatch is intentionally unchanged until independent
 review and matched utility proof, including the recovery path and
 native process preservation. No provider calls or merge.
+
+### V35 fixed qualification campaign
+
+Freeze the implemented candidate and run one substantial qualification
+campaign rather than a grammar search. All 37 V34 observations are now
+retained controls. Verify their original hashes from the immutable
+artifact. Reproduce all prior typed full-field admissions and target
+at least the V34 hybrid coverage of 35/37, counting all three real
+independent preparation attempts (no best-of-N). Use the actual
+clean-installed package's internal typed composition and recovery CLI.
+Run a genuinely fresh six-case capture plan with an empty table,
+two small services, seven containers including paused and health
+states, seventeen jobs, forty-one irregular services, eighty mixed
+containers. The predeclared fresh coverage objective is 4/6;
+empty and tiny outputs are counted, not excluded. Regardless of
+coverage, every selected replacement must satisfy the exact 70%
+integer threshold and every refusal must return native bytes.
+
+Test full recall and native-line recall through the installed
+executable, independent visible association, incorrect namespace,
+invalid range, expiry and missing record. Mutation-probe the actual
+admission threshold and independent visible-field comparison and
+restore original sources. Compare full serialized deterministic task
+costs, including real recall requests/replies, across the same eleven
+tasks plus absence/abstention. Freeze matched utility questions and
+expected facts in the evidence without sending them to a provider.
+All tasks include actual selected output and original hashes;
+strict/partial/native choices are reported separately. No declaration
+of live model utility, native capture dispatch or promotion follows
+from this internal candidate qualification.

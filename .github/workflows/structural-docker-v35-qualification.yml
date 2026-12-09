@@ -1,0 +1,151 @@
+name: Docker typed hybrid — installed qualification and fresh holdout
+on:
+  push:
+    branches: [integration/structural-promotion-20261208]
+    paths:
+      - 'src/profiles/structural/docker-operational-*.ts'
+      - 'src/cli/structural-hybrid-docker.ts'
+      - 'tests/structural-hybrid-docker.test.ts'
+      - 'scripts/structural-docker-format-v35-*-pilot.mjs'
+      - '.github/workflows/structural-docker-v35-qualification.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  typed-hybrid:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify V34 original corpus and dispositions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16333288099/zip" > "$RUNNER_TEMP/v34.zip"
+          printf '%s  %s\n' 3856cb255958dd237653cffc0f7f0f44fccb14d09ff84c188fcb22dfe8bd5098 "$RUNNER_TEMP/v34.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import pathlib,stat,sys,zipfile,json,hashlib,re
+          root=pathlib.Path(sys.argv[1]);out=root/"hybrid-archive";out.mkdir()
+          with zipfile.ZipFile(root/"v34.zip") as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              def copy(source,dest):
+                  info=z.getinfo(source)
+                  assert not info.is_dir() and not stat.S_ISLNK(info.external_attr>>16) and info.file_size<=262144
+                  data=z.read(info);dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data);return data
+              r=json.loads(copy("operational-study/receipt.json",out/"v34-receipt.json"))
+              assert r["finished"] and len(r["rows"])==37
+              for i,row in enumerate(r["rows"]):
+                  key=row["key"]
+                  assert key==(f"a{i:02}" if i<25 else f"h{i-25:02}" if i<31 else f"f{i-31:02}")
+                  if row["cohort"]=="archived":base=f"operational-archive/cases/{key}/"
+                  else:
+                      assert row["name"] in {"single-db","three-live","nine-irregular","twenty-batch","forty-service-matrix","seventytwo-mixed"}
+                      base=f'operational-study/fresh/{row["name"]}/'
+                  raw=copy(base+"native.stdout",out/"cases"/key/"native.stdout")
+                  assert hashlib.sha256(raw).hexdigest()==row["rawHash"]
+              assert len(list((out/"cases").iterdir()))==37
+          PY
+      - name: Compile and test strict, operational, recovery and architecture contracts
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npm run typecheck
+          npm run structure
+          node --import tsx --test tests/structural-hybrid-docker.test.ts tests/structural-bound-docker.test.ts tests/raw*.test.ts tests/recall.test.ts tests/architecture-ledger.test.ts
+      - name: Mutation probes for exact floor and independent visible verification
+        run: |
+          set -euo pipefail
+          file=src/cli/structural-hybrid-docker.ts
+          cp "$file" "$RUNNER_TEMP/hybrid-original.ts"
+          trap 'cp "$RUNNER_TEMP/hybrid-original.ts" "$file"' EXIT
+          python3 - "$file" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1]);s=p.read_text()
+          assert s.count("BigInt(originalTokens)*3n")==1
+          p.write_text(s.replace("BigInt(originalTokens)*3n","BigInt(originalTokens)*4n"))
+          PY
+          if node --import tsx --test --test-name-pattern='exact 70 percent gate' tests/structural-hybrid-docker.test.ts > "$RUNNER_TEMP/hybrid-mutation.log" 2>&1; then
+            cat "$RUNNER_TEMP/hybrid-mutation.log"; echo 'floor mutation survived' >&2; exit 1
+          fi
+          grep -q 'not ok .*exact 70 percent gate' "$RUNNER_TEMP/hybrid-mutation.log"
+          grep -q 'AssertionError' "$RUNNER_TEMP/hybrid-mutation.log"
+          cat "$RUNNER_TEMP/hybrid-mutation.log"
+          cp "$RUNNER_TEMP/hybrid-original.ts" "$file"
+          cmp "$RUNNER_TEMP/hybrid-original.ts" "$file"
+          node --import tsx --test --test-name-pattern='exact 70 percent gate' tests/structural-hybrid-docker.test.ts
+          reader=src/profiles/structural/docker-operational-read.ts
+          cp "$reader" "$RUNNER_TEMP/reader-original.ts"
+          trap 'cp "$RUNNER_TEMP/hybrid-original.ts" "$file"; cp "$RUNNER_TEMP/reader-original.ts" "$reader"' EXIT
+          python3 - "$reader" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1]);s=p.read_text()
+          assert s.count("check(values[i]===expected);")==1
+          p.write_text(s.replace("check(values[i]===expected);","void expected;"))
+          PY
+          if node --import tsx --test --test-name-pattern='independent reader verifies exact' tests/structural-hybrid-docker.test.ts > "$RUNNER_TEMP/reader-mutation.log" 2>&1; then
+            cat "$RUNNER_TEMP/reader-mutation.log"; echo 'reader mutation survived' >&2; exit 1
+          fi
+          grep -q 'not ok .*independent reader verifies exact' "$RUNNER_TEMP/reader-mutation.log"
+          grep -q 'AssertionError' "$RUNNER_TEMP/reader-mutation.log"
+          cat "$RUNNER_TEMP/reader-mutation.log"
+          cp "$RUNNER_TEMP/reader-original.ts" "$reader"
+          cmp "$RUNNER_TEMP/reader-original.ts" "$reader"
+          node --import tsx --test --test-name-pattern='independent reader verifies exact' tests/structural-hybrid-docker.test.ts
+      - name: Build and clean-install package
+        run: |
+          set -euo pipefail
+          npm run build
+          mkdir "$RUNNER_TEMP/pack" "$RUNNER_TEMP/consumer"
+          npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/pack" > "$RUNNER_TEMP/pack/pack.json"
+          archive=$(find "$RUNNER_TEMP/pack" -maxdepth 1 -type f -name '*.tgz')
+          test -n "$archive"
+          sha256sum "$archive"
+          npm install --prefix "$RUNNER_TEMP/consumer" --offline --ignore-scripts --no-fund --no-audit --package-lock=false "$archive"
+      - name: Replay all 37 cases, fresh native holdout and installed recall
+        run: |
+          set -euo pipefail
+          node scripts/structural-docker-format-v35-hybrid-qualification-pilot.mjs "$RUNNER_TEMP/hybrid-archive" "$RUNNER_TEMP/consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/hybrid-study"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: docker-typed-hybrid-qualification
+          path: |
+            ${{ runner.temp }}/hybrid-study/
+            ${{ runner.temp }}/hybrid-archive/
+            ${{ runner.temp }}/pack/pack.json
+            ${{ runner.temp }}/hybrid-mutation.log
+            ${{ runner.temp }}/reader-mutation.log
+          if-no-files-found: error
+          retention-days: 90
+      - name: Enforce candidate preservation, per-substitution floor and coverage
+        run: |
+          node --input-type=module - "$RUNNER_TEMP/hybrid-study/receipt.json" <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync} from "node:fs";
+          const r=JSON.parse(readFileSync(process.argv[2],"utf8"));
+          assert.equal(r.finished,true);assert.equal(r.changedNativeRoute,false);
+          assert.equal(r.modelUtilityProved,false);assert.equal(r.providerCalls,0);
+          assert.equal(r.rows.length,43);assert.equal(r.cohorts.retained.count,37);assert.equal(r.cohorts.fresh.count,6);
+          assert.equal(Object.keys(r.controls).length,4);assert.ok(Object.values(r.controls).every(Boolean));
+          for(const x of r.rows){
+            assert.ok(x.exact&&x.samples.length===3);
+            for(const s of x.samples){
+              if(s.admitted)assert.ok(s.tokens*10<=x.nativeTokens*3);
+              else {assert.equal(s.selectedHash,x.rawHash);assert.equal(s.tokens,x.nativeTokens);}
+            }
+            if(x.previousStrictKind==="typed")assert.ok(x.samples.every(s=>s.kind==="strict"));
+            if(!x.allAttemptsPass)console.error("NATIVE OR VARIABLE COVERAGE",x.cohort,x.name,x.samples.map(s=>s.reason).join(","));
+          }
+          // These are explicit candidate coverage objectives, not a new universal
+          // floor or approval of semantic utility. Tiny native reports count.
+          assert.ok(r.cohorts.retained.allAttemptAdmissions>=35,"retained hybrid coverage regressed below V34");
+          assert.ok(r.cohorts.fresh.allAttemptAdmissions>=4,"new fixed-cohort coverage below 4/6 objective");
+          assert.equal(r.rows.find(x=>x.name==="empty").allAttemptsNative,true);
+          console.log("Candidate qualification only; no runtime activation or merge authority.");
+          JS
