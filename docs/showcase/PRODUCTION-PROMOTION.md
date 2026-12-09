@@ -596,3 +596,30 @@ admission may regress. The 70% floor remains exact, all 25 cases are
 retained, and failures preserve native output. No semantic projection,
 hidden identifiers, unapproved contract change, provider calls, native
 activation, portable promotion or merge.
+
+### V24 result and V25 scoped-field experiment
+
+V24 independently reconstructed all 25 retained reports and preserved 21
+admissions (19 original and 2 V20 development). Run 48239280202,
+artifact 16252683720, ZIP SHA-256
+d9da2d600dd404d90724cc9c1afa4d4224e6c81f0f59ce248c9d3ae8b94cb059.
+The four remaining deficits are 27, 90, 117 and 148 tokens for short
+running 8, irregular running 8, mixed jobs 16 and irregular services 24.
+The best mixed 64 proposal is 721/2485 tokens (70.98591549295774%).
+
+V25 exploits field domains, not just repeated literals: elapsed seconds
+are represented only for non-Created rows; exit codes only for Exited
+rows; mapped ports only at explicit 1-based row positions, with all
+other ports explicitly empty. A command may derive from the exit code
+only with an exact visible command template and verified match for
+every applicable row. The full literal IDs, every actual field value,
+native row order, exact inverse and keyed readback remain mandatory.
+The pinned token counter includes all applicable conventions and the
+recovery instruction. The old V24 winners remain immutable controls;
+the evidence is flattened to stable case directories, removing the
+nested archive layout. No changed denominator, ID aliases, projected
+or hidden data, provider calls, native activation or portable promotion.
+The 25 observations remain a development corpus. If materially short
+reports still miss the floor, distinguish the strict visible-field
+contract from a separately proposed recovery-backed projection; do
+not silently reinterpret or approve that alternative.

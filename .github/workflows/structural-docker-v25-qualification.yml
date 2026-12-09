@@ -1,0 +1,92 @@
+name: Docker bound recovery — state-scoped columns and port subsets
+on:
+  push:
+    branches: [integration/structural-promotion-20261208]
+    paths:
+      - 'scripts/structural-docker-format-v25-pilot.mjs'
+      - 'scripts/structural-docker-format-v25-encoder-pilot.mjs'
+      - 'scripts/structural-docker-format-v25-reader-pilot.mjs'
+      - '.github/workflows/structural-docker-v25-qualification.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  scoped:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify immutable V24 evidence and flatten the 25 cases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16252683720/zip" > "$RUNNER_TEMP/v24.zip"
+          printf '%s  %s\n' d9da2d600dd404d90724cc9c1afa4d4224e6c81f0f59ce248c9d3ae8b94cb059 "$RUNNER_TEMP/v24.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import pathlib,re,stat,sys,zipfile,json
+          root=pathlib.Path(sys.argv[1]);out=root/"v25-evidence";out.mkdir()
+          with zipfile.ZipFile(root/"v24.zip") as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              def copy(source,dest):
+                  info=z.getinfo(source)
+                  assert not info.is_dir() and not stat.S_ISLNK(info.external_attr>>16) and info.file_size<=131072
+                  dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(z.read(info))
+              copy("v24-receipt.json",out/"v24-receipt.json")
+              r=json.loads((out/"v24-receipt.json").read_text())
+              assert len(r["rows"])==25 and r["retainedPassed"]==19 and r["v20DevelopmentPassed"]==2
+              prefix="v24-evidence/v23-evidence/v22-evidence/"
+              copy(prefix+"v20-evidence/receipt.json",out/"v20-receipt.json")
+              for i,row in enumerate(r["rows"]):
+                  folder=out/"cases"/f"{i:02}"
+                  kind=row["candidates"][0]["kind"];assert re.fullmatch(r"[a-z0-9-]+",kind)
+                  if row["cohort"]=="retained":
+                      assert row["label"] in {"earlier","failure1","failure2","qualified"}
+                      name=row["name"];assert re.fullmatch(r"docker-real-[a-z0-9-]+\.native\.stdout",name)
+                      base=prefix+f'v19-evidence/v19-input/{row["label"]}/'
+                      stem=name.removesuffix(".native.stdout")
+                  else:
+                      assert row["cohort"]=="v20-development"
+                      assert row["name"] in {"short-running-8","irregular-running-8","mixed-jobs-16","short-replicas-32","mixed-replicas-64","irregular-services-24"}
+                      base=prefix+f'v20-evidence/{row["name"]}/';stem="report";name="native.stdout"
+                      copy(base+"native.tsv",folder/"native.tsv")
+                  copy(base+name,folder/"native.stdout")
+                  copy(base+f"{stem}.v24-{kind}.txt",folder/"baseline.txt")
+              assert len(list((out/"cases").iterdir()))==25
+          PY
+      - name: Measure state-conditioned vectors and exact recovery
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npm run build
+          node scripts/structural-docker-format-v25-pilot.mjs "$RUNNER_TEMP/v25-evidence" "$RUNNER_TEMP/v25-receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: docker-scoped-column-evidence
+          path: |
+            ${{ runner.temp }}/v25-receipt.json
+            ${{ runner.temp }}/v25-evidence/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Enforce unchanged per-workload 70 percent floor
+        run: |
+          node --input-type=module - "$RUNNER_TEMP/v25-receipt.json" <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync} from "node:fs";
+          const r=JSON.parse(readFileSync(process.argv[2],"utf8"));
+          assert.equal(r.rows.length,25);assert.equal(r.floorPct,70);
+          assert.equal(r.retainedPassed,19);assert.equal(r.exactCandidates,25);
+          assert.ok(Object.values(r.tests).every(Boolean));
+          for(const row of r.rows){
+            assert.equal(row.selectedExact,true);assert.ok(row.bestTokens<=row.previousBestTokens);
+            if(!row.pass)console.error("REFUSED",row.cohort,row.name,row.bestTokens,row.budget,row.remainingGap);
+            else assert.ok(row.boundReadback&&row.selectedTokens*10<=row.nativeTokens*3);
+          }
+          assert.equal(r.allLocalPass,true,"all 25 observations must independently meet the floor");
+          JS
