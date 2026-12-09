@@ -188,3 +188,18 @@ local mode remains an isolated temporary digest-bound experiment.
 Both retain the previous best valid candidate. Receipts record exact integer
 token budgets and residual gaps, as well as component costs for diagnosis,
 not additive or theoretical lower bounds. No runtime or release changes.
+
+### V8 receipt and V9 ordered runs
+
+V8 passed exact recovery and non-regression in all 19 retained observations.
+Portable threshold: 14/19; local-bound threshold: 15/19. Artifact 16245608042,
+SHA-256 05780719e4bc65882ffe62bafc2a1b5eb0024a37f742de35cd934af9fd0cf78f.
+The remaining mixed sixteen-row portable observation needs six fewer tokens;
+four eight-row observations need 32–39 portable or 3–9 local tokens.
+V9 compares ordered consecutive-value runs against selector ranges, plus
+compact shared-field and status-group framing. It retains full literal IDs,
+complete field associations, independent exact inverse, full portable SHA-256
+and recovery instruction. It may keep V8 if V9 does not improve a case.
+The full digest is expensive on tiny outputs; component counts are measured
+diagnostics, not proof that a particular target is impossible. Local-bound
+results cannot substitute for portable admission. No production activation.

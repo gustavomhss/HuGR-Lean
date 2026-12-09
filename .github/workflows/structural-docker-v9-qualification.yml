@@ -1,0 +1,72 @@
+name: Docker format v9 — ordered value runs and shared fields
+on:
+  push:
+    branches: [integration/structural-promotion-20261208]
+    paths:
+      - 'scripts/structural-docker-format-v9-pilot.mjs'
+      - '.github/workflows/structural-docker-v9-qualification.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify exact V8 corpus and baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16245608042/zip" > "$RUNNER_TEMP/v8.zip"
+          printf '%s  %s\n' 05780719e4bc65882ffe62bafc2a1b5eb0024a37f742de35cd934af9fd0cf78f "$RUNNER_TEMP/v8.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP/v8.zip" "$RUNNER_TEMP/v9-input" <<'PY'
+          import pathlib,re,stat,sys,zipfile
+          src,out=map(pathlib.Path,sys.argv[1:])
+          out.mkdir()
+          with zipfile.ZipFile(src) as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              count=0
+              for info in z.infolist():
+                  m=re.fullmatch(r"v8-input/(earlier|failure1|failure2|qualified)/(docker-real-[a-z0-9-]+\.(?:native\.stdout|v4-portable\.txt|v8-(?:portable|bound)\.txt))",info.filename)
+                  if not m: continue
+                  assert not info.is_dir() and not stat.S_ISLNK(info.external_attr >> 16) and info.file_size<=131072
+                  d=out/m[1];d.mkdir(exist_ok=True);(d/m[2]).write_bytes(z.read(info));count+=1
+              assert count==76
+          PY
+      - name: Measure complete documents and independent exact recovery
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npm run build
+          node scripts/structural-docker-format-v9-pilot.mjs "$RUNNER_TEMP/v9-input" "$RUNNER_TEMP/v9-receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: docker-v9-evidence
+          path: |
+            ${{ runner.temp }}/v9-receipt.json
+            ${{ runner.temp }}/v9-input/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Enforce unchanged portable 70 percent floor
+        run: |
+          node --input-type=module - "$RUNNER_TEMP/v9-receipt.json" <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync} from "node:fs";
+          const r=JSON.parse(readFileSync(process.argv[2],"utf8"));
+          assert.equal(r.rows.length,19);assert.equal(r.floorPct,70);
+          for(const row of r.rows){
+            assert.equal(row.exactInverse,true);assert.equal(row.boundReadback,true);assert.equal(row.negativeControls,true);
+            assert.ok(row.portableTokens<=row.previousPortable&&row.boundTokens<=row.previousBound);
+            if(!row.portablePass)console.error("PORTABLE REFUSED",row.label,row.name,row.portablePct);
+            if(!row.boundPass)console.error("BOUND LOCAL REFUSED",row.label,row.name,row.boundPct);
+          }
+          assert.equal(r.allPortablePass,true,"portable promotion floor remains unmet");
+          JS
