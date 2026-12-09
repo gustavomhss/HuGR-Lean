@@ -139,3 +139,20 @@ registered in the production CLI. No IDs or operational fields may disappear.
 This temporary research receipt is not a persistent index or qualified
 lifecycle implementation. Do not substitute local results for portable
 promotion or merge before explicit contract review and full qualification.
+
+### V5 receipt and V6 shared-column experiment
+
+V5 recovered all 19 observations, including separate local-bound readback
+and corruption refusals. The portable gate failed at 13/19; local-bound
+passed 15/19. Artifact 16244640531, SHA-256
+025f08d3395bca6bf8e86840c8e5a3b181ca8078c12faff1e18750aeaa7c9c94.
+All four eight-row observations remain below 70% in both contracts.
+V6 tests explicit status-to-ID groups, one common-field block and names
+in ID order, plus compact multi-selector columns. Every candidate must
+reconstruct every original byte through the independent decoder. It
+retains the better valid V5 document where the new representations do not
+improve token cost. Both full SHA-256 encodings and all original IDs are
+counted for portable documents; bound-local results remain separate.
+No runtime change, external model requests or promotion authorization.
+Future research-only V-numbered files are excluded from the full native
+baseline trigger; the baseline workflow change itself still triggers it.
