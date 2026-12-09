@@ -1352,3 +1352,48 @@ before any live dispatch. A separate live response parser must
 reject duplicate JSON keys, malformed tool calls, unknown usage
 and fallback routes; it must charge all provider rounds and
 retain failures. No new native route, production changes or merge.
+
+### V37 result and gated matched executor
+
+Run 48406651962 passed, artifact 16336093326, ZIP SHA-256
+e1cdd2e938156dd4c6f710e524b0ec22001ca298c428c808cd1ea587bfc5cfee.
+Exact plan SHA-256:
+24be6bc305dce23ae2c6831c185bcf70514a1b8a96b42e837c1e8d443bb96317.
+Both deterministic preparation runs agreed. Sixteen slots, eight
+pairs, five actual installed CLI recovery rounds, nine refusal/
+recovery controls. Zero external requests; provider usage and model
+utility remain unproved. The downloaded archive digest was verified.
+
+On 9 December 2026 the public OpenRouter model endpoint catalog
+listed the proposed Nemotron 3 Ultra free alias and dated free
+endpoint under provider Nvidia/tag nvidia, zero prompt/completion
+price, tools, tool_choice, reasoning, temperature and max_tokens,
+with auto/none tool choice. This is catalog evidence only, not proof
+of account capacity or successful inference. Live preflight must
+recheck before credential access. The frozen V37 request payloads
+remain byte-identical; the executor accepts only the exact free
+alias or its explicitly dated free model response, under Nvidia.
+
+The separate Python runner validates the frozen plan/request/raw
+hashes, alternating matched arms, response identity and usage,
+strict JSON (duplicate keys refused), exact typed answers, one
+bounded recovery round, and the actual installed recovery result.
+No arbitrary command execution is exposed to the model; restoration
+is only of the archived controlled records under private temporary
+HOME directories. Continuations contain the actual tool result
+and charge the entire repeated provider request. Stop on protocol
+or route failure; semantic failures are recorded, not retried.
+Per-pair and aggregate actual provider usage are separate from the
+70% local observation floor. The fixture counters are deliberately
+synthetic and never exposed as provider usage.
+
+The only new CI workflow runs fixture mode and confirms that live
+mode without admission fails before dispatch. There is no automatic
+live workflow. A separate manual admission must reference distinct
+verified owner and independent reviewer evidence for this exact
+plan, source, artifact digest, route and maximum 24 attempts.
+The owner/operator must verify those references; a file cannot
+authenticate the reviewer. The PR had no submitted independent
+review at this checkpoint. Do not manufacture one or interpret an
+offline green run as approval. No credentials used, provider
+inference, native switch or merge is authorized by this commit.
