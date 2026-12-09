@@ -44,3 +44,35 @@ tokens in the output counts. Target 70–90%, floor 40%. This is a new developme
 study, not independent validation of the enhanced representation. If it improves
 the results, freeze the chosen arm before a third distinct runner cohort and
 resource-bound/model-utility/native route qualification.
+
+
+## L1/L2 result and disposition
+
+[Run 48209375267](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48209375267)
+passed at `8bd36da7e3f37aff517ed24389a6f75da0ba5e97`: all 54 arm/observation
+pairs, zero errors. The original selected arms were hash-bound; full inner
+view expansion and original-byte recovery passed. ZIP artifact
+[16238323753](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48209375267/artifacts/16238323753),
+independently checked SHA-256
+`852d0ad54b011178a7366253e577334f9ce4d24983b946502ae3d08efba5d6c3`.
+
+| Dataset / family | Prior | L1 | L2 |
+| --- | ---: | ---: | ---: |
+| Initial Jest | 63.18% | 64.92% | 65.14% |
+| Initial Vitest | 52.09% | 55.47% | 56.37% |
+| Initial Playwright | 70.26% | 70.26% | 70.34% |
+| Prior holdout Jest | 53.62% | 60.86% | 64.14% |
+| Prior holdout Vitest | 43.70% | 54.47% | 58.28% |
+| Prior holdout Playwright | 62.82% | 62.82% | 65.11% |
+| Prior holdout retry Jest | 33.74% | 38.27% | 53.68% |
+| Prior holdout retry Vitest | 26.89% | 34.09% | 46.39% |
+| Prior holdout retry Playwright | 44.21% | 44.21% | 56.02% |
+
+All retry stdout cases now exceed the minimum; Jest combined-stream retry
+reduction is 42.38%. The previous holdout aggregate L2 is 63.65% eligible,
+62.92% combined; initial aggregate 67.07% eligible. This is a development
+replay, not generalization evidence. Product-owner direction: substantial
+further improvement required. Do not accept the current values as final,
+do not relax the 40% floor or 70–90% target. Direct structural/columnar
+representation is the next experiment, avoiding a third dictionary layer.
+No production registration.
