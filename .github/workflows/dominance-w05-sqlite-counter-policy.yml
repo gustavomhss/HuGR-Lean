@@ -1,0 +1,63 @@
+name: dominance W05 SQLite bytecode counter policy
+on:
+  push:
+    branches:
+      - dominance/w05-sql-result-rows
+    paths:
+      - .github/workflows/dominance-w05-sqlite-counter-policy.yml
+      - scripts/dominance/w05-sqlite-counter-policy.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify frozen source and prepare measurement-only tokenizer
+        run: |
+          git diff --exit-code 719c483436f28968cde81c31f4ba74e88a749f32 HEAD -- src package.json package-lock.json tests scripts/dominance/w05-sqlite-bytecode-profile-* scripts/dominance/w05-sqlite-bytecode-candidate-*
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/counter-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          node --check scripts/dominance/w05-sqlite-counter-policy.mjs
+          npm run build
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-plans-619bbc4f38babde9aca682406ec35d147cf5a81e
+          run-id: 48236642193
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/counter-first
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-plans-holdout-d2fd29ac190a5c6f8a69ed4b24df050407b47904
+          run-id: 48239352576
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/counter-second
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-b3-holdout-2dadc23b956806e680ccd5d77f61b96213e91d4c
+          run-id: 48240382256
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/counter-third
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-bytecode-profile-719c483436f28968cde81c31f4ba74e88a749f32
+          run-id: 48333449491
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/counter-profile
+      - name: Score independent selection policies with real token measurements
+        run: node scripts/dominance/w05-sqlite-counter-policy.mjs "$RUNNER_TEMP/counter-first" "$RUNNER_TEMP/counter-second" "$RUNNER_TEMP/counter-third" "$RUNNER_TEMP/counter-profile" "$RUNNER_TEMP/counter-results" "$RUNNER_TEMP/counter-deps"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sqlite-counter-policy-${{ github.sha }}
+          path: ${{ runner.temp }}/counter-results/
+          if-no-files-found: warn
