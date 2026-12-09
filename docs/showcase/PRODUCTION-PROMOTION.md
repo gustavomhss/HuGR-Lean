@@ -285,3 +285,21 @@ the exact original report. Portable SHA-256 remains full; local-bound is
 separate and unqualified for production lifecycle. Both count the recovery
 instruction, retain the previous best document, and preserve all failed
 cases. A portable miss is not erased by local success. No runtime changes.
+
+### V14 retained evidence and V15 bounded framing test
+
+V14 exact inverse, local readback and negative controls passed for all 19
+retained observations. Portable remains 15/19; bound-local 18/19.
+Artifact 16249285971, verified SHA-256
+9add3772489ee455cdf19c360c1ca29f654c5f7ad4993e959f709901cf8662e1.
+The last local report is 436 native tokens, 131 compact, budget 130
+(69.95412844036697%); no rounding is allowed. Portable misses remain
+24–31 tokens. V15 tests only bounded readable rewrites of the actual
+winning V14 documents: equivalent shell redirection, singular name/ID
+labels and joining the status unit header to the first group. The
+independent exact reconstruction and corruption refusals remain mandatory;
+no data or full digest is removed. This is a final narrow framing test,
+not a production codec design. A local floor pass will not establish
+portable admission, runtime lifecycle support or model semantic parity.
+Any remaining portable deficit requires a materially different approved
+contract or further meaningful encoding gains, not endless relabeling.
