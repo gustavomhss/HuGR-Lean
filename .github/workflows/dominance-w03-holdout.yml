@@ -1,0 +1,58 @@
+name: dominance W03 independent runner holdout
+on:
+  push:
+    branches:
+      - dominance/w03-test-reports
+    paths:
+      - .github/workflows/dominance-w03-holdout.yml
+      - scripts/dominance/w03-independent-holdout.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  holdout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify frozen representations and product tree
+        run: |
+          git diff --exit-code 624da70d48e601b9e602790db987ecf7e57284d3 HEAD -- src package.json package-lock.json
+          git diff --exit-code e4606525af6050140a20d67eed86a183f53230e4 HEAD -- scripts/dominance/w03-test-report-pilot.mjs
+          git diff --exit-code 93e68760adb68a410aecdeb9d6e4c4654c7b0860 HEAD -- scripts/dominance/w03-schema-codec.mjs scripts/dominance/w03-schema-study.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/dominance-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          node --check scripts/dominance/w03-independent-holdout.mjs
+      - name: Retrieve the exact prior runner resolution
+        uses: actions/download-artifact@v4
+        with:
+          name: dominance-w03-fresh-e4606525af6050140a20d67eed86a183f53230e4
+          run-id: 48206935624
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/w03-prior
+      - name: Install pinned benchmark runners with unchanged lock
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: |
+          mkdir -p "$RUNNER_TEMP/w03-holdout-runners" "$RUNNER_TEMP/w03-holdout"
+          printf '%s  %s\n' '5900a3193cfd2125915079ebcef57b1faf7ac020a8bb2160b3212e1471846fa3' "$RUNNER_TEMP/w03-prior/runner-lock.json" | sha256sum --check
+          cp "$RUNNER_TEMP/w03-prior/runner-lock.json" "$RUNNER_TEMP/w03-holdout-runners/package-lock.json"
+          printf '%s\n' '{"dependencies":{"@playwright/test":"1.56.1","jest":"30.2.0","vitest":"3.2.4"}}' > "$RUNNER_TEMP/w03-holdout-runners/package.json"
+          npm ci --prefix "$RUNNER_TEMP/w03-holdout-runners" --ignore-scripts --no-audit --no-fund
+          cmp "$RUNNER_TEMP/w03-prior/runner-lock.json" "$RUNNER_TEMP/w03-holdout-runners/package-lock.json"
+          cp "$RUNNER_TEMP/w03-holdout-runners/package-lock.json" "$RUNNER_TEMP/w03-holdout/runner-lock.json"
+      - name: Capture and score the 15 independent reporter invocations
+        run: node --import tsx scripts/dominance/w03-independent-holdout.mjs "$RUNNER_TEMP/w03-holdout" "$RUNNER_TEMP/dominance-deps" "$RUNNER_TEMP/w03-holdout-runners"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w03-holdout-${{ github.sha }}
+          path: ${{ runner.temp }}/w03-holdout/
+          if-no-files-found: warn
