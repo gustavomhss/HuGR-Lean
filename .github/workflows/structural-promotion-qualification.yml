@@ -2,6 +2,11 @@ name: Structural promotion — delivery baseline qualification
 on:
   push:
     branches: [integration/structural-promotion-20261208]
+    paths-ignore:
+      - 'scripts/structural-model-plan.py'
+      - 'scripts/structural-tokenizer-alternatives.mjs'
+      - '.github/workflows/structural-matched-preparation.yml'
+      - 'docs/showcase/PRODUCTION-PROMOTION.md'
 permissions:
   contents: read
   actions: read

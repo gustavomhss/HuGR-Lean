@@ -29,3 +29,46 @@ Subsequent production changes must:
 | GH Actions #217/#233, Docker #189, Turbo #190, HTTP #191, Kubernetes #195 | Integrated release routes | Keep intact; measure exact version and route in #236. |
 
 This is a starting reconciliation register, not proof of full branch inventory parity. Audit every approved campaign against the current product tree before closeout. Keep failed/unsupported cases and research status explicit. No external model calls are performed by this initial qualification lane.
+
+## Real scale evidence and model-utility freeze (2026-12-08)
+
+[Exact candidate CI](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48196379409)
+passed at `482b1545f723899ea9d5e27770c13e24f74cc955`. The [retained archive](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48196379409/artifacts/16233613396)
+has ZIP SHA-256 `bcdf35fad2d13e73fe11a7257ccd123bb013cc915e8fa8a2ccf3273da64e6c14`.
+All figures below are local output o200k_base tokens with the complete self-contained
+recovery document, not actual provider usage or a general cost claim.
+
+| Actual controlled workload | Native → visible tokens | Reduction |
+| --- | ---: | ---: |
+| Docker 16 mixed | 907 → 425 | 53.14% |
+| Docker 32 replicas | 1,600 → 459 | 71.31% |
+| Docker 64 replicas | 3,180 → 803 | 74.75% |
+| Docker 8 running | 437 → 254 | 41.88% |
+| Docker 64 mixed | 3,204 → 921 | 71.25% |
+| Turbo 2.9.6 default, 32 packages, exact native replay | 8,920 → 1,096 | 87.71% |
+| Turbo explicit grouped/task-prefix variant, native replay | 15,887 → 15,887 | 0% |
+
+Docker uses same-invocation independent PTY observation with one native producer
+execution and exact recovery. Pipe and compound controls preserve all bytes. Turbo
+default also compacted on the separate real managed-shell invocation (1,081
+visible tokens, recovered source 8,911 tokens); do not attribute independent
+replay percentages to that invocation. Explicit grouped/task-prefix remains
+native in both replay and live lanes. No research-only percentage is promoted as
+a shipped result. The one-shot local worker and tested control protocol remain
+subject to final release qualification.
+
+The offline matched plan freezes all five admitted actual Docker observations and
+the exact real default Turbo replay, twelve requests total. Same question in
+both arms; independent native-byte truth, strict complete JSON grading, row/ID
+associations, cross-row counts, exact task warning/cache/artifact attribution and
+absent-record abstention. No tools or recovery calls, no provider fallback, no
+retry. Any subsequent external campaign must bind the exact plan digest and
+separately approved provider/model route and request limit. The preparation CI
+has no provider credential or request dispatch; simulated grader checks are
+not model evidence.
+
+The WASM-lite assets remain candidate-only. The offline dependency comparison
+checks pinned npm identity, package notices, source gitHead when present and exact
+token IDs for the pure-JS alternative on the frozen requests. Package license
+metadata is not proof of all redistribution obligations. No production packaging
+decision or new release follows from the experiment.
