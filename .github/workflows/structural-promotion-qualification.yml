@@ -104,6 +104,10 @@ jobs:
           set -euo pipefail
           node --import tsx --test tests/architecture-ledger.test.ts
           node scripts/structural-runtime-candidate.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/tokenizer" dist "$RUNNER_TEMP/admission-evidence/compiled-receipt.json"
+      - name: Qualify complete self-contained display and recovery
+        run: node scripts/structural-document-qualification.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/tokenizer" dist "$RUNNER_TEMP/admission-evidence/document-receipt.json"
+      - name: Measure exact local tokenizer feasibility
+        run: node scripts/structural-tokenizer-feasibility.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/tokenizer" "$RUNNER_TEMP/admission-evidence/tokenizer-receipt.json"
       - name: Check independently installed candidate archive
         run: |
           set -euo pipefail
@@ -115,6 +119,8 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/structural-consumer" --offline --ignore-scripts --no-fund --no-audit --package-lock=false "$archive"
           node scripts/structural-runtime-candidate.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/tokenizer" "$RUNNER_TEMP/structural-consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/admission-evidence/installed-receipt.json"
           cmp "$RUNNER_TEMP/admission-evidence/compiled-receipt.json" "$RUNNER_TEMP/admission-evidence/installed-receipt.json"
+          node scripts/structural-document-qualification.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/tokenizer" "$RUNNER_TEMP/structural-consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/admission-evidence/installed-document-receipt.json"
+          cmp "$RUNNER_TEMP/admission-evidence/document-receipt.json" "$RUNNER_TEMP/admission-evidence/installed-document-receipt.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: fixed-policy-receipt
