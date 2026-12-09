@@ -49,3 +49,18 @@ no tune-and-retest on this cohort as an unseen holdout. Even a numerical pass
 does not establish native capture authority, model utility or published coverage.
 Jest's nonempty stderr remains a separate route blocker. Research schema codec
 needs resource-bound review before product use. No merge/release authorized.
+
+
+## Production seam review (not a candidate change)
+
+The S2 research decoder currently checks individual expanded strings and final
+source size, but its arrays and object fragments can accumulate intermediate
+expanded strings before the enclosing size check. The parser's node limit and
+input byte limit are not a complete cumulative expansion budget. Keep it
+unregistered. Before promotion, introduce a shared per-document work/expansion
+budget checked before allocation and concatenation, bounded schema definition
+count/width and decoded output, and test repeated nested constant/reference
+expansion, malformed definitions, noncanonical lexemes, truncation and
+cancellation. Compare all previously accepted views byte-for-byte and preserve
+the original encoder/decoder receipts. Do not tune the frozen holdout candidate.
+The pure report codec must have no process I/O or host-specific configuration.
