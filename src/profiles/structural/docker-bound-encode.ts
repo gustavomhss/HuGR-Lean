@@ -197,9 +197,14 @@ const notes = [
   ["ports","Ports @rows; others empty (1-based; /step)"],["seconds","<1=Less than a second"]
 ] as const;
 function positions(indices: number[]): string {
-  // Keep the original order. Use a stride only when all positions match.
-  if(indices.length>=3&&indices.every((v,i)=>v===indices[0]!+i*(indices[1]!-indices[0]!)))
-    return indices[0]+".."+indices.at(-1)+(indices[1]!-indices[0]!===1?"":"/"+(indices[1]!-indices[0]!));
+  // A stride is valid only when every original row position matches.
+  const [first, second] = indices;
+  if (indices.length >= 3 && first !== undefined && second !== undefined) {
+    const step = second - first;
+    if (step > 0 && indices.every((value, i) => value === first + i * step)) {
+      return first + ".." + indices.at(-1) + (step === 1 ? "" : "/" + step);
+    }
+  }
   return indices.join(",");
 }
 export function proposeBoundScoped(tsv: string, count: (s:string)=>number, work:WorkBudget): BoundDockerProposal | undefined {
