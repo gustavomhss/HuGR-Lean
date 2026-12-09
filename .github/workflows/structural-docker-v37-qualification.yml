@@ -1,0 +1,98 @@
+name: Frozen typed hybrid — matched utility preparation and offline replay
+on:
+  push:
+    branches: [integration/structural-promotion-20261208]
+    paths:
+      - 'scripts/structural-docker-format-v37-model-*-pilot.mjs'
+      - '.github/workflows/structural-docker-v37-qualification.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  matched-offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify exact V36 candidate and immutable controlled snapshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse "HEAD:src/profiles/structural")" = "68182ae48997e7378c3d75a8a3c1b4a779df1c04"
+          test "$(git rev-parse "HEAD:src/cli/structural-bound-docker.ts")" = "5e1b469bb924762e0f55c1706cc403627c81c853"
+          test "$(git rev-parse "HEAD:src/cli/structural-hybrid-docker.ts")" = "9d59e02260c6a36b4279e7ef68f8ab03943ed42e"
+          test "$(git rev-parse "HEAD:src/cli/structural-recover.ts")" = "70e22efa496880b84c57c0c084b3562dd6cdb4ba"
+          test "$(git rev-parse "HEAD:src/raw/index.ts")" = "6728196ac7aac48edabe146935fdfe6fed669607"
+          test "$(git rev-parse "HEAD:scripts/stage-structural-tokenizer.mjs")" = "655643025b1c7fb7a03a47238aa24f9d90cabf8f"
+          test "$(git rev-parse "HEAD:package.json")" = "0bd749ac8b67f56404c8d71e2255748772c54bad"
+          test "$(git rev-parse "HEAD:package-lock.json")" = "afa221dc4071e84dd43f6809d5590b0ff207afa7"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16334334742/zip" > "$RUNNER_TEMP/v36.zip"
+          printf '%s  %s\n' 6cb78005e9a157db9f58c6a93ab20a9f6f5857bab3070720ff4d23432f190fcc "$RUNNER_TEMP/v36.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import pathlib,sys,zipfile,json,hashlib,stat,re
+          root=pathlib.Path(sys.argv[1]);out=root/"utility-source";out.mkdir()
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          wanted=[("a14","strict"),("new-2","roster"),("holdout-2","roster"),("holdout-3","operations"),("holdout-4","operations"),("holdout-5","strict")]
+          with zipfile.ZipFile(root/"v36.zip") as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              def read(name,limit=131072):
+                  info=z.getinfo(name)
+                  assert not info.is_dir() and not stat.S_ISLNK(info.external_attr>>16) and info.file_size<=limit
+                  return z.read(info)
+              receipt=json.loads(read("hybrid-study/receipt.json",524288))
+              assert receipt["schema"]=="hugr-lean/docker-typed-hybrid-row-qualification/1" and receipt["finished"]
+              assert receipt["cohorts"]["retained"]["allAttemptAdmissions"]==39 and receipt["cohorts"]["fresh"]["allAttemptAdmissions"]==4
+              assert len(receipt["rows"])==49
+              cases=[]
+              for key,kind in wanted:
+                  r=next(x for x in receipt["rows"] if x["key"]==key)
+                  s=r["samples"][0]
+                  assert r["allAttemptsPass"] and r["exact"] and s["kind"]==kind
+                  assert s["tokens"]*10<=r["nativeTokens"]*3
+                  if r["cohort"]=="retained":base="hybrid-archive/cases/"+key+"/"
+                  else:
+                      assert r["name"] in {"ten-operational","twentythree-jobs","fiftythree-matrix","ninetysix-mixed"}
+                      base="hybrid-study/fresh/"+r["name"]+"/"
+                  raw,view=read(base+"native.stdout"),read(base+"sample-0.stdout")
+                  assert sha(raw)==r["rawHash"] and sha(view)==s["selectedHash"]
+                  folder=out/"cases"/key;folder.mkdir(parents=True)
+                  (folder/"native.stdout").write_bytes(raw);(folder/"compact.stdout").write_bytes(view)
+                  cases.append(dict(key=key,name=r["name"],kind=kind,rowCount=r["rowCount"],cohort=r["cohort"],rawHash=r["rawHash"],viewHash=s["selectedHash"],nativeTokens=r["nativeTokens"],viewTokens=s["tokens"],id=s.get("id")))
+              (out/"cases.json").write_text(json.dumps(dict(source="7375296e8fa97ef79f4c6715066f13f6dd8b120f",artifactSHA256="6cb78005e9a157db9f58c6a93ab20a9f6f5857bab3070720ff4d23432f190fcc",cases=cases),separators=(",",":"))+"\n")
+          PY
+      - name: Build and clean-install the unchanged candidate
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npm run typecheck
+          npm run build
+          mkdir "$RUNNER_TEMP/pack" "$RUNNER_TEMP/consumer"
+          npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/pack" > "$RUNNER_TEMP/pack/pack.json"
+          archive=$(find "$RUNNER_TEMP/pack" -maxdepth 1 -type f -name '*.tgz')
+          test -n "$archive"
+          npm install --prefix "$RUNNER_TEMP/consumer" --offline --ignore-scripts --no-fund --no-audit --package-lock=false "$archive"
+      - name: Freeze deterministic matched plan and exercise installed recovery offline
+        run: |
+          set -euo pipefail
+          script=scripts/structural-docker-format-v37-model-replay-pilot.mjs
+          node "$script" prepare "$RUNNER_TEMP/utility-source" "$RUNNER_TEMP/utility-plan"
+          node "$script" prepare "$RUNNER_TEMP/utility-source" "$RUNNER_TEMP/utility-plan-repeat"
+          diff -r "$RUNNER_TEMP/utility-plan" "$RUNNER_TEMP/utility-plan-repeat"
+          node "$script" fixture "$RUNNER_TEMP/utility-plan" "$RUNNER_TEMP/consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/utility-fixture"
+          if node "$script" live "$RUNNER_TEMP/utility-plan" "$RUNNER_TEMP/consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/forbidden-live"; then exit 1; fi
+          test ! -e "$RUNNER_TEMP/forbidden-live"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: typed-hybrid-matched-utility-offline
+          path: |
+            ${{ runner.temp }}/utility-plan/
+            ${{ runner.temp }}/utility-fixture/
+          if-no-files-found: error
+          retention-days: 90

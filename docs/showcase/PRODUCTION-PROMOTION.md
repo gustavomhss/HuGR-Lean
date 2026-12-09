@@ -1301,3 +1301,54 @@ measure every actual selected document and retain native on failure.
 Full installed recovery, both mutation probes and independent
 visible-field checks remain mandatory. No new codec proliferation,
 external inference or native switch.
+
+### V36 freeze and matched utility checkpoint
+
+V36 exact candidate 7375296e8fa97ef79f4c6715066f13f6dd8b120f:
+both candidate qualifications (48404055242, 48404055610) and
+delivery baseline 48404055039 completed successfully. Artifact
+16334334742, ZIP SHA-256
+6cb78005e9a157db9f58c6a93ab20a9f6f5857bab3070720ff4d23432f190fcc.
+The archive was downloaded and its digest verified. Retained 39/43,
+fresh 4/6, exact 49/49. Pooled initial reductions 78.91% retained
+and 73.93% fresh; full serialized deterministic task reductions
+65.46% and 59.94%. The seven-health row roster passed 256/256
+diagnostic locators (previous 69/256; worst 82 versus 98 tokens,
+90-token budget). The six-created diagnostic still had 253/256
+passes: this is finite coverage, not a universal locator bound.
+Empty/tiny outputs remain exact native. No more codec tuning.
+
+Freeze the actual V36 installed candidate. Prepare eight matched
+pairs from six exact qualified snapshots: two strict, two Operations,
+two Roster; all four admitted V36 fresh reports are included.
+Six questions combine operational state counts, missing-name
+abstention and complete rows for exact names; two additional
+visible-only questions require all names and state counts without
+unnecessary retrieval. Native and compact receive identical
+questions, system prompt and tool schema; alternate pair order.
+Independent native-column oracle, exact strings and JSON types,
+no hidden answer supplied in requests. Do not treat fixture answers
+as model utility.
+
+The proposed external route is the earlier NVIDIA-only free
+Nemotron route, no fallback or paid requests. Availability and
+actual tool-call support must be verified before an authorized
+live run. Sixteen initial requests, at most one continuation per
+compact arm, hard maximum 24 attempts, no retries. Current commit
+implements only deterministic offline preparation and replay.
+Actual installed CLI recovery runs in a separate private HOME for
+each archived controlled observation; strict records are published
+through the existing bound store and partial legacy records are
+restored as explicit test fixtures using their archived locator,
+never as a production import or TTL extension. The research-only
+adapter admits only the exact displayed locator, bounded line
+numbers or exact structural document; no arbitrary shell or
+other data access. The same schema is supplied to both arms.
+Record actual local recovery, serialized payload/token costs,
+exact input hashes and negative controls. Provider usage remains
+null. Freeze the exact plan digest and payloads; require owner
+approval of that digest, current route and independent review
+before any live dispatch. A separate live response parser must
+reject duplicate JSON keys, malformed tool calls, unknown usage
+and fallback routes; it must charge all provider rounds and
+retain failures. No new native route, production changes or merge.
