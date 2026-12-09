@@ -1,0 +1,59 @@
+name: dominance W04 direct J3 state replay
+on:
+  push:
+    branches:
+      - dominance/w04-iac-reports
+    paths:
+      - .github/workflows/dominance-w04-iac-j3.yml
+      - scripts/dominance/w04-j3-state-*.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  j2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify frozen source and install benchmark-only tokenizer
+        run: |
+          git diff --exit-code 624da70d48e601b9e602790db987ecf7e57284d3 HEAD -- src package.json package-lock.json
+          git diff --exit-code b8cd177c7a1f543d282f62579e307f2fe1078535 HEAD -- scripts/dominance/w04-iac-event-codec.mjs
+          git diff --exit-code a895b928b767980b1286a3eb9e2a3b1c120288ef HEAD -- scripts/dominance/w04-j2-iac-codec.mjs scripts/dominance/w04-j2-iac-study.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/iac-j3-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          node --check scripts/dominance/w04-j3-state-codec.mjs
+          node --check scripts/dominance/w04-j3-state-study.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w04-iac-a34ad9a987c8427c78140515294fd497243f081a
+          run-id: 48217228615
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/iac-initial
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w04-iac-holdout-90660a154a403fe446cbcff66c5572351e3c1a9b
+          run-id: 48218570952
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/iac-holdout
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w04-iac-j2-a895b928b767980b1286a3eb9e2a3b1c120288ef
+          run-id: 48219081602
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/iac-j2
+      - name: Compare direct state tables on all ten archived native reports
+        run: node --import tsx scripts/dominance/w04-j3-state-study.mjs "$RUNNER_TEMP/iac-initial" "$RUNNER_TEMP/iac-holdout" "$RUNNER_TEMP/iac-j2" "$RUNNER_TEMP/iac-j3" "$RUNNER_TEMP/iac-j3-deps"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w04-iac-j3-${{ github.sha }}
+          path: ${{ runner.temp }}/iac-j3/
+          if-no-files-found: warn
