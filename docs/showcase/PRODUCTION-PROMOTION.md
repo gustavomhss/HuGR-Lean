@@ -883,3 +883,64 @@ before enforcing the unchanged all-six 70% holdout gate. This is
 actual recovery CLI qualification of an internal candidate, not
 native wrapper admission, fresh model utility evidence or a release
 gate override. No provider calls or merge.
+
+### V31 disposition — installed recovery passes, fresh coverage fails
+
+Exact candidate head c83dc921e79919884649409c1bcac4c61475442f,
+[run 48393266212](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48393266212),
+artifact 16330475510, ZIP SHA-256
+64e1e5a391c09df9d324397ad66508cc15efd48045e3a6c5770f82a4ba9d2706.
+124/124 focused tests passed, no skips or failures. The installed
+structural recovery command reproduced all admitted archived views,
+with unchanged selected hashes for 25/25 archived observations,
+21/25 admitted. All ten additional CLI and fresh refusal controls
+passed. Portable v1 recovery in an empty HOME remained valid.
+The independent six-workload holdout completed but the all-six
+70% compression gate failed. It is not a green promotion receipt.
+
+| Fresh workload | Native tokens | Candidate tokens | 70% budget | Candidate reduction | Selected tokens | Disposition |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| six-created | 225 | 97 | 67 | 56.89% | 225 | Native fallback |
+| twelve-running | 505 | 260 | 151 | 48.51% | 505 | Native fallback |
+| eighteen-batch | 718 | 377 | 215 | 47.49% | 718 | Native fallback |
+| thirtysix-replicas | 1258 | 345 | 377 | 72.58% | 345 | Bound admission |
+| fortyeight-services | 1848 | 832 | 554 | 54.98% | 1848 | Native fallback |
+| sixtyfour-mixed | 2514 | 817 | 754 | 67.50% | 2514 | Native fallback |
+
+The original ZIP was independently downloaded and its full digest
+verified. Both native and selected file SHA-256 values were checked
+against the receipt for all six cases. All five refused cases had
+byte-identical native and selected stdout files. The admitted 36-row
+case was 3769 native bytes and 663 selected bytes; exact readback
+was proved by the installed recovery CLI in the run. The five
+remaining token deficits against the frozen per-workload budget
+are 30, 109, 162, 278 and 63 respectively. Warm selection took
+2.51–28.61 ms; no cold process-boundary latency claim follows.
+Docker daemon 28.0.4 and the two image IDs are pinned in the receipt.
+
+The archived 21/25 and fresh 1/6 cohorts must be reported separately.
+Pooling repeated development observations into 22/31 is not an
+independent generalization metric. Refused cases are 0% actual
+selected-output reduction; candidate reductions are diagnostic only.
+
+**Decision: HOLD, not release.** Keep the typed candidate and
+recovery evidence frozen; no native capture switch, no floor
+relaxation, no exclusion of failed workloads, no provider request,
+and no merge. The existing baseline workflow and V30 rerun are
+separate gates. Another syntax-only variant is not an adequate
+response to the independent holdout failure. In particular the
+large irregular-services report remains 278 tokens above budget,
+not a marginal rounding problem.
+
+The owner must distinguish two possible future scope decisions:
+(1) retain the all-representative-workloads 70% requirement, keeping
+promotion blocked until a materially different representation
+passes a genuinely unseen holdout, or (2) explicitly authorize
+selective admission with exact native fallback and separately
+declared coverage goals, retaining the same 70% gate for every
+substitution. Neither decision is implied by passing preservation
+tests or a green historical baseline. Recovery-backed projections
+also require separate semantic contract and utility qualification;
+V27–V29 initial-view savings do not establish full-field parity.
+Any future promotion requires the appropriate owner/independent
+review, actual installed native route proof and fresh evidence.
