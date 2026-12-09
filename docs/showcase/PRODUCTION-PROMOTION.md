@@ -477,3 +477,40 @@ command presentation and an unrecognized trailer. The unchanged 70% gate
 runs after evidence upload. No model requests, installed command proof,
 portable admission or production activation. Frozen-codec failure is
 evidence for further work, not a reason to redefine the corpus.
+
+### V20 failed generalization and V21 general column encoding
+
+V20 completed six native captures and all four negative controls at
+9b05c451fc5987e7052078885773d3dc8b5324b2, run 48231423086.
+Artifact 16250182073, SHA-256
+1a586974bb41d94269fded076520a7c98fa19d579eefa3a87bcc7233c8dcb2d4.
+Only 1/6 passed the unchanged local floor. Retain every refusal:
+
+| Workload | Native tokens | Best exact candidate tokens | Selected reduction |
+| --- | ---: | ---: | ---: |
+| Short running 8 | 326 | 124 | 0% |
+| Irregular running 8 | 349 | none | 0% |
+| Mixed jobs 16 | 692 | 491 | 0% |
+| Short replicas 32 | 1147 | 320 | 72.10% |
+| Mixed replicas 64 | 2485 | 1951 | 0% |
+| Irregular services 24 | 987 | none | 0% |
+
+The failure is a generalization failure, not a preservation failure.
+V19 was too specialized in consecutive names and adjacent equal row
+groups. Short real names also materially reduce the native denominator.
+The V20 reports are now retained development data, never an independent
+holdout for a subsequent tuned encoder.
+
+V21 adds an independent general column dictionary experiment. All six
+operational columns may use literal lists, constants, cyclic values,
+run lengths, explicit dictionaries, sparse row assignments, numeric
+templates and inclusive ranges. IDs remain complete literal values
+in native row order; no hidden fields, approximate values or abbreviated
+IDs. Each emitted document includes its decoding conventions and recovery
+instruction. A bounded complete-document token selection compares two
+layouts, preserving the V19 exact candidates and all previous admissions.
+The independent reader reconstructs native padding and validates the
+entire document; all selected compact views require keyed readback.
+The combined 25-observation gate includes the failed V20 workloads.
+No claim that the generic format reaches the floor before measurement.
+No native activation, provider calls, portable admission or release.
