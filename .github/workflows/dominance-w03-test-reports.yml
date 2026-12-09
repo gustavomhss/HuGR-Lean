@@ -1,0 +1,66 @@
+name: dominance W03 structured test reports
+on:
+  push:
+    branches:
+      - dominance/w03-test-reports
+    paths:
+      - .github/workflows/dominance-w03-test-reports.yml
+      - scripts/dominance/w03-test-report-pilot.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retained:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Freeze product and install benchmark tools
+        run: |
+          git diff --exit-code 624da70d48e601b9e602790db987ecf7e57284d3 HEAD -- src package.json package-lock.json fixtures/profiles/jest fixtures/profiles/vitest fixtures/profiles/playwright
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/dominance-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+      - name: Evaluate every retained observation
+        run: node --import tsx scripts/dominance/w03-test-report-pilot.mjs "$RUNNER_TEMP/w03-retained" "$RUNNER_TEMP/dominance-deps" retained
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w03-retained-${{ github.sha }}
+          path: ${{ runner.temp }}/w03-retained/
+          if-no-files-found: warn
+  fresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify unchanged runtime and install benchmark-only tools
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: |
+          git diff --exit-code 624da70d48e601b9e602790db987ecf7e57284d3 HEAD -- src package.json package-lock.json
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/dominance-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          npm install --prefix "$RUNNER_TEMP/w03-runners" --save-exact --ignore-scripts --no-audit --no-fund jest@30.2.0 vitest@3.2.4 @playwright/test@1.56.1
+      - name: Capture and score actual test reporters
+        run: |
+          mkdir -p "$RUNNER_TEMP/w03-fresh"
+          cp "$RUNNER_TEMP/w03-runners/package-lock.json" "$RUNNER_TEMP/w03-fresh/runner-lock.json"
+          node --import tsx scripts/dominance/w03-test-report-pilot.mjs "$RUNNER_TEMP/w03-fresh" "$RUNNER_TEMP/dominance-deps" fresh "$RUNNER_TEMP/w03-runners"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w03-fresh-${{ github.sha }}
+          path: ${{ runner.temp }}/w03-fresh/
+          if-no-files-found: warn
