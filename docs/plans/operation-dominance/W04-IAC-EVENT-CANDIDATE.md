@@ -5,7 +5,7 @@ packet consolidates E1/E2/E3 only, not saved plan or state. Source donors:
 internal MIT-licensed research modules at
 - b8cd177c7a1f543d282f62579e307f2fe1078535, scripts/dominance/w04-iac-event-codec.mjs
 - c700b18d8f48f38ea9d08677586afceb9c88c573, scripts/dominance/w04-e2-iac-event-codec.mjs
-- 487f5c5873d7d3e82d186fa9f2ff1d69bfa9dd, scripts/dominance/w04-e3-iac-event-codec.mjs
+- 487f5c5873d7d3d3e82d186fa9f2ff1d69bfa9dd, scripts/dominance/w04-e3-iac-event-codec.mjs
 
 Port a single typed pure codec to src/profiles/iac-plan-events.ts. Share
 canonical parsing, exact row construction, version-specific admission,
@@ -38,3 +38,15 @@ workflow and this packet. No shared registry, dependencies, CLI, wrapper
 or existing codec changes. #237 continues to own the shared tokenizer and
 native process integration. Existing historical research remains frozen.
 Lead review required before native wiring or merge.
+
+## First CI setup correction
+
+Run [48225756613](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48225756613)
+stopped at an invalid E3 commit reference (one missing d3 pair); no
+compile, contract test or parity result was obtained. The corrected SHA
+is the exact donor commit above. Two archived workflows 48225704520 and
+48225704546 were triggered by their broad research globs and refused the
+new isolated source as designed. Narrow those push paths to their named
+frozen capture/study/codec files; retain workflow_dispatch, unchanged
+source guards and all archived results. No numeric or preservation gate
+changed. The typed candidate and test bytes remain unchanged.

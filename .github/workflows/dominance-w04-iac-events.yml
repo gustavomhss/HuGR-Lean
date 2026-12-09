@@ -4,8 +4,8 @@ on:
     branches:
       - dominance/w04-iac-reports
     paths:
-      - .github/workflows/dominance-w04-iac-events.yml
-      - scripts/dominance/w04-iac-event-*.mjs
+      - scripts/dominance/w04-iac-event-codec.mjs
+      - scripts/dominance/w04-iac-event-study.mjs
   workflow_dispatch:
 permissions:
   contents: read

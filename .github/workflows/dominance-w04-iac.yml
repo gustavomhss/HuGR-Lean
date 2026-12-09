@@ -4,9 +4,8 @@ on:
     branches:
       - dominance/w04-iac-reports
     paths:
-      - .github/workflows/dominance-w04-iac.yml
-      - scripts/dominance/w04-iac-*.mjs
-      - scripts/dominance/w04-iac-*.py
+      - scripts/dominance/w04-iac-study.mjs
+      - scripts/dominance/w04-iac-capture.py
   workflow_dispatch:
 permissions:
   contents: read
