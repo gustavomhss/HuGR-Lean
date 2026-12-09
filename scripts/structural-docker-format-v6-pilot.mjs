@@ -345,7 +345,11 @@ if(root==="--recover"){
         assert.equal(decodeAny(portable.doc,p.rawHash).raw,raw);
         assert.equal(decodeAny(bound.doc,p.rawHash).raw,raw);
         assert.throws(()=>decodeAny(portable.doc.slice(0,-1),p.rawHash));
-        assert.throws(()=>decodeAny(portable.doc.replace(/sha256=([a-f0-9A-Z_-])/,(_,c)=>"sha256="+(c==="A"?"B":"A")),p.rawHash));
+        const corruptedDigest=portable.doc.replace(/sha256=([A-Za-z0-9_-])/,(_,c)=>"sha256="+(c==="0"?"1":"0"));
+        assert.notEqual(corruptedDigest,portable.doc,"digest mutation must actually change the document");
+        assert.throws(()=>decodeAny(corruptedDigest,p.rawHash));
+        // Standalone portable recovery must also reject the changed digest.
+        assert.throws(()=>decodeAny(corruptedDigest));
         const id=await store.put(raw);assert.equal(await store.get(id),raw);
         const key=hash(bound.doc),receipt={schema:1,viewHash:key,rawHash:p.rawHash,id},path=join(sandbox,"receipts",key+".json");
         writeFileSync(path,JSON.stringify(receipt),{flag:"wx",mode:0o600});
