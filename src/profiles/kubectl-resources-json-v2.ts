@@ -101,8 +101,7 @@ function build(source: string, kind: ResourceKind): ResourceJsonView | undefined
   return { kind, namespaces: visible.namespaces, count: visible.count, text, inputBytes, outputBytes };
 }
 
-/** Full-view inverse: verify the source digest, index, framing and canonical codec body. */
-export function decodeKubectlResourcesJsonV2(document: string): string | undefined {
+function verifyView(document: string): { source: string; kind: ResourceKind } | undefined {
   if (!safeJsonText(document) || !document.startsWith(recovery)) return;
   const kind = resourceKinds.find(value => document.startsWith(recovery + kindHeader(value) + "\n"));
   if (!kind) return;
@@ -110,11 +109,24 @@ export function decodeKubectlResourcesJsonV2(document: string): string | undefin
   if (at < 0) return;
   const source = decodeKubectlJsonV2(document.slice(at + 1));
   if (source === undefined) return;
-  return build(source, kind)?.text === document ? source : undefined;
+  const visible = index(source, kind);
+  if (!visible || recovery + visible.text !== document.slice(0, at + 1) ||
+      Buffer.byteLength(document) >= Buffer.byteLength(source)) return;
+  return { source, kind };
+}
+
+/** Full-view inverse: verify the source digest, index, framing and canonical codec body. */
+export function decodeKubectlResourcesJsonV2(document: string): string | undefined {
+  const verified = verifyView(document);
+  if (!verified) return;
+  return build(verified.source, verified.kind)?.text === document ? verified.source : undefined;
 }
 
 /** Candidate only: no default registration or process admission follows from this module. */
 export function createKubectlResourceView(source: string, kind: ResourceKind): ResourceJsonView | undefined {
   const view = build(source, kind);
-  return view && decodeKubectlResourcesJsonV2(view.text) === source ? view : undefined;
+  // build emits the canonical encoder body. Verify the serialized index and
+  // exact inverse again, without re-encoding a body we just generated.
+  const verified = view && verifyView(view.text);
+  return verified?.source === source && verified.kind === kind ? view : undefined;
 }
