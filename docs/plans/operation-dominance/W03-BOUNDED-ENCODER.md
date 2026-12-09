@@ -51,3 +51,44 @@ admission cap. Their offline evidence does not establish a supported native
 route. Encoder deadline/cancellation and installed package costs, independent
 resource review, model utility and representative project coverage remain
 separate gates. No provider requests, merge or release authorized.
+
+
+## Completed bounded encoder parity
+
+[Run 48215151198](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48215151198)
+passed at `9424c91b184c8f8c4e940e857a265b302f5dbbb6`. The frozen source,
+original representations and bounded inverse were unchanged. All 78
+observations passed exact effective-token and archived-view parity: 48
+reduced views reproduced byte for byte and recovered to their originals;
+30 native observations remained unchanged. Zero errors, zero corpus budget
+refusals. All six independent refusal controls passed.
+
+[Artifact 16241574378](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48215151198/artifacts/16241574378),
+ZIP SHA-256 independently checked:
+`eebf5d50024792ca2f3e99720e4a4b07a21398835e6da768d5b2f9c8453d81d9`.
+Local ZIP inspection reconciled all 78 receipts, prior/effective token
+counts, and 48 original/recovered SHA-256 pairs. CI performed the actual
+encoding and decoding.
+
+| Planning measurement | Fixed ceiling | Observed maximum |
+| --- | ---: | ---: |
+| Logical work | 67,108,864 | 17,458,311 |
+| Tokenizer calls | 50,000 | 6,852 |
+| Tokenizer input bytes | 16,777,216 | 998,882 |
+
+Exploratory encode time for reduced cases (24 per arm): T3 median 137.64 ms,
+maximum 428.12 ms; T4 including T3 median 149.07 ms, maximum 549.01 ms.
+These are single-run timings with the benchmark tokenizer, not installed
+route overhead or p95 guarantees. Low-work, low-token-call, low-token-byte,
+invalid-counter, oversized-input and optional-stage-exhaustion controls
+returned no invalid replacement. T4 optional-stage refusal retains the
+verified T3 candidate. The original T3/T4 grammar and compression numbers
+remain unchanged.
+
+Disposition: PASS for the specified logical-budget and exact encoder-parity
+cohort. No broader worst-case CPU or allocation guarantee follows. Production
+worker deadline/cancellation, representative-project and independent model
+utility proof remain outstanding; #237 still owns the shared tokenizer
+and worker/process interfaces. The existing 128 KiB structural admission
+cap does not cover all larger Playwright inputs. No product registration,
+merge, release, or paid model calls.
