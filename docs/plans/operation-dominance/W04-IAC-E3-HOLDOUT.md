@@ -43,3 +43,42 @@ inverse, no invalid replacement, both output-only and error controls
 unchanged. Floor 40%, target 70–90% per eligible scenario and engine.
 This is a newly designed controlled corpus, not real cloud usage or an
 external reviewer. No runtime, model utility, release or merge claim.
+
+
+## Independent E3 result
+
+[Run 48225032490](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48225032490)
+passed at `165b260ceb64ab8d0c5ef69ad17a962614616259`. All 14 original
+captures (including six saved-plan oracles), eight scored event observations,
+zero capture/scoring errors. Original product tree, E1/E2/E3 sources and
+binary identities verified. [Artifact 16248275109](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48225032490/artifacts/16248275109),
+ZIP SHA-256 independently verified:
+`c27f28c26a6f4882d23dcccc4fd0c407b2d3c8418e6c6443a65993d28f5611f3`.
+Independent local ZIP inspection reconciled all 14 stdout/stderr byte
+lengths and SHA-256 pairs, all four reduced-view hashes, exact original/
+recovered digest receipts and unchanged control token counts. Actual inverse,
+saved-plan, fixture and state immutability oracles ran in CI.
+
+| Cohort | Original tokens | Effective E1/E2/E3 | Reduction |
+| --- | ---: | ---: | ---: |
+| Terraform mixed-index | 3,479 | 965 | 72.26% |
+| OpenTofu mixed-index | 3,512 | 948 | 73.01% |
+| Terraform module-keys | 4,835 | 1,075 | 77.77% |
+| OpenTofu module-keys | 4,871 | 1,119 | 77.03% |
+| All eligible | 16,697 | 4,107 | 75.40% |
+| All including four native controls | 17,798 | 5,208 | 70.74% |
+
+Terraform eligible 75.46%, OpenTofu eligible 75.34%. All stderr empty.
+The four eligible views select E3; frozen E1/E2 refuse the noop metadata.
+Both mixed-index captures retain 27 typed planned changes each; both
+module-key captures retain 30 each. Every complete literal outputs event
+contains two updates, two creations, two deletions and two noop records
+with the correct sensitivity flags. Two output-only and two error controls
+remain native. E3 passes the independent numerical and preservation gates
+in this controlled cohort. No claim of external/provider/cloud coverage,
+model utility, installed process behavior or shipped feature.
+
+Next: consolidate the three research encoders into one isolated typed,
+version-aware candidate preserving every archived accepted view byte for
+byte. Retain all historical artifacts and fallbacks. Do not touch the
+shared tokenizer/process integration owned by #237 until lead review.
