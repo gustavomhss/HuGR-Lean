@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { readFileSync, readdirSync, writeFileSync, mkdtempSync, mkdirSync, rmSync, lstatSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -299,6 +299,8 @@ function decodeAny(doc,expectedHash){
   assert.equal(l.shift(),call);
   return h.layout==="groups"?decodeGroups(l,h):decodeColumns(l,h);
 }
+export { decodeAny, assignments, getRows, readView, guide, shortGuide, shortDuration, expandDuration, restore, nameRange, expandNames, hash, call, fields, recover };
+if(process.argv[1] && fileURLToPath(import.meta.url)===resolve(process.argv[1])){
 const [root,out,dir]=process.argv.slice(2);
 if(root==="--recover"){
   const doc=readFileSync(dir,"utf8"),key=hash(doc),f=join(out,"receipts",key+".json");
@@ -379,4 +381,5 @@ if(root==="--recover"){
       boundMode:"temporary digest-bound local index; not a production lifecycle",providerCalls:0};
     writeFileSync(out,JSON.stringify(receipt,null,2)+"\n");console.log(JSON.stringify(receipt));
   }finally{rmSync(sandbox,{recursive:true,force:true})}
+}
 }

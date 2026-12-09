@@ -156,3 +156,20 @@ counted for portable documents; bound-local results remain separate.
 No runtime change, external model requests or promotion authorization.
 Future research-only V-numbered files are excluded from the full native
 baseline trigger; the baseline workflow change itself still triggers it.
+
+### V6 retained result and V7 compact shared table
+
+The first V6 run exposed a mutation test that failed to change some Base64URL
+digests. The corrected test explicitly asserts a changed document and both
+reference-bound and standalone portable refusal. Corrected V6 evidence:
+artifact 16245648341, SHA-256
+3ef6c2a1f691317cc1d99504da2397b5c7923ed42ce49daabb64b61b30809523.
+All 19 recovered exactly with no regressions; the portable and local counts
+remain 13/19 and 15/19. V7 tests compact shared-field tables, a status-duration
+column, name ranges as row labels, and three lossless full SHA-256 encodings.
+All original IDs remain literal and separated. It includes the recovery
+instruction and retains the previous valid document if a proposal is worse.
+Local-bound measurements use the same isolated temporary receipt/RawStore
+experiment, not a qualified runtime lifecycle. The previous decoder is
+importable without invoking its CLI driver; no production path is changed.
+The 70% portable per-observation gate remains fail-closed.
