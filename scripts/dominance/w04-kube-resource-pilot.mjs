@@ -217,6 +217,9 @@ try{
   } else if(process.argv[4]==="--score-client") {
     const {scoreCaptures}=await import("./w04-kube-client-score.mjs");
     scoreCaptures({output,captureDir:process.argv[5],fixtureDir:process.argv[6],families,candidate,oracle,tokens,bytes,sha,decodeKubectlJsonV2});
+  } else if(process.argv[4]==="--score-cluster") {
+    const {scoreCluster}=await import("./w04-kube-cluster-score.mjs");
+    scoreCluster({output,captureDir:process.argv[5],candidate,oracle,tokens,bytes,sha,decodeKubectlJsonV2});
   } else {
   for(const kind of Object.keys(families))for(const [scenario,count] of scenarios){
     const original=fixture(kind,scenario,count),n=tokens(original),start=process.hrtime.bigint();
