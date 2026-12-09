@@ -1,0 +1,127 @@
+name: dominance W05 SQLite free Nemotron tranche 1
+on:
+  push:
+    branches:
+      - dominance/w05-sql-result-rows
+    paths:
+      - .github/workflows/dominance-w05-sqlite-nemotron-free-tranche1.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dominance-w05-sqlite-nemotron-free
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.run_attempt == 1 && github.event.before == '36cf4b7aa0d7508a7ba04a7d4542b85067d2233f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Check frozen sources
+        run: |
+          git diff --exit-code 36cf4b7aa0d7508a7ba04a7d4542b85067d2233f HEAD -- src tests package.json package-lock.json scripts/dominance/w05-sqlite-utility-packet.py scripts/dominance/w05-sqlite-utility-grade.py scripts/dominance/w05-sqlite-utility-nemotron-once.mjs scripts/dominance/w05-sqlite-utility-accounting.py
+          node --check scripts/dominance/w05-sqlite-free-schedule.mjs
+          node --check scripts/dominance/w05-sqlite-free-evaluate.mjs
+          python3 -m py_compile scripts/dominance/w05-sqlite-free-accounting.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-utility-prompts-9de99cd8439b6922db8e9e6840cfee4279ee1b41
+          run-id: 48371430022
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/packet
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-utility-answer-key-9de99cd8439b6922db8e9e6840cfee4279ee1b41
+          run-id: 48371430022
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/packet
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-nemotron-raw-36cf4b7aa0d7508a7ba04a7d4542b85067d2233f
+          run-id: 48393561436
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/previous
+      - name: Freeze all 72 pair assignments without model calls
+        run: node scripts/dominance/w05-sqlite-free-schedule.mjs "$RUNNER_TEMP/packet" "$RUNNER_TEMP/previous" "$RUNNER_TEMP/schedule.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dominance-w05-sqlite-free-schedule-${{ github.sha }}
+          path: ${{ runner.temp }}/schedule.json
+          if-no-files-found: error
+  evaluate:
+    needs: plan
+    if: github.run_attempt == 1 && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-utility-prompts-9de99cd8439b6922db8e9e6840cfee4279ee1b41
+          run-id: 48371430022
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/prompts
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-free-schedule-${{ github.sha }}
+          path: ${{ runner.temp }}/schedule
+      - name: Validate frozen payloads and zero-price endpoint without credential
+        run: |
+          mkdir -p "$RUNNER_TEMP/free-results"
+          cp "$RUNNER_TEMP/schedule/schedule.json" "$RUNNER_TEMP/free-results/schedule.json"
+          node scripts/dominance/w05-sqlite-free-evaluate.mjs "$RUNNER_TEMP/prompts" "$RUNNER_TEMP/schedule/schedule.json" "$RUNNER_TEMP/free-results" --validate-only
+      - name: Evaluate first 25 pairs on free NVIDIA endpoint only
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: node scripts/dominance/w05-sqlite-free-evaluate.mjs "$RUNNER_TEMP/prompts" "$RUNNER_TEMP/schedule/schedule.json" "$RUNNER_TEMP/free-results"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sqlite-free-tranche1-raw-${{ github.sha }}
+          path: ${{ runner.temp }}/free-results/
+          if-no-files-found: warn
+  grade:
+    needs: evaluate
+    if: always() && needs.evaluate.result != 'skipped' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-utility-prompts-9de99cd8439b6922db8e9e6840cfee4279ee1b41
+          run-id: 48371430022
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/packet
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-utility-answer-key-9de99cd8439b6922db8e9e6840cfee4279ee1b41
+          run-id: 48371430022
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/packet
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-free-tranche1-raw-${{ github.sha }}
+          path: ${{ runner.temp }}/free-results
+      - name: Grade offline and account for every planned slot
+        run: python3 scripts/dominance/w05-sqlite-free-accounting.py "$RUNNER_TEMP/packet" "$RUNNER_TEMP/free-results" "$RUNNER_TEMP/graded"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sqlite-free-tranche1-graded-${{ github.sha }}
+          path: ${{ runner.temp }}/graded/
+          if-no-files-found: warn
