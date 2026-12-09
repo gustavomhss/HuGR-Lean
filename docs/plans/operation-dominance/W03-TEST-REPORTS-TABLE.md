@@ -116,3 +116,34 @@ All original failure controls preserved. Before production, assess cumulative
 intermediate allocation bounds of the new decoder and encoder, verify utility
 with independent tasks, and qualify the installed native process contract.
 No runtime registration, merge or release.
+
+
+## T3 — exact decimal and numbered-name columns (development freeze)
+
+The archived T1 views show two measurable sources of remaining overhead:
+Vitest duration lexemes contain long decimal tails, and test titles in many
+ordered groups repeat a stem plus a consecutive numeric suffix. T3 is a
+separate versioned research representation based on T2. Keep T1/T2 unchanged.
+
+- F(p,q,[units],[residuals]): a column of exact nonnegative decimals.
+  Reconstruct each value as units * 10^-p + residuals * 10^-q with signed
+  integer arithmetic. Strip fractional trailing zeros only when the original
+  lexical number is exactly reproduced; reject all other forms. Try bounded
+  scales, compare complete column token cost, preserve literal columns when
+  they are cheaper. No floating-point rounding or precision loss.
+- I(start,step,suffix,column): append the exact common suffix plus the
+  successive decimal integer to each decoded string stem. Admit only a
+  verified arithmetic sequence of original trailing canonical integers;
+  every reconstructed original string lexeme must match. Reuse exact string
+  dictionary references for the stems. No inferred or dropped test identity.
+- Shorter readable versioned grammar legend, retaining every operation's
+  reconstruction meaning. The report heading, definitions and exact source
+  digest remain counted. No hidden data, opaque binary, or change in stderr.
+- Keep a separate decoder for T3; validate all input, bounds and exact original
+  bytes; test malformed column sequences, changed offsets, numeric precision
+  and unknown references. Existing T1/T2 results remain unchanged.
+- Replay all 27 prior observations, comparing T3 alone to T2, not selecting
+  the best arm per case. All failures/small controls remain in the denominator.
+  Actual tokenizer counts, 40% minimum and 70–90% target. The datasets remain
+  development inputs. Independent holdout and production bound/utility/native
+  gates are still mandatory.
