@@ -50,3 +50,38 @@ new isolated source as designed. Narrow those push paths to their named
 frozen capture/study/codec files; retain workflow_dispatch, unchanged
 source guards and all archived results. No numeric or preservation gate
 changed. The typed candidate and test bytes remain unchanged.
+
+
+## Completed consolidation
+
+[Run 48225979215](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48225979215)
+passed at `250be8f44c0a07568051a03e242237faa2ca494f`. The single typed
+candidate is `src/profiles/iac-plan-events.ts`, unregistered. Frozen source
+and isolation guards, structure, typecheck, ten focused/architecture-ledger
+tests, digest mutation probe (expected failure with digest removed), restored
+four focused tests, and build all passed. The original research source and
+all shared runtime files/dependencies remain unchanged.
+
+[Artifact 16248195910](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48225979215/artifacts/16248195910),
+ZIP SHA-256 independently checked:
+`be098fcea5082ec71ae7dc2a2c9fbee1bf438a56f4c96ca7a2148d3845637cd5`.
+Local receipt inspection verified 32 distinct observations, exact
+original/recovered SHA-256 pairs for the 18 reduced representations and
+unchanged token counts for the 14 native observations. The CI executed the
+actual original byte recovery, archived-view equality and token parity.
+
+| Gate | Result |
+| --- | ---: |
+| Archive observations | 32/32 |
+| Byte-identical accepted views | 18/18 |
+| Unchanged native observations | 14/14 |
+| E1 / E2 / E3 views | 10 / 2 / 6 |
+| Errors | 0 |
+| Focused + architecture-ledger tests | 10/10 |
+
+Disposition: PASS for consolidated typed offline candidate parity. The
+independent E3 holdout and earlier source/stream results are preserved;
+no new compression claim is made from replay. Runtime admission,
+installed process/descriptor/exit behavior, independent model utility,
+and shared tokenizer/worker qualification remain outstanding. No CLI
+dispatch or registry change, merge, release or published coverage claim.
