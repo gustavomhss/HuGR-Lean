@@ -180,5 +180,12 @@ Evidence: [path study](W02-PATH-FEASIBILITY.md),
 [resource feasibility](W04-KUBE-RESOURCE-FEASIBILITY.md),
 [controlled real-client contract](W04-KUBE-RESOURCE-CLIENT.md).
 The real-client test is a separate selection study, not native Lean interception.
+
+W04 follow-up: the [disposable real cluster](W04-KUBE-RESOURCE-CLUSTER.md) passed
+9/9 captures with zero reconstruction errors. Deployment 75.74%, ReplicaSet
+69.37%, Node 61.56%, Service 14.99% on eligible lists. The first three pass
+minimum; only Deployment meets the preferred target in this cluster cohort.
+Service remains HOLD. The [native qualification packet](W04-KUBE-RESOURCE-NATIVE-PACKET.md)
+is prepared, not implemented; no new hooks or native admission changes.
 No shipped feature, default registry, package dependency, or production source
 has been changed by these lanes. W00 remains INVENTORIED, not PASS.
