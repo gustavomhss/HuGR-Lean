@@ -754,3 +754,50 @@ a research comparison, not a registered model tool or CLI. Focused
 raw/plugin regressions and negative controls for malformed/noncanonical
 locators, missing namespace, expiry and unknown selectors must pass.
 No provider calls, native activation, production promotion or merge.
+
+### V28 result and V29 fixed information-level comparison
+
+V28 research integrity, V18 keyed-store requalification and the structural
+delivery baseline passed at 003ca041ce94ae8b13502ba1818f14d12b62ae7d.
+Runs 48342211590, 48342211657 and 48342211569. The direct locator
+receipt is artifact 16304555771, ZIP SHA-256
+21c8779301425848ad77ba42a73e66fe80c0cd2e599c8cd648178dda95aab5bf.
+115 focused raw/plugin tests passed, zero failures/skips; 100 exact
+scripted task answers and 10 refusal controls. All 100 transcripts
+were smaller than V27; per-request savings 57–85 tokens including
+reduced framing. Initial-only 25/25 reached 70%; full serialized tasks
+counts 19/25, one ID 14/25, details 13/25, full report 0/25.
+The strict full-field admission is still 21/25 HOLD.
+
+V29 measures fixed information levels instead of further grammar
+proliferation or selecting a view after seeing the requested answer:
+
+- V28 counts-only projection, replayed from the immutable transcript.
+- Inventory projection with exact state counts, every literal name/ID
+  association in original order, the same full locator and explicit
+  omitted-field recovery. Counts and ID tasks need no extra lookup;
+  row details and full report use the same exact V28 recovery helper.
+  The view is fixed for all questions, and no task-dependent fields
+  are chosen for the visible document.
+- Full-field V26 oracle: independently decode the immutable strict
+  winner to exact native/TSV bytes, and measure a transcript assuming
+  perfect visible-field interpretation with no extra retrieval.
+  Also report the unchanged strict admission policy (native fallback
+  for the four refused reports). This is an optimistic deterministic
+  cost control, not measured model capability.
+- Empty-input control: preserve the identical question, answer and
+  three-message framing while replacing tool content with an empty
+  string. This is only a diagnostic of answer/framing cost in the
+  chosen serialized transcript, not a functioning representation or
+  an information-theoretic tokenizer bound.
+
+All representations are established before evaluating the four tasks.
+Compare identical archived native transcripts and direct-locator
+transcripts, exact questions and answers, and actual exact recovery
+responses. Include all cases and full-report costs. Report separate
+initial-view and complete-transcript 70% coverage for every fixed arm
+and the number of cases reaching the floor on all four tasks. No
+task-conditioned oracle selection, silent relaxation, average-as-pass,
+provider calls, live model utility claims, installed recovery, native
+activation, portable qualification or merge. No new production code
+or RawStore schema/API changes.
