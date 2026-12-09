@@ -1,0 +1,71 @@
+name: Docker compact format research pilot
+on:
+  push:
+    branches: [integration/structural-promotion-20261208]
+    paths:
+      - 'scripts/structural-docker-format-pilot.mjs'
+      - '.github/workflows/structural-docker-format-pilot.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Recover original workload bytes and all recorded refusals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/pilot-input"
+          while read -r label artifact digest; do
+            archive="$RUNNER_TEMP/$label.zip"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$archive"
+            printf '%s  %s\n' "$digest" "$archive" | sha256sum -c -
+            python3 - "$archive" "$RUNNER_TEMP/pilot-input/$label" <<'PY'
+          import hashlib, json, pathlib, re, sys, zipfile
+          archive, out = map(pathlib.Path, sys.argv[1:])
+          out.mkdir()
+          with zipfile.ZipFile(archive) as z:
+              names=z.namelist()
+              assert len(names)==len(set(names))
+              prefix="structural-docker-scale/"
+              receipt=json.loads(z.read(prefix+"receipt.json"))
+              for row in receipt["rows"]:
+                  name=row["name"]
+                  assert re.fullmatch(r"docker-real-[a-z0-9-]+",name)
+                  if row.get("control"): continue
+                  for suffix,key in ((".native.stdout","nativeStdoutSHA256"),(".visible","visibleSHA256")):
+                      fn=name+suffix
+                      data=z.read(prefix+fn)
+                      assert len(data)<131072 and hashlib.sha256(data).hexdigest()==row[key]
+                      (out/fn).write_bytes(data)
+          PY
+          done <<'EOF'
+          earlier 16233613396 bcdf35fad2d13e73fe11a7257ccd123bb013cc915e8fa8a2ccf3273da64e6c14
+          failure1 16236939607 9f3313a205ba8a24237075bc9a57fcae6d253649c974f5d6e580cf4dd9e0c7c0
+          failure2 16242696377 a12de352764f8c088c6da17e83a782403f5d3896773324bdeb3462d6704aae7a
+          qualified 16242742855 8336f273bd22aeb017ef00df7d78ae25d60cb4bd0eb515531d3a16365f25581a
+          EOF
+      - name: Measure full candidate documents using pinned production tokenizer
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npm run build
+          node scripts/structural-docker-format-pilot.mjs "$RUNNER_TEMP/pilot-input" "$RUNNER_TEMP/format-receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: docker-format-pilot-evidence
+          path: |
+            ${{ runner.temp }}/format-receipt.json
+            ${{ runner.temp }}/pilot-input/
+          if-no-files-found: error
+          retention-days: 90
