@@ -623,3 +623,40 @@ The 25 observations remain a development corpus. If materially short
 reports still miss the floor, distinguish the strict visible-field
 contract from a separately proposed recovery-backed projection; do
 not silently reinterpret or approve that alternative.
+
+### V25 result and V26 bounded arithmetic experiment
+
+V25 completed 25/25 exact reconstructions and retained 21/25 admissions
+at 8a40898120b7e31257a09392e90e0ae6785a1aef, run 48239916150,
+artifact 16252558737, ZIP SHA-256
+0e165f88f29ce032a2110da1a95efab098383eb163bd2e15431b1464d7f3145a.
+The four misses were unchanged: 124/97, 194/104, 324/207 and 444/296
+candidate/budget tokens. Mixed 64 improved to 702/2485 (71.7505%).
+The immutable native reports show distinct names, literal random IDs,
+alternating image and command values, and sparse port ranges.
+
+V26 tests finite exact affine and modular numeric templates on original
+field scope indices, including zero-padding and both index directions.
+Every candidate matches every original string before selection; the
+independent reader bounds arithmetic and expansion. Repeated equal-size
+blocks, concise visible conventions and a narrow shared running table
+are additional candidates. All full IDs, native rows, timestamps, status
+values, ports, commands and names remain represented, and complete
+document framing and recovery instructions are counted. Old V25 winners
+remain controls; no fallback to a smaller semantic projection. Use the
+flat immutable case layout, verify source and winner hashes. No external
+calls, native registration, merge or portable promotion.
+
+#### Unresolved contract decision if full-field admission plateaus
+
+A local full-field reversible view is not the same as a recovery-backed
+projection. The latter could expose operational summary or row-level
+facts while retrieving omitted literals from an exact bound record, but
+would no longer demonstrate independent full-field reconstruction from
+the visible document. Do not adopt that contract silently, nor count a
+summary-only ratio as the reduction of a full model task. Any proposal
+would require owner review, independent field-access/negative controls,
+explicit missing/expired recovery behavior, a real installed recovery
+command, and matched utility plus complete token accounting including
+recovery requests, replies and framing. The 70% floor is not relaxed by
+this decision note. V26 remains the strict full-field experiment.
