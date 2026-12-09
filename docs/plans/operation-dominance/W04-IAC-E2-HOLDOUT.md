@@ -42,3 +42,27 @@ exact byte recovery, no invalid replacement, 40% minimum and 70–90% target
 for the eligible lifecycle cohort, zero savings for native controls.
 No new production route, customer/real-cloud or model-utility claim.
 This is a newly designed controlled workload, not an external reviewer.
+
+
+## First capture attempt and oracle correction
+
+Run [48223140056](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48223140056)
+at `62ab60ae0a28c0be0581d86edaf6e235f94440b3` failed the capture oracle.
+Artifact 16247055631 (ZIP SHA-256
+`2758c7f0de31b432d3465043ad6c640b69c1c55e7b3913c898258821b52d294c`)
+retains all eight captured events/saved-plan documents and four explicit
+oracle failures. Both engines emit `noop` in output-event metadata, while
+saved-plan output_changes uses `["no-op"]`. Verified this independently
+against the retained bytes for both scenarios and both engines. The
+failure prevented the diagnostic controls and final state checks. No
+successful qualification is claimed for that run.
+
+Correct the capture and scoring oracles to compare those two format-specific
+spellings while preserving the native lexeme. Rerun the frozen workload
+exactly as specified, including state checks and diagnostics. Keep E1/E2
+unchanged and report their results. In addition, E3 is a separately labeled
+development correction: the E2 grammar with one added literal output action
+`noop` and version marker E3. Keep E1-first, E2-second, E3-third fallback;
+do not rewrite native events or saved-plan JSON. All recovery and profitability
+gates remain. The E3 result on this workload is development evidence, since
+the grammar was informed by the failed holdout. No production integration.
