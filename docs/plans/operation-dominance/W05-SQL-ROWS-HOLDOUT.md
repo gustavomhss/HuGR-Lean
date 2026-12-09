@@ -64,3 +64,45 @@ No change to fixture data, row counts, order, measured query, or frozen R1
 encoder/decoder. Rerun the exact planned corpus; require original truth
 and database hash checks for every case. No silent normalization or
 removal of failed cases. The original failed artifact remains retained.
+
+
+## Corrected frozen R1 holdout — completed
+
+[Run 48228199637](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48228199637)
+passed at `a4bccd913a545ea9e61973b4c4dda9a68c6dd0dd`. Both binary pins,
+frozen R1 source, exact original fixture truth (including embedded CRLF),
+and read-only database hash gates passed. All 28 observations, 14 explicit
+controls, zero capture/scoring errors. 12 eligible reduced views and 16
+unchanged controls. [Artifact 16247534974](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48228199637/artifacts/16247534974),
+ZIP SHA-256 independently checked:
+`1cdd8c494df399e377bff539ca1e0646e11113300e9b85957b6eb03922f88c00`.
+Local ZIP inspection reconciled all 28 stdout/stderr lengths and hashes,
+12 reduced-view hashes and original/recovered digests, and 16 unchanged
+effective token counts. Actual fixture and decoder execution ran in CI.
+
+| Cohort | Original | Effective | Reduction |
+| --- | ---: | ---: | ---: |
+| Grouped JSON | 68,866 | 8,816 | 87.20% |
+| Grouped CSV | 40,287 | 6,105 | 84.85% |
+| Mixed JSON | 52,028 | 22,362 | 57.02% |
+| Mixed CSV | 34,198 | 23,472 | 31.36% |
+| High-cardinality JSON | 54,976 | 46,458 | 15.49% |
+| High-cardinality CSV | 47,656 | 46,726 | 1.95% |
+| All eligible | 298,011 | 153,939 | 48.34% |
+| Global incl. controls | 381,665 | 237,593 | 37.75% |
+
+Global combined stdout/stderr 37.73%. Eligible JSON 55.86%, CSV 37.53%.
+Grouped passes target; mixed JSON passes minimum, mixed CSV and both
+high-cardinality formats fail even the minimum. Do not exclude these
+eligible cohorts after seeing results. The earlier 86.34% development
+aggregate does not generalize to this distribution. The over-row-limit
+controls contribute their native volume to global accounting.
+
+Inspection of actual archived views: repeated large numeric prefixes and
+signed magnitudes remain explicit. The high-cardinality synthetic fixture
+has real lexical correlations: long manifest values recur in other columns
+with exact affixes or slices. These are not independent random values.
+Generic bounded, exact cross-column string relations and integer deltas
+can exploit such structure without claiming arbitrary entropy reduction.
+The holdout becomes development data for any further optimization.
+No runtime registration, release or merge.
