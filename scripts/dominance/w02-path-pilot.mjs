@@ -243,6 +243,10 @@ function controls() {
 const results=[]; let failures=0;
 try {
   controls();
+  if(process.argv[5]==="--holdout") {
+    const {runHoldout}=await import("./w02-ls-files-holdout.mjs");
+    runHoldout({sourcesArg,outputArg,run,tokens,utf8,parse,encode,decode,digest,prefix});
+  } else {
   const knownFiles=new Map();
   for (const [repo,id,expectedExit,expectedTokens,expectedHash] of baseline) {
     const cwd=join(resolve(sourcesArg),repo), operation=id.startsWith("grep")?"git grep":"git "+id;
@@ -315,4 +319,5 @@ try {
   if (process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY,md,{flag:"a"});
   console.log(md);
   if(failures || results.length!==56) process.exitCode=1;
+  }
 } finally { encoder.free(); }
