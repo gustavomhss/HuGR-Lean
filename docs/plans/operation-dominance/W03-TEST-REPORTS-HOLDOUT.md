@@ -64,3 +64,44 @@ expansion, malformed definitions, noncanonical lexemes, truncation and
 cancellation. Compare all previously accepted views byte-for-byte and preserve
 the original encoder/decoder receipts. Do not tune the frozen holdout candidate.
 The pure report codec must have no process I/O or host-specific configuration.
+
+
+## Holdout result — frozen representations
+
+[Run 48208180195](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48208180195)
+completed successfully at `df47651d785e85e048a502f0ab679095bf011aef`.
+All 15/15 observations, zero errors. The frozen-source checks and runner lock
+comparison passed. [Artifact 16240005127](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48208180195/artifacts/16240005127),
+ZIP SHA-256 independently verified:
+`a24b80f966be748afb8b28751eabb842883d38927666fe91dab896e14f3568ca`.
+A separate local ZIP inspection reconciled the exact stdout/stderr SHA-256
+for every case and the archived view hashes/recovery receipts for all reduced
+cases. Runner lock hash is unchanged. The CI exercised the decoder itself;
+the ZIP review is receipt verification, not a second decoder execution.
+
+| Family | Eligible original → effective tokens | Reduction | Combined stdout/stderr |
+| --- | ---: | ---: | ---: |
+| Jest S2 | 37,223 → 17,264 | 53.62% | 51.15% |
+| Vitest S2 | 27,683 → 15,586 | 43.70% | 43.70% |
+| Playwright initial | 89,388 → 33,238 | 62.82% | 62.82% |
+| All eligible, 9/9 | 154,294 → 66,088 | 57.17% | 56.51% |
+| All global, 15/15 | 163,506 → 74,803 | 54.25% | 53.48% |
+
+| Family | Compact | Nested | Parameterized | Retry | Failure |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Jest | 0.00% | 58.17% | 56.20% | 33.74% | 0.00% |
+| Vitest | 0.00% | 47.61% | 45.32% | 26.89% | 0.00% |
+| Playwright | 31.90% | 67.85% | 64.47% | 44.21% | 0.00% |
+
+All three frozen eligible cohorts pass the minimum; none reaches the preferred
+target on this holdout. Jest and Vitest retry cases independently fall below
+40%; do not present them as a qualified retry-specific feature. Each retry
+workload had three intended flaky tests: Jest exposed two invocations for
+each; Vitest retained three prior failure-message arrays but did not expose
+invocation counts; Playwright exposed three failed-then-passed pairs and
+39 total attempts for 36 tests. All three failure controls were exact.
+Jest still has nonempty stderr (including 1,612 tokens for the retry case),
+so no generic document transport widening. Small controls remain in global
+accounting. Numerical selection-study PASS only; pending model utility,
+resource-budget hardening, installed native route, representative real
+projects and review. No product registration, merge or release.
