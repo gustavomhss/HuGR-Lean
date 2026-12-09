@@ -147,3 +147,41 @@ separate versioned research representation based on T2. Keep T1/T2 unchanged.
   Actual tokenizer counts, 40% minimum and 70–90% target. The datasets remain
   development inputs. Independent holdout and production bound/utility/native
   gates are still mandatory.
+
+
+## T3 result — exact decimal residuals and numbered names
+
+[Run 48211740218](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48211740218)
+passed at `25d8a5fb0f5f7c8324123bc757780d0ac692d17d`: 27/27 original
+observations, zero errors. Exact source recovery, numeric residual and
+numbered-name controls passed. The production tree and dependencies were
+unchanged. [Artifact 16241990191](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48211740218/artifacts/16241990191),
+CI-reported ZIP SHA-256 `9f7227a84a9f3a5ab5a752c4bec0d86cab7270f7c13a40f833fbe6a414377575`.
+
+| Cohort | T2 | T3 |
+| --- | ---: | ---: |
+| Initial eligible aggregate | 81.15% | 83.07% |
+| Initial Jest | 83.00% | 85.29% |
+| Initial Vitest | 67.39% | 73.42% |
+| Initial Playwright | 83.83% | 84.63% |
+| Complex eligible aggregate | 74.11% | 75.08% |
+| Complex Jest | 75.71% | 76.01% |
+| Complex Vitest | 65.25% | 68.91% |
+| Complex Playwright | 76.19% | 76.60% |
+| Complex retry aggregate | 60.79% | 62.98% |
+| Complex Jest retry | 62.69% | 65.37% |
+| Complex Vitest retry | 53.68% | 59.08% |
+| Complex Playwright retry | 62.05% | 63.14% |
+
+The initial eligible family cohorts now all reach 70–90%. Complex Vitest
+misses the target by 1.09 percentage points. Retry-only cohorts still miss
+the target. Including stderr, the complex eligible aggregate is 74.21%,
+global 70.10%, retry aggregate 59.26%; Jest retry combined 51.61%.
+T3 is selected for further research based on aggregate improvement, not
+a mixed best-per-fixture score. T1 retains the slightly better historical
+Playwright complex/retry results; no claim that T3 dominates every case.
+All metrics use the existing known development captures, not a new holdout.
+No production registration. Preserve prior artifacts and run an independently
+designed third capture cohort with the frozen chosen codec before any
+qualification or product promotion. Decoder intermediate-allocation and
+utility/native route review remain mandatory.
