@@ -1,0 +1,53 @@
+name: dominance W04 resource candidate qualification
+on:
+  push:
+    branches:
+      - dominance/w04-resource-native
+    paths:
+      - .github/workflows/dominance-w04-resource-candidate.yml
+      - src/profiles/kubectl-resources-json-v2.ts
+      - src/cli/kubectl-resources-*.ts
+      - tests/kubectl-resources-json-v2.test.ts
+      - scripts/dominance/w04-resource-candidate-qualification.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify shared runtime and dependencies remain untouched
+        run: |
+          git diff --exit-code 624da70d48e601b9e602790db987ecf7e57284d3 HEAD -- src/cli/runner.ts src/cli/shell-relay.ts src/cli/index.ts src/cli/global-run.ts src/profiles/kubectl-pods-json-v2-codec.ts src/cli/gh-actions.ts package.json package-lock.json
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/dominance-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+      - name: Check structure, types, focused candidate and existing Pod regressions
+        run: |
+          npm run structure
+          npm run typecheck
+          node --import tsx --test tests/kubectl-resources-json-v2.test.ts tests/kubectl-pods-json-v2-codec.test.ts tests/kubectl-pods-json-v2-view.test.ts tests/cli-kubectl-native-admission.test.ts
+          npm run build
+      - name: Retrieve exact historical cluster artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: dominance-w04-kind-cluster-bb36bf0f37fa837025014a09f21a01978e568b03
+          run-id: 48201784881
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/w04-cluster-artifact
+      - name: Qualify built profile and recovery implementation (not installed capture)
+        run: node scripts/dominance/w04-resource-candidate-qualification.mjs "$RUNNER_TEMP/w04-cluster-artifact/w04-cluster" "$RUNNER_TEMP/w04-resource-candidate" "$RUNNER_TEMP/dominance-deps"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w04-resource-candidate-${{ github.sha }}
+          path: ${{ runner.temp }}/w04-resource-candidate/
+          if-no-files-found: warn
