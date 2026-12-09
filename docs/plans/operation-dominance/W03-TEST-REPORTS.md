@@ -155,3 +155,35 @@ The first candidate may use existing parser/layout helpers, but neither new
 representation is a production profile or a native capture route. No new
 runtime dependencies. The archived reports are development data, never an
 independent validation of the tuned representation.
+
+
+## Schema factoring — development result
+
+[Run 48207591206](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48207591206)
+passed at `93e68760adb68a410aecdeb9d6e4c4654c7b0860`. The unchanged-source
+gate passed. All 24 arm/observation pairs were accounted for, zero errors.
+Exact original bytes, source hashes, counts, index and decoder controls passed.
+The same archived 12 reports were used; this is a tuned development replay,
+not an independent holdout.
+[Artifact 16238459434](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48207591206/artifacts/16238459434),
+CI-reported ZIP SHA-256 `16ac213a1400b320142ae93dd8d4c1265ec1389e8e536713818299c9de390f2c`.
+
+| Family | Initial exact codec | S1 schemas/constants | S2 schemas/constants/exact name relation | Candidate for independent holdout |
+| --- | ---: | ---: | ---: | --- |
+| Jest | 51.96% | 49.71% | 63.18% | S2 |
+| Vitest | 35.64% | 32.45% | 52.09% | S2 |
+| Playwright | 70.26% | 61.39% | 61.39% | Initial codec |
+| All eligible | 60.93% | 54.40% | 60.38% | No pooled promotion |
+
+S2 reaches the Vitest floor by expressing only an exactly verified relationship
+between fullName, ancestorTitles and title. It does not remove assertion
+identity or change numeric lexemes. The mismatched-name negative control
+retains the fullName field literally. S1 and S2 both underperform the initial
+codec for Playwright. All arms and misses remain recorded. No claim of a
+pooled best-per-family benchmark or delivered coverage. Jest still requires
+a qualified transport with nonempty stderr; the existing generic document
+admission is not broadened. The schema decoder is research-only and requires
+production resource-bound review before any reuse. Next gate: freeze the
+selected arm per family, new independent runner fixtures and representative
+holdouts, model utility and installed process proof. No registration, merge
+or release.
