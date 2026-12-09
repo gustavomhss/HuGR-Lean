@@ -91,10 +91,12 @@ try{
       stdio:["pipe","pipe","pipe",turbo?"ignore":"pipe","ipc"]});
     const chunks=[],errors=[];
     child.stdout.on("data",c=>chunks.push(c));child.stderr.on("data",c=>errors.push(c));
-    let drained=false, ready=false, producerExit=null, producer;
+    let drained=false, ready=false, producerExit=null, relayExit=null, stdoutEnded=false, stderrEnded=false, producer;
     const messages=[];
+    child.once("exit",(code,signal)=>{relayExit={code,signal};});
+    child.stdout.once("end",()=>{stdoutEnded=true;});child.stderr.once("end",()=>{stderrEnded=true;});
     await new Promise((resolve,reject)=>{
-      const timer=setTimeout(()=>{producer?.kill("SIGKILL");child.kill("SIGKILL");reject(Error("relay cancellation deadline: "+JSON.stringify({command,disconnect,ready,drained,producerExit,messages,stdout:Buffer.concat(chunks).length,stderr:Buffer.concat(errors).toString()})));},10000);
+      const timer=setTimeout(()=>{producer?.kill("SIGKILL");child.kill("SIGKILL");reject(Error("relay cancellation deadline: "+JSON.stringify({command,disconnect,ready,drained,producerExit,relayExit,stdoutEnded,stderrEnded,messages,stdout:Buffer.concat(chunks).length,stderr:Buffer.concat(errors).toString()})));},10000);
       child.once("error",e=>{clearTimeout(timer);reject(e);});
       child.on("message",m=>{
         messages.push(m);

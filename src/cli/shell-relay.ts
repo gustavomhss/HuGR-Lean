@@ -221,6 +221,11 @@ async function relay(command: string) {
       } else if (code === 0 && !bounded) replacement = reduced(command, buffered, bytes);
       if (cancelled || replacement === undefined) await flush();
       else await forward(stdout, process.stdout, replacement);
+      // The producer has completed and both input streams reached EOF. After
+      // acknowledged output writes, a cancelled structural worker or disconnected
+      // controller must not keep this one-shot relay alive. As with a cancelled
+      // document reducer, there is no later output to publish.
+      if (structural && cancelled) abandoned = true;
     }
   } finally {
     clearTimeout(reportIdle);
