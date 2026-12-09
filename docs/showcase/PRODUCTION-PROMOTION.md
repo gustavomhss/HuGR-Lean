@@ -253,3 +253,19 @@ the previous decoder reconstructs every original native byte. No ID or
 field is dropped, no digest shortened, and the full recovery command is
 included in accounting. Local-bound remains separate from portable admission.
 No production registration, merge or release authorization.
+
+### V12 evidence and V13 inline status columns
+
+V12 exact inverse, local readback and negative controls passed for all 19
+retained observations. Portable threshold remains 15/19; local-bound
+improves to 18/19. Evidence artifact 16247584938, SHA-256
+c44f361e5b4d8e4d1a02db2709832ef83118b38bb008def2559055ad75ed0550.
+The final local miss is 132 versus a 130-token budget; all four portable
+misses need 25–32 fewer tokens. The retained views show full 12-character
+IDs, shared name range, literal operational values and explicit recovery.
+V13 tests co-locating the status/ID label in the shared table, compact
+status framing and a recognizable header without a redundant marker.
+It retains all original fields, full digest in portable mode and the
+complete recovery command. Previous best valid documents remain eligible.
+Local results cannot substitute for the portable gate; both are research,
+not installed runtime lifecycle support. No production registration.

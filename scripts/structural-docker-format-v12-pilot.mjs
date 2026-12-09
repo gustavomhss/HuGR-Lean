@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { readFileSync,readdirSync,writeFileSync,mkdtempSync,mkdirSync,rmSync,lstatSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -135,6 +135,8 @@ function* candidates(p,rows,mode){
     for(const cmd of ["Cmd","Command"])for(const constantLabel of [false,true])
       yield render(p,rows,mode,kind,{names,marker:"Docker",nameLabel:"Names/IDs",group:"inline",age:"Age",sep:"|",idSep:" ",cmd,shared:true,constantLabel});
 }
+export { decode };
+if(process.argv[1] && fileURLToPath(import.meta.url)===resolve(process.argv[1])){
 const [root,out,dir]=process.argv.slice(2);
 if(root==="--recover"){
   const doc=readFileSync(dir,"utf8"),key=hash(doc),f=join(out,"receipts",key+".json"),st=lstatSync(f);
@@ -200,4 +202,5 @@ if(root==="--recover"){
       allPortablePass:rows.every(r=>r.portablePass),allBoundPass:rows.every(r=>r.boundPass),rows,providerCalls:0};
     writeFileSync(out,JSON.stringify(receipt,null,2)+"\n");console.log(JSON.stringify(receipt));
   }finally{rmSync(sandbox,{recursive:true,force:true})}
+}
 }
