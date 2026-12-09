@@ -162,6 +162,21 @@ def fixture_response(slot, index, fault):
         if fault=="wrong-answer": data["choices"][0]["message"]["content"]='{"total":true}'
     return 200,encode(data)
 
+def exit_success(result):
+    """A completed live campaign is not necessarily an accepted campaign."""
+    if result["mode"] == "live":
+        return result["complete"] is True and result["acceptance"] is True
+    return result["mode"] == "fixture" and result["complete"] is True
+
+def check_exit_contract():
+    # Offline mutation controls: no provider access or synthetic live receipt.
+    for complete in (True, False):
+        for acceptance in (True, False, None):
+            assert exit_success({"mode":"live","complete":complete,"acceptance":acceptance}) == (
+                complete and acceptance is True)
+            assert exit_success({"mode":"fixture","complete":complete,"acceptance":acceptance}) == complete
+    assert not exit_success({"mode":"unknown","complete":True,"acceptance":True})
+
 def replay(mode, root, dest, admission, fault):
     plan,bodies=load_plan(root)
     live=mode=="live"
@@ -175,6 +190,7 @@ def replay(mode, root, dest, admission, fault):
         require(all(key.encode() not in b for b in bodies.values()),"credential appears in request")
     else:
         require(admission is None,"fixture admission not allowed")
+        check_exit_contract()
     dest.mkdir(parents=True,exist_ok=False)
     rows=[{"id":s["id"],"case":s["case"],"arm":s["arm"],"requestSha256":s["requestSha256"],
            "status":"NOT_ATTEMPTED","usage":None,"correct":None} for s in plan["slots"]]
@@ -225,7 +241,7 @@ def replay(mode, root, dest, admission, fault):
         "unknownUsage":not complete,"productionActivation":False}
     (dest/"result.json").write_bytes(encode(result))
     print(json.dumps(result))
-    return complete
+    return exit_success(result)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
