@@ -5,6 +5,13 @@ The frozen profile and exact-evidence rules below describe the conservative filt
 Default summarize mode has a separate lossy/recovery contract in the [core manual](src/core/MANUAL.md)
 and [adapter manual](src/opencode/MANUAL.md). [Delivery status](docs/DELIVERY.md) distinguishes the current publication, integrated source and historical artifacts (including 0.4.0 and its limitations); this plan is not a release receipt.
 
+## Expansion roadmap
+
+[Operation Dominance — roadmap v1.0](docs/plans/OPERATION-DOMINANCE.md) freezes the
+coverage-expansion waves, numerical gates (40% minimum; 70–90% target), ownership,
+qualification and competitive measurement policy. It does not supersede the profile,
+module or native process contracts below.
+
 ## Intent
 One local MIT TypeScript package. Deterministic post-execution filtering, no extra model call.
 Recognize command identity, validate the entire supported grammar, preserve declared evidence,
