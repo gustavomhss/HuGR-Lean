@@ -143,3 +143,41 @@ and source digest. Count every token including definitions and literals.
 Keep native on no saving; compare E1 independently with J1/T3 on the
 same six reports. No streaming replacement, runtime admission or
 product integration. The input is a completed offline capture only.
+
+
+## E1 result — event-specific representation
+
+[Run 48217669426](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48217669426)
+passed at `b8cd177c7a1f543d282f62579e307f2fe1078535`: 6/6 original event
+streams, zero errors, seven explicit controls. In addition to the initial
+capture oracle, the replay verified every planned_change address/action
+against the independently generated expected plan. The reduced view retained
+the exact ordered records, timestamp lexemes, resource identities, reasons,
+version and final summary. Small no-change reports remained native.
+[Artifact 16244096814](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48217669426/artifacts/16244096814),
+ZIP SHA-256 independently verified:
+`f94a3f6bffff82deaf1ad773005fca391f89692e150eec6359672a56f1535db3`.
+Separate ZIP inspection verified all six original source hashes and four
+reduced view hashes against the receipts. The CI performed actual decoding.
+
+| Engine | Eligible original | J1 | T3 | E1 | E1 reduction |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Terraform | 4,521 | 4,521 | 2,679 | 1,350 | 70.14% |
+| OpenTofu | 4,572 | 4,572 | 2,670 | 1,346 | 70.56% |
+| Combined eligible | 9,093 | 9,093 | 5,349 | 2,696 | 70.35% |
+| Combined global, including small controls | 9,380 | 9,380 | 5,636 | 2,983 | 68.20% |
+
+Per-case E1 reduction: Terraform repeated 72.26%, varied 67.21%;
+OpenTofu repeated 72.30%, varied 68.16%. The per-engine eligible
+aggregates reach the target, but the varied shape and global totals do
+not reach 70%. All four eligible cases exceed the 40% minimum.
+E1 is a completed-output offline experiment, not a live streaming
+interceptor. The original streams were not rerun.
+
+Disposition: J1 remains the candidate for saved plans and state;
+E1 becomes the candidate for completed plan-event streams. These choices
+are format-level, not best-per-fixture selection. E1 is tuned on the
+original development corpus and still needs independent module/key/provider
+holdout coverage, source/utility review, bounded runtime and installed
+process qualification. No production source, dependency, activation or
+coverage claim changed; no merge or release.
