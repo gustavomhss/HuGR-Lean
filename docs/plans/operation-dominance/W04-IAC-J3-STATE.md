@@ -92,3 +92,40 @@ on all ten archived captures and both index modes; all controls retained.
 No target waiver, producer rerun, native admission, product code or
 dependency change. This is a development correction, not fresh holdout
 evidence.
+
+
+## J4 result — re-planning restores compression
+
+[Run 48221461600](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48221461600)
+passed at `17f7780cf1b6744a145e48e333e4894ed8310579`. Ten state captures,
+20 arm observations, 16 exact reduced views, four native small-control arm
+observations, seven explicit controls, zero errors. The J3 decoder and grammar
+were unchanged. [Artifact 16245384189](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48221461600/artifacts/16245384189),
+ZIP SHA-256 independently verified:
+`fabf0b4717b62f3eb7be53d8d80d45bcee96c967c9cc36189d83f3b78f71e72d`.
+Local ZIP inspection verified all 16 view digests and original/recovered SHA-256
+pairs. Actual recovery ran in CI.
+
+| Cohort | J2 full | J3 full | J4 full | J4 compact |
+| --- | ---: | ---: | ---: | ---: |
+| Initial eligible | 74.14% | 52.66% | 81.34% | 82.48% |
+| Indexed | 54.51% | 48.64% | 63.69% | 67.09% |
+| Nested | 64.69% | 43.88% | 57.21% | 64.58% |
+| Former holdout eligible | 60.05% | 46.05% | 60.16% | 65.72% |
+
+Full-index initial eligible 47,141 -> 8,797 tokens; former holdout eligible
+29,005 -> 11,555. The repeated initial cases reached 85.72% Terraform and
+85.43% OpenTofu. Full-index nested regression against J2 is real; the full
+former-holdout aggregate improves by only 32 tokens. Compact-index values
+are an explicitly different visible index, not like-for-like J2 gains.
+Max observed encoder time 208.10 ms in a single CI replay (not a p95 or
+installed overhead result).
+
+Disposition: accept the diagnosis that raw inlining destroys useful
+structural compression; preserve J4 as a research alternative, not a
+universal replacement. Keep J2 as the current full-index state/plan candidate
+pending an independently justified selection policy. All state shapes now
+exceed the floor, but complex state misses the 70% target. Do not optimize
+these same captures indefinitely or report a mixed best-per-fixture score.
+A new independent holdout, model utility, resource bounds and native
+integration remain open. No runtime registration, merge or release.
