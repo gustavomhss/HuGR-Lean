@@ -1,0 +1,57 @@
+name: dominance W05 SQLite bytecode B3 exact replay
+on:
+  push:
+    branches:
+      - dominance/w05-sql-result-rows
+    paths:
+      - .github/workflows/dominance-w05-sqlite-bytecode-b3.yml
+      - scripts/dominance/w05-sqlite-bytecode-b3-*
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  bytecode:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify previous source and prepare tokenizer
+        run: |
+          git diff --exit-code d2fd29ac190a5c6f8a69ed4b24df050407b47904 HEAD -- src package.json package-lock.json scripts/dominance/w05-r*-sql-rows-*.mjs scripts/dominance/w05-independent-*.py scripts/dominance/w05-independent-*.mjs scripts/dominance/w05-sqlite-plans-* scripts/dominance/w05-sqlite-eqp-t1-* scripts/dominance/w05-sqlite-bytecode-b1-* scripts/dominance/w05-sqlite-bytecode-b2-*
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/bytecode-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          node --check scripts/dominance/w05-sqlite-bytecode-b3-codec.mjs
+          node --check scripts/dominance/w05-sqlite-bytecode-b3-score.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-plans-619bbc4f38babde9aca682406ec35d147cf5a81e
+          run-id: 48236642193
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/bytecode-source
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-bytecode-b2-1eb9aa33b19060c107a8c48ce99c00b3de225c5b
+          run-id: 48238736960
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/bytecode-b2
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-plans-holdout-d2fd29ac190a5c6f8a69ed4b24df050407b47904
+          run-id: 48239352576
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/bytecode-holdout
+      - name: Replay both frozen corpora and compare exact CSV views
+        run: node --import tsx scripts/dominance/w05-sqlite-bytecode-b3-score.mjs "$RUNNER_TEMP/bytecode-source" "$RUNNER_TEMP/bytecode-b2" "$RUNNER_TEMP/bytecode-holdout" "$RUNNER_TEMP/bytecode-results" "$RUNNER_TEMP/bytecode-deps"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sqlite-bytecode-b3-${{ github.sha }}
+          path: ${{ runner.temp }}/bytecode-results/
+          if-no-files-found: warn
