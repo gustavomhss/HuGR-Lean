@@ -40,3 +40,27 @@ cohorts; a green preservation CI alone does not waive numerical misses.
 Record actual latency (exploratory, not p95). No production registration,
 dependency, model calls, merge or release. New controlled data is not an
 external independent reviewer or a proof of production frequency.
+
+
+## Initial capture attempt — fixture transport correction
+
+Run [48227983774](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48227983774)
+at `eaa563c10e95c19021dc26ec035a2263ef25ef4c` retained all 28 captures but
+failed 12 independent fixture comparisons. Both CLI setup input paths
+normalized embedded CRLF in SQL string literals to LF before storing the
+fixture values. The untouched Python truth still required CRLF. Verified
+the discrepancy in the archived native JSON and original manifest.
+[Artifact 16248920588](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48227983774/artifacts/16248920588)
+ZIP SHA-256 independently checked:
+`d67ed5fe19a6abeb856f30feed771b31706e59d58eafbd15c779e4a02ac39b1e`.
+The incomplete scoring report is not a qualified overall result. The
+four high-cardinality cases that did pass their capture oracles measured
+15.49% JSON and 1.95% CSV reduction (both below floor); preserve this
+negative evidence.
+
+Correct only setup transport: express CR and LF using native char()/chr()
+integer literals, rather than embedding physical CRLF in the SQL script.
+No change to fixture data, row counts, order, measured query, or frozen R1
+encoder/decoder. Rerun the exact planned corpus; require original truth
+and database hash checks for every case. No silent normalization or
+removal of failed cases. The original failed artifact remains retained.

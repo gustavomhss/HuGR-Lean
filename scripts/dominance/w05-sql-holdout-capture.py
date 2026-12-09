@@ -83,13 +83,25 @@ def sql_value(v):
     assert isinstance(v, str)
     return "'" + v.replace("'", "''") + "'"
 
-def setup_sql(truth):
+def setup_value(v, engine):
+    # CLI input is line-oriented; emit control characters as SQL scalar
+    # expressions so the database contains the exact fixture value.
+    if not isinstance(v, str) or ("\r" not in v and "\n" not in v):
+        return sql_value(v)
+    function = "char" if engine == "sqlite3" else "chr"
+    parts = []
+    from re import split
+    for part in split(r"([\r\n])", v):
+        parts.append(function + "(" + str(ord(part)) + ")" if part in ("\r","\n") else sql_value(part))
+    return "(" + " || ".join(parts) + ")"
+
+def setup_sql(truth, engine):
     cols = ", ".join(c + (" BIGINT" if c in NUMERIC else " TEXT") for c in COLUMNS)
     out = ["CREATE TABLE inventory (cohort TEXT NOT NULL, ordinal BIGINT NOT NULL, " + cols + ");"]
     for scenario, values in truth.items():
         for ordinal,row in enumerate(values):
             out.append("INSERT INTO inventory VALUES (" + ",".join(
-                [sql_value(scenario),str(ordinal)] + [sql_value(row[c]) for c in COLUMNS]) + ");")
+                [sql_value(scenario),str(ordinal)] + [setup_value(row[c],engine) for c in COLUMNS]) + ");")
     return "\n".join(out) + "\n"
 
 def verify(raw, fmt, expected, projected):
@@ -152,7 +164,7 @@ def main():
             identity = version.stdout.decode("utf-8").strip()
             if engine == "duckdb":
                 assert identity.startswith("v1.3.2") or identity.startswith("1.3.2"), identity
-            setup, setup_ms = run(binary, ["-batch","-init","/dev/null",str(db)],env,root,setup_sql(truth).encode("utf-8"))
+            setup, setup_ms = run(binary, ["-batch","-init","/dev/null",str(db)],env,root,setup_sql(truth,engine).encode("utf-8"))
             if setup.returncode or setup.stderr:
                 (out/(engine+"-setup.stdout")).write_bytes(setup.stdout)
                 (out/(engine+"-setup.stderr")).write_bytes(setup.stderr)
