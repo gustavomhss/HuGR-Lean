@@ -47,11 +47,17 @@ export async function prepareHybridDocker(o:Observation,count:(s:string)=>number
     let id:string;
     try{id=await store.put(raw);if(await store.get(id)!==raw)return native("raw-readback");}
     catch{return native("raw-storage");}
-    for(const b of potential){
-      const view=attachDockerRecall(b.body,id);
-      if(!verifyDockerOperationalView(view,o,id))return native("visible-field-verification");
-      const n=measured(view);
-      if(eligible(n))return {admitted:true,kind:b.tier,selected:view,reason:"qualified-hybrid-candidate",originalTokens,selectedTokens:n};
+    // Prefer the richer tier; within a tier choose the least expensive
+    // verified complete view using the same already-persisted locator.
+    for(const tier of ["operations","roster"] as const){
+      let best:{view:string;tokens:number}|undefined;
+      for(const b of potential.filter(b=>b.tier===tier)){
+        const view=attachDockerRecall(b.body,id);
+        if(!verifyDockerOperationalView(view,o,id))return native("visible-field-verification");
+        const n=measured(view);
+        if(eligible(n)&&(!best||n<best.tokens||(n===best.tokens&&byteSize(view)<byteSize(best.view))))best={view,tokens:n};
+      }
+      if(best)return {admitted:true,kind:tier,selected:best.view,reason:"qualified-hybrid-candidate",originalTokens,selectedTokens:best.tokens};
     }
     // Do not retry publication with a different locator to pass the floor.
     // An unreferenced record, if created, expires through existing TTL.

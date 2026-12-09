@@ -1264,3 +1264,40 @@ All tasks include actual selected output and original hashes;
 strict/partial/native choices are reported separately. No declaration
 of live model utility, native capture dispatch or promotion follows
 from this internal candidate qualification.
+
+### V35 disposition and bounded row-roster correction
+
+Run 48402520660, artifact 16333916459, ZIP SHA-256
+941e8d33bc907462f254758c47cf6ef4f32e08f49e253e9391d20ae3aa325539.
+131/131 focused tests and both restored mutation probes passed.
+All 43 reports preserved their original bytes or exact recovery.
+Retained coverage 35/37, pooled initial 79.72%; fresh consistent
+coverage 3/6, pooled initial 67.40%. The final fresh coverage gate
+failed. Empty (18 tokens) and two-service (102 tokens) outputs
+remained native. Seven-health (303 tokens) admitted one of three
+actual locators at 90 tokens, and preserved raw on the other two.
+The archive digest and original seven-health output were verified.
+No native dispatch or real-model utility claim.
+
+The correction is a single readable row-oriented representation of
+the same Roster tier. Every name is in original order; an explicit
+default Up abbreviates plain Up states only, with special health,
+pause and exit states retained literally. Retain the original
+column layout for repeated/ranged data. Select the least expensive
+independently verified complete layout within Roster, using one
+actual saved 128-bit locator, never repeated publication. Operations
+and strict preference, full raw recall and the exact 70% gate are
+unchanged. No added activation, recovery command or information tier.
+
+Requalify all 43 frozen V35 observations, including all previous
+consistent admissions (38/43), target at least 39/43, and six fixed
+new workloads with target 4/6 (empty and tiny cases counted).
+Evaluate 256 deterministic independent full-length hex locators
+against both roster layouts on retained non-strict reports; the
+seven-health stress cohort must pass all 256, with no worse token
+count for any tested locator. This is finite diagnostic coverage,
+not a mathematical worst-case bound. Actual preparations still
+measure every actual selected document and retain native on failure.
+Full installed recovery, both mutation probes and independent
+visible-field checks remain mandatory. No new codec proliferation,
+external inference or native switch.

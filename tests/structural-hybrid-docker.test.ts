@@ -116,3 +116,30 @@ test("hybrid preserves exact native output when the shared raw directory cannot 
   const r=await prepareHybridDocker(o,tokens(o.output,90,30,25));
   assert.equal(r.admitted,false);assert.equal(r.reason,"raw-storage");assert.equal(r.selected,o.output);
 });
+
+test("row roster keeps default and special states attached to original names",()=>{
+  const o=obs(table([
+    ["111111111111","alpine:3.22",'"sleep 600"',"1 second ago","Up 1 second","","api"],
+    ["222222222222","alpine:3.22",'"sleep 600"',"1 second ago","Up 1 second (Paused)","","batch"],
+    ["333333333333","alpine:3.22",'"sleep 600"',"1 second ago","Up 1 second","","cache"],
+    ["444444444444","alpine:3.22",'"sleep 600"',"1 second ago","Up 1 second (unhealthy)","","db"],
+  ]));
+  const id="a".repeat(32),b=buildDockerOperationalBodies(o,s=>s.length)?.find(b=>b.body.includes("Name|State (default Up)"));assert.ok(b);
+  const view=attachDockerRecall(b.body,id),v=readDockerOperationalView(view);assert.ok(v);
+  assert.deepEqual(v.fields.get("Names"),["api","batch","cache","db"]);
+  assert.deepEqual(v.fields.get("State(no times)"),["Up","Up (Paused)","Up","Up (unhealthy)"]);
+  assert.ok(verifyDockerOperationalView(view,o,id));
+  for(const bad of [view.replace("batch|Up (Paused)","batch"),view.replace("cache\n","api\n"),
+    view.replace("api\nbatch|Up (Paused)","batch|Up (Paused)\napi"),
+    view.replace("db|Up (unhealthy)","db|Up (healthy)"),
+    view.replace("State (default Up)","State"),view.replace("batch|Up (Paused)","batch|Up|Paused")])
+    assert.equal(verifyDockerOperationalView(bad,o,id),false);
+});
+test("hybrid chooses the cheapest verified same-tier view with one actual locator",async t=>{
+  await home(t);const o=obs(),base=tokens(o.output,90,31,31);
+  const r=await prepareHybridDocker(o,s=>s.includes("Name|State (default Up)")?25:base(s));
+  assert.equal(r.kind,"roster");assert.ok(r.selected.includes("Name|State (default Up)"));
+  const parsed=readDockerOperationalView(r.selected);assert.ok(parsed);
+  assert.equal(await new RawStore().get(parsed.id),o.output);
+  assert.equal((await new RawStore().list()).length,1);
+});

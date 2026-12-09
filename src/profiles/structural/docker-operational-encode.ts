@@ -98,7 +98,15 @@ export function buildDockerOperationalBodies(o:Observation,count:(s:string)=>num
     const body=[o.command+" partial "+tier+" ("+rows.length+" rows; raw line=row+1)",...fields].join("\n")+"\n";
     check(byteSize(body)<MAX_BYTES);return {tier,body};
   };
-  return [make("operations",operational),make("roster",common)];
+  // Row-oriented roster for irregular small reports. A declared default
+  // only abbreviates a literal state, never identity or row order.
+  const states=rows.map(r=>state(r[4]!)),out=[make("operations",operational),make("roster",common)];
+  const defaultUp=states.filter(s=>s==="Up").length>=2;
+  const body=[o.command+" partial roster (raw line=row+1)",
+    defaultUp?"Name|State (default Up)":"Name|State",
+    ...names.map((name,i)=>defaultUp&&states[i]==="Up"?name:name+"|"+states[i])].join("\n")+"\n";
+  if(byteSize(body)<MAX_BYTES)out.push({tier:"roster",body});
+  return out;
 }
 export function attachDockerRecall(body:string,id:string):string{
   check(id.length===32&&/^[a-f0-9]{32}$/.test(id),"invalid full raw locator");

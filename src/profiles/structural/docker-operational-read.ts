@@ -58,11 +58,30 @@ function expand(label:string,tag:string,text:string,n:number):string[]{
   }
   throw Error("unknown operational encoding");
 }
+const validOperationalState=(s:string):boolean=>/^(?:Created|Dead|Removal In Progress|Up(?: \((?:Paused|healthy|unhealthy|health: starting)\))?|(?:Exited|Restarting) \(-?[0-9]+\))$/.test(s);
 export function readDockerOperationalView(view:string):View|undefined{
   try{
     check(typeof view==="string"&&view.endsWith("\n")&&!view.includes("\r")&&byteSize(view)<=MAX_BYTES);
     const lines=view.slice(0,-1).split("\n");
-    const h=/^(docker ps(?: -a| --all)?) partial (operations|roster) \(([1-9]\d{0,2}) rows; raw line=row\+1\)$/.exec(lines.shift()??"");
+    const header=lines.shift()??"";
+    const rowHeader=/^(docker ps(?: -a| --all)?) partial roster \(raw line=row\+1\)$/.exec(header);
+    if(rowHeader){
+      const f=/^\[full output: hugr-lean recall ([a-f0-9]{32})\]$/.exec(lines.pop()??"");check(f);
+      const schema=lines.shift(),defaultUp=schema==="Name|State (default Up)";
+      check(defaultUp||schema==="Name|State");
+      check(lines.length>0&&lines.length<=256);
+      const names:string[]=[],states:string[]=[];
+      for(const line of lines){
+        const parts=line.split("|");check(parts.length===2||(defaultUp&&parts.length===1));
+        const nameValue=parts[0]!,state=parts.length===1?"Up":parts[1]!;
+        check(safe(nameValue)&&name.test(nameValue)&&safe(state)&&validOperationalState(state));
+        names.push(nameValue);states.push(state);
+      }
+      check(new Set(names).size===names.length);
+      return {command:rowHeader[1]!,tier:"roster",n:names.length,id:f[1]!,
+        fields:new Map([["Names",names],["State(no times)",states]])};
+    }
+    const h=/^(docker ps(?: -a| --all)?) partial (operations|roster) \(([1-9]\d{0,2}) rows; raw line=row\+1\)$/.exec(header);
     check(h);const command=h[1]!,tier=h[2],n=Number(h[3]);
     check((tier==="operations"||tier==="roster")&&n<=256);
     const f=/^\[full output: hugr-lean recall ([a-f0-9]{32})\]$/.exec(lines.pop()??"");check(f);
@@ -78,7 +97,7 @@ export function readDockerOperationalView(view:string):View|undefined{
     }
     const names=fields.get("Names")!,states=fields.get("State(no times)")!;
     check(names.every(v=>name.test(v))&&new Set(names).size===n);
-    check(states.every(s=>/^(?:Created|Dead|Removal In Progress|Up(?: \((?:Paused|healthy|unhealthy|health: starting)\))?|(?:Exited|Restarting) \(-?[0-9]+\))$/.test(s)));
+    check(states.every(validOperationalState));
     return {command,tier,n,id:f[1]!,fields};
   }catch{return undefined;}
 }
