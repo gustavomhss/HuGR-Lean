@@ -1189,3 +1189,48 @@ and use a genuinely fresh corpus for that implementation. V33 research
 readers and V34 partial views are not yet installed native renderers.
 No further grammar proliferation, provider requests, runtime edits,
 release or merge at this checkpoint.
+
+### Owner-directed hybrid candidate implementation (35)
+
+After the decision checkpoint, the owner's instruction to continue is
+interpreted as approval to implement the explicitly partial hybrid
+candidate with per-substitution 70% and native refusals. It is not an
+authorization for external inference, release, or automatic native
+activation. No-ID was not selected by the study's hybrid policy; do not
+carry that dominated tier into the candidate. Port the two frozen V34
+operational levels to typed pure profiles and an independent reader.
+Prefer the existing typed V30 full-field bound candidate; the V32/V33
+research grammars are not installed code and remain archived controls.
+Accordingly, a few prior research-only strict selections may become
+partial selections; report this separately, not as equivalent
+full-field visibility. Original raw bytes must remain exact.
+
+The internal CLI composition `prepareHybridDocker` reuses the existing
+bound preparation and legacy private RawStore/recall. No new CLI or
+model tool, environment flag, activation path or storage format.
+Only recognized strict token-floor/no-exact-proposal refusals permit
+the operational fallback. Counter, grammar, work, storage or inverse
+failures preserve the native output. Preserve full literal names,
+operational health/pause/exit state, and exact images/ports for
+Operations, with the explicit partial tier and original row order;
+Roster omits the other fields. The independent reader reconstructs
+visible fields and compares them against the original native cells,
+not the encoder's TSV. It does not claim a full-field inverse.
+One real 128-bit random locator is saved and read back before any
+partial replacement; measure the complete actual view, including the
+footer. Never pick the cheapest locator. Operations is preferred when
+it meets the exact integer 70% test, otherwise Roster or raw.
+A byte-only preflight may avoid an obviously oversized record; if
+saved but not selected, the unreferenced raw record expires under
+the existing TTL. Legacy raw storage is local plaintext, subject to
+existing TTL/capacity, purge/eviction and ACL limitations; no new
+cryptographic authentication of its record is claimed.
+
+Qualify the typed candidate and installed recovery, preserve all
+previous typed admissions, include the 37 retained observations and
+a new fixed holdout, actual token accounting, all native fallbacks,
+and failure/mutation tests. Distinguish initial context from
+serialized task costs and freeze real-model utility inputs. Native
+worker/relay dispatch is intentionally unchanged until independent
+review and matched utility proof, including the recovery path and
+native process preservation. No provider calls or merge.

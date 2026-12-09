@@ -544,3 +544,7 @@ limitations, seven-day default TTL and 8 MiB aggregate cap without
 eviction. Do not share the private local directory. The native capture
 route has not been switched to the bound codec; this is recovery
 qualification only, not a new coverage or release claim.
+
+### Hybrid Docker candidate (not activated)
+
+The internal candidate prefers the typed full-field bound view, then explicitly partial Operations (names, state without times, images, ports), then Roster (names and state without times). The header identifies the original row order; native raw line number is row+1. Missing fields can be recovered from the existing private local raw record via `hugr-lean recall ID` or `hugr-lean recall ID --lines N`. Every compact substitution must measure at least 70% initial output token reduction including its real recovery footer; otherwise preserve the original. This candidate is not dispatched by native capture or the installed filter; no release coverage claim follows. Existing raw retention, capacity, permissions and purge rules apply.

@@ -15,3 +15,5 @@ Accountable owner and review contact: `gustavomhss`; the lead assigns an indepen
 - Follow [maintenance](MAINTENANCE.md), [manual](MANUAL.md), and [blast radius](BLAST_RADIUS.md); stop for lead review after green CI.
 
 `structural-bound-docker.ts` is an internal candidate composition of pure 70% admission and verified local persistence. The existing structural recovery command dispatches to its exact reader; preparation is not registered with a native capture route. Require installed recovery and fresh holdout proof, then separate native/utility review before activation.
+
+`structural-hybrid-docker.ts` owns the internal hybrid composition and exact per-substitution 70% gate with existing local recovery. It does not register a new command or native route. Actual installed recovery, independent utility and native preservation review remain mandatory before activation.
