@@ -514,3 +514,29 @@ entire document; all selected compact views require keyed readback.
 The combined 25-observation gate includes the failed V20 workloads.
 No claim that the generic format reaches the floor before measurement.
 No native activation, provider calls, portable admission or release.
+
+### V21 evidence and V22 structural factoring
+
+V21 completed all 25 exact candidate reconstructions with all 19 original
+admissions preserved; only 1/6 of the V20 development observations passed.
+Run 48232632741, artifact 16250408788, ZIP SHA-256
+a4292660bf9275bf2105a523cec1909de506e511fc069e37c1a43ccb087c1a23.
+The V20 cohort is now development data. Mixed 64 improved from 1951 to
+749 candidate tokens versus a 745-token budget, still refused. Short 8
+needs 27 fewer tokens, irregular 8 needs 99, mixed 16 needs 181,
+and irregular 24 needs 272. All misses retain native output.
+
+V22 factors repeated numeric command/status templates across distinct
+shapes, exact second-duration spellings, and two independently repeated
+name components. It tests four bounded layouts and shorter explicit
+decoding conventions, preserving the full literal IDs and every field.
+The independent reader expands the grammar and verifies exact native/TSV
+bytes; the entire document including legends and recovery instruction
+is counted. The existing V19/V21 exact candidates remain eligible, and
+any V21 candidate token regression fails qualification. Receipts include
+each residual budget and the measured standalone literal-ID token cost,
+which is diagnostic and not a mathematical lower bound. No hidden field
+aliases, changed denominator, weakened floor, external calls, or runtime
+activation. A material residual gap may require a different explicitly
+approved semantic/recovery contract; do not declare such a change as
+lossless visible-field parity or silently substitute it.
