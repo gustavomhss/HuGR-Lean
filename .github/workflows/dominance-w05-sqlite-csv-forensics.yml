@@ -1,0 +1,57 @@
+name: dominance W05 conventional CSV utility forensics
+on:
+  push:
+    branches:
+      - dominance/w05-sql-result-rows
+    paths:
+      - .github/workflows/dominance-w05-sqlite-csv-forensics.yml
+      - scripts/dominance/w05-sqlite-csv-forensics.py
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Guard frozen product and utility protocols
+        run: |
+          git diff --exit-code 11492936a37e57ec2ceed92a68e1340573012be2 HEAD -- src tests package.json package-lock.json scripts/dominance/w05-sqlite-utility-packet.py scripts/dominance/w05-sqlite-utility-grade.py scripts/dominance/w05-sqlite-csv-utility-*
+          python3 -m py_compile scripts/dominance/w05-sqlite-csv-forensics.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-csv-utility-prompts-11492936a37e57ec2ceed92a68e1340573012be2
+          run-id: 48474490766
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/packet
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-csv-utility-key-11492936a37e57ec2ceed92a68e1340573012be2
+          run-id: 48474490766
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/packet
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-csv-utility-raw-11492936a37e57ec2ceed92a68e1340573012be2
+          run-id: 48474490766
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/provider
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-csv-utility-graded-11492936a37e57ec2ceed92a68e1340573012be2
+          run-id: 48474490766
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/graded
+      - name: Reconcile exact observed errors and actual token receipts
+        run: python3 scripts/dominance/w05-sqlite-csv-forensics.py "$RUNNER_TEMP/packet" "$RUNNER_TEMP/provider" "$RUNNER_TEMP/graded" "$RUNNER_TEMP/forensics"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sqlite-csv-forensics-${{ github.sha }}
+          path: ${{ runner.temp }}/forensics/
+          if-no-files-found: warn

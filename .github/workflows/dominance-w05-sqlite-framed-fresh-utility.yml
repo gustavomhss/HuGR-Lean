@@ -1,0 +1,111 @@
+name: dominance W05 framed CSV fresh debugging utility
+on:
+  push:
+    branches:
+      - dominance/w05-sql-result-rows
+    paths:
+      - .github/workflows/dominance-w05-sqlite-framed-fresh-utility.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dominance-w05-sqlite-nemotron-free
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event_name == 'push' && github.run_attempt == 1 && github.event.before == '9f2b115776a11c5402fb9daa90121bc5c30ae501'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Guard frozen product and original evidence
+        run: |
+          git diff --exit-code 9f2b115776a11c5402fb9daa90121bc5c30ae501 HEAD -- src tests package.json package-lock.json scripts/dominance/w05-sqlite-framed-csv-* scripts/dominance/w05-sqlite-csv-utility-* scripts/dominance/w05-sqlite-utility-grade.py scripts/dominance/w05-sqlite-utility-packet.py
+          python3 -m py_compile scripts/dominance/w05-sqlite-framed-fresh-grade.py
+          node --check scripts/dominance/w05-sqlite-framed-fresh-evaluate.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-framed-csv-prompts-9f2b115776a11c5402fb9daa90121bc5c30ae501
+          run-id: 48639365139
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/packet
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-framed-csv-key-9f2b115776a11c5402fb9daa90121bc5c30ae501
+          run-id: 48639365139
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/key
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-framed-csv-evidence-9f2b115776a11c5402fb9daa90121bc5c30ae501
+          run-id: 48639365139
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/evidence
+      - name: Verify the exact fresh corpus, paired prompts, independent typed oracle and all controls
+        run: python3 scripts/dominance/w05-sqlite-framed-fresh-grade.py verify "$RUNNER_TEMP/packet" "$RUNNER_TEMP/key" "$RUNNER_TEMP/evidence"
+  evaluate:
+    needs: verify
+    if: github.run_attempt == 1 && needs.verify.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-framed-csv-prompts-9f2b115776a11c5402fb9daa90121bc5c30ae501
+          run-id: 48639365139
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/prompts
+      - name: Validate the frozen request hashes without credential
+        run: node scripts/dominance/w05-sqlite-framed-fresh-evaluate.mjs "$RUNNER_TEMP/prompts" "$RUNNER_TEMP/results" --validate-only
+      - name: Evaluate the 20 synthetic prompts on the authorized free endpoint once
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: node scripts/dominance/w05-sqlite-framed-fresh-evaluate.mjs "$RUNNER_TEMP/prompts" "$RUNNER_TEMP/results"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sqlite-framed-fresh-raw-${{ github.sha }}
+          path: ${{ runner.temp }}/results/
+          if-no-files-found: warn
+  grade:
+    needs: evaluate
+    if: always() && needs.evaluate.result != 'skipped' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-framed-csv-prompts-9f2b115776a11c5402fb9daa90121bc5c30ae501
+          run-id: 48639365139
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/packet
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-framed-csv-key-9f2b115776a11c5402fb9daa90121bc5c30ae501
+          run-id: 48639365139
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/key
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-framed-fresh-raw-${{ github.sha }}
+          path: ${{ runner.temp }}/results
+      - name: Strictly grade all paired debugging answers and reconcile actual usage
+        run: python3 scripts/dominance/w05-sqlite-framed-fresh-grade.py grade "$RUNNER_TEMP/packet" "$RUNNER_TEMP/key" "$RUNNER_TEMP/results" "$RUNNER_TEMP/graded"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sqlite-framed-fresh-graded-${{ github.sha }}
+          path: ${{ runner.temp }}/graded/
+          if-no-files-found: warn

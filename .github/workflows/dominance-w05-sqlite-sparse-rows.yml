@@ -1,0 +1,50 @@
+name: dominance W05 SQLite sparse ordered rows
+on:
+  push:
+    branches:
+      - dominance/w05-sql-result-rows
+    paths:
+      - .github/workflows/dominance-w05-sqlite-sparse-rows.yml
+      - scripts/dominance/w05-sqlite-sparse-rows-*
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Guard frozen runtime, direct study and utility oracle
+        run: |
+          git diff --exit-code ca42d87f9de6266350a5fabb25dd2af456c54fde HEAD -- src tests package.json package-lock.json scripts/dominance/w05-sqlite-direct-rows-* scripts/dominance/w05-sqlite-utility-packet.py scripts/dominance/w05-sqlite-utility-grade.py
+          python3 -m py_compile scripts/dominance/w05-sqlite-sparse-rows-prepare.py
+          node --check scripts/dominance/w05-sqlite-sparse-rows-score.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/sparse-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          npm run build
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-direct-rows-ca42d87f9de6266350a5fabb25dd2af456c54fde
+          run-id: 48408722450
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/sparse-source
+      - name: Verify prior receipts and both new row-local grammars
+        run: python3 scripts/dominance/w05-sqlite-sparse-rows-prepare.py "$RUNNER_TEMP/sparse-source" "$RUNNER_TEMP/sparse-prepared"
+      - name: Score complete visible output with verified original readback
+        run: node scripts/dominance/w05-sqlite-sparse-rows-score.mjs "$RUNNER_TEMP/sparse-prepared" "$RUNNER_TEMP/sparse-results" "$RUNNER_TEMP/sparse-deps"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sqlite-sparse-rows-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/sparse-prepared/
+            ${{ runner.temp }}/sparse-results/
+          if-no-files-found: warn

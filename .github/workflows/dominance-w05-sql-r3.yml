@@ -1,0 +1,67 @@
+name: dominance W05 exact R3 projection-independent rows
+on:
+  push:
+    branches:
+      - dominance/w05-sql-result-rows
+    paths:
+      - .github/workflows/dominance-w05-sql-r3.yml
+      - scripts/dominance/w05-r3-sql-rows-*.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  r3:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify frozen product and R1 R2 research sources
+        run: |
+          git diff --exit-code 624da70d48e601b9e602790db987ecf7e57284d3 HEAD -- src package.json package-lock.json
+          git diff --exit-code cd1d0b8579b40b532ffa743a1b3c4f4ee33e829b HEAD -- scripts/dominance/w05-sql-rows-codec.mjs scripts/dominance/w05-sql-rows-capture.py scripts/dominance/w05-sql-rows-study.mjs
+          git diff --exit-code a4bccd913a545ea9e61973b4c4dda9a68c6dd0dd HEAD -- scripts/dominance/w05-sql-holdout-capture.py scripts/dominance/w05-sql-holdout-score.mjs
+          git diff --exit-code fc158456431c25b44ef291979dcb6329e2cf52fc HEAD -- scripts/dominance/w05-r2-sql-rows-codec.mjs scripts/dominance/w05-r2-sql-rows-study.mjs
+          git diff --exit-code a2cea3eb13f1199b133b170900b12a351001ab70 HEAD -- scripts/dominance/w05-independent-r2-capture.py scripts/dominance/w05-independent-r2-score.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/sql-r3-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          node --check scripts/dominance/w05-r3-sql-rows-codec.mjs
+          node --check scripts/dominance/w05-r3-sql-rows-study.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sql-rows-cd1d0b8579b40b532ffa743a1b3c4f4ee33e829b
+          run-id: 48227354900
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/sql-r3-initial
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sql-holdout-a4bccd913a545ea9e61973b4c4dda9a68c6dd0dd
+          run-id: 48228199637
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/sql-r3-holdout
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sql-r2-fc158456431c25b44ef291979dcb6329e2cf52fc
+          run-id: 48228745966
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/sql-r3-r2
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sql-r2-holdout-a2cea3eb13f1199b133b170900b12a351001ab70
+          run-id: 48229631315
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/sql-r3-third
+      - name: Compare exact R3 against all 76 frozen observations
+        run: node --import tsx scripts/dominance/w05-r3-sql-rows-study.mjs "$RUNNER_TEMP/sql-r3-initial" "$RUNNER_TEMP/sql-r3-holdout" "$RUNNER_TEMP/sql-r3-r2" "$RUNNER_TEMP/sql-r3-third" "$RUNNER_TEMP/sql-r3-results" "$RUNNER_TEMP/sql-r3-deps"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sql-r3-${{ github.sha }}
+          path: ${{ runner.temp }}/sql-r3-results/
+          if-no-files-found: warn

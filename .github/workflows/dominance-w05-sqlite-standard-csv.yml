@@ -1,0 +1,70 @@
+name: dominance W05 SQLite standard CSV projection and utility diagnosis
+on:
+  push:
+    branches:
+      - dominance/w05-sql-result-rows
+    paths:
+      - .github/workflows/dominance-w05-sqlite-standard-csv.yml
+      - scripts/dominance/w05-sqlite-standard-csv-*
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Guard frozen product and utility protocols
+        run: |
+          git diff --exit-code 0ebe46dd59334c802f921c787b71abfab3b1fe36 HEAD -- src tests package.json package-lock.json scripts/dominance/w05-sqlite-utility-packet.py scripts/dominance/w05-sqlite-utility-grade.py scripts/dominance/w05-sqlite-sparse-utility-*
+          python3 -m py_compile scripts/dominance/w05-sqlite-standard-csv-prepare.py
+          node --check scripts/dominance/w05-sqlite-standard-csv-score.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/projection-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          npm run build
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-sparse-utility-prompts-e362e333bef5a8ffce6a5aeb111bc4d7de9de2fd
+          run-id: 48465776773
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/projection-packet
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-sparse-utility-key-e362e333bef5a8ffce6a5aeb111bc4d7de9de2fd
+          run-id: 48465776773
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/projection-key
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-sparse-utility-continuation-raw-0ebe46dd59334c802f921c787b71abfab3b1fe36
+          run-id: 48468385597
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/projection-combined
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-sparse-utility-continuation-graded-0ebe46dd59334c802f921c787b71abfab3b1fe36
+          run-id: 48468385597
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/projection-graded
+      - name: Diagnose retained responses and verify standard CSV row semantics
+        run: |
+          cp "$RUNNER_TEMP/projection-key/packet/answer-key.json" "$RUNNER_TEMP/projection-packet/answer-key.json"
+          python3 scripts/dominance/w05-sqlite-standard-csv-prepare.py "$RUNNER_TEMP/projection-packet" "$RUNNER_TEMP/projection-combined" "$RUNNER_TEMP/projection-graded" "$RUNNER_TEMP/projection-prepared"
+      - name: Score complete visible conventional CSV with exact local original recovery
+        run: node scripts/dominance/w05-sqlite-standard-csv-score.mjs "$RUNNER_TEMP/projection-prepared" "$RUNNER_TEMP/projection-results" "$RUNNER_TEMP/projection-deps"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sqlite-standard-csv-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/projection-prepared/
+            ${{ runner.temp }}/projection-results/
+          if-no-files-found: warn

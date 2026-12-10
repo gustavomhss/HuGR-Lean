@@ -1,0 +1,75 @@
+name: dominance W05 SQLite isolated receipt candidate
+on:
+  push:
+    branches:
+      - dominance/w05-sql-result-rows
+    paths:
+      - .github/workflows/dominance-w05-sqlite-receipt-candidate.yml
+      - scripts/dominance/w05-sqlite-receipt-candidate.mjs
+      - src/cli/sqlite-bytecode-admission.ts
+      - src/cli/sqlite-bytecode-report.ts
+      - tests/sqlite-bytecode-report.test.ts
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Guard frozen source and shared process seams
+        run: |
+          git diff --exit-code 1a0437b233cc0d168e3dcce4d6c52a1822caaa9f HEAD -- src ':(exclude)src/cli/sqlite-bytecode-admission.ts' ':(exclude)src/cli/sqlite-bytecode-report.ts' tests ':(exclude)tests/sqlite-bytecode-report.test.ts' package.json package-lock.json scripts/dominance/w05-sqlite-lexical-profile-score.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/receipt-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          npm run typecheck
+          npm run structure
+          npm run build
+          node --import tsx --test tests/sqlite-bytecode.test.ts tests/sqlite-bytecode-selection.test.ts tests/sqlite-bytecode-report.test.ts
+          node --check scripts/dominance/w05-sqlite-receipt-candidate.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-plans-619bbc4f38babde9aca682406ec35d147cf5a81e
+          run-id: 48236642193
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/receipt-first
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-plans-holdout-d2fd29ac190a5c6f8a69ed4b24df050407b47904
+          run-id: 48239352576
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/receipt-second
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-b3-holdout-2dadc23b956806e680ccd5d77f61b96213e91d4c
+          run-id: 48240382256
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/receipt-third
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-lexical-holdout-3e82d54ca5e89d71e5f23e72143820f4db81f138
+          run-id: 48342232275
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/receipt-fourth
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-lexical-profile-1a0437b233cc0d168e3dcce4d6c52a1822caaa9f
+          run-id: 48367030451
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/receipt-selector
+      - name: Score full receipt including actual local readback
+        run: node scripts/dominance/w05-sqlite-receipt-candidate.mjs "$RUNNER_TEMP/receipt-first" "$RUNNER_TEMP/receipt-second" "$RUNNER_TEMP/receipt-third" "$RUNNER_TEMP/receipt-fourth" "$RUNNER_TEMP/receipt-selector" "$RUNNER_TEMP/receipt-results" "$RUNNER_TEMP/receipt-deps"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sqlite-receipt-candidate-${{ github.sha }}
+          path: ${{ runner.temp }}/receipt-results/
+          if-no-files-found: warn

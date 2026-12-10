@@ -1,0 +1,70 @@
+name: dominance W05 framed CSV and fresh debugging holdout
+on:
+  push:
+    branches:
+      - dominance/w05-sql-result-rows
+    paths:
+      - .github/workflows/dominance-w05-sqlite-framed-csv.yml
+      - scripts/dominance/w05-sqlite-framed-csv-*
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Guard frozen product and previous evidence
+        run: |
+          git diff --exit-code b2c96f8b969e396d856a7fca02621c00e77318bb HEAD -- src tests package.json package-lock.json scripts/dominance/w05-sqlite-standard-csv-* scripts/dominance/w05-sqlite-csv-utility-* scripts/dominance/w05-sqlite-csv-forensics.py scripts/dominance/w05-sqlite-utility-packet.py scripts/dominance/w05-sqlite-lexical-holdout-capture.py
+          python3 -m py_compile scripts/dominance/w05-sqlite-framed-csv-capture.py scripts/dominance/w05-sqlite-framed-csv-prepare.py
+          node --check scripts/dominance/w05-sqlite-framed-csv-score.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/framed-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          npm run build
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-standard-csv-702f95dff35dd798321597874a968281f27348de
+          run-id: 48473905902
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/archive
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-csv-forensics-b2c96f8b969e396d856a7fca02621c00e77318bb
+          run-id: 48632496917
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/forensics
+      - name: Capture fresh synthetic shipping domain once per observation
+        run: python3 scripts/dominance/w05-sqlite-framed-csv-capture.py "$RUNNER_TEMP/fresh"
+      - name: Reconcile archived and fresh facts and debugging truth
+        run: python3 scripts/dominance/w05-sqlite-framed-csv-prepare.py "$RUNNER_TEMP/archive" "$RUNNER_TEMP/fresh" "$RUNNER_TEMP/forensics" "$RUNNER_TEMP/prepared"
+      - name: Score full receipt and freeze fresh prompts without model calls
+        run: node scripts/dominance/w05-sqlite-framed-csv-score.mjs "$RUNNER_TEMP/prepared" "$RUNNER_TEMP/results" "$RUNNER_TEMP/framed-deps"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sqlite-framed-csv-evidence-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/fresh/
+            ${{ runner.temp }}/prepared/
+            ${{ runner.temp }}/results/report.json
+            ${{ runner.temp }}/results/views/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dominance-w05-sqlite-framed-csv-prompts-${{ github.sha }}
+          path: ${{ runner.temp }}/results/packet/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dominance-w05-sqlite-framed-csv-key-${{ github.sha }}
+          path: ${{ runner.temp }}/results/key/
+          if-no-files-found: error

@@ -1,0 +1,39 @@
+name: dominance W05 SQLite lexical oracle diagnostic
+on:
+  push:
+    branches:
+      - dominance/w05-sql-result-rows
+    paths:
+      - .github/workflows/dominance-w05-sqlite-oracle-diagnostic.yml
+      - scripts/dominance/w05-sqlite-oracle-diagnostic.py
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify original fixture and codec remain unchanged
+        run: |
+          git diff --exit-code 3e82d54ca5e89d71e5f23e72143820f4db81f138 HEAD -- src tests package.json package-lock.json scripts/dominance/w05-sqlite-counter-policy.mjs scripts/dominance/w05-sqlite-lexical-holdout-*
+          python3 -m py_compile scripts/dominance/w05-sqlite-oracle-diagnostic.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-lexical-holdout-3e82d54ca5e89d71e5f23e72143820f4db81f138
+          run-id: 48342232275
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/oracle-source
+      - name: Compare archived source formats and report exact differing codepoints
+        run: python3 scripts/dominance/w05-sqlite-oracle-diagnostic.py "$RUNNER_TEMP/oracle-source/lexical-captures" "$RUNNER_TEMP/oracle-diagnostic"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sqlite-oracle-diagnostic-${{ github.sha }}
+          path: ${{ runner.temp }}/oracle-diagnostic/
+          if-no-files-found: warn

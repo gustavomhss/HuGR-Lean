@@ -1,0 +1,82 @@
+name: dominance W05 SQLite authorized Nemotron utility evaluation
+on:
+  push:
+    branches:
+      - dominance/w05-sql-result-rows
+    paths:
+      - .github/workflows/dominance-w05-sqlite-utility-nemotron-once.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dominance-w05-sqlite-nemotron-once
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    if: github.event_name == 'push' && github.run_attempt == 1 && github.event.before == '9de99cd8439b6922db8e9e6840cfee4279ee1b41'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Guard frozen product and prospective evaluation protocol
+        run: |
+          git diff --exit-code 9de99cd8439b6922db8e9e6840cfee4279ee1b41 HEAD -- src tests package.json package-lock.json scripts/dominance/w05-sqlite-utility-packet.py scripts/dominance/w05-sqlite-utility-grade.py
+          node --check scripts/dominance/w05-sqlite-utility-nemotron-once.mjs
+          python3 -m py_compile scripts/dominance/w05-sqlite-utility-accounting.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-utility-prompts-9de99cd8439b6922db8e9e6840cfee4279ee1b41
+          run-id: 48371430022
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/nemotron-prompts
+      - name: Validate all frozen prompts and budget without model calls
+        run: node scripts/dominance/w05-sqlite-utility-nemotron-once.mjs "$RUNNER_TEMP/nemotron-prompts" "$RUNNER_TEMP/nemotron-results" --validate-only
+      - name: Evaluate authorized synthetic SQLite prompts once
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: node scripts/dominance/w05-sqlite-utility-nemotron-once.mjs "$RUNNER_TEMP/nemotron-prompts" "$RUNNER_TEMP/nemotron-results"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sqlite-nemotron-raw-${{ github.sha }}
+          path: ${{ runner.temp }}/nemotron-results/
+          if-no-files-found: warn
+  grade:
+    needs: evaluate
+    if: always() && needs.evaluate.result != 'skipped' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-utility-prompts-9de99cd8439b6922db8e9e6840cfee4279ee1b41
+          run-id: 48371430022
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/nemotron-packet
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-utility-answer-key-9de99cd8439b6922db8e9e6840cfee4279ee1b41
+          run-id: 48371430022
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/nemotron-packet
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-nemotron-raw-${{ github.sha }}
+          path: ${{ runner.temp }}/nemotron-results
+      - name: Grade offline and reconcile real provider accounting
+        run: python3 scripts/dominance/w05-sqlite-utility-accounting.py "$RUNNER_TEMP/nemotron-packet" "$RUNNER_TEMP/nemotron-results" "$RUNNER_TEMP/nemotron-graded"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sqlite-nemotron-graded-${{ github.sha }}
+          path: ${{ runner.temp }}/nemotron-graded/
+          if-no-files-found: warn

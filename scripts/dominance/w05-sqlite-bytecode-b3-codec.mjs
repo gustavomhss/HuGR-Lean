@@ -1,0 +1,326 @@
+// B3 CSV-only research; frozen internal B2 donor at 1eb9aa33b19060c107a8c48ce99c00b3de225c5b.
+// Exact lexical scanner donor: frozen internal MIT R3
+// at 83a66f163a8968edacc7898fac749b55d0ecd062; no native registration.
+import {createHash} from "node:crypto";
+import {parseJson} from "../../src/core/structured-json.ts";
+import {safeJsonText} from "../../src/profiles/kubectl-pods-json-model.ts";
+const LIMIT=1024*1024,MAX_ROWS=512,MAX_COLS=8,MAX_GROUPS=128;
+const bytes=s=>Buffer.byteLength(s,"utf8"),sha=s=>createHash("sha256").update(s).digest("hex");
+const keys=["addr","opcode","p1","p2","p3","p4","p5","comment"];
+const integer=/^(?:0|-?[1-9][0-9]{0,23})$/u,opcode=/^[A-Za-z][A-Za-z0-9_]{0,63}$/u;
+const alphabet="0123456789abcdefghijklmnopqrstuvwxyz";
+const marker="# SQLite bytecode B3 ";
+const legend="# addr=0..n-1; [layout,width,order,defaults]; defaults=p1,p2,p3,p4,p5,comment. [opcode,mask,fields...] bit j=explicit field j, else default. Base36 order. Scalar=constant; V=list; D=dict+indices; S=default+1 exception mask+values; Z=start+step; Q=one decimal digit per value; A=addr+offset field.";
+function jsonRows(source){
+  const root=parseJson(source);
+  if(root?.kind!=="array"||!root.items.length||root.items.length>MAX_ROWS)return;
+  const first=root.items[0];
+  if(first.kind!=="object"||!first.entries.length||first.entries.length>MAX_COLS)return;
+  const columns=first.entries.map(e=>e.name),parts=[];
+  function layout(row){
+    if(row.kind!=="object"||row.entries.length!==columns.length||
+       row.entries.some((e,i)=>e.name!==columns[i]||e.value.kind!=="scalar"))return;
+    const gaps=[],cells=[];let at=row.span[0];
+    for(const e of row.entries){gaps.push(source.slice(at,e.value.span[0]));cells.push(source.slice(...e.value.span));at=e.value.span[1];}
+    gaps.push(source.slice(at,row.span[1]));
+    return {gaps,cells};
+  }
+  const initial=layout(first);if(!initial)return;
+  parts.push(...initial.gaps);
+  const rows=[],before=source.slice(0,first.span[0]),after=source.slice(root.items.at(-1).span[1]);
+  const between=root.items.length>1?source.slice(first.span[1],root.items[1].span[0]):",";
+  for(let i=0;i<root.items.length;i++){
+    const row=root.items[i],parsed=layout(row);
+    if(!parsed||parsed.gaps.some((x,j)=>x!==parts[j]))return;
+    if(i&&source.slice(root.items[i-1].span[1],row.span[0])!==between)return;
+    rows.push(parsed.cells);
+  }
+  return {meta:{format:"json",rows:rows.length,columns,before,between,after,parts},rows};
+}
+
+// Strict finite CSV scanner; retain quoting and delimiters, not inferred SQL types.
+function csvRows(source){
+  const records=[],ends=[];let fields=[],at=0;
+  function finish(end){
+    if(fields.length>MAX_COLS||records.length>=MAX_ROWS+1)throw Error("row bound");
+    records.push(fields);ends.push(end);fields=[];
+  }
+  while(at<source.length){
+    const start=at;
+    if(source[at]==='"'){
+      at++;let closed=false;
+      while(at<source.length){
+        if(source[at]!=='"'){at++;continue;}
+        at++;
+        if(source[at]==='"'){at++;continue;}
+        closed=true;break;
+      }
+      if(!closed)return;
+    }else{
+      while(at<source.length&&source[at]!==","&&source[at]!=="\n"&&source[at]!=="\r"){
+        if(source[at]==='"')return;at++;
+      }
+    }
+    fields.push(source.slice(start,at));
+    if(fields.length>MAX_COLS)return;
+    const next=source[at];
+    if(next===","){at++;if(at===source.length)return;continue;}
+    if(next==="\n"){at++;finish("\n");continue;}
+    if(next==="\r"&&source[at+1]==="\n"){at+=2;finish("\r\n");continue;}
+    return; // require complete record terminator; no guessed EOF field
+  }
+  if(fields.length||records.length<2||records.length>MAX_ROWS+1)return;
+  const header=records[0],eol=ends[0],columns=header.map(s=>s.startsWith('"')?s.slice(1,-1).replaceAll('""','"'):s);
+  if(!columns.length||columns.some(s=>!s)||new Set(columns).size!==columns.length||
+     records.some(r=>r.length!==columns.length)||ends.some(s=>s!==eol))return;
+  return {meta:{format:"csv",rows:records.length-1,columns,header:header.join(",")+eol,eol},
+    rows:records.slice(1).map(r=>r.map(s=>JSON.stringify(s)))};
+}
+function parseSource(source,format){
+  if(typeof source!=="string"||source.length>LIMIT||!safeJsonText(source))return;
+  if(format==="json")return jsonRows(source);
+  if(format==="csv")return csvRows(source);
+}
+const arr=a=>"["+a.join(",")+"]";
+function exactString(raw){
+  try{const x=JSON.parse(raw);return typeof x==="string"&&JSON.stringify(x)===raw?x:undefined;}catch{return undefined;}
+}
+
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function scalar(s){
+  const n=parseJson(s);
+  return n?.kind==="scalar"&&n.span[0]===0&&n.span[1]===s.length;
+}
+function normalize(parsed){
+  if(!parsed||!same(parsed.meta.columns,keys)||parsed.rows.length<4)return;
+  const fmt=parsed.meta.format,rows=[];
+  for(let i=0;i<parsed.rows.length;i++){
+    const raw=parsed.rows[i];
+    const values=fmt==="csv"?raw.map(s=>{const v=exactString(s);if(v===undefined)throw Error("csv cell");return integer.test(v)?v:s;}):raw;
+    if(values[0]!==String(i)||!values.every(scalar))return;
+    const op=exactString(values[1]);
+    if(op===undefined||!opcode.test(op)||![2,3,4,6].every(j=>integer.test(values[j])))return;
+    // p4/comment are preserved raw lexemes; no coercion of SQL values.
+    if(fmt==="json"&&[5,7].some(j=>values[j]!=="null"&&parseJson(values[j])?.value===undefined))return;
+    rows.push({op,fields:values.slice(2)});
+  }
+  return {meta:parsed.meta,rows};
+}
+function bestField(values,tc,addresses){
+  const n=values.length,d=[...new Set(values)];
+  if(d.length===1)return values[0];
+  const options=['["V",'+arr(values)+']'];
+  if(d.length<=36&&d.length<n){
+    const ids=new Map(d.map((v,i)=>[v,alphabet[i]]));
+    options.push('["D",'+arr(d)+','+JSON.stringify(values.map(v=>ids.get(v)).join(""))+']');
+  }
+  const freq=new Map();
+  for(const v of values)freq.set(v,(freq.get(v)??0)+1);
+  const base=[...freq].sort((a,b)=>b[1]-a[1])[0][0],mask=values.map(v=>v===base?"0":"1").join("");
+  const exceptions=values.filter(v=>v!==base);
+  if(n-exceptions.length>=2)options.push('["S",'+base+','+JSON.stringify(mask)+','+arr(exceptions)+']');
+  if(n>=3&&values.every(v=>integer.test(v))){
+    const v=values.map(BigInt),step=v[1]-v[0];
+    if(step!==0n&&integer.test(String(step))&&v.every((x,i)=>x===v[0]+BigInt(i)*step))
+      options.push('["Z",'+v[0]+','+step+']');
+  }
+  if(values.every(v=>/^[0-9]$/u.test(v)))
+    options.push('["Q",'+JSON.stringify(values.join(""))+']');
+  // Address-relative arithmetic is purely lexical, never opcode semantics.
+  if(addresses&&addresses.length===n&&n>=2&&values.every(v=>integer.test(v))){
+    const offsets=values.map((v,i)=>String(BigInt(v)-BigInt(addresses[i])));
+    if(offsets.every(v=>integer.test(v)))
+      options.push('["A",'+bestField(offsets,tc)+']');
+  }
+  let best=options[0],cost=tc(best);
+  for(const s of options.slice(1)){const c=tc(s);if(c<cost){best=s;cost=c;}}
+  return best;
+}
+const raw=(n,l)=>l.slice(...n.span);
+const val=n=>n?.kind==="scalar"?n.value:undefined;
+function intNode(n,l){
+  if(n?.kind!=="scalar"||!integer.test(raw(n,l)))throw Error("integer");
+  return BigInt(raw(n,l));
+}
+function field(node,line,n,remaining,addresses){
+  const out=[];
+  const add=s=>{
+    if(!scalar(s)||out.length>=n||bytes(s)>remaining.value)throw Error("field expansion");
+    remaining.value-=bytes(s);out.push(s);
+  };
+  const literal=x=>{if(x?.kind!=="scalar")throw Error("literal");return raw(x,line);};
+  if(node?.kind==="scalar"){
+    const s=literal(node);for(let i=0;i<n;i++)add(s);
+  }else if(node?.kind==="array"){
+    const a=node.items,kind=val(a[0]);
+    if(kind==="V"&&a.length===2&&a[1].kind==="array"){
+      for(const x of a[1].items)add(literal(x));
+    }else if(kind==="D"&&a.length===3&&a[1].kind==="array"){
+      const d=a[1].items.map(literal),codes=val(a[2]);
+      if(d.length<2||d.length>36||new Set(d).size!==d.length||typeof codes!=="string"||codes.length!==n)throw Error("dictionary");
+      for(const ch of codes){const i=alphabet.indexOf(ch);if(i<0||i>=d.length)throw Error("dictionary index");add(d[i]);}
+    }else if(kind==="S"&&a.length===4&&a[3].kind==="array"){
+      const base=literal(a[1]),mask=val(a[2]),other=a[3].items;let at=0;
+      if(typeof mask!=="string"||mask.length!==n||!/^[01]+$/u.test(mask))throw Error("mask");
+      for(const bit of mask){
+        if(bit==="0")add(base);
+        else{if(at>=other.length)throw Error("exception count");add(literal(other[at++]));}
+      }
+      if(at!==other.length||at===0||n-at<2)throw Error("exceptions");
+    }else if(kind==="Q"&&a.length===2){
+      const digits=val(a[1]);
+      if(typeof digits!=="string"||digits.length!==n||!/^[0-9]+$/u.test(digits))throw Error("digits");
+      for(const digit of digits)add(digit);
+    }else if(kind==="A"&&a.length===2){
+      if(!addresses||addresses.length!==n||n<2)throw Error("address relation");
+      const offsets=field(a[1],line,n,remaining);
+      for(let i=0;i<n;i++){
+        if(!integer.test(offsets[i]))throw Error("offset");
+        const s=String(BigInt(addresses[i])+BigInt(offsets[i]));
+        if(!integer.test(s))throw Error("address range");
+        add(s);
+      }
+    }else if(kind==="Z"&&a.length===3){
+      const start=intNode(a[1],line),step=intNode(a[2],line);
+      if(!step||n<3)throw Error("progression");
+      for(let i=0;i<n;i++){const s=String(start+BigInt(i)*step);if(!integer.test(s))throw Error("progression range");add(s);}
+    }else throw Error("field grammar");
+  }else throw Error("field");
+  if(out.length!==n)throw Error("field count");
+  return out;
+}
+function validMeta(meta){
+  return meta&&["json","csv"].includes(meta.format)&&Number.isSafeInteger(meta.rows)&&meta.rows>=4&&meta.rows<=MAX_ROWS&&same(meta.columns,keys)&&
+    (meta.format==="json"?[meta.before,meta.after,meta.between].every(x=>typeof x==="string")&&
+      Array.isArray(meta.parts)&&meta.parts.length===9&&meta.parts.every(x=>typeof x==="string"):
+      typeof meta.header==="string"&&["\n","\r\n"].includes(meta.eol));
+}
+// Fixed layout IDs: 0/1 CSV LF/CRLF; 2..13 compact JSON array layout.
+const layouts=[];
+for(const eol of ["\n","\r\n"])layouts.push({format:"csv",header:keys.join(",")+eol,eol});
+const parts=keys.map((k,i)=>(i?",":"{")+JSON.stringify(k)+":").concat("}");
+for(const before of ["[","[\n"])for(const between of [",",",\n"])for(const after of ["]","]\n","\n]\n"])
+  layouts.push({format:"json",before,between,after,parts});
+function layoutMeta(id,rows){
+  if(!Number.isSafeInteger(id)||id<0||id>=layouts.length||!Number.isSafeInteger(rows)||rows<4||rows>MAX_ROWS)return;
+  const l=layouts[id];
+  // Keep the donor's metadata key order for exact reparse.
+  return l.format==="csv"?{format:"csv",rows,columns:keys,header:l.header,eol:l.eol}:
+    {format:"json",rows,columns:keys,before:l.before,between:l.between,after:l.after,parts:l.parts};
+}
+function layoutId(meta){
+  return layouts.findIndex((_,i)=>same(layoutMeta(i,meta.rows),meta));
+}
+function defaultFields(rows){
+  return Array.from({length:6},(_,i)=>{
+    const freq=new Map();
+    for(const row of rows){const v=row.fields[i];freq.set(v,(freq.get(v)??0)+1);}
+    return [...freq].sort((a,b)=>b[1]-a[1])[0][0];
+  });
+}
+function csvRaw(s){
+  if(integer.test(s))return s;
+  const v=exactString(s);if(v===undefined)throw Error("csv raw");
+  return v;
+}
+function restore(meta,rows,expected){
+  let size=0;const chunks=[];
+  const append=x=>{size+=bytes(x);if(size>expected)throw Error("source bound");chunks.push(x);};
+  append(meta.format==="json"?meta.before:meta.header);
+  for(let i=0;i<rows.length;i++){
+    const cells=[String(i),JSON.stringify(rows[i].op),...rows[i].fields];
+    if(meta.format==="json"){
+      if(i)append(meta.between);
+      for(let j=0;j<cells.length;j++){append(meta.parts[j]);append(cells[j]);}
+      append(meta.parts.at(-1));
+    }else{
+      for(let j=0;j<cells.length;j++){if(j)append(",");append(csvRaw(cells[j]));}
+      append(meta.eol);
+    }
+  }
+  if(meta.format==="json")append(meta.after);
+  if(size!==expected)return;
+  return chunks.join("");
+}
+export function encodeBytecodeB3(source,format,count){
+  try{
+    if(format!=="csv")return;
+    const parsed=normalize(parseSource(source,format));if(!parsed)return;
+    const {meta,rows}=parsed,groups=new Map(),indices=[];
+    for(const [address,{op,fields}] of rows.entries()){
+      if(!groups.has(op))groups.set(op,{id:groups.size,rows:[],addresses:[]});
+      const g=groups.get(op);g.rows.push(fields);g.addresses.push(address);indices.push(g.id);
+    }
+    if(groups.size>MAX_GROUPS)return;
+    const width=groups.size<=36?1:2,order=indices.map(i=>i.toString(36).padStart(width,"0")).join("");
+    let calls=0,used=0;
+    const tc=s=>{
+      const size=bytes(s);if(size>LIMIT||++calls>20000||(used+=size)>16*LIMIT)throw Error("token work");
+      const n=count(s);if(!Number.isSafeInteger(n)||n<=0||n>size)throw Error("counter");return n;
+    };
+    const layout=layoutId(meta);if(layout<0)return;
+    const defaults=defaultFields(rows),lines=[];
+    for(const [op,g] of groups){
+      let mask=0;const fields=[];
+      for(let i=0;i<6;i++){
+        const values=g.rows.map(r=>r[i]);
+        if(values.every(v=>v===defaults[i]))continue;
+        mask|=1<<i;fields.push(bestField(values,tc,g.addresses));
+      }
+      lines.push(arr([JSON.stringify(op),String(mask),...fields]));
+    }
+    const info=arr([String(layout),String(width),JSON.stringify(order),arr(defaults)]);
+    const view=[marker+bytes(source)+" "+sha(source),legend,info,...lines,""].join("\n");
+    if(bytes(view)>=bytes(source)||tc(view)>=tc(source)||decodeBytecodeB3(view)!==source)return;
+    return view;
+  }catch{return undefined;}
+}
+export function decodeBytecodeB3(view){
+  try{
+    if(typeof view!=="string"||!safeJsonText(view)||!view.endsWith("\n"))return;
+    const lines=view.slice(0,-1).split("\n");
+    const h=/^# SQLite bytecode B3 ([1-9]\d*) ([a-f0-9]{64})$/u.exec(lines[0]??"");
+    if(!h||lines[1]!==legend||lines.length<4||lines.length>MAX_GROUPS+3)return;
+    const expected=Number(h[1]);if(!Number.isSafeInteger(expected)||expected>LIMIT)return;
+    const info=parseJson(lines[2]);
+    if(info?.kind!=="array"||info.items.length!==4)return;
+    const [layoutNode,widthNode,orderNode,defaultNode]=info.items;
+    const layout=Number(intNode(layoutNode,lines[2])),width=Number(intNode(widthNode,lines[2])),order=val(orderNode);
+    const groups=lines.length-3;
+    if(width!==(groups<=36?1:2)||typeof order!=="string"||order.length%width||!/^[0-9a-z]+$/u.test(order))return;
+    const meta=layoutMeta(layout,order.length/width);
+    if(!validMeta(meta)||meta.format!=="csv"||defaultNode.kind!=="array"||defaultNode.items.length!==6||defaultNode.items.some(n=>n.kind!=="scalar"))return;
+    const defaults=defaultNode.items.map(n=>raw(n,lines[2]));
+    const ids=[];
+    for(let i=0;i<order.length;i+=width){const j=Number.parseInt(order.slice(i,i+width),36);if(j>=groups)return;ids.push(j);}
+    const counts=Array(groups).fill(0),addresses=Array.from({length:groups},()=>[]);
+    for(const [address,j] of ids.entries()){counts[j]++;addresses[j].push(address);}
+    if(counts.some(n=>!n))return;
+    const ops=new Set(),decoded=[],remaining={value:4*LIMIT};
+    for(let i=0;i<groups;i++){
+      const line=lines[3+i],r=parseJson(line);
+      if(r?.kind!=="array"||r.items.length<2||r.items.length>8)return;
+      const op=val(r.items[0]);if(typeof op!=="string"||!opcode.test(op)||ops.has(op))return;ops.add(op);
+      const mask=Number(intNode(r.items[1],line));
+      if(!Number.isSafeInteger(mask)||mask<0||mask>63)return;
+      const cols=[];let at=2;
+      for(let j=0;j<6;j++){
+        if(mask&(1<<j)){
+          if(at>=r.items.length)return;
+          cols.push(field(r.items[at++],line,counts[i],remaining,addresses[i]));
+        }else{
+          const s=defaults[j],cost=bytes(s)*counts[i];
+          if(!scalar(s)||cost>remaining.value)return;
+          remaining.value-=cost;cols.push(Array(counts[i]).fill(s));
+        }
+      }
+      if(at!==r.items.length)return;
+      decoded.push({op,cols,at:0});
+    }
+    const rows=ids.map(j=>{const g=decoded[j],i=g.at++;return {op:g.op,fields:g.cols.map(c=>c[i])};});
+    const source=restore(meta,rows,expected);
+    if(source===undefined||sha(source)!==h[2])return;
+    const checked=normalize(parseSource(source,meta.format));
+    return checked&&same(checked.meta,meta)&&same(checked.rows,rows)?source:undefined;
+  }catch{return undefined;}
+}

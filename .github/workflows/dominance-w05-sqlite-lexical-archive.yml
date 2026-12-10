@@ -1,0 +1,53 @@
+name: dominance W05 SQLite immutable lexical holdout replay
+on:
+  push:
+    branches:
+      - dominance/w05-sql-result-rows
+    paths:
+      - .github/workflows/dominance-w05-sqlite-lexical-archive.yml
+      - scripts/dominance/w05-sqlite-lexical-archive-*
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify frozen original inputs, codec and policy
+        run: |
+          git diff --exit-code 4cf925e28fa8b9dc167d1c897182c90565affae8 HEAD -- src tests package.json package-lock.json scripts/dominance/w05-sqlite-counter-policy.mjs scripts/dominance/w05-sqlite-lexical-holdout-* scripts/dominance/w05-sqlite-oracle-diagnostic.py
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/lexical-deps" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          npm run build
+          node --check scripts/dominance/w05-sqlite-lexical-archive-score.mjs
+          python3 -m py_compile scripts/dominance/w05-sqlite-lexical-archive-validate.py
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; import assert from "node:assert/strict"; const get=p=>readFileSync(p,"utf8").match(/function lexicalCost\(s\)\{[\s\S]*?\n\}/u)?.[0]; const old=get("scripts/dominance/w05-sqlite-counter-policy.mjs"); assert.ok(old); assert.equal(get("scripts/dominance/w05-sqlite-lexical-archive-score.mjs"),old);'
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-lexical-holdout-3e82d54ca5e89d71e5f23e72143820f4db81f138
+          run-id: 48342232275
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/lexical-source
+      - name: Recheck original failed oracle without executing SQLite
+        run: python3 scripts/dominance/w05-sqlite-oracle-diagnostic.py "$RUNNER_TEMP/lexical-source/lexical-captures" "$RUNNER_TEMP/lexical-diagnostic"
+      - name: Validate exactly one documented process-local pointer difference
+        run: python3 scripts/dominance/w05-sqlite-lexical-archive-validate.py "$RUNNER_TEMP/lexical-source/lexical-captures" "$RUNNER_TEMP/lexical-diagnostic" "$RUNNER_TEMP/lexical-validation"
+      - name: Measure all original native bytes with both frozen selection arms
+        run: node scripts/dominance/w05-sqlite-lexical-archive-score.mjs "$RUNNER_TEMP/lexical-source/lexical-captures" "$RUNNER_TEMP/lexical-validation/validation.json" "$RUNNER_TEMP/lexical-results" "$RUNNER_TEMP/lexical-deps"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sqlite-lexical-archive-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/lexical-validation/
+            ${{ runner.temp }}/lexical-results/
+          if-no-files-found: warn
