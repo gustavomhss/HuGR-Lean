@@ -1,0 +1,60 @@
+name: dominance W05 GraphQL dependency-free SDL feasibility
+on:
+  push:
+    branches:
+      - dominance/w05-graphql-introspection
+    paths:
+      - .github/workflows/dominance-w05-graphql-direct-render.yml
+      - scripts/dominance/w05-graphql-direct-*
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Freeze historical evidence and product; isolate GraphQL to the oracle
+        run: |
+          git diff --exit-code 90f7936d9ac8e7269b5ff315bce33d9e4be8e530 HEAD -- src tests package.json package-lock.json scripts/dominance/w05-graphql-introspection-* scripts/dominance/w05-graphql-holdout-* scripts/dominance/w05-graphql-utility-*
+          node --check scripts/dominance/w05-graphql-direct-render.mjs
+          node --check scripts/dominance/w05-graphql-direct-study.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          npm run build
+          npm install --prefix "$RUNNER_TEMP/direct-oracles" --save-exact --ignore-scripts --no-audit --no-fund graphql@16.11.0 @dqbd/tiktoken@1.0.22
+          node --input-type=module -e 'import{directRender}from"./scripts/dominance/w05-graphql-direct-render.mjs";import assert from"node:assert/strict";assert.equal(directRender("{}"),undefined);'
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-introspection-4d36bb0ca85b0cc1b3478938c15a780f3b160de5
+          run-id: 48644884752
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/development
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-holdout-evidence-75aedb1eff6606aff9e9b6396d92ed5c40c29947
+          run-id: 48645641107
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/holdout
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-utility-forensics-90f7936d9ac8e7269b5ff315bce33d9e4be8e530
+          run-id: 48654358094
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/forensics
+      - name: Replay all archived reports and prove the observed union regression
+        run: node scripts/dominance/w05-graphql-direct-study.mjs "$RUNNER_TEMP/development" "$RUNNER_TEMP/holdout" "$RUNNER_TEMP/forensics" "$RUNNER_TEMP/direct-results" "$RUNNER_TEMP/direct-oracles"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-graphql-direct-${{ github.sha }}
+          path: ${{ runner.temp }}/direct-results/
+          if-no-files-found: warn
