@@ -77,6 +77,7 @@ jobs:
           python3 scripts/docker_strace_build.py "$RUNNER_TEMP/native-observer"
           export LEAN_DOCKER_OBSERVER_MANIFEST="$RUNNER_TEMP/native-observer/observer-build.json"
           python3 scripts/structural-native-hybrid-docker.py "$RUNNER_TEMP/consumer/node_modules/.bin/hugr-lean" "$RUNNER_TEMP/native-docker"
+          python3 scripts/structural-native-hybrid-trace-diagnostic.py "$RUNNER_TEMP/native-docker"
           archive=$(find "$RUNNER_TEMP/pack" -maxdepth 1 -type f -name '*.tgz')
           node scripts/structural-native-hybrid-metrics.mjs "$RUNNER_TEMP/native-docker" "$RUNNER_TEMP/consumer/node_modules/hugr-lean/dist" "$archive"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

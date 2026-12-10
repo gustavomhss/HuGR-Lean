@@ -2,7 +2,7 @@
 // RawStore locks are process-owned. Do not kill a thread holding a live
 // parent's lock. No producer descriptor or executable invocation is owned.
 import { prepareHybridDocker } from "./structural-hybrid-docker.js";
-import { openTokenizer } from "./structural-native.js";
+import { openTokenizer } from "./structural-tokenizer.js";
 import { dockerHybridCommand } from "./structural-docker-family.js";
 import { MAX_BYTES, byteSize, wellFormed } from "../profiles/structural/work.js";
 

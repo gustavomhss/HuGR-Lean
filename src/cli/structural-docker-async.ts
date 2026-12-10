@@ -2,6 +2,7 @@
 // It never starts the producer or receives producer stdin/stdout/stderr.
 import { fork } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { performance } from "node:perf_hooks";
 import { decodeBoundDocker } from "../profiles/structural/docker-bound-decode.js";
 import { readDockerOperationalView,verifyDockerOperationalView } from "../profiles/structural/docker-operational-read.js";
 import { byteSize, MAX_BYTES, wellFormed } from "../profiles/structural/work.js";
@@ -32,11 +33,17 @@ export function validateHybridDecision(message:unknown,command:string,raw:string
 }
 
 export function boundedDockerHybrid(command:string,raw:string,signal:AbortSignal|undefined,budgetMs:number):Promise<string|undefined>{
+  // One small, one-shot CPU task: avoid V8 background GC/compiler pool
+  // contention. These flags belong only to the reducer, never the producer.
+  // Count launch, IPC, selection, persistence and parent verification inside
+  // the same original wall budget; a late event cannot acquire admission.
+  const deadline=performance.now()+budgetMs;
   return new Promise(resolve=>{
     let child:ReturnType<typeof fork>;
     try{
       child=fork(fileURLToPath(new URL("./structural-docker-child.js",import.meta.url)),[],{
-        stdio:["ignore","ignore","ignore","ipc"],execArgv:["--max-old-space-size=128"]
+        stdio:["ignore","ignore","ignore","ipc"],
+        execArgv:["--max-old-space-size=128","--single-threaded","--v8-pool-size=1"]
       });
     }catch{resolve(undefined);return;}
     let done=false;
@@ -50,14 +57,15 @@ export function boundedDockerHybrid(command:string,raw:string,signal:AbortSignal
       child.unref();resolve(view);
     };
     const abort=()=>stop();
-    const timer=setTimeout(abort,budgetMs);
+    const timer=setTimeout(abort,Math.max(0,deadline-performance.now()));
     child.on("error",abort);child.once("exit",abort);
     child.once("message",(message:unknown)=>{
-      if(done||signal?.aborted)return stop();
-      stop(validateHybridDecision(message,command,raw));
+      if(done||signal?.aborted||performance.now()>=deadline)return stop();
+      const view=validateHybridDecision(message,command,raw);
+      stop(signal?.aborted||performance.now()>=deadline?undefined:view);
     });
     signal?.addEventListener("abort",abort,{once:true});
-    if(signal?.aborted)return abort();
+    if(signal?.aborted||performance.now()>=deadline)return abort();
     try{child.send({command,output:raw},error=>{if(error)abort();});}catch{abort();}
   });
 }

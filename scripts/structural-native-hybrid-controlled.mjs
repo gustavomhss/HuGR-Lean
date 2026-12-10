@@ -57,7 +57,11 @@ try{
     const row=manifest.records.find(r=>r.key===key);assert.ok(row&&row.kind===expected);
     const raw=readFileSync(join(source,"cases",key,"native.stdout"),"utf8");
     assert.equal(sha(raw),row.rawHash);
-    const view=await boundedStructuralView(command,raw);assert.ok(view,key+" bounded");
+    const started=performance.now();
+    const view=await boundedStructuralView(command,raw);
+    const boundedMs=performance.now()-started;
+    assert.ok(view,key+" bounded");
+    assert.ok(boundedMs<1550,key+" cold bounded reducer missed wall budget");
     assert.equal(recovery(view,raw,command),expected);
     const report=dockerPsTerminalReport(command.split(" "));assert.ok(report);
     assert.equal(report.reduce(raw),undefined);
@@ -75,7 +79,7 @@ try{
       writeFileSync(join(out,key+"."+name+".stdout"),text);
     records.push({key,kind:expected,command,nativeTokens:count(raw),boundedTokens:count(view),
       filterTokens:count(direct.stdout.toString()),capturedTokens:count(captured.stdout.toString()),
-      exactRecovery:true,executions:1,rawHash:sha(raw)});
+      exactRecovery:true,executions:1,rawHash:sha(raw),boundedMs:Math.round(boundedMs*100)/100});
     sample??={raw,view,command};
   }
   assert.ok(sample);
