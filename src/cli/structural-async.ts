@@ -11,7 +11,7 @@ import { turboProfile } from "../profiles/turbo.js";
 import { decodeStructuralDocument } from "../profiles/structural/document.js";
 import { MAX_BYTES } from "../profiles/structural/work.js";
 import { canonicalDockerCommand, dockerStructuralFamily, dockerObservation, object, storageRequest,
-  storageReply, verifiedDockerView, type StorageReceipt } from "./structural-docker-protocol.js";
+  storageReply, verifiedDockerView, type StorageReceipt, type StorageRequest } from "./structural-docker-protocol.js";
 
 export { dockerStructuralFamily };
 export const structuralReplyMs = 1500;
@@ -43,8 +43,8 @@ export function boundedStructuralView(command: string, output: string, signal?: 
         workerData: { command, output }, execArgv: [], resourceLimits: { maxOldGenerationSizeMb: 128 },
       });
     } catch { resolve(undefined); return; }
-    let finished = false, requested = false;
-    let storage: ChildProcess | undefined, receipt: StorageReceipt | undefined;
+    let finished = false, replied = false;
+    let storage: ChildProcess | undefined, receipt: StorageReceipt | undefined, request: StorageRequest | undefined;
     const closeStorage = () => {
       if (!storage) return;
       // Disconnect requests cooperative cancellation; never kill an owner
@@ -67,6 +67,28 @@ export function boundedStructuralView(command: string, output: string, signal?: 
     const timer = setTimeout(abort, Math.max(1, deadline - performance.now()));
     worker.on("error", abort);
     worker.once("exit", abort);
+    // Boot the independent storage owner concurrently with cold tokenization.
+    // It receives no observation and cannot acquire a lock before a validated
+    // persistence request. Both starts and the reply share the original budget.
+    if (observation && !expired()) {
+      try {
+        storage = fork(fileURLToPath(new URL("./structural-docker-storage-child.js", import.meta.url)), [], {
+          detached: true, execArgv: [], stdio: ["ignore", "ignore", "ignore", "ipc"],
+          env: { ...process.env, NODE_OPTIONS: undefined },
+        });
+        storage.on("error", () => { if (!replied) stop(); });
+        storage.once("exit", () => { if (!replied) stop(); });
+        storage.once("message", (value: unknown) => {
+          if (expired() || !request) return stop();
+          const reply = storageReply(value, request.kind);
+          if (!reply) return stop();
+          replied = true;
+          receipt = { request, reply };
+          closeStorage();
+          try { worker.postMessage(reply); } catch { stop(); }
+        });
+      } catch { stop(); return; }
+    }
     worker.on("message", (message: unknown) => {
       try {
         if (expired()) return stop();
@@ -77,27 +99,11 @@ export function boundedStructuralView(command: string, output: string, signal?: 
         }
         const m = object(message);
         if (m?.type === "persist") {
-          if (requested) return stop();
-          requested = true;
-          const request = storageRequest(m.request, output);
-          if (!request || expired()) return stop();
-          storage = fork(fileURLToPath(new URL("./structural-docker-storage-child.js", import.meta.url)), [], {
-            detached: true, execArgv: [], stdio: ["ignore", "ignore", "ignore", "ipc"],
-            env: { ...process.env, NODE_OPTIONS: undefined },
-          });
-          let replied = false;
-          storage.on("error", () => { if (!replied) stop(); });
-          storage.once("exit", () => { if (!replied) stop(); });
-          storage.once("message", (value: unknown) => {
-            if (expired()) return stop();
-            const reply = storageReply(value, request.kind);
-            if (!reply) return stop();
-            replied = true;
-            receipt = { request, reply };
-            closeStorage();
-            try { worker.postMessage(reply); } catch { stop(); }
-          });
-          storage.send({ command, output, request }, error => { if (error && !replied) stop(); });
+          if (request || !storage?.connected) return stop();
+          const next = storageRequest(m.request, output);
+          if (!next || expired()) return stop();
+          request = next;
+          storage.send({ command, output, request: next }, error => { if (error && !replied) stop(); });
           return;
         }
         if (m?.type !== "decision") return stop();

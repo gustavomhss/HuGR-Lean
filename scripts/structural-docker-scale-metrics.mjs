@@ -25,7 +25,8 @@ try{
   });
   const summary={schema:"hugr-lean/structural-docker-scale-metrics/1",tokenizer:"o200k_base",rows,
     admitted:rows.filter(r=>r.structuralAdmitted).length};
-  if(hybrid)assert.ok(summary.admitted>0,"hybrid route must actually admit at least one real observation");
+  // Persist measured refusals even when the non-vacuity gate fails.
   writeFileSync(join(folder,"metrics.json"),JSON.stringify({...summary,hybrid},null,2)+"\n");
   console.log(JSON.stringify(summary));
+  if(hybrid)assert.ok(summary.admitted>0,"hybrid route must actually admit at least one real observation");
 }finally{enc.free();}
