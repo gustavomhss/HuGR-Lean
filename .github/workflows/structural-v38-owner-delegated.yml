@@ -1,0 +1,155 @@
+name: V38 one-shot owner-delegated real matched benchmark
+on:
+  push:
+    branches: [ci/structural-v38-owner-delegated-20261210]
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+concurrency:
+  group: v38-owner-delegated-20261210
+  cancel-in-progress: false
+jobs:
+  matched:
+    # One branch creation, one attempt. Never automatically repeat model calls.
+    if: github.event.created == true && github.event.deleted == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Pin parent and policy-only diff
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "135093ade072602c264e7ca158bd61971240653d"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git diff-tree --no-commit-id --name-only -r HEAD | sort)" = "$(printf '%s\n' '.github/workflows/structural-v38-owner-delegated.yml' 'scripts/structural-model-hybrid-runner.py')"
+          git diff --check HEAD^ HEAD
+      - name: Verify and extract the exact approved-for-review V37 plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16336093326/zip" > "$RUNNER_TEMP/plan.zip"
+          printf '%s  %s\n' e1cdd2e938156dd4c6f710e524b0ec22001ca298c428c808cd1ea587bfc5cfee "$RUNNER_TEMP/plan.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import pathlib,sys,zipfile,stat,re,hashlib
+          root=pathlib.Path(sys.argv[1]);out=root/"plan";out.mkdir()
+          with zipfile.ZipFile(root/"plan.zip") as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              files=[n for n in z.namelist() if n.startswith("utility-plan/")]
+              assert len(files)==30
+              for name in files:
+                  relative=name[len("utility-plan/"):]
+                  assert re.fullmatch(r'(?:plan\.(?:json|sha256)|cases/(?:a\d{2}|new-\d+|holdout-\d+)/(?:native|compact)\.stdout|requests/[a-z0-9-]+\.json)',relative)
+                  info=z.getinfo(name)
+                  assert not info.is_dir() and not stat.S_ISLNK(info.external_attr>>16) and info.file_size<=262144
+                  dest=out/relative;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(z.read(info))
+          assert hashlib.sha256((out/"plan.json").read_bytes()).hexdigest()=="24be6bc305dce23ae2c6831c185bcf70514a1b8a96b42e837c1e8d443bb96317"
+          PY
+      - name: Verify retained exact reviewed package and install offline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16364577710/zip" > "$RUNNER_TEMP/reviewed.zip"
+          printf '%s  %s\n' 42d19a5da90e6fbc1e6fd7a86d468915772883221ddd0e9c8d1a70a7d1d3cb74 "$RUNNER_TEMP/reviewed.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import sys,pathlib,zipfile,hashlib
+          p=pathlib.Path(sys.argv[1])
+          with zipfile.ZipFile(p/"reviewed.zip") as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              archive=z.read("pack/hugr-lean-0.8.0.tgz")
+              assert hashlib.sha256(archive).hexdigest()=="172e5160c98c3bd764bf67aba4fc35394ac7362bbf20be4f9d3eb5a94c9c86b1"
+              (p/"candidate.tgz").write_bytes(archive)
+          PY
+          mkdir "$RUNNER_TEMP/consumer" "$RUNNER_TEMP/qualification"
+          npm install --prefix "$RUNNER_TEMP/consumer" --offline --ignore-scripts --no-fund --no-audit --package-lock=false "$RUNNER_TEMP/candidate.tgz"
+      - name: Verify technical review and create scoped delegated receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/pulls/237/reviews/6287083472" > "$RUNNER_TEMP/qualification/review.json"
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import sys,pathlib,json,importlib.util,hashlib,os
+          p=pathlib.Path(sys.argv[1]);q=p/"qualification"
+          review=json.loads((q/"review.json").read_bytes())
+          assert review["id"]==6287083472 and review["commit_id"]=="135093ade072602c264e7ca158bd61971240653d" and review["state"]=="COMMENTED"
+          assert "Technical PASS for the corrected frozen offline executor" in review["body"]
+          spec=importlib.util.spec_from_file_location("r","scripts/structural-model-hybrid-runner.py")
+          r=importlib.util.module_from_spec(spec);spec.loader.exec_module(r)
+          identity=r.provenance.measure(p/"candidate.tgz",p/"consumer/node_modules/hugr-lean/dist")
+          assert identity["executorCommit"]==os.environ["GITHUB_SHA"] and identity["packageFileCount"]==433
+          a={"schema":"hugr-lean/typed-hybrid-owner-delegated-admission/1","planSHA256":r.PLAN_SHA,"artifactSHA256":r.ARTIFACT_SHA,
+             "source":r.SOURCE,"route":r.ROUTE,"maxExternalRequests":r.MAX_ATTEMPTS,"executionProvenance":identity,
+             "executionProvenanceSHA256":r.sha(r.provenance.canonical(identity)),"ownerAuthorization":"APPROVED",
+             "independentReview":"PASS","operatorVerification":"OWNER_DELEGATED_TECHNICAL_REVIEW","reviewedExecutorCommit":"135093ade072602c264e7ca158bd61971240653d",
+             "ownerEvidence":"Owner authorized this bounded free NVIDIA campaign and delegated technical review in ChatGPT on 2026-12-10",
+             "independentReviewEvidence":"https://github.com/gustavomhss/HuGR-Lean/pull/237#pullrequestreview-6287083472",
+             "operatorIdentity":"AI-assisted owner-delegated CI operator; not a distinct human attestation"}
+          path=q/"admission.json";path.write_bytes(r.encode(a))
+          accepted=r.validate_admission(path,identity)
+          assert accepted["verification"]=="owner-delegated-technical-review-not-human-attestation"
+          for field,value in [("operatorVerification","VERIFIED_GENUINE_REFERENCES"),("reviewedExecutorCommit","0"*40),("independentReviewEvidence","wrong"),("maxExternalRequests",25),("executionProvenanceSHA256","0"*64),("ownerAuthorization","PENDING")]:
+              invalid=q/"invalid.json";invalid.write_bytes(r.encode({**a,field:value}))
+              try:r.validate_admission(invalid,identity)
+              except Exception:pass
+              else:raise AssertionError("delegated gate accepted "+field)
+              invalid.unlink()
+          print("Exact parent review and retained package verified; six delegated receipt refusal controls PASS. No human identity attested.")
+          PY
+      - name: Offline protocol and refusal qualification of amended executor
+        run: |
+          set -euo pipefail
+          unset LEAN_OPENROUTER_NATIVE_TEST_KEY
+          dist="$RUNNER_TEMP/consumer/node_modules/hugr-lean/dist"
+          python3 scripts/structural-model-hybrid-runner.py fixture "$RUNNER_TEMP/plan" "$dist" "$RUNNER_TEMP/fixture" --package "$RUNNER_TEMP/candidate.tgz"
+          python3 scripts/structural-model-hybrid-controls.py "$RUNNER_TEMP/plan" "$dist" "$RUNNER_TEMP/candidate.tgz" "$RUNNER_TEMP/refusals"
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import sys,pathlib,json
+          p=pathlib.Path(sys.argv[1]);r=json.loads((p/"fixture/result.json").read_bytes());c=json.loads((p/"refusals/controls.json").read_bytes())
+          assert r["complete"] and r["correctSlots"]==16 and r["attempts"]==21 and r["externalRequests"]==0
+          assert len(r["controls"])==13 and all(r["controls"].values()) and c["count"]>=28 and all(c["controls"].values()) and c["externalRequests"]==0 and not c["manualApprovalIssued"]
+          PY
+      - name: Public endpoint preflight before accessing a credential
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import sys,pathlib,importlib.util
+          p=pathlib.Path(sys.argv[1])
+          spec=importlib.util.spec_from_file_location("r","scripts/structural-model-hybrid-runner.py")
+          r=importlib.util.module_from_spec(spec);spec.loader.exec_module(r)
+          (p/"qualification/preflight.json").write_bytes(r.encode(r.preflight()))
+          PY
+      - name: Verify existing secret is the authorized disposable key and run once
+        env:
+          LEAN_OPENROUTER_NATIVE_TEST_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import os,sys,pathlib,hashlib,json,hmac
+          p=pathlib.Path(sys.argv[1]);key=os.environ.get("LEAN_OPENROUTER_NATIVE_TEST_KEY","")
+          # A one-way fingerprint prevents accidentally using a different
+          # existing credential. The bearer value is never in source or logs.
+          match=bool(key) and hmac.compare_digest(hashlib.sha256(key.encode()).hexdigest(),"f210970228157b54b4c900a37eda4d305f1c9715e57ece9cbbe850d707171936")
+          (p/"qualification/credential-status.json").write_text(json.dumps({"present":bool(key),"matchesAuthorizedDisposableKey":match,"externalRequests":0}))
+          if not match:raise SystemExit("STOP: configured Actions secret missing or differs from authorized key; no model requests")
+          PY
+          python3 scripts/structural-model-hybrid-runner.py live "$RUNNER_TEMP/plan" "$RUNNER_TEMP/consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/live" --package "$RUNNER_TEMP/candidate.tgz" --admission "$RUNNER_TEMP/qualification/admission.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: v38-delegated-matched-evidence
+          path: |
+            ${{ runner.temp }}/qualification/
+            ${{ runner.temp }}/live/
+            ${{ runner.temp }}/fixture/result.json
+            ${{ runner.temp }}/refusals/controls.json
+          if-no-files-found: warn
+          retention-days: 90

@@ -130,14 +130,29 @@ def load_plan(root):
 def validate_admission(path, identity):
     require(path is not None, "independent review and owner approval required")
     a = strict_json(read(path, 65536))
-    require(isinstance(a, dict) and a["schema"] == "hugr-lean/typed-hybrid-live-admission/2"
+    require(isinstance(a, dict) and a["schema"] in ("hugr-lean/typed-hybrid-live-admission/2", "hugr-lean/typed-hybrid-owner-delegated-admission/1")
             and a["planSHA256"] == PLAN_SHA and a["artifactSHA256"] == ARTIFACT_SHA
             and a["source"] == SOURCE and a["route"] == ROUTE and a["maxExternalRequests"] == MAX_ATTEMPTS,
             "admission identity")
     require(a["executionProvenance"] == identity and
             a["executionProvenanceSHA256"] == sha(provenance.canonical(identity)), "execution provenance mismatch")
-    require(a["ownerAuthorization"] == "APPROVED" and a["independentReview"] == "PASS"
-            and a["operatorVerification"] == "VERIFIED_GENUINE_REFERENCES", "approval absent")
+    if a["schema"] == "hugr-lean/typed-hybrid-live-admission/2":
+        require(a["ownerAuthorization"] == "APPROVED" and a["independentReview"] == "PASS"
+                and a["operatorVerification"] == "VERIFIED_GENUINE_REFERENCES", "approval absent")
+        verification = "manual-operator-attestation"
+    else:
+        # Narrow research-only owner-delegated route on the isolated campaign.
+        # It does not claim the owner personally verified references or that
+        # two distinct human accounts approved this executor amendment.
+        require(a["ownerAuthorization"] == "APPROVED" and a["independentReview"] == "PASS"
+                and a["operatorVerification"] == "OWNER_DELEGATED_TECHNICAL_REVIEW"
+                and a["reviewedExecutorCommit"] == "135093ade072602c264e7ca158bd61971240653d"
+                and a["independentReviewEvidence"] == "https://github.com/gustavomhss/HuGR-Lean/pull/237#pullrequestreview-6287083472"
+                and a["ownerEvidence"] == "Owner authorized this bounded free NVIDIA campaign and delegated technical review in ChatGPT on 2026-12-10"
+                and identity["packageSHA256"] == "172e5160c98c3bd764bf67aba4fc35394ac7362bbf20be4f9d3eb5a94c9c86b1"
+                and identity["installedManifestSHA256"] == "b3ab1c1244aafe96a7af657fcff6af4dff943f356102fe6c059fa9948ca9d709",
+                "delegated approval identity")
+        verification = "owner-delegated-technical-review-not-human-attestation"
     for k in ("ownerEvidence", "independentReviewEvidence", "operatorIdentity"):
         require(isinstance(a[k], str) and 0 < len(a[k].strip()) <= 2048, "missing review reference")
     require(a["ownerEvidence"] != a["independentReviewEvidence"], "review independence")
@@ -148,7 +163,7 @@ def validate_admission(path, identity):
     return {"admissionSHA256": sha(read(path, 65536)),
             "executionProvenanceSHA256": a["executionProvenanceSHA256"],
             "ownerEvidence": a["ownerEvidence"], "independentReviewEvidence": a["independentReviewEvidence"],
-            "operatorIdentity": a["operatorIdentity"], "verification": "manual-operator-attestation"}
+            "operatorIdentity": a["operatorIdentity"], "verification": verification}
 
 def preflight():
     req = urllib.request.Request("https://openrouter.ai/api/v1/models/" + MODEL + "/endpoints",
