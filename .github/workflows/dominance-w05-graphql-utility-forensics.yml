@@ -1,0 +1,69 @@
+name: dominance W05 GraphQL utility forensics
+on:
+  push:
+    branches:
+      - dominance/w05-graphql-introspection
+    paths:
+      - .github/workflows/dominance-w05-graphql-utility-forensics.yml
+      - scripts/dominance/w05-graphql-utility-forensics.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Freeze original product, task and grading code
+        run: |
+          git diff --exit-code 18c570da4506ab654956cbd7a1ea7403681874bb HEAD -- src tests package.json package-lock.json scripts/dominance/w05-graphql-introspection-* scripts/dominance/w05-graphql-holdout-* scripts/dominance/w05-graphql-utility-v2-*
+          node --check scripts/dominance/w05-graphql-utility-forensics.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          npm install --prefix "$RUNNER_TEMP/forensic-oracles" --save-exact --ignore-scripts --no-audit --no-fund graphql@16.11.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-utility-v2-prompts-18c570da4506ab654956cbd7a1ea7403681874bb
+          run-id: 48646928583
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/packet
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-utility-v2-key-18c570da4506ab654956cbd7a1ea7403681874bb
+          run-id: 48646928583
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/key
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-holdout-evidence-75aedb1eff6606aff9e9b6396d92ed5c40c29947
+          run-id: 48645641107
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/evidence
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-utility-v2-raw-18c570da4506ab654956cbd7a1ea7403681874bb
+          run-id: 48646928583
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/raw
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-utility-v2-graded-18c570da4506ab654956cbd7a1ea7403681874bb
+          run-id: 48646928583
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/graded
+      - name: Reconcile sixteen receipts and report the exact AST mismatch
+        run: node scripts/dominance/w05-graphql-utility-forensics.mjs "$RUNNER_TEMP/packet" "$RUNNER_TEMP/key" "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/raw" "$RUNNER_TEMP/graded" "$RUNNER_TEMP/forensics" "$RUNNER_TEMP/forensic-oracles"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-graphql-utility-forensics-${{ github.sha }}
+          path: ${{ runner.temp }}/forensics/
+          if-no-files-found: warn
