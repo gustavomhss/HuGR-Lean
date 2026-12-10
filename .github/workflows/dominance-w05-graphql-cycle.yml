@@ -1,0 +1,232 @@
+name: dominance W05 GraphQL authorized synthetic task cycle
+on:
+  push:
+    branches:
+      - dominance/w05-graphql-introspection
+    paths:
+      - .github/workflows/dominance-w05-graphql-cycle.yml
+      - scripts/dominance/w05-graphql-cycle-*
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dominance-w05-graphql-cycle-v3-one-shot
+  cancel-in-progress: false
+jobs:
+  admit:
+    if: github.event_name == 'push' && github.run_attempt == 1 && github.event.before == '2a8211e164370660ceffe39e41b073684e22f094'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Check immutable research code and runtime
+        run: |
+          git diff --exit-code 2a8211e164370660ceffe39e41b073684e22f094 HEAD -- src tests package.json package-lock.json scripts/dominance/w05-graphql-taskcycle-* scripts/dominance/w05-graphql-direct-* scripts/dominance/w05-graphql-inverse* scripts/dominance/w05-graphql-introspection-* scripts/dominance/w05-graphql-holdout-* scripts/dominance/w05-graphql-utility-* scripts/dominance/w05-graphql-latency*
+          for f in scripts/dominance/w05-graphql-cycle-*.mjs; do node --check "$f"; done
+      - name: Build offline synthetic evaluation oracles
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          npm run build
+          npm install --prefix "$RUNNER_TEMP/cycle-oracles" --save-exact --ignore-scripts --no-audit --no-fund graphql@16.11.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-taskcycle-prompts-2a8211e164370660ceffe39e41b073684e22f094
+          run-id: 48673919235
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/packet
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-taskcycle-key-2a8211e164370660ceffe39e41b073684e22f094
+          run-id: 48673919235
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/key
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-taskcycle-evidence-2a8211e164370660ceffe39e41b073684e22f094
+          run-id: 48673919235
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/evidence
+      - name: Reconcile frozen prompt bytes, schemas and offline ground truth
+        run: node scripts/dominance/w05-graphql-cycle-reconcile.mjs admit "$RUNNER_TEMP/packet" "$RUNNER_TEMP/key" "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/cycle-oracles" "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dominance-w05-graphql-cycle-admission-${{ github.sha }}
+          path: ${{ runner.temp }}/out/
+          if-no-files-found: error
+  initial:
+    needs: admit
+    if: github.event_name == 'push' && github.run_attempt == 1 && github.event.before == '2a8211e164370660ceffe39e41b073684e22f094' && needs.admit.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-taskcycle-prompts-2a8211e164370660ceffe39e41b073684e22f094
+          run-id: 48673919235
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/prompts
+      - name: Validate frozen prompt hashes and zero-price payloads without credentials
+        run: node scripts/dominance/w05-graphql-cycle-provider.mjs "$RUNNER_TEMP/prompts" "$RUNNER_TEMP/initial-raw" initial --validate-only
+      - name: Submit each approved synthetic prompt at most once
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: node scripts/dominance/w05-graphql-cycle-provider.mjs "$RUNNER_TEMP/prompts" "$RUNNER_TEMP/initial-raw" initial
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-graphql-cycle-initial-raw-${{ github.sha }}
+          path: ${{ runner.temp }}/initial-raw/
+          if-no-files-found: warn
+  plan:
+    needs: initial
+    if: always() && github.event_name == 'push' && github.run_attempt == 1 && github.event.before == '2a8211e164370660ceffe39e41b073684e22f094' && needs.initial.result != 'skipped'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Build offline synthetic evaluation oracles
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          npm run build
+          npm install --prefix "$RUNNER_TEMP/cycle-oracles" --save-exact --ignore-scripts --no-audit --no-fund graphql@16.11.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-taskcycle-prompts-2a8211e164370660ceffe39e41b073684e22f094
+          run-id: 48673919235
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/packet
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-taskcycle-key-2a8211e164370660ceffe39e41b073684e22f094
+          run-id: 48673919235
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/key
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-taskcycle-evidence-2a8211e164370660ceffe39e41b073684e22f094
+          run-id: 48673919235
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/evidence
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-cycle-initial-raw-${{ github.sha }}
+          path: ${{ runner.temp }}/initial-raw
+      - name: Grade initial responses and freeze at most one repair per incorrect task
+        run: node scripts/dominance/w05-graphql-cycle-reconcile.mjs plan "$RUNNER_TEMP/packet" "$RUNNER_TEMP/key" "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/cycle-oracles" "$RUNNER_TEMP/out" "$RUNNER_TEMP/initial-raw"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dominance-w05-graphql-cycle-repair-packet-${{ github.sha }}
+          path: ${{ runner.temp }}/out/repair-packet/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dominance-w05-graphql-cycle-first-report-${{ github.sha }}
+          path: ${{ runner.temp }}/out/plan/
+          if-no-files-found: error
+  repair:
+    needs: plan
+    if: github.event_name == 'push' && github.run_attempt == 1 && github.event.before == '2a8211e164370660ceffe39e41b073684e22f094' && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-cycle-repair-packet-${{ github.sha }}
+          path: ${{ runner.temp }}/prompts
+      - name: Validate frozen prompt hashes and zero-price payloads without credentials
+        run: node scripts/dominance/w05-graphql-cycle-provider.mjs "$RUNNER_TEMP/prompts" "$RUNNER_TEMP/repair-raw" repair --validate-only
+      - name: Submit each approved synthetic prompt at most once
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: node scripts/dominance/w05-graphql-cycle-provider.mjs "$RUNNER_TEMP/prompts" "$RUNNER_TEMP/repair-raw" repair
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-graphql-cycle-repair-raw-${{ github.sha }}
+          path: ${{ runner.temp }}/repair-raw/
+          if-no-files-found: warn
+  final:
+    needs: [plan, repair]
+    if: always() && github.event_name == 'push' && github.run_attempt == 1 && github.event.before == '2a8211e164370660ceffe39e41b073684e22f094' && needs.plan.result == 'success' && needs.repair.result != 'skipped'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Build offline synthetic evaluation oracles
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          npm run build
+          npm install --prefix "$RUNNER_TEMP/cycle-oracles" --save-exact --ignore-scripts --no-audit --no-fund graphql@16.11.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-taskcycle-prompts-2a8211e164370660ceffe39e41b073684e22f094
+          run-id: 48673919235
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/packet
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-taskcycle-key-2a8211e164370660ceffe39e41b073684e22f094
+          run-id: 48673919235
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/key
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-taskcycle-evidence-2a8211e164370660ceffe39e41b073684e22f094
+          run-id: 48673919235
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/evidence
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-cycle-initial-raw-${{ github.sha }}
+          path: ${{ runner.temp }}/initial-raw
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-cycle-repair-packet-${{ github.sha }}
+          path: ${{ runner.temp }}/repair-packet
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-cycle-repair-raw-${{ github.sha }}
+          path: ${{ runner.temp }}/repair-raw
+      - name: Reconcile all first attempts, repairs and actual provider token receipts
+        run: node scripts/dominance/w05-graphql-cycle-reconcile.mjs final "$RUNNER_TEMP/packet" "$RUNNER_TEMP/key" "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/cycle-oracles" "$RUNNER_TEMP/out" "$RUNNER_TEMP/initial-raw" "$RUNNER_TEMP/repair-packet" "$RUNNER_TEMP/repair-raw"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-graphql-cycle-final-${{ github.sha }}
+          path: ${{ runner.temp }}/out/
+          if-no-files-found: warn
