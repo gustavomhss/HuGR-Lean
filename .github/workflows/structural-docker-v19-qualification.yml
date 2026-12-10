@@ -1,0 +1,74 @@
+name: Docker bound recovery — frozen independent codec
+on:
+  push:
+    branches: [integration/structural-promotion-20261208]
+    paths:
+      - 'scripts/structural-docker-format-v19-pilot.mjs'
+      - 'scripts/structural-docker-format-v19-encoder-pilot.mjs'
+      - 'scripts/structural-docker-format-v19-reader-pilot.mjs'
+      - '.github/workflows/structural-docker-v19-qualification.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  codec:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify immutable V15 evidence and select the exact documents
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16249626332/zip" > "$RUNNER_TEMP/v15.zip"
+          printf '%s  %s\n' 1ce39808081660a1a784b02fc788c40b1dff7b31f79bad140aa8fb84bceaac95 "$RUNNER_TEMP/v15.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP/v15.zip" "$RUNNER_TEMP/v19-input" <<'PY'
+          import pathlib,re,stat,sys,zipfile,json
+          src,out=map(pathlib.Path,sys.argv[1:])
+          out.mkdir()
+          with zipfile.ZipFile(src) as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              r=json.loads(z.read("v15-receipt.json"))
+              assert r["schema"]=="hugr-lean/docker-v15-qualification/1"
+              assert r["portablePassed"]==15 and r["boundPassed"]==19
+              assert len(r["rows"])==19 and all(x["boundPass"] and x["exactInverse"] and x["boundReadback"] for x in r["rows"])
+              count=0
+              for info in z.infolist():
+                  m=re.fullmatch(r"v15-input/(earlier|failure1|failure2|qualified)/(docker-real-[a-z0-9-]+\.(?:native\.stdout|v15-bound\.txt))",info.filename)
+                  if not m: continue
+                  assert not info.is_dir() and not stat.S_ISLNK(info.external_attr >> 16) and info.file_size<=131072
+                  d=out/m[1];d.mkdir(exist_ok=True);(d/m[2]).write_bytes(z.read(info));count+=1
+              assert count==38
+          PY
+      - name: Build and measure three deterministic codec grammars
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npm run build
+          node scripts/structural-docker-format-v19-pilot.mjs "$RUNNER_TEMP/v19-input" "$RUNNER_TEMP/v19-receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: docker-bound-frozen-codec-evidence
+          path: |
+            ${{ runner.temp }}/v19-receipt.json
+            ${{ runner.temp }}/v19-input/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Enforce unchanged local 70 percent gate without older-format fallback
+        run: |
+          node --input-type=module - "$RUNNER_TEMP/v19-receipt.json" <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync} from "node:fs";
+          const r=JSON.parse(readFileSync(process.argv[2],"utf8"));
+          assert.equal(r.rows.length,19);assert.equal(r.floorPct,70);
+          assert.equal(r.exactCandidates,19);assert.equal(r.oldPilotImports,0);
+          for(const row of r.rows)if(!row.pass||!row.boundReadback)console.error("LOCAL REFUSED",row.label,row.name,row.visibleTokens,row.budget,row.selected,row.rejected);
+          assert.equal(r.allLocalPass,true,"consolidated codec must retain all 19 local admissions");
+          JS

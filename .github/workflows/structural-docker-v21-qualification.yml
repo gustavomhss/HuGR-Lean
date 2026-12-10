@@ -1,0 +1,82 @@
+name: Docker bound recovery — general column dictionaries
+on:
+  push:
+    branches: [integration/structural-promotion-20261208]
+    paths:
+      - 'scripts/structural-docker-format-v21-pilot.mjs'
+      - 'scripts/structural-docker-format-v21-encoder-pilot.mjs'
+      - 'scripts/structural-docker-format-v21-reader-pilot.mjs'
+      - '.github/workflows/structural-docker-v21-qualification.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  dictionary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify retained V19 and fresh V20 evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16249608432/zip" > "$RUNNER_TEMP/v19.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16250182073/zip" > "$RUNNER_TEMP/v20.zip"
+          printf '%s  %s\n' aac1b574cde677b916c24ef21ae8773194de273abb3d2a72d3f2150833c14b74 "$RUNNER_TEMP/v19.zip" | sha256sum -c -
+          printf '%s  %s\n' 1a586974bb41d94269fded076520a7c98fa19d579eefa3a87bcc7233c8dcb2d4 "$RUNNER_TEMP/v20.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import pathlib,re,stat,sys,zipfile
+          root=pathlib.Path(sys.argv[1])
+          for version in (19,20):
+              out=root/f"v{version}-evidence";out.mkdir()
+              with zipfile.ZipFile(root/f"v{version}.zip") as z:
+                  assert len(z.namelist())==len(set(z.namelist()))
+                  count=0
+                  for info in z.infolist():
+                      name=info.filename
+                      if version==19:
+                          valid=name=="v19-receipt.json" or re.fullmatch(r"v19-input/(earlier|failure1|failure2|qualified)/docker-real-[a-z0-9-]+\.(?:native\.stdout|v19-candidate\.txt)",name)
+                      else:
+                          valid=name=="receipt.json" or re.fullmatch(r"(short-running-8|irregular-running-8|mixed-jobs-16|short-replicas-32|mixed-replicas-64|irregular-services-24)/native\.(?:stdout|tsv)",name)
+                      if not valid: continue
+                      assert not info.is_dir() and not stat.S_ISLNK(info.external_attr>>16) and info.file_size<=131072
+                      dst=out/name;dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes(z.read(info));count+=1
+                  assert count==(39 if version==19 else 13)
+          PY
+      - name: Measure full general dictionary documents with independent inverse
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npm run build
+          node scripts/structural-docker-format-v21-pilot.mjs "$RUNNER_TEMP/v19-evidence" "$RUNNER_TEMP/v20-evidence" "$RUNNER_TEMP/v21-receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: docker-general-dictionary-evidence
+          path: |
+            ${{ runner.temp }}/v21-receipt.json
+            ${{ runner.temp }}/v19-evidence/
+            ${{ runner.temp }}/v20-evidence/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Enforce unchanged per-workload 70 percent floor
+        run: |
+          node --input-type=module - "$RUNNER_TEMP/v21-receipt.json" <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync} from "node:fs";
+          const r=JSON.parse(readFileSync(process.argv[2],"utf8"));
+          assert.equal(r.rows.length,25);assert.equal(r.floorPct,70);
+          assert.equal(r.retainedPassed,19);
+          for(const row of r.rows){
+            assert.equal(row.selectedExact,true);
+            if(!row.pass)console.error("REFUSED",row.cohort,row.name,row.bestTokens,row.budget,row.bestReductionPct);
+            else assert.ok(row.boundReadback&&row.selectedTokens*10<=row.nativeTokens*3);
+          }
+          assert.equal(r.allLocalPass,true,"all 25 observations must independently meet the floor");
+          JS

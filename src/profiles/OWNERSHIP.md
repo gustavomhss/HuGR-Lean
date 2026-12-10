@@ -9,3 +9,7 @@ Accountable owner and review contact: `gustavomhss`; the lead assigns an indepen
 - Coordinate shared span/types/formatting changes with [core](../core/OWNERSHIP.md); coordinate command-coverage claims with [OpenCode](../opencode/OWNERSHIP.md) and [CLI](../cli/OWNERSHIP.md).
 - New copied fixtures require repository, pinned commit/path/license, and modification record in the applicable existing `SOURCES.md`; new copying is not implied by this documentation.
 - Follow [maintenance](MAINTENANCE.md); update [coverage](../../docs/COVERAGE.md) only when the named grammar and preservation witnesses change.
+
+The internal `structural/docker-bound-*` candidate is owned by the pure profile layer. Its independent decoder and exact complete-view 70% admission require the focused bound Docker tests and immutable replay; no registry or native activation follows from the port.
+
+The typed `structural/docker-operational-*` partial-view candidate is pure profile code; the independent visible-field reader must verify every name, state and selected field against the original native cells. No registry change follows from the port.

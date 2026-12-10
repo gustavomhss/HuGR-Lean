@@ -1,0 +1,187 @@
+// Offline research: co-locate the shared field header and status/ID groups.
+// Exact original IDs, explicit field meanings and full portable digest remain.
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { readFileSync,readdirSync,writeFileSync,mkdtempSync,mkdirSync,rmSync,lstatSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { tmpdir } from "node:os";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { RawStore } from "../dist/raw/index.js";
+import { decode as prior } from "./structural-docker-format-v12-pilot.mjs";
+import { getRows,assignments,readView,restore,nameRange,expandNames,hash,call,fromDigest,digestValue } from "./structural-docker-format-v7-pilot.mjs";
+const recovery="hugr-lean recover structural <v";
+const validIds=/^[a-f0-9]{12}(?:[ ,][a-f0-9]{12})*$/;
+const nameRangePattern=/^(.*)\[(\d+)(?:\.\.|-)(\d+)\]$/;
+const nameLabels=["Names/IDs","Names(ID order)"];
+const statusLabels=["Up(s):IDs","Up(s)/IDs"];
+function namesCanonical(s){
+  const m=nameRangePattern.exec(s);assert.ok(m);
+  return m[1]+"["+m[2]+".."+m[3]+"]";
+}
+function nameVariants(rows){
+  const base=nameRange(rows);if(!base)return [];
+  const m=nameRangePattern.exec(base);if(!m)return [];
+  const variants=[base];
+  let k=0;
+  while(k<Math.min(m[2].length,m[3].length)-1&&m[2][k]===m[3][k])k++;
+  if(k)variants.push(m[1]+m[2].slice(0,k)+"["+m[2].slice(k)+".."+m[3].slice(k)+"]");
+  return [...new Set(variants.flatMap(v=>[v,v.replace(/\[(\d+)\.\.(\d+)\]$/,"[$1-$2]")]))]
+    .filter(v=>expandNames(namesCanonical(v),rows.length).every((x,i)=>x===rows[i][6]));
+}
+const duration=(s,age)=> (age?/^(\d+) seconds? ago$/:/^Up (\d+) seconds?$/).exec(s)?.[1];
+function render(p,rows,mode,kind,opt){
+  if(!rows.length||rows.length>16||!rows.every(r=>[1,2,3,5].every(i=>r[i]===rows[0][i]))||rows[0][5]!=="")return;
+  const age=duration(rows[0][3],true),ups=rows.map(r=>duration(r[4],false));
+  if(age===undefined||ups.some(x=>x===undefined))return;
+  const groups=[];
+  rows.forEach((row,i)=>{
+    const last=groups.at(-1);
+    if(last?.up===ups[i])last.ids.push(row[0]);else groups.push({up:ups[i],ids:[row[0]]});
+  });
+  const labels=["Image","Cmd",opt.age,"Ports",opt.namesLabel];
+  const shared=[rows[0][1],rows[0][2],opt.age==="Age"?age+"s":age,"",opt.names];
+  if(shared.some(v=>v.includes(opt.sep)||/[\r\n]/.test(v)))return;
+  const h=(p.eol==="CRLF"?"CRLF ":"")+(opt.marker?"Docker ":"");
+  const groupLines=groups.map(g=>g.up+":"+g.ids.join(opt.idSep));
+  const body=[];
+  if(opt.layout==="table"){
+    // The status-to-ID column is part of the same labeled table.
+    body.push(h+[...labels,opt.statusLabel].join(opt.sep),[...shared,groupLines[0]].join(opt.sep),...groupLines.slice(1));
+  }else if(opt.layout==="inline"){
+    body.push(h+labels.join(opt.sep),shared.join(opt.sep),opt.statusLabel+":"+groupLines[0],...groupLines.slice(1));
+  }else if(opt.layout==="common"&&groups.length===1){
+    const cols=["Image","Cmd",opt.age,"Up(s)","Ports",opt.namesLabel],vals=[shared[0],shared[1],shared[2],groups[0].up,shared[3],shared[4]];
+    body.push(h+cols.join(opt.sep),vals.join(opt.sep),groups[0].ids.join(opt.idSep));
+  }else return;
+  if(mode==="portable")body.push("sha256="+digestValue(p.rawHash,kind));
+  body.push(recovery);
+  return body.join("\n")+"\n";
+}
+function decodeNew(doc,expectedHash){
+  const ls=doc.slice(0,-1).split("\n"),h=/^(CRLF )?(?:Docker )?(Image[|\t;].*)$/.exec(ls.shift());
+  assert.ok(h);assert.equal(ls.pop(),recovery);
+  let digest;
+  if(ls.at(-1)?.startsWith("sha256=")){
+    digest=ls.pop();const actual=fromDigest(digest.slice(7));
+    if(expectedHash)assert.equal(expectedHash,actual);
+  }else assert.match(expectedHash,/^[A-Za-z0-9_-]{43}$/);
+  const sep=["|","\t",";"].find(s=>h[2].includes(s));assert.ok(sep);
+  const cols=h[2].split(sep),values=ls.shift().split(sep);
+  assert.equal(cols.length,values.length);
+  assert.equal(cols[0],"Image");assert.equal(cols[1],"Cmd");
+  assert.ok(["Age","Age(s)"].includes(cols[2]));
+  let body=[];
+  if(statusLabels.includes(cols.at(-1))){
+    assert.equal(cols.length,6);
+    cols.pop();body=[values.pop(),...ls];
+  }else if(cols.length===5){
+    const first=ls.shift();const label=statusLabels.find(v=>first?.startsWith(v+":"));
+    assert.ok(label);body=[first.slice(label.length+1),...ls];
+  }else{
+    assert.equal(cols.length,6);assert.equal(cols[3],"Up(s)");
+    assert.equal(ls.length,1);assert.match(ls[0],validIds);body=ls;
+  }
+  const common=cols.length===6;
+  assert.equal(cols.at(-2),"Ports");assert.equal(values.at(-2),"");
+  assert.ok(nameLabels.includes(cols.at(-1)));cols[cols.length-1]="Names/IDs";
+  values[values.length-1]=namesCanonical(values.at(-1));
+  if(!common){
+    body=body.map(line=>{const m=/^(\d+):(.*)$/.exec(line);assert.ok(m);assert.match(m[2],validIds);return m[1]+":"+m[2];});
+    body.unshift("Up(s)");
+  }
+  const v12=["Docker"+(h[1]?" CRLF":"")+" "+cols.join(sep),values.join(sep),...body,...(digest?[digest]:[]),recovery].join("\n")+"\n";
+  return prior(v12,expectedHash);
+}
+function decode(doc,expectedHash){
+  assert.ok(typeof doc==="string"&&doc.endsWith("\n")&&Buffer.byteLength(doc)<=131072);
+  // Old Docker shared-table documents are delegated unless the new inline
+  // status column/header or absence of the Docker marker makes them distinct.
+  const head=doc.split("\n",1)[0];
+  const isNew=/^(?:CRLF )?Image[|\t;]/.test(head)||
+    /(?:Up\(s\):IDs|Up\(s\)\/IDs)$/.test(head)||
+    /^(?:CRLF )?Docker Image[|\t;]/.test(head)&&
+      /(?:^|\n)Up\(s\)(?::|\/)IDs:/.test(doc);
+  return isNew?decodeNew(doc,expectedHash):prior(doc,expectedHash);
+}
+function* candidates(p,rows,mode){
+  if(!rows.length||rows.length>16||!rows.every(r=>[1,2,3,5].every(i=>r[i]===rows[0][i])))return;
+  for(const names of nameVariants(rows))for(const kind of mode==="portable"?["decimal","base64url","hex"]:["base64url"])
+    for(const layout of ["table","inline","common"])for(const namesLabel of nameLabels)
+      for(const statusLabel of statusLabels)for(const age of ["Age","Age(s)"])
+        for(const sep of ["|","\t",";"])for(const idSep of [" ",","])
+          for(const marker of [false,true]){
+            // A marker-bearing common form is already the V12 form.
+            if(layout==="common"&&marker)continue;
+            yield render(p,rows,mode,kind,{names,layout,namesLabel,statusLabel,age,sep,idSep,marker});
+          }
+}
+export { decode };
+if(process.argv[1] && fileURLToPath(import.meta.url)===resolve(process.argv[1])){
+const [root,out,dir]=process.argv.slice(2);
+if(root==="--recover"){
+  const doc=readFileSync(dir,"utf8"),key=hash(doc),f=join(out,"receipts",key+".json"),st=lstatSync(f);
+  assert.ok(st.isFile()&&!st.isSymbolicLink()&&st.size<1024&&(st.mode&0o777)===0o600);
+  const r=JSON.parse(readFileSync(f,"utf8"));assert.equal(r.schema,1);assert.equal(r.viewHash,key);
+  assert.match(r.rawHash,/^[A-Za-z0-9_-]{43}$/);assert.match(r.id,/^[a-f0-9]{32}$/);
+  const raw=await new RawStore({directory:join(out,"raw"),maxBytes:8*1024*1024}).get(r.id);
+  assert.equal(typeof raw,"string");assert.equal(hash(raw),r.rawHash);assert.equal(decode(doc,r.rawHash).raw,raw);process.stdout.write(raw);
+}else{
+  assert.ok(root&&out);
+  const enc=createRequire(import.meta.url)("../dist/cli/structural-tokenizer-assets/tokenizer.cjs").open(),count=s=>enc.encode(s,[],[]).length;
+  const sandbox=mkdtempSync(join(tmpdir(),"lean-v13-"));mkdirSync(join(sandbox,"receipts"),{mode:0o700});
+  const store=new RawStore({directory:join(sandbox,"raw"),maxBytes:8*1024*1024});
+  const run=(doc,path)=>{writeFileSync(path,doc,{mode:0o600});return spawnSync(process.execPath,[fileURLToPath(import.meta.url),"--recover",sandbox,path],{timeout:10000,maxBuffer:1024*1024});};
+  const rows=[];
+  try{
+    for(const label of readdirSync(root).sort()){
+      const d=join(root,label);
+      for(const name of readdirSync(d).filter(n=>n.endsWith(".native.stdout")).sort()){
+        const stem=name.replace(".native.stdout",""),raw=readFileSync(join(d,name),"utf8");
+        const v4=readFileSync(join(d,stem+".v4-portable.txt"),"utf8"),p=assignments(v4),table=getRows(v4,p);
+        assert.equal(readView(v4).raw,raw);assert.equal(p.rawHash,hash(raw));
+        function choose(mode){
+          const old=readFileSync(join(d,stem+(mode==="portable"?".v12-portable.txt":".v12-bound.txt")),"utf8");
+          assert.equal(decode(old,p.rawHash).raw,raw);
+          let best={doc:old,tokens:count(old),format:"v12-or-earlier"},valid=0;
+          const offer=(doc,format)=>{
+            if(!doc)return;let recovered;try{recovered=decode(doc,mode==="portable"?undefined:p.rawHash)}catch{return}
+            if(recovered.raw!==raw)return;valid++;
+            const tokens=count(doc);
+            if(tokens<best.tokens||(tokens===best.tokens&&doc.length<best.doc.length))best={doc,tokens,format};
+          };
+          for(const candidate of candidates(p,table,mode))offer(candidate,"v13-shared-running");
+          return {...best,oldTokens:count(old),valid};
+        }
+        const portable=choose("portable"),bound=choose("local"),n=count(raw),budget=Math.floor(n*3/10);
+        assert.equal(decode(portable.doc).raw,raw);assert.equal(decode(bound.doc,p.rawHash).raw,raw);
+        const altered=portable.doc.replace(/sha256=([A-Za-z0-9_-])/,(_,c)=>"sha256="+(c==="0"?"1":"0"));
+        assert.notEqual(altered,portable.doc);assert.throws(()=>decode(altered));assert.throws(()=>decode(portable.doc.slice(0,-1)));
+        const id=await store.put(raw);assert.equal(await store.get(id),raw);
+        const key=hash(bound.doc),receipt={schema:1,viewHash:key,rawHash:p.rawHash,id},path=join(sandbox,"receipts",key+".json");
+        writeFileSync(path,JSON.stringify(receipt),{flag:"wx",mode:0o600});
+        let trial=run(bound.doc,join(d,stem+".v13-bound.txt"));assert.ifError(trial.error);assert.equal(trial.status,0,trial.stderr.toString());assert.equal(trial.stderr.length,0);assert.deepEqual(trial.stdout,Buffer.from(raw));
+        const orig=table[0][0],badId=(orig[0]==="0"?"1":"0")+orig.slice(1);
+        for(const bad of [bound.doc.slice(0,-1),bound.doc.replace(orig,badId)]){
+          assert.notEqual(bad,bound.doc);trial=run(bad,join(sandbox,"negative.txt"));assert.ifError(trial.error);assert.notEqual(trial.status,0);assert.equal(trial.stdout.length,0);
+        }
+        writeFileSync(path,JSON.stringify({...receipt,rawHash:hash("wrong")}));
+        trial=run(bound.doc,join(sandbox,"negative.txt"));assert.ifError(trial.error);assert.notEqual(trial.status,0);assert.equal(trial.stdout.length,0);
+        writeFileSync(path,JSON.stringify(receipt));writeFileSync(join(d,stem+".v13-portable.txt"),portable.doc);
+        const pass=x=>x.tokens*10<=n*3&&Buffer.byteLength(x.doc)<Buffer.byteLength(raw);
+        rows.push({label,name,nativeTokens:n,budget,previousPortable:portable.oldTokens,previousBound:bound.oldTokens,
+          portableTokens:portable.tokens,portablePct:100*(1-portable.tokens/n),portablePass:pass(portable),portableFormat:portable.format,
+          boundTokens:bound.tokens,boundPct:100*(1-bound.tokens/n),boundPass:pass(bound),boundFormat:bound.format,
+          portableGap:Math.max(0,portable.tokens-budget),localGap:Math.max(0,bound.tokens-budget),
+          validPortableCandidates:portable.valid,validBoundCandidates:bound.valid,
+          exactInverse:true,boundReadback:true,negativeControls:true,rawHash:p.rawHash});
+      }
+    }
+    assert.equal(rows.length,19);
+    const receipt={schema:"hugr-lean/docker-v13-qualification/1",floorPct:70,researchOnly:true,
+      portablePassed:rows.filter(r=>r.portablePass).length,boundPassed:rows.filter(r=>r.boundPass).length,
+      allPortablePass:rows.every(r=>r.portablePass),allBoundPass:rows.every(r=>r.boundPass),rows,providerCalls:0};
+    writeFileSync(out,JSON.stringify(receipt,null,2)+"\n");console.log(JSON.stringify(receipt));
+  }finally{rmSync(sandbox,{recursive:true,force:true})}
+}
+}

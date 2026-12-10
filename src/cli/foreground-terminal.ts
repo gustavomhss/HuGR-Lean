@@ -11,6 +11,7 @@ type Exit = { code: number | null; signal: NodeJS.Signals | null; abandonPending
 export type TerminalReport = {
   knownLine(line: string): boolean;
   reduce(output: string): string | undefined;
+  reduceAsync?(output: string, signal: AbortSignal): Promise<string | undefined>;
   holdCompleteLines?: boolean;
   holdPartialLine?(line: string): boolean;
   forwardLine?(line: string): boolean;
@@ -123,13 +124,16 @@ function relayOutput(report: TerminalReport) {
         }
       }
     },
-    async finish(result: Exit, complete: boolean) {
+    async finish(result: Exit, complete: boolean, signal: AbortSignal) {
       clearTimeout(timer);
       if (!passthrough && result.code === 0 && complete) {
         let filtered: string | undefined;
         try {
           const original = Buffer.concat(chunks, size);
-          filtered = report.reduce(new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(original));
+          const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(original);
+          filtered = report.reduceAsync ? await report.reduceAsync(text, signal) : report.reduce(text);
+          // A signal during the asynchronous computation already flushed native bytes.
+          if (passthrough || signal.aborted) { await flush(); return; }
           if (filtered !== undefined && forwarded) {
             const bytes = Buffer.from(filtered);
             if (bytes.subarray(0, forwarded).equals(original.subarray(0, forwarded))) {
@@ -300,17 +304,18 @@ export async function runForegroundTerminal(executable: string, args: string[], 
     }
     const outcome = await Promise.race([closed, lateOutput]);
     if (!outcome && result) {
-      await terminal?.finish(result, false);
+      await terminal?.finish(result, false, interrupted.signal);
       if (!control.destroyed) await new Promise<void>(resolve => control.write("handoff\n", () => resolve()));
       child.unref();
       return observedExit(result, afterNativeExit);
     }
     if (!began && !pending) return;
     const exit = observedExit(result ?? { code: !pending ? outcome?.code || 125 : null, signal: pending ?? outcome?.signal ?? null }, afterNativeExit);
-    await terminal?.finish(exit, drained && result?.code === 0 && outcome?.code === 0 && !pending);
+    await terminal?.finish(exit, drained && result?.code === 0 && outcome?.code === 0 && !pending, interrupted.signal);
     // The broker has finished writing the original before we return this flag.
     // A stalled asynchronous reducer must not keep the invoking shell waiting.
-    return abandoned ? { ...exit, abandonPendingReduction: true } : exit;
+    const deliveredExit = observedExit(exit, afterNativeExit);
+    return abandoned ? { ...deliveredExit, abandonPendingReduction: true } : deliveredExit;
   } finally {
     clearTimeout(startDeadline);
     messages.close();

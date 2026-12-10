@@ -1,0 +1,186 @@
+name: Structural promotion — delivery baseline qualification
+on:
+  push:
+    branches: [integration/structural-promotion-20261208]
+    paths-ignore:
+      - 'scripts/structural-docker-format-v*-pilot.mjs'
+      - '.github/workflows/structural-docker-v*-qualification.yml'
+      - 'scripts/structural-docker-format-v5-pilot.mjs'
+      - '.github/workflows/structural-docker-v5-qualification.yml'
+      - 'scripts/structural-docker-format-pilot.mjs'
+      - 'scripts/structural-docker-format-v3-pilot.mjs'
+      - 'scripts/structural-docker-format-v4-pilot.mjs'
+      - '.github/workflows/structural-docker-format-pilot.yml'
+      - '.github/workflows/structural-docker-v4-qualification.yml'
+      - 'scripts/structural-model-plan.py'
+      - 'scripts/structural-tokenizer-alternatives.mjs'
+      - '.github/workflows/structural-matched-preparation.yml'
+      - 'docs/showcase/PRODUCTION-PROMOTION.md'
+      - 'docs/showcase/TOKENIZER-PROVENANCE.md'
+      - 'docs/showcase/tiktoken-license.txt'
+      - 'scripts/structural-model-replay.py'
+      - '.github/workflows/structural-matched-runner-offline.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Recover exact preceding evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/gustavomhss/HuGR-Lean/actions/artifacts/16127479257/zip > "$RUNNER_TEMP/prior.zip"
+          printf '%s  %s\n' 8eabff7dc74b24a57c7a9c6d726f2dd2b149a271531172652e2d9eff31f9506c "$RUNNER_TEMP/prior.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP/prior.zip" "$RUNNER_TEMP/prior" <<'PY'
+          import sys, pathlib, zipfile, json, hashlib, re, stat
+          archive, root = map(pathlib.Path, sys.argv[1:])
+          assert archive.stat().st_size == 36322
+          root.mkdir()
+          with zipfile.ZipFile(archive) as z:
+              names=z.namelist()
+              assert len(names)==len(set(names))
+              assert all(re.fullmatch(r'[a-z0-9-]+(?:\.[a-z0-9-]+)*',n) for n in names)
+              assert all(not i.is_dir() and not stat.S_ISLNK(i.external_attr >> 16) and i.file_size < 2*1024*1024 for i in z.infolist())
+              assert sum(i.file_size for i in z.infolist()) < 16*1024*1024
+              receipt=json.loads(z.read('receipt.json'))
+              assert len(receipt['cases'])==16
+              expected={'receipt.json'}
+              for row in receipt['cases']:
+                  expected.add(row['name']+'.native.txt')
+                  if row.get('admissionControl'): continue
+                  for name,key in (('native','nativeSha256'),('selected','selectedSha256'),('vector','proposalSha256')):
+                      if row[key] is None: continue
+                      filename=row['name']+'.'+name+'.txt'
+                      expected.add(filename)
+                      assert hashlib.sha256(z.read(filename)).hexdigest()==row[key]
+              assert set(names)==expected
+              for name in names:
+                  (root/name).write_bytes(z.read(name))
+          PY
+      - name: Install isolated pinned tokenizer
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/tokenizer"
+          printf '%s\n' '{"name":"lean-token-audit","private":true,"version":"1.0.0"}' > "$RUNNER_TEMP/tokenizer/package.json"
+          npm install --prefix "$RUNNER_TEMP/tokenizer" --ignore-scripts --no-fund --no-audit --save-exact @dqbd/tiktoken@1.0.22
+      - name: Build existing profile grammar
+        run: |
+          npm ci --ignore-scripts
+          npm run typecheck
+          npm run build
+          npm run structure
+      - name: Qualify bounded deterministic byte-cost pilot
+        run: |
+          set -euo pipefail
+          node scripts/structural-fixed-policy-qualification.mjs "$RUNNER_TEMP/prior" "$RUNNER_TEMP/tokenizer" "$RUNNER_TEMP/fixed-policy-evidence"
+      - name: Qualify grammar-bound admission and inverse controls
+        run: node scripts/structural-admission-qualification.mjs "$RUNNER_TEMP/prior" "$RUNNER_TEMP/tokenizer" "$RUNNER_TEMP/admission-evidence"
+      - name: Compare exact prior admission and fixed-policy receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/gustavomhss/HuGR-Lean/actions/artifacts/16135105273/zip > "$RUNNER_TEMP/prior-admission.zip"
+          printf '%s  %s\n' 450dd6360f50ba5acc15e23bba97547748c8a0aec9b59c23d42f2335129c3ce0 "$RUNNER_TEMP/prior-admission.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import sys, pathlib, zipfile, json, hashlib
+          root=pathlib.Path(sys.argv[1])
+          archive=root/'prior-admission.zip'
+          assert archive.stat().st_size==59559
+          with zipfile.ZipFile(archive) as z:
+              names=z.namelist()
+              assert len(names)==len(set(names)) and z.testzip() is None
+              for folder in ('fixed-policy-evidence','admission-evidence'):
+                  filename=folder+'/receipt.json'
+                  assert filename in names, names
+                  prior=json.loads(z.read(filename))
+                  current=json.loads((root/filename).read_bytes())
+                  assert prior==current, (folder,'receipt drift')
+                  for row in current['results']:
+                      for suffix,key in (('native','nativeSha256'),('selected','selectedSha256')):
+                          name=folder+'/'+row['name']+'.'+suffix+'.txt'
+                          assert name in names
+                          data=z.read(name)
+                          assert data==(root/name).read_bytes()
+                          assert hashlib.sha256(data).hexdigest()==row[key]
+                  print(folder, len(current['results']), 'byte-identical native/selected views and receipts')
+          PY
+      - name: Run adversarial deterministic encoder work controls
+        run: node scripts/structural-work-qualification.mjs "$RUNNER_TEMP/admission-evidence/work-controls.json"
+      - name: Check production architecture and compiled candidate
+        run: |
+          set -euo pipefail
+          node --import tsx --test tests/architecture-ledger.test.ts
+          node scripts/structural-runtime-candidate.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/tokenizer" dist "$RUNNER_TEMP/admission-evidence/compiled-receipt.json"
+      - name: Qualify complete self-contained display and recovery
+        run: node scripts/structural-document-qualification.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/tokenizer" dist "$RUNNER_TEMP/admission-evidence/document-receipt.json"
+      - name: Measure exact local tokenizer feasibility
+        run: node scripts/structural-tokenizer-feasibility.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/tokenizer" "$RUNNER_TEMP/admission-evidence/tokenizer-receipt.json"
+      - name: Verify the normal build contains exactly the qualified JS tokenizer
+        run: |
+          set -euo pipefail
+          printf "%s  %s\n" e9e4dbd9f7c2a9c82cb1dc9369d319db3f96c28489337a0ea2c0c28979f2ccff dist/cli/structural-tokenizer-assets/tokenizer.cjs | sha256sum -c -
+          test "$(find dist/cli/structural-tokenizer-assets -type f | wc -l)" -eq 1
+          test -z "$(find dist/cli/structural-tokenizer-assets -name '*.wasm')"
+      - name: Check independently installed candidate archive
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/structural-pack" "$RUNNER_TEMP/structural-consumer"
+          npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/structural-pack" > "$RUNNER_TEMP/structural-pack/pack.json"
+          archive=$(find "$RUNNER_TEMP/structural-pack" -maxdepth 1 -type f -name '*.tgz')
+          test -n "$archive"
+          sha256sum "$archive"
+          npm install --prefix "$RUNNER_TEMP/structural-consumer" --offline --ignore-scripts --no-fund --no-audit --package-lock=false "$archive"
+          node scripts/structural-runtime-candidate.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/tokenizer" "$RUNNER_TEMP/structural-consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/admission-evidence/installed-receipt.json"
+          cmp "$RUNNER_TEMP/admission-evidence/compiled-receipt.json" "$RUNNER_TEMP/admission-evidence/installed-receipt.json"
+          node scripts/structural-document-qualification.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/tokenizer" "$RUNNER_TEMP/structural-consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/admission-evidence/installed-document-receipt.json"
+          cmp "$RUNNER_TEMP/admission-evidence/document-receipt.json" "$RUNNER_TEMP/admission-evidence/installed-document-receipt.json"
+      - name: Qualify actual installed native capture routes and refusal controls
+        run: node scripts/structural-native-route-qualification.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/structural-consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/admission-evidence/native-route-receipt.json"
+      - name: Measure isolated installed tokenizer time and memory
+        run: node scripts/structural-installed-cost.mjs "$RUNNER_TEMP/admission-evidence" "$RUNNER_TEMP/structural-consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/admission-evidence/installed-cost.json"
+      - name: Qualify observer restart and existing trace controls
+        run: python3 scripts/docker-ps-trace-test.py -v
+      - name: Real Docker scale and same-invocation foreground preservation
+        id: docker_scale
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby strace
+          python3 scripts/docker_strace_build.py "$RUNNER_TEMP/structural-docker-observer"
+          export LEAN_DOCKER_OBSERVER_MANIFEST="$RUNNER_TEMP/structural-docker-observer/observer-build.json"
+          python3 scripts/structural-docker-scale.py "$RUNNER_TEMP/structural-consumer/node_modules/.bin/hugr-lean" "$RUNNER_TEMP/structural-docker-scale"
+          node scripts/structural-docker-scale-metrics.mjs "$RUNNER_TEMP/structural-docker-scale" "$RUNNER_TEMP/tokenizer"
+      - name: Real Turborepo scale and exact native replay
+        if: ${{ steps.docker_scale.outcome == 'success' || steps.docker_scale.outcome == 'failure' }}
+        run: node scripts/structural-turbo-scale.mjs "$RUNNER_TEMP/structural-consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/tokenizer" "$RUNNER_TEMP/structural-turbo-scale"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fixed-policy-receipt
+          path: |
+            ${{ runner.temp }}/fixed-policy-evidence/
+            ${{ runner.temp }}/admission-evidence/
+            ${{ runner.temp }}/structural-docker-scale/
+            ${{ runner.temp }}/structural-turbo-scale/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: structural-failure-diagnostics
+          path: |
+            ${{ runner.temp }}/admission-evidence/
+            ${{ runner.temp }}/structural-docker-scale/
+            ${{ runner.temp }}/structural-turbo-scale/
+          if-no-files-found: ignore
+          retention-days: 30

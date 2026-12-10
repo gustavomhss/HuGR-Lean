@@ -1,0 +1,55 @@
+name: Docker bound recovery — fresh native holdout
+on:
+  push:
+    branches: [integration/structural-promotion-20261208]
+    paths:
+      - 'scripts/structural-docker-format-v20-pilot.mjs'
+      - '.github/workflows/structural-docker-v20-qualification.yml'
+permissions:
+  contents: read
+jobs:
+  holdout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify exact frozen V19 codec and keyed RawStore
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/structural-docker-format-v19-encoder-pilot.mjs)" = 109365967b39cd852d0ac454c62c5cb2e7f8ebd0
+          test "$(git hash-object scripts/structural-docker-format-v19-reader-pilot.mjs)" = 1dc3fd8bcd8308dee67a38d16c9835883856c00a
+          test "$(git hash-object src/raw/index.ts)" = 904a293f5d3661146be533aabebb42a71ad520ff
+      - name: Capture six new controlled workloads and measure complete documents
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npm run build
+          node scripts/structural-docker-format-v20-pilot.mjs "$RUNNER_TEMP/docker-v20-holdout"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: docker-fresh-holdout-evidence
+          path: ${{ runner.temp }}/docker-v20-holdout/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Enforce unchanged 70 percent floor on every new workload
+        run: |
+          node --input-type=module - "$RUNNER_TEMP/docker-v20-holdout/receipt.json" <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync} from "node:fs";
+          const r=JSON.parse(readFileSync(process.argv[2],"utf8"));
+          assert.equal(r.finished,true);assert.equal(r.rows.length,6);
+          assert.equal(r.floorPct,70);assert.equal(r.controls.length,4);
+          assert.ok(r.controls.every(x=>x.refused));
+          for(const x of r.rows){
+            assert.equal(x.selectedExact,true);
+            if(!x.pass)console.error("HOLDOUT REFUSED",x.name,x.bestCandidateReductionPct,x.selectedReductionPct,x.budget,x.disposition);
+            else {assert.ok(x.selectedTokens*10<=x.nativeTokens*3);assert.equal(x.boundReadback,true);}
+          }
+          assert.equal(r.allLocalPass,true,"fresh holdout must pass all six; no averaging or exclusions");
+          JS

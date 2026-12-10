@@ -64,3 +64,14 @@ ship those upstream implementations, complete native logs or private recovery
 records. Public benchmark excerpts remain subject to their original provenance
 and applicable third-party terms; repository availability is not a blanket
 license to redistribute arbitrary workflow output.
+
+The structural Docker/Turborepo candidate bundles only js-tiktoken 1.0.21
+and base64-js 1.5.1 (MIT), with embedded unmodified upstream license text and
+the corresponding copies under licenses/TIKTOKEN-MIT.txt and
+licenses/BASE64-JS-MIT.txt. Exact upstream gitHead identities:
+dqbd/tiktoken 4c8b748e07992c00386f3180af5c574b27b65139 and
+beatgammit/base64-js 88957c9943c7e2a0f03cdf73e71d579e433627d3.
+See docs/showcase/TOKENIZER-PROVENANCE.md for build inputs, hashes, license
+inventory and qualification. The prior WASM-lite proof assets are research
+evidence only and are not bundled by the normal build. esbuild is a
+build-time tool, not an installed runtime dependency.

@@ -7,6 +7,7 @@ import { filterBunSession, knownBunSessionLine, matchBunSession } from "../profi
 import { matchTurboCommand, turboLineGate, turboMaxLineLength } from "../profiles/turbo.js";
 import { admitKubectlPodsJson, kubectlPodsJsonTerminalReport } from "./kubectl-native.js";
 import { ghActionsShellReport } from "./gh-actions.js";
+import { boundedStructuralView, structuralRouteEnabled } from "./structural-async.js";
 
 const limit = 4 * 1024 * 1024;
 
@@ -57,14 +58,17 @@ async function relay(command: string) {
   const turbo = argv && matchTurboCommand(argv);
   const kubectl = argv && admitKubectlPodsJson(argv);
   const document = ghActionsShellReport(command);
+  const structural = structuralRouteEnabled(command);
+  const bounded = !!document || structural;
+  const abort = new AbortController();
   const captureLimit = document?.document?.maxBytes ?? limit;
   const cancelMarker = Symbol("document cancelled"), deadlineMarker = Symbol("document deadline");
   let cancelled = false, abandoned = false;
   let cancelDocument = () => {};
   const cancellation = new Promise<typeof cancelMarker>(resolve => {
-    cancelDocument = () => { cancelled = true; resolve(cancelMarker); };
+    cancelDocument = () => { cancelled = true; abort.abort(); resolve(cancelMarker); };
   });
-  if (document) {
+  if (bounded) {
     process.on("message", (message: unknown) => {
       if (message && typeof message === "object" && "cancel" in message && message.cancel === true) cancelDocument();
     });
@@ -206,9 +210,22 @@ async function relay(command: string) {
           }
         } catch { /* Invalid encoding, storage or recovery failure retains native bytes. */ }
         finally { clearTimeout(timer); }
-      } else if (code === 0 && !document) replacement = reduced(command, buffered, bytes);
-      if (replacement === undefined) await flush();
+      } else if (code === 0 && structural && !cancelled) {
+        try {
+          const original = decode(buffered, bytes);
+          if (Buffer.from(original, "utf8").equals(Buffer.concat(buffered, bytes))) {
+            replacement = await boundedStructuralView(command, original, abort.signal);
+            if (replacement === undefined && !cancelled) replacement = reduced(command, buffered, bytes);
+          }
+        } catch { /* Keep original bytes if the structural worker or decoder fails. */ }
+      } else if (code === 0 && !bounded) replacement = reduced(command, buffered, bytes);
+      if (cancelled || replacement === undefined) await flush();
       else await forward(stdout, process.stdout, replacement);
+      // The producer has completed and both input streams reached EOF. After
+      // acknowledged output writes, a cancelled structural worker or disconnected
+      // controller must not keep this one-shot relay alive. As with a cancelled
+      // document reducer, there is no later output to publish.
+      if (structural && cancelled) abandoned = true;
     }
   } finally {
     clearTimeout(reportIdle);

@@ -224,6 +224,43 @@ class NativeTraceTest(unittest.TestCase):
         self.shared(native([(11, write(b"XYignored", returned=2)), (12, vector), (11, write(b"ignored", returned=0))]))
         self.assertEqual(self.source()["stdout"], b"XYabcd")
 
+    def test_exact_sigurg_restart_counts_only_the_successful_write(self):
+        interrupted = write(b"AB", returned="? ERESTARTSYS (To be restarted if SA_RESTART is set)")
+        signal = "--- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=10, si_uid=1001} ---"
+        self.shared(native([(11, interrupted), (11, signal), (12, write(b"C")),
+                            (11, write(b"AB"))]))
+        original = self.prefix.read_bytes()
+        source = self.source()
+        self.assertEqual(source["stdout"], b"CAB")
+        retained = self.area / "restart.strace"
+        retain_native_trace(self.prefix, retained, [source])
+        self.assertEqual(retained.read_bytes(), original)
+        self.assertEqual(docker_executions(retained, DOCKER)[0]["stdout"], b"CAB")
+
+    def test_restart_mutations_fail_closed(self):
+        interrupted = write(b"AB", returned="? ERESTARTSYS (To be restarted if SA_RESTART is set)")
+        signal = "--- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=10, si_uid=1001} ---"
+        for rows in [
+            [(11, interrupted)],
+            [(11, interrupted), (11, write(b"AB"))],
+            [(11, interrupted), (11, signal.replace("si_pid=10,", "si_pid=99,")), (11, write(b"AB"))],
+            [(11, interrupted), (11, signal.replace("SIGURG", "SIGUSR1")), (11, write(b"AB"))],
+            [(11, interrupted), (11, signal), (12, write(b"AB"))],
+            [(11, interrupted), (11, signal), (11, write(b"AC"))],
+            [(11, interrupted), (11, signal), (11, write(b"AB", fd=2))],
+            [(11, interrupted), (11, signal), (11, write(b"AB", returned=1))],
+            [(11, interrupted), (11, signal), (11, "close(7) = 0"), (11, write(b"AB"))],
+            [(11, interrupted.replace(", 2)", ", 3)")), (11, signal), (11, write(b"AB"))],
+        ]:
+            with self.subTest(rows=rows):
+                self.shared(native(rows))
+                with self.assertRaises(AssertionError):
+                    self.source()
+        self.prefix.unlink()
+        self.legacy(native([(11, interrupted), (11, signal), (11, write(b"AB"))]))
+        with self.assertRaises(AssertionError):
+            self.source()
+
     def test_failed_restarted_truncated_and_oversized_writes_decline(self):
         bad = [write(b"A", returned="-1 EPIPE (Broken pipe)"), write(b"A", returned=2),
                write(b"A", returned="? ERESTARTSYS (To be restarted)"),

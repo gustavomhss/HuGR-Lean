@@ -286,7 +286,15 @@ export function assertPack(pack) {
   // Both conventional plain-text filenames are accepted; each must be a real shipped nonempty file.
   const donor = files.filter((file) => file === "licenses/TRS-MIT" || file === "licenses/TRS-MIT.txt");
   assert.equal(donor.length, 1, "Packed artifact missing or duplicate donor license: licenses/TRS-MIT[.txt]");
-  return { filename: entry.filename, files, notices: ["LICENSE", "NOTICE", donor[0]] };
+  const structural = files.includes("dist/cli/structural-worker.js");
+  const extraNotices = structural ? ["licenses/TIKTOKEN-MIT.txt", "licenses/BASE64-JS-MIT.txt"] : [];
+  if (structural) {
+    for (const file of ["dist/cli/structural-tokenizer-assets/tokenizer.cjs", ...extraNotices])
+      assert.ok(files.includes(file), `Packed artifact missing: ${file}`);
+    assert.deepEqual(files.filter(file => file.startsWith("dist/cli/structural-tokenizer-assets/")),
+      ["dist/cli/structural-tokenizer-assets/tokenizer.cjs"], "Unexpected structural tokenizer asset");
+  }
+  return { filename: entry.filename, files, notices: ["LICENSE", "NOTICE", donor[0], ...extraNotices], structural };
 }
 
 export function assertPlainFileURL(value) {
@@ -353,6 +361,20 @@ export async function runPackageSmoke({ root = ROOT, cli = true, opencode = fals
     const checked = await command(process.execPath, [...nodeArgs, "--input-type=module", "-e", INSPECT, evidence], { ...options, timeout: 45000 });
     const inspection = JSON.parse(checked.stdout);
     const manifest = JSON.parse(await readFile(path.join(installed, "package.json"), "utf8"));
+    if (artifact.structural) {
+      assert.ok(!["dependencies","optionalDependencies","peerDependencies","bundleDependencies","bundledDependencies"]
+        .some(k => manifest[k] && Object.keys(manifest[k]).length), "Unexpected structural runtime dependency");
+      const bundle = await readFile(path.join(installed,"dist/cli/structural-tokenizer-assets/tokenizer.cjs"));
+      assert.equal(createHash("sha256").update(bundle).digest("hex"),
+        "e9e4dbd9f7c2a9c82cb1dc9369d319db3f96c28489337a0ea2c0c28979f2ccff", "Installed structural tokenizer digest differs");
+      for (const [name,hash] of [
+        ["TIKTOKEN-MIT.txt","418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86"],
+        ["BASE64-JS-MIT.txt","5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1"],
+      ]) {
+        assert.equal(createHash("sha256").update(await readFile(path.join(installed,"licenses",name))).digest("hex"),hash,
+          "Installed structural license digest differs: "+name);
+      }
+    }
     if (archive !== undefined) {
       assert.equal(manifest.name, source.name, "Exact archive package name differs");
       assert.equal(manifest.version, source.version, "Exact archive version differs");

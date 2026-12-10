@@ -1,0 +1,57 @@
+name: Qualify pure-JS structural tokenizer bundle
+on:
+  push:
+    branches: [integration/structural-promotion-20261208]
+    paths:
+      - 'scripts/structural-js-tokenizer-qualification.mjs'
+      - '.github/workflows/structural-js-tokenizer-qualification.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify retained exact qualification archive and extract only finite benchmark evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16233613396/zip" > "$RUNNER_TEMP/scale.zip"
+          printf "%s  %s\n" bcdf35fad2d13e73fe11a7257ccd123bb013cc915e8fa8a2ccf3273da64e6c14 "$RUNNER_TEMP/scale.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import pathlib, sys, zipfile, stat, re
+          root=pathlib.Path(sys.argv[1]); dest=root/"js-evidence"; dest.mkdir()
+          with zipfile.ZipFile(root/"scale.zip") as z:
+              names=z.namelist(); assert len(names)==len(set(names))
+              for i in z.infolist():
+                  p=pathlib.PurePosixPath(i.filename)
+                  if len(p.parts)<2: continue
+                  folders=[x for x in p.parts[:-1] if x in ("structural-docker-scale","structural-turbo-scale","admission-evidence")]
+                  if len(folders)!=1 or not re.fullmatch(r"[a-z0-9.-]+",p.name) or i.is_dir(): continue
+                  if not (p.name in ("receipt.json","document-receipt.json") or p.name.endswith((".native.stdout",".visible",".native",".native.txt",".document.txt"))): continue
+                  assert i.file_size<=2*1024*1024 and not stat.S_ISLNK(i.external_attr>>16)
+                  f=dest/folders[0]/p.name; f.parent.mkdir(exist_ok=True); assert not f.exists(); f.write_bytes(z.read(i))
+          PY
+      - name: Build exact candidate and isolated pinned tokenizer dependencies
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          npm install --prefix "$RUNNER_TEMP/js-tokenizer-deps" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22 js-tiktoken@1.0.21 base64-js@1.5.1
+      - name: Qualify deterministic bundle within existing worker and memory limits
+        run: node scripts/structural-js-tokenizer-qualification.mjs "$RUNNER_TEMP/js-tokenizer-deps" "$RUNNER_TEMP/js-evidence" dist "$RUNNER_TEMP/js-tokenizer-bundle"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: structural-js-tokenizer-candidate
+          path: ${{ runner.temp }}/js-tokenizer-bundle/
+          if-no-files-found: error
+          retention-days: 90

@@ -83,11 +83,16 @@ async function filterStdin(options: FilterArguments): Promise<void> {
     const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(original);
     const termination = options.exitCode === undefined ? { kind: "unknown" as const } : { kind: "exited" as const, code: options.exitCode };
     const completeness = options.complete ? "complete" : "unknown";
+    const structural = !options.format && !options.terminal && options.complete && options.exitCode === 0
+      ? await (await import("./structural-async.js")).boundedStructuralView(options.command, text) : undefined;
+    if (structural !== undefined) output = structural;
+    else {
     const result = options.format ? filterStructured({ format: options.format, output: text, termination, completeness,
       ...(options.scopeRef === undefined ? {} : { scopeRef: options.scopeRef }) }) : options.terminal ? filter({ source: "shell", command: options.command, output: text,
       termination, completeness, presentation: "terminal-rendered" }) : filterAutomatic({ source: "native", tool: "bash", args: { command: options.command },
       output: text, metadata: { exit: options.exitCode, truncated: !options.complete }, status: options.exitCode === 0 ? "success" : "unknown", completeness });
     if (result.status === "reduced" || result.status === "normalized") output = result.replacement;
+    }
   } catch {
     // Decoding or filtering failures retain the original bytes.
   }
@@ -142,6 +147,7 @@ async function main(): Promise<void> {
       profiles: profiles.map((profile) => profile.id), defaultRawDirectory: defaultRawDirectory(), pluginURL: new URL("../index.js", import.meta.url).href })}\n`);
     else await write(`${current}\n`);
   } else if (command === "filter") await filterStdin(filterArguments(args));
+  else if (command === "recover" && args[0] === "structural") await (await import("./structural-recover.js")).recoverStructural(args);
   else if (command === "recover" && args[0] === "kubectl-pods-json-v2") await (await import("./kubectl-pods-json-v2-recover.js")).recoverKubectlPodsJsonV2(args);
   else if (command === "recover") await (await import("./kubectl-pods-json-recover.js")).recoverKubectlPodsJson(args);
   else if (command === "raw") await raw(args);
@@ -158,7 +164,7 @@ async function main(): Promise<void> {
     const { globalActivation } = await import("./global.js");
     await write(`${await globalActivation(command, args)}\n`);
   }
-  else throw new Error("Usage: hugr-lean --version|version|doctor|on [--terminal]|off|status|terminal|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|recover kubectl-pods-json < view.txt|raw list|get ID|purge [--directory path]|recall ID [--lines A-B] [--directory path]");
+  else throw new Error("Usage: hugr-lean --version|version|doctor|on [--terminal]|off|status|terminal|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|recover kubectl-pods-json < view.txt|recover structural < view.txt|raw list|get ID|purge [--directory path]|recall ID [--lines A-B] [--directory path]");
 }
 
 main().catch((error: unknown) => {

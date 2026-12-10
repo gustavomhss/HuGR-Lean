@@ -1,0 +1,91 @@
+name: Docker research — fixed information levels and task budgets (strict HOLD)
+on:
+  push:
+    branches: [integration/structural-promotion-20261208]
+    paths:
+      - 'scripts/structural-docker-format-v29-pilot.mjs'
+      - '.github/workflows/structural-docker-v29-qualification.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fixed-levels:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Recover and verify immutable V28 evidence and strict baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16304555771/zip" > "$RUNNER_TEMP/v28.zip"
+          printf '%s  %s\n' 21c8779301425848ad77ba42a73e66fe80c0cd2e599c8cd648178dda95aab5bf "$RUNNER_TEMP/v28.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import pathlib,stat,sys,zipfile,json,hashlib
+          root=pathlib.Path(sys.argv[1]);out=root/"v29-evidence";out.mkdir()
+          with zipfile.ZipFile(root/"v28.zip") as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              def copy(source,dest):
+                  info=z.getinfo(source)
+                  assert not info.is_dir() and not stat.S_ISLNK(info.external_attr>>16) and info.file_size<=262144
+                  data=z.read(info);dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data);return data
+              old=json.loads(copy("v28-receipt.json",out/"v28-receipt.json"))
+              strict=json.loads(copy("v28-evidence/v26-receipt.json",out/"v26-receipt.json"))
+              assert old["strictPassed"]==21 and old["strictHold"] and old["exactTaskAnswers"]==100
+              assert strict["allLocalPass"] is False and len(strict["rows"])==len(old["rows"])==25
+              for i,(row,prior) in enumerate(zip(strict["rows"],old["rows"])):
+                  assert row["caseIndex"]==prior["caseIndex"]==i and row["rawHash"]==prior["rawHash"]
+                  base=f"v28-evidence/cases/{i:02}/";folder=out/"cases"/f"{i:02}"
+                  raw=copy(base+"native.stdout",folder/"native.stdout")
+                  view=copy(base+"strict-winner.txt",folder/"strict-winner.txt")
+                  assert hashlib.sha256(raw).hexdigest()==row["rawHash"]
+                  assert hashlib.sha256(view).hexdigest()==row["winnerHash"]
+                  if row["cohort"]=="v20-development":copy(base+"native.tsv",folder/"native.tsv")
+                  copy(base+"v27-projection.txt",folder/"v27-projection.txt")
+                  copy(base+"projection.txt",folder/"v28-projection.txt")
+                  for task in ("state-counts","one-id","row-details","whole-report"):
+                      for arm in ("native","projection"):
+                          copy(base+f"{task}.{arm}-transcript.json",folder/f"{task}.v28-{arm}.json")
+          PY
+      - name: Compare fixed representations and full task transcript controls
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npm run build
+          node scripts/structural-docker-format-v29-pilot.mjs "$RUNNER_TEMP/v29-evidence" "$RUNNER_TEMP/v29-receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: docker-fixed-information-level-research
+          path: |
+            ${{ runner.temp }}/v29-receipt.json
+            ${{ runner.temp }}/v29-evidence/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Validate research integrity without approving projection or strict release
+        run: |
+          node --input-type=module - "$RUNNER_TEMP/v29-receipt.json" <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync} from "node:fs";
+          const r=JSON.parse(readFileSync(process.argv[2],"utf8"));
+          assert.equal(r.strictHold,true);assert.equal(r.strictContractChanged,false);
+          assert.equal(r.strictPassed,21);assert.equal(r.rows.length,25);
+          assert.equal(r.sameTaskAndAnswerAcrossArms,true);assert.equal(r.taskConditionedSelection,false);
+          assert.equal(Object.keys(r.controls).length,4);assert.ok(Object.values(r.controls).every(Boolean));
+          assert.deepEqual(r.summary.projection.taskFloorCounts,{"state-counts":19,"one-id":14,"row-details":13,"whole-report":0});
+          for(const row of r.rows){
+            assert.equal(row.exactInventory,true);assert.equal(row.exactFullRecovery,true);assert.equal(row.tasks.length,4);
+            for(const t of row.tasks){
+              assert.equal(t.inventoryLookup,["row-details","whole-report"].includes(t.task));
+              if(!t.arms.emptyInputControl.pass)console.log("EMPTY INPUT CONTROL BELOW FLOOR",row.label,row.name,t.task,t.arms.emptyInputControl.tokens,t.nativeTranscriptTokens);
+            }
+          }
+          console.log(JSON.stringify(r.summary));
+          console.log("Research only. Strict full-field 21/25 HOLD, no production admission.");
+          JS

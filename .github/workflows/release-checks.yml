@@ -92,8 +92,10 @@ jobs:
           node-version: 22.17.1
           cache: npm
       - run: npm ci
-      - name: Prove registry readback admission before any publication
-        run: python3 scripts/verify-npm-readback-test.py -v
+      - name: Prove registry and archive admission before any publication
+        run: |
+          python3 scripts/verify-npm-readback-test.py -v
+          python3 scripts/verify-release-archive-test.py -v
       - run: npm run build
       - name: Pack once and test the exact archive
         id: pack

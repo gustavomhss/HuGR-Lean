@@ -1,0 +1,44 @@
+name: Freeze structural matched model plan and tokenizer provenance
+on:
+  push:
+    branches: [integration/structural-promotion-20261208]
+    paths:
+      - 'scripts/structural-model-plan.py'
+      - 'scripts/structural-tokenizer-alternatives.mjs'
+      - '.github/workflows/structural-matched-preparation.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Recover immutable actual scale evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16233613396/zip" > "$RUNNER_TEMP/scale.zip"
+          printf "%s  %s\n" bcdf35fad2d13e73fe11a7257ccd123bb013cc915e8fa8a2ccf3273da64e6c14 "$RUNNER_TEMP/scale.zip" | sha256sum -c -
+          python3 scripts/structural-model-plan.py "$RUNNER_TEMP/scale.zip" "$RUNNER_TEMP/structural-plan"
+          python3 scripts/structural-model-plan.py "$RUNNER_TEMP/scale.zip" "$RUNNER_TEMP/structural-plan-repeat"
+          diff -r "$RUNNER_TEMP/structural-plan" "$RUNNER_TEMP/structural-plan-repeat"
+      - name: Compare local tokenizer alternatives and provenance
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/token-audit" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22 js-tiktoken@1.0.21 base64-js@1.5.1
+          node scripts/structural-tokenizer-alternatives.mjs "$RUNNER_TEMP/structural-plan" "$RUNNER_TEMP/token-audit" "$RUNNER_TEMP/structural-plan/tokenizer-alternatives.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: structural-matched-plan-offline
+          path: ${{ runner.temp }}/structural-plan/
+          if-no-files-found: error
+          retention-days: 90

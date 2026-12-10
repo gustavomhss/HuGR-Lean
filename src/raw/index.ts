@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { constants, type Stats } from "node:fs";
 import fs, { lstat, open, opendir, realpath, rmdir, unlink, type FileHandle } from "node:fs/promises";
 import { homedir } from "node:os";
@@ -14,6 +14,8 @@ export interface RawOptions {
   ttlMs?: number;
   /** When full, remove the oldest unexpired records to admit a new one (off by default). */
   evict?: boolean;
+  /** Candidate-only: explicit dedicated view-bound namespace under directory. */
+  viewBound?: boolean;
 }
 
 export interface RawEntry {
@@ -31,12 +33,42 @@ const ID = /^[a-f0-9]{32}$/;
 const FILE = /^([a-f0-9]{32})\.json$/;
 const FORMAT = "hugr-lean/raw/2";
 const LOCK_FORMAT = "hugr-lean/raw-lock/1";
+const VIEW_ID = /^[a-f0-9]{64}$/;
+const VIEW_FILE = /^([a-f0-9]{64})\.json$/;
+const VIEW_FORMAT = "hugr-lean/raw-view/1";
+const VIEW_LOCK_FORMAT = "hugr-lean/raw-view-lock/1";
+const VIEW_ENVELOPE = "hugr-lean/raw-view-envelope/1";
+const VIEW_MAX_BYTES = 131_072;
 const LOCK_MS = 5_000;
 const SCAN_LIMIT = 10_000;
 const POSIX = process.platform !== "win32";
 const NOFOLLOW = constants.O_NOFOLLOW ?? 0;
 type StoredEntry = RawEntry & { expiresAt: number; stat: Stats };
-type Owner = { pid: number; id: string; token: string; stat: Stats };
+type Owner = { pid: number; id: string; token: string; stat: Stats; target?: string | null };
+
+function checkViewText(value: unknown): asserts value is string {
+  if (typeof value !== "string" || !value.length || Buffer.byteLength(value, "utf8") > VIEW_MAX_BYTES ||
+      Buffer.from(value, "utf8").toString("utf8") !== value) throw new TypeError("Bound view/raw must be bounded valid UTF-8 text");
+}
+
+function viewDigest(value: string): string {
+  return createHash("sha256").update(value, "utf8").digest("hex");
+}
+
+function boundEnvelope(view: string, raw: string): string {
+  checkViewText(view); checkViewText(raw);
+  return JSON.stringify({ format: VIEW_ENVELOPE, viewHash: viewDigest(view), rawHash: viewDigest(raw), view, raw });
+}
+
+function readBoundEnvelope(text: string, id: string): { view: string; raw: string } {
+  const r = JSON.parse(text);
+  if (!r || typeof r !== "object" || Array.isArray(r) || Object.keys(r).length !== 5 ||
+      r.format !== VIEW_ENVELOPE || r.viewHash !== id || !VIEW_ID.test(r.viewHash) ||
+      typeof r.rawHash !== "string" || !VIEW_ID.test(r.rawHash)) throw new Error("Invalid bound raw envelope");
+  checkViewText(r.view); checkViewText(r.raw);
+  if (viewDigest(r.view) !== id || viewDigest(r.raw) !== r.rawHash) throw new Error("Bound raw digest mismatch");
+  return { view: r.view, raw: r.raw };
+}
 
 function hasCode(error: unknown, code: string): boolean {
   return typeof error === "object" && error !== null && "code" in error && error.code === code;
@@ -93,6 +125,7 @@ export class RawStore {
   private readonly maxBytes: number;
   private readonly ttlMs: number;
   private readonly evict: boolean;
+  private readonly viewBound: boolean;
   /** Records validated by an earlier scan of this instance, reused only while their inode and times are unchanged. */
   private validated = new Map<string, StoredEntry>();
   private readonly scanLimit = SCAN_LIMIT;
@@ -102,7 +135,12 @@ export class RawStore {
     if (options.directory !== undefined && (typeof options.directory !== "string" || !options.directory.length)) {
       throw new TypeError("directory must be a nonempty path");
     }
-    this.directory = resolve(options.directory ?? defaultRawDirectory());
+    if (options.viewBound !== undefined && typeof options.viewBound !== "boolean") throw new TypeError("viewBound must be a boolean");
+    this.viewBound = options.viewBound === true;
+    if (this.viewBound && (options.directory === undefined || options.evict === true)) {
+      throw new TypeError("Bound storage requires an explicit directory and forbids eviction");
+    }
+    this.directory = this.viewBound ? resolve(options.directory!, "view-bound-v1") : resolve(options.directory ?? defaultRawDirectory());
     this.maxBytes = positiveInteger(options.maxBytes === undefined ? 64 * 1024 * 1024 : options.maxBytes, "maxBytes");
     this.ttlMs = positiveInteger(options.ttlMs === undefined ? 7 * 24 * 60 * 60 * 1000 : options.ttlMs, "ttlMs");
     if (options.evict !== undefined && typeof options.evict !== "boolean") throw new TypeError("evict must be a boolean");
@@ -110,18 +148,64 @@ export class RawStore {
   }
 
   async put(text: string): Promise<string> {
+    if (this.viewBound) throw new TypeError("Use putViewBound for the dedicated bound namespace");
+    return this.putRecord(text);
+  }
+
+  /** Candidate API; the caller must independently verify the pure inverse before publication. */
+  async putViewBound(view: string, raw: string): Promise<string> {
+    if (!this.viewBound) throw new TypeError("Bound storage requires explicit viewBound mode");
+    const text = boundEnvelope(view, raw), id = viewDigest(view);
+    await this.putRecord(text, id);
+    if (await this.getViewBound(view) !== raw) throw new Error("Bound raw readback unavailable or changed");
+    return id;
+  }
+
+  /** Exact local recovery; no lookup index, record scan or exposed random locator. */
+  async getViewBound(view: string): Promise<string | undefined> {
+    if (!this.viewBound) throw new TypeError("Bound storage requires explicit viewBound mode");
+    checkViewText(view);
+    const record = await this.getViewBoundRecord(viewDigest(view));
+    if (record === undefined) return undefined;
+    if (record.view !== view) throw new Error("Bound view digest collision or conflicting record");
+    return record.raw;
+  }
+
+  /**
+   * Candidate-only direct local lookup. A digest is an address, not a
+   * credential; the caller must own/restrict the explicit namespace.
+   * Both stored hashes and bytes are checked by the existing read path.
+   */
+  async getViewBoundRecord(id: string): Promise<{ view: string; raw: string } | undefined> {
+    if (!this.viewBound) throw new TypeError("Bound storage requires explicit viewBound mode");
+    if (typeof id !== "string" || id.length !== 64 || !VIEW_ID.test(id)) throw new TypeError("Invalid bound record digest");
+    const text = await this.getRecord(id);
+    return text === undefined ? undefined : readBoundEnvelope(text, id);
+  }
+
+  private async putRecord(text: string, target?: string): Promise<string> {
     if (typeof text !== "string") throw new TypeError("raw text must be a string");
-    return this.locked(async (root, id) => {
+    if (this.viewBound ? target === undefined || !VIEW_ID.test(target) : target !== undefined) {
+      throw new TypeError("Invalid bound publication target");
+    }
+    return this.locked(async (root, ownerId) => {
+      const id = target ?? ownerId;
       const createdAt = Date.now();
       if (!Number.isSafeInteger(createdAt) || createdAt < 0) throw new Error("Invalid raw creation time");
       const expiresAt = createdAt + this.ttlMs;
       if (!Number.isSafeInteger(expiresAt)) throw new RangeError("Raw expiry time overflow");
       // JSON escapes lone surrogates, preserving the exact JavaScript string on recovery.
-      const record = JSON.stringify({ format: FORMAT, id, createdAt, expiresAt, text });
+      const record = JSON.stringify({ format: this.viewBound ? VIEW_FORMAT : FORMAT, id, createdAt, expiresAt, text });
       const bytes = Buffer.byteLength(record, "utf8");
       if (bytes > this.maxBytes) throw new RangeError("Raw record exceeds maxBytes");
       const scanned = await this.scan(root);
       const kept = await this.clean(root, scanned.entries, createdAt);
+      if (target !== undefined && kept.some(entry => entry.id === id)) {
+        const existing = await this.read(root, id);
+        if (!existing || existing.text !== text) throw new Error("Bound raw record conflict; refusing overwrite");
+        // Reuse only identical live records; never extend their deadline.
+        return id;
+      }
       let count = scanned.count - (scanned.entries.length - kept.length);
       let total = kept.reduce((sum, entry) => sum + entry.bytes, 0);
       if (!Number.isSafeInteger(total)) throw new Error("Raw byte accounting overflow");
@@ -137,7 +221,7 @@ export class RawStore {
       // Reserve the new record and a recovery claim while .lock is present; unknown names count too.
       if (count + 2 > this.scanLimit) throw new Error("Raw record capacity is full");
       if (total > this.maxBytes - bytes) throw new RangeError("Raw store is full");
-      const temporary = join(root, ".lock", `${id}.tmp`);
+      const temporary = join(root, ".lock", `${ownerId}.tmp`);
       const handle = await open(temporary, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | NOFOLLOW, 0o600);
       await withCleanup(async () => {
         await withCleanup(async () => {
@@ -152,12 +236,17 @@ export class RawStore {
       // evidence because its replacement could not be written. All steps hold the lock.
       for (const entry of evicted) await this.remove(root, entry);
       return id;
-    });
+    }, target);
   }
 
   async get(id: string): Promise<string | undefined> {
+    if (this.viewBound) throw new TypeError("Use getViewBound for the dedicated bound namespace");
     // Validate before any filesystem call; only store-generated identifiers are paths.
     if (typeof id !== "string" || id.length !== 32 || !ID.test(id)) throw new TypeError("Invalid raw identifier");
+    return this.getRecord(id);
+  }
+
+  private async getRecord(id: string): Promise<string | undefined> {
     return this.locked(async (root) => {
       const record = await this.read(root, id);
       if (!record) return undefined;
@@ -197,7 +286,7 @@ export class RawStore {
     return { path: root, stat };
   }
 
-  private async locked<T>(action: (root: string, id: string) => Promise<T>): Promise<T> {
+  private async locked<T>(action: (root: string, id: string) => Promise<T>, target?: string): Promise<T> {
     const { path: root, stat: rootStat } = await this.root();
     const lock = join(root, ".lock");
     const deadline = performance.now() + this.lockMs;
@@ -235,7 +324,7 @@ export class RawStore {
       lockStat = await lstat(lock);
       try {
         checkDirectory(lockStat, "Unsafe raw lock path");
-        owner = await this.writeOwner(root, rootStat, lockStat);
+        owner = await this.writeOwner(root, rootStat, lockStat, target);
       } catch (error) {
         try {
           await this.checkLock(root, rootStat, lockStat);
@@ -260,14 +349,17 @@ export class RawStore {
     }
   }
 
-  private async writeOwner(root: string, rootStat: Stats, lockStat: Stats): Promise<Owner> {
+  private async writeOwner(root: string, rootStat: Stats, lockStat: Stats, target?: string): Promise<Owner> {
     const id = randomBytes(16).toString("hex"), token = randomBytes(16).toString("hex");
     if (id === token) throw new Error("Raw lock identifier collision");
     const path = join(root, ".lock", "owner.json");
     const handle = await open(path, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | NOFOLLOW, 0o600);
-    const stat = await this.writeMetadata(handle, path, JSON.stringify({ format: LOCK_FORMAT, pid: process.pid, id, token }),
+    const metadata = this.viewBound
+      ? { format: VIEW_LOCK_FORMAT, pid: process.pid, id, token, target: target ?? null }
+      : { format: LOCK_FORMAT, pid: process.pid, id, token };
+    const stat = await this.writeMetadata(handle, path, JSON.stringify(metadata),
       () => this.checkLock(root, rootStat, lockStat));
-    return { pid: process.pid, id, token, stat };
+    return { pid: process.pid, id, token, stat, ...(this.viewBound ? { target: target ?? null } : {}) };
   }
 
   private async writeMetadata(handle: FileHandle, path: string, contents: string, checkParent: () => Promise<void>): Promise<Stats> {
@@ -307,11 +399,14 @@ export class RawStore {
         checkFile(stat);
         if (!sameFile(before, stat) || stat.size > 256) return undefined;
         const data = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await handle.readFile()));
-        if (typeof data !== "object" || !data || Array.isArray(data) || Object.keys(data).length !== 4 || data.format !== LOCK_FORMAT ||
+        if (typeof data !== "object" || !data || Array.isArray(data) ||
+            Object.keys(data).length !== (this.viewBound ? 5 : 4) ||
+            data.format !== (this.viewBound ? VIEW_LOCK_FORMAT : LOCK_FORMAT) ||
+            (this.viewBound && data.target !== null && (typeof data.target !== "string" || !VIEW_ID.test(data.target))) ||
             !Number.isSafeInteger(data.pid) || data.pid <= 0 || data.pid > 2_147_483_647 ||
             typeof data.id !== "string" || data.id.length !== 32 || !ID.test(data.id) ||
             typeof data.token !== "string" || data.token.length !== 32 || !ID.test(data.token) || data.id === data.token) return undefined;
-        return { pid: data.pid, id: data.id, token: data.token, stat };
+        return { pid: data.pid, id: data.id, token: data.token, stat, ...(this.viewBound ? { target: data.target } : {}) };
       } finally { await handle.close(); }
     } catch { return undefined; }
   }
@@ -335,7 +430,7 @@ export class RawStore {
       try {
         if (!sameFile(rootStat, await lstat(root)) || !sameFile(lockStat, await lstat(lock))) return false;
         const current = await this.readOwner(lock);
-        if (!current || !sameFile(owner.stat, current.stat) || current.pid !== owner.pid || current.id !== owner.id || current.token !== owner.token || !deadOwner(current.pid)) return false;
+        if (!current || !sameFile(owner.stat, current.stat) || current.pid !== owner.pid || current.id !== owner.id || current.token !== owner.token || current.target !== owner.target || !deadOwner(current.pid)) return false;
         return await this.removeLock(root, rootStat, lockStat, owner);
       } catch (error) {
         if (hasCode(error, "ENOENT") || (!POSIX && hasCode(error, "EPERM"))) return false;
@@ -360,11 +455,11 @@ export class RawStore {
     for await (const file of await opendir(lock)) {
       if (++visited > 2) return false;
       if (file.name === "owner.json") continue;
-      if (file.name !== `${owner.id}.tmp`) return false;
+      if (file.name !== `${owner.id}.tmp` || (this.viewBound && !owner.target)) return false;
       const stat = await lstat(join(lock, file.name));
       try {
         checkFile(stat, stat.nlink === 2 ? 2 : 1);
-        if (stat.nlink === 2 && !sameFile(stat, await lstat(join(root, `${owner.id}.json`)))) return false;
+        if (stat.nlink === 2 && !sameFile(stat, await lstat(join(root, `${owner.target ?? owner.id}.json`)))) return false;
       } catch { return false; }
       temporary.push({ path: join(lock, file.name), stat });
     }
@@ -394,13 +489,14 @@ export class RawStore {
       if (!sameFile(before, stat)) throw new Error("Raw record changed during access");
       if (!Number.isSafeInteger(stat.size) || stat.size > this.maxBytes) throw new Error("Raw record exceeds maxBytes");
       const data: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await handle.readFile()));
-      if (typeof data !== "object" || data === null || Array.isArray(data) || !("format" in data) || data.format !== FORMAT ||
+      if (typeof data !== "object" || data === null || Array.isArray(data) || !("format" in data) || data.format !== (this.viewBound ? VIEW_FORMAT : FORMAT) ||
           !("id" in data) || data.id !== id || !("createdAt" in data) || typeof data.createdAt !== "number" ||
           !Number.isSafeInteger(data.createdAt) || data.createdAt < 0 || !("expiresAt" in data) || typeof data.expiresAt !== "number" ||
           !Number.isSafeInteger(data.expiresAt) || data.expiresAt <= data.createdAt || !("text" in data) || typeof data.text !== "string" ||
           Object.keys(data).length !== 5) {
         throw new Error("Invalid raw record");
       }
+      if (this.viewBound) readBoundEnvelope(data.text, id);
       return { id, createdAt: data.createdAt, expiresAt: data.expiresAt, bytes: stat.size, stat, text: data.text };
     }, () => handle.close(), "Raw read and close failed");
   }
@@ -411,8 +507,9 @@ export class RawStore {
     // One bounded, nonrecursive pass. Unknown names are never opened or removed.
     for await (const file of await opendir(root)) {
       if (++visited > this.scanLimit) throw new Error("Raw directory scan limit exceeded");
-      if (file.name.length !== 37) continue;
-      const id = FILE.exec(file.name)?.[1];
+      if (this.viewBound && FILE.test(file.name)) throw new Error("Legacy raw record in bound namespace");
+      if (file.name.length !== (this.viewBound ? 69 : 37)) continue;
+      const id = (this.viewBound ? VIEW_FILE : FILE).exec(file.name)?.[1];
       if (!id) continue;
       const known = this.validated.get(id);
       if (known) {

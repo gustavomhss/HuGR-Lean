@@ -32,6 +32,8 @@ before(async () => {
   assert.equal(build.code, 0, build.stdout + build.stderr);
   const { stageLaunchShims } = await import(pathToFileURL(path.join(seed, "dist/cli/launch.js")).href);
   await stageLaunchShims();
+  const { stageStructuralTokenizer } = await import(new URL("../scripts/stage-structural-tokenizer.mjs", import.meta.url).href);
+  await stageStructuralTokenizer(path.join(seed,"dist"));
   const manifest = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
   await writeFile(path.join(seed, "package.json"), JSON.stringify(manifest));
 });
@@ -96,7 +98,7 @@ test("installed positive control packs/installs actual engine, loads default, fi
     assert.deepEqual(result.fixtures.map((item: { name: string }) => item.name), corpus.map((item: { name: string }) => item.name));
     assert.ok(result.fixtures.some((item: { status: string }) => item.status === "reduced"));
     assert.ok(result.fixtures.some((item: { status: string }) => item.status === "passthrough"));
-    assert.deepEqual(result.notices.map((item: { file: string }) => item.file), ["LICENSE", "NOTICE", "licenses/TRS-MIT.txt"]);
+    assert.deepEqual(result.notices.map((item: { file: string }) => item.file), ["LICENSE", "NOTICE", "licenses/TRS-MIT.txt", "licenses/TIKTOKEN-MIT.txt", "licenses/BASE64-JS-MIT.txt"]);
   });
 });
 
@@ -150,7 +152,7 @@ test("compiled default inventory includes Node once and dispatches real source c
 });
 
 test("tarball missing compiled dist and notices fails with each exact artifact name", async (t) => {
-  for (const file of ["dist/index.js", "dist/core/index.js", "dist/raw/index.js", "LICENSE", "NOTICE", "licenses/TRS-MIT.txt"]) {
+  for (const file of ["dist/index.js", "dist/core/index.js", "dist/raw/index.js", "LICENSE", "NOTICE", "licenses/TRS-MIT.txt", "dist/cli/structural-tokenizer-assets/tokenizer.cjs", "licenses/TIKTOKEN-MIT.txt", "licenses/BASE64-JS-MIT.txt"]) {
     await t.test(file, async () => fixture(async (directory) => {
       await rm(path.join(directory, file));
       await assert.rejects(smoke.runPackageSmoke({ root: directory, cli: false }), (error: unknown) => {
@@ -161,6 +163,16 @@ test("tarball missing compiled dist and notices fails with each exact artifact n
       });
     }));
   }
+});
+
+test("modified installed structural tokenizer cannot pass exact package proof", async () => {
+  await fixture(async directory => {
+    const file = path.join(directory,"dist/cli/structural-tokenizer-assets/tokenizer.cjs");
+    const original = await readFile(file);
+    const changed = Buffer.from(original); changed[0] = changed[0]! ^ 1;
+    await writeFile(file,changed);
+    await assert.rejects(smoke.runPackageSmoke({root:directory,cli:false}), /Installed structural tokenizer digest differs/);
+  });
 });
 
 test("empty shipped notice cannot pass through tarball existence check", async () => {

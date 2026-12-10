@@ -528,3 +528,25 @@ make `dist/cli/shell.js` executable. Version 0.5.0 installs the `hugr-lean-shell
   and the relay continues streaming.
 - Process-group protection uses POSIX semantics. On Windows the executable delegates the
   invocation to `HUGR_LEAN_REAL_SHELL` or `ComSpec`.
+
+### Unreleased bound Docker recovery candidate
+
+The existing `hugr-lean recover structural < view.txt` command accepts
+the previously qualified self-contained v1 document, or a bound Docker
+candidate view with an exact corresponding local record. Bound records
+are separate from legacy raw IDs under
+`~/.cache/hugr-lean/structural-docker/view-bound-v1`.
+Save the complete candidate output without edits or newline changes.
+Recovery verifies both the independent inverse and stored original
+before emitting bytes. Missing, expired or changed records fail with
+no recovered stdout. The candidate has the existing RawStore privacy
+limitations, seven-day default TTL and 8 MiB aggregate cap without
+eviction. Do not share the private local directory. The native capture
+route has not been switched to the bound codec; this is recovery
+qualification only, not a new coverage or release claim.
+
+### Hybrid Docker candidate (not activated)
+
+The internal candidate prefers the typed full-field bound view, then explicitly partial Operations (names, state without times, images, ports), then Roster (names and state without times). The header identifies the original row order; native raw line number is row+1. Missing fields can be recovered from the existing private local raw record via `hugr-lean recall ID` or `hugr-lean recall ID --lines N`. Every compact substitution must measure at least 70% initial output token reduction including its real recovery footer; otherwise preserve the original. This candidate is not dispatched by native capture or the installed filter; no release coverage claim follows. Existing raw retention, capacity, permissions and purge rules apply.
+
+The Roster candidate may also use a row-oriented `Name|State` table in original native order. `Name|State (default Up)` explicitly denotes plain Up for a name-only row; every other state is written in full. Row number excludes the table header. Both layouts have the same visibility and use the same actual raw locator.
