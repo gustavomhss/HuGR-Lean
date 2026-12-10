@@ -1,0 +1,57 @@
+name: dominance W05 GraphQL independent SDL holdout
+on:
+  push:
+    branches:
+      - dominance/w05-graphql-introspection
+    paths:
+      - .github/workflows/dominance-w05-graphql-holdout.yml
+      - scripts/dominance/w05-graphql-holdout-*
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  holdout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify frozen product and candidate codec byte for byte
+        run: |
+          git diff --exit-code 4d36bb0ca85b0cc1b3478938c15a780f3b160de5 HEAD -- src tests package.json package-lock.json scripts/dominance/w05-graphql-introspection-*
+          node --check scripts/dominance/w05-graphql-holdout-fixtures.mjs
+          node --check scripts/dominance/w05-graphql-holdout-study.mjs
+          node --input-type=module -e 'import assert from "node:assert/strict"; import {readFileSync} from "node:fs"; const read=p=>readFileSync("scripts/dominance/"+p,"utf8"); const codec=s=>s.slice(s.indexOf("const START="),s.indexOf("const results=[]")>=0?s.indexOf("// The exact frozen renderer")>=0?s.indexOf("// The exact frozen renderer"):s.indexOf("const results=[]"):s.length); assert.equal(codec(read("w05-graphql-introspection-study.mjs")),codec(read("w05-graphql-holdout-study.mjs")));'
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          npm run build
+          npm install --prefix "$RUNNER_TEMP/graphql-holdout-oracles" --save-exact --ignore-scripts --no-audit --no-fund graphql@16.11.0 @dqbd/tiktoken@1.0.22
+      - name: Capture independent schemas, measure exact reconstruction and validate operation probes
+        run: node scripts/dominance/w05-graphql-holdout-study.mjs "$RUNNER_TEMP/graphql-holdout" "$RUNNER_TEMP/graphql-holdout-oracles"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-graphql-holdout-evidence-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/graphql-holdout/captures/
+            ${{ runner.temp }}/graphql-holdout/views/
+            ${{ runner.temp }}/graphql-holdout/query.graphql
+            ${{ runner.temp }}/graphql-holdout/report.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: dominance-w05-graphql-holdout-prompts-${{ github.sha }}
+          path: ${{ runner.temp }}/graphql-holdout/packet/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: dominance-w05-graphql-holdout-key-${{ github.sha }}
+          path: ${{ runner.temp }}/graphql-holdout/key/
+          if-no-files-found: error
