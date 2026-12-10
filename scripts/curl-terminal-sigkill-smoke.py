@@ -165,6 +165,12 @@ def prove(lean, directory):
     env = dict(os.environ, HOME=str(home), XDG_CONFIG_HOME=str(home / "config"), SHELL="/bin/bash",
                CURL_CA_BUNDLE=str(cert), NO_PROXY="127.0.0.1", no_proxy="127.0.0.1")
     env.pop("BASH_ENV", None)
+    # This fixture models an ordinary interactive terminal, not a package-manager
+    # lifecycle child. npm run check/test otherwise carries those markers into
+    # the test producer and correctly makes global-run decline capture.
+    for key in ("npm_lifecycle_event", "npm_lifecycle_script", "npm_package_json",
+                "npm_config_argv", "BERRY_BIN_FOLDER", "PROJECT_CWD"):
+        env.pop(key, None)
     base = f"https://127.0.0.1:{server.server_port}"
     success, failure = [["-q", "-fsS", base + path] for path in ("/body", "/missing")]
     native_ok = run([native, *success], env)
