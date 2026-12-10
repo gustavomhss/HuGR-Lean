@@ -1,9 +1,11 @@
-name: Frozen hybrid model executor — offline protocol qualification
+name: Frozen hybrid model executor — reviewed provenance and refusal qualification
 on:
   push:
     branches: [integration/structural-promotion-20261208]
     paths:
       - 'scripts/structural-model-hybrid-runner.py'
+      - 'scripts/structural-model-hybrid-provenance.py'
+      - 'scripts/structural-model-hybrid-controls.py'
       - '.github/workflows/structural-docker-v38-qualification.yml'
 permissions:
   contents: read
@@ -52,32 +54,44 @@ jobs:
           archive=$(find "$RUNNER_TEMP/pack" -maxdepth 1 -type f -name '*.tgz')
           test -n "$archive"
           npm install --prefix "$RUNNER_TEMP/consumer" --offline --ignore-scripts --no-fund --no-audit --package-lock=false "$archive"
-      - name: Replay complete protocol without any provider access
+      - name: Replay complete protocol and same-executor refusal paths offline
         run: |
           set -euo pipefail
           unset LEAN_OPENROUTER_NATIVE_TEST_KEY
           runner=scripts/structural-model-hybrid-runner.py
           dist="$RUNNER_TEMP/consumer/node_modules/hugr-lean/dist"
-          python3 "$runner" fixture "$RUNNER_TEMP/plan" "$dist" "$RUNNER_TEMP/execution"
-          if python3 "$runner" live "$RUNNER_TEMP/plan" "$dist" "$RUNNER_TEMP/forbidden-live"; then exit 1; fi
-          test ! -e "$RUNNER_TEMP/forbidden-live"
-          python3 - "$RUNNER_TEMP/execution" <<'PY'
-          import pathlib,json,sys
-          p=pathlib.Path(sys.argv[1]);r=json.loads((p/"result.json").read_text());l=json.loads((p/"ledger.json").read_text())
+          archive=$(find "$RUNNER_TEMP/pack" -maxdepth 1 -type f -name '*.tgz')
+          python3 "$runner" fixture "$RUNNER_TEMP/plan" "$dist" "$RUNNER_TEMP/execution" --package "$archive"
+          python3 scripts/structural-model-hybrid-controls.py "$RUNNER_TEMP/plan" "$dist" "$archive" "$RUNNER_TEMP/refusals"
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import pathlib,json,sys,hashlib
+          root=pathlib.Path(sys.argv[1]);p=root/"execution"
+          r=json.loads((p/"result.json").read_text());l=json.loads((p/"ledger.json").read_text())
+          c=json.loads((root/"refusals"/"controls.json").read_text())
           assert r["mode"]=="fixture" and r["complete"] and r["correctSlots"]==16
-          assert r["attempts"]==21 and r["externalRequests"]==0
-          assert r["providerTotals"] is None and r["semanticAcceptance"] is None
+          assert r["attempts"]==21 and r["externalRequests"]==0 and r["verifiedRounds"]==21
+          assert r["providerTotals"] is None and r["semanticAcceptance"] is None and r["failure"] is None
           assert len(r["controls"])==13 and all(r["controls"].values())
+          assert c["count"]>=25 and all(c["controls"].values()) and c["externalRequests"]==0 and not c["manualApprovalIssued"]
+          assert c["provenance"]==r["provenance"]
           assert len(r["pairs"])==8 and all(x["complete"] and x["correctBoth"] for x in r["pairs"])
           assert len(l["rows"])==16 and all(x["status"]=="COMPLETE" for x in l["rows"])
           assert sum(len(x["rounds"])==2 for x in l["rows"])==5
-          assert all(len(x["rounds"])==1 for x in l["rows"] if x["arm"]=="native" or x["pair"].endswith("-visible"))
-          print("21 simulated provider rounds; five actual installed local recovery rounds; zero external inference.")
+          for row in l["rows"]:
+              if row["arm"]=="native" or row["pair"].endswith("-visible"):assert len(row["rounds"])==1
+              for rd in row["rounds"]:
+                  stem=row["id"]+"-round"+str(rd["round"])
+                  assert hashlib.sha256((p/(stem+".request.json")).read_bytes()).hexdigest()==rd["requestSHA256"]
+                  assert hashlib.sha256((p/(stem+".response.json")).read_bytes()).hexdigest()==rd["responseSHA256"]
+          print("21 fixture rounds; five actual installed recoveries; same-executor refusals; no external inference.")
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: typed-hybrid-executor-fixture
-          path: ${{ runner.temp }}/execution/
+          name: typed-hybrid-reviewed-executor-offline
+          path: |
+            ${{ runner.temp }}/execution/
+            ${{ runner.temp }}/refusals/
+            ${{ runner.temp }}/pack/
           if-no-files-found: error
           retention-days: 90

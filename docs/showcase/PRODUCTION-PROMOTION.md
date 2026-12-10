@@ -1397,3 +1397,93 @@ authenticate the reviewer. The PR had no submitted independent
 review at this checkpoint. Do not manufacture one or interpret an
 offline green run as approval. No credentials used, provider
 inference, native switch or merge is authorized by this commit.
+
+### Independent review response — executor provenance, refusals and audit
+
+The three reviews on d36cfb137035b05aa13c2b2220e98cff059384d0
+([6273386302](https://github.com/gustavomhss/HuGR-Lean/pull/237#pullrequestreview-6273386302),
+[6273438844](https://github.com/gustavomhss/HuGR-Lean/pull/237#pullrequestreview-6273438844),
+[6273456772](https://github.com/gustavomhss/HuGR-Lean/pull/237#pullrequestreview-6273456772))
+were received and read directly. Offline PASS / live HOLD. The reviews
+are AI-assisted independent technical assessments; they do not
+authenticate a distinct GitHub identity or grant live authorization.
+This successor addresses implementation findings for fresh review,
+not automatic closure of the reviews.
+
+**P1 exact identity:** the executor now measures the clean tracked
+checkout, exact current executor and imported provenance/transport/
+grader file hashes, unchanged frozen V36 build input objects, package
+tarball SHA-256, and complete regular-file manifest equality between
+the tarball and installed package. Reject missing, changed or
+mismatched identity before preflight/credential access. CI retains
+the actual pack and provenance. The admission v2 receipt binds the
+exact execution provenance object/digest, original plan/artifact/
+route/cap and two distinct genuine evidence references. Deliberately
+retain an explicit human operator verification gate: the human must
+authenticate and inspect owner/reviewer evidence for the exact new
+executor commit and package digest; software cannot authenticate a
+reviewer from a self-asserted string. No real admission is generated
+by CI. No approval is inferred from the prior HOLD or from fixture
+results. This is byte provenance under a trusted operator/checkout,
+not protection against a compromised machine or fabricated operator
+attestation. Do not run live without new verified references.
+
+**P1 same-executor evidence:** exercise the actual Python recovery
+adapter and installed CLI, including native and visible-only
+recall, foreign locator, invalid/duplicate/out-of-range line,
+extra arguments, changed strict document, missing/expired record,
+full/line/structural recovery, malformed/mismatched admission,
+installed byte mutation, STOP and hard-cap ledger. Retain all
+negative receipts; injected stage probes are test fixtures, not
+live approvals. No external calls.
+
+**P2 durable audit:** create the audit directory before admission,
+retain stage and fixed safe refusal reason, attempted-round
+request/response hashes and bytes, reported versus verified versus
+unknown usage, and zero-attempt failure dispositions for rejected
+admission/setup/preflight. Persist all attempts, including invalid
+protocol results, without retry. No exception strings derived from
+provider transport or credentials. Full provider totals remain
+unknown on incomplete/unverified executions; do not drop failed
+slots. Semantic errors are recorded and do not trigger retry.
+A failed or refused fixture does not publish real model metrics.
+
+The reviewer independently reconciled V37 serialized request costs.
+Preserve these diagnostics, not provider usage or live recall rates:
+
+| Pair | Native | Initial compact | Compact continuation | Total compact | Reduction |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| a14-details | 1580 | 885 | 0 | 885 | 43.99% |
+| new-2-details | 918 | 698 | 1002 | 1700 | -85.19% |
+| holdout-2-details | 1057 | 701 | 1011 | 1712 | -61.97% |
+| holdout-3-details | 1624 | 816 | 1106 | 1922 | -18.35% |
+| holdout-4-details | 2725 | 1157 | 1462 | 2619 | 3.89% |
+| holdout-5-details | 4523 | 1684 | 7023 | 8707 | -92.50% |
+| holdout-2-visible | 1012 | 656 | 0 | 656 | 35.18% |
+| holdout-3-visible | 1573 | 765 | 0 | 765 | 51.37% |
+| Total | 15012 | 7362 | 11604 | 18966 | -26.34% |
+
+The initial serialized request reduction is 50.96%; the five scripted
+continuations make the compact arm 26.34% more expensive in local
+serialized request tokens. The full strict recovery was deliberate
+fixture coverage, not a measured model decision. Maintain the exact
+frozen eight pairs and grade. Do not claim provider savings or tune
+the codec to this fixture. Owner must decide actual complete-task
+economics after a separately authorized real campaign.
+
+**Native gate remains separate.** The exact-head green delivery
+baseline 48408861207 measures the previous structural-v1 route and
+40% floor. The reviewer verified its ZIP digest
+9df82430ee37d661df5227da09097cd8b080799554340440828d429edeb621a9,
+21 retained file hashes and pipe/compound and compiled/installed
+parity controls. Legacy Docker mixed16 50.67%, replicas32 67.48%,
+replicas64 73.20%, running8 nonstructural 0.46%, mixed64 69.56%.
+Only one of four legacy structural substitutions satisfies the new
+floor. This is not V36 promotion evidence. A separate native
+integration must preserve the existing process route, demonstrate
+actual same-invocation original and complete output, verify recovery/
+fallback, preserve argv/descriptors/exit/signals/pipes/redirections,
+and enforce 70% on every selected hybrid display. Turbo remains
+separate. The V36 runtime/profile tree stays unchanged in this
+executor correction. No native activation, model requests, merge,
+release or automatic reviewer approval.
