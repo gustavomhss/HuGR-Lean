@@ -1,4 +1,4 @@
-name: dominance W05 GraphQL schema intent utility preflight
+name: dominance W05 GraphQL schema intent utility
 on:
   push:
     branches:
@@ -27,6 +27,9 @@ jobs:
           node --check scripts/dominance/w05-graphql-utility-v2-tasks.mjs
           node --check scripts/dominance/w05-graphql-utility-v2-grade.mjs
           node --check scripts/dominance/w05-graphql-utility-v2-prepare.mjs
+          node --check scripts/dominance/w05-graphql-utility-v2-evaluate.mjs
+          node --check scripts/dominance/w05-graphql-utility-v2-reconcile.mjs
+          git diff --exit-code 23ea92bb41f9b6ca6b98f58259c448c237e59b90 HEAD -- scripts/dominance/w05-graphql-utility-v2-tasks.mjs scripts/dominance/w05-graphql-utility-v2-prepare.mjs
           node --input-type=module -e 'import assert from "node:assert/strict";import{readFileSync}from"node:fs";const a=readFileSync("scripts/dominance/w05-graphql-holdout-study.mjs","utf8"),b=readFileSync("scripts/dominance/w05-graphql-utility-v2-prepare.mjs","utf8");assert.equal(a.slice(a.indexOf("const START="),a.indexOf("function mismatch(")),b.slice(b.indexOf("const START="),b.indexOf("\ntry{\n const report=")));'
           npm ci --ignore-scripts --no-audit --no-fund
           npm run typecheck
@@ -69,4 +72,75 @@ jobs:
         with:
           name: dominance-w05-graphql-utility-v2-preflight-${{ github.sha }}
           path: ${{ runner.temp }}/v2/report.json
+          if-no-files-found: warn
+  evaluate:
+    needs: prepare
+    if: github.event_name == 'push' && github.run_attempt == 1 && github.event.before == '23ea92bb41f9b6ca6b98f58259c448c237e59b90' && needs.prepare.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-utility-v2-prompts-${{ github.sha }}
+          path: ${{ runner.temp }}/prompts
+      - name: Validate all frozen prompt hashes and zero-price payloads without credentials
+        run: node scripts/dominance/w05-graphql-utility-v2-evaluate.mjs "$RUNNER_TEMP/prompts" "$RUNNER_TEMP/provider" --validate-only
+      - name: Submit each authorized synthetic GraphQL prompt once on the free endpoint
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: node scripts/dominance/w05-graphql-utility-v2-evaluate.mjs "$RUNNER_TEMP/prompts" "$RUNNER_TEMP/provider"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-graphql-utility-v2-raw-${{ github.sha }}
+          path: ${{ runner.temp }}/provider/
+          if-no-files-found: warn
+  grade:
+    needs: evaluate
+    if: always() && needs.evaluate.result != 'skipped' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Build isolated offline grading dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          npm install --prefix "$RUNNER_TEMP/graphql-grade-oracles" --save-exact --ignore-scripts --no-audit --no-fund graphql@16.11.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-utility-v2-prompts-${{ github.sha }}
+          path: ${{ runner.temp }}/packet
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-utility-v2-key-${{ github.sha }}
+          path: ${{ runner.temp }}/key
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-holdout-evidence-75aedb1eff6606aff9e9b6396d92ed5c40c29947
+          run-id: 48645641107
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/evidence
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-utility-v2-raw-${{ github.sha }}
+          path: ${{ runner.temp }}/provider
+      - name: Strictly grade all schema intents and reconcile complete provider receipts
+        run: node scripts/dominance/w05-graphql-utility-v2-reconcile.mjs "$RUNNER_TEMP/packet" "$RUNNER_TEMP/key" "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/provider" "$RUNNER_TEMP/graded" "$RUNNER_TEMP/graphql-grade-oracles"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-graphql-utility-v2-graded-${{ github.sha }}
+          path: ${{ runner.temp }}/graded/
           if-no-files-found: warn
