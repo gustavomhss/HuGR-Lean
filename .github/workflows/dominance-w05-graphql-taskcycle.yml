@@ -1,0 +1,51 @@
+name: dominance W05 GraphQL direct task-cycle preflight
+on:
+  push:
+    branches:
+      - dominance/w05-graphql-introspection
+    paths:
+      - .github/workflows/dominance-w05-graphql-taskcycle.yml
+      - scripts/dominance/w05-graphql-taskcycle-*
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Freeze previous evidence, renderer, inverse and runtime
+        run: |
+          git diff --exit-code d90a8d796979b7906e3c6f109c01758ed93a8134 HEAD -- src tests package.json package-lock.json scripts/dominance/w05-graphql-direct-* scripts/dominance/w05-graphql-inverse* scripts/dominance/w05-graphql-introspection-* scripts/dominance/w05-graphql-holdout-* scripts/dominance/w05-graphql-utility-* scripts/dominance/w05-graphql-latency* docs/plans/operation-dominance/W05-GRAPHQL-DECISION.md
+          for f in scripts/dominance/w05-graphql-taskcycle-*.mjs; do node --check "$f"; done
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          npm run build
+          npm install --prefix "$RUNNER_TEMP/taskcycle-oracles" --save-exact --ignore-scripts --no-audit --no-fund graphql@16.11.0 @dqbd/tiktoken@1.0.22
+      - name: Freeze independent schemas and execute semantic grading witnesses
+        run: node scripts/dominance/w05-graphql-taskcycle-prepare.mjs "$RUNNER_TEMP/taskcycle" "$RUNNER_TEMP/taskcycle-oracles"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: dominance-w05-graphql-taskcycle-prompts-${{ github.sha }}
+          path: ${{ runner.temp }}/taskcycle/packet/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: dominance-w05-graphql-taskcycle-key-${{ github.sha }}
+          path: ${{ runner.temp }}/taskcycle/key/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-graphql-taskcycle-evidence-${{ github.sha }}
+          path: ${{ runner.temp }}/taskcycle/evidence/
+          if-no-files-found: warn
