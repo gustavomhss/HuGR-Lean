@@ -104,7 +104,7 @@ function typeDefinition(t,types){
  for(const [k,yes] of [["fields",object],["interfaces",object],["inputFields",inputObject],["enumValues",enumType],["possibleTypes",abstract]]){
   if(yes)list(t[k]);else requireThat(t[k]===null);
  }
- if(inputObject)bool(t.isOneOf);else requireThat(t.isOneOf===null);
+ if(inputObject)bool(t.isOneOf);else requireThat(t.isOneOf===false||t.isOneOf===null);
  if(t.kind!=="SCALAR")requireThat(t.specifiedByURL===null);
  if(t.kind==="SCALAR")return d+"scalar "+n+(t.specifiedByURL===null?"":" @specifiedBy(url: "+quote(t.specifiedByURL)+")");
  if(object){
@@ -133,7 +133,7 @@ function directive(d,types){
  const ls=unique(list(d.locations).map(x=>{requireThat(LOCATIONS.has(x));return x;}));requireThat(ls.length>0);
  return description(d.description)+"directive @"+name(d.name)+args(d.args,types)+(d.isRepeatable?" repeatable":"")+" on "+ls.join(" | ");
 }
-export function directRender(text){
+export function directRender(text,diagnostic){
  try{
   requireThat(typeof text==="string"&&text.length<=1048576&&text.isWellFormed()&&parseJson(text));
   const root=record(JSON.parse(text),["data"]),data=record(root.data,["__schema"]);
@@ -162,5 +162,5 @@ export function directRender(text){
   const a=app.join("\n\n"),b=standard.join("\n\n");
   requireThat(![a,b].some(x=>x.includes(START)||x.includes(MID)||x.includes(END)));
   return LABEL+JSON.stringify(meta)+"\n"+START+a+MID+b+END;
- }catch{return undefined;}
+ }catch(e){if(diagnostic)diagnostic(String(e),String(e?.stack??"").split("\n").slice(1,6).map(s=>s.trim()));return undefined;}
 }

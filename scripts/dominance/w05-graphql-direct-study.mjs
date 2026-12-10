@@ -47,7 +47,7 @@ function reconstruct(body){
  assert.deepEqual(s.types.filter(t=>scalars.has(t.name)),meta.standardScalars);
  return actual;
 }
-const results=[],errors=[],controls=[];
+const results=[],errors=[],controls=[],observedGrammar=[];
 function check(label,fn){
  try{fn();controls.push({label,passed:true});}catch(e){controls.push({label,passed:false});errors.push({id:label,error:String(e).slice(0,500)});}
 }
@@ -62,9 +62,9 @@ try{
    const row={corpus,id:r.id,eligible:r.eligible,layout:r.layout,nativeTokens:r.nativeTokens,frozenTokens:r.effectiveTokens,effectiveTokens:r.nativeTokens,state:"NATIVE_CONTROL"};
    results.push(row);
    try{
-    const begin=performance.now(),body=directRender(native);row.renderMs=performance.now()-begin;
+    const begin=performance.now(),body=directRender(native,(reason,stack)=>{row.refusal={reason,stack};});row.renderMs=performance.now()-begin;
     if(!r.eligible){assert.equal(body,undefined,"control admitted");continue;}
-    if(body===undefined){row.state="NATIVE_DIRECT_REFUSAL";continue;}
+    if(body===undefined){row.state="NATIVE_DIRECT_REFUSAL";const s=JSON.parse(native).data.__schema;observedGrammar.push({corpus,id:r.id,schemaKeys:Object.keys(s),typeKeys:Object.keys(s.types[0]),oneOfByKind:[...new Map(s.types.map(t=>[t.kind,t.isOneOf])).entries()],rootKeys:Object.keys(s.queryType),fieldKeys:Object.keys(s.types.find(t=>t.fields?.length).fields[0]),directiveKeys:Object.keys(s.directives[0]),inputKeys:Object.keys(s.directives[0].args[0]??{})});continue;}
     const original=JSON.parse(native);
     try{assert.deepEqual(reconstruct(body),original);}
     catch(e){row.state="NATIVE_ORACLE_REFUSAL";row.reason=String(e).slice(0,700);continue;}
@@ -135,12 +135,14 @@ try{
   summaries.push(row);if(scope==="eligible")console.log("COHORT "+JSON.stringify(row));
  }
  for(const r of results)console.log("CASE "+JSON.stringify(r));
+ for(const a of observedGrammar)console.log("GRAMMAR "+JSON.stringify(a));
+ for(const e of errors)console.log("ERROR_DETAIL "+JSON.stringify(e));
  const eligible=results.filter(r=>r.eligible),times=eligible.map(r=>r.renderMs).sort((a,b)=>a-b);
  const gates=summaries.filter(r=>r.corpus!=="all"&&r.layout!=="all"&&r.scope==="eligible");
  const passed=errors.length===0&&controls.every(c=>c.passed)&&eligible.every(r=>r.state==="REDUCED")&&gates.length===4&&gates.every(r=>r.reductionPct>=40);
  const disposition=passed?"DIRECT_PROJECTION_FEASIBLE_OFFLINE_ONLY":"HOLD_OR_INCOMPLETE";
  dump(join(out,"report.json"),{disposition,results,summaries,controls,errors,renderP95Ms:times[Math.ceil(times.length*.95)-1],
-  modelCalls:0,historicalUtility:"FIRST_SCREEN_HOLD_RETAINED",installedNative:false,productionDependencyAdded:false});
+  observedGrammar,modelCalls:0,historicalUtility:"FIRST_SCREEN_HOLD_RETAINED",installedNative:false,productionDependencyAdded:false});
  console.log("DISPOSITION "+JSON.stringify({disposition,observations:results.length,reduced:eligible.filter(r=>r.state==="REDUCED").length,controls:controls.length,errors:errors.length,renderP95Ms:times[Math.ceil(times.length*.95)-1],modelCalls:0}));
  if(!passed)process.exitCode=1;
 }finally{enc.free();}
