@@ -8,6 +8,7 @@ import { matchTurboCommand, turboLineGate, turboMaxLineLength } from "../profile
 import { admitKubectlPodsJson, kubectlPodsJsonTerminalReport } from "./kubectl-native.js";
 import { ghActionsShellReport } from "./gh-actions.js";
 import { boundedStructuralView, structuralRouteEnabled } from "./structural-async.js";
+import { dockerHybridCommand } from "./structural-docker-family.js";
 
 const limit = 4 * 1024 * 1024;
 
@@ -58,6 +59,7 @@ async function relay(command: string) {
   const turbo = argv && matchTurboCommand(argv);
   const kubectl = argv && admitKubectlPodsJson(argv);
   const document = ghActionsShellReport(command);
+  const docker=!!dockerHybridCommand(command);
   const structural = structuralRouteEnabled(command);
   const bounded = !!document || structural;
   const abort = new AbortController();
@@ -215,7 +217,7 @@ async function relay(command: string) {
           const original = decode(buffered, bytes);
           if (Buffer.from(original, "utf8").equals(Buffer.concat(buffered, bytes))) {
             replacement = await boundedStructuralView(command, original, abort.signal);
-            if (replacement === undefined && !cancelled) replacement = reduced(command, buffered, bytes);
+            if (replacement === undefined && !cancelled && !docker) replacement = reduced(command, buffered, bytes);
           }
         } catch { /* Keep original bytes if the structural worker or decoder fails. */ }
       } else if (code === 0 && !bounded) replacement = reduced(command, buffered, bytes);

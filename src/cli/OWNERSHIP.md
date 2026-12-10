@@ -17,3 +17,5 @@ Accountable owner and review contact: `gustavomhss`; the lead assigns an indepen
 `structural-bound-docker.ts` is an internal candidate composition of pure 70% admission and verified local persistence. The existing structural recovery command dispatches to its exact reader; preparation is not registered with a native capture route. Require installed recovery and fresh holdout proof, then separate native/utility review before activation.
 
 `structural-hybrid-docker.ts` owns the internal hybrid composition and exact per-substitution 70% gate with existing local recovery. It does not register a new command or native route. Actual installed recovery, independent utility and native preservation review remain mandatory before activation.
+
+On the isolated native hybrid branch, the existing bounded Docker dispatch uses the frozen hybrid selector in a one-shot process with distinct RawStore lock owner PID. Refusals are native. No new activation or producer ownership; historical explicit profile and Turbo stay separate. See docs/showcase/NATIVE-HYBRID-PROMOTION.md. Not release-qualified.

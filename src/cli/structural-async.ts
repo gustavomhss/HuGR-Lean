@@ -3,16 +3,18 @@
 import { existsSync } from "node:fs";
 import { Worker } from "node:worker_threads";
 import { tokenizeCommand } from "../core/command.js";
-import { dockerPsProfile } from "../profiles/docker-ps.js";
 import { turboProfile } from "../profiles/turbo.js";
 import { decodeStructuralDocument } from "../profiles/structural/document.js";
 import { MAX_BYTES } from "../profiles/structural/work.js";
+import { dockerHybridCommand } from "./structural-docker-family.js";
+import { boundedDockerHybrid } from "./structural-docker-async.js";
 
 export const structuralReplyMs = 1500;
 
 export function structuralRouteEnabled(command: string): boolean {
   const argv = tokenizeCommand(command);
-  return !!argv && (dockerPsProfile.match(argv) || turboProfile.match(argv)) &&
+  // The Docker family owns refusal even without a tokenizer asset.
+  return !!dockerHybridCommand(command) || !!argv && turboProfile.match(argv) &&
     existsSync(new URL("./structural-tokenizer-assets/tokenizer.cjs", import.meta.url));
 }
 
@@ -20,8 +22,14 @@ export function structuralRouteEnabled(command: string): boolean {
 export function boundedStructuralView(command: string, output: string, signal?: AbortSignal,
   budgetMs = structuralReplyMs): Promise<string | undefined> {
   const size = Buffer.byteLength(output, "utf8");
-  if (signal?.aborted || size < 1024 || size > MAX_BYTES || !structuralRouteEnabled(command) ||
+  const docker=dockerHybridCommand(command);
+  if (signal?.aborted || size > MAX_BYTES || !structuralRouteEnabled(command) ||
       !Number.isSafeInteger(budgetMs) || budgetMs < 1 || budgetMs > structuralReplyMs) return Promise.resolve(undefined);
+  if(docker){
+    if(size===0||!existsSync(new URL("./structural-tokenizer-assets/tokenizer.cjs", import.meta.url)))return Promise.resolve(undefined);
+    return boundedDockerHybrid(docker,output,signal,budgetMs);
+  }
+  if(size<1024)return Promise.resolve(undefined);
   return new Promise(resolve => {
     let worker: Worker;
     try {

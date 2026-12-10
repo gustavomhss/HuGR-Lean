@@ -1,0 +1,92 @@
+name: Native hybrid Docker — exact installed integration proof
+on:
+  push:
+    branches: [integration/native-hybrid-20261210]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-hybrid:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Freeze source snapshots from reviewed V37 plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16336093326/zip" > "$RUNNER_TEMP/plan.zip"
+          printf '%s  %s\n' e1cdd2e938156dd4c6f710e524b0ec22001ca298c428c808cd1ea587bfc5cfee "$RUNNER_TEMP/plan.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import pathlib,sys,zipfile,json,hashlib,stat
+          root=pathlib.Path(sys.argv[1]);out=root/"snapshots";out.mkdir()
+          with zipfile.ZipFile(root/"plan.zip") as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              def read(name):
+                  i=z.getinfo("utility-plan/"+name)
+                  assert not i.is_dir() and not stat.S_ISLNK(i.external_attr>>16) and i.file_size<=131072
+                  return z.read(i)
+              data=read("plan.json")
+              assert hashlib.sha256(data).hexdigest()=="24be6bc305dce23ae2c6831c185bcf70514a1b8a96b42e837c1e8d443bb96317"
+              (out/"plan.json").write_bytes(data)
+              plan=json.loads(data)
+              for key,kind in [("a14","strict"),("new-2","roster"),("holdout-3","operations")]:
+                  r=next(x for x in plan["records"] if x["key"]==key);assert r["kind"]==kind
+                  raw=read("cases/"+key+"/native.stdout")
+                  assert hashlib.sha256(raw).hexdigest()==r["rawHash"]
+                  folder=out/"cases"/key;folder.mkdir(parents=True)
+                  (folder/"native.stdout").write_bytes(raw)
+          PY
+      - name: Compile and qualify unchanged codec and changed native boundary
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:src/profiles/structural)" = "68182ae48997e7378c3d75a8a3c1b4a779df1c04"
+          test "$(git rev-parse HEAD:src/cli/structural-hybrid-docker.ts)" = "9d59e02260c6a36b4279e7ef68f8ab03943ed42e"
+          npm ci --ignore-scripts
+          npm run structure
+          npm run typecheck
+          node --import tsx --test tests/structural-hybrid-docker.test.ts tests/structural-bound-docker.test.ts tests/raw*.test.ts tests/recall.test.ts tests/architecture-ledger.test.ts
+          node --import tsx --test tests/global-docker-ps.test.ts tests/docker-shell-admission.test.ts tests/docker-terminal.test.ts tests/cli-shell.test.ts tests/docker-native-observer.test.ts tests/docker-native-trace.test.ts
+      - name: Build and clean-install package
+        run: |
+          set -euo pipefail
+          npm run build
+          mkdir "$RUNNER_TEMP/pack" "$RUNNER_TEMP/consumer"
+          npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/pack" > "$RUNNER_TEMP/pack/pack.json"
+          archive=$(find "$RUNNER_TEMP/pack" -maxdepth 1 -type f -name '*.tgz')
+          test -n "$archive"
+          sha256sum "$archive"
+          npm install --prefix "$RUNNER_TEMP/consumer" --offline --ignore-scripts --no-fund --no-audit --package-lock=false "$archive"
+      - name: Controlled installed process preservation and actual recovery
+        run: |
+          set -euo pipefail
+          archive=$(find "$RUNNER_TEMP/pack" -maxdepth 1 -type f -name '*.tgz')
+          node scripts/structural-native-hybrid-controlled.mjs "$RUNNER_TEMP/consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/snapshots" "$RUNNER_TEMP/controlled" "$archive"
+      - name: Real Docker same-invocation native qualification
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby strace
+          python3 scripts/docker-ps-trace-test.py -v
+          python3 scripts/docker_strace_build.py "$RUNNER_TEMP/native-observer"
+          export LEAN_DOCKER_OBSERVER_MANIFEST="$RUNNER_TEMP/native-observer/observer-build.json"
+          python3 scripts/structural-native-hybrid-docker.py "$RUNNER_TEMP/consumer/node_modules/.bin/hugr-lean" "$RUNNER_TEMP/native-docker"
+          python3 scripts/structural-native-hybrid-trace-diagnostic.py "$RUNNER_TEMP/native-docker"
+          archive=$(find "$RUNNER_TEMP/pack" -maxdepth 1 -type f -name '*.tgz')
+          node scripts/structural-native-hybrid-metrics.mjs "$RUNNER_TEMP/native-docker" "$RUNNER_TEMP/consumer/node_modules/hugr-lean/dist" "$archive"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-hybrid-docker-integration-proof
+          path: |
+            ${{ runner.temp }}/pack/
+            ${{ runner.temp }}/controlled/
+            ${{ runner.temp }}/native-docker/
+          if-no-files-found: error
+          retention-days: 90
