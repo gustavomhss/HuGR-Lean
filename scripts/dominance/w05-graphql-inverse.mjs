@@ -2,6 +2,7 @@
 // No GraphQL.js, filesystem, network, or producer execution. This proves
 // source fact equality, NOT full GraphQL schema validity or native admission.
 import {isDeepStrictEqual} from "node:util";
+import {createHash} from "node:crypto";
 import {parseJson} from "../../dist/core/structured-json.js";
 import {directRender,LABEL,START,MID,END} from "./w05-graphql-direct-render.mjs";
 
@@ -159,8 +160,17 @@ function ordered(xs,order){
  need(m.size===xs.length&&order.length===xs.length&&order.every(n=>m.has(n)));
  return order.map(n=>m.get(n));
 }
-/** referenceDepth is the explicit nested ofType depth of the frozen query.
- * It is not inferred from the response, nor silently adjusted to make a match. */
+// The closed producer contract is the exact archived full query; a shallow
+// response alone cannot prove which query was executed. Bind projection to
+// exact query bytes, not a user-supplied guess at the selection depth.
+export const FROZEN_QUERY_SHA="5734100704c67c9132dcb506b454d99a042aed6b6b77faffa0b8e44d06d1a663";
+export const FROZEN_REFERENCE_DEPTH=9;
+export function isFrozenQuery(query){
+ return typeof query==="string"&&query.length<=65536&&query.isWellFormed()
+  &&createHash("sha256").update(query,"utf8").digest("hex")===FROZEN_QUERY_SHA;
+}
+/** Low-level inverse: referenceDepth describes the expected selection depth.
+ * This function is not a producer-query identity check. */
 export function inverseDirect(body,referenceDepth){
  need(Number.isInteger(referenceDepth)&&referenceDepth>=1&&referenceDepth<=12);
  const {meta,app,builtin}=split(body);
@@ -202,7 +212,8 @@ export function verifyDirectView(source,body,referenceDepth){
    &&isDeepStrictEqual(JSON.parse(source),inverseDirect(body,referenceDepth));
  }catch{return false;}
 }
-export function verifiedProjection(source,referenceDepth){
+export function verifiedProjection(source,query){
+ if(!isFrozenQuery(query))return undefined;
  const body=directRender(source);
- return body!==undefined&&verifyDirectView(source,body,referenceDepth)?body:undefined;
+ return body!==undefined&&verifyDirectView(source,body,FROZEN_REFERENCE_DEPTH)?body:undefined;
 }

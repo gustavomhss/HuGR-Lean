@@ -31,7 +31,7 @@ jobs:
           npm run typecheck
           npm run build
           npm install --prefix "$RUNNER_TEMP/inverse-oracles" --save-exact --ignore-scripts --no-audit --no-fund graphql@16.11.0 @dqbd/tiktoken@1.0.22
-          node --input-type=module -e 'import{verifiedProjection}from"./scripts/dominance/w05-graphql-inverse.mjs";import assert from"node:assert/strict";assert.equal(verifiedProjection("{}",7),undefined);'
+          node --input-type=module -e 'import{verifiedProjection}from"./scripts/dominance/w05-graphql-inverse.mjs";import assert from"node:assert/strict";assert.equal(verifiedProjection("{}",7),undefined);assert.equal(verifiedProjection("{}","query { __schema { queryType { name } } }"),undefined);'
       - uses: actions/download-artifact@v4
         with:
           name: dominance-w05-graphql-introspection-4d36bb0ca85b0cc1b3478938c15a780f3b160de5

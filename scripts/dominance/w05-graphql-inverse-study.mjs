@@ -10,7 +10,7 @@ import {join,resolve} from "node:path";
 import {performance} from "node:perf_hooks";
 import {RawStore} from "../../dist/raw/index.js";
 import {directRender,END,LABEL} from "./w05-graphql-direct-render.mjs";
-import {inverseDirect,verifyDirectView,verifiedProjection} from "./w05-graphql-inverse.mjs";
+import {inverseDirect,verifyDirectView,verifiedProjection,isFrozenQuery,FROZEN_QUERY_SHA,FROZEN_REFERENCE_DEPTH} from "./w05-graphql-inverse.mjs";
 const [devArg,holdArg,directArg,outArg,depsArg]=process.argv.slice(2);assert.ok(depsArg);
 const [dev,hold,direct,out,deps]=[devArg,holdArg,directArg,outArg,depsArg].map(x=>resolve(x));
 const require=createRequire(join(deps,"package.json")),g=require("graphql"),enc=require("@dqbd/tiktoken").get_encoding("o200k_base");
@@ -29,7 +29,7 @@ function depth(s){
  assert.deepEqual(names,nested?["kind","name","ofType"]:["kind","name"]);
  return nested?1+depth(nested.selectionSet):0;
 }
-const referenceDepth=depth(fragment.selectionSet);assert.ok(referenceDepth>=1&&referenceDepth<=12);
+const referenceDepth=depth(fragment.selectionSet);assert.equal(referenceDepth,FROZEN_REFERENCE_DEPTH);assert.equal(sha(query),FROZEN_QUERY_SHA);assert.equal(isFrozenQuery(query),true);
 console.log("QUERY_SHAPE "+JSON.stringify({sha:sha(query),referenceDepth}));
 const previous=read(join(direct,"report.json"));
 assert.equal(previous.disposition,"DIRECT_PROJECTION_FEASIBLE_OFFLINE_ONLY");assert.equal(previous.errors.length,0);
@@ -53,7 +53,7 @@ try{
    const row={corpus,id:r.id,layout:r.layout,eligible:r.eligible,nativeTokens:n,previousTokens:old.effectiveTokens,effectiveTokens:n,state:"NATIVE_CONTROL"};
    results.push(row);
    try{
-    const start=performance.now(),body=verifiedProjection(native,referenceDepth);row.proofMs=performance.now()-start;
+    const start=performance.now(),body=verifiedProjection(native,query);row.proofMs=performance.now()-start;
     if(!r.eligible){assert.equal(body,undefined);assert.equal(old.state,"NATIVE_CONTROL");continue;}
     assert.equal(old.state,"REDUCED");assert.equal(typeof body,"string","independent inverse refused");
     const archived=exact(readFileSync(join(direct,corpus,r.id+".sdl")));assert.equal(sha(archived),old.viewSha);
@@ -88,18 +88,51 @@ try{
   ["unknown source envelope",mutateSource((s,x)=>x.extra=true)],
   ["truncated source",source.slice(0,-10)]
  ];
- for(const [label,input] of variants)check("source refusal: "+label,()=>assert.equal(verifiedProjection(input,referenceDepth),undefined));
- check("positive witness",()=>{assert.ok(body);assert.equal(verifiedProjection(source,referenceDepth),body);});
- check("incorrect query depth",()=>assert.equal(verifyDirectView(source,body,referenceDepth-1),false));
+ for(const [label,input] of variants)check("source refusal: "+label,()=>assert.equal(verifiedProjection(input,query),undefined));
+ check("positive witness",()=>{assert.ok(body);assert.equal(verifiedProjection(source,query),body);});
+ // A shallow source can be identical under multiple selection depths. That
+ // is not proof of query identity. Test both the shallow witness and the
+ // exact depth boundary against a synthetic GraphQL.js oracle response.
+ check("shallow depth ambiguity witnessed",()=>{
+  assert.equal(verifyDirectView(source,body,referenceDepth-1),true);
+ });
+ check("unrecognized query refused even for shallow source",()=>{
+  assert.equal(isFrozenQuery(query+"\n"),false);
+  assert.equal(verifiedProjection(source,query+"\n"),undefined);
+  assert.equal(verifiedProjection(source,"query { __schema { queryType { name } } }"),undefined);
+  assert.equal(verifiedProjection(source,referenceDepth),undefined);
+ });
+ const boundarySDL="type Query { deep: "+"[".repeat(referenceDepth)+"String"+"]".repeat(referenceDepth)+" }";
+ const boundaryResult=g.graphqlSync({schema:g.buildSchema(boundarySDL),source:query});
+ assert.ok(boundaryResult.data&&!boundaryResult.errors);
+ const boundarySource=JSON.stringify(boundaryResult),boundaryBody=directRender(boundarySource);
+ check("exact boundary query depth reconstructs",()=>{
+  assert.ok(boundaryBody);
+  assert.equal(verifyDirectView(boundarySource,boundaryBody,referenceDepth),true);
+  assert.equal(verifiedProjection(boundarySource,query),boundaryBody);
+  let t=boundaryResult.data.__schema.types.find(x=>x.name==="Query").fields.find(x=>x.name==="deep").type;
+  for(let i=0;i<referenceDepth;i++){assert.equal(t.kind,"LIST");t=t.ofType;}
+  assert.equal(t.kind,"SCALAR");assert.equal(t.name,"String");assert.equal(Object.hasOwn(t,"ofType"),false);
+ });
+ check("boundary rejects wrong depth",()=>{
+  assert.ok(boundaryBody);
+  assert.equal(verifyDirectView(boundarySource,boundaryBody,referenceDepth-1),false);
+  assert.equal(verifyDirectView(boundarySource,boundaryBody,referenceDepth+1),false);
+ });
+ check("beyond selected depth refused",()=>{
+  const schema=g.buildSchema("type Query { deep: "+"[".repeat(referenceDepth+1)+"String"+"]".repeat(referenceDepth+1)+" }");
+  const r=g.graphqlSync({schema,source:query});assert.ok(r.data&&!r.errors);
+  assert.equal(verifiedProjection(JSON.stringify(r),query),undefined);
+ });
  check("extra source reference leaf is not ignored",()=>{
   const input=variants.find(x=>x[0]==="missing shallow reference ofType")[1];
   assert.ok(directRender(input),"witness must pass projection alone");
-  assert.equal(verifiedProjection(input,referenceDepth),undefined);
+  assert.equal(verifiedProjection(input,query),undefined);
  });
  check("default whitespace is not normalized",()=>{
   const input=variants.find(x=>x[0]==="noncanonical default whitespace")[1];
   assert.ok(directRender(input),"witness must pass projection alone");
-  assert.equal(verifiedProjection(input,referenceDepth),undefined);
+  assert.equal(verifiedProjection(input,query),undefined);
  });
  const changed=[
   ["root",b=>b.replace("query: LibraryRoot","query: Book")],
@@ -117,7 +150,7 @@ try{
   assert.equal(verifyDirectView(source,altered,referenceDepth),false);
  });
  assert.equal(results.length,30);assert.equal(results.filter(x=>x.eligible).length,16);
- assert.equal(controls.length,23);
+ assert.equal(controls.length,27);
  const summaries=[];
  for(const corpus of ["all","development","holdout"])for(const layout of ["all","compact","pretty"])for(const scope of ["eligible","global"]){
   const a=results.filter(r=>(corpus==="all"||r.corpus===corpus)&&(layout==="all"||r.layout===layout)&&(scope==="global"||r.eligible));
@@ -131,7 +164,7 @@ try{
  const gates=summaries.filter(r=>r.corpus!=="all"&&r.layout!=="all"&&r.scope==="eligible");
  const passed=errors.length===0&&controls.every(x=>x.passed)&&eligible.every(x=>x.state==="REDUCED")&&gates.length===4&&gates.every(x=>x.reductionPct>=40);
  const disposition=passed?"DEPENDENCY_FREE_FACT_ROUNDTRIP_PASS_OFFLINE_ONLY":"HOLD_OR_INCOMPLETE";
- const report={disposition,referenceDepth,querySha:sha(query),results,controls,errors,summaries,proofP95Ms:times[Math.ceil(times.length*.95)-1],
+ const report={disposition,referenceDepth,querySha:sha(query),queryIdentityBound:true,results,controls,errors,summaries,proofP95Ms:times[Math.ceil(times.length*.95)-1],
   modelCalls:0,historicalUtility:"FIRST_SCREEN_HOLD_RETAINED",schemaValidator:false,installedNative:false};
  dump(join(out,"report.json"),report);
  console.log("DISPOSITION "+JSON.stringify({disposition,observations:30,reduced:eligible.filter(x=>x.state==="REDUCED").length,controls:controls.length,errors:errors.length,referenceDepth,proofP95Ms:report.proofP95Ms,modelCalls:0}));
