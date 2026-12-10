@@ -11,3 +11,7 @@ This is research only. Even a successful direct projection needs independent pro
 ## First direct replay and diagnostic revision
 
 [Run 48656663902](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48656663902) preserved all 14 native controls but refused every one of the 16 eligible reports (0% reduction). Two positive controls consequently failed. The independent oracle and the previous 76.24% offline / 64.92% observed utility results are unchanged. This revision permits the non-input isOneOf false/null variants only subject to the same full typed reconstruction check, and adds exact refusal locations plus archived field-shape diagnostics. It does not promote the direct renderer or change the model benchmark. No new captures or provider requests.
+
+## Exact root shape correction
+
+[Diagnostic replay 48659294426](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48659294426) showed all 16 eligible reports stop at root record validation: the actual frozen query returns both `name` and `kind`, whereas the prototype admitted only `name`. The captured non-input `isOneOf` fields are all null; restore the original stricter null-only rule. Validate exactly `name` and `kind`, require `OBJECT` matching the referenced type, add three negative controls. No change to the full independent reconstruction oracle, cohorts, historical utility gate or prior receipts. Replay archived observations only.

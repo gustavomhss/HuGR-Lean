@@ -104,7 +104,7 @@ function typeDefinition(t,types){
  for(const [k,yes] of [["fields",object],["interfaces",object],["inputFields",inputObject],["enumValues",enumType],["possibleTypes",abstract]]){
   if(yes)list(t[k]);else requireThat(t[k]===null);
  }
- if(inputObject)bool(t.isOneOf);else requireThat(t.isOneOf===false||t.isOneOf===null);
+ if(inputObject)bool(t.isOneOf);else requireThat(t.isOneOf===null);
  if(t.kind!=="SCALAR")requireThat(t.specifiedByURL===null);
  if(t.kind==="SCALAR")return d+"scalar "+n+(t.specifiedByURL===null?"":" @specifiedBy(url: "+quote(t.specifiedByURL)+")");
  if(object){
@@ -145,7 +145,7 @@ export function directRender(text,diagnostic){
   const roots=[];
   for(const [k,op] of [["queryType","query"],["mutationType","mutation"],["subscriptionType","subscription"]]){
    if(s[k]===null){requireThat(op!=="query");continue;}
-   const n=name(record(s[k],["name"]).name);requireThat(types.get(n)?.kind==="OBJECT"&&!n.startsWith("__"));
+   const root=record(s[k],["name","kind"]);const n=name(root.name);requireThat(root.kind==="OBJECT"&&types.get(n)?.kind==="OBJECT"&&!n.startsWith("__"));
    roots.push([op,n]);
   }
   unique(roots.map(x=>x[1]));
