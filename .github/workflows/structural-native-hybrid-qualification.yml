@@ -1,0 +1,92 @@
+name: Native hybrid promotion — installed Docker and cancellation qualification
+on:
+  push:
+    branches: [integration/structural-native-hybrid-20261210]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  installed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify and extract the exact approved-for-review V37 plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16336093326/zip" > "$RUNNER_TEMP/plan.zip"
+          printf '%s  %s\n' e1cdd2e938156dd4c6f710e524b0ec22001ca298c428c808cd1ea587bfc5cfee "$RUNNER_TEMP/plan.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import pathlib,sys,zipfile,stat,re,hashlib
+          root=pathlib.Path(sys.argv[1]);out=root/"plan";out.mkdir()
+          with zipfile.ZipFile(root/"plan.zip") as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              files=[n for n in z.namelist() if n.startswith("utility-plan/")]
+              assert len(files)==30
+              for name in files:
+                  relative=name[len("utility-plan/"):]
+                  assert re.fullmatch(r'(?:plan\.(?:json|sha256)|cases/(?:a\d{2}|new-\d+|holdout-\d+)/(?:native|compact)\.stdout|requests/[a-z0-9-]+\.json)',relative)
+                  info=z.getinfo(name)
+                  assert not info.is_dir() and not stat.S_ISLNK(info.external_attr>>16) and info.file_size<=262144
+                  dest=out/relative;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(z.read(info))
+          assert hashlib.sha256((out/"plan.json").read_bytes()).hexdigest()=="24be6bc305dce23ae2c6831c185bcf70514a1b8a96b42e837c1e8d443bb96317"
+          PY
+      - name: Build and install exact candidate
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npm run typecheck
+          npm run structure
+          npm run build
+          mkdir "$RUNNER_TEMP/pack" "$RUNNER_TEMP/consumer" "$RUNNER_TEMP/hybrid-evidence"
+          npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/pack" > "$RUNNER_TEMP/pack/pack.json"
+          archive=$(find "$RUNNER_TEMP/pack" -maxdepth 1 -type f -name '*.tgz')
+          test -n "$archive"
+          sha256sum "$archive" > "$RUNNER_TEMP/hybrid-evidence/package.sha256"
+          npm install --prefix "$RUNNER_TEMP/consumer" --offline --ignore-scripts --no-fund --no-audit --package-lock=false "$archive"
+      - name: Installed controlled native routes, actual recovery and cancellation
+        run: node scripts/structural-hybrid-native-qualification.mjs "$RUNNER_TEMP/plan" "$RUNNER_TEMP/consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/hybrid-evidence"
+      - name: Independent same-invocation Docker observer and exact token accounting
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby strace
+          mkdir "$RUNNER_TEMP/tokenizer"
+          printf '%s\n' '{"name":"lean-token-audit","private":true,"version":"1.0.0"}' > "$RUNNER_TEMP/tokenizer/package.json"
+          npm install --prefix "$RUNNER_TEMP/tokenizer" --ignore-scripts --no-fund --no-audit --save-exact @dqbd/tiktoken@1.0.22
+          python3 scripts/docker-ps-trace-test.py -v
+          python3 scripts/docker_strace_build.py "$RUNNER_TEMP/structural-docker-observer"
+          export LEAN_DOCKER_OBSERVER_MANIFEST="$RUNNER_TEMP/structural-docker-observer/observer-build.json"
+          python3 scripts/structural-docker-scale.py "$RUNNER_TEMP/consumer/node_modules/.bin/hugr-lean" "$RUNNER_TEMP/hybrid-real-docker" --hybrid
+          node scripts/structural-docker-scale-metrics.mjs "$RUNNER_TEMP/hybrid-real-docker" "$RUNNER_TEMP/tokenizer" --hybrid
+          node scripts/structural-turbo-scale.mjs "$RUNNER_TEMP/consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/tokenizer" "$RUNNER_TEMP/hybrid-turbo-regression"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-hybrid-promotion-evidence
+          path: |
+            ${{ runner.temp }}/pack/
+            ${{ runner.temp }}/hybrid-evidence/
+            ${{ runner.temp }}/hybrid-real-docker/
+            ${{ runner.temp }}/hybrid-turbo-regression/
+          if-no-files-found: warn
+          retention-days: 30
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts
+      - run: npm run check
