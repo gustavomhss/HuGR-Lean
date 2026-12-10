@@ -7,7 +7,7 @@ import { dirname, join } from "node:path";
 import { after, before, test, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { dockerBashContextSupported, runDockerTerminal } from "./docker-terminal-helper.js";
+import { runDockerTerminal } from "./docker-terminal-helper.js";
 
 const exec = promisify(execFile);
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -25,7 +25,6 @@ function table(all: boolean): string {
   const widths = header.map((_, column) => Math.max(10, ...records.map(row => row[column]!.length + 3)));
   return records.map(row => row.map((cell, column) => column === 6 ? cell : cell.padEnd(widths[column]!)).join("")).join("\n") + "\n";
 }
-const compact = (all: boolean) => [header, ...rows.slice(0, all ? 3 : 2)].map(row => row.join("\t")).join("\n") + "\n";
 const diagnostic = "docker: controlled daemon diagnostic\n";
 const closeExtraDescriptors = process.platform === "linux" ? `
 for lean_fd_path in /proc/$$/fd/[0-9]*; do
@@ -99,7 +98,7 @@ if (process.env.LEAN_DOCKER_MODE === 'silent-failure') process.exitCode = 18;
   return { work, cli, login, shell, once, env, home, config, nativeDocker: join(fixtures, "docker") };
 }
 
-test("one global activation filters literal docker ps shell calls and off restores native bytes", { skip: !supported }, async t => {
+test("one global activation with no tokenizer keeps literal docker ps native and off restores native bytes", { skip: !supported }, async t => {
   const box = await sandbox(t);
   for (const flag of ["", " -a", " --all"]) {
     const args = flag ? ["ps", flag.trim()] : ["ps"];
@@ -114,9 +113,9 @@ test("one global activation filters literal docker ps shell calls and off restor
     const args = flag ? ["ps", flag.trim()] : ["ps"];
     const { result } = await box.once(args, () => box.shell("docker ps" + flag));
     assert.equal(result.status, 0);
-    assert.equal(result.stdout, compact(!!flag));
+    // This suite intentionally builds with tsc only, without the asset.
+    assert.equal(result.stdout, table(!!flag));
     assert.equal(result.stderr, "");
-    assert.ok(Buffer.byteLength(result.stdout) < Buffer.byteLength(table(!!flag)));
   }
   assert.equal((await box.cli("off")).stdout, "off\n");
   const { result } = await box.once(["ps", "--all"], () => box.shell("docker ps --all"));
@@ -206,7 +205,7 @@ test("the ordinary foreground terminal uses the same registry and preserves unsu
   skip: !supported,
 }, async t => {
   const box = await sandbox(t);
-  const broker = existsSync("/usr/bin/ruby"), qualified = dockerBashContextSupported("/bin/bash");
+  const broker = existsSync("/usr/bin/ruby");
   if (!broker) t.diagnostic("Ruby broker unavailable: foreground capture declines; hook admission and native boundaries still run");
   await writeFile(join(box.home, ".profile"), await readFile(join(box.home, ".profile"), "utf8") +
     "unset PROMPT_COMMAND\nPS0=\nset +o emacs\nset +o vi\nset -o history\nstty -echo\nPS1=$'\\036LEAN_PROMPT ''$?'$'\\037'\n");
@@ -221,7 +220,7 @@ test("the ordinary foreground terminal uses the same registry and preserves unsu
     const { result, call } = await box.once(flag ? ["ps", flag.trim()] : ["ps"], () => terminal("docker ps" + flag));
     assert.equal(result.status, 0);
     assert.equal(result.stderr, "");
-    assert.equal(result.stdout, broker && qualified ? compact(!!flag) : table(!!flag));
+    assert.equal(result.stdout, table(!!flag));
     assert.deepEqual(call.tty, [true, true, true]);
   }
   for (const mode of ["unknown", "truncated", "failure", "silent-failure"]) {

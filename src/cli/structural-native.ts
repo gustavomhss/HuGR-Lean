@@ -15,7 +15,7 @@ const tokenizerSha256 = "e9e4dbd9f7c2a9c82cb1dc9369d319db3f96c28489337a0ea2c0c28
 type Tokenizer = { encode(text: string, allowed: string[], disallowed: string[]): number[] };
 type TokenizerModule = { open(): Tokenizer };
 
-function openTokenizer(): Tokenizer {
+export function openTokenizer(): Tokenizer {
   const url = new URL("./structural-tokenizer-assets/tokenizer.cjs", import.meta.url);
   const metadata = statSync(url);
   if (!metadata.isFile() || metadata.size !== tokenizerBytes) throw new Error("structural tokenizer unavailable");
