@@ -26,9 +26,31 @@ function astShape(ast){
  if(ast&&typeof ast==="object")return Object.fromEntries(Object.entries(ast).filter(([k])=>k!=="loc"&&k!=="block").map(([k,v])=>[k,astShape(v)]));
  return ast;
 }
-function standardDefs(sdl){
- const ast=g.parse(sdl,{noLocation:true});
- return ast.definitions.map(d=>astShape(d)).sort((a,b)=>a.name.value.localeCompare(b.name.value));
+function splitDefinitions(sdl){
+ const ast=g.parse(sdl,{noLocation:true}),roots=[],named=[];
+ for(const d of ast.definitions){
+  if(d.kind==="SchemaDefinition"){roots.push(astShape(d));continue;}
+  assert.ok(d.name?.kind==="Name"&&typeof d.name.value==="string","unexpected unnamed definition");
+  named.push(astShape(d));
+ }
+ assert.ok(roots.length<=1,"duplicate schema definition");
+ const key=d=>d.kind+":"+d.name.value;
+ assert.equal(new Set(named.map(key)).size,named.length,"duplicate named definition");
+ return {root:roots[0]??null,named:named.sort((a,b)=>key(a).localeCompare(key(b)))};
+}
+function checkStandardDefinitions(app,builtin,schema){
+ const application=splitDefinitions(app),actual=splitDefinitions(builtin);
+ const expected=splitDefinitions(g.printIntrospectionSchema(schema));
+ // GraphQL.js can print the schema declaration in its standard-only
+ // output (non-conventional root names or schema description). The direct
+ // display stores this declaration once, in the application section.
+ // Prove any oracle copy is identical to the visible application root;
+ // do not discard it or manufacture root metadata.
+ assert.ok(application.root,"missing application schema declaration");
+ assert.equal(actual.root,null,"unexpected duplicate schema in standard section");
+ if(expected.root!==null)assert.deepEqual(expected.root,application.root);
+ assert.deepEqual(actual.named,expected.named);
+ return expected.root!==null;
 }
 function reconstruct(body){
  assert.ok(body.startsWith(LABEL)&&body.endsWith(END));
@@ -40,7 +62,7 @@ function reconstruct(body){
  const schema=g.buildSchema(app);assert.deepEqual(g.validateSchema(schema),[]);
  // Descriptions may use ordinary string literals instead of block strings;
  // compare complete standard definition ASTs (ignore only spelling of strings).
- assert.deepEqual(standardDefs(builtin),standardDefs(g.printIntrospectionSchema(schema)));
+ checkStandardDefinitions(app,builtin,schema);
  const result=g.graphqlSync({schema,source:query});assert.ok(result.data&&!result.errors);
  const actual=JSON.parse(JSON.stringify(result)),s=actual.data.__schema;
  s.types=ordered(s.types,meta.typeOrder);s.directives=ordered(s.directives,meta.directiveOrder);
@@ -67,7 +89,7 @@ try{
     if(body===undefined){row.state="NATIVE_DIRECT_REFUSAL";const s=JSON.parse(native).data.__schema;observedGrammar.push({corpus,id:r.id,schemaKeys:Object.keys(s),typeKeys:Object.keys(s.types[0]),oneOfByKind:[...new Map(s.types.map(t=>[t.kind,t.isOneOf])).entries()],rootKeys:Object.keys(s.queryType),fieldKeys:Object.keys(s.types.find(t=>t.fields?.length).fields[0]),directiveKeys:Object.keys(s.directives[0]),inputKeys:Object.keys(s.directives[0].args[0]??{})});continue;}
     const original=JSON.parse(native);
     try{assert.deepEqual(reconstruct(body),original);}
-    catch(e){row.state="NATIVE_ORACLE_REFUSAL";row.reason=String(e).slice(0,700);continue;}
+    catch(e){row.state="NATIVE_ORACLE_REFUSAL";row.reason=String(e).slice(0,1200);row.oracleStack=String(e?.stack??"").split("\n").slice(1,7).map(x=>x.trim());continue;}
     const frozen=readFileSync(join(root,"views",r.id+".sdl"),"utf8");assert.equal(sha(frozen),r.viewSha);
     const at=frozen.lastIndexOf(END);assert.ok(at>0);const footer=frozen.slice(at+END.length);
     assert.ok(footer.startsWith("# original "+Buffer.byteLength(native)+" bytes SHA-256 "+r.stdoutSha+"\n"));
@@ -105,6 +127,33 @@ try{
  const body=directRender(raw);
  check("direct exact original facts",()=>{assert.ok(body);assert.deepEqual(reconstruct(body),original);});
  check("changed literal default",()=>{assert.ok(body&&body.includes("days: Int = 14"));const altered=body.replace("days: Int = 14","days: Int = 15");assert.throws(()=>assert.deepEqual(reconstruct(altered),original));});
+ // Regression probes exercise the actual unnamed definition that crashed
+ // the previous oracle; verify its contents rather than excluding it.
+ check("standard printer root witness: nonstandard root",()=>{
+  assert.ok(body);
+  const start=body.indexOf("\n"+START,LABEL.length),mid=body.indexOf(MID,start+START.length+1);
+  const app=body.slice(start+1+START.length,mid),standard=body.slice(mid+MID.length,-END.length);
+  const schema=g.buildSchema(app);
+  assert.equal(schema.getQueryType().name,"LibraryRoot");
+  assert.equal(checkStandardDefinitions(app,standard,schema),true);
+ });
+ check("standard printer root witness: schema description",()=>{
+  const native=readFileSync(join(dev,"captures","commerce-compact.stdout"),"utf8");
+  const view=directRender(native);assert.ok(view);
+  const start=view.indexOf("\n"+START,LABEL.length),mid=view.indexOf(MID,start+START.length+1);
+  const app=view.slice(start+1+START.length,mid),standard=view.slice(mid+MID.length,-END.length);
+  const schema=g.buildSchema(app);assert.ok(schema.description);
+  assert.equal(checkStandardDefinitions(app,standard,schema),true);
+ });
+ check("changed root rejected by full oracle",()=>{
+  assert.ok(body&&body.includes("query: LibraryRoot"));
+  const altered=body.replace("query: LibraryRoot","query: Book");
+  assert.throws(()=>assert.deepEqual(reconstruct(altered),original));
+ });
+ check("duplicate standard schema rejected",()=>{
+  assert.ok(body);const altered=body.slice(0,-END.length)+"\n\nschema { query: LibraryRoot }\n"+END;
+  assert.throws(()=>reconstruct(altered));
+ });
  // Independently execute the two archived read-only GraphQL documents on an
  // in-memory fixture that includes every union member. No external operation.
  const f=read(join(forensic,"forensics.json"));assert.equal(f.disposition,"FIRST_SCREEN_HOLD_RETAINED");assert.equal(f.misses.length,1);

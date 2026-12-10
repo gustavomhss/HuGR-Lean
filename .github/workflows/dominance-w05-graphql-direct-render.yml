@@ -25,6 +25,7 @@ jobs:
       - name: Freeze historical evidence and product; isolate GraphQL to the oracle
         run: |
           git diff --exit-code 90f7936d9ac8e7269b5ff315bce33d9e4be8e530 HEAD -- src tests package.json package-lock.json scripts/dominance/w05-graphql-introspection-* scripts/dominance/w05-graphql-holdout-* scripts/dominance/w05-graphql-utility-*
+          git diff --exit-code 6265bb8c56a933c36f273d3eaae8f0362a818b12 HEAD -- scripts/dominance/w05-graphql-direct-render.mjs
           node --check scripts/dominance/w05-graphql-direct-render.mjs
           node --check scripts/dominance/w05-graphql-direct-study.mjs
           npm ci --ignore-scripts --no-audit --no-fund
