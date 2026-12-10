@@ -1,0 +1,40 @@
+name: dominance W05 GraphQL introspection SDL feasibility
+on:
+  push:
+    branches:
+      - dominance/w05-graphql-introspection
+    paths:
+      - .github/workflows/dominance-w05-graphql-introspection.yml
+      - scripts/dominance/w05-graphql-introspection-*
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Freeze existing runtime and install isolated benchmark oracles
+        run: |
+          git diff --exit-code 32bbcc5776e3f3764d12ee0beeea7a09b2cb5d7c HEAD -- src tests package.json package-lock.json
+          node --check scripts/dominance/w05-graphql-introspection-fixtures.mjs
+          node --check scripts/dominance/w05-graphql-introspection-study.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          npm run build
+          npm install --prefix "$RUNNER_TEMP/lean-graphql-oracles" --save-exact --ignore-scripts --no-audit --no-fund graphql@16.11.0 @dqbd/tiktoken@1.0.22
+      - name: Capture and verify complete schema representation and source recovery
+        run: node scripts/dominance/w05-graphql-introspection-study.mjs "$RUNNER_TEMP/lean-graphql-evidence" "$RUNNER_TEMP/lean-graphql-oracles"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-graphql-introspection-${{ github.sha }}
+          path: ${{ runner.temp }}/lean-graphql-evidence/
+          if-no-files-found: warn

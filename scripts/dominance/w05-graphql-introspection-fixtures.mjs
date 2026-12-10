@@ -1,0 +1,83 @@
+// Synthetic, local-only GraphQL API schemas. No customer or external data.
+export const domains={
+ tiny:'"A minimal public greeting contract." type Query { greeting: String enabled: Boolean! }',
+ commerce:[
+ '"""Synthetic checkout catalog. Monetary values use minor units."""',
+ 'schema { query: Query mutation: Mutation }',
+ 'scalar Money @specifiedBy(url: "https://example.invalid/money")',
+ 'scalar DateTime',
+ 'directive @visibility(level: Visibility = PUBLIC) repeatable on FIELD_DEFINITION | OBJECT',
+ 'enum Visibility { PUBLIC STAFF }',
+ 'enum OrderState { PENDING PAID SHIPPED CANCELLED LEGACY @deprecated(reason: "Use CANCELLED") }',
+ 'interface Node { id: ID! }',
+ 'type Product implements Node { id: ID! sku: String! title: String! price: Money! available: Boolean! attributes: [Attribute!]! reviews(first: Int = 10): ReviewConnection! }',
+ 'type Attribute { key: String! value: String }',
+ 'type Review { author: String! stars: Int! body: String created: DateTime! }',
+ 'type ReviewConnection { nodes: [Review!]! nextCursor: String }',
+ 'type Customer implements Node { id: ID! name: String! email: String @deprecated(reason: "Use contact") contact: Contact! orders(first: Int = 20): [Order!]! }',
+ 'type Contact { email: String phone: String }',
+ 'type Order implements Node { id: ID! state: OrderState! items: [LineItem!]! total: Money! placed: DateTime! customer: Customer! }',
+ 'type LineItem { product: Product! quantity: Int! unitPrice: Money! }',
+ 'union SearchResult = Product | Customer | Order',
+ 'input ProductFilter { minPrice: Money maxPrice: Money tags: [String!] = ["new"] available: Boolean = true }',
+ 'input AddressInput { street: String! city: String! postalCode: String! country: String = "BR" }',
+ 'input ItemInput { productId: ID! quantity: Int! }',
+ 'input CheckoutInput { items: [ItemInput!]! address: AddressInput! coupon: String legacyCode: String @deprecated(reason: "Use coupon") }',
+ 'type CheckoutPayload { order: Order warnings: [String!]! }',
+ 'type Query { node(id: ID!): Node products(filter: ProductFilter, first: Int = 25): [Product!]! search(term: String!): [SearchResult!]! order(id: ID!): Order }',
+ 'type Mutation { checkout(input: CheckoutInput!): CheckoutPayload! cancel(id: ID!): Order }'
+ ].join("\n"),
+ workflow:[
+ '"""Synthetic job orchestration contract, including recursive dependency references."""',
+ 'schema { query: Query mutation: Mutation subscription: Subscription }',
+ 'scalar Timestamp',
+ 'scalar Duration',
+ 'enum RunState { QUEUED RUNNING SUCCESS FAILURE CANCELLED }',
+ 'enum Severity { INFO WARNING ERROR }',
+ 'interface Entity { id: ID! createdAt: Timestamp! }',
+ 'type Project implements Entity { id: ID! createdAt: Timestamp! name: String! workflows: [Workflow!]! }',
+ 'type Workflow implements Entity { id: ID! createdAt: Timestamp! project: Project! name: String! stages: [Stage!]! runs(limit: Int = 20): [Run!]! }',
+ 'type Stage { name: String! dependencies: [Stage!]! steps: [Step!]! }',
+ 'type Step { name: String! command: String! timeout: Duration continueOnError: Boolean! }',
+ 'type Run implements Entity { id: ID! createdAt: Timestamp! workflow: Workflow! state: RunState! duration: Duration jobs: [Job!]! }',
+ 'type Job implements Entity { id: ID! createdAt: Timestamp! stage: Stage! state: RunState! attempts: [Attempt!]! }',
+ 'type Attempt { number: Int! state: RunState! logs(after: String, first: Int = 50): LogPage! }',
+ 'type LogPage { entries: [LogEntry!]! cursor: String }',
+ 'type LogEntry { time: Timestamp! severity: Severity! message: String! }',
+ 'type Artifact { path: String! sizeBytes: String! digest: String! }',
+ 'type RunEvent { run: Run! message: String }',
+ 'input RunFilter { states: [RunState!] = [SUCCESS, FAILURE] projectId: ID since: Timestamp }',
+ 'input TriggerInput { workflowId: ID! revision: String! variables: [VariableInput!] = [] }',
+ 'input VariableInput { name: String! value: String! }',
+ 'input EntitySelector @oneOf { id: ID name: String }',
+ 'type Query { entity(selector: EntitySelector!): Entity projects: [Project!]! runs(filter: RunFilter): [Run!]! artifacts(runId: ID!): [Artifact!]! }',
+ 'type Mutation { trigger(input: TriggerInput!): Run! cancel(runId: ID!): Run }',
+ 'type Subscription { runEvents(projectId: ID!): RunEvent! }'
+ ].join("\n"),
+ logistics:[
+ '"""Synthetic logistics API. Descriptions include Unicode: São Paulo, 東京."""',
+ 'scalar Date',
+ 'scalar Decimal',
+ 'enum ParcelStatus { CREATED IN_TRANSIT DELIVERED EXCEPTION }',
+ 'enum Service { STANDARD PRIORITY COLD_CHAIN }',
+ 'interface Record { id: ID! }',
+ 'type Depot implements Record { id: ID! name: String! region: String! parent: Depot children: [Depot!]! }',
+ 'type Parcel implements Record { id: ID! tracking: String! weight: Decimal! service: Service! status: ParcelStatus! depot: Depot! events: [Scan!]! destination: Address! }',
+ 'type Address { street: String! city: String! country: String! postal: String }',
+ 'type Scan implements Record { id: ID! parcel: Parcel! occurred: Date! location: Depot! kind: String! delay: Int }',
+ 'type Route { id: ID! depots: [Depot!]! parcels: [Parcel!]! capacity: Decimal! }',
+ 'type RouteStats { route: Route! total: Int! delivered: Int! averageDelay: Float }',
+ 'type ParcelEdge { cursor: String! node: Parcel! }',
+ 'type PageInfo { endCursor: String hasNextPage: Boolean! }',
+ 'type ParcelConnection { edges: [ParcelEdge!]! pageInfo: PageInfo! }',
+ 'input ParcelFilter { statuses: [ParcelStatus!] = [IN_TRANSIT] services: [Service!] region: String from: Date }',
+ 'input RouteFilter { depotId: ID! maximumWeight: Decimal includeEmpty: Boolean = false }',
+ 'union LookupResult = Depot | Parcel | Scan',
+ 'type Query { parcels(filter: ParcelFilter, after: String, first: Int = 50): ParcelConnection! depot(id: ID!): Depot lookup(value: String!): LookupResult routes(filter: RouteFilter!): [RouteStats!]! }'
+ ].join("\n")
+};
+export const cases=Object.keys(domains).flatMap(domain=>["compact","pretty"].map(layout=>({
+ id:domain+"-"+layout,domain,layout,mode:"full",eligible:true
+}))).concat(["partial","error","extensions"].flatMap(mode=>["compact","pretty"].map(layout=>({
+ id:mode+"-"+layout,domain:"commerce",layout,mode,eligible:false
+}))));
