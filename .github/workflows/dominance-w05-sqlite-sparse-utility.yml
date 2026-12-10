@@ -1,0 +1,124 @@
+name: dominance W05 sparse SQLite paired Nemotron utility
+on:
+  push:
+    branches:
+      - dominance/w05-sql-result-rows
+    paths:
+      - .github/workflows/dominance-w05-sqlite-sparse-utility.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dominance-w05-sqlite-nemotron-free
+  cancel-in-progress: false
+jobs:
+  packet:
+    if: github.event_name == 'push' && github.run_attempt == 1 && github.event.before == '923119563ddae4a94506cc17325f5e4d834fba0b'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify frozen product, questions and sparse study
+        run: |
+          git diff --exit-code 923119563ddae4a94506cc17325f5e4d834fba0b HEAD -- src tests package.json package-lock.json scripts/dominance/w05-sqlite-utility-packet.py scripts/dominance/w05-sqlite-utility-grade.py scripts/dominance/w05-sqlite-sparse-rows-* scripts/dominance/w05-sqlite-direct-rows-* scripts/dominance/w05-sqlite-free-consented.mjs scripts/dominance/w05-sqlite-free-consented-accounting.py
+          python3 -m py_compile scripts/dominance/w05-sqlite-sparse-utility-packet.py scripts/dominance/w05-sqlite-sparse-utility-accounting.py
+          node --check scripts/dominance/w05-sqlite-sparse-utility-evaluate.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-utility-prompts-9de99cd8439b6922db8e9e6840cfee4279ee1b41
+          run-id: 48371430022
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/old-packet
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-utility-answer-key-9de99cd8439b6922db8e9e6840cfee4279ee1b41
+          run-id: 48371430022
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/old-packet
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-sparse-rows-923119563ddae4a94506cc17325f5e4d834fba0b
+          run-id: 48409331601
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/sparse-source
+      - name: Freeze paired sparse prompts and independently verified answer key
+        run: |
+          python3 scripts/dominance/w05-sqlite-sparse-utility-packet.py "$RUNNER_TEMP/old-packet" "$RUNNER_TEMP/sparse-source" "$RUNNER_TEMP/packet"
+          python3 scripts/dominance/w05-sqlite-utility-grade.py "$RUNNER_TEMP/packet" "$RUNNER_TEMP/unused" "$RUNNER_TEMP/grader-controls.json" --self-test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dominance-w05-sqlite-sparse-utility-prompts-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/packet/manifest.json
+            ${{ runner.temp }}/packet/prompts/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dominance-w05-sqlite-sparse-utility-key-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/packet/answer-key.json
+            ${{ runner.temp }}/packet/provenance.json
+            ${{ runner.temp }}/grader-controls.json
+          if-no-files-found: error
+  evaluate:
+    needs: packet
+    if: github.run_attempt == 1 && needs.packet.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-sparse-utility-prompts-${{ github.sha }}
+          path: ${{ runner.temp }}/prompts
+      - name: Validate frozen prompts and zero-price configuration without model calls
+        run: node scripts/dominance/w05-sqlite-sparse-utility-evaluate.mjs "$RUNNER_TEMP/prompts" "$RUNNER_TEMP/results" --validate-only
+      - name: Submit each authorized synthetic prompt once on free NVIDIA endpoint
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: node scripts/dominance/w05-sqlite-sparse-utility-evaluate.mjs "$RUNNER_TEMP/prompts" "$RUNNER_TEMP/results"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sqlite-sparse-utility-raw-${{ github.sha }}
+          path: ${{ runner.temp }}/results/
+          if-no-files-found: warn
+  grade:
+    needs: evaluate
+    if: always() && needs.evaluate.result != 'skipped' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-sparse-utility-prompts-${{ github.sha }}
+          path: ${{ runner.temp }}/packet
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-sparse-utility-key-${{ github.sha }}
+          path: ${{ runner.temp }}/key
+      - name: Prepare offline grader inputs only
+        run: cp "$RUNNER_TEMP/key/packet/answer-key.json" "$RUNNER_TEMP/packet/answer-key.json"
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-sqlite-sparse-utility-raw-${{ github.sha }}
+          path: ${{ runner.temp }}/results
+      - name: Grade and reconcile complete provider receipts
+        run: python3 scripts/dominance/w05-sqlite-sparse-utility-accounting.py "$RUNNER_TEMP/packet" "$RUNNER_TEMP/results" "$RUNNER_TEMP/graded"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-sqlite-sparse-utility-graded-${{ github.sha }}
+          path: ${{ runner.temp }}/graded/
+          if-no-files-found: warn
