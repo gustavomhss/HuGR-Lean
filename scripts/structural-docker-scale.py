@@ -2,6 +2,7 @@
 import json
 import os
 import pathlib
+import re
 import shlex
 import shutil
 import subprocess
@@ -12,6 +13,8 @@ import time
 from docker_ps_terminal import Terminal, record
 
 lean, out = pathlib.Path(sys.argv[1]).absolute(), pathlib.Path(sys.argv[2]).absolute()
+hybrid = sys.argv[3:] == ['--hybrid']
+assert not sys.argv[3:] or hybrid
 out.mkdir(parents=True, exist_ok=False)
 env = dict(os.environ)
 docker = shutil.which("docker")
@@ -40,7 +43,7 @@ def save():
     (out / "receipt.json").write_text(json.dumps({"schema":"hugr-lean/structural-docker-scale/1",
         "source":os.environ.get("GITHUB_SHA"),"image":image,"imageId":image_id,
         "version":version,"rows":rows,"scope":"real Docker daemon, disposable controlled workloads; exact same-invocation observer",
-        "modelRequests":0},indent=2)+"\n")
+        "modelRequests":0,"hybrid":hybrid},indent=2)+"\n")
 
 def create(name, args):
     cid = run([docker,"create","--network","none","--name",name,image,*args]).stdout.decode().strip()
@@ -80,11 +83,21 @@ try:
                 assert len(cells)-1==len(expected_ids)
                 assert {r[0].decode() for r in cells[1:]}=={i[:12] for i in expected_ids}
                 assert all(r[-1].decode().startswith(prefix) for r in cells[1:])
-                admitted=visible.startswith(b"HuGR-Lean structural v1 ")
+                admitted=visible!=raw if hybrid else visible.startswith(b"HuGR-Lean structural v1 ")
                 if admitted:
-                    inverse=run([lean,"recover","structural"],e,input=visible)
+                    if hybrid:
+                        locator=re.search(rb"\[full output: hugr-lean recall ([a-f0-9]{32})\]\n$",visible)
+                        if locator:
+                            inverse=run([lean,"recall",locator[1].decode()],e)
+                        else:
+                            assert visible.endswith(b"hugr-lean recover structural<v\n"), "not a hybrid display"
+                            inverse=run([lean,"recover","structural"],e,input=visible)
+                    else:
+                        inverse=run([lean,"recover","structural"],e,input=visible)
                     assert not inverse.stderr and inverse.stdout==raw
                     assert len(visible)<len(raw)
+                elif hybrid:
+                    assert visible==raw, "hybrid refusal must preserve native bytes"
                 else:
                     compact=b"\n".join(b"\t".join(row) for row in cells)+b"\n"
                     assert visible in (raw,compact), "unexpected fallback"

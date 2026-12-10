@@ -16,6 +16,8 @@ export interface RawOptions {
   evict?: boolean;
   /** Candidate-only: explicit dedicated view-bound namespace under directory. */
   viewBound?: boolean;
+  /** Optional cooperative cancellation; never interrupts owned-lock cleanup. */
+  signal?: AbortSignal | undefined;
 }
 
 export interface RawEntry {
@@ -126,6 +128,7 @@ export class RawStore {
   private readonly ttlMs: number;
   private readonly evict: boolean;
   private readonly viewBound: boolean;
+  private readonly signal: AbortSignal | undefined;
   /** Records validated by an earlier scan of this instance, reused only while their inode and times are unchanged. */
   private validated = new Map<string, StoredEntry>();
   private readonly scanLimit = SCAN_LIMIT;
@@ -137,6 +140,7 @@ export class RawStore {
     }
     if (options.viewBound !== undefined && typeof options.viewBound !== "boolean") throw new TypeError("viewBound must be a boolean");
     this.viewBound = options.viewBound === true;
+    this.signal = options.signal;
     if (this.viewBound && (options.directory === undefined || options.evict === true)) {
       throw new TypeError("Bound storage requires an explicit directory and forbids eviction");
     }
@@ -221,6 +225,9 @@ export class RawStore {
       // Reserve the new record and a recovery claim while .lock is present; unknown names count too.
       if (count + 2 > this.scanLimit) throw new Error("Raw record capacity is full");
       if (total > this.maxBytes - bytes) throw new RangeError("Raw store is full");
+      // Cancellation can refuse before publication, but an entered atomic
+      // write/link transaction must finish its normal cleanup.
+      this.signal?.throwIfAborted();
       const temporary = join(root, ".lock", `${ownerId}.tmp`);
       const handle = await open(temporary, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | NOFOLLOW, 0o600);
       await withCleanup(async () => {
@@ -287,6 +294,7 @@ export class RawStore {
   }
 
   private async locked<T>(action: (root: string, id: string) => Promise<T>, target?: string): Promise<T> {
+    this.signal?.throwIfAborted();
     const { path: root, stat: rootStat } = await this.root();
     const lock = join(root, ".lock");
     const deadline = performance.now() + this.lockMs;
@@ -294,6 +302,7 @@ export class RawStore {
     let owner: Owner;
     let permissionError: unknown;
     for (;;) {
+      this.signal?.throwIfAborted();
       if (performance.now() >= deadline) {
         if (permissionError) throw permissionError;
         throw new Error("Raw store lock timeout; active or ambiguous owner requires waiting or manual recovery");
@@ -336,6 +345,7 @@ export class RawStore {
       break;
     }
     return withCleanup(async () => {
+      this.signal?.throwIfAborted();
       if (!sameFile(rootStat, await lstat(root))) throw new Error("Raw directory changed during access");
       return action(root, owner.id);
     }, async () => {
@@ -506,6 +516,7 @@ export class RawStore {
     let visited = 0;
     // One bounded, nonrecursive pass. Unknown names are never opened or removed.
     for await (const file of await opendir(root)) {
+      this.signal?.throwIfAborted();
       if (++visited > this.scanLimit) throw new Error("Raw directory scan limit exceeded");
       if (this.viewBound && FILE.test(file.name)) throw new Error("Legacy raw record in bound namespace");
       if (file.name.length !== (this.viewBound ? 69 : 37)) continue;

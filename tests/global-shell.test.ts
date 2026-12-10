@@ -19,7 +19,6 @@ const cells = [
 ];
 const widths = cells[0]!.map((_, column) => Math.max(10, ...cells.map(row => row[column]!.length + 3)));
 const original = cells.map(row => row.map((cell, column) => column === 6 ? cell : cell.padEnd(widths[column]!)).join("")).join("\n") + "\n";
-const compact = cells.map(row => row.join("\t")).join("\n") + "\n";
 const identify = "fd => { const s = fstatSync(fd, { bigint: true }); return `${s.dev}:${s.ino}:${s.mode}`; }";
 // Ordinary-call fixtures start with only standard descriptors. CI can inherit a
 // runner FIFO at fd142; explicit descriptor cases open theirs after this cleanup.
@@ -37,6 +36,8 @@ before(async () => {
   build = await mkdtemp(join(tmpdir(), "lean-global-shell-build-"));
   await writeFile(join(build, "package.json"), '{"type":"module"}\n');
   await exec(process.execPath, [join(project, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.build.json", "--outDir", build], { cwd: project });
+  // No build staging here: exercise the native refusal path, not legacy TSV.
+  assert.equal(existsSync(join(build, "cli/structural-tokenizer-assets/tokenizer.cjs")), false);
 });
 after(async () => { if (build) await rm(build, { recursive: true, force: true }); });
 
@@ -119,7 +120,10 @@ async function expectCaptured(box: Awaited<ReturnType<typeof fixture>>, result: 
     callerShell: caller.SHELL, producerShell: producer?.env.SHELL, argv: producer?.argv,
     descriptors: producer?.descriptors, guardedCallerVariables: guarded.filter(key => caller[key]),
     guardedProducerVariables: guarded.filter(key => producer?.env[key]) };
-  assert.equal(result.stdout, compact, JSON.stringify(context));
+  assert.equal(result.stdout, original, JSON.stringify(context));
+  assert.equal(result.status, 0, JSON.stringify(context));
+  assert.equal(result.stderr, "", JSON.stringify(context));
+  assert.equal(result.signal, null, JSON.stringify(context));
 }
 
 test("global on advertises the exact native SHELL independently of the PATH shell and captures literal Docker calls", { skip: !supported }, async t => {

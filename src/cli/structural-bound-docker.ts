@@ -10,20 +10,25 @@ import { selectBoundDocker, type BoundDockerSelection } from "../profiles/struct
 export function defaultBoundDockerDirectory():string{
   return join(dirname(defaultRawDirectory()),"structural-docker");
 }
-const openStore=(directory:string)=>new RawStore({directory,viewBound:true,maxBytes:8*1024*1024});
-export async function recoverBoundDocker(view:string,directory:string):Promise<string|undefined>{
+const openStore=(directory:string,signal?:AbortSignal)=>new RawStore({directory,viewBound:true,maxBytes:8*1024*1024,signal});
+export async function recoverBoundDocker(view:string,directory:string,signal?:AbortSignal):Promise<string|undefined>{
   try{
     const inverse=decodeBoundDocker(view);if(!inverse)return;
-    const original=await openStore(directory).getViewBound(view);
+    const original=await openStore(directory,signal).getViewBound(view);
     if(original===inverse.raw)return original;
   }catch{return undefined;}
+}
+/** Exact readback is required before a bound display can be admitted. */
+export async function persistBoundDocker(view:string,raw:string,directory:string,signal?:AbortSignal):Promise<boolean>{
+  try{
+    if(decodeBoundDocker(view)?.raw!==raw)return false;
+    await openStore(directory,signal).putViewBound(view,raw);
+    return await recoverBoundDocker(view,directory,signal)===raw && !signal?.aborted;
+  }catch{return false;}
 }
 export async function prepareBoundDocker(observation:Observation,count:(s:string)=>number,directory:string):Promise<BoundDockerSelection>{
   const selected=selectBoundDocker(observation,count);
   if(!selected.admitted)return selected;
-  try{
-    await openStore(directory).putViewBound(selected.selected,observation.output);
-    if(await recoverBoundDocker(selected.selected,directory)===observation.output)return selected;
-  }catch{/* Keep native on every storage, capacity or readback failure. */}
+  if(await persistBoundDocker(selected.selected,observation.output,directory))return selected;
   return {admitted:false,selected:observation.output,reason:"bound-storage"};
 }

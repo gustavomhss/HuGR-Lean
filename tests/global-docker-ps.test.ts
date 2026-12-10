@@ -25,7 +25,6 @@ function table(all: boolean): string {
   const widths = header.map((_, column) => Math.max(10, ...records.map(row => row[column]!.length + 3)));
   return records.map(row => row.map((cell, column) => column === 6 ? cell : cell.padEnd(widths[column]!)).join("")).join("\n") + "\n";
 }
-const compact = (all: boolean) => [header, ...rows.slice(0, all ? 3 : 2)].map(row => row.join("\t")).join("\n") + "\n";
 const diagnostic = "docker: controlled daemon diagnostic\n";
 const closeExtraDescriptors = process.platform === "linux" ? `
 for lean_fd_path in /proc/$$/fd/[0-9]*; do
@@ -41,6 +40,9 @@ before(async () => {
   build = await mkdtemp(join(tmpdir(), "hugr-lean-docker-build-"));
   await writeFile(join(build, "package.json"), '{"type":"module"}\n');
   await exec(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.build.json", "--outDir", build], { cwd: root });
+  // This tsc-only fixture intentionally has no staged tokenizer. It tests the
+  // exact native refusal contract; installed positive admissions are separately qualified.
+  assert.equal(existsSync(join(build, "cli/structural-tokenizer-assets/tokenizer.cjs")), false);
 });
 after(async () => { if (build) await rm(build, { recursive: true, force: true }); });
 
@@ -99,7 +101,7 @@ if (process.env.LEAN_DOCKER_MODE === 'silent-failure') process.exitCode = 18;
   return { work, cli, login, shell, once, env, home, config, nativeDocker: join(fixtures, "docker") };
 }
 
-test("one global activation filters literal docker ps shell calls and off restores native bytes", { skip: !supported }, async t => {
+test("one global activation preserves literal docker ps bytes without tokenizer and off restores native execution", { skip: !supported }, async t => {
   const box = await sandbox(t);
   for (const flag of ["", " -a", " --all"]) {
     const args = flag ? ["ps", flag.trim()] : ["ps"];
@@ -114,9 +116,8 @@ test("one global activation filters literal docker ps shell calls and off restor
     const args = flag ? ["ps", flag.trim()] : ["ps"];
     const { result } = await box.once(args, () => box.shell("docker ps" + flag));
     assert.equal(result.status, 0);
-    assert.equal(result.stdout, compact(!!flag));
+    assert.equal(result.stdout, table(!!flag), "missing tokenizer must not trigger legacy compression");
     assert.equal(result.stderr, "");
-    assert.ok(Buffer.byteLength(result.stdout) < Buffer.byteLength(table(!!flag)));
   }
   assert.equal((await box.cli("off")).stdout, "off\n");
   const { result } = await box.once(["ps", "--all"], () => box.shell("docker ps --all"));
@@ -207,7 +208,7 @@ test("the ordinary foreground terminal uses the same registry and preserves unsu
 }, async t => {
   const box = await sandbox(t);
   const broker = existsSync("/usr/bin/ruby"), qualified = dockerBashContextSupported("/bin/bash");
-  if (!broker) t.diagnostic("Ruby broker unavailable: foreground capture declines; hook admission and native boundaries still run");
+  if (!broker || !qualified) t.diagnostic("Foreground broker/context unavailable: native boundaries still run");
   await writeFile(join(box.home, ".profile"), await readFile(join(box.home, ".profile"), "utf8") +
     "unset PROMPT_COMMAND\nPS0=\nset +o emacs\nset +o vi\nset -o history\nstty -echo\nPS1=$'\\036LEAN_PROMPT ''$?'$'\\037'\n");
   const terminal = (command: string, mode?: string) => {
@@ -221,7 +222,7 @@ test("the ordinary foreground terminal uses the same registry and preserves unsu
     const { result, call } = await box.once(flag ? ["ps", flag.trim()] : ["ps"], () => terminal("docker ps" + flag));
     assert.equal(result.status, 0);
     assert.equal(result.stderr, "");
-    assert.equal(result.stdout, broker && qualified ? compact(!!flag) : table(!!flag));
+    assert.equal(result.stdout, table(!!flag), "foreground refusal must preserve native bytes");
     assert.deepEqual(call.tty, [true, true, true]);
   }
   for (const mode of ["unknown", "truncated", "failure", "silent-failure"]) {

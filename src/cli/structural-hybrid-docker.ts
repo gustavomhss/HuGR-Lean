@@ -1,16 +1,18 @@
 // Internal hybrid admission candidate. Not a registered native route.
 // Owns local I/O; profiles remain pure. One real locator, never best-of-N.
 import type { Observation } from "../core/types.js";
-import { RawStore } from "../raw/index.js";
+import { persistRawDocker } from "./structural-docker-storage.js";
+import { selectBoundDocker } from "../profiles/structural/docker-bound-admission.js";
+import type { HybridDockerPersistence } from "./structural-docker-protocol.js";
 import { byteSize, MAX_BYTES, requireShape as check, wellFormed } from "../profiles/structural/work.js";
 import { buildDockerOperationalBodies, attachDockerRecall, type OperationalTier } from "../profiles/structural/docker-operational-encode.js";
 import { verifyDockerOperationalView } from "../profiles/structural/docker-operational-read.js";
-import { prepareBoundDocker, defaultBoundDockerDirectory } from "./structural-bound-docker.js";
+import { persistBoundDocker, defaultBoundDockerDirectory } from "./structural-bound-docker.js";
 
 type Native={admitted:false;kind:"native";selected:string;reason:string};
 type Compact={admitted:true;kind:"strict"|OperationalTier;selected:string;reason:"qualified-hybrid-candidate";originalTokens:number;selectedTokens:number};
 export type HybridDockerDecision=Native|Compact;
-export async function prepareHybridDocker(o:Observation,count:(s:string)=>number):Promise<HybridDockerDecision>{
+export async function prepareHybridDocker(o:Observation,count:(s:string)=>number,persistence?:HybridDockerPersistence):Promise<HybridDockerDecision>{
   const raw=o.output;
   const native=(reason:string):Native=>({admitted:false,kind:"native",selected:raw,reason});
   if(typeof raw!=="string"||!wellFormed(raw)||byteSize(raw)>MAX_BYTES||o.source!=="shell"||
@@ -27,8 +29,12 @@ export async function prepareHybridDocker(o:Observation,count:(s:string)=>number
     };
     const originalTokens=measured(raw);
     const eligible=(n:number)=>BigInt(n)*10n<=BigInt(originalTokens)*3n;
-    const strict=await prepareBoundDocker(o,measured,defaultBoundDockerDirectory());
+    const strict=selectBoundDocker(o,measured);
     if(strict.admitted){
+      // The native computation worker delegates all storage to a separate
+      // process. Direct candidate callers retain the existing local adapter.
+      if(!(await (persistence?persistence.bind(strict.selected):persistBoundDocker(strict.selected,raw,defaultBoundDockerDirectory()))))
+        return native("strict-bound-storage");
       const n=measured(strict.selected);
       if(!eligible(n)||byteSize(strict.selected)>=byteSize(raw))return native("strict-admission");
       return {admitted:true,kind:"strict",selected:strict.selected,reason:"qualified-hybrid-candidate",originalTokens,selectedTokens:n};
@@ -43,10 +49,9 @@ export async function prepareHybridDocker(o:Observation,count:(s:string)=>number
     const potential=bodies.filter(b=>byteSize(attachDockerRecall(b.body,"0".repeat(32)))<byteSize(raw)&&
       byteSize(attachDockerRecall(b.body,"0".repeat(32)))<=MAX_BYTES);
     if(!potential.length)return native("byte-floor");
-    const store=new RawStore();
-    let id:string;
-    try{id=await store.put(raw);if(await store.get(id)!==raw)return native("raw-readback");}
-    catch{return native("raw-storage");}
+    const stored=await (persistence?persistence.raw():persistRawDocker(raw));
+    if(stored.status!=="stored")return native(stored.status==="readback"?"raw-readback":"raw-storage");
+    const id=stored.id;
     // Prefer the richer tier; within a tier choose the least expensive
     // verified complete view using the same already-persisted locator.
     for(const tier of ["operations","roster"] as const){

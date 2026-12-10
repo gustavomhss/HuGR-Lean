@@ -7,7 +7,7 @@ import { filterBunSession, knownBunSessionLine, matchBunSession } from "../profi
 import { matchTurboCommand, turboLineGate, turboMaxLineLength } from "../profiles/turbo.js";
 import { admitKubectlPodsJson, kubectlPodsJsonTerminalReport } from "./kubectl-native.js";
 import { ghActionsShellReport } from "./gh-actions.js";
-import { boundedStructuralView, structuralRouteEnabled } from "./structural-async.js";
+import { boundedStructuralView, dockerStructuralFamily, structuralRouteEnabled } from "./structural-async.js";
 
 const limit = 4 * 1024 * 1024;
 
@@ -215,7 +215,7 @@ async function relay(command: string) {
           const original = decode(buffered, bytes);
           if (Buffer.from(original, "utf8").equals(Buffer.concat(buffered, bytes))) {
             replacement = await boundedStructuralView(command, original, abort.signal);
-            if (replacement === undefined && !cancelled) replacement = reduced(command, buffered, bytes);
+            if (replacement === undefined && !cancelled && !dockerStructuralFamily(command)) replacement = reduced(command, buffered, bytes);
           }
         } catch { /* Keep original bytes if the structural worker or decoder fails. */ }
       } else if (code === 0 && !bounded) replacement = reduced(command, buffered, bytes);
