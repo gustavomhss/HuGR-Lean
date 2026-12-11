@@ -1,5 +1,7 @@
 # W05 GraphQL — compact-v1 presentation protocol
 
+Completed measurement: [compact-v1 result](W05-GRAPHQL-COMPACT-RESULT.md). Exact-fact controls pass; four of six current 70% cohorts pass and both holdout cohorts remain HOLD.
+
 ## Goal and frozen boundary
 
 Measure a distinct, self-contained presentation for the 22 observations admitted by the [reviewed semantic guard](W05-GRAPHQL-ADMISSION-RESULT.md). Keep the original 24 eligible observations and 14 native controls, all six layout cohorts, and the current 70% floor.
