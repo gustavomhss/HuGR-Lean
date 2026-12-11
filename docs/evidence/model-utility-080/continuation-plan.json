@@ -1,0 +1,1872 @@
+{
+  "schema": "hugr-lean/model-utility-080/continuation-1",
+  "source": "624da70d48e601b9e602790db987ecf7e57284d3",
+  "package": "hugr-lean@0.8.0",
+  "packageSha256": "e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687",
+  "harness": "frozen-observation-080-v1",
+  "nativeActivationClaim": false,
+  "cases": 62,
+  "caseIds": [
+    "structured-json",
+    "structured-table",
+    "structured-progress",
+    "structured-processes",
+    "structured-files",
+    "structured-windows",
+    "structured-events",
+    "structured-accessibility",
+    "structured-accessibility-properties",
+    "structured-accessibility-scope",
+    "auto-cli-ps",
+    "auto-cli-ls",
+    "auto-cli-ffmpeg",
+    "auto-files-glob",
+    "auto-files-directory",
+    "auto-files-grep",
+    "auto-snapshot-playwright-before",
+    "auto-snapshot-devtools-before",
+    "auto-snapshot-playwright-modal",
+    "auto-snapshot-devtools-modal",
+    "auto-cdp-modal",
+    "auto-json-playwright-dom",
+    "auto-json-mcp-json",
+    "auto-json-mcp-ndjson",
+    "profile-cargo-test",
+    "profile-cargo-build",
+    "profile-cargo-check",
+    "profile-pytest",
+    "profile-go-test-verbose",
+    "profile-git-status",
+    "profile-rg",
+    "profile-node-test",
+    "profile-biome",
+    "profile-cargo-clippy",
+    "profile-docker-ps",
+    "profile-eslint",
+    "profile-go-mod",
+    "profile-go-test-json",
+    "profile-pnpm-install",
+    "profile-pylint",
+    "profile-pyright",
+    "profile-ruff",
+    "profile-tsc",
+    "profile-turbo",
+    "profile-docker-ps-running",
+    "profile-turbo-direct",
+    "gh-log-named",
+    "gh-log-unknown",
+    "gh-log-failed-unknown",
+    "summarize-shell-recall",
+    "summarize-read-recall",
+    "summarize-webfetch-recall",
+    "native-curl-json-lexemes",
+    "native-bun-install",
+    "native-bun-build",
+    "native-bun-test",
+    "native-tsgo-warm",
+    "native-vite-build",
+    "native-vitest-run",
+    "native-npm-run",
+    "native-pnpm-run",
+    "native-yarn-run"
+  ],
+  "casesSha256": "2b0e25a65fdb4e096a7a6a5735fcb4c7d05872870578f936f185c8f69ef67a67",
+  "executorSha256": "d39b2bc501beb53076f0a18729fae2408a8a98414d699d6ca41b6e36d8259fb4",
+  "executorTestsSha256": "d1318e6dd804c2d29cf251aee2c28c8c390bdddd462ebe4ac594acabed60e029",
+  "verifierSha256": "889cca1fbb4c310338e7e45dcb70fd6ab00c13ec5730daf1b4f0b51ab84b40ac",
+  "endpointCatalogSha256": "26f32e4e443f9adb62600e590187a97d6152dbf2f53b3a5d1e2f837eb43783f0",
+  "protocolSha256": "538d3b638eaac91905c28b703092bbd48536d7c1e74afb2868a122d8145960e5",
+  "repetitions": 3,
+  "plannedTasks": 346,
+  "maximumRequests": 600,
+  "maximumCallsPerTask": 3,
+  "maximumKnownTokens": 4000000,
+  "maximumSeconds": 6200,
+  "minimumRequestSpacingSeconds": 3.1,
+  "maximumUSD": 0,
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "provider": "Nvidia",
+  "reasoning": {
+    "enabled": false,
+    "effort": "none"
+  },
+  "temperature": 0,
+  "max_tokens": 4096,
+  "clientHTTPRetries": 0,
+  "grading": "strict exact JSON against raw-derived oracle; duplicate keys rejected; blind to arm",
+  "frozenBeforeInference": true,
+  "authorization": "User request 2026-12-11; existing zero-price OpenRouter CI route only",
+  "storage": "GitHub commit frozen inputs; complete raw requests/responses/tool results retained in linked Actions artifact and final durable evidence bundle",
+  "frozenHarnessSha256": "9f0d0736dc2b6c38f740f7143e97baabc64088491f8012f2bc6dafa16e31d1d6",
+  "priorExecutionSha256": "d6eb92e1494c1c690eacbd0d1846e939813b4aa0adb489b4941507f96a0253e1",
+  "priorRun": "48846859804",
+  "priorArtifact": "16555378173",
+  "priorArtifactSha256": "a6b978a9485223c33522ee4cfbc7932400c0dea18e9384c0336f15bc402e3d67",
+  "priorRequests": 23,
+  "priorKnownTokens": 8833,
+  "priorUnknownUsageAttempts": 1,
+  "priorElapsedSeconds": 72.73729648399998,
+  "priorGenerationIds": [
+    "gen-1797013526-EBkptMOLPX4cXWowYnvC",
+    "gen-1797013529-ChriJQjHspGrVotvh1qz",
+    "gen-1797013537-IgN9VNlBkAXVCX5835dT",
+    "gen-1797013534-0KtzJ7jBuvAxIiDRsdkE",
+    "gen-1797013540-p4VR4LPyEhIw8kYZv7JV",
+    "gen-1797013545-d4prneYeQ02JvYq6gqzD",
+    "gen-1797013516-peX2oweoXLjQ1G7KSExj",
+    "gen-1797013519-gtT3Js1rt0icveDwK4ZX",
+    "gen-1797013522-oZ0qeLZIOJ314E2fbV0y",
+    "gen-1797013513-amq3aO7F6GROK9f5Khxn",
+    "gen-1797013504-Y15EKjMTFvrS0dmm80Eh",
+    "gen-1797013501-00dR0iPEc0cSTeJktP6R",
+    "gen-1797013479-8cep7W1GHU1dvQrjnAS7",
+    "gen-1797013476-6s3XHGh2Jo795odUqiEP",
+    "gen-1797013494-Gl2wZz8U5kdEzxIq98lY",
+    "gen-1797013497-3PcLTBj3iai9DQUZHjJy",
+    "gen-1797013491-cOZMGtORjD4xCStsrD3P",
+    "gen-1797013488-2dIecHDnQQHenkSrTOrL",
+    "gen-1797013482-Uu7SmKb5QbD78l9Cqlbs",
+    "gen-1797013485-UqKH2m7zRFJomxpaQf0m",
+    "gen-1797013507-M0Re4o7RsByrCfdulq2v",
+    "gen-1797013510-9TEodpw7EZqm0mvMF8Wo"
+  ],
+  "excludedCases": [
+    "auto-cli-ps"
+  ],
+  "scheduledTasks": [
+    {
+      "case": "auto-cli-ls",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-cli-ls",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-cli-ffmpeg",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-cli-ffmpeg",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-files-glob",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-files-glob",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-files-directory",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-files-directory",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-files-grep",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-files-grep",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-snapshot-playwright-before",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-snapshot-playwright-before",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-snapshot-devtools-before",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-snapshot-devtools-before",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-snapshot-playwright-modal",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-snapshot-playwright-modal",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-snapshot-devtools-modal",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-snapshot-devtools-modal",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-cdp-modal",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-cdp-modal",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-json-playwright-dom",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-json-playwright-dom",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-json-mcp-json",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-json-mcp-json",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-json-mcp-ndjson",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-json-mcp-ndjson",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-cargo-test",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-cargo-test",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-cargo-build",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-cargo-build",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-cargo-check",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-cargo-check",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-pytest",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-pytest",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-go-test-verbose",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-go-test-verbose",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-git-status",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-git-status",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-rg",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-rg",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-node-test",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-node-test",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-biome",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-biome",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-cargo-clippy",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-cargo-clippy",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-docker-ps",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-docker-ps",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-eslint",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-eslint",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-go-mod",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-go-mod",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-go-test-json",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-go-test-json",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-pnpm-install",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-pnpm-install",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-pylint",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-pylint",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-pyright",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-pyright",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-ruff",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-ruff",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-tsc",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-tsc",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-turbo",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-turbo",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-turbo-direct",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-turbo-direct",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "gh-log-named",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "gh-log-named",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "gh-log-unknown",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "gh-log-unknown",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "gh-log-failed-unknown",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "gh-log-failed-unknown",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "summarize-shell-recall",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "summarize-shell-recall",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "summarize-read-recall",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "summarize-read-recall",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "native-bun-install",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "native-bun-install",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-bun-build",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-bun-build",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "native-bun-test",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "native-bun-test",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-tsgo-warm",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-tsgo-warm",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "native-vite-build",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "native-vite-build",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-vitest-run",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-vitest-run",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "native-npm-run",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "native-npm-run",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-pnpm-run",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-pnpm-run",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "native-yarn-run",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "native-yarn-run",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "structured-accessibility",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-accessibility",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-accessibility-properties",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-accessibility-properties",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-accessibility-scope",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-accessibility-scope",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-cli-ls",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-cli-ls",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-cli-ffmpeg",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-cli-ffmpeg",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-files-glob",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-files-glob",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-files-directory",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-files-directory",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-files-grep",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-files-grep",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-snapshot-playwright-before",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-snapshot-playwright-before",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-snapshot-devtools-before",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-snapshot-devtools-before",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-snapshot-playwright-modal",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-snapshot-playwright-modal",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-snapshot-devtools-modal",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-snapshot-devtools-modal",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-cdp-modal",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-cdp-modal",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-json-playwright-dom",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-json-playwright-dom",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-json-mcp-json",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-json-mcp-json",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-json-mcp-ndjson",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-json-mcp-ndjson",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-cargo-test",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-cargo-test",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-cargo-build",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-cargo-build",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-cargo-check",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-cargo-check",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-pytest",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-pytest",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-go-test-verbose",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-go-test-verbose",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-git-status",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-git-status",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-rg",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-rg",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-node-test",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-node-test",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-biome",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-biome",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-cargo-clippy",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-cargo-clippy",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-docker-ps",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-docker-ps",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-eslint",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-eslint",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-go-mod",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-go-mod",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-go-test-json",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-go-test-json",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-pnpm-install",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-pnpm-install",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-pylint",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-pylint",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-pyright",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-pyright",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-ruff",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-ruff",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-tsc",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-tsc",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-turbo",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-turbo",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-turbo-direct",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-turbo-direct",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "gh-log-named",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "gh-log-named",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "gh-log-unknown",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "gh-log-unknown",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "gh-log-failed-unknown",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "gh-log-failed-unknown",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "summarize-shell-recall",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "summarize-shell-recall",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "summarize-read-recall",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "summarize-read-recall",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-bun-install",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-bun-install",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-bun-build",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-bun-build",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-bun-test",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-bun-test",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-tsgo-warm",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-tsgo-warm",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-vite-build",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-vite-build",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-vitest-run",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-vitest-run",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-npm-run",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-npm-run",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-pnpm-run",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-pnpm-run",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-yarn-run",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-yarn-run",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-json",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-json",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-table",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-table",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-progress",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-progress",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-processes",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-processes",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-files",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-files",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-windows",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-windows",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-events",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-events",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-files-directory",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-files-directory",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-files-grep",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-files-grep",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-snapshot-playwright-before",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-snapshot-playwright-before",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-snapshot-devtools-before",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-snapshot-devtools-before",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-snapshot-playwright-modal",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-snapshot-playwright-modal",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-snapshot-devtools-modal",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-snapshot-devtools-modal",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-cdp-modal",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-cdp-modal",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-json-playwright-dom",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-json-playwright-dom",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-json-mcp-json",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-json-mcp-json",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-json-mcp-ndjson",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-json-mcp-ndjson",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-cargo-test",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-cargo-test",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-cargo-build",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-cargo-build",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-cargo-check",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-cargo-check",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-pytest",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-pytest",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-go-test-verbose",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-go-test-verbose",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-git-status",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-git-status",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-rg",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-rg",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-node-test",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-node-test",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-biome",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-biome",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-cargo-clippy",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-cargo-clippy",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-docker-ps",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-docker-ps",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-eslint",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-eslint",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-go-mod",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-go-mod",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-go-test-json",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-go-test-json",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-pnpm-install",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-pnpm-install",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-pylint",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-pylint",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-pyright",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-pyright",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-ruff",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-ruff",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-tsc",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-tsc",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-turbo",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-turbo",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-turbo-direct",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-turbo-direct",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "gh-log-named",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "gh-log-named",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "gh-log-unknown",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "gh-log-unknown",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "gh-log-failed-unknown",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "gh-log-failed-unknown",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "summarize-shell-recall",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "summarize-shell-recall",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "summarize-read-recall",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "summarize-read-recall",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-bun-install",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-bun-install",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-bun-build",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-bun-build",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-bun-test",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-bun-test",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-tsgo-warm",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-tsgo-warm",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-vite-build",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-vite-build",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-vitest-run",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-vitest-run",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-npm-run",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-npm-run",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-pnpm-run",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-pnpm-run",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-yarn-run",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-yarn-run",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-json",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-json",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-table",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-table",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-progress",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-progress",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-processes",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-processes",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-files",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-files",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-windows",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-windows",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-events",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-events",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-accessibility",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-accessibility",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-accessibility-properties",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-accessibility-properties",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-accessibility-scope",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-accessibility-scope",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-cli-ls",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-cli-ls",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-cli-ffmpeg",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-cli-ffmpeg",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-files-glob",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-files-glob",
+      "arm": "native",
+      "repetition": 3
+    }
+  ],
+  "priorResultDisclosure": "First20structuredtaskscompleted;eventsLeanfailed3calls/nativecorrect1;psnativeHTTP502unknownusage. Allretained,none rerun.",
+  "infrastructurePolicy": "Only502/503/504: preserveattempt,blockremainingcase,continueothercases;stopafter3consecutivecaseblocks. Allothererrorsglobalstop. NoHTTPretry.",
+  "continuationProtocolSha256": "ba0d1ad3667b9f425bfc63e3f5b4778ece67f6c60316c2f45f5df6842a8ef51a",
+  "continuationTestsSha256": "717f33c6a0a27fdb6ebc58993a8eee88dc54f8bcd3f22ec59ef37a344ada3221"
+}

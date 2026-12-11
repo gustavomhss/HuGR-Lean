@@ -1,0 +1,2095 @@
+{
+  "status": "blocked",
+  "casesSha256": "2b0e25a65fdb4e096a7a6a5735fcb4c7d05872870578f936f185c8f69ef67a67",
+  "tasks": [
+    {
+      "case": "auto-cli-ps",
+      "arm": "native",
+      "repetition": 1,
+      "status": "provider_blocked_or_request_incomplete",
+      "correct": false,
+      "completeAccounting": false,
+      "knownUsage": {
+        "input": 0,
+        "output": 0,
+        "total": 0
+      },
+      "recalls": 0,
+      "answerRetries": 0
+    },
+    {
+      "case": "structured-accessibility",
+      "arm": "lean",
+      "repetition": 1,
+      "status": "correct",
+      "correct": true,
+      "completeAccounting": true,
+      "knownUsage": {
+        "input": 473,
+        "output": 68,
+        "total": 541
+      },
+      "recalls": 0,
+      "answerRetries": 0
+    },
+    {
+      "case": "structured-accessibility",
+      "arm": "native",
+      "repetition": 1,
+      "status": "correct",
+      "correct": true,
+      "completeAccounting": true,
+      "knownUsage": {
+        "input": 597,
+        "output": 68,
+        "total": 665
+      },
+      "recalls": 0,
+      "answerRetries": 0
+    },
+    {
+      "case": "structured-accessibility-properties",
+      "arm": "lean",
+      "repetition": 1,
+      "status": "correct",
+      "correct": true,
+      "completeAccounting": true,
+      "knownUsage": {
+        "input": 401,
+        "output": 33,
+        "total": 434
+      },
+      "recalls": 0,
+      "answerRetries": 0
+    },
+    {
+      "case": "structured-accessibility-properties",
+      "arm": "native",
+      "repetition": 1,
+      "status": "correct",
+      "correct": true,
+      "completeAccounting": true,
+      "knownUsage": {
+        "input": 580,
+        "output": 33,
+        "total": 613
+      },
+      "recalls": 0,
+      "answerRetries": 0
+    },
+    {
+      "case": "structured-accessibility-scope",
+      "arm": "lean",
+      "repetition": 1,
+      "status": "correct",
+      "correct": true,
+      "completeAccounting": true,
+      "knownUsage": {
+        "input": 548,
+        "output": 68,
+        "total": 616
+      },
+      "recalls": 0,
+      "answerRetries": 0
+    },
+    {
+      "case": "structured-accessibility-scope",
+      "arm": "native",
+      "repetition": 1,
+      "status": "correct",
+      "correct": true,
+      "completeAccounting": true,
+      "knownUsage": {
+        "input": 597,
+        "output": 68,
+        "total": 665
+      },
+      "recalls": 0,
+      "answerRetries": 0
+    },
+    {
+      "case": "structured-events",
+      "arm": "lean",
+      "repetition": 1,
+      "status": "failed_at_declared_task_limit",
+      "correct": false,
+      "completeAccounting": true,
+      "knownUsage": {
+        "input": 1281,
+        "output": 216,
+        "total": 1497
+      },
+      "recalls": 0,
+      "answerRetries": 2
+    },
+    {
+      "case": "structured-events",
+      "arm": "native",
+      "repetition": 1,
+      "status": "correct",
+      "correct": true,
+      "completeAccounting": true,
+      "knownUsage": {
+        "input": 459,
+        "output": 87,
+        "total": 546
+      },
+      "recalls": 0,
+      "answerRetries": 0
+    },
+    {
+      "case": "structured-files",
+      "arm": "lean",
+      "repetition": 1,
+      "status": "correct",
+      "correct": true,
+      "completeAccounting": true,
+      "knownUsage": {
+        "input": 215,
+        "output": 38,
+        "total": 253
+      },
+      "recalls": 0,
+      "answerRetries": 0
+    },
+    {
+      "case": "structured-files",
+      "arm": "native",
+      "repetition": 1,
+      "status": "correct",
+      "correct": true,
+      "completeAccounting": true,
+      "knownUsage": {
+        "input": 240,
+        "output": 38,
+        "total": 278
+      },
+      "recalls": 0,
+      "answerRetries": 0
+    },
+    {
+      "case": "structured-json",
+      "arm": "lean",
+      "repetition": 1,
+      "status": "correct",
+      "correct": true,
+      "completeAccounting": true,
+      "knownUsage": {
+        "input": 205,
+        "output": 41,
+        "total": 246
+      },
+      "recalls": 0,
+      "answerRetries": 0
+    },
+    {
+      "case": "structured-json",
+      "arm": "native",
+      "repetition": 1,
+      "status": "correct",
+      "correct": true,
+      "completeAccounting": true,
+      "knownUsage": {
+        "input": 216,
+        "output": 41,
+        "total": 257
+      },
+      "recalls": 0,
+      "answerRetries": 0
+    },
+    {
+      "case": "structured-processes",
+      "arm": "lean",
+      "repetition": 1,
+      "status": "correct",
+      "correct": true,
+      "completeAccounting": true,
+      "knownUsage": {
+        "input": 185,
+        "output": 24,
+        "total": 209
+      },
+      "recalls": 0,
+      "answerRetries": 0
+    },
+    {
+      "case": "structured-processes",
+      "arm": "native",
+      "repetition": 1,
+      "status": "correct",
+      "correct": true,
+      "completeAccounting": true,
+      "knownUsage": {
+        "input": 216,
+        "output": 24,
+        "total": 240
+      },
+      "recalls": 0,
+      "answerRetries": 0
+    },
+    {
+      "case": "structured-progress",
+      "arm": "lean",
+      "repetition": 1,
+      "status": "correct",
+      "correct": true,
+      "completeAccounting": true,
+      "knownUsage": {
+        "input": 269,
+        "output": 51,
+        "total": 320
+      },
+      "recalls": 0,
+      "answerRetries": 0
+    },
+    {
+      "case": "structured-progress",
+      "arm": "native",
+      "repetition": 1,
+      "status": "correct",
+      "correct": true,
+      "completeAccounting": true,
+      "knownUsage": {
+        "input": 340,
+        "output": 51,
+        "total": 391
+      },
+      "recalls": 0,
+      "answerRetries": 0
+    },
+    {
+      "case": "structured-table",
+      "arm": "lean",
+      "repetition": 1,
+      "status": "correct",
+      "correct": true,
+      "completeAccounting": true,
+      "knownUsage": {
+        "input": 196,
+        "output": 52,
+        "total": 248
+      },
+      "recalls": 0,
+      "answerRetries": 0
+    },
+    {
+      "case": "structured-table",
+      "arm": "native",
+      "repetition": 1,
+      "status": "correct",
+      "correct": true,
+      "completeAccounting": true,
+      "knownUsage": {
+        "input": 227,
+        "output": 52,
+        "total": 279
+      },
+      "recalls": 0,
+      "answerRetries": 0
+    },
+    {
+      "case": "structured-windows",
+      "arm": "lean",
+      "repetition": 1,
+      "status": "correct",
+      "correct": true,
+      "completeAccounting": true,
+      "knownUsage": {
+        "input": 210,
+        "output": 47,
+        "total": 257
+      },
+      "recalls": 0,
+      "answerRetries": 0
+    },
+    {
+      "case": "structured-windows",
+      "arm": "native",
+      "repetition": 1,
+      "status": "correct",
+      "correct": true,
+      "completeAccounting": true,
+      "knownUsage": {
+        "input": 231,
+        "output": 47,
+        "total": 278
+      },
+      "recalls": 0,
+      "answerRetries": 0
+    }
+  ],
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "harness": "frozen-observation-080-v1",
+  "nativeActivationClaim": false,
+  "clientHTTPRetries": 0,
+  "source": "d34c6bc70fffceb2d4be064b1f8e6389f7406333",
+  "run": "48846859804",
+  "attempt": "1",
+  "reason": "provider_blocked_or_request_incomplete",
+  "unexecutedTasks": [
+    {
+      "case": "structured-json",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-json",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-json",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-json",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-table",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-table",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-table",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-table",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-progress",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-progress",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-progress",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-progress",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-processes",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-processes",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-processes",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-processes",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-files",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-files",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-files",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-files",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-windows",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-windows",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-windows",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-windows",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-events",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-events",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-events",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-events",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-accessibility",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-accessibility",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-accessibility",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-accessibility",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-accessibility-properties",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-accessibility-properties",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-accessibility-properties",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-accessibility-properties",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-accessibility-scope",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-accessibility-scope",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-accessibility-scope",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-accessibility-scope",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-cli-ps",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-cli-ps",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-cli-ps",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-cli-ps",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-cli-ps",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-cli-ls",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-cli-ls",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-cli-ls",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-cli-ls",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-cli-ls",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-cli-ls",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-cli-ffmpeg",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-cli-ffmpeg",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-cli-ffmpeg",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-cli-ffmpeg",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-cli-ffmpeg",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-cli-ffmpeg",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-files-glob",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-files-glob",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-files-glob",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-files-glob",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-files-glob",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-files-glob",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-files-directory",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-files-directory",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-files-directory",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-files-directory",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-files-directory",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-files-directory",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-files-grep",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-files-grep",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-files-grep",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-files-grep",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-files-grep",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-files-grep",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-snapshot-playwright-before",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-snapshot-playwright-before",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-snapshot-playwright-before",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-snapshot-playwright-before",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-snapshot-playwright-before",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-snapshot-playwright-before",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-snapshot-devtools-before",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-snapshot-devtools-before",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-snapshot-devtools-before",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-snapshot-devtools-before",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-snapshot-devtools-before",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-snapshot-devtools-before",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-snapshot-playwright-modal",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-snapshot-playwright-modal",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-snapshot-playwright-modal",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-snapshot-playwright-modal",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-snapshot-playwright-modal",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-snapshot-playwright-modal",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-snapshot-devtools-modal",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-snapshot-devtools-modal",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-snapshot-devtools-modal",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-snapshot-devtools-modal",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-snapshot-devtools-modal",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-snapshot-devtools-modal",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-cdp-modal",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-cdp-modal",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-cdp-modal",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-cdp-modal",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-cdp-modal",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-cdp-modal",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-json-playwright-dom",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-json-playwright-dom",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-json-playwright-dom",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-json-playwright-dom",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-json-playwright-dom",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-json-playwright-dom",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-json-mcp-json",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-json-mcp-json",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-json-mcp-json",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-json-mcp-json",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-json-mcp-json",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-json-mcp-json",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "auto-json-mcp-ndjson",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "auto-json-mcp-ndjson",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "auto-json-mcp-ndjson",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "auto-json-mcp-ndjson",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "auto-json-mcp-ndjson",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "auto-json-mcp-ndjson",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-cargo-test",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-cargo-test",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-cargo-test",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-cargo-test",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-cargo-test",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-cargo-test",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-cargo-build",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-cargo-build",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-cargo-build",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-cargo-build",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-cargo-build",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-cargo-build",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-cargo-check",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-cargo-check",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-cargo-check",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-cargo-check",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-cargo-check",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-cargo-check",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-pytest",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-pytest",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-pytest",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-pytest",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-pytest",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-pytest",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-go-test-verbose",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-go-test-verbose",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-go-test-verbose",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-go-test-verbose",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-go-test-verbose",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-go-test-verbose",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-git-status",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-git-status",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-git-status",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-git-status",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-git-status",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-git-status",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-rg",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-rg",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-rg",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-rg",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-rg",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-rg",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-node-test",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-node-test",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-node-test",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-node-test",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-node-test",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-node-test",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-biome",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-biome",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-biome",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-biome",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-biome",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-biome",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-cargo-clippy",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-cargo-clippy",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-cargo-clippy",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-cargo-clippy",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-cargo-clippy",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-cargo-clippy",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-docker-ps",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-docker-ps",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-docker-ps",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-docker-ps",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-docker-ps",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-docker-ps",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-eslint",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-eslint",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-eslint",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-eslint",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-eslint",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-eslint",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-go-mod",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-go-mod",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-go-mod",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-go-mod",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-go-mod",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-go-mod",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-go-test-json",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-go-test-json",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-go-test-json",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-go-test-json",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-go-test-json",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-go-test-json",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-pnpm-install",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-pnpm-install",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-pnpm-install",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-pnpm-install",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-pnpm-install",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-pnpm-install",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-pylint",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-pylint",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-pylint",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-pylint",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-pylint",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-pylint",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-pyright",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-pyright",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-pyright",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-pyright",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-pyright",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-pyright",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-ruff",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-ruff",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-ruff",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-ruff",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-ruff",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-ruff",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-tsc",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-tsc",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-tsc",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-tsc",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-tsc",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-tsc",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-turbo",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-turbo",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-turbo",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-turbo",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-turbo",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-turbo",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "profile-turbo-direct",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-turbo-direct",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "profile-turbo-direct",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "profile-turbo-direct",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-turbo-direct",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-turbo-direct",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "gh-log-named",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "gh-log-named",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "gh-log-named",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "gh-log-named",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "gh-log-named",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "gh-log-named",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "gh-log-unknown",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "gh-log-unknown",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "gh-log-unknown",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "gh-log-unknown",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "gh-log-unknown",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "gh-log-unknown",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "gh-log-failed-unknown",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "gh-log-failed-unknown",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "gh-log-failed-unknown",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "gh-log-failed-unknown",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "gh-log-failed-unknown",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "gh-log-failed-unknown",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "summarize-shell-recall",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "summarize-shell-recall",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "summarize-shell-recall",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "summarize-shell-recall",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "summarize-shell-recall",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "summarize-shell-recall",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "summarize-read-recall",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "summarize-read-recall",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "summarize-read-recall",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "summarize-read-recall",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "summarize-read-recall",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "summarize-read-recall",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-bun-install",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-bun-install",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "native-bun-install",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-bun-install",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-bun-install",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-bun-install",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-bun-build",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-bun-build",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "native-bun-build",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-bun-build",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-bun-build",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-bun-build",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-bun-test",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-bun-test",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "native-bun-test",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-bun-test",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-bun-test",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-bun-test",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-tsgo-warm",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-tsgo-warm",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "native-tsgo-warm",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-tsgo-warm",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-tsgo-warm",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-tsgo-warm",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-vite-build",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-vite-build",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "native-vite-build",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-vite-build",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-vite-build",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-vite-build",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-vitest-run",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-vitest-run",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "native-vitest-run",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-vitest-run",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-vitest-run",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-vitest-run",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-npm-run",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-npm-run",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "native-npm-run",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-npm-run",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-npm-run",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-npm-run",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-pnpm-run",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-pnpm-run",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "native-pnpm-run",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-pnpm-run",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-pnpm-run",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-pnpm-run",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-yarn-run",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-yarn-run",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "native-yarn-run",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-yarn-run",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-yarn-run",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-yarn-run",
+      "arm": "lean",
+      "repetition": 3
+    }
+  ],
+  "requestsAttempted": 23,
+  "knownUsage": {
+    "input": 7686,
+    "output": 1147,
+    "total": 8833
+  },
+  "knownTotalTokens": 8833,
+  "attemptsWithUnknownUsage": 1,
+  "elapsedSeconds": 72.73729648399998
+}

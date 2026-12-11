@@ -1,0 +1,190 @@
+{
+  "schema": "hugr-lean/native-renderer-replay/1",
+  "base": "624da70d48e601b9e602790db987ecf7e57284d3",
+  "packageSha256": "e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687",
+  "semanticModelExecuted": false,
+  "caseCount": 10,
+  "equalities": [
+    {
+      "case": "native-tsgo-warm",
+      "relation": "tsc and tsgo terminal renderer, identical argv tail and same observation",
+      "sameInputSha256": "c3c3f7d168fd18cf7b6e5025f13d08bcecc3efb65fca517b226cfb5df2bc00ab",
+      "outputSha256": "dcb9c0e54ba9b0ee982705ca01b85cfe7765f982acfc21df7b7214492aa7b131",
+      "equal": true,
+      "limit": "The producer of this particular raw capture is tsgo; equality does not turn it into a tsc producer capture."
+    },
+    {
+      "case": "native-pnpm-run",
+      "relation": "pnpm modern and bun run plain wrapper on same observation and child report",
+      "sameInputSha256": "bceacb397bf4f8b237d221f918f4daf228b841e73bf6335113542412b74a335c",
+      "outputSha256": "67933135909deb3ddf94df94c98ba1d25acd0aa3c93376795ffbba1b52bb6d84",
+      "equal": true,
+      "limit": "Only this exact header and child report, no native producer execution."
+    },
+    {
+      "case": "native-bun-build",
+      "relation": "Yarn modern returns the child report, identical to direct Bun terminal build on the same raw body",
+      "sameInputSha256": "efe2fba8ce04f027ea5e6babe41c1083ca1a2a5a85b5d6aa0dc5d4c2933f0b4f",
+      "outputSha256": "16ca6b9dc3fa25b2607b2513cbd7b3daafecb19b943e7c08f6d9777c265484f3",
+      "equal": true,
+      "limit": "Controlled Yarn descriptor; no Yarn producer or native activation."
+    }
+  ],
+  "controls": [
+    {
+      "id": "curl-http-refusal",
+      "passed": true
+    },
+    {
+      "id": "bun-preserve-1.3.14-test-fail",
+      "inputSha256": "7d97ceccfaa0eb7d6e75eb97532a066ba86b29eb246686d08c78971a0d715c9d",
+      "passed": true
+    },
+    {
+      "id": "bun-preserve-1.3.14-test-log",
+      "inputSha256": "6651028dbac563088f2199967431b6add3f5d57276b9decea3e95a37e4b483bd",
+      "passed": true
+    },
+    {
+      "id": "bun-preserve-1.4.5-test-fail",
+      "inputSha256": "753dcd574a061fede4c04705cddae31ad9b58331bc246401d6fd1096347140bf",
+      "passed": true
+    },
+    {
+      "id": "bun-preserve-1.4.5-test-log",
+      "inputSha256": "f8f24eaa7ceaa65a547d8e20a27e2c8501b4dba65e31d670d146f7aea78c0d47",
+      "passed": true
+    },
+    {
+      "id": "vite-warning-refusal",
+      "passed": true
+    },
+    {
+      "id": "vitest-count-mismatch-refusal",
+      "passed": true
+    }
+  ],
+  "oracleMethod": "Independent source parsing strips ANSI only for reading facts; no expected response comes from the Lean output or stored Lean golden.",
+  "cases": [
+    {
+      "id": "native-curl-json-lexemes",
+      "inputBytes": 4779,
+      "outputBytes": 955,
+      "inputSha256": "d6f2150894b94dbb4464f9f360874a8bce9097cc50000a78c745bf5a4b3f688e",
+      "outputSha256": "e65c8944fde2bc50e44549dea00d78212a6c33c6c5c69ab4d39d6d19efccf25f",
+      "coreOnSameObservation": {
+        "status": "passthrough",
+        "outputSha256": "d6f2150894b94dbb4464f9f360874a8bce9097cc50000a78c745bf5a4b3f688e",
+        "sameBytes": false
+      }
+    },
+    {
+      "id": "native-bun-install",
+      "inputBytes": 228,
+      "outputBytes": 224,
+      "inputSha256": "cc56c4a9d74f5e508c1f9e130f15795cbe1eff373c57c32f41fbe521907aa067",
+      "outputSha256": "cb777c0ae1d223a49b6a86c28f2a38fdae897fffd92768297486a36b622c8498",
+      "coreOnSameObservation": {
+        "status": "passthrough",
+        "outputSha256": "cc56c4a9d74f5e508c1f9e130f15795cbe1eff373c57c32f41fbe521907aa067",
+        "sameBytes": false
+      }
+    },
+    {
+      "id": "native-bun-build",
+      "inputBytes": 148,
+      "outputBytes": 135,
+      "inputSha256": "efe2fba8ce04f027ea5e6babe41c1083ca1a2a5a85b5d6aa0dc5d4c2933f0b4f",
+      "outputSha256": "16ca6b9dc3fa25b2607b2513cbd7b3daafecb19b943e7c08f6d9777c265484f3",
+      "coreOnSameObservation": {
+        "status": "passthrough",
+        "outputSha256": "efe2fba8ce04f027ea5e6babe41c1083ca1a2a5a85b5d6aa0dc5d4c2933f0b4f",
+        "sameBytes": false
+      }
+    },
+    {
+      "id": "native-bun-test",
+      "inputBytes": 866,
+      "outputBytes": 826,
+      "inputSha256": "fd62f7b75594f7045914171517bcd24db5afa15037d9bddae551bae0d7388fc2",
+      "outputSha256": "bd41ad03deafced272a80ac91c47abc543948b7b16d8455bf1ba28b49c0a4bb5",
+      "coreOnSameObservation": {
+        "status": "passthrough",
+        "outputSha256": "fd62f7b75594f7045914171517bcd24db5afa15037d9bddae551bae0d7388fc2",
+        "sameBytes": false
+      }
+    },
+    {
+      "id": "native-tsgo-warm",
+      "inputBytes": 430,
+      "outputBytes": 384,
+      "inputSha256": "c3c3f7d168fd18cf7b6e5025f13d08bcecc3efb65fca517b226cfb5df2bc00ab",
+      "outputSha256": "dcb9c0e54ba9b0ee982705ca01b85cfe7765f982acfc21df7b7214492aa7b131",
+      "coreOnSameObservation": {
+        "status": "passthrough",
+        "outputSha256": "c3c3f7d168fd18cf7b6e5025f13d08bcecc3efb65fca517b226cfb5df2bc00ab",
+        "sameBytes": false
+      }
+    },
+    {
+      "id": "native-vite-build",
+      "inputBytes": 264,
+      "outputBytes": 260,
+      "inputSha256": "53f59797dd19afc42531589799ea75dbeb59e5d1d893570eb822e85bc8b9f5f7",
+      "outputSha256": "0cdd267ebfcb8e01d114a095d0d9c1b223d3c406d9761aad320f9a64eeb97cc4",
+      "coreOnSameObservation": {
+        "status": "passthrough",
+        "outputSha256": "53f59797dd19afc42531589799ea75dbeb59e5d1d893570eb822e85bc8b9f5f7",
+        "sameBytes": false
+      }
+    },
+    {
+      "id": "native-vitest-run",
+      "inputBytes": 473,
+      "outputBytes": 460,
+      "inputSha256": "6d91584cacdda5235ea6e5d3acb4f33566b1c0bf418d93ec8a02bc515c21f54a",
+      "outputSha256": "01e9506f4fdcb9ffbbf063c028f2aae21e7728b86ebdb0f44858802586229bc9",
+      "coreOnSameObservation": {
+        "status": "passthrough",
+        "outputSha256": "6d91584cacdda5235ea6e5d3acb4f33566b1c0bf418d93ec8a02bc515c21f54a",
+        "sameBytes": false
+      }
+    },
+    {
+      "id": "native-npm-run",
+      "inputBytes": 241,
+      "outputBytes": 228,
+      "inputSha256": "b484648d0d54323856f4f339a729af955553fd75dbc8920f2f9f8621a73c17c8",
+      "outputSha256": "e3bbd6ccf50193364c554e763190278b5a294feb8298e7f58b3532ba83d74077",
+      "coreOnSameObservation": {
+        "status": "passthrough",
+        "outputSha256": "b484648d0d54323856f4f339a729af955553fd75dbc8920f2f9f8621a73c17c8",
+        "sameBytes": false
+      }
+    },
+    {
+      "id": "native-pnpm-run",
+      "inputBytes": 200,
+      "outputBytes": 187,
+      "inputSha256": "bceacb397bf4f8b237d221f918f4daf228b841e73bf6335113542412b74a335c",
+      "outputSha256": "67933135909deb3ddf94df94c98ba1d25acd0aa3c93376795ffbba1b52bb6d84",
+      "coreOnSameObservation": {
+        "status": "passthrough",
+        "outputSha256": "bceacb397bf4f8b237d221f918f4daf228b841e73bf6335113542412b74a335c",
+        "sameBytes": false
+      }
+    },
+    {
+      "id": "native-yarn-run",
+      "inputBytes": 235,
+      "outputBytes": 222,
+      "inputSha256": "d982110dec2f9df858ce0e8fd2dfeb71c0f09cfab7c9c24394f0cafc6a731c15",
+      "outputSha256": "0438c0d0b82e9fb828620504da1ad0ff1f68b4f70ed9968a070aeb3fca0f0c91",
+      "coreOnSameObservation": {
+        "status": "passthrough",
+        "outputSha256": "d982110dec2f9df858ce0e8fd2dfeb71c0f09cfab7c9c24394f0cafc6a731c15",
+        "sameBytes": false
+      }
+    }
+  ]
+}

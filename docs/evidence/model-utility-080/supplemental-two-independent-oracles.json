@@ -1,0 +1,29 @@
+{
+  "native-bun-pipes-test": {
+    "passed": 10,
+    "failed": 0,
+    "assertions": 10,
+    "files": 1,
+    "elapsed": "103.00ms",
+    "firstCase": {
+      "name": "case 0",
+      "elapsed": "2.16ms"
+    },
+    "lastCase": {
+      "name": "case 9",
+      "elapsed": null
+    }
+  },
+  "native-eslint-foreground": {
+    "diagnostic": {
+      "file": "unicode.js",
+      "line": 2,
+      "column": 1,
+      "rule": "no-restricted-syntax",
+      "message": "Avoid trace() here.\nKeep café context intact — second line"
+    },
+    "errors": 0,
+    "warnings": 5,
+    "fixable_warnings": 1
+  }
+}

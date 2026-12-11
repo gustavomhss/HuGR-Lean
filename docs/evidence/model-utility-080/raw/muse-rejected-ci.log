@@ -1,0 +1,396 @@
+﻿2026-12-11T19:00:37.3294643Z Current runner version: '2.338.2'
+2026-12-11T19:00:37.3320140Z ##[group]Runner Image Provisioner
+2026-12-11T19:00:37.3321056Z Hosted Compute Agent
+2026-12-11T19:00:37.3322037Z Version: 20261111.635
+2026-12-11T19:00:37.3322691Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T19:00:37.3323427Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T19:00:37.3324244Z Worker ID: {df0f8cf8-eeb1-41b8-b407-5b782b752b08}
+2026-12-11T19:00:37.3324883Z Region: westus
+2026-12-11T19:00:37.3325418Z Cloud: Azure
+2026-12-11T19:00:37.3325924Z ##[endgroup]
+2026-12-11T19:00:37.3327705Z ##[group]Operating System
+2026-12-11T19:00:37.3328352Z Ubuntu
+2026-12-11T19:00:37.3328823Z 24.04.5
+2026-12-11T19:00:37.3329298Z LTS
+2026-12-11T19:00:37.3329795Z ##[endgroup]
+2026-12-11T19:00:37.3330298Z ##[group]Runner Image
+2026-12-11T19:00:37.3330902Z Image: ubuntu-24.04
+2026-12-11T19:00:37.3331428Z Version: 20261129.29.1
+2026-12-11T19:00:37.3332615Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-11T19:00:37.3334189Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-11T19:00:37.3335106Z ##[endgroup]
+2026-12-11T19:00:37.3336116Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T19:00:37.3338348Z Contents: read
+2026-12-11T19:00:37.3338883Z Metadata: read
+2026-12-11T19:00:37.3339422Z ##[endgroup]
+2026-12-11T19:00:37.3341555Z Secret source: Actions
+2026-12-11T19:00:37.3342562Z Cache mode: write
+2026-12-11T19:00:37.3343229Z Prepare workflow directory
+2026-12-11T19:00:37.3762417Z Prepare all required actions
+2026-12-11T19:00:37.3829903Z Getting action download info
+2026-12-11T19:00:37.8435811Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-11T19:00:37.9695375Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-11T19:00:38.0401034Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-11T19:00:38.2253275Z Complete job name: validate
+2026-12-11T19:00:38.3248914Z ##[group]Run actions/checkout@v4
+2026-12-11T19:00:38.3249783Z with:
+2026-12-11T19:00:38.3250284Z   ref: 5a548b268f56f78fe774ad9ec5ebc1c171037c2a
+2026-12-11T19:00:38.3250926Z   persist-credentials: false
+2026-12-11T19:00:38.3251517Z   repository: gustavomhss/HuGR-Lean
+2026-12-11T19:00:38.3255942Z   token: ***
+2026-12-11T19:00:38.3256384Z   ssh-strict: true
+2026-12-11T19:00:38.3256895Z   ssh-user: git
+2026-12-11T19:00:38.3257325Z   clean: true
+2026-12-11T19:00:38.3257853Z   sparse-checkout-cone-mode: true
+2026-12-11T19:00:38.3258396Z   fetch-depth: 1
+2026-12-11T19:00:38.3258844Z   fetch-tags: false
+2026-12-11T19:00:38.3259336Z   show-progress: true
+2026-12-11T19:00:38.3259800Z   lfs: false
+2026-12-11T19:00:38.3260234Z   submodules: false
+2026-12-11T19:00:38.3260686Z   set-safe-directory: true
+2026-12-11T19:00:38.3261290Z   allow-unsafe-pr-checkout: false
+2026-12-11T19:00:38.3262091Z ##[endgroup]
+2026-12-11T19:00:38.5831102Z Syncing repository: gustavomhss/HuGR-Lean
+2026-12-11T19:00:38.5834357Z ##[group]Getting Git version info
+2026-12-11T19:00:38.5835255Z Working directory is '/home/runner/work/HuGR-Lean/HuGR-Lean'
+2026-12-11T19:00:38.5836770Z [command]/usr/bin/git version
+2026-12-11T19:00:38.5899790Z git version 2.56.1
+2026-12-11T19:00:38.5925159Z ##[endgroup]
+2026-12-11T19:00:38.5943557Z Temporarily overriding HOME='/home/runner/work/_temp/905fe3f5-7688-421c-9ca6-e3c3bef77aff' before making global git config changes
+2026-12-11T19:00:38.5946993Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T19:00:38.5950011Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean
+2026-12-11T19:00:38.6000371Z Deleting the contents of '/home/runner/work/HuGR-Lean/HuGR-Lean'
+2026-12-11T19:00:38.6009843Z ##[group]Initializing the repository
+2026-12-11T19:00:38.6012071Z [command]/usr/bin/git init /home/runner/work/HuGR-Lean/HuGR-Lean
+2026-12-11T19:00:38.6124766Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T19:00:38.6128285Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T19:00:38.6130740Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T19:00:38.6132705Z hint: call:
+2026-12-11T19:00:38.6134060Z hint:
+2026-12-11T19:00:38.6135512Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T19:00:38.6137127Z hint:
+2026-12-11T19:00:38.6138603Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T19:00:38.6140931Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T19:00:38.6142873Z hint:
+2026-12-11T19:00:38.6146024Z hint: 	git branch -m <name>
+2026-12-11T19:00:38.6147411Z hint:
+2026-12-11T19:00:38.6149014Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T19:00:38.6151259Z Initialized empty Git repository in /home/runner/work/HuGR-Lean/HuGR-Lean/.git/
+2026-12-11T19:00:38.6156043Z [command]/usr/bin/git remote add origin https://github.com/gustavomhss/HuGR-Lean
+2026-12-11T19:00:38.6204633Z ##[endgroup]
+2026-12-11T19:00:38.6206420Z ##[group]Disabling automatic garbage collection
+2026-12-11T19:00:38.6207980Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T19:00:38.6251963Z ##[endgroup]
+2026-12-11T19:00:38.6252835Z ##[group]Setting up auth
+2026-12-11T19:00:38.6261232Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T19:00:38.6312550Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T19:00:38.6686034Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T19:00:38.6728148Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T19:00:38.6935281Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T19:00:38.6967143Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T19:00:38.7155620Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T19:00:38.7193876Z ##[endgroup]
+2026-12-11T19:00:38.7195394Z ##[group]Fetching the repository
+2026-12-11T19:00:38.7207732Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 5a548b268f56f78fe774ad9ec5ebc1c171037c2a
+2026-12-11T19:00:41.6332242Z From https://github.com/gustavomhss/HuGR-Lean
+2026-12-11T19:00:41.6335552Z  * branch            5a548b268f56f78fe774ad9ec5ebc1c171037c2a -> FETCH_HEAD
+2026-12-11T19:00:41.6339911Z ##[endgroup]
+2026-12-11T19:00:41.6341579Z ##[group]Determining the checkout info
+2026-12-11T19:00:41.6343679Z ##[endgroup]
+2026-12-11T19:00:41.6345056Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T19:00:41.6397085Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T19:00:41.6426662Z ##[group]Checking out the ref
+2026-12-11T19:00:41.6429492Z [command]/usr/bin/git checkout --progress --force 5a548b268f56f78fe774ad9ec5ebc1c171037c2a
+2026-12-11T19:00:42.0631809Z Note: switching to '5a548b268f56f78fe774ad9ec5ebc1c171037c2a'.
+2026-12-11T19:00:42.0632219Z 
+2026-12-11T19:00:42.0632455Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-11T19:00:42.0632957Z changes and commit them, and you can discard any commits you make in this
+2026-12-11T19:00:42.0633488Z state without impacting any branches by switching back to a branch.
+2026-12-11T19:00:42.0633845Z 
+2026-12-11T19:00:42.0634391Z If you want to create a new branch to retain commits you create, you may
+2026-12-11T19:00:42.0636594Z do so (now or later) by using -c with the switch command. Example:
+2026-12-11T19:00:42.0637265Z 
+2026-12-11T19:00:42.0637401Z   git switch -c <new-branch-name>
+2026-12-11T19:00:42.0637610Z 
+2026-12-11T19:00:42.0637746Z Or undo this operation with:
+2026-12-11T19:00:42.0637941Z 
+2026-12-11T19:00:42.0638057Z   git switch -
+2026-12-11T19:00:42.0638225Z 
+2026-12-11T19:00:42.0638462Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-11T19:00:42.0638803Z 
+2026-12-11T19:00:42.0639121Z HEAD is now at 5a548b2 test(lean): measure remaining published gaps with Muse Ember [lean080-utility-muse]
+2026-12-11T19:00:42.0663073Z ##[endgroup]
+2026-12-11T19:00:42.0706949Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T19:00:42.0730884Z 5a548b268f56f78fe774ad9ec5ebc1c171037c2a
+2026-12-11T19:00:42.0739151Z ##[group]Removing auth
+2026-12-11T19:00:42.0743306Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T19:00:42.0778124Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T19:00:42.0973619Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T19:00:42.0999298Z http.https://github.com/.extraheader
+2026-12-11T19:00:42.1006184Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T19:00:42.1036714Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T19:00:42.1228226Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T19:00:42.1260499Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T19:00:42.1455272Z ##[endgroup]
+2026-12-11T19:00:42.1701920Z ##[group]Run actions/setup-node@v4
+2026-12-11T19:00:42.1702253Z with:
+2026-12-11T19:00:42.1702512Z   node-version: 22.17.1
+2026-12-11T19:00:42.1702771Z   cache: npm
+2026-12-11T19:00:42.1703004Z   always-auth: false
+2026-12-11T19:00:42.1703252Z   check-latest: false
+2026-12-11T19:00:42.1705894Z   token: ***
+2026-12-11T19:00:42.1706134Z ##[endgroup]
+2026-12-11T19:00:42.3169140Z Attempting to download 22.17.1...
+2026-12-11T19:00:42.3314352Z (node:2413) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T19:00:42.3315376Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T19:00:43.0140264Z Acquiring 22.17.1 - x64 from https://github.com/actions/node-versions/releases/download/22.17.1-16309770702/node-22.17.1-linux-x64.tar.gz
+2026-12-11T19:00:43.4917462Z Extracting ...
+2026-12-11T19:00:43.5017237Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/088084e1-3219-462a-920a-fd7aa937892b -f /home/runner/work/_temp/be4fa835-5c76-41ae-a635-688cdd57fcdd
+2026-12-11T19:00:44.6336708Z Adding to the cache ...
+2026-12-11T19:00:45.9655856Z ##[group]Environment details
+2026-12-11T19:00:46.3286997Z node: v22.17.1
+2026-12-11T19:00:46.3287392Z npm: 10.9.2
+2026-12-11T19:00:46.3287692Z yarn: 1.22.22
+2026-12-11T19:00:46.3288320Z ##[endgroup]
+2026-12-11T19:00:46.3306502Z [command]/opt/hostedtoolcache/node/22.17.1/x64/bin/npm config get cache
+2026-12-11T19:00:46.4160854Z /home/runner/.npm
+2026-12-11T19:00:46.6599423Z Cache hit for: node-cache-Linux-x64-npm-ad8968d67a3f4d1fd52a36c45a79ddd2b267f3a8b02b99cc73c7fe3ee57455a0
+2026-12-11T19:00:46.6714390Z (node:2413) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T19:00:47.9326073Z Received 5961267 of 10155571 (58.7%), 5.7 MBs/sec
+2026-12-11T19:00:48.0923568Z Received 10155571 of 10155571 (100.0%), 8.4 MBs/sec
+2026-12-11T19:00:48.0924456Z Cache Size: ~10 MB (10155571 B)
+2026-12-11T19:00:48.0925952Z [command]/usr/bin/tar -xf /home/runner/work/_temp/ef8eacf5-2cb1-4104-a082-6340fa7185ab/cache.tzst -P -C /home/runner/work/HuGR-Lean/HuGR-Lean --use-compress-program unzstd
+2026-12-11T19:00:48.1090325Z Cache restored successfully
+2026-12-11T19:00:48.1099255Z Cache restored from key: node-cache-Linux-x64-npm-ad8968d67a3f4d1fd52a36c45a79ddd2b267f3a8b02b99cc73c7fe3ee57455a0
+2026-12-11T19:00:48.1246978Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+2026-12-11T19:00:48.1247549Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-11T19:00:48.1282933Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T19:00:48.1283292Z ##[endgroup]
+2026-12-11T19:00:48.7243106Z 
+2026-12-11T19:00:48.7252577Z added 6 packages in 544ms
+2026-12-11T19:00:48.7503356Z ##[group]Run python3 scripts/model-utility-080/test_runner.py
+2026-12-11T19:00:48.7503863Z [36;1mpython3 scripts/model-utility-080/test_runner.py[0m
+2026-12-11T19:00:48.7504782Z [36;1mpython3 scripts/model-utility-080/test_continuation.py[0m
+2026-12-11T19:00:48.7505395Z [36;1mpython3 scripts/model-utility-080/test_muse.py[0m
+2026-12-11T19:00:48.7505788Z [36;1mpython3 scripts/model-utility-080/test_reconcile_new.py[0m
+2026-12-11T19:00:48.7506127Z [36;1mnpm run structure[0m
+2026-12-11T19:00:48.7506365Z [36;1mnpm run typecheck[0m
+2026-12-11T19:00:48.7506821Z [36;1mnode --import tsx --test tests/architecture-ledger.test.ts tests/documentation-current.test.ts[0m
+2026-12-11T19:00:48.7532977Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T19:00:48.7533323Z ##[endgroup]
+2026-12-11T19:00:49.2802752Z .................
+2026-12-11T19:00:49.2803401Z ----------------------------------------------------------------------
+2026-12-11T19:00:49.2804101Z Ran 17 tests in 0.123s
+2026-12-11T19:00:49.2804321Z 
+2026-12-11T19:00:49.2804473Z OK
+2026-12-11T19:00:50.1054550Z ......
+2026-12-11T19:00:50.1055739Z ----------------------------------------------------------------------
+2026-12-11T19:00:50.1056836Z Ran 6 tests in 0.731s
+2026-12-11T19:00:50.1057223Z 
+2026-12-11T19:00:50.1057463Z OK
+2026-12-11T19:00:50.2814080Z .........
+2026-12-11T19:00:50.2814583Z ----------------------------------------------------------------------
+2026-12-11T19:00:50.2814980Z Ran 9 tests in 0.076s
+2026-12-11T19:00:50.2815131Z 
+2026-12-11T19:00:50.2815220Z OK
+2026-12-11T19:00:50.4528416Z ...........
+2026-12-11T19:00:50.4529068Z ----------------------------------------------------------------------
+2026-12-11T19:00:50.4529542Z Ran 11 tests in 0.098s
+2026-12-11T19:00:50.4529721Z 
+2026-12-11T19:00:50.4529822Z OK
+2026-12-11T19:00:50.5470484Z 
+2026-12-11T19:00:50.5471092Z > hugr-lean@0.8.0 structure
+2026-12-11T19:00:50.5471695Z > node scripts/check-structure.mjs
+2026-12-11T19:00:50.5472024Z 
+2026-12-11T19:00:53.1950431Z Warning: src/core/structured-json.ts: 478 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:00:53.1951717Z Warning: tests/combined.test.ts: 440 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:00:53.1953036Z Warning: tests/gh-actions-codex-proof.test.ts: 569 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:00:53.1954652Z Warning: tests/gh-actions-openhands-proof.test.ts: 706 logical LOC tolerated; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:00:53.1956016Z Warning: tests/gh-actions-openhands-runtime.test.ts: 407 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:00:53.1957455Z Warning: tests/gh-actions-openhands-trace.test.ts: 532 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:00:53.1959073Z Warning: tests/package-smoke.test.ts: 462 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:00:53.1960433Z Warning: tests/perf-core-equivalence.test.ts: 522 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:00:53.1962441Z Warning: tests/perf-reducers-equivalence.test.ts: 623 logical LOC tolerated; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:00:53.1964212Z Warning: tests/perf-snapshot-equivalence.test.ts: 429 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:00:53.1965845Z Warning: tests/perf-stream-equivalence.test.ts: 472 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:00:53.1967516Z Warning: tests/perf-stream-reference.ts: 472 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:00:53.1968980Z Warning: tests/raw.test.ts: 695 logical LOC tolerated; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:00:53.1970842Z Warning: tests/real-evidence.test.ts: 456 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:00:53.1972395Z Warning: tests/real-workloads.test.ts: 572 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:00:53.1973880Z Warning: tests/utility-cargo.test.ts: 589 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:00:53.2006074Z Warning: tests/utility-go.test.ts: 446 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:00:53.2007461Z Warning: scripts/real-world/host.mjs: 422 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:00:53.2008866Z Warning: scripts/utility-corpus.mjs: 578 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:00:53.2010223Z Structure OK: 570 code files, 5 modules. Documentation presence/nonempty checked; quality needs review.
+2026-12-11T19:00:53.3113607Z 
+2026-12-11T19:00:53.3114305Z > hugr-lean@0.8.0 typecheck
+2026-12-11T19:00:53.3114636Z > tsc --noEmit
+2026-12-11T19:00:53.3114774Z 
+2026-12-11T19:01:01.7395332Z TAP version 13
+2026-12-11T19:01:03.3919317Z # Subtest: canonical feature ledger exactly matches delivery registries, activation and corpus
+2026-12-11T19:01:03.3925475Z ok 1 - canonical feature ledger exactly matches delivery registries, activation and corpus
+2026-12-11T19:01:03.3926536Z   ---
+2026-12-11T19:01:03.3927238Z   duration_ms: 2.082997
+2026-12-11T19:01:03.3927777Z   type: 'test'
+2026-12-11T19:01:03.3928260Z   ...
+2026-12-11T19:01:03.3929043Z # Subtest: ledger rejects extra or malformed inventory rows
+2026-12-11T19:01:03.3932137Z ok 2 - ledger rejects extra or malformed inventory rows
+2026-12-11T19:01:03.3932707Z   ---
+2026-12-11T19:01:03.3945250Z   duration_ms: 4.045315
+2026-12-11T19:01:03.3945724Z   type: 'test'
+2026-12-11T19:01:03.3946085Z   ...
+2026-12-11T19:01:03.3946585Z # Subtest: feature ledger local link targets exist
+2026-12-11T19:01:03.3947273Z ok 3 - feature ledger local link targets exist
+2026-12-11T19:01:03.3947763Z   ---
+2026-12-11T19:01:03.3948244Z   duration_ms: 0.491363
+2026-12-11T19:01:03.3948630Z   type: 'test'
+2026-12-11T19:01:03.3948968Z   ...
+2026-12-11T19:01:03.3949721Z # Subtest: production source respects layer boundaries and has no runtime import cycles
+2026-12-11T19:01:03.3950858Z ok 4 - production source respects layer boundaries and has no runtime import cycles
+2026-12-11T19:01:03.3951533Z   ---
+2026-12-11T19:01:03.3951876Z   duration_ms: 432.862638
+2026-12-11T19:01:03.3952344Z   type: 'test'
+2026-12-11T19:01:03.3952689Z   ...
+2026-12-11T19:01:03.3953480Z # Subtest: type-only reverse edge and pure named IP/hash utilities do not create runtime cycles
+2026-12-11T19:01:03.3954872Z ok 5 - type-only reverse edge and pure named IP/hash utilities do not create runtime cycles
+2026-12-11T19:01:03.3955578Z   ---
+2026-12-11T19:01:03.3955887Z   duration_ms: 2.389024
+2026-12-11T19:01:03.3956214Z   type: 'test'
+2026-12-11T19:01:03.3956447Z   ...
+2026-12-11T19:01:03.3957082Z # Subtest: architecture guard catches cycles, hidden imports and boundary mutations
+2026-12-11T19:01:03.3958089Z ok 6 - architecture guard catches cycles, hidden imports and boundary mutations
+2026-12-11T19:01:03.3958464Z   ---
+2026-12-11T19:01:03.3958652Z   duration_ms: 12.828687
+2026-12-11T19:01:03.3958880Z   type: 'test'
+2026-12-11T19:01:03.3959066Z   ...
+2026-12-11T19:01:03.4145517Z # Subtest: current documentation links and headings remain valid in the normal root suite
+2026-12-11T19:01:03.4146718Z ok 7 - current documentation links and headings remain valid in the normal root suite
+2026-12-11T19:01:03.4147397Z   ---
+2026-12-11T19:01:03.4147734Z   duration_ms: 89.149887
+2026-12-11T19:01:03.4148109Z   type: 'test'
+2026-12-11T19:01:03.4148304Z   ...
+2026-12-11T19:01:03.4148857Z # Subtest: document guard checks local paths, directories, current-branch URLs and duplicate headings
+2026-12-11T19:01:03.4150121Z ok 8 - document guard checks local paths, directories, current-branch URLs and duplicate headings
+2026-12-11T19:01:03.4151260Z   ---
+2026-12-11T19:01:03.4151464Z   duration_ms: 3.356306
+2026-12-11T19:01:03.4151702Z   type: 'test'
+2026-12-11T19:01:03.4151928Z   ...
+2026-12-11T19:01:03.4152391Z # Subtest: document guard rejects broken or untracked targets, anchors and missing current documents
+2026-12-11T19:01:03.4153320Z ok 9 - document guard rejects broken or untracked targets, anchors and missing current documents
+2026-12-11T19:01:03.4154310Z   ---
+2026-12-11T19:01:03.4154617Z   duration_ms: 1.787786
+2026-12-11T19:01:03.4154980Z   type: 'test'
+2026-12-11T19:01:03.4155276Z   ...
+2026-12-11T19:01:03.4156131Z # Subtest: native process contract is discoverable from the public, contributor and operational entrypoints
+2026-12-11T19:01:03.4157364Z ok 10 - native process contract is discoverable from the public, contributor and operational entrypoints
+2026-12-11T19:01:03.4158040Z   ---
+2026-12-11T19:01:03.4158347Z   duration_ms: 0.701549
+2026-12-11T19:01:03.4158685Z   type: 'test'
+2026-12-11T19:01:03.4158994Z   ...
+2026-12-11T19:01:03.4159516Z # Subtest: document guard rejects unclosed fenced examples
+2026-12-11T19:01:03.4160187Z ok 11 - document guard rejects unclosed fenced examples
+2026-12-11T19:01:03.4160646Z   ---
+2026-12-11T19:01:03.4160933Z   duration_ms: 0.92345
+2026-12-11T19:01:03.4161249Z   type: 'test'
+2026-12-11T19:01:03.4161717Z   ...
+2026-12-11T19:01:03.4162475Z # Subtest: agent usage skill is discoverable and separates the execution and recovery routes
+2026-12-11T19:01:03.4163470Z ok 12 - agent usage skill is discoverable and separates the execution and recovery routes
+2026-12-11T19:01:03.4164327Z   ---
+2026-12-11T19:01:03.4164626Z   duration_ms: 0.585146
+2026-12-11T19:01:03.4164973Z   type: 'test'
+2026-12-11T19:01:03.4165242Z   ...
+2026-12-11T19:01:03.4165937Z # Subtest: public benchmark table uses original units, evidence counts and consistent arithmetic
+2026-12-11T19:01:03.4166883Z ok 13 - public benchmark table uses original units, evidence counts and consistent arithmetic
+2026-12-11T19:01:03.4167579Z   ---
+2026-12-11T19:01:03.4167916Z   duration_ms: 7.966441
+2026-12-11T19:01:03.4168311Z   type: 'test'
+2026-12-11T19:01:03.4168642Z   ...
+2026-12-11T19:01:03.4169552Z # Subtest: delivery documentation distinguishes installed registry version from qualified source and archived evidence
+2026-12-11T19:01:03.4170388Z ok 14 - delivery documentation distinguishes installed registry version from qualified source and archived evidence
+2026-12-11T19:01:03.4171093Z   ---
+2026-12-11T19:01:03.4171282Z   duration_ms: 0.511132
+2026-12-11T19:01:03.4171496Z   type: 'test'
+2026-12-11T19:01:03.4171694Z   ...
+2026-12-11T19:01:03.4171866Z 1..14
+2026-12-11T19:01:03.4172043Z # tests 14
+2026-12-11T19:01:03.4172239Z # suites 0
+2026-12-11T19:01:03.4172422Z # pass 14
+2026-12-11T19:01:03.4172599Z # fail 0
+2026-12-11T19:01:03.4172792Z # cancelled 0
+2026-12-11T19:01:03.4172979Z # skipped 0
+2026-12-11T19:01:03.4173154Z # todo 0
+2026-12-11T19:01:03.4173360Z # duration_ms 1691.178933
+2026-12-11T19:01:03.4242133Z ##[group]Run mkdir -p "$RUNNER_TEMP/lean080-package" "$RUNNER_TEMP/lean080-evidence"
+2026-12-11T19:01:03.4242851Z [36;1mmkdir -p "$RUNNER_TEMP/lean080-package" "$RUNNER_TEMP/lean080-evidence"[0m
+2026-12-11T19:01:03.4243593Z [36;1mnpm pack hugr-lean@0.8.0 --ignore-scripts --json --pack-destination "$RUNNER_TEMP/lean080-package" > "$RUNNER_TEMP/lean080-evidence/npm-pack.json"[0m
+2026-12-11T19:01:03.4244765Z [36;1mpython3 - "$RUNNER_TEMP/lean080-package/hugr-lean-0.8.0.tgz" "$RUNNER_TEMP/lean080-evidence/package.json" <<'PY'[0m
+2026-12-11T19:01:03.4245300Z [36;1mimport hashlib,json,pathlib,sys,os[0m
+2026-12-11T19:01:03.4245621Z [36;1mraw=pathlib.Path(sys.argv[1]).read_bytes()[0m
+2026-12-11T19:01:03.4245943Z [36;1mdigest=hashlib.sha256(raw).hexdigest()[0m
+2026-12-11T19:01:03.4246381Z [36;1massert digest=='e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687'[0m
+2026-12-11T19:01:03.4247550Z [36;1mpathlib.Path(sys.argv[2]).write_text(json.dumps({'source':'624da70d48e601b9e602790db987ecf7e57284d3','packageSha256':digest,'bytes':len(raw),'run':os.environ['GITHUB_RUN_ID'],'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'validationCommit':os.environ['GITHUB_SHA']},indent=2)+'\n')[0m
+2026-12-11T19:01:03.4248516Z [36;1mPY[0m
+2026-12-11T19:01:03.4249114Z [36;1mnpm install --prefix "$RUNNER_TEMP/lean080-package" "$RUNNER_TEMP/lean080-package/hugr-lean-0.8.0.tgz" --ignore-scripts --no-audit --no-fund --package-lock=false[0m
+2026-12-11T19:01:03.4275045Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T19:01:03.4275391Z ##[endgroup]
+2026-12-11T19:01:04.4344611Z 
+2026-12-11T19:01:04.4345391Z added 1 package in 533ms
+2026-12-11T19:01:04.4436354Z ##[group]Run node scripts/model-utility-080/setup-recovery.mjs docs/evidence/model-utility-080 docs/evidence/model-utility-080
+2026-12-11T19:01:04.4437235Z [36;1mnode scripts/model-utility-080/setup-recovery.mjs docs/evidence/model-utility-080 docs/evidence/model-utility-080[0m
+2026-12-11T19:01:04.4438286Z [36;1mnode scripts/model-utility-080/verify-cases.mjs docs/evidence/model-utility-080/cases.json "$RUNNER_TEMP/lean080-package/node_modules/hugr-lean" "$RUNNER_TEMP/lean080-evidence/installed-replay.json"[0m
+2026-12-11T19:01:04.4439704Z [36;1mnode scripts/model-utility-080/replay-supplemental.mjs docs/evidence/model-utility-080/supplemental-cases.json "$RUNNER_TEMP/lean080-package/node_modules/hugr-lean" > "$RUNNER_TEMP/lean080-evidence/supplemental-replay.json"[0m
+2026-12-11T19:01:04.4466182Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T19:01:04.4466546Z ##[endgroup]
+2026-12-11T19:01:04.4835449Z {"records":6,"source":"retained exact RawStore format v2","status":"ready"}
+2026-12-11T19:01:05.1809030Z {"cases":62,"distributionFilesMatched":266,"status":"PASS"}
+2026-12-11T19:01:05.2326528Z ##[group]Run python3 scripts/model-utility-080/run-muse.py \
+2026-12-11T19:01:05.2326968Z [36;1mpython3 scripts/model-utility-080/run-muse.py \[0m
+2026-12-11T19:01:05.2327388Z [36;1m  --cases docs/evidence/model-utility-080/muse-cases.json \[0m
+2026-12-11T19:01:05.2327811Z [36;1m  --plan docs/evidence/model-utility-080/muse-plan.json \[0m
+2026-12-11T19:01:05.2328275Z [36;1m  --package "$RUNNER_TEMP/lean080-package/node_modules/hugr-lean" \[0m
+2026-12-11T19:01:05.2328701Z [36;1m  --output "$RUNNER_TEMP/lean080-evidence/execution"[0m
+2026-12-11T19:01:05.2353342Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T19:01:05.2353679Z env:
+2026-12-11T19:01:05.2354546Z   OPENROUTER_API_KEY: ***
+2026-12-11T19:01:05.2354803Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T19:01:05.2355056Z ##[endgroup]
+2026-12-11T19:01:05.4997399Z {"status": "blocked", "casesSha256": "2ae6f40982a87c58993ed999551569885afd0cc76c7a3581a37a0ad1c444ca76", "model": "meta/muse-ember-1.1:free", "harness": "frozen-observation-080-v1", "nativeActivationClaim": false, "clientHTTPRetries": 0, "source": "5a548b268f56f78fe774ad9ec5ebc1c171037c2a", "run": "48853519332", "attempt": "1", "caseBlocks": [], "skippedTasks": [], "cohort": "muse-after-user-switch", "reason": "provider_blocked_or_request_incomplete", "unexecutedTasks": [{"case": "structured-json", "arm": "lean", "repetition": 1}, {"case": "structured-table", "arm": "lean", "repetition": 1}, {"case": "structured-table", "arm": "native", "repetition": 1}, {"case": "structured-progress", "arm": "native", "repetition": 1}, {"case": "structured-progress", "arm": "lean", "repetition": 1}, {"case": "structured-processes", "arm": "lean", "repetition": 1}, {"case": "structured-processes", "arm": "native", "repetition": 1}, {"case": "structured-files", "arm": "native", "repetition": 1}, {"case": "structured-files", "arm": "lean", "repetition": 1}, {"case": "structured-windows", "arm": "lean", "repetition": 1}, {"case": "structured-windows", "arm": "native", "repetition": 1}, {"case": "structured-accessibility", "arm": "native", "repetition": 1}, {"case": "structured-accessibility", "arm": "lean", "repetition": 1}, {"case": "structured-accessibility-properties", "arm": "lean", "repetition": 1}, {"case": "structured-accessibility-properties", "arm": "native", "repetition": 1}, {"case": "structured-accessibility-scope", "arm": "native", "repetition": 1}, {"case": "structured-accessibility-scope", "arm": "lean", "repetition": 1}, {"case": "auto-cli-ps", "arm": "lean", "repetition": 1}, {"case": "auto-cli-ps", "arm": "native", "repetition": 1}, {"case": "auto-cli-ls", "arm": "native", "repetition": 1}, {"case": "auto-cli-ls", "arm": "lean", "repetition": 1}, {"case": "auto-cli-ffmpeg", "arm": "lean", "repetition": 1}, {"case": "auto-cli-ffmpeg", "arm": "native", "repetition": 1}, {"case": "auto-files-glob", "arm": "native", "repetition": 1}, {"case": "auto-files-glob", "arm": "lean", "repetition": 1}, {"case": "auto-files-directory", "arm": "lean", "repetition": 1}, {"case": "auto-files-directory", "arm": "native", "repetition": 1}, {"case": "auto-files-grep", "arm": "native", "repetition": 1}, {"case": "auto-files-grep", "arm": "lean", "repetition": 1}, {"case": "auto-snapshot-playwright-before", "arm": "lean", "repetition": 1}, {"case": "auto-snapshot-playwright-before", "arm": "native", "repetition": 1}, {"case": "auto-snapshot-devtools-before", "arm": "native", "repetition": 1}, {"case": "auto-snapshot-devtools-before", "arm": "lean", "repetition": 1}, {"case": "auto-snapshot-playwright-modal", "arm": "lean", "repetition": 1}, {"case": "auto-snapshot-playwright-modal", "arm": "native", "repetition": 1}, {"case": "auto-snapshot-devtools-modal", "arm": "native", "repetition": 1}, {"case": "auto-snapshot-devtools-modal", "arm": "lean", "repetition": 1}, {"case": "auto-cdp-modal", "arm": "lean", "repetition": 1}, {"case": "auto-cdp-modal", "arm": "native", "repetition": 1}, {"case": "auto-json-playwright-dom", "arm": "native", "repetition": 1}, {"case": "auto-json-playwright-dom", "arm": "lean", "repetition": 1}, {"case": "auto-json-mcp-json", "arm": "lean", "repetition": 1}, {"case": "auto-json-mcp-json", "arm": "native", "repetition": 1}, {"case": "auto-json-mcp-ndjson", "arm": "native", "repetition": 1}, {"case": "auto-json-mcp-ndjson", "arm": "lean", "repetition": 1}, {"case": "profile-cargo-test", "arm": "lean", "repetition": 1}, {"case": "profile-cargo-test", "arm": "native", "repetition": 1}, {"case": "profile-cargo-build", "arm": "native", "repetition": 1}, {"case": "profile-cargo-build", "arm": "lean", "repetition": 1}, {"case": "profile-cargo-check", "arm": "lean", "repetition": 1}, {"case": "profile-cargo-check", "arm": "native", "repetition": 1}, {"case": "profile-pytest", "arm": "native", "repetition": 1}, {"case": "profile-pytest", "arm": "lean", "repetition": 1}, {"case": "profile-go-test-verbose", "arm": "lean", "repetition": 1}, {"case": "profile-go-test-verbose", "arm": "native", "repetition": 1}, {"case": "profile-git-status", "arm": "native", "repetition": 1}, {"case": "profile-git-status", "arm": "lean", "repetition": 1}, {"case": "profile-rg", "arm": "lean", "repetition": 1}, {"case": "profile-rg", "arm": "native", "repetition": 1}, {"case": "profile-node-test", "arm": "native", "repetition": 1}, {"case": "profile-node-test", "arm": "lean", "repetition": 1}, {"case": "profile-biome", "arm": "lean", "repetition": 1}, {"case": "profile-biome", "arm": "native", "repetition": 1}, {"case": "profile-cargo-clippy", "arm": "native", "repetition": 1}, {"case": "profile-cargo-clippy", "arm": "lean", "repetition": 1}, {"case": "profile-docker-ps", "arm": "lean", "repetition": 1}, {"case": "profile-docker-ps", "arm": "native", "repetition": 1}, {"case": "profile-eslint", "arm": "native", "repetition": 1}, {"case": "profile-eslint", "arm": "lean", "repetition": 1}, {"case": "profile-go-mod", "arm": "lean", "repetition": 1}, {"case": "profile-go-mod", "arm": "native", "repetition": 1}, {"case": "profile-go-test-json", "arm": "native", "repetition": 1}, {"case": "profile-go-test-json", "arm": "lean", "repetition": 1}, {"case": "profile-pnpm-install", "arm": "lean", "repetition": 1}, {"case": "profile-pnpm-install", "arm": "native", "repetition": 1}, {"case": "profile-pylint", "arm": "native", "repetition": 1}, {"case": "profile-pylint", "arm": "lean", "repetition": 1}, {"case": "profile-pyright", "arm": "lean", "repetition": 1}, {"case": "profile-pyright", "arm": "native", "repetition": 1}, {"case": "profile-ruff", "arm": "native", "repetition": 1}, {"case": "profile-ruff", "arm": "lean", "repetition": 1}, {"case": "profile-tsc", "arm": "lean", "repetition": 1}, {"case": "profile-tsc", "arm": "native", "repetition": 1}, {"case": "profile-turbo", "arm": "native", "repetition": 1}, {"case": "profile-turbo", "arm": "lean", "repetition": 1}, {"case": "profile-docker-ps-running", "arm": "lean", "repetition": 1}, {"case": "profile-docker-ps-running", "arm": "native", "repetition": 1}, {"case": "profile-turbo-direct", "arm": "native", "repetition": 1}, {"case": "profile-turbo-direct", "arm": "lean", "repetition": 1}, {"case": "gh-log-named", "arm": "lean", "repetition": 1}, {"case": "gh-log-named", "arm": "native", "repetition": 1}, {"case": "gh-log-unknown", "arm": "native", "repetition": 1}, {"case": "gh-log-unknown", "arm": "lean", "repetition": 1}, {"case": "gh-log-failed-unknown", "arm": "lean", "repetition": 1}, {"case": "gh-log-failed-unknown", "arm": "native", "repetition": 1}, {"case": "summarize-shell-recall", "arm": "native", "repetition": 1}, {"case": "summarize-shell-recall", "arm": "lean", "repetition": 1}, {"case": "summarize-read-recall", "arm": "lean", "repetition": 1}, {"case": "summarize-read-recall", "arm": "native", "repetition": 1}, {"case": "summarize-webfetch-recall", "arm": "native", "repetition": 1}, {"case": "summarize-webfetch-recall", "arm": "lean", "repetition": 1}, {"case": "native-bun-install", "arm": "lean", "repetition": 1}, {"case": "native-bun-install", "arm": "native", "repetition": 1}, {"case": "native-bun-build", "arm": "native", "repetition": 1}, {"case": "native-bun-build", "arm": "lean", "repetition": 1}, {"case": "native-bun-test", "arm": "lean", "repetition": 1}, {"case": "native-bun-test", "arm": "native", "repetition": 1}, {"case": "native-tsgo-warm", "arm": "native", "repetition": 1}, {"case": "native-tsgo-warm", "arm": "lean", "repetition": 1}, {"case": "native-vite-build", "arm": "lean", "repetition": 1}, {"case": "native-vite-build", "arm": "native", "repetition": 1}, {"case": "native-vitest-run", "arm": "native", "repetition": 1}, {"case": "native-vitest-run", "arm": "lean", "repetition": 1}, {"case": "native-npm-run", "arm": "lean", "repetition": 1}, {"case": "native-npm-run", "arm": "native", "repetition": 1}, {"case": "native-pnpm-run", "arm": "native", "repetition": 1}, {"case": "native-pnpm-run", "arm": "lean", "repetition": 1}, {"case": "native-yarn-run", "arm": "lean", "repetition": 1}, {"case": "native-yarn-run", "arm": "native", "repetition": 1}, {"case": "native-bun-pipes-test", "arm": "native", "repetition": 1}, {"case": "native-bun-pipes-test", "arm": "lean", "repetition": 1}, {"case": "native-eslint-foreground", "arm": "lean", "repetition": 1}, {"case": "native-eslint-foreground", "arm": "native", "repetition": 1}, {"case": "structured-accessibility-properties", "arm": "native", "repetition": 2}, {"case": "structured-accessibility-properties", "arm": "lean", "repetition": 2}, {"case": "structured-accessibility-scope", "arm": "lean", "repetition": 2}, {"case": "structured-accessibility-scope", "arm": "native", "repetition": 2}, {"case": "auto-cli-ps", "arm": "native", "repetition": 2}, {"case": "auto-cli-ps", "arm": "lean", "repetition": 2}, {"case": "auto-cli-ls", "arm": "lean", "repetition": 2}, {"case": "auto-cli-ls", "arm": "native", "repetition": 2}, {"case": "auto-cli-ffmpeg", "arm": "native", "repetition": 2}, {"case": "auto-cli-ffmpeg", "arm": "lean", "repetition": 2}, {"case": "auto-files-glob", "arm": "lean", "repetition": 2}, {"case": "auto-files-glob", "arm": "native", "repetition": 2}, {"case": "auto-files-directory", "arm": "native", "repetition": 2}, {"case": "auto-files-directory", "arm": "lean", "repetition": 2}, {"case": "auto-files-grep", "arm": "lean", "repetition": 2}, {"case": "auto-files-grep", "arm": "native", "repetition": 2}, {"case": "auto-snapshot-playwright-before", "arm": "native", "repetition": 2}, {"case": "auto-snapshot-playwright-before", "arm": "lean", "repetition": 2}, {"case": "auto-snapshot-devtools-before", "arm": "lean", "repetition": 2}, {"case": "auto-snapshot-devtools-before", "arm": "native", "repetition": 2}, {"case": "auto-snapshot-playwright-modal", "arm": "native", "repetition": 2}, {"case": "auto-snapshot-playwright-modal", "arm": "lean", "repetition": 2}, {"case": "auto-snapshot-devtools-modal", "arm": "lean", "repetition": 2}, {"case": "auto-snapshot-devtools-modal", "arm": "native", "repetition": 2}, {"case": "auto-cdp-modal", "arm": "native", "repetition": 2}, {"case": "auto-cdp-modal", "arm": "lean", "repetition": 2}, {"case": "auto-json-playwright-dom", "arm": "lean", "repetition": 2}, {"case": "auto-json-playwright-dom", "arm": "native", "repetition": 2}, {"case": "auto-json-mcp-json", "arm": "native", "repetition": 2}, {"case": "auto-json-mcp-json", "arm": "lean", "repetition": 2}, {"case": "auto-json-mcp-ndjson", "arm": "lean", "repetition": 2}, {"case": "auto-json-mcp-ndjson", "arm": "native", "repetition": 2}, {"case": "profile-cargo-test", "arm": "native", "repetition": 2}, {"case": "profile-cargo-test", "arm": "lean", "repetition": 2}, {"case": "profile-cargo-build", "arm": "lean", "repetition": 2}, {"case": "profile-cargo-build", "arm": "native", "repetition": 2}, {"case": "profile-cargo-check", "arm": "native", "repetition": 2}, {"case": "profile-cargo-check", "arm": "lean", "repetition": 2}, {"case": "profile-pytest", "arm": "lean", "repetition": 2}, {"case": "profile-pytest", "arm": "native", "repetition": 2}, {"case": "profile-go-test-verbose", "arm": "native", "repetition": 2}, {"case": "profile-go-test-verbose", "arm": "lean", "repetition": 2}, {"case": "profile-git-status", "arm": "lean", "repetition": 2}, {"case": "profile-git-status", "arm": "native", "repetition": 2}, {"case": "profile-rg", "arm": "native", "repetition": 2}, {"case": "profile-rg", "arm": "lean", "repetition": 2}, {"case": "profile-node-test", "arm": "lean", "repetition": 2}, {"case": "profile-node-test", "arm": "native", "repetition": 2}, {"case": "profile-biome", "arm": "native", "repetition": 2}, {"case": "profile-biome", "arm": "lean", "repetition": 2}, {"case": "profile-cargo-clippy", "arm": "lean", "repetition": 2}, {"case": "profile-cargo-clippy", "arm": "native", "repetition": 2}, {"case": "profile-docker-ps", "arm": "native", "repetition": 2}, {"case": "profile-docker-ps", "arm": "lean", "repetition": 2}, {"case": "profile-eslint", "arm": "lean", "repetition": 2}, {"case": "profile-eslint", "arm": "native", "repetition": 2}, {"case": "profile-go-mod", "arm": "native", "repetition": 2}, {"case": "profile-go-mod", "arm": "lean", "repetition": 2}, {"case": "profile-go-test-json", "arm": "lean", "repetition": 2}, {"case": "profile-go-test-json", "arm": "native", "repetition": 2}, {"case": "profile-pnpm-install", "arm": "native", "repetition": 2}, {"case": "profile-pnpm-install", "arm": "lean", "repetition": 2}, {"case": "profile-pylint", "arm": "lean", "repetition": 2}, {"case": "profile-pylint", "arm": "native", "repetition": 2}, {"case": "profile-pyright", "arm": "native", "repetition": 2}, {"case": "profile-pyright", "arm": "lean", "repetition": 2}, {"case": "profile-ruff", "arm": "lean", "repetition": 2}, {"case": "profile-ruff", "arm": "native", "repetition": 2}, {"case": "profile-tsc", "arm": "native", "repetition": 2}, {"case": "profile-tsc", "arm": "lean", "repetition": 2}, {"case": "profile-turbo", "arm": "lean", "repetition": 2}, {"case": "profile-turbo", "arm": "native", "repetition": 2}, {"case": "profile-docker-ps-running", "arm": "native", "repetition": 2}, {"case": "profile-docker-ps-running", "arm": "lean", "repetition": 2}, {"case": "profile-turbo-direct", "arm": "lean", "repetition": 2}, {"case": "profile-turbo-direct", "arm": "native", "repetition": 2}, {"case": "gh-log-named", "arm": "native", "repetition": 2}, {"case": "gh-log-named", "arm": "lean", "repetition": 2}, {"case": "gh-log-unknown", "arm": "lean", "repetition": 2}, {"case": "gh-log-unknown", "arm": "native", "repetition": 2}, {"case": "gh-log-failed-unknown", "arm": "native", "repetition": 2}, {"case": "gh-log-failed-unknown", "arm": "lean", "repetition": 2}, {"case": "summarize-shell-recall", "arm": "lean", "repetition": 2}, {"case": "summarize-shell-recall", "arm": "native", "repetition": 2}, {"case": "summarize-read-recall", "arm": "native", "repetition": 2}, {"case": "summarize-read-recall", "arm": "lean", "repetition": 2}, {"case": "summarize-webfetch-recall", "arm": "lean", "repetition": 2}, {"case": "summarize-webfetch-recall", "arm": "native", "repetition": 2}, {"case": "native-bun-install", "arm": "native", "repetition": 2}, {"case": "native-bun-install", "arm": "lean", "repetition": 2}, {"case": "native-bun-build", "arm": "lean", "repetition": 2}, {"case": "native-bun-build", "arm": "native", "repetition": 2}, {"case": "native-bun-test", "arm": "native", "repetition": 2}, {"case": "native-bun-test", "arm": "lean", "repetition": 2}, {"case": "native-tsgo-warm", "arm": "lean", "repetition": 2}, {"case": "native-tsgo-warm", "arm": "native", "repetition": 2}, {"case": "native-vite-build", "arm": "native", "repetition": 2}, {"case": "native-vite-build", "arm": "lean", "repetition": 2}, {"case": "native-vitest-run", "arm": "lean", "repetition": 2}, {"case": "native-vitest-run", "arm": "native", "repetition": 2}, {"case": "native-npm-run", "arm": "native", "repetition": 2}, {"case": "native-npm-run", "arm": "lean", "repetition": 2}, {"case": "native-pnpm-run", "arm": "lean", "repetition": 2}, {"case": "native-pnpm-run", "arm": "native", "repetition": 2}, {"case": "native-yarn-run", "arm": "native", "repetition": 2}, {"case": "native-yarn-run", "arm": "lean", "repetition": 2}, {"case": "native-bun-pipes-test", "arm": "lean", "repetition": 2}, {"case": "native-bun-pipes-test", "arm": "native", "repetition": 2}, {"case": "native-eslint-foreground", "arm": "native", "repetition": 2}, {"case": "native-eslint-foreground", "arm": "lean", "repetition": 2}, {"case": "structured-json", "arm": "lean", "repetition": 2}, {"case": "structured-json", "arm": "native", "repetition": 2}, {"case": "structured-table", "arm": "native", "repetition": 2}, {"case": "structured-table", "arm": "lean", "repetition": 2}, {"case": "structured-progress", "arm": "lean", "repetition": 2}, {"case": "structured-progress", "arm": "native", "repetition": 2}, {"case": "structured-processes", "arm": "native", "repetition": 2}, {"case": "structured-processes", "arm": "lean", "repetition": 2}, {"case": "structured-files", "arm": "lean", "repetition": 2}, {"case": "structured-files", "arm": "native", "repetition": 2}, {"case": "structured-windows", "arm": "native", "repetition": 2}, {"case": "structured-windows", "arm": "lean", "repetition": 2}, {"case": "structured-accessibility", "arm": "lean", "repetition": 2}, {"case": "structured-accessibility", "arm": "native", "repetition": 2}, {"case": "auto-files-grep", "arm": "native", "repetition": 3}, {"case": "auto-files-grep", "arm": "lean", "repetition": 3}, {"case": "auto-snapshot-playwright-before", "arm": "lean", "repetition": 3}, {"case": "auto-snapshot-playwright-before", "arm": "native", "repetition": 3}, {"case": "auto-snapshot-devtools-before", "arm": "native", "repetition": 3}, {"case": "auto-snapshot-devtools-before", "arm": "lean", "repetition": 3}, {"case": "auto-snapshot-playwright-modal", "arm": "lean", "repetition": 3}, {"case": "auto-snapshot-playwright-modal", "arm": "native", "repetition": 3}, {"case": "auto-snapshot-devtools-modal", "arm": "native", "repetition": 3}, {"case": "auto-snapshot-devtools-modal", "arm": "lean", "repetition": 3}, {"case": "auto-cdp-modal", "arm": "lean", "repetition": 3}, {"case": "auto-cdp-modal", "arm": "native", "repetition": 3}, {"case": "auto-json-playwright-dom", "arm": "native", "repetition": 3}, {"case": "auto-json-playwright-dom", "arm": "lean", "repetition": 3}, {"case": "auto-json-mcp-json", "arm": "lean", "repetition": 3}, {"case": "auto-json-mcp-json", "arm": "native", "repetition": 3}, {"case": "auto-json-mcp-ndjson", "arm": "native", "repetition": 3}, {"case": "auto-json-mcp-ndjson", "arm": "lean", "repetition": 3}, {"case": "profile-cargo-test", "arm": "lean", "repetition": 3}, {"case": "profile-cargo-test", "arm": "native", "repetition": 3}, {"case": "profile-cargo-build", "arm": "native", "repetition": 3}, {"case": "profile-cargo-build", "arm": "lean", "repetition": 3}, {"case": "profile-cargo-check", "arm": "lean", "repetition": 3}, {"case": "profile-cargo-check", "arm": "native", "repetition": 3}, {"case": "profile-pytest", "arm": "native", "repetition": 3}, {"case": "profile-pytest", "arm": "lean", "repetition": 3}, {"case": "profile-go-test-verbose", "arm": "lean", "repetition": 3}, {"case": "profile-go-test-verbose", "arm": "native", "repetition": 3}, {"case": "profile-git-status", "arm": "native", "repetition": 3}, {"case": "profile-git-status", "arm": "lean", "repetition": 3}, {"case": "profile-rg", "arm": "lean", "repetition": 3}, {"case": "profile-rg", "arm": "native", "repetition": 3}, {"case": "profile-node-test", "arm": "native", "repetition": 3}, {"case": "profile-node-test", "arm": "lean", "repetition": 3}, {"case": "profile-biome", "arm": "lean", "repetition": 3}, {"case": "profile-biome", "arm": "native", "repetition": 3}, {"case": "profile-cargo-clippy", "arm": "native", "repetition": 3}, {"case": "profile-cargo-clippy", "arm": "lean", "repetition": 3}, {"case": "profile-docker-ps", "arm": "lean", "repetition": 3}, {"case": "profile-docker-ps", "arm": "native", "repetition": 3}, {"case": "profile-eslint", "arm": "native", "repetition": 3}, {"case": "profile-eslint", "arm": "lean", "repetition": 3}, {"case": "profile-go-mod", "arm": "lean", "repetition": 3}, {"case": "profile-go-mod", "arm": "native", "repetition": 3}, {"case": "profile-go-test-json", "arm": "native", "repetition": 3}, {"case": "profile-go-test-json", "arm": "lean", "repetition": 3}, {"case": "profile-pnpm-install", "arm": "lean", "repetition": 3}, {"case": "profile-pnpm-install", "arm": "native", "repetition": 3}, {"case": "profile-pylint", "arm": "native", "repetition": 3}, {"case": "profile-pylint", "arm": "lean", "repetition": 3}, {"case": "profile-pyright", "arm": "lean", "repetition": 3}, {"case": "profile-pyright", "arm": "native", "repetition": 3}, {"case": "profile-ruff", "arm": "native", "repetition": 3}, {"case": "profile-ruff", "arm": "lean", "repetition": 3}, {"case": "profile-tsc", "arm": "lean", "repetition": 3}, {"case": "profile-tsc", "arm": "native", "repetition": 3}, {"case": "profile-turbo", "arm": "native", "repetition": 3}, {"case": "profile-turbo", "arm": "lean", "repetition": 3}, {"case": "profile-docker-ps-running", "arm": "lean", "repetition": 3}, {"case": "profile-docker-ps-running", "arm": "native", "repetition": 3}, {"case": "profile-turbo-direct", "arm": "native", "repetition": 3}, {"case": "profile-turbo-direct", "arm": "lean", "repetition": 3}, {"case": "gh-log-named", "arm": "lean", "repetition": 3}, {"case": "gh-log-named", "arm": "native", "repetition": 3}, {"case": "gh-log-unknown", "arm": "native", "repetition": 3}, {"case": "gh-log-unknown", "arm": "lean", "repetition": 3}, {"case": "gh-log-failed-unknown", "arm": "lean", "repetition": 3}, {"case": "gh-log-failed-unknown", "arm": "native", "repetition": 3}, {"case": "summarize-shell-recall", "arm": "native", "repetition": 3}, {"case": "summarize-shell-recall", "arm": "lean", "repetition": 3}, {"case": "summarize-read-recall", "arm": "lean", "repetition": 3}, {"case": "summarize-read-recall", "arm": "native", "repetition": 3}, {"case": "summarize-webfetch-recall", "arm": "native", "repetition": 3}, {"case": "summarize-webfetch-recall", "arm": "lean", "repetition": 3}, {"case": "native-bun-install", "arm": "lean", "repetition": 3}, {"case": "native-bun-install", "arm": "native", "repetition": 3}, {"case": "native-bun-build", "arm": "native", "repetition": 3}, {"case": "native-bun-build", "arm": "lean", "repetition": 3}, {"case": "native-bun-test", "arm": "lean", "repetition": 3}, {"case": "native-bun-test", "arm": "native", "repetition": 3}, {"case": "native-tsgo-warm", "arm": "native", "repetition": 3}, {"case": "native-tsgo-warm", "arm": "lean", "repetition": 3}, {"case": "native-vite-build", "arm": "lean", "repetition": 3}, {"case": "native-vite-build", "arm": "native", "repetition": 3}, {"case": "native-vitest-run", "arm": "native", "repetition": 3}, {"case": "native-vitest-run", "arm": "lean", "repetition": 3}, {"case": "native-npm-run", "arm": "lean", "repetition": 3}, {"case": "native-npm-run", "arm": "native", "repetition": 3}, {"case": "native-pnpm-run", "arm": "native", "repetition": 3}, {"case": "native-pnpm-run", "arm": "lean", "repetition": 3}, {"case": "native-yarn-run", "arm": "lean", "repetition": 3}, {"case": "native-yarn-run", "arm": "native", "repetition": 3}, {"case": "native-bun-pipes-test", "arm": "native", "repetition": 3}, {"case": "native-bun-pipes-test", "arm": "lean", "repetition": 3}, {"case": "native-eslint-foreground", "arm": "lean", "repetition": 3}, {"case": "native-eslint-foreground", "arm": "native", "repetition": 3}, {"case": "structured-json", "arm": "native", "repetition": 3}, {"case": "structured-json", "arm": "lean", "repetition": 3}, {"case": "structured-table", "arm": "lean", "repetition": 3}, {"case": "structured-table", "arm": "native", "repetition": 3}, {"case": "structured-progress", "arm": "native", "repetition": 3}, {"case": "structured-progress", "arm": "lean", "repetition": 3}, {"case": "structured-processes", "arm": "lean", "repetition": 3}, {"case": "structured-processes", "arm": "native", "repetition": 3}, {"case": "structured-files", "arm": "native", "repetition": 3}, {"case": "structured-files", "arm": "lean", "repetition": 3}, {"case": "structured-windows", "arm": "lean", "repetition": 3}, {"case": "structured-windows", "arm": "native", "repetition": 3}, {"case": "structured-accessibility", "arm": "native", "repetition": 3}, {"case": "structured-accessibility", "arm": "lean", "repetition": 3}, {"case": "structured-accessibility-properties", "arm": "lean", "repetition": 3}, {"case": "structured-accessibility-properties", "arm": "native", "repetition": 3}, {"case": "structured-accessibility-scope", "arm": "native", "repetition": 3}, {"case": "structured-accessibility-scope", "arm": "lean", "repetition": 3}, {"case": "auto-cli-ps", "arm": "lean", "repetition": 3}, {"case": "auto-cli-ps", "arm": "native", "repetition": 3}, {"case": "auto-cli-ls", "arm": "native", "repetition": 3}, {"case": "auto-cli-ls", "arm": "lean", "repetition": 3}, {"case": "auto-cli-ffmpeg", "arm": "lean", "repetition": 3}, {"case": "auto-cli-ffmpeg", "arm": "native", "repetition": 3}, {"case": "auto-files-glob", "arm": "native", "repetition": 3}, {"case": "auto-files-glob", "arm": "lean", "repetition": 3}, {"case": "auto-files-directory", "arm": "lean", "repetition": 3}, {"case": "auto-files-directory", "arm": "native", "repetition": 3}], "requestsAttempted": 1, "knownUsage": {"input": 0, "output": 0, "total": 0}, "knownTotalTokens": 0, "attemptsWithUnknownUsage": 1, "elapsedSeconds": 0.18230319700000308}
+2026-12-11T19:01:05.5073679Z ##[error]Process completed with exit code 2.
+2026-12-11T19:01:05.5173849Z ##[group]Run actions/upload-artifact@v4
+2026-12-11T19:01:05.5174559Z with:
+2026-12-11T19:01:05.5174935Z   name: lean080-model-utility-5a548b268f56f78fe774ad9ec5ebc1c171037c2a-48853519332-1
+2026-12-11T19:01:05.5175403Z   path: /home/runner/work/_temp/lean080-evidence
+2026-12-11T19:01:05.5175692Z   if-no-files-found: warn
+2026-12-11T19:01:05.5175920Z   retention-days: 90
+2026-12-11T19:01:05.5176139Z   compression-level: 6
+2026-12-11T19:01:05.5176360Z   overwrite: false
+2026-12-11T19:01:05.5176574Z   include-hidden-files: false
+2026-12-11T19:01:05.5176808Z ##[endgroup]
+2026-12-11T19:01:05.6891249Z (node:2706) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T19:01:05.6896884Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T19:01:05.7050417Z With the provided path, there will be 10 files uploaded
+2026-12-11T19:01:05.7051366Z Artifact name is valid!
+2026-12-11T19:01:05.7051973Z Root directory input is valid!
+2026-12-11T19:01:06.1021858Z Beginning upload of artifact content to blob storage
+2026-12-11T19:01:06.1352616Z (node:2706) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T19:01:06.4601107Z Uploaded bytes 18998
+2026-12-11T19:01:06.5343515Z Finished uploading artifact content to blob storage!
+2026-12-11T19:01:06.5344686Z SHA256 digest of uploaded artifact zip is 53fa97f24c90c4662be2b034f76453808d266c128b0acd7330fc74c0fea1a141
+2026-12-11T19:01:06.5345644Z Finalizing artifact upload
+2026-12-11T19:01:06.9233718Z Artifact lean080-model-utility-5a548b268f56f78fe774ad9ec5ebc1c171037c2a-48853519332-1.zip successfully finalized. Artifact ID 16557534177
+2026-12-11T19:01:06.9236108Z Artifact lean080-model-utility-5a548b268f56f78fe774ad9ec5ebc1c171037c2a-48853519332-1 has been successfully uploaded! Final size is 18998 bytes. Artifact ID is 16557534177
+2026-12-11T19:01:06.9241954Z Artifact download URL: https://github.com/gustavomhss/HuGR-Lean/actions/runs/48853519332/artifacts/16557534177
+2026-12-11T19:01:06.9424507Z Post job cleanup.
+2026-12-11T19:01:07.0315181Z [command]/usr/bin/git version
+2026-12-11T19:01:07.0356827Z git version 2.56.1
+2026-12-11T19:01:07.0397103Z Temporarily overriding HOME='/home/runner/work/_temp/f83b6f33-3941-4fa3-a1aa-c5e2284c1742' before making global git config changes
+2026-12-11T19:01:07.0398865Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T19:01:07.0400432Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean
+2026-12-11T19:01:07.0441405Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T19:01:07.0479099Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T19:01:07.0739047Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T19:01:07.0789134Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T19:01:07.1031567Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T19:01:07.1065708Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T19:01:07.1446278Z Cleaning up orphan processes
+2026-12-11T19:01:07.1746073Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

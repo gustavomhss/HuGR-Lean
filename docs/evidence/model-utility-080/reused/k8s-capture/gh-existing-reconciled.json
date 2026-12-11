@@ -1,0 +1,332 @@
+{
+  "rows": [
+    {
+      "source": "docs/evidence/gh-actions-logs/5fd4876/openhands/openhands-native-receipt.json",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/docs/evidence/gh-actions-logs/5fd4876/openhands/openhands-native-receipt.json",
+      "sha256": "3964a4bbc18a5d4fc7ca67ffbf4e82aa140e8b72137368ac6bcc70c28b97c14d",
+      "candidateSha": "5fd4876f2c1ebc279f1711f288cb74696d9dd135",
+      "status": "passed_compact_native_harness",
+      "proofStage": "complete",
+      "error": null,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "package": {
+        "source": "5fd4876f2c1ebc279f1711f288cb74696d9dd135",
+        "tree": "3e013d8301af06e72a6e527fcbe70d7a42cd04de",
+        "run": "47854253166",
+        "runAttempt": "1",
+        "filename": "hugr-lean-0.7.0.tgz",
+        "bytes": 293434,
+        "sha256": "4c572d068fc4de221d149e2161e4703cc4d8036d14cbea109962e22943269ce9",
+        "integrity": "sha512-cpzYgGzTn0ZQ0J9JQNssF+qqAURZofKgR4cOzEbzzQqDJf0a8S96UHfHlyL3notr0J2FvDvpTXjKbyh/aMh1NQ=="
+      },
+      "qualificationAxes": null,
+      "tokens": {
+        "input_tokens": 41528,
+        "output_tokens": 469
+      },
+      "rawProviderReceiptsRetained": false
+    },
+    {
+      "source": "docs/evidence/gh-actions-logs/c87c89f/openhands/openhands-native-receipt.json",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/docs/evidence/gh-actions-logs/c87c89f/openhands/openhands-native-receipt.json",
+      "sha256": "b1dff39416ba09110464b49f9905c0a14cdc4ae760891b4b5c284b310249f7bf",
+      "candidateSha": "c87c89ffb16d915337653575becadae1c1be6187",
+      "status": "failed",
+      "proofStage": "model_answer",
+      "error": "model did not reproduce the fresh observed receipt and digest",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "package": {
+        "source": "c87c89ffb16d915337653575becadae1c1be6187",
+        "tree": "3ca2aca80869ff928fe9125df2c1af5a1c7b989c",
+        "run": "47834449336",
+        "runAttempt": "1",
+        "filename": "hugr-lean-0.7.0.tgz",
+        "bytes": 293142,
+        "sha256": "bf4ac4f0931d59650321c9f1f4da882371904e4e28010f82e5d8fbf4938eb93f",
+        "integrity": "sha512-yB3Ct3XyQgh6UBB/ImfuLz5RlvuarmTGZNdiRJSQXPeGeZnToYjhTgskXTy+TS/6a4h9bMof9/lvCk+qmt4/cw=="
+      },
+      "qualificationAxes": null,
+      "tokens": null,
+      "rawProviderReceiptsRetained": false
+    },
+    {
+      "source": "docs/evidence/gh-actions-logs/d8754ae/openhands/openhands-native-receipt.json",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/docs/evidence/gh-actions-logs/d8754ae/openhands/openhands-native-receipt.json",
+      "sha256": "7291c46e2237d24dd194eb9a76d4b02775ce29b9b61fb629763e3fdf5314820c",
+      "candidateSha": "d8754ae452f54aa29b1a4db4570fa9d71c596d1c",
+      "status": "failed",
+      "proofStage": "model_answer",
+      "error": "model changed the common command anchor",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "package": {
+        "source": "d8754ae452f54aa29b1a4db4570fa9d71c596d1c",
+        "tree": "1e1ef32b2cfa460f8df7eb52a99563b1bd40423f",
+        "run": "47848849332",
+        "runAttempt": "1",
+        "filename": "hugr-lean-0.7.0.tgz",
+        "bytes": 293434,
+        "sha256": "4c572d068fc4de221d149e2161e4703cc4d8036d14cbea109962e22943269ce9",
+        "integrity": "sha512-cpzYgGzTn0ZQ0J9JQNssF+qqAURZofKgR4cOzEbzzQqDJf0a8S96UHfHlyL3notr0J2FvDvpTXjKbyh/aMh1NQ=="
+      },
+      "qualificationAxes": null,
+      "tokens": null,
+      "rawProviderReceiptsRetained": false
+    },
+    {
+      "source": "docs/evidence/gh-actions-logs/native-probe-1ee7a3/openhands/openhands-native-receipt.json",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/docs/evidence/gh-actions-logs/native-probe-1ee7a3/openhands/openhands-native-receipt.json",
+      "sha256": "21b6fb25f9d5864a77b35805679ca4cdefe86d6e964f0a87ee56c23abc9334e6",
+      "candidateSha": "1ee7a3862dc12cbd5af451d4923ddf083045919e",
+      "status": "failed",
+      "proofStage": "model_answer",
+      "error": "model job attribution differs",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "package": {
+        "source": "1ee7a3862dc12cbd5af451d4923ddf083045919e",
+        "tree": "5736d7315666061cdd8d6f74bef1485e892031b7",
+        "run": "47845443780",
+        "runAttempt": "1",
+        "filename": "hugr-lean-0.7.0.tgz",
+        "bytes": 293142,
+        "sha256": "bf4ac4f0931d59650321c9f1f4da882371904e4e28010f82e5d8fbf4938eb93f",
+        "integrity": "sha512-yB3Ct3XyQgh6UBB/ImfuLz5RlvuarmTGZNdiRJSQXPeGeZnToYjhTgskXTy+TS/6a4h9bMof9/lvCk+qmt4/cw=="
+      },
+      "qualificationAxes": null,
+      "tokens": null,
+      "rawProviderReceiptsRetained": false
+    },
+    {
+      "source": "docs/evidence/gh-actions-logs/native-probe-9acb6b6/openhands/openhands-native-receipt.json",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/docs/evidence/gh-actions-logs/native-probe-9acb6b6/openhands/openhands-native-receipt.json",
+      "sha256": "83fbaa0f3ddcd6e2ea782f667a496e667d7528ad740a216b471fbab73d093830",
+      "candidateSha": "9acb6b6cb220a9a5d7ce7d15dafc22c447b3520a",
+      "status": "failed",
+      "proofStage": "native_transcript",
+      "error": "native conversation contains an additional or failed event",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "package": {
+        "source": "9acb6b6cb220a9a5d7ce7d15dafc22c447b3520a",
+        "tree": "57b8f64c056ba1d25e16c29142a36b3d6237b3bc",
+        "run": "47838397279",
+        "runAttempt": "1",
+        "filename": "hugr-lean-0.7.0.tgz",
+        "bytes": 293142,
+        "sha256": "bf4ac4f0931d59650321c9f1f4da882371904e4e28010f82e5d8fbf4938eb93f",
+        "integrity": "sha512-yB3Ct3XyQgh6UBB/ImfuLz5RlvuarmTGZNdiRJSQXPeGeZnToYjhTgskXTy+TS/6a4h9bMof9/lvCk+qmt4/cw=="
+      },
+      "qualificationAxes": null,
+      "tokens": null,
+      "rawProviderReceiptsRetained": false
+    },
+    {
+      "source": "docs/evidence/gh-actions-logs/native-probe-b8f3e7/openhands-native-receipt.json",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/docs/evidence/gh-actions-logs/native-probe-b8f3e7/openhands-native-receipt.json",
+      "sha256": "fac5913bfe57e743578c91cce8d2f0a8883d18901a08bedc78921c3cd63e26d6",
+      "candidateSha": "b8f3e7933079a2f1ca9cae64f272ccd23492ff1b",
+      "status": "failed",
+      "proofStage": "native_transcript",
+      "error": "native final answer is early, altered or incomplete",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "package": {
+        "source": "b8f3e7933079a2f1ca9cae64f272ccd23492ff1b",
+        "tree": "97b7fbcb5f3e21645d6fca2cc106c3fdef77d956",
+        "run": "47843182096",
+        "runAttempt": "1",
+        "filename": "hugr-lean-0.7.0.tgz",
+        "bytes": 293142,
+        "sha256": "bf4ac4f0931d59650321c9f1f4da882371904e4e28010f82e5d8fbf4938eb93f",
+        "integrity": "sha512-yB3Ct3XyQgh6UBB/ImfuLz5RlvuarmTGZNdiRJSQXPeGeZnToYjhTgskXTy+TS/6a4h9bMof9/lvCk+qmt4/cw=="
+      },
+      "qualificationAxes": null,
+      "tokens": null,
+      "rawProviderReceiptsRetained": false
+    },
+    {
+      "artifactId": 16098782813,
+      "run": 47907258706,
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47907258706/artifacts/16098782813",
+      "file": "openhands-native-receipt.json",
+      "sha256": "4a59246173a190e53ccc0b0fc2efb81b306837fbc8f8962c3fc1dd206b58e28e",
+      "candidateSha": "3a52f67aec44a631487a3a0b8b814c6e0f953fbb",
+      "status": "failed",
+      "proofStage": "model_answer",
+      "error": "model result does not match independently verified source evidence",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "package": {
+        "source": "3a52f67aec44a631487a3a0b8b814c6e0f953fbb",
+        "tree": "01b0b7163e78dc07b468476e4a1ea5e2ffad10c9",
+        "run": "47907258706",
+        "runAttempt": "1",
+        "filename": "hugr-lean-0.7.0.tgz",
+        "bytes": 295456,
+        "sha256": "96c705066637fd42f1533eb0ea357d78daeea77900849bfd44f79f5157186909",
+        "integrity": "sha512-xFufDaxZCtFiI7TkPRD5JgCg3Vq6nQ8TVOPWxYrNDowRK1+t0LigcZhplVm2ZdNKXOTysgts4/eaybERebnoeQ=="
+      },
+      "qualificationAxes": {
+        "nativeDelivery": "passed",
+        "modelAnswer": "rejected"
+      },
+      "tokens": null,
+      "derivedTotal": null,
+      "rawProviderReceiptsRetained": false
+    },
+    {
+      "artifactId": 16093688645,
+      "run": 47896703513,
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47896703513/artifacts/16093688645",
+      "file": "openhands-native-receipt.json",
+      "sha256": "7d3da3f6900fe4a07660b514047c065bb20a786e2de6f1aabd237c8603763083",
+      "candidateSha": "45aa4450f38bd6abd772caa85df75e53f08c5c74",
+      "status": "passed_compact_native_harness",
+      "proofStage": "complete",
+      "error": null,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "package": {
+        "source": "45aa4450f38bd6abd772caa85df75e53f08c5c74",
+        "tree": "fc74994f9ee618e0d7e7a550401be7386a2b4f7f",
+        "run": "47896703513",
+        "runAttempt": "1",
+        "filename": "hugr-lean-0.7.0.tgz",
+        "bytes": 294631,
+        "sha256": "9acad7fd76a64f84ba0e6987798d8e1f83efb9faf282f5bcae2158670dcf6af2",
+        "integrity": "sha512-8Muwff2Sey1wWznrM8+A4sR480/Qnjh+csdLRbZ9a4bGt+RnQ3vrdHVqXU2W26Z7WQHgR6mF/35TKwJerEjxsg=="
+      },
+      "qualificationAxes": {
+        "nativeDelivery": "passed",
+        "modelAnswer": "passed"
+      },
+      "tokens": {
+        "input_tokens": 41488,
+        "output_tokens": 439
+      },
+      "derivedTotal": 41927,
+      "rawProviderReceiptsRetained": false
+    },
+    {
+      "artifactId": 16092048697,
+      "run": 47893491710,
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47893491710/artifacts/16092048697",
+      "file": "openhands-native-receipt.json",
+      "sha256": "5d0d9aa61a1033cd04856bbbd633a33d2254718cc8ec1e8cb03b30061a2900d8",
+      "candidateSha": "ee9602d26c0ec73252b75e9cc944524553937e2f",
+      "status": "failed",
+      "proofStage": "model_answer",
+      "error": "model did not reproduce the fresh observed receipt and digest",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "package": {
+        "source": "ee9602d26c0ec73252b75e9cc944524553937e2f",
+        "tree": "52d868a2127fa04ff834bb46275f7c7f15895b39",
+        "run": "47893491710",
+        "runAttempt": "1",
+        "filename": "hugr-lean-0.7.0.tgz",
+        "bytes": 294631,
+        "sha256": "9acad7fd76a64f84ba0e6987798d8e1f83efb9faf282f5bcae2158670dcf6af2",
+        "integrity": "sha512-8Muwff2Sey1wWznrM8+A4sR480/Qnjh+csdLRbZ9a4bGt+RnQ3vrdHVqXU2W26Z7WQHgR6mF/35TKwJerEjxsg=="
+      },
+      "qualificationAxes": null,
+      "tokens": null,
+      "derivedTotal": null,
+      "rawProviderReceiptsRetained": false
+    },
+    {
+      "artifactId": 16113292597,
+      "run": 47939446079,
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47939446079/artifacts/16113292597",
+      "file": "openhands-native-receipt.json",
+      "sha256": "e2bac26efc54a58236d3621c1cbd6e8e9f84059ad35f3b7f0c5a192badf83abc",
+      "candidateSha": "08a6adf59a078626e8044470cc61bb82fb5aba6b",
+      "status": "failed",
+      "proofStage": "model_answer",
+      "error": "model changed the common command anchor",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "package": {
+        "source": "08a6adf59a078626e8044470cc61bb82fb5aba6b",
+        "tree": "e4a2bfeb15278d9eb19607ed67b5a7d183dd0f41",
+        "run": "47939446079",
+        "runAttempt": "1",
+        "filename": "hugr-lean-0.7.0.tgz",
+        "bytes": 416979,
+        "sha256": "d0d35466dc42d7a4a992a8c4ce863010a0a1c9a33fd7b7fa0cb32a27ea7886d5",
+        "integrity": "sha512-Hnkev0/zL6OmIACUFwaQqdHq5wZyWf51fqIvp/b06/aj6LO7VzBasaRvDawywlYicUi80NJojmgGcbFOyKOHsA=="
+      },
+      "qualificationAxes": {
+        "nativeDelivery": "passed",
+        "modelAnswer": "rejected"
+      },
+      "tokens": null,
+      "derivedTotal": null,
+      "rawProviderReceiptsRetained": false
+    },
+    {
+      "artifactId": 16119027703,
+      "run": 47952779343,
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47952779343/artifacts/16119027703",
+      "file": "openhands-native-receipt.json",
+      "sha256": "6d4e142956cebfbe0cf981a25c7fee9bc5b476a86859e70e3e7adfc6ab006226",
+      "candidateSha": "28c54590f83046041fb45e9efc2090247926d59c",
+      "status": "passed_compact_native_harness",
+      "proofStage": "complete",
+      "error": null,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "package": {
+        "source": "28c54590f83046041fb45e9efc2090247926d59c",
+        "tree": "1e65eeb0d78ab447b5d7cfa24599db0de3304fe1",
+        "run": "47952779343",
+        "runAttempt": "1",
+        "filename": "hugr-lean-0.7.0.tgz",
+        "bytes": 416979,
+        "sha256": "d0d35466dc42d7a4a992a8c4ce863010a0a1c9a33fd7b7fa0cb32a27ea7886d5",
+        "integrity": "sha512-Hnkev0/zL6OmIACUFwaQqdHq5wZyWf51fqIvp/b06/aj6LO7VzBasaRvDawywlYicUi80NJojmgGcbFOyKOHsA=="
+      },
+      "qualificationAxes": {
+        "nativeDelivery": "passed",
+        "modelAnswer": "passed"
+      },
+      "tokens": {
+        "input_tokens": 41652,
+        "output_tokens": 526
+      },
+      "derivedTotal": 42178,
+      "rawProviderReceiptsRetained": false
+    }
+  ],
+  "sourceComparison": [
+    {
+      "path": "src/profiles/gh-actions.ts",
+      "oldSha256": "48ec44310c22e88796768e826e5e31ef19e93f35af1a1a0737823162d04ed81d",
+      "baseSha256": "4006b0a95f2ca0a6b996d5af31cb97f63838517be452d6b56bae21b91a19bf64",
+      "same": false
+    },
+    {
+      "path": "src/cli/gh-actions.ts",
+      "oldSha256": "2efc5c8348ffdbdc0b48761dc7b9af86547605430581eff2d141327809efc61c",
+      "baseSha256": "8134ad47b531aad3ee981528947ec274dbba5935a7a58da23eeebf0258cfd0a5",
+      "same": false
+    },
+    {
+      "path": "src/cli/global-run.ts",
+      "oldSha256": "f6649c8787cfeae964fc3edcb9313db335391f3789fc6fd9b3c2f1b445ba5413",
+      "baseSha256": "51a5f5c2c382967ba14432a1343e0ba74c8e10be71027eb2c939519754cc0221",
+      "same": false
+    },
+    {
+      "path": "src/cli/shell.ts",
+      "oldSha256": "f47ac276448ace9c6fd791b261454576a5c52c0171e024a01931d03cba9c6e2f",
+      "baseSha256": "62da07610a6967e53aa87b53ff31f6db26e5ca33cbfb917435807d6f1a60fa11",
+      "same": false
+    },
+    {
+      "path": "src/cli/shell-relay.ts",
+      "oldSha256": "ac816541c6c0f79fdc1bb2e59cdd09afcd791238be47826dab59b091bbee721e",
+      "baseSha256": "50d2c66a104c31234e318475134869fda225cb57836fd6da020bc201e5324092",
+      "same": false
+    },
+    {
+      "path": "src/cli/runner.ts",
+      "oldSha256": "c2cfd57b8a94f71d18cca6b3c10d979125eda0bc4d10e5491e24e71576147993",
+      "baseSha256": "64217f2d502006d85815ff93107eb902417f76dce1cfe174f7a0ebdbb7aeca79",
+      "same": false
+    }
+  ],
+  "scope": "Complete known receipt records consulted; heterogeneous prompt/package observations must not be pooled as repeated A/B trials. Missing usage on failures is unknown, never zero."
+}

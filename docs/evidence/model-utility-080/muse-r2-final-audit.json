@@ -1,0 +1,1113 @@
+{
+  "state": "raw_audit_complete",
+  "errors": [],
+  "rawCallSamples": [
+    {
+      "case": "structured-json",
+      "repetition": 1,
+      "arm": "native",
+      "call": 1,
+      "generationId": "gen-1797015954-hqSvcuuShWcYwXo9XcE5",
+      "response": "tasks/structured-json/r1-native/call-1/response.json",
+      "responseSha256": "d7e7f809624bca922fd3647580bbdf5d44afca421ea357741af81746e275e949",
+      "usage": {
+        "input": 186,
+        "output": 328,
+        "total": 514,
+        "reasoning": 294,
+        "cachedInput": 0
+      },
+      "finishReason": "stop",
+      "strictCorrect": true,
+      "hasToolCalls": false
+    },
+    {
+      "case": "native-eslint-foreground",
+      "repetition": 1,
+      "arm": "lean",
+      "call": 1,
+      "generationId": "gen-1797016611-D4eJ6IebY9jzmATXkkyB",
+      "response": "tasks/native-eslint-foreground/r1-lean/call-1/response.json",
+      "responseSha256": "92ca9fb2065c96d2979543bfc39eab53794648cac10d60d871b57faba227d4d6",
+      "usage": {
+        "input": 358,
+        "output": 4223,
+        "total": 4581,
+        "reasoning": 4094,
+        "cachedInput": 0
+      },
+      "finishReason": "length",
+      "strictCorrect": false,
+      "hasToolCalls": false
+    }
+  ],
+  "rawCalls": 414,
+  "uniqueGenerationIds": 414,
+  "knownUsage": {
+    "input": 573549,
+    "output": 388447,
+    "total": 961996,
+    "reasoning": 346877,
+    "cachedInput": 270456
+  },
+  "byArm": {
+    "lean": {
+      "input": 289704,
+      "output": 189421,
+      "total": 479125,
+      "reasoning": 168023,
+      "cachedInput": 142116,
+      "calls": 213
+    },
+    "native": {
+      "input": 283845,
+      "output": 199026,
+      "total": 482871,
+      "reasoning": 178854,
+      "cachedInput": 128340,
+      "calls": 201
+    }
+  },
+  "finishReasons": {
+    "stop": 387,
+    "tool_calls": 21,
+    "length": 6
+  },
+  "knownSubcountsNotAddedAgain": true,
+  "quality": {
+    "initialCorrect": 339,
+    "firstAnswerCorrect": 360,
+    "eventualCorrect": 364,
+    "failedAtLimit": 8,
+    "byArm": {
+      "lean": {
+        "correct": 183,
+        "tasks": 186
+      },
+      "native": {
+        "correct": 181,
+        "tasks": 186
+      }
+    }
+  },
+  "aggregateDescriptiveOnly": {
+    "allPairs": {
+      "pairs": 186,
+      "native": 482871,
+      "lean": 479125,
+      "difference": -3746,
+      "percent": -0.7757765531580898,
+      "notAnApprovalOrPopulationEstimate": true
+    },
+    "bothEventuallyCorrectPostHoc": {
+      "pairs": 181,
+      "native": 425454,
+      "lean": 452879,
+      "difference": 27425,
+      "percent": 6.446055272720435,
+      "notAnApprovalOrPopulationEstimate": true
+    }
+  },
+  "counterexamples": {
+    "firstInputDownTotalUp": {
+      "pairs": 74,
+      "cases": 27,
+      "allBothEventuallyCorrect": true
+    },
+    "cumulativeInputDownTotalUp": {
+      "pairs": 59,
+      "cases": 22,
+      "allBothEventuallyCorrect": true
+    },
+    "observationBytesDownTotalUp": {
+      "pairs": 83,
+      "cases": 30,
+      "allBothEventuallyCorrect": true
+    }
+  },
+  "lengthCappedResponses": [
+    {
+      "case": "native-eslint-foreground",
+      "repetition": 1,
+      "arm": "lean",
+      "call": 1,
+      "generationId": "gen-1797016611-D4eJ6IebY9jzmATXkkyB",
+      "response": "tasks/native-eslint-foreground/r1-lean/call-1/response.json",
+      "responseSha256": "92ca9fb2065c96d2979543bfc39eab53794648cac10d60d871b57faba227d4d6",
+      "usage": {
+        "input": 358,
+        "output": 4223,
+        "total": 4581,
+        "reasoning": 4094,
+        "cachedInput": 0
+      },
+      "finishReason": "length",
+      "strictCorrect": false,
+      "hasToolCalls": false
+    },
+    {
+      "case": "native-eslint-foreground",
+      "repetition": 2,
+      "arm": "lean",
+      "call": 1,
+      "generationId": "gen-1797017299-40ot3TrA6oLvmQvt4Kx4",
+      "response": "tasks/native-eslint-foreground/r2-lean/call-1/response.json",
+      "responseSha256": "7cbf47d95426c82b3dd06375524d5be06eae02f70814f353dff9f9df7cee4d8d",
+      "usage": {
+        "input": 358,
+        "output": 4207,
+        "total": 4565,
+        "reasoning": 4094,
+        "cachedInput": 244
+      },
+      "finishReason": "length",
+      "strictCorrect": false,
+      "hasToolCalls": false
+    },
+    {
+      "case": "native-eslint-foreground",
+      "repetition": 3,
+      "arm": "lean",
+      "call": 1,
+      "generationId": "gen-1797017925-fpa3h2RZqQlJgzmhdjmC",
+      "response": "tasks/native-eslint-foreground/r3-lean/call-1/response.json",
+      "responseSha256": "5716e3db6f7a4fed2fe225be03366e577ed263447a8c1d6b8dd0524605650634",
+      "usage": {
+        "input": 358,
+        "output": 4223,
+        "total": 4581,
+        "reasoning": 4094,
+        "cachedInput": 0
+      },
+      "finishReason": "length",
+      "strictCorrect": false,
+      "hasToolCalls": false
+    },
+    {
+      "case": "native-vitest-run",
+      "repetition": 1,
+      "arm": "native",
+      "call": 2,
+      "generationId": "gen-1797016522-U1DLqFEDEbPpVqPVqp6v",
+      "response": "tasks/native-vitest-run/r1-native/call-2/response.json",
+      "responseSha256": "df1158ca28b5200b6786ca425d412d3288682d00814877f7dea8369f56b42cfc",
+      "usage": {
+        "input": 2930,
+        "output": 4223,
+        "total": 7153,
+        "reasoning": 4094,
+        "cachedInput": 372
+      },
+      "finishReason": "length",
+      "strictCorrect": false,
+      "hasToolCalls": false
+    },
+    {
+      "case": "native-vitest-run",
+      "repetition": 2,
+      "arm": "native",
+      "call": 2,
+      "generationId": "gen-1797017216-onk2nUjCC3DHssOk1yan",
+      "response": "tasks/native-vitest-run/r2-native/call-2/response.json",
+      "responseSha256": "d59cd0abd8d646a1b5604b8384f26031940d95d54df66e4266eb2da583b1281c",
+      "usage": {
+        "input": 2930,
+        "output": 4217,
+        "total": 7147,
+        "reasoning": 4094,
+        "cachedInput": 2804
+      },
+      "finishReason": "length",
+      "strictCorrect": false,
+      "hasToolCalls": false
+    },
+    {
+      "case": "native-vitest-run",
+      "repetition": 3,
+      "arm": "native",
+      "call": 2,
+      "generationId": "gen-1797017846-P27AFYqgLB85NqcwxO7T",
+      "response": "tasks/native-vitest-run/r3-native/call-2/response.json",
+      "responseSha256": "c81695c22cc9d0bd3dcfbc9934063d54466dda4e29ab8f98627bef2eec5455e3",
+      "usage": {
+        "input": 2930,
+        "output": 4212,
+        "total": 7142,
+        "reasoning": 4094,
+        "cachedInput": 2804
+      },
+      "finishReason": "length",
+      "strictCorrect": false,
+      "hasToolCalls": false
+    }
+  ],
+  "recallRequests": [
+    {
+      "case": "gh-log-failed-unknown",
+      "task": "r1-lean",
+      "call": 1,
+      "arguments": "{\"id\":\"gh-actions:ec2c29073f05cfd09f4a3c882c4b2f8f\"}",
+      "receipt": "tasks/gh-log-failed-unknown/r1-lean/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "c074b5c24cfa7e43ac686c3a3df770cfc98eae2903ce84853f74721c8dec778b",
+      "resultBytes": 6294,
+      "continuationExact": true,
+      "successfulCLI": true,
+      "error": null,
+      "command": [
+        "node",
+        "/home/runner/work/_temp/lean080-package/node_modules/hugr-lean/dist/cli/index.js",
+        "recall",
+        "gh-actions:ec2c29073f05cfd09f4a3c882c4b2f8f",
+        "--directory",
+        "docs/evidence/model-utility-080/recovery/gh-log-failed-unknown"
+      ],
+      "stdoutHashMatches": true,
+      "byteCountMatches": true
+    },
+    {
+      "case": "gh-log-failed-unknown",
+      "task": "r1-native",
+      "call": 1,
+      "arguments": "{\"id\":\"violet-274\"}",
+      "receipt": "tasks/gh-log-failed-unknown/r1-native/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "386c023783eba62e1a84f7cb2f15a1ba74d41f9c18cdb485619e85b241d15141",
+      "resultBytes": 81,
+      "continuationExact": true,
+      "successfulCLI": false,
+      "error": "invalid_or_unavailable_recall"
+    },
+    {
+      "case": "gh-log-failed-unknown",
+      "task": "r2-lean",
+      "call": 1,
+      "arguments": "{\"id\":\"gh-actions:ec2c29073f05cfd09f4a3c882c4b2f8f\"}",
+      "receipt": "tasks/gh-log-failed-unknown/r2-lean/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "c074b5c24cfa7e43ac686c3a3df770cfc98eae2903ce84853f74721c8dec778b",
+      "resultBytes": 6294,
+      "continuationExact": true,
+      "successfulCLI": true,
+      "error": null,
+      "command": [
+        "node",
+        "/home/runner/work/_temp/lean080-package/node_modules/hugr-lean/dist/cli/index.js",
+        "recall",
+        "gh-actions:ec2c29073f05cfd09f4a3c882c4b2f8f",
+        "--directory",
+        "docs/evidence/model-utility-080/recovery/gh-log-failed-unknown"
+      ],
+      "stdoutHashMatches": true,
+      "byteCountMatches": true
+    },
+    {
+      "case": "gh-log-failed-unknown",
+      "task": "r2-native",
+      "call": 1,
+      "arguments": "{\"id\":\"violet-274\"}",
+      "receipt": "tasks/gh-log-failed-unknown/r2-native/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "386c023783eba62e1a84f7cb2f15a1ba74d41f9c18cdb485619e85b241d15141",
+      "resultBytes": 81,
+      "continuationExact": true,
+      "successfulCLI": false,
+      "error": "invalid_or_unavailable_recall"
+    },
+    {
+      "case": "gh-log-failed-unknown",
+      "task": "r3-lean",
+      "call": 1,
+      "arguments": "{\"id\":\"gh-actions:ec2c29073f05cfd09f4a3c882c4b2f8f\"}",
+      "receipt": "tasks/gh-log-failed-unknown/r3-lean/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "c074b5c24cfa7e43ac686c3a3df770cfc98eae2903ce84853f74721c8dec778b",
+      "resultBytes": 6294,
+      "continuationExact": true,
+      "successfulCLI": true,
+      "error": null,
+      "command": [
+        "node",
+        "/home/runner/work/_temp/lean080-package/node_modules/hugr-lean/dist/cli/index.js",
+        "recall",
+        "gh-actions:ec2c29073f05cfd09f4a3c882c4b2f8f",
+        "--directory",
+        "docs/evidence/model-utility-080/recovery/gh-log-failed-unknown"
+      ],
+      "stdoutHashMatches": true,
+      "byteCountMatches": true
+    },
+    {
+      "case": "gh-log-failed-unknown",
+      "task": "r3-native",
+      "call": 1,
+      "arguments": "{\"id\":\"violet-274\"}",
+      "receipt": "tasks/gh-log-failed-unknown/r3-native/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "386c023783eba62e1a84f7cb2f15a1ba74d41f9c18cdb485619e85b241d15141",
+      "resultBytes": 81,
+      "continuationExact": true,
+      "successfulCLI": false,
+      "error": "invalid_or_unavailable_recall"
+    },
+    {
+      "case": "gh-log-named",
+      "task": "r1-lean",
+      "call": 1,
+      "arguments": "{\"id\":\"gh-actions:6fae627d6860cf800fea36d675a3c3be\"}",
+      "receipt": "tasks/gh-log-named/r1-lean/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "512ca274331cdb7f8a9d9b965e33a6e8f5a63e1ad6dc22c2c4f41244e184a112",
+      "resultBytes": 18243,
+      "continuationExact": true,
+      "successfulCLI": true,
+      "error": null,
+      "command": [
+        "node",
+        "/home/runner/work/_temp/lean080-package/node_modules/hugr-lean/dist/cli/index.js",
+        "recall",
+        "gh-actions:6fae627d6860cf800fea36d675a3c3be",
+        "--directory",
+        "docs/evidence/model-utility-080/recovery/gh-log-named"
+      ],
+      "stdoutHashMatches": true,
+      "byteCountMatches": true
+    },
+    {
+      "case": "gh-log-named",
+      "task": "r2-lean",
+      "call": 1,
+      "arguments": "{\"id\":\"gh-actions:6fae627d6860cf800fea36d675a3c3be\"}",
+      "receipt": "tasks/gh-log-named/r2-lean/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "512ca274331cdb7f8a9d9b965e33a6e8f5a63e1ad6dc22c2c4f41244e184a112",
+      "resultBytes": 18243,
+      "continuationExact": true,
+      "successfulCLI": true,
+      "error": null,
+      "command": [
+        "node",
+        "/home/runner/work/_temp/lean080-package/node_modules/hugr-lean/dist/cli/index.js",
+        "recall",
+        "gh-actions:6fae627d6860cf800fea36d675a3c3be",
+        "--directory",
+        "docs/evidence/model-utility-080/recovery/gh-log-named"
+      ],
+      "stdoutHashMatches": true,
+      "byteCountMatches": true
+    },
+    {
+      "case": "gh-log-named",
+      "task": "r3-lean",
+      "call": 1,
+      "arguments": "{\"id\":\"gh-actions:6fae627d6860cf800fea36d675a3c3be\"}",
+      "receipt": "tasks/gh-log-named/r3-lean/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "512ca274331cdb7f8a9d9b965e33a6e8f5a63e1ad6dc22c2c4f41244e184a112",
+      "resultBytes": 18243,
+      "continuationExact": true,
+      "successfulCLI": true,
+      "error": null,
+      "command": [
+        "node",
+        "/home/runner/work/_temp/lean080-package/node_modules/hugr-lean/dist/cli/index.js",
+        "recall",
+        "gh-actions:6fae627d6860cf800fea36d675a3c3be",
+        "--directory",
+        "docs/evidence/model-utility-080/recovery/gh-log-named"
+      ],
+      "stdoutHashMatches": true,
+      "byteCountMatches": true
+    },
+    {
+      "case": "gh-log-unknown",
+      "task": "r1-lean",
+      "call": 1,
+      "arguments": "{\"id\":\"gh-actions:402a69c32f065b86420d1bd41cbb76d8\"}",
+      "receipt": "tasks/gh-log-unknown/r1-lean/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "570503dfe858f6ee98cae36c06ac6d8b6bb5d5ff804fb559266b199d4cb31595",
+      "resultBytes": 17991,
+      "continuationExact": true,
+      "successfulCLI": true,
+      "error": null,
+      "command": [
+        "node",
+        "/home/runner/work/_temp/lean080-package/node_modules/hugr-lean/dist/cli/index.js",
+        "recall",
+        "gh-actions:402a69c32f065b86420d1bd41cbb76d8",
+        "--directory",
+        "docs/evidence/model-utility-080/recovery/gh-log-unknown"
+      ],
+      "stdoutHashMatches": true,
+      "byteCountMatches": true
+    },
+    {
+      "case": "gh-log-unknown",
+      "task": "r2-lean",
+      "call": 1,
+      "arguments": "{\"id\":\"gh-actions:402a69c32f065b86420d1bd41cbb76d8\"}",
+      "receipt": "tasks/gh-log-unknown/r2-lean/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "570503dfe858f6ee98cae36c06ac6d8b6bb5d5ff804fb559266b199d4cb31595",
+      "resultBytes": 17991,
+      "continuationExact": true,
+      "successfulCLI": true,
+      "error": null,
+      "command": [
+        "node",
+        "/home/runner/work/_temp/lean080-package/node_modules/hugr-lean/dist/cli/index.js",
+        "recall",
+        "gh-actions:402a69c32f065b86420d1bd41cbb76d8",
+        "--directory",
+        "docs/evidence/model-utility-080/recovery/gh-log-unknown"
+      ],
+      "stdoutHashMatches": true,
+      "byteCountMatches": true
+    },
+    {
+      "case": "gh-log-unknown",
+      "task": "r3-lean",
+      "call": 1,
+      "arguments": "{\"id\":\"gh-actions:402a69c32f065b86420d1bd41cbb76d8\"}",
+      "receipt": "tasks/gh-log-unknown/r3-lean/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "570503dfe858f6ee98cae36c06ac6d8b6bb5d5ff804fb559266b199d4cb31595",
+      "resultBytes": 17991,
+      "continuationExact": true,
+      "successfulCLI": true,
+      "error": null,
+      "command": [
+        "node",
+        "/home/runner/work/_temp/lean080-package/node_modules/hugr-lean/dist/cli/index.js",
+        "recall",
+        "gh-actions:402a69c32f065b86420d1bd41cbb76d8",
+        "--directory",
+        "docs/evidence/model-utility-080/recovery/gh-log-unknown"
+      ],
+      "stdoutHashMatches": true,
+      "byteCountMatches": true
+    },
+    {
+      "case": "summarize-read-recall",
+      "task": "r1-lean",
+      "call": 1,
+      "arguments": "{\"id\":\"151c9b727204f87793ba3c932acdfd7a\"}",
+      "receipt": "tasks/summarize-read-recall/r1-lean/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "605da49742ad4aeba750b2114d6098378a2c7dcfa7ecc63683226750b461f2a6",
+      "resultBytes": 22080,
+      "continuationExact": true,
+      "successfulCLI": true,
+      "error": null,
+      "command": [
+        "node",
+        "/home/runner/work/_temp/lean080-package/node_modules/hugr-lean/dist/cli/index.js",
+        "recall",
+        "151c9b727204f87793ba3c932acdfd7a",
+        "--directory",
+        "docs/evidence/model-utility-080/recovery/summarize-read-recall"
+      ],
+      "stdoutHashMatches": true,
+      "byteCountMatches": true
+    },
+    {
+      "case": "summarize-read-recall",
+      "task": "r2-lean",
+      "call": 1,
+      "arguments": "{\"id\":\"151c9b727204f87793ba3c932acdfd7a\"}",
+      "receipt": "tasks/summarize-read-recall/r2-lean/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "605da49742ad4aeba750b2114d6098378a2c7dcfa7ecc63683226750b461f2a6",
+      "resultBytes": 22080,
+      "continuationExact": true,
+      "successfulCLI": true,
+      "error": null,
+      "command": [
+        "node",
+        "/home/runner/work/_temp/lean080-package/node_modules/hugr-lean/dist/cli/index.js",
+        "recall",
+        "151c9b727204f87793ba3c932acdfd7a",
+        "--directory",
+        "docs/evidence/model-utility-080/recovery/summarize-read-recall"
+      ],
+      "stdoutHashMatches": true,
+      "byteCountMatches": true
+    },
+    {
+      "case": "summarize-read-recall",
+      "task": "r3-lean",
+      "call": 1,
+      "arguments": "{\"id\":\"151c9b727204f87793ba3c932acdfd7a\"}",
+      "receipt": "tasks/summarize-read-recall/r3-lean/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "605da49742ad4aeba750b2114d6098378a2c7dcfa7ecc63683226750b461f2a6",
+      "resultBytes": 22080,
+      "continuationExact": true,
+      "successfulCLI": true,
+      "error": null,
+      "command": [
+        "node",
+        "/home/runner/work/_temp/lean080-package/node_modules/hugr-lean/dist/cli/index.js",
+        "recall",
+        "151c9b727204f87793ba3c932acdfd7a",
+        "--directory",
+        "docs/evidence/model-utility-080/recovery/summarize-read-recall"
+      ],
+      "stdoutHashMatches": true,
+      "byteCountMatches": true
+    },
+    {
+      "case": "summarize-shell-recall",
+      "task": "r1-lean",
+      "call": 1,
+      "arguments": "{\"id\":\"06922ea4f182682097dcf8a02010e294\"}",
+      "receipt": "tasks/summarize-shell-recall/r1-lean/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "12c15b5241980e55f90be3ecec6dac3d28e7107c831e466691053ab41e1fe456",
+      "resultBytes": 22868,
+      "continuationExact": true,
+      "successfulCLI": true,
+      "error": null,
+      "command": [
+        "node",
+        "/home/runner/work/_temp/lean080-package/node_modules/hugr-lean/dist/cli/index.js",
+        "recall",
+        "06922ea4f182682097dcf8a02010e294",
+        "--directory",
+        "docs/evidence/model-utility-080/recovery/summarize-shell-recall"
+      ],
+      "stdoutHashMatches": true,
+      "byteCountMatches": true
+    },
+    {
+      "case": "summarize-shell-recall",
+      "task": "r2-lean",
+      "call": 1,
+      "arguments": "{\"id\":\"06922ea4f182682097dcf8a02010e294\"}",
+      "receipt": "tasks/summarize-shell-recall/r2-lean/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "12c15b5241980e55f90be3ecec6dac3d28e7107c831e466691053ab41e1fe456",
+      "resultBytes": 22868,
+      "continuationExact": true,
+      "successfulCLI": true,
+      "error": null,
+      "command": [
+        "node",
+        "/home/runner/work/_temp/lean080-package/node_modules/hugr-lean/dist/cli/index.js",
+        "recall",
+        "06922ea4f182682097dcf8a02010e294",
+        "--directory",
+        "docs/evidence/model-utility-080/recovery/summarize-shell-recall"
+      ],
+      "stdoutHashMatches": true,
+      "byteCountMatches": true
+    },
+    {
+      "case": "summarize-shell-recall",
+      "task": "r3-lean",
+      "call": 1,
+      "arguments": "{\"id\":\"06922ea4f182682097dcf8a02010e294\"}",
+      "receipt": "tasks/summarize-shell-recall/r3-lean/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "12c15b5241980e55f90be3ecec6dac3d28e7107c831e466691053ab41e1fe456",
+      "resultBytes": 22868,
+      "continuationExact": true,
+      "successfulCLI": true,
+      "error": null,
+      "command": [
+        "node",
+        "/home/runner/work/_temp/lean080-package/node_modules/hugr-lean/dist/cli/index.js",
+        "recall",
+        "06922ea4f182682097dcf8a02010e294",
+        "--directory",
+        "docs/evidence/model-utility-080/recovery/summarize-shell-recall"
+      ],
+      "stdoutHashMatches": true,
+      "byteCountMatches": true
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "task": "r1-lean",
+      "call": 1,
+      "arguments": "{\"id\":\"4a3d807645f4f2379936b9508239e896\"}",
+      "receipt": "tasks/summarize-webfetch-recall/r1-lean/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "9d367e5f3d28506621cf0c6be554656ec0448e83609884d56b3f45b635d7211d",
+      "resultBytes": 29661,
+      "continuationExact": true,
+      "successfulCLI": true,
+      "error": null,
+      "command": [
+        "node",
+        "/home/runner/work/_temp/lean080-package/node_modules/hugr-lean/dist/cli/index.js",
+        "recall",
+        "4a3d807645f4f2379936b9508239e896",
+        "--directory",
+        "docs/evidence/model-utility-080/recovery/summarize-webfetch-recall"
+      ],
+      "stdoutHashMatches": true,
+      "byteCountMatches": true
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "task": "r2-lean",
+      "call": 1,
+      "arguments": "{\"id\":\"4a3d807645f4f2379936b9508239e896\"}",
+      "receipt": "tasks/summarize-webfetch-recall/r2-lean/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "9d367e5f3d28506621cf0c6be554656ec0448e83609884d56b3f45b635d7211d",
+      "resultBytes": 29661,
+      "continuationExact": true,
+      "successfulCLI": true,
+      "error": null,
+      "command": [
+        "node",
+        "/home/runner/work/_temp/lean080-package/node_modules/hugr-lean/dist/cli/index.js",
+        "recall",
+        "4a3d807645f4f2379936b9508239e896",
+        "--directory",
+        "docs/evidence/model-utility-080/recovery/summarize-webfetch-recall"
+      ],
+      "stdoutHashMatches": true,
+      "byteCountMatches": true
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "task": "r3-lean",
+      "call": 1,
+      "arguments": "{\"id\":\"4a3d807645f4f2379936b9508239e896\"}",
+      "receipt": "tasks/summarize-webfetch-recall/r3-lean/call-1/tool-0/tool-receipt.json",
+      "resultSha256": "9d367e5f3d28506621cf0c6be554656ec0448e83609884d56b3f45b635d7211d",
+      "resultBytes": 29661,
+      "continuationExact": true,
+      "successfulCLI": true,
+      "error": null,
+      "command": [
+        "node",
+        "/home/runner/work/_temp/lean080-package/node_modules/hugr-lean/dist/cli/index.js",
+        "recall",
+        "4a3d807645f4f2379936b9508239e896",
+        "--directory",
+        "docs/evidence/model-utility-080/recovery/summarize-webfetch-recall"
+      ],
+      "stdoutHashMatches": true,
+      "byteCountMatches": true
+    }
+  ],
+  "successfulCLIRecalls": 18,
+  "rejectedRecallRequests": 3,
+  "answerRetries": 21,
+  "dockerShapeAudit": [
+    {
+      "case": "profile-docker-ps-running",
+      "repetition": 1,
+      "arm": "lean",
+      "call": 1,
+      "generationId": "gen-1797016337-3PAt5mbnDjkFN32TL5HQ",
+      "response": "tasks/profile-docker-ps-running/r1-lean/call-1/response.json",
+      "responseSha256": "e99568f4fa1791684b856d654b2582cf5ebbfe06cdd170ce51b32315ffb20b52",
+      "usage": {
+        "input": 295,
+        "output": 886,
+        "total": 1181,
+        "reasoning": 757,
+        "cachedInput": 0
+      },
+      "finishReason": "stop",
+      "strictCorrect": false,
+      "hasToolCalls": false,
+      "onlyDifferenceSingletonPublishedArray": true,
+      "notRegraded": true
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "repetition": 1,
+      "arm": "lean",
+      "call": 2,
+      "generationId": "gen-1797016341-97kf3mCsGjlgZPaodqHU",
+      "response": "tasks/profile-docker-ps-running/r1-lean/call-2/response.json",
+      "responseSha256": "a05d3dd61c51725dc00a65c3ace563950f838cdd925dd71d1cfd69e0b1640b1b",
+      "usage": {
+        "input": 1198,
+        "output": 866,
+        "total": 2064,
+        "reasoning": 711,
+        "cachedInput": 244
+      },
+      "finishReason": "stop",
+      "strictCorrect": false,
+      "hasToolCalls": false,
+      "onlyDifferenceSingletonPublishedArray": true,
+      "notRegraded": true
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "repetition": 1,
+      "arm": "lean",
+      "call": 3,
+      "generationId": "gen-1797016345-JrhHDxjbjdxn4vaf8rdo",
+      "response": "tasks/profile-docker-ps-running/r1-lean/call-3/response.json",
+      "responseSha256": "409741bc8d0ed8bb1764a3e3750b85c638f9a8cd070fa434126785c9e93c05fe",
+      "usage": {
+        "input": 2055,
+        "output": 664,
+        "total": 2719,
+        "reasoning": 539,
+        "cachedInput": 1140
+      },
+      "finishReason": "stop",
+      "strictCorrect": false,
+      "hasToolCalls": false,
+      "onlyDifferenceSingletonPublishedArray": true,
+      "notRegraded": true
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "repetition": 1,
+      "arm": "native",
+      "call": 1,
+      "generationId": "gen-1797016348-XSE0LgwG7bRfI3P7GiYD",
+      "response": "tasks/profile-docker-ps-running/r1-native/call-1/response.json",
+      "responseSha256": "15c3e53b72718b40bb76dedd62705cf2138955aa6f895ffa0b31d462e98beb15",
+      "usage": {
+        "input": 297,
+        "output": 856,
+        "total": 1153,
+        "reasoning": 732,
+        "cachedInput": 116
+      },
+      "finishReason": "stop",
+      "strictCorrect": false,
+      "hasToolCalls": false,
+      "onlyDifferenceSingletonPublishedArray": true,
+      "notRegraded": true
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "repetition": 1,
+      "arm": "native",
+      "call": 2,
+      "generationId": "gen-1797016353-8l2H3r9ZQHu6nPPijkRB",
+      "response": "tasks/profile-docker-ps-running/r1-native/call-2/response.json",
+      "responseSha256": "179fd462eec5a4ceab9ffb8ed76aae5dfca47711c30292a7603277fa2dff800e",
+      "usage": {
+        "input": 1175,
+        "output": 1105,
+        "total": 2280,
+        "reasoning": 950,
+        "cachedInput": 244
+      },
+      "finishReason": "stop",
+      "strictCorrect": false,
+      "hasToolCalls": false,
+      "onlyDifferenceSingletonPublishedArray": true,
+      "notRegraded": true
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "repetition": 1,
+      "arm": "native",
+      "call": 3,
+      "generationId": "gen-1797016357-HjGjYUOEiIRnSoLtaLp7",
+      "response": "tasks/profile-docker-ps-running/r1-native/call-3/response.json",
+      "responseSha256": "e234474c06a1985ba7de3e8d968e459ffc45b9a8bd125eda898d965996a80c60",
+      "usage": {
+        "input": 2271,
+        "output": 598,
+        "total": 2869,
+        "reasoning": 482,
+        "cachedInput": 1140
+      },
+      "finishReason": "stop",
+      "strictCorrect": false,
+      "hasToolCalls": false,
+      "onlyDifferenceSingletonPublishedArray": true,
+      "notRegraded": true
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "repetition": 2,
+      "arm": "lean",
+      "call": 1,
+      "generationId": "gen-1797017019-o8CgKUgbr0lhJuzX6P32",
+      "response": "tasks/profile-docker-ps-running/r2-lean/call-1/response.json",
+      "responseSha256": "ab1c071a647212c3dadbe92788c9cbc4f025fe380007a13c95d3fc3881007e06",
+      "usage": {
+        "input": 295,
+        "output": 878,
+        "total": 1173,
+        "reasoning": 757,
+        "cachedInput": 116
+      },
+      "finishReason": "stop",
+      "strictCorrect": false,
+      "hasToolCalls": false,
+      "onlyDifferenceSingletonPublishedArray": true,
+      "notRegraded": true
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "repetition": 2,
+      "arm": "lean",
+      "call": 2,
+      "generationId": "gen-1797017023-hFB9qbq4qUF9gba09G76",
+      "response": "tasks/profile-docker-ps-running/r2-lean/call-2/response.json",
+      "responseSha256": "9761cc2639e76db2d52b3b1c9f6dd561bb8c3613082f88635975748db9f847c5",
+      "usage": {
+        "input": 1198,
+        "output": 860,
+        "total": 2058,
+        "reasoning": 711,
+        "cachedInput": 244
+      },
+      "finishReason": "stop",
+      "strictCorrect": false,
+      "hasToolCalls": false,
+      "onlyDifferenceSingletonPublishedArray": true,
+      "notRegraded": true
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "repetition": 2,
+      "arm": "lean",
+      "call": 3,
+      "generationId": "gen-1797017027-jmPLSP422EKUSbI2QQ5v",
+      "response": "tasks/profile-docker-ps-running/r2-lean/call-3/response.json",
+      "responseSha256": "2cc5454ff1f6687828c193bcde80f9d38822f5b2c10cd20faa976f0b88e24643",
+      "usage": {
+        "input": 2055,
+        "output": 665,
+        "total": 2720,
+        "reasoning": 539,
+        "cachedInput": 1140
+      },
+      "finishReason": "stop",
+      "strictCorrect": false,
+      "hasToolCalls": false,
+      "onlyDifferenceSingletonPublishedArray": true,
+      "notRegraded": true
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "repetition": 2,
+      "arm": "native",
+      "call": 1,
+      "generationId": "gen-1797017004-4vtYyUWtFp1hSeG3MFiV",
+      "response": "tasks/profile-docker-ps-running/r2-native/call-1/response.json",
+      "responseSha256": "f9241028d750ad6b4508ef763b9bec4074bab7bcb3fac06fc12147ce517d67e9",
+      "usage": {
+        "input": 297,
+        "output": 835,
+        "total": 1132,
+        "reasoning": 732,
+        "cachedInput": 0
+      },
+      "finishReason": "stop",
+      "strictCorrect": false,
+      "hasToolCalls": false,
+      "onlyDifferenceSingletonPublishedArray": true,
+      "notRegraded": true
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "repetition": 2,
+      "arm": "native",
+      "call": 2,
+      "generationId": "gen-1797017008-SOGkAdrqQ6u5tujyuuzo",
+      "response": "tasks/profile-docker-ps-running/r2-native/call-2/response.json",
+      "responseSha256": "27ff78f3cb6712825006d65d8ced77a37fc2bd2acbd123e6ff4e7e40a62c92e4",
+      "usage": {
+        "input": 1175,
+        "output": 1085,
+        "total": 2260,
+        "reasoning": 950,
+        "cachedInput": 244
+      },
+      "finishReason": "stop",
+      "strictCorrect": false,
+      "hasToolCalls": false,
+      "onlyDifferenceSingletonPublishedArray": true,
+      "notRegraded": true
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "repetition": 2,
+      "arm": "native",
+      "call": 3,
+      "generationId": "gen-1797017014-3m1g5xBJ3RaLZiuKEREz",
+      "response": "tasks/profile-docker-ps-running/r2-native/call-3/response.json",
+      "responseSha256": "a7e62e80150c1ebf5e2d056f76acf07d5bfd89d5942c20033f6f75b617209b4c",
+      "usage": {
+        "input": 2271,
+        "output": 610,
+        "total": 2881,
+        "reasoning": 482,
+        "cachedInput": 1140
+      },
+      "finishReason": "stop",
+      "strictCorrect": false,
+      "hasToolCalls": false,
+      "onlyDifferenceSingletonPublishedArray": true,
+      "notRegraded": true
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "repetition": 3,
+      "arm": "lean",
+      "call": 1,
+      "generationId": "gen-1797017662-b1FuLP4GqLAH2GKZhwYW",
+      "response": "tasks/profile-docker-ps-running/r3-lean/call-1/response.json",
+      "responseSha256": "fff30ca16df9c644c8318b7f01e1a6853ad97e5d8efafb05d0c68ebef203fa2e",
+      "usage": {
+        "input": 295,
+        "output": 879,
+        "total": 1174,
+        "reasoning": 757,
+        "cachedInput": 0
+      },
+      "finishReason": "stop",
+      "strictCorrect": false,
+      "hasToolCalls": false,
+      "onlyDifferenceSingletonPublishedArray": true,
+      "notRegraded": true
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "repetition": 3,
+      "arm": "lean",
+      "call": 2,
+      "generationId": "gen-1797017666-evITzopCcaMrjZJWx4bA",
+      "response": "tasks/profile-docker-ps-running/r3-lean/call-2/response.json",
+      "responseSha256": "81b971b53a2fd1b6c2e1839c5b4c732b12c2c90cb61ec68dfec1b97c0b1e3dcb",
+      "usage": {
+        "input": 1198,
+        "output": 847,
+        "total": 2045,
+        "reasoning": 711,
+        "cachedInput": 244
+      },
+      "finishReason": "stop",
+      "strictCorrect": false,
+      "hasToolCalls": false,
+      "onlyDifferenceSingletonPublishedArray": true,
+      "notRegraded": true
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "repetition": 3,
+      "arm": "lean",
+      "call": 3,
+      "generationId": "gen-1797017671-PQotZ5nhWAzvtYFfesXm",
+      "response": "tasks/profile-docker-ps-running/r3-lean/call-3/response.json",
+      "responseSha256": "6a783e2763e39f8f30b8c06c56910bfe807eee3e997869d928a6f7673d92d93f",
+      "usage": {
+        "input": 2055,
+        "output": 642,
+        "total": 2697,
+        "reasoning": 539,
+        "cachedInput": 1140
+      },
+      "finishReason": "stop",
+      "strictCorrect": false,
+      "hasToolCalls": false,
+      "onlyDifferenceSingletonPublishedArray": true,
+      "notRegraded": true
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "repetition": 3,
+      "arm": "native",
+      "call": 1,
+      "generationId": "gen-1797017674-qAXpiXIJARNuyCgkAyYz",
+      "response": "tasks/profile-docker-ps-running/r3-native/call-1/response.json",
+      "responseSha256": "0c081ef5cc321ff45a46af0b443c1fdea858a31aaa265427011d966dc00bec0c",
+      "usage": {
+        "input": 297,
+        "output": 863,
+        "total": 1160,
+        "reasoning": 732,
+        "cachedInput": 116
+      },
+      "finishReason": "stop",
+      "strictCorrect": false,
+      "hasToolCalls": false,
+      "onlyDifferenceSingletonPublishedArray": true,
+      "notRegraded": true
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "repetition": 3,
+      "arm": "native",
+      "call": 2,
+      "generationId": "gen-1797017678-TWw5JGdXmpFMAGhPULIb",
+      "response": "tasks/profile-docker-ps-running/r3-native/call-2/response.json",
+      "responseSha256": "1c13e7383169ecac2c5aa349b6f007c0fa7ae132bf5aeceddb3dcfd98aaffeb8",
+      "usage": {
+        "input": 1175,
+        "output": 1094,
+        "total": 2269,
+        "reasoning": 950,
+        "cachedInput": 244
+      },
+      "finishReason": "stop",
+      "strictCorrect": false,
+      "hasToolCalls": false,
+      "onlyDifferenceSingletonPublishedArray": true,
+      "notRegraded": true
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "repetition": 3,
+      "arm": "native",
+      "call": 3,
+      "generationId": "gen-1797017690-vIy5guZdRjIO9GiNrIyE",
+      "response": "tasks/profile-docker-ps-running/r3-native/call-3/response.json",
+      "responseSha256": "aa27bea93b058ceed86e2b0647a92ba68576af29b9449f5272fb22a38bcaca4e",
+      "usage": {
+        "input": 2271,
+        "output": 597,
+        "total": 2868,
+        "reasoning": 482,
+        "cachedInput": 1140
+      },
+      "finishReason": "stop",
+      "strictCorrect": false,
+      "hasToolCalls": false,
+      "onlyDifferenceSingletonPublishedArray": true,
+      "notRegraded": true
+    }
+  ],
+  "statusCounts": {
+    "FAIL econômico": 25,
+    "PASS delimitado": 30,
+    "INCONCLUSIVO": 7
+  },
+  "sourceHashes": {
+    "cases": "2ae6f40982a87c58993ed999551569885afd0cc76c7a3581a37a0ad1c444ca76",
+    "plan": "dbaedfb9782341215126f95a93ba1b6d3e4b40e4219d0f6f928d1161f860dd7a",
+    "execution": "48cd868ed65717677f6dc4deb7a81231e67ffeb8928f8960d6cb596f8c6f77e6",
+    "reconciledSummary": "ae5604df83c4472da1191293348818c62782c8599b042d66ab5ffcf4536f3687",
+    "archiveIntake": "ab8c4998b2a0fd24edbd1b49e6b479b7060179caef044a3071dcea754ddcdc73",
+    "executor": "c6abda864245a5de1dc1ca76cfd32a92a140d1fc07d50ff6ad2f6691aa1507b5",
+    "rawAuditor": "81e571a94b31f6034c9eb3ac56e08605052d9b5f614b807d8f41f0692e55e129"
+  },
+  "noOracleChanges": true,
+  "nativeActivationClaim": false,
+  "proofLimits": "Controlled fixed-observation replay; no claim about total native host sessions or unseen workloads.",
+  "unknownUsageAttempts": 0,
+  "attemptedTasks": 372,
+  "terminalTasks": 372,
+  "validPairs": 186,
+  "threeValidPairCases": 62,
+  "overviewCounterCheck": "matched",
+  "executionStatus": "completed",
+  "elapsedSeconds": 2105.9272809870004,
+  "hashIdentityConfigurationGradeErrors": [],
+  "totalNonReasoningCompletionRemainder": 41570,
+  "priorCohortsSeparate": {
+    "knownTokens": 276655,
+    "unknownUsageAttempts": 4,
+    "notAnEconomicComparison": true
+  },
+  "campaignAdministrativeSubtotal": {
+    "attemptedCalls": 656,
+    "knownTokens": 1238651,
+    "unknownUsageAttempts": 4,
+    "notAnEconomicComparison": true
+  },
+  "artifact": {
+    "artifactId": 16561554189,
+    "artifactName": "lean080-model-utility-b67eac1bae31723b8cc25cf08e47b6851a9e8256-48854415226-1",
+    "runId": 48854415226,
+    "originalZip": "/workspace/scratch/17f298731cc3/lean080-muse2.zip",
+    "zipBytes": 5550980,
+    "officialDigest": "sha256:78d069064068dcbd9a1f005d16bc7e8b11750192b91b494022a01574367c42fe",
+    "actualSha256": "78d069064068dcbd9a1f005d16bc7e8b11750192b91b494022a01574367c42fe",
+    "officialDigestMatched": true,
+    "crcVerified": true,
+    "safelyExtracted": true,
+    "destination": "/workspace/scratch/17f298731cc3/lean080-muse2",
+    "fileCount": 2448
+  }
+}

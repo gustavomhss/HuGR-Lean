@@ -1,0 +1,167 @@
+{
+  "schema": "hugr-lean/model-utility-080/supplemental-presentations/1",
+  "source": "624da70d48e601b9e602790db987ecf7e57284d3",
+  "packageSha256": "e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687",
+  "semanticModelExecuted": false,
+  "caseCount": 2,
+  "casesSha256": "2703bdc52a326657b9d6006c63b93f96d6f1a70545e839a37675861da79d56ff",
+  "originalCasesUnchangedSha256": "2b0e25a65fdb4e096a7a6a5735fcb4c7d05872870578f936f185c8f69ef67a67",
+  "supplementalBudget": {
+    "plannedPairs": 6,
+    "plannedTasks": 12,
+    "maximumCallsPerTask": 3
+  },
+  "equalities": [
+    {
+      "case": "profile-rg",
+      "relation": "Admitted native foreground rg uses runObserved -> shell-relay reduced -> core.filter after EOF; same complete zero-exit bytes and admitted literal argv.",
+      "command": "rg -n --no-heading --with-filename --color=never fn src/main.rs",
+      "argv": [
+        "rg",
+        "-n",
+        "--no-heading",
+        "--with-filename",
+        "--color=never",
+        "fn",
+        "src/main.rs"
+      ],
+      "inputSha256": "01b439f0f45020a4ce48f56de6d3fa76fdd8bb6b6021aff134fa0c8d7ea36ad9",
+      "outputSha256": "cdddc01a5214fbc6e7b2b25b1e1453dff0eb8d2ccb852de7388c209f181d8c51",
+      "equal": true,
+      "newModelTaskRequired": false,
+      "nativeActivationObserved": false,
+      "inspectedChain": [
+        "src/cli/global-run.ts:admittedTerminalSearch/main",
+        "src/cli/runner.ts:runObserved",
+        "src/cli/shell-relay.ts:reduced",
+        "src/core/index.ts:filter"
+      ],
+      "packagedChain": [
+        {
+          "path": "cli/global-run.js",
+          "sha256": "1c49d960949c32b0a2d6be4df5d5d6ded42abf6b5e7eecf9d5c3531d66660409"
+        },
+        {
+          "path": "cli/runner.js",
+          "sha256": "70765a1656875f097d2f0bf97b27c09becebdd3713b08984dd904e6c4f738d47"
+        },
+        {
+          "path": "cli/shell-relay.js",
+          "sha256": "e5f14edcdcf1ae5103971178ed084bfa36101e6be5cfc40595bb9c9ac7c7d094"
+        },
+        {
+          "path": "core/index.js",
+          "sha256": "e22b844192eb9a9972fec9a273b242aa1d58e7392bfba264fb23e625c57ce9da"
+        },
+        {
+          "path": "profiles/formats.js",
+          "sha256": "edb41926f1c8dee3ddcd4cd018e857029db4ea950c83084fd6a2e95dc70c5cfc"
+        }
+      ],
+      "sourceChain": [
+        {
+          "path": "src/cli/global-run.ts",
+          "sha256": "51a5f5c2c382967ba14432a1343e0ba74c8e10be71027eb2c939519754cc0221",
+          "commit": "624da70d48e601b9e602790db987ecf7e57284d3",
+          "url": "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/src/cli/global-run.ts",
+          "selector": null,
+          "provenance": "Pinned admission and renderer dispatch code inspected."
+        },
+        {
+          "path": "src/cli/runner.ts",
+          "sha256": "64217f2d502006d85815ff93107eb902417f76dce1cfe174f7a0ebdbb7aeca79",
+          "commit": "624da70d48e601b9e602790db987ecf7e57284d3",
+          "url": "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/src/cli/runner.ts",
+          "selector": null,
+          "provenance": "Pinned admission and renderer dispatch code inspected."
+        },
+        {
+          "path": "src/cli/shell-relay.ts",
+          "sha256": "50d2c66a104c31234e318475134869fda225cb57836fd6da020bc201e5324092",
+          "commit": "624da70d48e601b9e602790db987ecf7e57284d3",
+          "url": "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/src/cli/shell-relay.ts",
+          "selector": null,
+          "provenance": "Pinned admission and renderer dispatch code inspected."
+        }
+      ],
+      "limit": "Payload equality is demonstrated only after the documented foreground admission conditions. TTY/session ownership, shared sinks, environment, producer execution and model delivery were not newly exercised; no whole-host PASS is inferred."
+    }
+  ],
+  "controls": [
+    {
+      "id": "bun-pipes-test-fail",
+      "passthrough": true,
+      "stdoutSha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderrSha256": "cd34227cc83ecda9dc655788d43ea8a608ee3af4bd3dae76dfabcf012e076633"
+    },
+    {
+      "id": "bun-pipes-test-log",
+      "passthrough": true,
+      "stdoutSha256": "e4e5b8b837d3e120a4ac2e999debf6945bd9f326e1eef1af7a9429ce5e2d3ffe",
+      "stderrSha256": "4fd3f6c97c95b16b5d37c53390d2966eafccf1572f06a72238fa36d61257e50b"
+    },
+    {
+      "id": "bun-pipes-test-mixed",
+      "passthrough": true,
+      "stdoutSha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+      "stderrSha256": "6c82ca1756c73c4de9dd0fa26f3a05dc14b0e1c2f1cd50ca8aa754b16deff933"
+    },
+    {
+      "id": "bun-pipes-incomplete",
+      "passthrough": true
+    },
+    {
+      "id": "eslint-error-envelope",
+      "passthrough": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "native-bun-pipes-test",
+      "inputBytes": 343,
+      "outputBytes": 293,
+      "inputSha256": "3e2fd25484f85577e98cd876f56aa17cf1b6648ecb5bc52d5f6d3b11127578ab",
+      "outputSha256": "2ca42119d400d682f40743cc856f31d7091d479938c3995dd9aa076b3f8d87af",
+      "packageSha256": "e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687",
+      "nativeActivationObserved": false,
+      "entry": "filterBunSession",
+      "mode": "separate-pipes renderer replay",
+      "command": "bun test ./tests/pass.test.ts",
+      "producer": "Bun 1.4.5 (a7733435c); macOS Intel; archived separate-pipe capture",
+      "moduleSha256": "33c2cf022e9052e6aeb341bd43977701762fa5a084a75513318e8e3003fd0344",
+      "status": "reduced",
+      "sourceStreams": {
+        "stdoutSha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+        "stderrSha256": "96b05c72ddd5e6027bb57ae37e5b9c86f9ff7e4755af7d642901c2e83a04a577",
+        "stdoutBytes": 28,
+        "stderrBytes": 300
+      },
+      "transformedStreams": {
+        "stdoutSha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+        "stderrSha256": "46a00733bd79923aeb195c7ad2270cbea32328df04afeed0b4a5c6b3af6c90d5",
+        "stdoutBytes": 28,
+        "stderrBytes": 250
+      },
+      "oracleMethod": "Parse raw (pass) lines and exact footer, including absent last-case duration. Never read capture.expected."
+    },
+    {
+      "id": "native-eslint-foreground",
+      "inputBytes": 724,
+      "outputBytes": 723,
+      "inputSha256": "1af411f06156ac170256e07d883184dcb2bf91ab7e5077170eec99e0db056867",
+      "outputSha256": "ad310a7d328c5c0bd67be5970258b9497f25a9f70f11667b7ee03d0ca218d749",
+      "packageSha256": "e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687",
+      "nativeActivationObserved": false,
+      "entry": "eslintWarningTerminalReport().reduce",
+      "mode": "foreground renderer replay",
+      "command": "eslint alpha.js unicode.js",
+      "producer": "ESLint 9.37.0; archived Darwin x64 noncolored native capture",
+      "moduleSha256": "2026fab39a7fb2e6094fb595d9febcd21ebe2a769d15a74d53e83753354a62fe",
+      "status": "reduced",
+      "comparedProfileCase": "profile-eslint",
+      "profileOutputSha256": "d305f509b8c3c1690cccd924d41c101914f9f8df3a4a92f375f6368fea82613e",
+      "sameAsProfile": false,
+      "oracleMethod": "Independently parse the raw multiline warning, footer and fixable count. Verify agreement with earlier frozen oracle."
+    }
+  ]
+}

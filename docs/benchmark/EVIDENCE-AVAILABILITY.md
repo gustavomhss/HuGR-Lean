@@ -6,6 +6,18 @@ Read this page with the [extension results](EXTENSION-RESULTS.md) and the
 7 December 2026. It is an inventory of accessible evidence, not a fresh
 benchmark, new model campaign, or verification of future release bytes.
 
+For the published 0.8.0 task-level model and token audit, see the
+[validation brief](LEAN-080-MODEL-UTILITY-BRIEF.md) and
+[evidence matrix](LEAN-080-MODEL-UTILITY-MATRIX.md).
+
+The completed audit is recorded in the [final validation report](LEAN-080-MODEL-UTILITY-FINAL.md),
+[final feature matrix](../evidence/model-utility-080/final-matrix.md) and
+[receipt index](../evidence/model-utility-080/README.md). New provider request/response
+archives are retained unchanged in Git, with SHA-256, CRC, Actions provenance and
+an offline reconciler. Reused historical artifacts retain their original links,
+digests and explicit transfer limits. Unknown usage and interrupted attempts are
+preserved, including the user-requested change from Nemotron to Muse Ember.
+
 | Measurement | Evidence retained in Git | External evidence and replay boundary |
 | --- | --- | --- |
 | Docker default tables | [Raw and expected captures](../../fixtures/profiles/docker-ps) and native receipt with SHA-256 | Offline byte comparison is possible without live Docker. Fresh native testing exercises a different observation. |

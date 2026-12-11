@@ -1,0 +1,776 @@
+﻿2026-12-11T19:05:27.7755550Z Current runner version: '2.338.2'
+2026-12-11T19:05:27.7776086Z ##[group]Runner Image Provisioner
+2026-12-11T19:05:27.7776938Z Hosted Compute Agent
+2026-12-11T19:05:27.7777464Z Version: 20261111.635
+2026-12-11T19:05:27.7777942Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T19:05:27.7778453Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T19:05:27.7778977Z Worker ID: {f1de1131-2420-4685-adb6-9bb12a37818d}
+2026-12-11T19:05:27.7779492Z Region: us-east-1
+2026-12-11T19:05:27.7779882Z Cloud: AWS
+2026-12-11T19:05:27.7780291Z ##[endgroup]
+2026-12-11T19:05:27.7781477Z ##[group]Operating System
+2026-12-11T19:05:27.7781970Z Ubuntu
+2026-12-11T19:05:27.7782343Z 24.04.5
+2026-12-11T19:05:27.7782869Z LTS
+2026-12-11T19:05:27.7783252Z ##[endgroup]
+2026-12-11T19:05:27.7783659Z ##[group]Runner Image
+2026-12-11T19:05:27.7784119Z Image: ubuntu-24.04
+2026-12-11T19:05:27.7784522Z Version: 20261129.29.1
+2026-12-11T19:05:27.7785479Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-11T19:05:27.7786803Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-11T19:05:27.7787578Z ##[endgroup]
+2026-12-11T19:05:27.7788390Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T19:05:27.7790189Z Contents: read
+2026-12-11T19:05:27.7790629Z Metadata: read
+2026-12-11T19:05:27.7791089Z ##[endgroup]
+2026-12-11T19:05:27.7792621Z Secret source: Actions
+2026-12-11T19:05:27.7793337Z Cache mode: write
+2026-12-11T19:05:27.7793863Z Prepare workflow directory
+2026-12-11T19:05:27.8067934Z Prepare all required actions
+2026-12-11T19:05:27.8104709Z Getting action download info
+2026-12-11T19:05:28.1291095Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-11T19:05:29.9761255Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-11T19:05:30.1727510Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-11T19:05:30.5267815Z Complete job name: validate
+2026-12-11T19:05:30.6041062Z ##[group]Run actions/checkout@v4
+2026-12-11T19:05:30.6042176Z with:
+2026-12-11T19:05:30.6042954Z   ref: b67eac1bae31723b8cc25cf08e47b6851a9e8256
+2026-12-11T19:05:30.6043984Z   persist-credentials: false
+2026-12-11T19:05:30.6044855Z   repository: gustavomhss/HuGR-Lean
+2026-12-11T19:05:30.6051198Z   token: ***
+2026-12-11T19:05:30.6051915Z   ssh-strict: true
+2026-12-11T19:05:30.6052626Z   ssh-user: git
+2026-12-11T19:05:30.6053348Z   clean: true
+2026-12-11T19:05:30.6054081Z   sparse-checkout-cone-mode: true
+2026-12-11T19:05:30.6054927Z   fetch-depth: 1
+2026-12-11T19:05:30.6055695Z   fetch-tags: false
+2026-12-11T19:05:30.6056419Z   show-progress: true
+2026-12-11T19:05:30.6057325Z   lfs: false
+2026-12-11T19:05:30.6058037Z   submodules: false
+2026-12-11T19:05:30.6058782Z   set-safe-directory: true
+2026-12-11T19:05:30.6059634Z   allow-unsafe-pr-checkout: false
+2026-12-11T19:05:30.6060664Z ##[endgroup]
+2026-12-11T19:05:33.7434518Z Syncing repository: gustavomhss/HuGR-Lean
+2026-12-11T19:05:33.7436067Z ##[group]Getting Git version info
+2026-12-11T19:05:33.7436436Z Working directory is '/home/runner/work/HuGR-Lean/HuGR-Lean'
+2026-12-11T19:05:33.7437491Z [command]/usr/bin/git version
+2026-12-11T19:05:34.0703818Z git version 2.56.1
+2026-12-11T19:05:34.0719392Z ##[endgroup]
+2026-12-11T19:05:34.0733346Z Temporarily overriding HOME='/home/runner/work/_temp/f5ba262e-cd1f-4f28-b0ac-c6dd6b7bf78b' before making global git config changes
+2026-12-11T19:05:34.0734113Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T19:05:34.0738167Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean
+2026-12-11T19:05:34.0792326Z Deleting the contents of '/home/runner/work/HuGR-Lean/HuGR-Lean'
+2026-12-11T19:05:34.0794568Z ##[group]Initializing the repository
+2026-12-11T19:05:34.0798304Z [command]/usr/bin/git init /home/runner/work/HuGR-Lean/HuGR-Lean
+2026-12-11T19:05:34.1935153Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T19:05:34.1935873Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T19:05:34.1936529Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T19:05:34.1937132Z hint: call:
+2026-12-11T19:05:34.1937452Z hint:
+2026-12-11T19:05:34.1937842Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T19:05:34.1938197Z hint:
+2026-12-11T19:05:34.1938536Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T19:05:34.1938971Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T19:05:34.1939332Z hint:
+2026-12-11T19:05:34.1939614Z hint: 	git branch -m <name>
+2026-12-11T19:05:34.1939887Z hint:
+2026-12-11T19:05:34.1940238Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T19:05:34.1945198Z Initialized empty Git repository in /home/runner/work/HuGR-Lean/HuGR-Lean/.git/
+2026-12-11T19:05:34.1955124Z [command]/usr/bin/git remote add origin https://github.com/gustavomhss/HuGR-Lean
+2026-12-11T19:05:34.2011547Z ##[endgroup]
+2026-12-11T19:05:34.2012324Z ##[group]Disabling automatic garbage collection
+2026-12-11T19:05:34.2014366Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T19:05:34.2039089Z ##[endgroup]
+2026-12-11T19:05:34.2039726Z ##[group]Setting up auth
+2026-12-11T19:05:34.2044602Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T19:05:34.2071587Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T19:05:34.6110152Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T19:05:34.6143922Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T19:05:34.6288104Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T19:05:34.6316941Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T19:05:34.6470437Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T19:05:34.6497539Z ##[endgroup]
+2026-12-11T19:05:34.6498074Z ##[group]Fetching the repository
+2026-12-11T19:05:34.6511255Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin b67eac1bae31723b8cc25cf08e47b6851a9e8256
+2026-12-11T19:05:35.8250305Z From https://github.com/gustavomhss/HuGR-Lean
+2026-12-11T19:05:35.8250976Z  * branch            b67eac1bae31723b8cc25cf08e47b6851a9e8256 -> FETCH_HEAD
+2026-12-11T19:05:35.8254306Z ##[endgroup]
+2026-12-11T19:05:35.8254791Z ##[group]Determining the checkout info
+2026-12-11T19:05:35.8256739Z ##[endgroup]
+2026-12-11T19:05:35.8261855Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T19:05:35.8334229Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T19:05:35.8360501Z ##[group]Checking out the ref
+2026-12-11T19:05:35.8364200Z [command]/usr/bin/git checkout --progress --force b67eac1bae31723b8cc25cf08e47b6851a9e8256
+2026-12-11T19:05:36.2103997Z Note: switching to 'b67eac1bae31723b8cc25cf08e47b6851a9e8256'.
+2026-12-11T19:05:36.2104507Z 
+2026-12-11T19:05:36.2104723Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-11T19:05:36.2105133Z changes and commit them, and you can discard any commits you make in this
+2026-12-11T19:05:36.2105569Z state without impacting any branches by switching back to a branch.
+2026-12-11T19:05:36.2105818Z 
+2026-12-11T19:05:36.2105971Z If you want to create a new branch to retain commits you create, you may
+2026-12-11T19:05:36.2106796Z do so (now or later) by using -c with the switch command. Example:
+2026-12-11T19:05:36.2107035Z 
+2026-12-11T19:05:36.2107182Z   git switch -c <new-branch-name>
+2026-12-11T19:05:36.2107356Z 
+2026-12-11T19:05:36.2107514Z Or undo this operation with:
+2026-12-11T19:05:36.2107730Z 
+2026-12-11T19:05:36.2107866Z   git switch -
+2026-12-11T19:05:36.2108061Z 
+2026-12-11T19:05:36.2108334Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-11T19:05:36.2108711Z 
+2026-12-11T19:05:36.2109138Z HEAD is now at b67eac1 test(lean): honor Muse mandatory reasoning and retain rejected attempt [lean080-utility-muse-r2]
+2026-12-11T19:05:36.2126995Z ##[endgroup]
+2026-12-11T19:05:36.2171930Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T19:05:36.2193479Z b67eac1bae31723b8cc25cf08e47b6851a9e8256
+2026-12-11T19:05:36.2201555Z ##[group]Removing auth
+2026-12-11T19:05:36.2205497Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T19:05:36.2231203Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T19:05:36.2394555Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T19:05:36.2418439Z http.https://github.com/.extraheader
+2026-12-11T19:05:36.2428832Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T19:05:36.2447884Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T19:05:36.2602948Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T19:05:36.2628753Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T19:05:36.2785534Z ##[endgroup]
+2026-12-11T19:05:36.2980689Z ##[group]Run actions/setup-node@v4
+2026-12-11T19:05:36.2980988Z with:
+2026-12-11T19:05:36.2981199Z   node-version: 22.17.1
+2026-12-11T19:05:36.2981413Z   cache: npm
+2026-12-11T19:05:36.2981660Z   always-auth: false
+2026-12-11T19:05:36.2981882Z   check-latest: false
+2026-12-11T19:05:36.2983890Z   token: ***
+2026-12-11T19:05:36.2984101Z ##[endgroup]
+2026-12-11T19:05:36.5249367Z Attempting to download 22.17.1...
+2026-12-11T19:05:36.5816795Z (node:2232) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T19:05:36.5817675Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T19:05:37.0793827Z Acquiring 22.17.1 - x64 from https://github.com/actions/node-versions/releases/download/22.17.1-16309770702/node-22.17.1-linux-x64.tar.gz
+2026-12-11T19:05:37.5775131Z Extracting ...
+2026-12-11T19:05:37.5892962Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/9947d011-a99b-4ffa-9ff3-cc5481ba9b8a -f /home/runner/work/_temp/1fccb09f-2cec-494f-b6af-6e3f367c53b9
+2026-12-11T19:05:38.5736195Z Adding to the cache ...
+2026-12-11T19:05:39.5522607Z ##[group]Environment details
+2026-12-11T19:05:40.1148531Z node: v22.17.1
+2026-12-11T19:05:40.1148854Z npm: 10.9.2
+2026-12-11T19:05:40.1149089Z yarn: 1.22.22
+2026-12-11T19:05:40.1149611Z ##[endgroup]
+2026-12-11T19:05:40.1159983Z [command]/opt/hostedtoolcache/node/22.17.1/x64/bin/npm config get cache
+2026-12-11T19:05:40.1837957Z /home/runner/.npm
+2026-12-11T19:05:40.2505808Z Cache hit for: node-cache-Linux-x64-npm-ad8968d67a3f4d1fd52a36c45a79ddd2b267f3a8b02b99cc73c7fe3ee57455a0
+2026-12-11T19:05:40.2577980Z (node:2232) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T19:05:40.6710727Z Received 10155571 of 10155571 (100.0%), 29.3 MBs/sec
+2026-12-11T19:05:40.6711429Z Cache Size: ~10 MB (10155571 B)
+2026-12-11T19:05:40.6726929Z [command]/usr/bin/tar -xf /home/runner/work/_temp/4e05fb04-ee32-4bd9-a225-69db270ce16e/cache.tzst -P -C /home/runner/work/HuGR-Lean/HuGR-Lean --use-compress-program unzstd
+2026-12-11T19:05:40.6847552Z Cache restored successfully
+2026-12-11T19:05:40.6853950Z Cache restored from key: node-cache-Linux-x64-npm-ad8968d67a3f4d1fd52a36c45a79ddd2b267f3a8b02b99cc73c7fe3ee57455a0
+2026-12-11T19:05:40.6981751Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+2026-12-11T19:05:40.6982200Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-11T19:05:41.4837960Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T19:05:41.4838336Z ##[endgroup]
+2026-12-11T19:05:41.9313484Z 
+2026-12-11T19:05:41.9318377Z added 6 packages in 406ms
+2026-12-11T19:05:41.9515660Z ##[group]Run python3 scripts/model-utility-080/test_runner.py
+2026-12-11T19:05:41.9516122Z [36;1mpython3 scripts/model-utility-080/test_runner.py[0m
+2026-12-11T19:05:41.9516515Z [36;1mpython3 scripts/model-utility-080/test_continuation.py[0m
+2026-12-11T19:05:41.9517064Z [36;1mpython3 scripts/model-utility-080/test_muse.py[0m
+2026-12-11T19:05:41.9517413Z [36;1mpython3 scripts/model-utility-080/test_muse_r2.py[0m
+2026-12-11T19:05:41.9517789Z [36;1mpython3 scripts/model-utility-080/test_reconcile_new.py[0m
+2026-12-11T19:05:41.9518126Z [36;1mnpm run structure[0m
+2026-12-11T19:05:41.9518403Z [36;1mnpm run typecheck[0m
+2026-12-11T19:05:41.9518805Z [36;1mnode --import tsx --test tests/architecture-ledger.test.ts tests/documentation-current.test.ts[0m
+2026-12-11T19:05:41.9547073Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T19:05:41.9547398Z ##[endgroup]
+2026-12-11T19:05:42.3486240Z .................
+2026-12-11T19:05:42.3487562Z ----------------------------------------------------------------------
+2026-12-11T19:05:42.3488056Z Ran 17 tests in 0.090s
+2026-12-11T19:05:42.3488234Z 
+2026-12-11T19:05:42.3488382Z OK
+2026-12-11T19:05:42.9432999Z ......
+2026-12-11T19:05:42.9434043Z ----------------------------------------------------------------------
+2026-12-11T19:05:42.9434888Z Ran 6 tests in 0.518s
+2026-12-11T19:05:42.9435197Z 
+2026-12-11T19:05:42.9435356Z OK
+2026-12-11T19:05:43.0768340Z .........
+2026-12-11T19:05:43.0769502Z ----------------------------------------------------------------------
+2026-12-11T19:05:43.0770312Z Ran 9 tests in 0.054s
+2026-12-11T19:05:43.0770592Z 
+2026-12-11T19:05:43.0770785Z OK
+2026-12-11T19:05:43.2208093Z ..........
+2026-12-11T19:05:43.2208580Z ----------------------------------------------------------------------
+2026-12-11T19:05:43.2209149Z Ran 10 tests in 0.065s
+2026-12-11T19:05:43.2209311Z 
+2026-12-11T19:05:43.2209428Z OK
+2026-12-11T19:05:43.3412392Z ...........
+2026-12-11T19:05:43.3412938Z ----------------------------------------------------------------------
+2026-12-11T19:05:43.3413665Z Ran 11 tests in 0.061s
+2026-12-11T19:05:43.3413857Z 
+2026-12-11T19:05:43.3414011Z OK
+2026-12-11T19:05:43.4146953Z 
+2026-12-11T19:05:43.4147729Z > hugr-lean@0.8.0 structure
+2026-12-11T19:05:43.4148155Z > node scripts/check-structure.mjs
+2026-12-11T19:05:43.4148313Z 
+2026-12-11T19:05:45.3614360Z Warning: src/core/structured-json.ts: 478 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:05:45.3615516Z Warning: tests/combined.test.ts: 440 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:05:45.3616479Z Warning: tests/gh-actions-codex-proof.test.ts: 569 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:05:45.3617825Z Warning: tests/gh-actions-openhands-proof.test.ts: 706 logical LOC tolerated; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:05:45.3618949Z Warning: tests/gh-actions-openhands-runtime.test.ts: 407 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:05:45.3619759Z Warning: tests/gh-actions-openhands-trace.test.ts: 532 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:05:45.3620799Z Warning: tests/package-smoke.test.ts: 462 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:05:45.3621558Z Warning: tests/perf-core-equivalence.test.ts: 522 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:05:45.3622274Z Warning: tests/perf-reducers-equivalence.test.ts: 623 logical LOC tolerated; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:05:45.3623202Z Warning: tests/perf-snapshot-equivalence.test.ts: 429 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:05:45.3623932Z Warning: tests/perf-stream-equivalence.test.ts: 472 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:05:45.3624857Z Warning: tests/perf-stream-reference.ts: 472 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:05:45.3625519Z Warning: tests/raw.test.ts: 695 logical LOC tolerated; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:05:45.3626238Z Warning: tests/real-evidence.test.ts: 456 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:05:45.3627070Z Warning: tests/real-workloads.test.ts: 572 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:05:45.3627795Z Warning: tests/utility-cargo.test.ts: 589 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:05:45.3628421Z Warning: tests/utility-go.test.ts: 446 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:05:45.3629034Z Warning: scripts/real-world/host.mjs: 422 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:05:45.3629721Z Warning: scripts/utility-corpus.mjs: 578 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T19:05:45.3630383Z Structure OK: 570 code files, 5 modules. Documentation presence/nonempty checked; quality needs review.
+2026-12-11T19:05:45.4438171Z 
+2026-12-11T19:05:45.4439008Z > hugr-lean@0.8.0 typecheck
+2026-12-11T19:05:45.4439419Z > tsc --noEmit
+2026-12-11T19:05:45.4439586Z 
+2026-12-11T19:05:51.3322393Z TAP version 13
+2026-12-11T19:05:52.6098753Z # Subtest: canonical feature ledger exactly matches delivery registries, activation and corpus
+2026-12-11T19:05:52.6101495Z ok 1 - canonical feature ledger exactly matches delivery registries, activation and corpus
+2026-12-11T19:05:52.6102356Z   ---
+2026-12-11T19:05:52.6103013Z   duration_ms: 1.624448
+2026-12-11T19:05:52.6108703Z   type: 'test'
+2026-12-11T19:05:52.6109103Z   ...
+2026-12-11T19:05:52.6116318Z # Subtest: ledger rejects extra or malformed inventory rows
+2026-12-11T19:05:52.6118090Z ok 2 - ledger rejects extra or malformed inventory rows
+2026-12-11T19:05:52.6118591Z   ---
+2026-12-11T19:05:52.6125754Z   duration_ms: 3.396769
+2026-12-11T19:05:52.6126140Z   type: 'test'
+2026-12-11T19:05:52.6127399Z   ...
+2026-12-11T19:05:52.6127938Z # Subtest: feature ledger local link targets exist
+2026-12-11T19:05:52.6128471Z ok 3 - feature ledger local link targets exist
+2026-12-11T19:05:52.6129019Z   ---
+2026-12-11T19:05:52.6129433Z   duration_ms: 0.363605
+2026-12-11T19:05:52.6129884Z   type: 'test'
+2026-12-11T19:05:52.6130265Z   ...
+2026-12-11T19:05:52.6130880Z # Subtest: production source respects layer boundaries and has no runtime import cycles
+2026-12-11T19:05:52.6131737Z ok 4 - production source respects layer boundaries and has no runtime import cycles
+2026-12-11T19:05:52.6132338Z   ---
+2026-12-11T19:05:52.6132910Z   duration_ms: 292.508674
+2026-12-11T19:05:52.6133282Z   type: 'test'
+2026-12-11T19:05:52.6133696Z   ...
+2026-12-11T19:05:52.6134333Z # Subtest: type-only reverse edge and pure named IP/hash utilities do not create runtime cycles
+2026-12-11T19:05:52.6135210Z ok 5 - type-only reverse edge and pure named IP/hash utilities do not create runtime cycles
+2026-12-11T19:05:52.6136260Z   ---
+2026-12-11T19:05:52.6136821Z   duration_ms: 1.932644
+2026-12-11T19:05:52.6137312Z   type: 'test'
+2026-12-11T19:05:52.6137665Z   ...
+2026-12-11T19:05:52.6138241Z # Subtest: architecture guard catches cycles, hidden imports and boundary mutations
+2026-12-11T19:05:52.6138978Z ok 6 - architecture guard catches cycles, hidden imports and boundary mutations
+2026-12-11T19:05:52.6139562Z   ---
+2026-12-11T19:05:52.6140290Z   duration_ms: 8.924606
+2026-12-11T19:05:52.6140688Z   type: 'test'
+2026-12-11T19:05:52.6141090Z   ...
+2026-12-11T19:05:52.6266425Z # Subtest: current documentation links and headings remain valid in the normal root suite
+2026-12-11T19:05:52.6267925Z ok 7 - current documentation links and headings remain valid in the normal root suite
+2026-12-11T19:05:52.6268574Z   ---
+2026-12-11T19:05:52.6269219Z   duration_ms: 70.288811
+2026-12-11T19:05:52.6269619Z   type: 'test'
+2026-12-11T19:05:52.6269958Z   ...
+2026-12-11T19:05:52.6270687Z # Subtest: document guard checks local paths, directories, current-branch URLs and duplicate headings
+2026-12-11T19:05:52.6271593Z ok 8 - document guard checks local paths, directories, current-branch URLs and duplicate headings
+2026-12-11T19:05:52.6272123Z   ---
+2026-12-11T19:05:52.6272452Z   duration_ms: 2.606348
+2026-12-11T19:05:52.6272782Z   type: 'test'
+2026-12-11T19:05:52.6273038Z   ...
+2026-12-11T19:05:52.6273757Z # Subtest: document guard rejects broken or untracked targets, anchors and missing current documents
+2026-12-11T19:05:52.6274681Z ok 9 - document guard rejects broken or untracked targets, anchors and missing current documents
+2026-12-11T19:05:52.6275286Z   ---
+2026-12-11T19:05:52.6275644Z   duration_ms: 1.530514
+2026-12-11T19:05:52.6276006Z   type: 'test'
+2026-12-11T19:05:52.6276357Z   ...
+2026-12-11T19:05:52.6277266Z # Subtest: native process contract is discoverable from the public, contributor and operational entrypoints
+2026-12-11T19:05:52.6278255Z ok 10 - native process contract is discoverable from the public, contributor and operational entrypoints
+2026-12-11T19:05:52.6278823Z   ---
+2026-12-11T19:05:52.6279142Z   duration_ms: 0.521539
+2026-12-11T19:05:52.6279465Z   type: 'test'
+2026-12-11T19:05:52.6279749Z   ...
+2026-12-11T19:05:52.6280236Z # Subtest: document guard rejects unclosed fenced examples
+2026-12-11T19:05:52.6280756Z ok 11 - document guard rejects unclosed fenced examples
+2026-12-11T19:05:52.6281157Z   ---
+2026-12-11T19:05:52.6281493Z   duration_ms: 0.881061
+2026-12-11T19:05:52.6281802Z   type: 'test'
+2026-12-11T19:05:52.6282151Z   ...
+2026-12-11T19:05:52.6282749Z # Subtest: agent usage skill is discoverable and separates the execution and recovery routes
+2026-12-11T19:05:52.6283559Z ok 12 - agent usage skill is discoverable and separates the execution and recovery routes
+2026-12-11T19:05:52.6284102Z   ---
+2026-12-11T19:05:52.6284422Z   duration_ms: 0.492938
+2026-12-11T19:05:52.6284762Z   type: 'test'
+2026-12-11T19:05:52.6285066Z   ...
+2026-12-11T19:05:52.6285683Z # Subtest: public benchmark table uses original units, evidence counts and consistent arithmetic
+2026-12-11T19:05:52.6286547Z ok 13 - public benchmark table uses original units, evidence counts and consistent arithmetic
+2026-12-11T19:05:52.6287559Z   ---
+2026-12-11T19:05:52.6287824Z   duration_ms: 12.711978
+2026-12-11T19:05:52.6288158Z   type: 'test'
+2026-12-11T19:05:52.6288483Z   ...
+2026-12-11T19:05:52.6289161Z # Subtest: delivery documentation distinguishes installed registry version from qualified source and archived evidence
+2026-12-11T19:05:52.6290087Z ok 14 - delivery documentation distinguishes installed registry version from qualified source and archived evidence
+2026-12-11T19:05:52.6290608Z   ---
+2026-12-11T19:05:52.6290911Z   duration_ms: 0.391517
+2026-12-11T19:05:52.6291195Z   type: 'test'
+2026-12-11T19:05:52.6291523Z   ...
+2026-12-11T19:05:52.6291775Z 1..14
+2026-12-11T19:05:52.6292022Z # tests 14
+2026-12-11T19:05:52.6292361Z # suites 0
+2026-12-11T19:05:52.6292612Z # pass 14
+2026-12-11T19:05:52.6292874Z # fail 0
+2026-12-11T19:05:52.6293393Z # cancelled 0
+2026-12-11T19:05:52.6293636Z # skipped 0
+2026-12-11T19:05:52.6293932Z # todo 0
+2026-12-11T19:05:52.6294270Z # duration_ms 1306.256408
+2026-12-11T19:05:52.6338807Z ##[group]Run mkdir -p "$RUNNER_TEMP/lean080-package" "$RUNNER_TEMP/lean080-evidence"
+2026-12-11T19:05:52.6339344Z [36;1mmkdir -p "$RUNNER_TEMP/lean080-package" "$RUNNER_TEMP/lean080-evidence"[0m
+2026-12-11T19:05:52.6339981Z [36;1mnpm pack hugr-lean@0.8.0 --ignore-scripts --json --pack-destination "$RUNNER_TEMP/lean080-package" > "$RUNNER_TEMP/lean080-evidence/npm-pack.json"[0m
+2026-12-11T19:05:52.6340670Z [36;1mpython3 - "$RUNNER_TEMP/lean080-package/hugr-lean-0.8.0.tgz" "$RUNNER_TEMP/lean080-evidence/package.json" <<'PY'[0m
+2026-12-11T19:05:52.6341211Z [36;1mimport hashlib,json,pathlib,sys,os[0m
+2026-12-11T19:05:52.6341518Z [36;1mraw=pathlib.Path(sys.argv[1]).read_bytes()[0m
+2026-12-11T19:05:52.6341882Z [36;1mdigest=hashlib.sha256(raw).hexdigest()[0m
+2026-12-11T19:05:52.6342270Z [36;1massert digest=='e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687'[0m
+2026-12-11T19:05:52.6343350Z [36;1mpathlib.Path(sys.argv[2]).write_text(json.dumps({'source':'624da70d48e601b9e602790db987ecf7e57284d3','packageSha256':digest,'bytes':len(raw),'run':os.environ['GITHUB_RUN_ID'],'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'validationCommit':os.environ['GITHUB_SHA']},indent=2)+'\n')[0m
+2026-12-11T19:05:52.6344126Z [36;1mPY[0m
+2026-12-11T19:05:52.6344683Z [36;1mnpm install --prefix "$RUNNER_TEMP/lean080-package" "$RUNNER_TEMP/lean080-package/hugr-lean-0.8.0.tgz" --ignore-scripts --no-audit --no-fund --package-lock=false[0m
+2026-12-11T19:05:52.6375022Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T19:05:52.6375396Z ##[endgroup]
+2026-12-11T19:05:53.3487145Z 
+2026-12-11T19:05:53.3488124Z added 1 package in 339ms
+2026-12-11T19:05:53.3568832Z ##[group]Run node scripts/model-utility-080/setup-recovery.mjs docs/evidence/model-utility-080 docs/evidence/model-utility-080
+2026-12-11T19:05:53.3569577Z [36;1mnode scripts/model-utility-080/setup-recovery.mjs docs/evidence/model-utility-080 docs/evidence/model-utility-080[0m
+2026-12-11T19:05:53.3570412Z [36;1mnode scripts/model-utility-080/verify-cases.mjs docs/evidence/model-utility-080/cases.json "$RUNNER_TEMP/lean080-package/node_modules/hugr-lean" "$RUNNER_TEMP/lean080-evidence/installed-replay.json"[0m
+2026-12-11T19:05:53.3571511Z [36;1mnode scripts/model-utility-080/replay-supplemental.mjs docs/evidence/model-utility-080/supplemental-cases.json "$RUNNER_TEMP/lean080-package/node_modules/hugr-lean" > "$RUNNER_TEMP/lean080-evidence/supplemental-replay.json"[0m
+2026-12-11T19:05:53.3601695Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T19:05:53.3602057Z ##[endgroup]
+2026-12-11T19:05:53.3896356Z {"records":6,"source":"retained exact RawStore format v2","status":"ready"}
+2026-12-11T19:05:53.9105365Z {"cases":62,"distributionFilesMatched":266,"status":"PASS"}
+2026-12-11T19:05:53.9493078Z ##[group]Run python3 scripts/model-utility-080/run-muse-r2.py \
+2026-12-11T19:05:53.9493503Z [36;1mpython3 scripts/model-utility-080/run-muse-r2.py \[0m
+2026-12-11T19:05:53.9493904Z [36;1m  --cases docs/evidence/model-utility-080/muse-cases.json \[0m
+2026-12-11T19:05:53.9494290Z [36;1m  --plan docs/evidence/model-utility-080/muse-r2-plan.json \[0m
+2026-12-11T19:05:53.9494669Z [36;1m  --package "$RUNNER_TEMP/lean080-package/node_modules/hugr-lean" \[0m
+2026-12-11T19:05:53.9495067Z [36;1m  --output "$RUNNER_TEMP/lean080-evidence/execution"[0m
+2026-12-11T19:05:53.9523073Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T19:05:53.9523378Z env:
+2026-12-11T19:05:53.9524177Z   OPENROUTER_API_KEY: ***
+2026-12-11T19:05:53.9524465Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T19:05:53.9524704Z ##[endgroup]
+2026-12-11T19:05:56.0940131Z {"case": "structured-json", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 186, "output": 328, "total": 514}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:05:59.1808551Z {"case": "structured-json", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 175, "output": 465, "total": 640}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:06:03.3796738Z {"case": "structured-table", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 178, "output": 337, "total": 515}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:06:05.4927919Z {"case": "structured-table", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 213, "output": 407, "total": 620}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:06:09.0684799Z {"case": "structured-progress", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 326, "output": 600, "total": 926}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:06:12.7915088Z {"case": "structured-progress", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 252, "output": 652, "total": 904}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:06:16.3303155Z {"case": "structured-processes", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 168, "output": 732, "total": 900}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:06:18.8055143Z {"case": "structured-processes", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 201, "output": 448, "total": 649}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:06:22.7742905Z {"case": "structured-files", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 218, "output": 535, "total": 753}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:06:25.5730761Z {"case": "structured-files", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 191, "output": 446, "total": 637}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:06:29.1259385Z {"case": "structured-windows", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 190, "output": 592, "total": 782}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:06:31.5109226Z {"case": "structured-windows", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 212, "output": 383, "total": 595}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:06:36.9567041Z {"case": "structured-accessibility", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 567, "output": 974, "total": 1541}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:06:41.7327158Z {"case": "structured-accessibility", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 438, "output": 992, "total": 1430}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:06:44.1851506Z {"case": "structured-accessibility-properties", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 349, "output": 604, "total": 953}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:06:49.1944292Z {"case": "structured-accessibility-properties", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 548, "output": 792, "total": 1340}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:06:53.8618728Z {"case": "structured-accessibility-scope", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 567, "output": 994, "total": 1561}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:06:57.9814140Z {"case": "structured-accessibility-scope", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 513, "output": 1051, "total": 1564}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:07:01.7343402Z {"case": "auto-cli-ps", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 16521, "output": 657, "total": 17178}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:07:05.1120511Z {"case": "auto-cli-ps", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 18528, "output": 532, "total": 19060}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:07:07.5729714Z {"case": "auto-cli-ls", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 266, "output": 430, "total": 696}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:07:12.5704185Z {"case": "auto-cli-ls", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 272, "output": 754, "total": 1026}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:07:14.7946241Z {"case": "auto-cli-ffmpeg", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 213, "output": 414, "total": 627}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:07:18.2107459Z {"case": "auto-cli-ffmpeg", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 293, "output": 674, "total": 967}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:07:21.1455598Z {"case": "auto-files-glob", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 173, "output": 445, "total": 618}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:07:25.2354554Z {"case": "auto-files-glob", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 154, "output": 605, "total": 759}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:07:27.7217082Z {"case": "auto-files-directory", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 161, "output": 342, "total": 503}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:07:31.0938310Z {"case": "auto-files-directory", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 167, "output": 335, "total": 502}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:07:35.5988689Z {"case": "auto-files-grep", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 308, "output": 754, "total": 1062}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:07:40.5862373Z {"case": "auto-files-grep", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 232, "output": 734, "total": 966}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:07:42.9688657Z {"case": "auto-snapshot-playwright-before", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 321, "output": 447, "total": 768}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:07:46.1541828Z {"case": "auto-snapshot-playwright-before", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 351, "output": 469, "total": 820}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:07:49.7062133Z {"case": "auto-snapshot-devtools-before", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 324, "output": 548, "total": 872}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:07:53.0385167Z {"case": "auto-snapshot-devtools-before", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 312, "output": 561, "total": 873}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:07:55.6898447Z {"case": "auto-snapshot-playwright-modal", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 350, "output": 507, "total": 857}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:07:58.8761125Z {"case": "auto-snapshot-playwright-modal", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 392, "output": 554, "total": 946}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:08:00.6930168Z {"case": "auto-snapshot-devtools-modal", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 217, "output": 318, "total": 535}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:08:04.1157457Z {"case": "auto-snapshot-devtools-modal", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 211, "output": 349, "total": 560}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:08:07.9410519Z {"case": "auto-cdp-modal", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 2822, "output": 530, "total": 3352}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:08:11.2614081Z {"case": "auto-cdp-modal", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 2994, "output": 443, "total": 3437}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:08:14.6590383Z {"case": "auto-json-playwright-dom", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 298, "output": 524, "total": 822}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:08:16.8278905Z {"case": "auto-json-playwright-dom", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 248, "output": 441, "total": 689}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:08:25.0024057Z {"case": "auto-json-mcp-json", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 228, "output": 1405, "total": 1633}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:08:30.2174059Z {"case": "auto-json-mcp-json", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 281, "output": 1033, "total": 1314}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:08:39.3365313Z {"case": "auto-json-mcp-ndjson", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 252, "output": 1820, "total": 2072}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:08:49.2302698Z {"case": "auto-json-mcp-ndjson", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 230, "output": 1914, "total": 2144}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:08:56.9861280Z {"case": "profile-cargo-test", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 446, "output": 1777, "total": 2223}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:09:01.5766355Z {"case": "profile-cargo-test", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 859, "output": 1131, "total": 1990}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:09:04.2177397Z {"case": "profile-cargo-build", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 447, "output": 665, "total": 1112}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:09:07.5714700Z {"case": "profile-cargo-build", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 310, "output": 593, "total": 903}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:09:10.5435050Z {"case": "profile-cargo-check", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 281, "output": 658, "total": 939}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:09:14.1778625Z {"case": "profile-cargo-check", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 416, "output": 835, "total": 1251}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:09:19.0569450Z {"case": "profile-pytest", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 565, "output": 1207, "total": 1772}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:09:24.0919819Z {"case": "profile-pytest", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 445, "output": 1378, "total": 1823}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:09:28.2805200Z {"case": "profile-go-test-verbose", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 341, "output": 1097, "total": 1438}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:09:33.4284525Z {"case": "profile-go-test-verbose", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 902, "output": 1007, "total": 1909}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:09:36.7559447Z {"case": "profile-git-status", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 313, "output": 792, "total": 1105}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:09:39.9302467Z {"case": "profile-git-status", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 244, "output": 654, "total": 898}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:09:43.1767088Z {"case": "profile-rg", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 179, "output": 735, "total": 914}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:09:45.5512016Z {"case": "profile-rg", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 191, "output": 545, "total": 736}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:09:50.0764868Z {"case": "profile-node-test", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 1480, "output": 1039, "total": 2519}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:09:54.1832397Z {"case": "profile-node-test", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 430, "output": 890, "total": 1320}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:09:58.9285610Z {"case": "profile-biome", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 583, "output": 1283, "total": 1866}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:10:08.5724645Z {"case": "profile-biome", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 604, "output": 1298, "total": 1902}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:10:12.6384035Z {"case": "profile-cargo-clippy", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 902, "output": 836, "total": 1738}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:10:17.2811716Z {"case": "profile-cargo-clippy", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 853, "output": 1432, "total": 2285}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:10:20.7069535Z {"case": "profile-docker-ps", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 372, "output": 838, "total": 1210}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:10:24.7388911Z {"case": "profile-docker-ps", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 375, "output": 816, "total": 1191}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:10:33.8338465Z {"case": "profile-eslint", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 358, "output": 2039, "total": 2397}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:10:43.2032187Z {"case": "profile-eslint", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 358, "output": 1639, "total": 1997}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:10:45.2794924Z {"case": "profile-go-mod", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 173, "output": 458, "total": 631}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:10:48.8176083Z {"case": "profile-go-mod", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 204, "output": 572, "total": 776}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:10:54.0176008Z {"case": "profile-go-test-json", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 2386, "output": 965, "total": 3351}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:11:06.3324148Z {"case": "profile-go-test-json", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 1899, "output": 1050, "total": 2949}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:11:10.4269734Z {"case": "profile-pnpm-install", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 271, "output": 954, "total": 1225}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:11:16.3764787Z {"case": "profile-pnpm-install", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 309, "output": 811, "total": 1120}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:11:21.4337270Z {"case": "profile-pylint", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 689, "output": 1182, "total": 1871}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:11:24.9542570Z {"case": "profile-pylint", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 525, "output": 938, "total": 1463}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:11:28.8258055Z {"case": "profile-pyright", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 596, "output": 715, "total": 1311}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:11:31.8460498Z {"case": "profile-pyright", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 785, "output": 717, "total": 1502}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:11:52.5199067Z {"case": "profile-ruff", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 528, "output": 3385, "total": 3913}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:12:00.6440779Z {"case": "profile-ruff", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 399, "output": 1768, "total": 2167}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:12:03.5915734Z {"case": "profile-tsc", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 354, "output": 857, "total": 1211}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:12:07.1868686Z {"case": "profile-tsc", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 368, "output": 813, "total": 1181}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:12:13.4690782Z {"case": "profile-turbo", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 809, "output": 1607, "total": 2416}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:12:17.6767497Z {"case": "profile-turbo", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 702, "output": 1209, "total": 1911}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:12:28.8717685Z {"case": "profile-docker-ps-running", "arm": "lean", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 3548, "output": 2416, "total": 5964}, "recalls": 0, "answerRetries": 2}
+2026-12-11T19:12:43.4646205Z {"case": "profile-docker-ps-running", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 3743, "output": 2559, "total": 6302}, "recalls": 0, "answerRetries": 2}
+2026-12-11T19:12:48.8729871Z {"case": "profile-turbo-direct", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 809, "output": 1614, "total": 2423}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:12:52.9042762Z {"case": "profile-turbo-direct", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 633, "output": 1207, "total": 1840}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:13:04.3383647Z {"case": "gh-log-named", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 10024, "output": 1977, "total": 12001}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:13:11.9627983Z {"case": "gh-log-named", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 6028, "output": 1823, "total": 7851}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:13:24.9948977Z {"case": "gh-log-unknown", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 5902, "output": 2341, "total": 8243}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:13:36.0422094Z {"case": "gh-log-unknown", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 9620, "output": 1931, "total": 11551}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:13:44.5298283Z {"case": "gh-log-failed-unknown", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 5272, "output": 1751, "total": 7023}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:13:59.1287224Z {"case": "gh-log-failed-unknown", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 7937, "output": 3055, "total": 10992}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:14:03.3450405Z {"case": "summarize-shell-recall", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 4593, "output": 277, "total": 4870}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:14:08.7718366Z {"case": "summarize-shell-recall", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 6731, "output": 499, "total": 7230}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:14:14.5956441Z {"case": "summarize-read-recall", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 9094, "output": 377, "total": 9471}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:14:17.9408970Z {"case": "summarize-read-recall", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 5053, "output": 197, "total": 5250}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:14:22.0515208Z {"case": "summarize-webfetch-recall", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 5439, "output": 235, "total": 5674}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:14:28.6715318Z {"case": "summarize-webfetch-recall", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 9040, "output": 416, "total": 9456}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:14:33.7327865Z {"case": "native-bun-install", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 298, "output": 935, "total": 1233}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:14:36.6043345Z {"case": "native-bun-install", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 298, "output": 670, "total": 968}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:14:40.1521152Z {"case": "native-bun-build", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 213, "output": 350, "total": 563}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:14:42.4274418Z {"case": "native-bun-build", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 204, "output": 517, "total": 721}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:14:45.7121939Z {"case": "native-bun-test", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 800, "output": 594, "total": 1394}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:14:49.0850105Z {"case": "native-bun-test", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 840, "output": 562, "total": 1402}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:14:52.7464118Z {"case": "native-tsgo-warm", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 298, "output": 698, "total": 996}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:14:55.4410511Z {"case": "native-tsgo-warm", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 266, "output": 724, "total": 990}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:15:01.1085249Z {"case": "native-vite-build", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 252, "output": 1228, "total": 1480}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:15:11.7658756Z {"case": "native-vite-build", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 253, "output": 1931, "total": 2184}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:15:53.0428910Z {"case": "native-vitest-run", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 10376, "output": 8240, "total": 18616}, "recalls": 0, "answerRetries": 2}
+2026-12-11T19:16:14.1591695Z {"case": "native-vitest-run", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 373, "output": 3834, "total": 4207}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:16:17.1919845Z {"case": "native-npm-run", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 252, "output": 458, "total": 710}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:16:21.0809039Z {"case": "native-npm-run", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 261, "output": 494, "total": 755}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:16:29.7287241Z {"case": "native-pnpm-run", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 245, "output": 943, "total": 1188}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:16:34.1275678Z {"case": "native-pnpm-run", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 236, "output": 776, "total": 1012}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:16:36.6858815Z {"case": "native-yarn-run", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 253, "output": 559, "total": 812}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:16:40.5459445Z {"case": "native-yarn-run", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 261, "output": 514, "total": 775}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:16:45.1169248Z {"case": "native-bun-pipes-test", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 336, "output": 768, "total": 1104}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:16:51.4879092Z {"case": "native-bun-pipes-test", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 326, "output": 780, "total": 1106}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:17:19.8580435Z {"case": "native-eslint-foreground", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 4856, "output": 5760, "total": 10616}, "recalls": 0, "answerRetries": 1}
+2026-12-11T19:17:29.1435287Z {"case": "native-eslint-foreground", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 358, "output": 2028, "total": 2386}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:17:31.8235799Z {"case": "structured-accessibility-properties", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 548, "output": 795, "total": 1343}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:17:35.3309040Z {"case": "structured-accessibility-properties", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 349, "output": 576, "total": 925}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:17:39.1709854Z {"case": "structured-accessibility-scope", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 513, "output": 1051, "total": 1564}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:17:42.9574028Z {"case": "structured-accessibility-scope", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 567, "output": 974, "total": 1541}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:17:45.2973126Z {"case": "auto-cli-ps", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 18528, "output": 546, "total": 19074}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:17:49.0311077Z {"case": "auto-cli-ps", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 16521, "output": 647, "total": 17168}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:17:52.1457901Z {"case": "auto-cli-ls", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 272, "output": 752, "total": 1024}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:17:54.0497293Z {"case": "auto-cli-ls", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 266, "output": 404, "total": 670}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:17:57.9114336Z {"case": "auto-cli-ffmpeg", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 293, "output": 683, "total": 976}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:18:00.3857709Z {"case": "auto-cli-ffmpeg", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 213, "output": 414, "total": 627}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:18:04.6973438Z {"case": "auto-files-glob", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 154, "output": 607, "total": 761}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:18:06.8207866Z {"case": "auto-files-glob", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 173, "output": 445, "total": 618}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:18:20.7555387Z {"case": "auto-files-directory", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 167, "output": 335, "total": 502}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:18:24.5555708Z {"case": "auto-files-directory", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 161, "output": 342, "total": 503}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:18:29.0984855Z {"case": "auto-files-grep", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 232, "output": 738, "total": 970}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:18:33.4844758Z {"case": "auto-files-grep", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 308, "output": 753, "total": 1061}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:18:35.4775190Z {"case": "auto-snapshot-playwright-before", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 351, "output": 489, "total": 840}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:18:45.0933887Z {"case": "auto-snapshot-playwright-before", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 321, "output": 447, "total": 768}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:18:47.6770721Z {"case": "auto-snapshot-devtools-before", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 312, "output": 555, "total": 867}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:18:53.6153580Z {"case": "auto-snapshot-devtools-before", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 324, "output": 578, "total": 902}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:18:56.8383556Z {"case": "auto-snapshot-playwright-modal", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 392, "output": 547, "total": 939}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:19:00.5582964Z {"case": "auto-snapshot-playwright-modal", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 350, "output": 480, "total": 830}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:19:02.0644551Z {"case": "auto-snapshot-devtools-modal", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 211, "output": 374, "total": 585}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:19:05.4074434Z {"case": "auto-snapshot-devtools-modal", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 217, "output": 318, "total": 535}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:19:10.9339887Z {"case": "auto-cdp-modal", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 2994, "output": 443, "total": 3437}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:19:13.0584292Z {"case": "auto-cdp-modal", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 2822, "output": 535, "total": 3357}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:19:16.5594014Z {"case": "auto-json-playwright-dom", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 248, "output": 418, "total": 666}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:19:19.8510558Z {"case": "auto-json-playwright-dom", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 298, "output": 533, "total": 831}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:19:24.7241935Z {"case": "auto-json-mcp-json", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 281, "output": 1023, "total": 1304}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:19:31.2536751Z {"case": "auto-json-mcp-json", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 228, "output": 1407, "total": 1635}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:19:42.4623939Z {"case": "auto-json-mcp-ndjson", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 230, "output": 1915, "total": 2145}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:19:55.0084276Z {"case": "auto-json-mcp-ndjson", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 252, "output": 1838, "total": 2090}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:19:59.9909036Z {"case": "profile-cargo-test", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 859, "output": 1132, "total": 1991}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:20:08.9517584Z {"case": "profile-cargo-test", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 446, "output": 1723, "total": 2169}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:20:11.8485766Z {"case": "profile-cargo-build", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 310, "output": 604, "total": 914}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:20:16.2560982Z {"case": "profile-cargo-build", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 447, "output": 681, "total": 1128}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:20:20.4355158Z {"case": "profile-cargo-check", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 416, "output": 839, "total": 1255}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:20:24.2075790Z {"case": "profile-cargo-check", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 281, "output": 667, "total": 948}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:20:29.7831980Z {"case": "profile-pytest", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 445, "output": 1376, "total": 1821}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:20:44.4896060Z {"case": "profile-pytest", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 565, "output": 1204, "total": 1769}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:20:48.5068318Z {"case": "profile-go-test-verbose", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 902, "output": 1005, "total": 1907}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:20:52.8535594Z {"case": "profile-go-test-verbose", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 341, "output": 1099, "total": 1440}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:20:55.2426964Z {"case": "profile-git-status", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 244, "output": 654, "total": 898}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:20:59.2578070Z {"case": "profile-git-status", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 313, "output": 779, "total": 1092}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:21:01.7259931Z {"case": "profile-rg", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 191, "output": 539, "total": 730}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:21:05.5135237Z {"case": "profile-rg", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 179, "output": 738, "total": 917}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:21:08.8508598Z {"case": "profile-node-test", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 430, "output": 911, "total": 1341}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:21:12.7698928Z {"case": "profile-node-test", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 1480, "output": 1039, "total": 2519}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:21:17.9068266Z {"case": "profile-biome", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 604, "output": 1302, "total": 1906}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:21:24.3670206Z {"case": "profile-biome", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 583, "output": 1273, "total": 1856}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:21:30.6901431Z {"case": "profile-cargo-clippy", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 853, "output": 1431, "total": 2284}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:21:33.9413984Z {"case": "profile-cargo-clippy", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 902, "output": 839, "total": 1741}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:21:37.2282531Z {"case": "profile-docker-ps", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 375, "output": 816, "total": 1191}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:21:43.7557235Z {"case": "profile-docker-ps", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 372, "output": 836, "total": 1208}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:21:52.1327923Z {"case": "profile-eslint", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 358, "output": 1618, "total": 1976}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:22:01.7324288Z {"case": "profile-eslint", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 358, "output": 2042, "total": 2400}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:22:05.3231446Z {"case": "profile-go-mod", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 204, "output": 575, "total": 779}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:22:07.4783224Z {"case": "profile-go-mod", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 173, "output": 482, "total": 655}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:22:13.2235985Z {"case": "profile-go-test-json", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 1899, "output": 1044, "total": 2943}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:22:17.4233734Z {"case": "profile-go-test-json", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 2386, "output": 960, "total": 3346}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:22:21.6815419Z {"case": "profile-pnpm-install", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 309, "output": 790, "total": 1099}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:22:26.4391748Z {"case": "profile-pnpm-install", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 271, "output": 958, "total": 1229}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:22:30.0413681Z {"case": "profile-pylint", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 525, "output": 966, "total": 1491}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:22:34.8778001Z {"case": "profile-pylint", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 689, "output": 1183, "total": 1872}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:22:38.2708676Z {"case": "profile-pyright", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 785, "output": 718, "total": 1503}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:22:42.6733901Z {"case": "profile-pyright", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 596, "output": 698, "total": 1294}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:22:50.1736262Z {"case": "profile-ruff", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 399, "output": 1769, "total": 2168}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:23:07.5555725Z {"case": "profile-ruff", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 528, "output": 3382, "total": 3910}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:23:11.5921061Z {"case": "profile-tsc", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 368, "output": 802, "total": 1170}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:23:14.7244190Z {"case": "profile-tsc", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 354, "output": 854, "total": 1208}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:23:18.7157194Z {"case": "profile-turbo", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 702, "output": 1206, "total": 1908}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:23:24.1489679Z {"case": "profile-turbo", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 809, "output": 1612, "total": 2421}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:23:38.1906112Z {"case": "profile-docker-ps-running", "arm": "native", "repetition": 2, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 3743, "output": 2530, "total": 6273}, "recalls": 0, "answerRetries": 2}
+2026-12-11T19:23:50.5973549Z {"case": "profile-docker-ps-running", "arm": "lean", "repetition": 2, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 3548, "output": 2403, "total": 5951}, "recalls": 0, "answerRetries": 2}
+2026-12-11T19:23:55.1323105Z {"case": "profile-turbo-direct", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 633, "output": 1218, "total": 1851}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:24:01.8620797Z {"case": "profile-turbo-direct", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 809, "output": 1614, "total": 2423}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:24:09.2596225Z {"case": "gh-log-named", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 6028, "output": 1828, "total": 7856}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:24:20.1442936Z {"case": "gh-log-named", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 10024, "output": 1953, "total": 11977}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:24:29.4648903Z {"case": "gh-log-unknown", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 9620, "output": 1930, "total": 11550}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:24:39.9774684Z {"case": "gh-log-unknown", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 5902, "output": 2353, "total": 8255}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:25:04.0861425Z {"case": "gh-log-failed-unknown", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 7937, "output": 2982, "total": 10919}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:25:14.1032950Z {"case": "gh-log-failed-unknown", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 5272, "output": 1749, "total": 7021}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:25:18.6621956Z {"case": "summarize-shell-recall", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 6731, "output": 499, "total": 7230}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:25:25.0818039Z {"case": "summarize-shell-recall", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 4593, "output": 277, "total": 4870}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:25:26.6777659Z {"case": "summarize-read-recall", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 5053, "output": 197, "total": 5250}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:25:32.8464176Z {"case": "summarize-read-recall", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 9094, "output": 377, "total": 9471}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:25:40.0924909Z {"case": "summarize-webfetch-recall", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 9040, "output": 416, "total": 9456}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:25:42.5255070Z {"case": "summarize-webfetch-recall", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 5439, "output": 235, "total": 5674}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:25:46.6943442Z {"case": "native-bun-install", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 298, "output": 665, "total": 963}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:25:51.4647600Z {"case": "native-bun-install", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 298, "output": 939, "total": 1237}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:25:53.9839459Z {"case": "native-bun-build", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 204, "output": 512, "total": 716}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:25:56.4551298Z {"case": "native-bun-build", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 213, "output": 350, "total": 563}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:26:00.4117149Z {"case": "native-bun-test", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 840, "output": 546, "total": 1386}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:26:03.1249813Z {"case": "native-bun-test", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 800, "output": 594, "total": 1394}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:26:06.6374116Z {"case": "native-tsgo-warm", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 266, "output": 722, "total": 988}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:26:09.6191513Z {"case": "native-tsgo-warm", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 298, "output": 701, "total": 999}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:26:19.9586044Z {"case": "native-vite-build", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 253, "output": 1932, "total": 2185}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:26:25.9532924Z {"case": "native-vite-build", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 252, "output": 1231, "total": 1483}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:26:44.8683677Z {"case": "native-vitest-run", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 373, "output": 3835, "total": 4208}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:27:32.3313229Z {"case": "native-vitest-run", "arm": "native", "repetition": 2, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 10376, "output": 9553, "total": 19929}, "recalls": 0, "answerRetries": 2}
+2026-12-11T19:27:34.5387381Z {"case": "native-npm-run", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 261, "output": 495, "total": 756}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:27:37.5953405Z {"case": "native-npm-run", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 252, "output": 482, "total": 734}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:27:42.1453911Z {"case": "native-pnpm-run", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 236, "output": 787, "total": 1023}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:27:46.5564706Z {"case": "native-pnpm-run", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 245, "output": 942, "total": 1187}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:27:50.7042760Z {"case": "native-yarn-run", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 261, "output": 554, "total": 815}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:27:54.0409044Z {"case": "native-yarn-run", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 253, "output": 559, "total": 812}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:27:56.7575045Z {"case": "native-bun-pipes-test", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 326, "output": 791, "total": 1117}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:28:00.0176450Z {"case": "native-bun-pipes-test", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 336, "output": 772, "total": 1108}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:28:19.9477743Z {"case": "native-eslint-foreground", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 358, "output": 2044, "total": 2402}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:28:52.0803783Z {"case": "native-eslint-foreground", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 4856, "output": 5724, "total": 10580}, "recalls": 0, "answerRetries": 1}
+2026-12-11T19:28:54.8609550Z {"case": "structured-json", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 175, "output": 466, "total": 641}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:28:57.7714120Z {"case": "structured-json", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 186, "output": 328, "total": 514}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:29:01.4844259Z {"case": "structured-table", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 213, "output": 407, "total": 620}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:29:03.6489297Z {"case": "structured-table", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 178, "output": 337, "total": 515}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:29:07.9280075Z {"case": "structured-progress", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 252, "output": 654, "total": 906}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:29:10.7291459Z {"case": "structured-progress", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 326, "output": 600, "total": 926}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:29:13.2663186Z {"case": "structured-processes", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 201, "output": 448, "total": 649}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:29:17.5194813Z {"case": "structured-processes", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 168, "output": 748, "total": 916}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:29:20.5570144Z {"case": "structured-files", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 191, "output": 427, "total": 618}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:29:23.6013067Z {"case": "structured-files", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 218, "output": 537, "total": 755}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:29:25.7330566Z {"case": "structured-windows", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 212, "output": 401, "total": 613}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:29:29.8088619Z {"case": "structured-windows", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 190, "output": 590, "total": 780}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:29:34.6148527Z {"case": "structured-accessibility", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 438, "output": 1000, "total": 1438}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:29:38.4219123Z {"case": "structured-accessibility", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 567, "output": 974, "total": 1541}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:29:41.4386358Z {"case": "auto-files-grep", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 308, "output": 752, "total": 1060}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:29:44.4616869Z {"case": "auto-files-grep", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 232, "output": 734, "total": 966}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:29:46.5137764Z {"case": "auto-snapshot-playwright-before", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 321, "output": 464, "total": 785}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:29:50.0209825Z {"case": "auto-snapshot-playwright-before", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 351, "output": 469, "total": 820}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:29:54.2303304Z {"case": "auto-snapshot-devtools-before", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 324, "output": 571, "total": 895}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:29:57.0616723Z {"case": "auto-snapshot-devtools-before", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 312, "output": 534, "total": 846}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:30:00.5704687Z {"case": "auto-snapshot-playwright-modal", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 350, "output": 501, "total": 851}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:30:03.4203992Z {"case": "auto-snapshot-playwright-modal", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 392, "output": 527, "total": 919}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:30:05.3619314Z {"case": "auto-snapshot-devtools-modal", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 217, "output": 318, "total": 535}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:30:09.6746052Z {"case": "auto-snapshot-devtools-modal", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 211, "output": 349, "total": 560}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:30:12.6967051Z {"case": "auto-cdp-modal", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 2822, "output": 530, "total": 3352}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:30:15.9222909Z {"case": "auto-cdp-modal", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 2994, "output": 443, "total": 3437}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:30:18.9746002Z {"case": "auto-json-playwright-dom", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 298, "output": 530, "total": 828}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:30:22.0749874Z {"case": "auto-json-playwright-dom", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 248, "output": 442, "total": 690}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:30:29.5103357Z {"case": "auto-json-mcp-json", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 228, "output": 1412, "total": 1640}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:30:34.6914006Z {"case": "auto-json-mcp-json", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 281, "output": 1040, "total": 1321}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:30:44.9309690Z {"case": "auto-json-mcp-ndjson", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 252, "output": 1832, "total": 2084}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:31:02.9047722Z {"case": "auto-json-mcp-ndjson", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 230, "output": 1925, "total": 2155}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:31:10.9277564Z {"case": "profile-cargo-test", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 446, "output": 1723, "total": 2169}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:31:15.7270145Z {"case": "profile-cargo-test", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 859, "output": 1135, "total": 1994}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:31:19.4103569Z {"case": "profile-cargo-build", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 447, "output": 665, "total": 1112}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:31:21.8328780Z {"case": "profile-cargo-build", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 310, "output": 597, "total": 907}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:31:25.5637715Z {"case": "profile-cargo-check", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 281, "output": 661, "total": 942}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:31:28.9243064Z {"case": "profile-cargo-check", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 416, "output": 851, "total": 1267}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:31:34.2086215Z {"case": "profile-pytest", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 565, "output": 1202, "total": 1767}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:31:42.1954193Z {"case": "profile-pytest", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 445, "output": 1381, "total": 1826}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:31:47.6747763Z {"case": "profile-go-test-verbose", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 341, "output": 1098, "total": 1439}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:31:51.5585257Z {"case": "profile-go-test-verbose", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 902, "output": 1008, "total": 1910}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:31:54.3189410Z {"case": "profile-git-status", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 313, "output": 817, "total": 1130}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:31:57.9225598Z {"case": "profile-git-status", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 244, "output": 640, "total": 884}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:32:01.0401094Z {"case": "profile-rg", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 179, "output": 756, "total": 935}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:32:03.4156108Z {"case": "profile-rg", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 191, "output": 538, "total": 729}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:32:08.6034441Z {"case": "profile-node-test", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 1480, "output": 1068, "total": 2548}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:32:12.3102363Z {"case": "profile-node-test", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 430, "output": 918, "total": 1348}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:32:17.5050612Z {"case": "profile-biome", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 583, "output": 1275, "total": 1858}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:32:22.3614845Z {"case": "profile-biome", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 604, "output": 1297, "total": 1901}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:32:27.2614896Z {"case": "profile-cargo-clippy", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 902, "output": 839, "total": 1741}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:32:36.1715134Z {"case": "profile-cargo-clippy", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 853, "output": 1417, "total": 2270}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:32:39.4607148Z {"case": "profile-docker-ps", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 372, "output": 820, "total": 1192}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:32:44.0454422Z {"case": "profile-docker-ps", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 375, "output": 818, "total": 1193}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:32:53.6771561Z {"case": "profile-eslint", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 358, "output": 2038, "total": 2396}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:33:00.7797411Z {"case": "profile-eslint", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 358, "output": 1551, "total": 1909}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:33:03.0144528Z {"case": "profile-go-mod", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 173, "output": 486, "total": 659}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:33:06.8381669Z {"case": "profile-go-mod", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 204, "output": 568, "total": 772}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:33:11.8944404Z {"case": "profile-go-test-json", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 2386, "output": 957, "total": 3343}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:33:16.8722624Z {"case": "profile-go-test-json", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 1899, "output": 1050, "total": 2949}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:33:21.0642791Z {"case": "profile-pnpm-install", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 271, "output": 939, "total": 1210}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:33:24.4508426Z {"case": "profile-pnpm-install", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 309, "output": 801, "total": 1110}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:33:28.6265380Z {"case": "profile-pylint", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 689, "output": 1183, "total": 1872}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:33:33.1048023Z {"case": "profile-pylint", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 525, "output": 1040, "total": 1565}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:33:36.5008628Z {"case": "profile-pyright", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 596, "output": 716, "total": 1312}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:33:41.6760648Z {"case": "profile-pyright", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 785, "output": 715, "total": 1500}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:33:58.7814900Z {"case": "profile-ruff", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 528, "output": 3395, "total": 3923}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:34:06.5004536Z {"case": "profile-ruff", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 399, "output": 1779, "total": 2178}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:34:09.7529326Z {"case": "profile-tsc", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 354, "output": 845, "total": 1199}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:34:13.3008208Z {"case": "profile-tsc", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 368, "output": 813, "total": 1181}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:34:18.6372808Z {"case": "profile-turbo", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 809, "output": 1612, "total": 2421}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:34:22.4500581Z {"case": "profile-turbo", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 702, "output": 1211, "total": 1913}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:34:34.3475053Z {"case": "profile-docker-ps-running", "arm": "lean", "repetition": 3, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 3548, "output": 2368, "total": 5916}, "recalls": 0, "answerRetries": 2}
+2026-12-11T19:34:55.3277635Z {"case": "profile-docker-ps-running", "arm": "native", "repetition": 3, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 3743, "output": 2554, "total": 6297}, "recalls": 0, "answerRetries": 2}
+2026-12-11T19:35:01.1339096Z {"case": "profile-turbo-direct", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 809, "output": 1605, "total": 2414}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:35:05.1056445Z {"case": "profile-turbo-direct", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 633, "output": 1207, "total": 1840}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:35:14.4164927Z {"case": "gh-log-named", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 10024, "output": 1940, "total": 11964}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:35:21.5425457Z {"case": "gh-log-named", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 6028, "output": 1839, "total": 7867}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:35:31.1182779Z {"case": "gh-log-unknown", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 5902, "output": 2349, "total": 8251}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:35:40.0223684Z {"case": "gh-log-unknown", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 9620, "output": 1940, "total": 11560}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:35:47.1760376Z {"case": "gh-log-failed-unknown", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 5272, "output": 1758, "total": 7030}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:36:01.8988513Z {"case": "gh-log-failed-unknown", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 7937, "output": 3064, "total": 11001}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:36:05.2751721Z {"case": "summarize-shell-recall", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 4593, "output": 277, "total": 4870}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:36:13.2448284Z {"case": "summarize-shell-recall", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 6731, "output": 499, "total": 7230}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:36:17.9071491Z {"case": "summarize-read-recall", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 9094, "output": 377, "total": 9471}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:36:20.9600452Z {"case": "summarize-read-recall", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 5053, "output": 197, "total": 5250}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:36:24.8025597Z {"case": "summarize-webfetch-recall", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 5439, "output": 235, "total": 5674}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:36:31.2135739Z {"case": "summarize-webfetch-recall", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 9040, "output": 416, "total": 9456}, "recalls": 1, "answerRetries": 0}
+2026-12-11T19:36:36.0798975Z {"case": "native-bun-install", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 298, "output": 939, "total": 1237}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:36:39.9141663Z {"case": "native-bun-install", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 298, "output": 659, "total": 957}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:36:41.6037533Z {"case": "native-bun-build", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 213, "output": 350, "total": 563}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:36:48.3714902Z {"case": "native-bun-build", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 204, "output": 491, "total": 695}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:36:50.5981280Z {"case": "native-bun-test", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 800, "output": 593, "total": 1393}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:36:54.0113019Z {"case": "native-bun-test", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 840, "output": 546, "total": 1386}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:36:57.3055480Z {"case": "native-tsgo-warm", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 298, "output": 702, "total": 1000}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:37:00.5489922Z {"case": "native-tsgo-warm", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 266, "output": 723, "total": 989}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:37:06.1823993Z {"case": "native-vite-build", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 252, "output": 1242, "total": 1494}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:37:15.2266439Z {"case": "native-vite-build", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 253, "output": 1921, "total": 2174}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:37:56.8653122Z {"case": "native-vitest-run", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 10376, "output": 8759, "total": 19135}, "recalls": 0, "answerRetries": 2}
+2026-12-11T19:38:16.6449917Z {"case": "native-vitest-run", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 373, "output": 3837, "total": 4210}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:38:19.4585863Z {"case": "native-npm-run", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 252, "output": 481, "total": 733}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:38:21.7505364Z {"case": "native-npm-run", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 261, "output": 471, "total": 732}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:38:27.8618917Z {"case": "native-pnpm-run", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 245, "output": 946, "total": 1191}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:38:32.9944452Z {"case": "native-pnpm-run", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 236, "output": 798, "total": 1034}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:38:35.7268914Z {"case": "native-yarn-run", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 253, "output": 559, "total": 812}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:38:38.5755108Z {"case": "native-yarn-run", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 261, "output": 549, "total": 810}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:38:42.2205720Z {"case": "native-bun-pipes-test", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 336, "output": 765, "total": 1101}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:38:45.3838191Z {"case": "native-bun-pipes-test", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 326, "output": 787, "total": 1113}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:39:13.6954490Z {"case": "native-eslint-foreground", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 4856, "output": 5734, "total": 10590}, "recalls": 0, "answerRetries": 1}
+2026-12-11T19:39:19.6906203Z {"case": "native-eslint-foreground", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 358, "output": 1493, "total": 1851}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:39:21.3237341Z {"case": "structured-json", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 186, "output": 328, "total": 514}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:39:25.2020583Z {"case": "structured-json", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 175, "output": 466, "total": 641}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:39:27.7405840Z {"case": "structured-table", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 178, "output": 337, "total": 515}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:39:31.2017791Z {"case": "structured-table", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 213, "output": 407, "total": 620}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:39:34.5429667Z {"case": "structured-progress", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 326, "output": 600, "total": 926}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:39:37.8234778Z {"case": "structured-progress", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 252, "output": 652, "total": 904}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:39:41.8749451Z {"case": "structured-processes", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 168, "output": 732, "total": 900}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:39:44.2589882Z {"case": "structured-processes", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 201, "output": 425, "total": 626}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:39:47.3266220Z {"case": "structured-files", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 218, "output": 517, "total": 735}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:39:49.7711625Z {"case": "structured-files", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 191, "output": 443, "total": 634}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:39:54.6003573Z {"case": "structured-windows", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 190, "output": 590, "total": 780}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:39:56.2908994Z {"case": "structured-windows", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 212, "output": 399, "total": 611}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:40:00.8127198Z {"case": "structured-accessibility", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 567, "output": 994, "total": 1561}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:40:04.6258258Z {"case": "structured-accessibility", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 438, "output": 1000, "total": 1438}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:40:06.6480913Z {"case": "structured-accessibility-properties", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 349, "output": 605, "total": 954}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:40:13.5520796Z {"case": "structured-accessibility-properties", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 548, "output": 785, "total": 1333}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:40:16.9373630Z {"case": "structured-accessibility-scope", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 567, "output": 975, "total": 1542}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:40:20.8824480Z {"case": "structured-accessibility-scope", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 513, "output": 1054, "total": 1567}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:40:23.7908428Z {"case": "auto-cli-ps", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 16521, "output": 646, "total": 17167}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:40:26.6431424Z {"case": "auto-cli-ps", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 18528, "output": 546, "total": 19074}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:40:29.2025368Z {"case": "auto-cli-ls", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 266, "output": 404, "total": 670}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:40:33.5549934Z {"case": "auto-cli-ls", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 272, "output": 756, "total": 1028}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:40:38.5194816Z {"case": "auto-cli-ffmpeg", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 213, "output": 414, "total": 627}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:40:47.3080065Z {"case": "auto-cli-ffmpeg", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 293, "output": 674, "total": 967}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:40:49.3615583Z {"case": "auto-files-glob", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 173, "output": 445, "total": 618}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:40:54.8924278Z {"case": "auto-files-glob", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 154, "output": 600, "total": 754}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:40:56.4609302Z {"case": "auto-files-directory", "arm": "lean", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 161, "output": 342, "total": 503}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:40:59.9016037Z {"case": "auto-files-directory", "arm": "native", "repetition": 3, "status": "correct", "correct": true, "knownUsage": {"input": 167, "output": 335, "total": 502}, "recalls": 0, "answerRetries": 0}
+2026-12-11T19:40:59.9338799Z {"status": "completed", "casesSha256": "2ae6f40982a87c58993ed999551569885afd0cc76c7a3581a37a0ad1c444ca76", "model": "meta/muse-ember-1.1:free", "harness": "frozen-observation-080-v1", "nativeActivationClaim": false, "clientHTTPRetries": 0, "source": "b67eac1bae31723b8cc25cf08e47b6851a9e8256", "run": "48854415226", "attempt": "1", "caseBlocks": [], "skippedTasks": [], "cohort": "muse-required-reasoning", "unexecutedTasks": [], "requestsAttempted": 414, "knownUsage": {"input": 573549, "output": 388447, "total": 961996}, "knownTotalTokens": 961996, "attemptsWithUnknownUsage": 0, "elapsedSeconds": 2105.9272809870004}
+2026-12-11T19:40:59.9492987Z ##[group]Run actions/upload-artifact@v4
+2026-12-11T19:40:59.9493200Z with:
+2026-12-11T19:40:59.9493508Z   name: lean080-model-utility-b67eac1bae31723b8cc25cf08e47b6851a9e8256-48854415226-1
+2026-12-11T19:40:59.9493916Z   path: /home/runner/work/_temp/lean080-evidence
+2026-12-11T19:40:59.9494134Z   if-no-files-found: warn
+2026-12-11T19:40:59.9494333Z   retention-days: 90
+2026-12-11T19:40:59.9494496Z   compression-level: 6
+2026-12-11T19:40:59.9494679Z   overwrite: false
+2026-12-11T19:40:59.9494842Z   include-hidden-files: false
+2026-12-11T19:40:59.9495023Z ##[endgroup]
+2026-12-11T19:41:00.0678030Z (node:3082) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T19:41:00.0678618Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T19:41:00.2871222Z With the provided path, there will be 2448 files uploaded
+2026-12-11T19:41:00.2876139Z Artifact name is valid!
+2026-12-11T19:41:00.2876697Z Root directory input is valid!
+2026-12-11T19:41:00.6648055Z Beginning upload of artifact content to blob storage
+2026-12-11T19:41:01.4092230Z (node:3082) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T19:41:01.6471759Z Uploaded bytes 5550980
+2026-12-11T19:41:01.6664206Z Finished uploading artifact content to blob storage!
+2026-12-11T19:41:01.6665321Z SHA256 digest of uploaded artifact zip is 78d069064068dcbd9a1f005d16bc7e8b11750192b91b494022a01574367c42fe
+2026-12-11T19:41:01.6665754Z Finalizing artifact upload
+2026-12-11T19:41:02.2574290Z Artifact lean080-model-utility-b67eac1bae31723b8cc25cf08e47b6851a9e8256-48854415226-1.zip successfully finalized. Artifact ID 16561554189
+2026-12-11T19:41:02.2575239Z Artifact lean080-model-utility-b67eac1bae31723b8cc25cf08e47b6851a9e8256-48854415226-1 has been successfully uploaded! Final size is 5550980 bytes. Artifact ID is 16561554189
+2026-12-11T19:41:02.2579480Z Artifact download URL: https://github.com/gustavomhss/HuGR-Lean/actions/runs/48854415226/artifacts/16561554189
+2026-12-11T19:41:02.2769982Z Post job cleanup.
+2026-12-11T19:41:02.3658784Z (node:3094) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T19:41:02.3659376Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T19:41:02.3661213Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-ad8968d67a3f4d1fd52a36c45a79ddd2b267f3a8b02b99cc73c7fe3ee57455a0, not saving cache.
+2026-12-11T19:41:02.3745612Z Post job cleanup.
+2026-12-11T19:41:02.4399085Z [command]/usr/bin/git version
+2026-12-11T19:41:02.4429488Z git version 2.56.1
+2026-12-11T19:41:02.4454658Z Temporarily overriding HOME='/home/runner/work/_temp/8580fc21-dbdf-4164-a9ad-98067b47163a' before making global git config changes
+2026-12-11T19:41:02.4455871Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T19:41:02.4458560Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean
+2026-12-11T19:41:02.4486937Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T19:41:02.4511075Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T19:41:02.4701171Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T19:41:02.4729871Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T19:41:02.4941137Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T19:41:02.4961718Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T19:41:02.5226861Z Cleaning up orphan processes
+2026-12-11T19:41:02.5461464Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

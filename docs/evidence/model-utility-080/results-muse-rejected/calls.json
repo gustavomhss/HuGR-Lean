@@ -1,0 +1,57 @@
+[
+  {
+    "path": "/workspace/scratch/17f298731cc3/lean080-muse1/execution/tasks/structured-json/r1-native/call-1",
+    "execution": "/workspace/scratch/17f298731cc3/lean080-muse1/execution",
+    "case": "structured-json",
+    "arm": "native",
+    "repetition": 1,
+    "call": 1,
+    "generationId": null,
+    "model": null,
+    "provider": null,
+    "inferenceConfigVersion": "muse-meta-disabled-reasoning-v1",
+    "providerError": {
+      "message": "Reasoning is mandatory for this endpoint and cannot be disabled.",
+      "code": 400,
+      "metadata": {
+        "provider_name": null
+      }
+    },
+    "usage": {
+      "input": null,
+      "output": null,
+      "total": null,
+      "reportedTotal": null,
+      "complete": false,
+      "totalBasis": "unknown",
+      "reasoning": null,
+      "reasoningInvalid": false,
+      "cachedInput": null,
+      "cachedInputInvalid": false,
+      "cost": null
+    },
+    "counted": true,
+    "httpStatus": 400,
+    "elapsedSeconds": 0.1792153630000044,
+    "grade": {
+      "correct": false,
+      "actual": null,
+      "reason": "not_one_JSON_answer"
+    },
+    "rawCorrect": false,
+    "finishReason": null,
+    "recalls": 0,
+    "tools": [],
+    "errors": [
+      "usage_missing_or_inconsistent",
+      "reported_cost_nonzero_or_unknown",
+      "response_identity_mismatch_or_missing",
+      "generation_identity_missing",
+      "provider_rejected_or_interrupted",
+      "assistant_message_shape_invalid"
+    ],
+    "limitations": [],
+    "requestSha256": "d14622d3a22fcaa395e883d63f0574fd9bb8594196c3e6c3070f4191ef1aae13",
+    "responseSha256": "6918ec00244329f642fc3ac49a6459464da8edc25230197118a77307879fe882"
+  }
+]

@@ -1,0 +1,917 @@
+[
+  {
+    "case": "structured-json",
+    "routes": [
+      "structured/json",
+      "core.filterStructured/json",
+      "cli.filter--format/json",
+      "opencode.explicit-binding.lossless/json"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 24.708171206225682,
+    "totalDeltaPercentMin": 24.513618677042803,
+    "totalDeltaPercentMax": 24.708171206225682,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "structured-table",
+    "routes": [
+      "structured/table",
+      "core.filterStructured/table",
+      "cli.filter--format/table",
+      "opencode.explicit-binding.lossless/table"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -16.93548387096774,
+    "totalDeltaPercentMin": -16.93548387096774,
+    "totalDeltaPercentMax": -16.93548387096774,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-progress",
+    "routes": [
+      "structured/progress",
+      "core.filterStructured/progress",
+      "cli.filter--format/progress",
+      "opencode.explicit-binding.lossless/progress"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -2.375809935205184,
+    "totalDeltaPercentMin": -2.375809935205184,
+    "totalDeltaPercentMax": -2.159827213822894,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-processes",
+    "routes": [
+      "structured/processes",
+      "core.filterStructured/processes",
+      "cli.filter--format/processes",
+      "opencode.explicit-binding.lossless/processes"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 41.1402157164869,
+    "totalDeltaPercentMin": 38.674884437596305,
+    "totalDeltaPercentMax": 43.76996805111821,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "structured-files",
+    "routes": [
+      "structured/files",
+      "core.filterStructured/files",
+      "cli.filter--format/files",
+      "opencode.explicit-binding.lossless/files"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -15.405046480743692,
+    "totalDeltaPercentMin": -18.14569536423841,
+    "totalDeltaPercentMax": -13.741496598639456,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-windows",
+    "routes": [
+      "structured/windows",
+      "core.filterStructured/windows",
+      "cli.filter--format/windows",
+      "opencode.explicit-binding.lossless/windows"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 27.659574468085108,
+    "totalDeltaPercentMin": 27.243066884176184,
+    "totalDeltaPercentMax": 31.428571428571427,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "structured-accessibility",
+    "routes": [
+      "structured/accessibility",
+      "core.filterStructured/accessibility",
+      "cli.filter--format/accessibility",
+      "opencode.explicit-binding.lossless/accessibility"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -7.203114860480207,
+    "totalDeltaPercentMin": -7.879564381806534,
+    "totalDeltaPercentMax": -6.683971447112265,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-accessibility-properties",
+    "routes": [
+      "structured/accessibility-properties",
+      "core.filterStructured/accessibility-properties",
+      "cli.filter--format/accessibility-properties",
+      "opencode.explicit-binding.lossless/accessibility-properties"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -28.880597014925375,
+    "totalDeltaPercentMin": -31.12434847356664,
+    "totalDeltaPercentMax": -28.432108027006752,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-accessibility-scope",
+    "routes": [
+      "structured/accessibility-scope",
+      "core.filterStructured/accessibility-scope",
+      "cli.filter--format/accessibility-scope",
+      "opencode.explicit-binding.lossless/accessibility-scope"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 1.492537313432836,
+    "totalDeltaPercentMin": 0.19218449711723254,
+    "totalDeltaPercentMax": 1.6212710765239948,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "auto-cli-ps",
+    "routes": [
+      "auto-cli",
+      "core.filterAutomatic/auto-cli-ps",
+      "opencode.lossless/auto-cli-ps"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -9.992660165670546,
+    "totalDeltaPercentMin": -9.997902904477298,
+    "totalDeltaPercentMax": -9.87408184679958,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-cli-ls",
+    "routes": [
+      "auto-cli",
+      "core.filterAutomatic/auto-cli-ls",
+      "opencode.lossless/auto-cli-ls"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 52.83582089552239,
+    "totalDeltaPercentMin": 47.41379310344828,
+    "totalDeltaPercentMax": 53.43283582089552,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "auto-cli-ffmpeg",
+    "routes": [
+      "auto-cli",
+      "core.filterAutomatic/auto-cli-ffmpeg",
+      "opencode.lossless/auto-cli-ffmpeg"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -35.16028955532575,
+    "totalDeltaPercentMin": -35.75819672131148,
+    "totalDeltaPercentMax": -35.16028955532575,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-files-glob",
+    "routes": [
+      "auto-files",
+      "core.filterAutomatic/auto-files-glob",
+      "opencode.lossless/auto-files-glob"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 22.815533980582526,
+    "totalDeltaPercentMin": 22.006472491909385,
+    "totalDeltaPercentMax": 23.13915857605178,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "auto-files-directory",
+    "routes": [
+      "auto-files",
+      "core.filterAutomatic/auto-files-directory",
+      "opencode.lossless/auto-files-directory"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 0.199203187250996,
+    "totalDeltaPercentMin": 0.199203187250996,
+    "totalDeltaPercentMax": 0.199203187250996,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "auto-files-grep",
+    "routes": [
+      "auto-files",
+      "core.filterAutomatic/auto-files-grep",
+      "opencode.lossless/auto-files-grep"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -8.867924528301886,
+    "totalDeltaPercentMin": -9.03954802259887,
+    "totalDeltaPercentMax": -8.576814326107446,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-snapshot-playwright-before",
+    "routes": [
+      "auto-snapshot",
+      "core.filterAutomatic/auto-snapshot-playwright-before",
+      "opencode.lossless/auto-snapshot-playwright-before"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -6.341463414634147,
+    "totalDeltaPercentMin": -8.571428571428571,
+    "totalDeltaPercentMax": -4.2682926829268295,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-snapshot-devtools-before",
+    "routes": [
+      "auto-snapshot",
+      "core.filterAutomatic/auto-snapshot-devtools-before",
+      "opencode.lossless/auto-snapshot-devtools-before"
+    ],
+    "status": "INCONCLUSIVO",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -3.8802660753880267,
+    "totalDeltaPercentMin": -5.4748603351955305,
+    "totalDeltaPercentMax": 0.11467889908256881,
+    "regressivePairs": [
+      1
+    ]
+  },
+  {
+    "case": "auto-snapshot-playwright-modal",
+    "routes": [
+      "auto-snapshot",
+      "core.filterAutomatic/auto-snapshot-playwright-modal",
+      "opencode.lossless/auto-snapshot-playwright-modal"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -9.408033826638478,
+    "totalDeltaPercentMin": -11.608093716719916,
+    "totalDeltaPercentMax": -7.399347116430903,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-snapshot-devtools-modal",
+    "routes": [
+      "auto-snapshot",
+      "core.filterAutomatic/auto-snapshot-devtools-modal",
+      "opencode.lossless/auto-snapshot-devtools-modal"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 4.672897196261682,
+    "totalDeltaPercentMin": 4.672897196261682,
+    "totalDeltaPercentMax": 9.345794392523365,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "auto-cdp-modal",
+    "routes": [
+      "auto-cdp",
+      "core.filterAutomatic/auto-cdp-modal",
+      "opencode.lossless/auto-cdp-modal"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -2.4730869944719234,
+    "totalDeltaPercentMin": -2.4730869944719234,
+    "totalDeltaPercentMax": -2.3276112889147513,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-json-playwright-dom",
+    "routes": [
+      "auto-json",
+      "core.filterAutomatic/auto-json-playwright-dom",
+      "opencode.lossless/auto-json-playwright-dom"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -16.666666666666668,
+    "totalDeltaPercentMin": -19.855595667870038,
+    "totalDeltaPercentMax": -16.180048661800488,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-json-mcp-json",
+    "routes": [
+      "auto-json",
+      "core.filterAutomatic/auto-json-mcp-json",
+      "opencode.lossless/auto-json-mcp-json"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 24.27701674277017,
+    "totalDeltaPercentMin": 24.148372445117335,
+    "totalDeltaPercentMax": 25.383435582822084,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "auto-json-mcp-ndjson",
+    "routes": [
+      "auto-json",
+      "core.filterAutomatic/auto-json-mcp-ndjson",
+      "opencode.lossless/auto-json-mcp-ndjson"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 3.4069097888675626,
+    "totalDeltaPercentMin": 2.6315789473684212,
+    "totalDeltaPercentMax": 3.474903474903475,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "profile-cargo-test",
+    "routes": [
+      "cargo-test"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 8.940231039678553,
+    "totalDeltaPercentMin": 8.776328986960882,
+    "totalDeltaPercentMax": 11.708542713567839,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "profile-cargo-build",
+    "routes": [
+      "cargo-build"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -18.794964028776977,
+    "totalDeltaPercentMin": -18.97163120567376,
+    "totalDeltaPercentMax": -18.43525179856115,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-cargo-check",
+    "routes": [
+      "cargo-check"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -24.940047961630697,
+    "totalDeltaPercentMin": -25.651144435674823,
+    "totalDeltaPercentMax": -24.46215139442231,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-pytest",
+    "routes": [
+      "pytest"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 2.9395138496325606,
+    "totalDeltaPercentMin": 2.8781038374717833,
+    "totalDeltaPercentMax": 3.3389926428975665,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "profile-go-test-verbose",
+    "routes": [
+      "go-test-verbose"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -24.659685863874344,
+    "totalDeltaPercentMin": -24.672603457307492,
+    "totalDeltaPercentMax": -24.488725747246985,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-git-status",
+    "routes": [
+      "git-status"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -18.733031674208146,
+    "totalDeltaPercentMin": -21.76991150442478,
+    "totalDeltaPercentMax": -17.765567765567766,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-rg",
+    "routes": [
+      "rg"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 25.616438356164384,
+    "totalDeltaPercentMin": 24.184782608695652,
+    "totalDeltaPercentMax": 28.257887517146777,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "profile-node-test",
+    "routes": [
+      "node-test"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -47.09576138147567,
+    "totalDeltaPercentMin": -47.59825327510917,
+    "totalDeltaPercentMax": -46.76458912266772,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-biome",
+    "routes": [
+      "biome"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -2.261967385586533,
+    "totalDeltaPercentMin": -2.6232948583420774,
+    "totalDeltaPercentMax": -1.8927444794952681,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-cargo-clippy",
+    "routes": [
+      "cargo-clippy"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 31.188971855255602,
+    "totalDeltaPercentMin": 30.38483630097645,
+    "totalDeltaPercentMax": 31.472957422324512,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "profile-docker-ps",
+    "routes": [
+      "docker-ps"
+    ],
+    "status": "INCONCLUSIVO",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 1.4273719563392107,
+    "totalDeltaPercentMin": -0.08382229673093043,
+    "totalDeltaPercentMax": 1.595298068849706,
+    "regressivePairs": [
+      1,
+      2
+    ]
+  },
+  {
+    "case": "profile-eslint",
+    "routes": [
+      "eslint"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -17.666666666666668,
+    "totalDeltaPercentMin": -20.325542570951587,
+    "totalDeltaPercentMax": -16.68752607425949,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-go-mod",
+    "routes": [
+      "go-mod"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -15.917843388960206,
+    "totalDeltaPercentMin": -18.685567010309278,
+    "totalDeltaPercentMax": -14.637305699481866,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-go-test-json",
+    "routes": [
+      "go-test-json"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -11.996418979409132,
+    "totalDeltaPercentMin": -12.044231918708906,
+    "totalDeltaPercentMax": -11.785821118755608,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-pnpm-install",
+    "routes": [
+      "pnpm-install"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 9.375,
+    "totalDeltaPercentMin": 9.00900900900901,
+    "totalDeltaPercentMax": 11.828935395814376,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "profile-pylint",
+    "routes": [
+      "pylint"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -20.352564102564102,
+    "totalDeltaPercentMin": -21.806520577231428,
+    "totalDeltaPercentMax": -16.39957264957265,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-pyright",
+    "routes": [
+      "pyright"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -12.716378162450066,
+    "totalDeltaPercentMin": -13.905522288755822,
+    "totalDeltaPercentMax": -12.533333333333333,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-ruff",
+    "routes": [
+      "ruff"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -44.552429667519185,
+    "totalDeltaPercentMin": -44.62049578328648,
+    "totalDeltaPercentMax": -44.48126433851644,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-tsc",
+    "routes": [
+      "tsc"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 2.5402201524132093,
+    "totalDeltaPercentMin": 1.5241320914479255,
+    "totalDeltaPercentMax": 3.247863247863248,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "profile-turbo",
+    "routes": [
+      "turbo"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -20.983064849235852,
+    "totalDeltaPercentMin": -21.189591078066915,
+    "totalDeltaPercentMax": -20.9023178807947,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-docker-ps-running",
+    "routes": [
+      "docker-ps"
+    ],
+    "status": "INCONCLUSIVO",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -5.3633767058076804,
+    "totalDeltaPercentMin": -6.050500238208671,
+    "totalDeltaPercentMax": -5.133110154630958,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-turbo-direct",
+    "routes": [
+      "turbo"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -23.777961888980943,
+    "totalDeltaPercentMin": -24.061081304168386,
+    "totalDeltaPercentMax": -23.607098638052,
+    "regressivePairs": []
+  },
+  {
+    "case": "gh-log-named",
+    "routes": [
+      "gh-log"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 52.45672097759674,
+    "totalDeltaPercentMin": 52.07830176687428,
+    "totalDeltaPercentMax": 52.85950834288626,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "gh-log-unknown",
+    "routes": [
+      "gh-log"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 40.104229790328446,
+    "totalDeltaPercentMin": 39.91520290732889,
+    "totalDeltaPercentMax": 40.13102025961422,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "gh-log-failed-unknown",
+    "routes": [
+      "gh-log-failed"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -36.09671848013817,
+    "totalDeltaPercentMin": -36.10807860262009,
+    "totalDeltaPercentMax": -35.699239857129776,
+    "regressivePairs": []
+  },
+  {
+    "case": "summarize-shell-recall",
+    "routes": [
+      "summarize-bash"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 48.459958932238195,
+    "totalDeltaPercentMin": 48.459958932238195,
+    "totalDeltaPercentMax": 48.459958932238195,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "summarize-read-recall",
+    "routes": [
+      "summarize-read"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 80.4,
+    "totalDeltaPercentMin": 80.4,
+    "totalDeltaPercentMax": 80.4,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "summarize-webfetch-recall",
+    "routes": [
+      "summarize-webfetch"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 66.65491716602044,
+    "totalDeltaPercentMin": 66.65491716602044,
+    "totalDeltaPercentMax": 66.65491716602044,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "native-bun-install",
+    "routes": [
+      "native.terminal-session/bun-install"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 28.4527518172378,
+    "totalDeltaPercentMin": 27.376033057851238,
+    "totalDeltaPercentMax": 29.258098223615466,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "native-bun-build",
+    "routes": [
+      "native.terminal-session/bun-build",
+      "native.foreground/yarn-run-modern (no frame; same-byte replay)"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 27.175843694493782,
+    "totalDeltaPercentMin": 23.44582593250444,
+    "totalDeltaPercentMax": 28.063943161634104,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "native-bun-test",
+    "routes": [
+      "native.terminal-session/bun-test"
+    ],
+    "status": "INCONCLUSIVO",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 0.5050505050505051,
+    "totalDeltaPercentMin": -0.5706134094151213,
+    "totalDeltaPercentMax": 0.5772005772005772,
+    "regressivePairs": [
+      2,
+      3
+    ]
+  },
+  {
+    "case": "native-tsgo-warm",
+    "routes": [
+      "native.foreground/tsgo",
+      "native.foreground/tsc (same captured grammar; same-byte replay)"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -1.1,
+    "totalDeltaPercentMin": -1.1011011011011012,
+    "totalDeltaPercentMax": -0.6024096385542169,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-vite-build",
+    "routes": [
+      "native.foreground/vite"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -32.12814645308924,
+    "totalDeltaPercentMin": -32.234432234432234,
+    "totalDeltaPercentMax": -31.278748850045996,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-vitest-run",
+    "routes": [
+      "native.foreground/vitest"
+    ],
+    "status": "INCONCLUSIVO",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -77.99843219231774,
+    "totalDeltaPercentMin": -78.88504189874052,
+    "totalDeltaPercentMax": -77.40116029222175,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-npm-run",
+    "routes": [
+      "native.foreground/npm-run"
+    ],
+    "status": "INCONCLUSIVO",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -2.9100529100529102,
+    "totalDeltaPercentMin": -5.960264900662252,
+    "totalDeltaPercentMax": 0.1366120218579235,
+    "regressivePairs": [
+      3
+    ]
+  },
+  {
+    "case": "native-pnpm-run",
+    "routes": [
+      "native.foreground/pnpm-run",
+      "native.foreground/bun-run (same plain frame; same-byte replay)"
+    ],
+    "status": "PASS delimitado",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": -13.816343723673125,
+    "totalDeltaPercentMin": -14.814814814814815,
+    "totalDeltaPercentMax": -13.182199832073888,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-yarn-run",
+    "routes": [
+      "native.foreground/yarn-run"
+    ],
+    "status": "INCONCLUSIVO",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 0.24691358024691357,
+    "totalDeltaPercentMin": -0.36809815950920244,
+    "totalDeltaPercentMax": 4.774193548387097,
+    "regressivePairs": [
+      1,
+      3
+    ]
+  },
+  {
+    "case": "native-bun-pipes-test",
+    "routes": [
+      "native.separate-pipes/bun-test"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 0.8122743682310469,
+    "totalDeltaPercentMin": 0.18115942028985507,
+    "totalDeltaPercentMax": 1.0899182561307903,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "case": "native-eslint-foreground",
+    "routes": [
+      "native.foreground/eslint-warning-stylish"
+    ],
+    "status": "FAIL econômico",
+    "validPairs": 3,
+    "totalDeltaPercentMedian": 344.9287510477787,
+    "totalDeltaPercentMin": 340.466278101582,
+    "totalDeltaPercentMax": 472.12317666126415,
+    "regressivePairs": [
+      1,
+      2,
+      3
+    ]
+  }
+]

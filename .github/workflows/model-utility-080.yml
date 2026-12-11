@@ -1,0 +1,119 @@
+name: v0.8.0 frozen model utility
+'on':
+  push:
+    branches: [codex/lean-v080-model-utility-handoff]
+    paths:
+      - '.github/workflows/model-utility-080.yml'
+      - 'scripts/model-utility-080/**'
+      - 'docs/evidence/model-utility-080/**'
+      - 'docs/benchmark/LEAN-080-MODEL-UTILITY-*.md'
+permissions:
+  contents: read
+concurrency:
+  group: lean-080-model-utility
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.17.1'
+          cache: npm
+      - name: Install verification dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify measurement gates and source hygiene
+        run: |
+          python3 scripts/model-utility-080/test_runner.py
+          python3 scripts/model-utility-080/test_continuation.py
+          python3 scripts/model-utility-080/test_muse.py
+          python3 scripts/model-utility-080/test_muse_r2.py
+          python3 scripts/model-utility-080/test_reconcile_new.py
+          python3 scripts/model-utility-080/test_reconcile_provider.py
+          python3 scripts/model-utility-080/test_verify_final.py
+          python3 scripts/model-utility-080/test-finalize.py
+          npm run structure
+          npm run typecheck
+          node --import tsx --test tests/architecture-ledger.test.ts tests/documentation-current.test.ts
+      - name: Reconcile all retained provider receipts offline
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean080-evidence"
+          python3 scripts/model-utility-080/verify-final.py \
+            --evidence docs/evidence/model-utility-080 \
+            --scripts scripts/model-utility-080 \
+            > "$RUNNER_TEMP/lean080-evidence/retained-evidence-verification.json"
+          python3 scripts/model-utility-080/finalize-matrix.py \
+            --config docs/evidence/model-utility-080/finalize-config.json \
+            --check \
+            > "$RUNNER_TEMP/lean080-evidence/final-matrix-verification.json"
+      - name: Retrieve and verify the exact published archive
+        if: github.run_attempt == 1 && (contains(github.event.head_commit.message, '[lean080-utility-live]') || contains(github.event.head_commit.message, '[lean080-utility-continue]') || contains(github.event.head_commit.message, '[lean080-utility-muse-r2]'))
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean080-package" "$RUNNER_TEMP/lean080-evidence"
+          npm pack hugr-lean@0.8.0 --ignore-scripts --json --pack-destination "$RUNNER_TEMP/lean080-package" > "$RUNNER_TEMP/lean080-evidence/npm-pack.json"
+          python3 - "$RUNNER_TEMP/lean080-package/hugr-lean-0.8.0.tgz" "$RUNNER_TEMP/lean080-evidence/package.json" <<'PY'
+          import hashlib,json,pathlib,sys,os
+          raw=pathlib.Path(sys.argv[1]).read_bytes()
+          digest=hashlib.sha256(raw).hexdigest()
+          assert digest=='e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687'
+          pathlib.Path(sys.argv[2]).write_text(json.dumps({'source':'624da70d48e601b9e602790db987ecf7e57284d3','packageSha256':digest,'bytes':len(raw),'run':os.environ['GITHUB_RUN_ID'],'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'validationCommit':os.environ['GITHUB_SHA']},indent=2)+'\n')
+          PY
+          npm install --prefix "$RUNNER_TEMP/lean080-package" "$RUNNER_TEMP/lean080-package/hugr-lean-0.8.0.tgz" --ignore-scripts --no-audit --no-fund --package-lock=false
+      - name: Replay every frozen presentation and actual recovery before inference
+        if: github.run_attempt == 1 && (contains(github.event.head_commit.message, '[lean080-utility-live]') || contains(github.event.head_commit.message, '[lean080-utility-continue]') || contains(github.event.head_commit.message, '[lean080-utility-muse-r2]'))
+        run: |
+          node scripts/model-utility-080/setup-recovery.mjs docs/evidence/model-utility-080 docs/evidence/model-utility-080
+          node scripts/model-utility-080/verify-cases.mjs docs/evidence/model-utility-080/cases.json "$RUNNER_TEMP/lean080-package/node_modules/hugr-lean" "$RUNNER_TEMP/lean080-evidence/installed-replay.json"
+          node scripts/model-utility-080/replay-supplemental.mjs docs/evidence/model-utility-080/supplemental-cases.json "$RUNNER_TEMP/lean080-package/node_modules/hugr-lean" > "$RUNNER_TEMP/lean080-evidence/supplemental-replay.json"
+      - name: Run the predeclared missing semantic tasks once
+        if: contains(github.event.head_commit.message, '[lean080-utility-live]') && github.run_attempt == 1
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 scripts/model-utility-080/run.py \
+            --cases docs/evidence/model-utility-080/cases.json \
+            --plan docs/evidence/model-utility-080/plan.json \
+            --package "$RUNNER_TEMP/lean080-package/node_modules/hugr-lean" \
+            --output "$RUNNER_TEMP/lean080-evidence/execution"
+      - name: Measure remaining gaps with Muse required reasoning
+        if: contains(github.event.head_commit.message, '[lean080-utility-muse-r2]') && github.run_attempt == 1
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 scripts/model-utility-080/run-muse-r2.py \
+            --cases docs/evidence/model-utility-080/muse-cases.json \
+            --plan docs/evidence/model-utility-080/muse-r2-plan.json \
+            --package "$RUNNER_TEMP/lean080-package/node_modules/hugr-lean" \
+            --output "$RUNNER_TEMP/lean080-evidence/execution"
+      - name: Continue only the declared unattempted slots
+        if: contains(github.event.head_commit.message, '[lean080-utility-continue]') && github.run_attempt == 1
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 scripts/model-utility-080/continue.py \
+            --cases docs/evidence/model-utility-080/cases.json \
+            --plan docs/evidence/model-utility-080/continuation-plan.json \
+            --prior docs/evidence/model-utility-080/attempt1-execution.json \
+            --package "$RUNNER_TEMP/lean080-package/node_modules/hugr-lean" \
+            --output "$RUNNER_TEMP/lean080-evidence/execution"
+      - name: Retain every completed and interrupted attempt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean080-model-utility-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/lean080-evidence
+          if-no-files-found: warn
+          retention-days: 90

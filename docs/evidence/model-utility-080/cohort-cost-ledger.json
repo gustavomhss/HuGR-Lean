@@ -1,0 +1,120 @@
+[
+  {
+    "id": "nemotron",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "Nvidia",
+    "inferenceConfigVersion": "nemotron-nvidia-disabled-reasoning-seeded-v1",
+    "role": "stopped_by_user_model_switch",
+    "primaryCases": 2,
+    "caseCount": 62,
+    "caseDispositions": {
+      "PARCIAL": 57,
+      "FAIL_QUALIDADE": 2,
+      "BLOQUEADO": 3
+    },
+    "attemptedCalls": 241,
+    "uniqueGenerationIds": 238,
+    "knownUsage": {
+      "input": 254681,
+      "output": 21974,
+      "total": 276655
+    },
+    "unknownUsageAttempts": 3,
+    "knownSubcounts": {
+      "reasoning": 0,
+      "cachedInput": 17536
+    },
+    "unknownSubcountAttempts": {
+      "reasoning": 3,
+      "cachedInput": 3
+    },
+    "knownReportedCost": 0,
+    "unknownCostAttempts": 3,
+    "validPairs": 75,
+    "attemptedTasks": 155,
+    "unexecutedTasks": 217,
+    "attemptsAccountingComplete": false,
+    "reconciliationErrors": [],
+    "limitations": [
+      "Nonfinal execution overview; completed primary pairs remain usable: /workspace/scratch/17f298731cc3/lean080-run2/execution"
+    ],
+    "economyPoolingAllowed": false
+  },
+  {
+    "id": "muse-rejected",
+    "model": "meta/muse-ember-1.1:free",
+    "provider": "Meta",
+    "inferenceConfigVersion": "muse-meta-disabled-reasoning-v1",
+    "role": "rejected_setup_configuration",
+    "primaryCases": 0,
+    "caseCount": 62,
+    "caseDispositions": {
+      "BLOQUEADO": 1,
+      "SEM_PROVA_SUFICIENTE": 61
+    },
+    "attemptedCalls": 1,
+    "uniqueGenerationIds": 0,
+    "knownUsage": {
+      "input": 0,
+      "output": 0,
+      "total": 0
+    },
+    "unknownUsageAttempts": 1,
+    "knownSubcounts": {
+      "reasoning": 0,
+      "cachedInput": 0
+    },
+    "unknownSubcountAttempts": {
+      "reasoning": 1,
+      "cachedInput": 1
+    },
+    "knownReportedCost": 0,
+    "unknownCostAttempts": 1,
+    "validPairs": 0,
+    "attemptedTasks": 1,
+    "unexecutedTasks": 371,
+    "attemptsAccountingComplete": false,
+    "reconciliationErrors": [],
+    "limitations": [],
+    "economyPoolingAllowed": false
+  },
+  {
+    "id": "muse",
+    "model": "meta/muse-ember-1.1:free",
+    "provider": "Meta",
+    "inferenceConfigVersion": "muse-meta-mandatory-reasoning-default-v1",
+    "role": "primary_remaining_gaps",
+    "primaryCases": 62,
+    "caseCount": 62,
+    "caseDispositions": {
+      "FAIL_ECONOMICO": 25,
+      "PASS_DELIMITADO": 30,
+      "INCONCLUSIVO": 7
+    },
+    "attemptedCalls": 414,
+    "uniqueGenerationIds": 414,
+    "knownUsage": {
+      "input": 573549,
+      "output": 388447,
+      "total": 961996
+    },
+    "unknownUsageAttempts": 0,
+    "knownSubcounts": {
+      "reasoning": 346877,
+      "cachedInput": 270456
+    },
+    "unknownSubcountAttempts": {
+      "reasoning": 0,
+      "cachedInput": 0
+    },
+    "knownReportedCost": 0,
+    "unknownCostAttempts": 0,
+    "validPairs": 186,
+    "attemptedTasks": 372,
+    "unexecutedTasks": 0,
+    "attemptsAccountingComplete": true,
+    "reconciliationErrors": [],
+    "limitations": [],
+    "economyPoolingAllowed": false
+  }
+]

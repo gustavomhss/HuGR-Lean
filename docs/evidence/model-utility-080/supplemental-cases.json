@@ -1,0 +1,145 @@
+[
+  {
+    "id": "native-bun-pipes-test",
+    "routes": [
+      "native.separate-pipes/bun-test"
+    ],
+    "source": {
+      "path": "fixtures/bun-session/captures.json",
+      "sha256": "8f67ab374ba61a73ad9560544dc6d43134d9ddecf15447f00e380416ed8eb0f3",
+      "commit": "624da70d48e601b9e602790db987ecf7e57284d3",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/fixtures/bun-session/captures.json",
+      "selector": {
+        "version": "1.4.5",
+        "name": "test"
+      },
+      "provenance": "Exact retained macOS Intel native capture, C locale and color disabled, with stdout/stderr separate; fixtures/bun-session/SOURCES.md. Expected values are parsed only from original streams."
+    },
+    "native": "STDOUT\nbun test v1.4.5 (a7733435c)\n\nSTDERR\n\ntests/pass.test.ts:\n(pass) case 0 [2.16ms]\n(pass) case 1 [0.04ms]\n(pass) case 2 [0.03ms]\n(pass) case 3 [0.01ms]\n(pass) case 4 [0.02ms]\n(pass) case 5 [0.01ms]\n(pass) case 6\n(pass) case 7\n(pass) case 8 [0.01ms]\n(pass) case 9\n\n 10 pass\n 0 fail\n 10 expect() calls\nRan 10 tests across 1 file. [103.00ms]\n",
+    "lean": "STDOUT\nbun test v1.4.5 (a7733435c)\n\nSTDERR\n\ntests/pass.test.ts:\n+ case 0 [2.16ms]\n+ case 1 [0.04ms]\n+ case 2 [0.03ms]\n+ case 3 [0.01ms]\n+ case 4 [0.02ms]\n+ case 5 [0.01ms]\n+ case 6\n+ case 7\n+ case 8 [0.01ms]\n+ case 9\n\n 10 pass\n 0 fail\n 10 expect() calls\nRan 10 tests across 1 file. [103.00ms]\n",
+    "question": "Return exactly {\"passed\":number,\"failed\":number,\"assertions\":number,\"files\":number,\"elapsed\":string,\"firstCase\":{\"name\":string,\"elapsed\":string|null},\"lastCase\":{\"name\":string,\"elapsed\":string|null}}. Use the final totals and the first and last listed passing test in STDERR; preserve each duration unit. Use null when that individual test has no duration. STDOUT and STDERR are separate retained streams; their labels are fixed harness framing.",
+    "expected": {
+      "passed": 10,
+      "failed": 0,
+      "assertions": 10,
+      "files": 1,
+      "elapsed": "103.00ms",
+      "firstCase": {
+        "name": "case 0",
+        "elapsed": "2.16ms"
+      },
+      "lastCase": {
+        "name": "case 9",
+        "elapsed": null
+      }
+    },
+    "replay": {
+      "kind": "bun-separated-pipes",
+      "module": "profiles/bun-session.js",
+      "function": "filterBunSession",
+      "command": "bun test ./tests/pass.test.ts",
+      "streams": {
+        "stdout": "bun test v1.4.5 (a7733435c)\n",
+        "stderr": "\ntests/pass.test.ts:\n(pass) case 0 [2.16ms]\n(pass) case 1 [0.04ms]\n(pass) case 2 [0.03ms]\n(pass) case 3 [0.01ms]\n(pass) case 4 [0.02ms]\n(pass) case 5 [0.01ms]\n(pass) case 6\n(pass) case 7\n(pass) case 8 [0.01ms]\n(pass) case 9\n\n 10 pass\n 0 fail\n 10 expect() calls\nRan 10 tests across 1 file. [103.00ms]\n"
+      },
+      "code": 0,
+      "complete": true,
+      "framing": "STDOUT\\n${stdout}\\nSTDERR\\n${stderr}"
+    },
+    "metadata": {
+      "inputBytes": 343,
+      "outputBytes": 293,
+      "inputSha256": "3e2fd25484f85577e98cd876f56aa17cf1b6648ecb5bc52d5f6d3b11127578ab",
+      "outputSha256": "2ca42119d400d682f40743cc856f31d7091d479938c3995dd9aa076b3f8d87af",
+      "packageSha256": "e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687",
+      "nativeActivationObserved": false,
+      "entry": "filterBunSession",
+      "mode": "separate-pipes renderer replay",
+      "command": "bun test ./tests/pass.test.ts",
+      "producer": "Bun 1.4.5 (a7733435c); macOS Intel; archived separate-pipe capture",
+      "moduleSha256": "33c2cf022e9052e6aeb341bd43977701762fa5a084a75513318e8e3003fd0344",
+      "status": "reduced",
+      "sourceStreams": {
+        "stdoutSha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+        "stderrSha256": "96b05c72ddd5e6027bb57ae37e5b9c86f9ff7e4755af7d642901c2e83a04a577",
+        "stdoutBytes": 28,
+        "stderrBytes": 300
+      },
+      "transformedStreams": {
+        "stdoutSha256": "b3e72acbeaa96d7965ccd9e73a918c679aad805e9bf2f069ceb4cc6805a00ae8",
+        "stderrSha256": "46a00733bd79923aeb195c7ad2270cbea32328df04afeed0b4a5c6b3af6c90d5",
+        "stdoutBytes": 28,
+        "stderrBytes": 250
+      },
+      "oracleMethod": "Parse raw (pass) lines and exact footer, including absent last-case duration. Never read capture.expected."
+    },
+    "limitations": [
+      "Fixed-observation semantic replay through exact installed 0.8.0. No new producer, terminal, descriptor, process, signal or native host delivery is claimed.",
+      "Only this frozen question and presentation are qualified; native admission and whole-host economy remain separate.",
+      "The constant two-stream envelope belongs to this semantic harness, not to an asserted native host payload. The stdout and stderr bytes themselves are exact.",
+      "Install/build pipe reports and other Bun versions remain outside this single test-case result."
+    ]
+  },
+  {
+    "id": "native-eslint-foreground",
+    "routes": [
+      "native.foreground/eslint-warning-stylish"
+    ],
+    "source": {
+      "path": "fixtures/profiles/eslint/ascii-stylish.txt",
+      "sha256": "1af411f06156ac170256e07d883184dcb2bf91ab7e5077170eec99e0db056867",
+      "commit": "624da70d48e601b9e602790db987ecf7e57284d3",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/fixtures/profiles/eslint/ascii-stylish.txt",
+      "selector": null,
+      "provenance": "Exact retained ESLint 9.37.0 warning-only Stylish capture. Same raw observation and question as profile-eslint, but foreground renderer keeps the leading separator and removes only one final newline."
+    },
+    "native": "\n/private/var/folders/lt/z11pyzhj0m17vn798jkk69hh0000gn/T/opencode/l01-eslint/project/alpha.js\n  1:5  warning  'café' is never reassigned. Use 'const' instead  prefer-const\n  2:1  warning  Unexpected console statement                     no-console\n  3:7  warning  'unused' is assigned a value but never used      no-unused-vars\n\n/private/var/folders/lt/z11pyzhj0m17vn798jkk69hh0000gn/T/opencode/l01-eslint/project/unicode.js\n  2:1  warning  Avoid trace() here.\nKeep café context intact — second line  no-restricted-syntax\n  3:1  warning  Unexpected console statement                                no-console\n\n✖ 5 problems (0 errors, 5 warnings)\n  0 errors and 1 warning potentially fixable with the `--fix` option.\n\n",
+    "lean": "\n/private/var/folders/lt/z11pyzhj0m17vn798jkk69hh0000gn/T/opencode/l01-eslint/project/alpha.js\n  1:5  warning  'café' is never reassigned. Use 'const' instead  prefer-const\n  2:1  warning  Unexpected console statement                     no-console\n  3:7  warning  'unused' is assigned a value but never used      no-unused-vars\n\n/private/var/folders/lt/z11pyzhj0m17vn798jkk69hh0000gn/T/opencode/l01-eslint/project/unicode.js\n  2:1  warning  Avoid trace() here.\nKeep café context intact — second line  no-restricted-syntax\n  3:1  warning  Unexpected console statement                                no-console\n\n✖ 5 problems (0 errors, 5 warnings)\n  0 errors and 1 warning potentially fixable with the `--fix` option.\n",
+    "question": "Find the multiline restriction warning without losing its second line. Return exactly diagnostic (file basename, line, column, rule, message), errors, warnings, and fixable_warnings. Join the diagnostic message continuation using a newline; exclude the final rule ID from the message. Return JSON only, no Markdown or prose.",
+    "expected": {
+      "diagnostic": {
+        "file": "unicode.js",
+        "line": 2,
+        "column": 1,
+        "rule": "no-restricted-syntax",
+        "message": "Avoid trace() here.\nKeep café context intact — second line"
+      },
+      "errors": 0,
+      "warnings": 5,
+      "fixable_warnings": 1
+    },
+    "replay": {
+      "kind": "eslint-foreground",
+      "module": "profiles/eslint.js",
+      "function": "eslintWarningTerminalReport",
+      "method": "reduce",
+      "args": [
+        "$native"
+      ]
+    },
+    "metadata": {
+      "inputBytes": 724,
+      "outputBytes": 723,
+      "inputSha256": "1af411f06156ac170256e07d883184dcb2bf91ab7e5077170eec99e0db056867",
+      "outputSha256": "ad310a7d328c5c0bd67be5970258b9497f25a9f70f11667b7ee03d0ca218d749",
+      "packageSha256": "e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687",
+      "nativeActivationObserved": false,
+      "entry": "eslintWarningTerminalReport().reduce",
+      "mode": "foreground renderer replay",
+      "command": "eslint alpha.js unicode.js",
+      "producer": "ESLint 9.37.0; archived Darwin x64 noncolored native capture",
+      "moduleSha256": "2026fab39a7fb2e6094fb595d9febcd21ebe2a769d15a74d53e83753354a62fe",
+      "status": "reduced",
+      "comparedProfileCase": "profile-eslint",
+      "profileOutputSha256": "d305f509b8c3c1690cccd924d41c101914f9f8df3a4a92f375f6368fea82613e",
+      "sameAsProfile": false,
+      "oracleMethod": "Independently parse the raw multiline warning, footer and fixable count. Verify agreement with earlier frozen oracle."
+    },
+    "limitations": [
+      "Fixed-observation semantic replay through exact installed 0.8.0. No new producer, terminal, descriptor, process, signal or native host delivery is claimed.",
+      "Only this frozen question and presentation are qualified; native admission and whole-host economy remain separate.",
+      "The foreground renderer accepts this uncolored native report, but no TTY/bin resolution/configuration/admission is executed.",
+      "Exactly one UTF-8 byte is removed. A token saving is not assumed. Manager-specific frames remain separate."
+    ]
+  }
+]
