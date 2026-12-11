@@ -1,0 +1,354 @@
+{
+  "auditKind": "independent-economy-raw",
+  "source": "215750db5e37893fa8c94079f6ced98116991acc",
+  "model": "meta/muse-ember-1.1:free",
+  "provider": "Meta",
+  "integrityStatus": "PASS",
+  "collectionComplete": true,
+  "attemptedCalls": 39,
+  "uniqueGenerationIds": 39,
+  "duplicateGenerationAttempts": 0,
+  "missingGenerationIdAttempts": 0,
+  "unknownUsageAttempts": 0,
+  "unknownSubcountAttempts": {
+    "reasoning": 0,
+    "cachedInput": 0
+  },
+  "invalidSubcountAttempts": 0,
+  "knownUsage": {
+    "input": 95649,
+    "output": 31337,
+    "total": 126986,
+    "reasoning": 27615,
+    "cachedInput": 49140,
+    "cost": 0
+  },
+  "reportedAttemptUsageBeforeDeduplication": {
+    "input": 95649,
+    "output": 31337,
+    "total": 126986,
+    "reasoning": 27615,
+    "cachedInput": 49140,
+    "cost": 0
+  },
+  "historicalTokensAdded": 0,
+  "knownUsageFromIncorrectAnswers": {
+    "input": 0,
+    "output": 0,
+    "total": 0,
+    "reasoning": 0,
+    "cachedInput": 0,
+    "cost": 0
+  },
+  "knownUsageFromFailedCalls": {
+    "input": 0,
+    "output": 0,
+    "total": 0,
+    "reasoning": 0,
+    "cachedInput": 0,
+    "cost": 0
+  },
+  "scheduledTasks": 30,
+  "observedTasks": 30,
+  "unexecutedTasks": [],
+  "pairs": 15,
+  "validPairs": 15,
+  "correctTasks": 30,
+  "answerRetries": 0,
+  "recallRequests": 9,
+  "executedRecalls": 9,
+  "recallStatuses": {
+    "complete": 9
+  },
+  "maximumObservedRecallFanout": 1,
+  "finishReasons": {
+    "stop": 30,
+    "tool_calls": 9
+  },
+  "truncatedFindResults": 0,
+  "caseResults": [
+    {
+      "case": "summarize-read-recall",
+      "identity": false,
+      "correctNative": 3,
+      "correctLean": 3,
+      "economicStatus": "PASS",
+      "passesEconomicGate": true,
+      "medianDeltaPercent": -26.628739218205176,
+      "rangeDeltaPercent": [
+        -26.628739218205176,
+        -26.628739218205176
+      ],
+      "pairDeltaPercent": [
+        -26.628739218205176,
+        -26.628739218205176,
+        -26.628739218205176
+      ],
+      "totalsByArm": {
+        "native": {
+          "input": 15363,
+          "output": 984,
+          "total": 16347,
+          "reasoning": 828,
+          "cachedInput": 10332,
+          "cost": 0
+        },
+        "lean": {
+          "input": 10563,
+          "output": 1431,
+          "total": 11994,
+          "reasoning": 942,
+          "cachedInput": 4420,
+          "cost": 0
+        }
+      },
+      "inputBytes": 22080,
+      "outputBytes": 4076
+    },
+    {
+      "case": "read-prefix-visible",
+      "identity": false,
+      "correctNative": 3,
+      "correctLean": 3,
+      "economicStatus": "FAIL",
+      "passesEconomicGate": false,
+      "medianDeltaPercent": 13.824457227686027,
+      "rangeDeltaPercent": [
+        13.805900909259602,
+        13.824457227686027
+      ],
+      "pairDeltaPercent": [
+        13.824457227686027,
+        13.805900909259602,
+        13.824457227686027
+      ],
+      "totalsByArm": {
+        "native": {
+          "input": 15453,
+          "output": 714,
+          "total": 16167,
+          "reasoning": 558,
+          "cachedInput": 10844,
+          "cost": 0
+        },
+        "lean": {
+          "input": 13815,
+          "output": 4586,
+          "total": 18401,
+          "reasoning": 3981,
+          "cachedInput": 6072,
+          "cost": 0
+        }
+      },
+      "inputBytes": 22100,
+      "outputBytes": 4086
+    },
+    {
+      "case": "read-prefix-omitted",
+      "identity": false,
+      "correctNative": 3,
+      "correctLean": 3,
+      "economicStatus": "PASS",
+      "passesEconomicGate": true,
+      "medianDeltaPercent": -19.1734921816828,
+      "rangeDeltaPercent": [
+        -19.50856291883842,
+        -19.08041697691735
+      ],
+      "pairDeltaPercent": [
+        -19.50856291883842,
+        -19.08041697691735,
+        -19.1734921816828
+      ],
+      "totalsByArm": {
+        "native": {
+          "input": 15456,
+          "output": 660,
+          "total": 16116,
+          "reasoning": 504,
+          "cachedInput": 10844,
+          "cost": 0
+        },
+        "lean": {
+          "input": 11067,
+          "output": 1946,
+          "total": 13013,
+          "reasoning": 1401,
+          "cachedInput": 5444,
+          "cost": 0
+        }
+      },
+      "inputBytes": 22100,
+      "outputBytes": 4086
+    },
+    {
+      "case": "native-curl-json-no-collision",
+      "identity": false,
+      "correctNative": 3,
+      "correctLean": 3,
+      "economicStatus": "INCONCLUSIVE",
+      "passesEconomicGate": false,
+      "medianDeltaPercent": -0.072992700729927,
+      "rangeDeltaPercent": [
+        -0.14587892049598833,
+        0.07293946024799416
+      ],
+      "pairDeltaPercent": [
+        -0.14587892049598833,
+        0.07293946024799416,
+        -0.072992700729927
+      ],
+      "totalsByArm": {
+        "native": {
+          "input": 5526,
+          "output": 2698,
+          "total": 8224,
+          "reasoning": 2349,
+          "cachedInput": 232,
+          "cost": 0
+        },
+        "lean": {
+          "input": 1440,
+          "output": 6780,
+          "total": 8220,
+          "reasoning": 6375,
+          "cachedInput": 116,
+          "cost": 0
+        }
+      },
+      "inputBytes": 4791,
+      "outputBytes": 878
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "identity": false,
+      "correctNative": 3,
+      "correctLean": 3,
+      "economicStatus": "FAIL",
+      "passesEconomicGate": false,
+      "medianDeltaPercent": 15.583508036338225,
+      "rangeDeltaPercent": [
+        15.438351379671673,
+        16.123378899404138
+      ],
+      "pairDeltaPercent": [
+        15.438351379671673,
+        15.583508036338225,
+        16.123378899404138
+      ],
+      "totalsByArm": {
+        "native": {
+          "input": 5526,
+          "output": 3052,
+          "total": 8578,
+          "reasoning": 2652,
+          "cachedInput": 360,
+          "cost": 0
+        },
+        "lean": {
+          "input": 1440,
+          "output": 8486,
+          "total": 9926,
+          "reasoning": 8025,
+          "cachedInput": 476,
+          "cost": 0
+        }
+      },
+      "inputBytes": 4779,
+      "outputBytes": 877
+    }
+  ],
+  "package": {
+    "tarballSha256": "9897ed8edf14ccf229f173eb9bd3bd4d26de7a83aa0550fbee20a3fef73398bd",
+    "bytes": 423009,
+    "filesChecked": 268
+  },
+  "oracles": [
+    {
+      "case": "summarize-read-recall",
+      "nativeDerivedExpected": {
+        "path": "/repo/src/audit-policy.ts",
+        "line": 177,
+        "batch": "Q9-173",
+        "minimumCopies": 4,
+        "region": "south-test-2"
+      },
+      "nativeSha256": "605da49742ad4aeba750b2114d6098378a2c7dcfa7ecc63683226750b461f2a6",
+      "leanSha256": "c56dca3b5d8e54a9fc5de19306a3af64330c0709053fe38040885344aa766a0b"
+    },
+    {
+      "case": "read-prefix-visible",
+      "nativeDerivedExpected": {
+        "path": "/repo/src/audit-policy.ts",
+        "line": 25,
+        "batch": "PV-025",
+        "minimumCopies": 2,
+        "region": "west-fixture-1"
+      },
+      "nativeSha256": "df272213d09f1efdfdf37f5d0f4e30afde59c9dcf15d3684e9637f41448e1497",
+      "leanSha256": "e62827287483e36c4a767fad221f5d971de4247926b11111c1c0c657a81c3022"
+    },
+    {
+      "case": "read-prefix-omitted",
+      "nativeDerivedExpected": {
+        "path": "/repo/src/audit-policy.ts",
+        "line": 65,
+        "batch": "PO-065",
+        "minimumCopies": 6,
+        "region": "east-fixture-3"
+      },
+      "nativeSha256": "df272213d09f1efdfdf37f5d0f4e30afde59c9dcf15d3684e9637f41448e1497",
+      "leanSha256": "e62827287483e36c4a767fad221f5d971de4247926b11111c1c0c657a81c3022"
+    },
+    {
+      "case": "native-curl-json-no-collision",
+      "nativeDerivedExpected": {
+        "id": "case-07",
+        "url": "https://api.example.invalid/v1/items/case-07?expand=flags",
+        "enabled": false,
+        "team": "café/ops",
+        "note": "alpha\tbeta\nline2",
+        "literal": "@99",
+        "tags": [
+          "retry",
+          "café🔥"
+        ],
+        "quotaToken": "900719925474099312345",
+        "negativeZeroToken": "-0",
+        "thresholdToken": "1e+03"
+      },
+      "nativeSha256": "a5d293e372bec7e0713346a4ae660c1f53e2ec369cee97ba5b79e73c0e4f9f52",
+      "leanSha256": "a09412f80def8cd1fd8b61b79fa0dbd8a3dc28a3f39b5dda0217bb649ee6335b"
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "nativeDerivedExpected": {
+        "id": "case-07",
+        "url": "https://api.example.invalid/v1/items/case-07?expand=flags",
+        "enabled": false,
+        "team": "café/ops",
+        "note": "alpha\tbeta\nline2",
+        "literal": "@1",
+        "tags": [
+          "retry",
+          "café🔥"
+        ],
+        "quotaToken": "900719925474099312345",
+        "negativeZeroToken": "-0",
+        "thresholdToken": "1e+03"
+      },
+      "nativeSha256": "d6f2150894b94dbb4464f9f360874a8bce9097cc50000a78c745bf5a4b3f688e",
+      "leanSha256": "77ec69d5bcc863507aa1682fc4389e8240a11967908824c01f2e2e63a43af69d"
+    }
+  ],
+  "checks": 1290,
+  "errors": [],
+  "limits": [
+    "Only this fresh collection is counted; failed attempts and answer retries remain included.",
+    "Reasoning/cache are subsets, never added to input + output. Unknowns are not zero measurements.",
+    "Find ranges are checked against physical original rows; source line 177 is physical row 180.",
+    "Truncated find traces receive bounds/whole-row/flag checks, not a re-execution of the product's exact truncation choice.",
+    "No model, installed CLI or tokenizer is executed. The 70% observation-token gate is separate.",
+    "Three repetitions of five controlled cases do not establish population or native-session savings."
+  ]
+}

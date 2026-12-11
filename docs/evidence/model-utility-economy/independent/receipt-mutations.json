@@ -1,0 +1,34 @@
+{
+  "kind": "in-memory receipt mutations; raw artifact never edited",
+  "rawReceiptSha256": "86285c6a27363b13365faa61c2d7447ec0935ece401367456034a9815c90c4f6",
+  "probes": [
+    {
+      "mutation": "requestSha256",
+      "detected": true,
+      "integrityStatus": "FAIL",
+      "expectedChecks": [
+        "execution/tasks/summarize-read-recall/r1-native/call-1: request hash"
+      ],
+      "knownTotalTokensRetained": 126986,
+      "errors": [
+        "execution/tasks/summarize-read-recall/r1-native/call-1: request hash",
+        "task receipt coverage: summarize-read-recall",
+        "reconciler pair quality: summarize-read-recall"
+      ]
+    },
+    {
+      "mutation": "providerUsage.total",
+      "detected": true,
+      "integrityStatus": "FAIL",
+      "expectedChecks": [
+        "execution/tasks/summarize-read-recall/r1-native/call-1: receipt usage"
+      ],
+      "knownTotalTokensRetained": 126986,
+      "errors": [
+        "execution/tasks/summarize-read-recall/r1-native/call-1: receipt usage",
+        "task receipt coverage: summarize-read-recall",
+        "reconciler pair quality: summarize-read-recall"
+      ]
+    }
+  ]
+}
