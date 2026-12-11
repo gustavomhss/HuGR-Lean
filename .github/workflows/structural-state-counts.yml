@@ -1,9 +1,10 @@
-name: Muse Ember — explicit states across ten tasks
+name: Muse Ember — literal ports across ten tasks
 on:
   push:
     branches: [research/structural-state-counts-20261211]
     paths:
       - scripts/structural-meta-state-counts.py
+      - scripts/structural-ports-display.mjs
       - .github/workflows/structural-state-counts.yml
 permissions:
   contents: read
@@ -20,23 +21,23 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22.17.1
-      - name: Restore exact explicit observations and qualified package
+      - name: Restore exact inputs and qualified package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16569953474/zip" > "$RUNNER_TEMP/visible-format.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16574453986/zip" > "$RUNNER_TEMP/source.zip"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16470968527/zip" > "$RUNNER_TEMP/observations.zip"
           python3 - "$RUNNER_TEMP" <<'PYCODE'
           import hashlib,json,pathlib,stat,sys,zipfile
           root=pathlib.Path(sys.argv[1])
           sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-          assert sha(root/"visible-format.zip")=="2b58733c11e08269df62fb89fb2965cd55179e04f89d683c89a3a94ba577cb2d"
+          assert sha(root/"source.zip")=="761f0fad7670fa6a1311eb53db09c12f3a5db7131ba91ddb8cfe17495380231b"
           assert sha(root/"observations.zip")=="6d3e12acb44d1ea79717833f95caafc7ef65c7eb648cfae610259d161a7828c1"
           kept=("frozen","explicit-display")
           assert all(not (root/name).exists() for name in kept)
           copied={name:0 for name in kept}
-          with zipfile.ZipFile(root/"visible-format.zip") as z:
+          with zipfile.ZipFile(root/"source.zip") as z:
               assert len(z.namelist())==len(set(z.namelist()))
               for entry in z.infolist():
                   p=pathlib.PurePosixPath(entry.filename)
@@ -53,17 +54,20 @@ jobs:
           PYCODE
           npm install --prefix "$RUNNER_TEMP/consumer" --offline --ignore-scripts --no-fund --no-audit --package-lock=false "$RUNNER_TEMP/frozen/pack/hugr-lean-0.8.0.tgz"
           python3 -m py_compile scripts/structural-meta-state-counts.py
-      - name: Compare native and explicit views on all ten frozen tasks
+      - name: Prepare research rows with literal ports
+        run: node scripts/structural-ports-display.mjs "$RUNNER_TEMP" "$RUNNER_TEMP/consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/ports-display"
+      - name: Compare native and selected ports views on all ten tasks
         env:
           LEAN_OPENROUTER_NATIVE_TEST_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
-        run: python3 scripts/structural-meta-state-counts.py "$RUNNER_TEMP/observations.zip" "$RUNNER_TEMP/frozen/prepared-views" "$RUNNER_TEMP/explicit-display" "$RUNNER_TEMP/model-evidence"
+        run: python3 scripts/structural-meta-state-counts.py "$RUNNER_TEMP/observations.zip" "$RUNNER_TEMP/frozen/prepared-views" "$RUNNER_TEMP/ports-display" "$RUNNER_TEMP/model-evidence"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: muse-explicit-full-evidence
+          name: muse-literal-ports-evidence
           path: |
             ${{ runner.temp }}/frozen/
             ${{ runner.temp }}/explicit-display/
+            ${{ runner.temp }}/ports-display/
             ${{ runner.temp }}/model-evidence/
           if-no-files-found: warn
           retention-days: 90

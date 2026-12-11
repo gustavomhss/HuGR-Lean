@@ -1,4 +1,4 @@
-"""Full ten-task comparison using retained explicit-state selections and unchanged protocol."""
+"""Full ten-task research comparison with literal ports and unchanged model protocol."""
 import hashlib
 import json
 import os
@@ -84,26 +84,39 @@ with zipfile.ZipFile(archive) as z:
 assert prep["summarySnapshots"] == sum(r["summaryIncluded"] for r in prep["records"].values())
 assert prep["localNativeTokens"] == sum(r["originalTokens"] for r in prep["records"].values())
 assert prep["localCompactTokens"] == sum(r["selectedTokens"] for r in prep["records"].values())
-previous_bytes = (prepared.parent / "research-display/views.json").read_bytes()
-assert digest(previous_bytes) == "0a65860a8cadf229f1639a426d9d010f7c564057b13e41137cc44fbb05403cb4"
+roster_bytes = (prepared.parent / "research-display/views.json").read_bytes()
+assert digest(roster_bytes) == "0a65860a8cadf229f1639a426d9d010f7c564057b13e41137cc44fbb05403cb4"
+roster = json.loads(roster_bytes)
+previous_bytes = (prepared.parent.parent / "explicit-display/views.json").read_bytes()
+assert digest(previous_bytes) == "c7e08935f479012d88b534fb7af1c8648fa6a819401df266eea74a5f08f50d24"
 previous = json.loads(previous_bytes)
 assert previous["complete"] is True and previous["sourcePreparedManifestSHA256"] == digest(prep_bytes)
+assert previous["sourceDisplayManifestSHA256"] == digest(roster_bytes)
 display_bytes = (display / "views.json").read_bytes()
-assert digest(display_bytes) == "c7e08935f479012d88b534fb7af1c8648fa6a819401df266eea74a5f08f50d24"
 shown = json.loads(display_bytes)
 assert shown["complete"] is True and shown["sourceInputFilesUnchanged"] is True
+assert shown["productAdmission"] is False
 assert shown["sourcePreparedManifestSHA256"] == digest(prep_bytes)
 assert shown["sourceDisplayManifestSHA256"] == digest(previous_bytes)
+input_hashes = shown["sourceInputSHA256"]
+assert len(input_hashes) == 92
+assert digest(json.dumps(sorted(input_hashes.items()), separators=(",", ":")).encode()) == shown["sourceInputSetSHA256"] == "74a317761d76e1a371da808bc1aaf334f8025aa50807dd3e5a8612e6a30959f1"
+for name, sha in input_hashes.items():
+    assert digest((prepared.parent.parent / name).read_bytes()) == sha
 assert shown["tokenizerSHA256"] == prep["tokenizerSHA256"]
 assert shown["installedModuleSHA256"] == prep["installedModuleSHA256"]
-assert shown["counters"]["candidates"] == shown["counters"]["installedReaderAccepted"] == 6
+assert shown["counters"]["candidates"] == shown["counters"]["researchLiteralVerifiedCandidates"] == 6
+assert shown["counters"]["installedReaderRejectedCandidates"] == 6
+assert shown["counters"]["installedReaderAcceptedCandidates"] == 0
 assert shown["counters"]["reusedRecoveryByteComparisons"] == 6
 assert shown["counters"]["newRawPublications"] == shown["counters"]["recoveryFunctionsInvoked"] == shown["counters"]["inferenceCalls"] == 0
 assert set(shown["records"]) == set(previous["records"]) == expected
 for k, r in shown["records"].items():
     source = prep["records"][k]
     prior = previous["records"][k]
-    assert prior["sourceViewHash"] == source["viewHash"] and prior["sourceKind"] == source["kind"]
+    earlier = roster["records"][k]
+    assert earlier["sourceViewHash"] == source["viewHash"] and earlier["sourceKind"] == source["kind"]
+    assert prior["sourceViewHash"] == earlier["viewHash"] and prior["sourceKind"] == earlier["kind"]
     view = (display / "cases" / k / "compact.stdout").read_bytes()
     assert view == r["view"].encode() and digest(view) == r["viewHash"]
     assert r["sourceViewHash"] == prior["viewHash"] and r["sourceKind"] == prior["kind"]
@@ -114,11 +127,18 @@ for k, r in shown["records"].items():
     assert recovered == cases[k]["native"].encode()
     assert (display / "cases" / k / "native.stdout").read_bytes() == recovered
     assert r["originalTokens"] == source["originalTokens"]
-    assert r["currentTokens"] == prior["selectedTokens"]
+    assert r["sourceTokens"] == prior["selectedTokens"]
     assert type(r["selectedTokens"]) is int and 0 < r["selectedTokens"] * 10 <= r["originalTokens"] * 3
     assert len(view) < len(cases[k]["native"].encode())
     assert r["changed"] is (r["viewHash"] != r["sourceViewHash"])
+    candidate = r["candidate"]
+    candidate_bytes = (display / "candidates" / k / "state-ports.stdout").read_bytes()
+    assert candidate_bytes == candidate["view"].encode() and digest(candidate_bytes) == candidate["viewHash"]
+    assert candidate["installedReaderAccepted"] is candidate["installedReaderVerified"] is candidate["productAdmission"] is False
+    assert candidate["researchLiteralVerification"]["passed"] is True
+    assert candidate["selectedForResearch"] is r["changed"] is (k in {"holdout-4", "holdout-5"})
     if r["changed"]:
+        assert view == candidate_bytes
         assert r["kind"] == "roster" and re.fullmatch(r"[a-f0-9]{32}", r["rawId"])
         assert r["view"].endswith("[full output: hugr-lean recall " + r["rawId"] + "]\n")
     else:
@@ -127,7 +147,7 @@ for k, r in shown["records"].items():
     cases[k]["compact"] = r["view"]
     cases[k]["recovered"] = recovered.decode()
 assert shown["localNativeTokens"] == prep["localNativeTokens"]
-assert shown["localCompactTokens"] == sum(r["selectedTokens"] for r in shown["records"].values()) == 1837
+assert shown["localCompactTokens"] == sum(r["selectedTokens"] for r in shown["records"].values()) == 2230
 pairs = {p["id"]: p for p in plan["pairs"]}
 assert len(pairs) == 8 and len(plan["slots"]) == 16
 original_pair_ids = list(pairs)
@@ -182,17 +202,18 @@ out.mkdir(mode=0o700)
     "researchDisplay": {"manifestSHA256": digest(display_bytes), "scope": shown["scope"],
                         "sourcePreparedManifestSHA256": shown["sourcePreparedManifestSHA256"],
                         "sourceDisplayManifestSHA256": digest(previous_bytes),
-                        "sourceArtifact": 16569953474,
-                        "sourceCommit": "6c217d820e713ed36058c323e8ab2d22eaf2d4b7",
-                        "sourceRun": "48878236526", "generatedInThisExecution": False},
+                        "sourceArtifact": 16574453986,
+                        "sourceCommit": "45d13c72a8a61bf8dbb50815d72c9d7f12c7c15d",
+                        "sourceRun": "48885772557", "generatedInThisExecution": True,
+                        "productAdmission": False, "installedReaderRejectedCandidates": 6},
     "initialSlots": len(slots), "originalInitialSlots": 16,
     "additionalPlanSHA256": digest(additional_plan_bytes),
     "maxCalls": 32, "maxLookupsPerSlot": 1,
     "protocolVariant": "direct-table-or-immediate-required-fields",
-    "observations": "unchanged frozen native; retained explicit-state roster selections with the original strict and block fallbacks",
-    "displayVariant": "explicit-state-roster-selections",
+    "observations": "unchanged frozen native; research-only literal ports on H4/H5; four byte-identical explicit-state selections",
+    "displayVariant": "research-literal-ports-selections",
     "selection": "exact model-provided names only; no oracle or question parsing",
-    "retrieval": "reused byte-exact recovery evidence retained in artifact 16569953474; exact-name selection is research-only, not product CLI filtering",
+    "retrieval": "reused byte-exact recovery evidence retained in artifact 16574453986; exact-name selection is research-only, not product CLI filtering",
     "settings": "provider defaults; same lookup option for both arms",
     "comparison": "new campaign; previous runs retained separately"}, indent=2) + "\n")
 key = os.environ["LEAN_OPENROUTER_NATIVE_TEST_KEY"]
@@ -399,7 +420,7 @@ result = {"model": MODEL, "attempts": attempts, "complete": complete, "failure":
           "native": totals([r for r in ledger if r["arm"] == "native"]) if complete else None,
           "compact": totals([r for r in ledger if r["arm"] == "compact"]) if complete else None,
           "semanticAcceptance": complete and all(r["correct"] is True for r in ledger),
-          "scope": "research selection policy using installed grammars and exact recovery; no native policy change; exact-name lookup remains research-only",
+          "scope": "research-only literal ports grammar rejected by the installed reader; reused exact recovery bytes; no native policy change; exact-name lookup remains research-only",
           "pairGroups": groups, "additionalPlanSHA256": digest(additional_plan_bytes),
           "preparation": provenance, "execution": execution,
           "researchDisplayManifestSHA256": digest(display_bytes),
