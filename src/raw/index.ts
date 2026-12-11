@@ -435,30 +435,42 @@ export class RawStore {
       const id = FILE.exec(file.name)?.[1];
       if (id) ids.push(id);
     }
+    const validate = async (id: string): Promise<StoredEntry | undefined> => {
+      const known = this.validated.get(id);
+      if (known) {
+        const stat = await lstat(join(root, id + ".json"));
+        checkFile(stat);
+        if (sameFile(known.stat, stat) && stat.size === known.stat.size && stat.mtimeMs === known.stat.mtimeMs && stat.ctimeMs === known.stat.ctimeMs) {
+          return known;
+        }
+      }
+      const record = await this.read(root, id);
+      if (record) {
+        return { id, createdAt: record.createdAt, expiresAt: record.expiresAt, bytes: record.bytes, stat: record.stat };
+      }
+      return undefined;
+    };
+    const results: PromiseSettledResult<StoredEntry | undefined>[] = [];
+    let next = 0, stopped = false;
+    const workers = await Promise.allSettled(Array.from({ length: Math.min(SCAN_CONCURRENCY, ids.length) }, async () => {
+      while (!stopped && next < ids.length) {
+        const index = next++;
+        try {
+          results[index] = { status: "fulfilled", value: await validate(ids[index]!) };
+        } catch (reason) {
+          results[index] = { status: "rejected", reason };
+          stopped = true;
+        }
+      }
+    }));
+    // Drain every launched read and its cleanup before failure can release the lock.
+    // Indexed outcomes preserve the first input-order failure and cache insertion order.
+    for (const result of results) if (result?.status === "rejected") throw result.reason;
+    for (const worker of workers) if (worker.status === "rejected") throw worker.reason;
     const entries: StoredEntry[] = [], seen = new Map<string, StoredEntry>();
-    for (let offset = 0; offset < ids.length; offset += SCAN_CONCURRENCY) {
-      const results = await Promise.allSettled(ids.slice(offset, offset + SCAN_CONCURRENCY).map(async (id) => {
-        const known = this.validated.get(id);
-        if (known) {
-          const stat = await lstat(join(root, id + ".json"));
-          checkFile(stat);
-          if (sameFile(known.stat, stat) && stat.size === known.stat.size && stat.mtimeMs === known.stat.mtimeMs && stat.ctimeMs === known.stat.ctimeMs) {
-            return known;
-          }
-        }
-        const record = await this.read(root, id);
-        if (record) {
-          return { id, createdAt: record.createdAt, expiresAt: record.expiresAt, bytes: record.bytes, stat: record.stat };
-        }
-        return undefined;
-      }));
-      // Drain every read and its handle cleanup before failure can release the lock.
-      // Input order, not completion order, selects the original failure object.
-      for (const result of results) if (result.status === "rejected") throw result.reason;
-      for (const result of results) {
-        if (result.status === "fulfilled" && result.value) {
-          entries.push(result.value); seen.set(result.value.id, result.value);
-        }
+    for (const result of results) {
+      if (result.status === "fulfilled" && result.value) {
+        entries.push(result.value); seen.set(result.value.id, result.value);
       }
     }
     this.validated = seen;

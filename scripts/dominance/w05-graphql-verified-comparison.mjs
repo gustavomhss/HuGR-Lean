@@ -1,5 +1,5 @@
-// Derived from the bounded-scan paired comparison. Final RawStore and
-// verified-publication overlays are explicit; historical proofs describe only the base stage.
+// Rolling-four versus batch-four scan with identical verified publication.
+// Historical package proofs describe the base stage; final raw-only differences are explicit.
 // Coordination, recovery verification and IPC stay outside the reducer timer.
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
@@ -20,10 +20,10 @@ const require=createRequire(join(deps,"package.json")),enc=require("@dqbd/tiktok
 const tokens=text=>enc.encode(text,[],[]).length,sha=value=>createHash("sha256").update(value).digest("hex");
 const dump=(path,value)=>writeFileSync(path,JSON.stringify(value,null,2)+"\n"),read=path=>JSON.parse(readFileSync(path,"utf8"));
 const labels=["baseline","candidate"],scenarios=["fresh-store","growing-store"],key=x=>x.corpus+"/"+x.id;
-const oldRawSha="b4da12f8623ea32cb71fec1bb2fdd655bf110cf1d449bd21b79c525581b4538c";
+const oldRawSha="dc9a7ee348ac96c7d7e8b748a5b622f5f507568840e55df082c5599659299b5b";
 const packageRawSha="50e60283fd67e87409c3ceec1a840f6e883bfd9f2b9d5148d9498d8b36841d4f";
 const overlayPath="dist/cli/w05-graphql-composition-overlay.mjs",rawPath="dist/raw/index.js",declarationPath="dist/raw/index.d.ts";
-const expectedChanges=[overlayPath,declarationPath,rawPath].sort();
+const controlChanges=[overlayPath,declarationPath,rawPath].sort(),expectedChanges=[rawPath];
 const modulePaths={installedSelectorSha256:"dist/cli/curl-json.js",installedProjectionSha256:"dist/profiles/w05-graphql-pinned-contract.mjs",installedRawSha256:"dist/raw/index.js"};
 const finalFilePaths={...modulePaths,installedRawDeclarationSha256:declarationPath,installedRecoveryOverlaySha256:overlayPath};
 const hashes=lane=>Object.fromEntries(Object.entries(modulePaths).map(([field,path])=>[field,sha(readFileSync(join(lane.pkg,path)))]));
@@ -124,7 +124,7 @@ try{
  assert.equal(baseStage.packageSha256,prior.basePackageSha);assert.deepEqual(baseStage.historicalGraphqlOverlayProof,prior.overlayProof);
  assert.equal(baseStage.finalHistoricalOverlayUnchanged,false);
  assert.equal(proof.packageBaseCommit,"ff7cb68c7c93f34333799517f0421d96b6913ece");
- assert.equal(proof.baselineCommit,"723eb0e73fb862d0890f335f26d8837402b095aa");assert.equal(proof.candidateCommit,candidate);assert.equal(proof.newReleaseTarballQualified,false);
+ assert.equal(proof.baselineCommit,"2a0d1b6648cd1f349827177f2febccacbfe6e104");assert.equal(proof.candidateCommit,candidate);assert.equal(proof.newReleaseTarballQualified,false);
  assert.equal(proof.workerProof.historicalWorkerSha256,studySources.find(x=>x.name==="w05-graphql-cost-worker.mjs").sha256);
  assert.equal(proof.workerProof.pairedWorkerSha256,studySources.find(x=>x.name==="w05-graphql-scan-worker.mjs").sha256);
  assert.equal(proof.workerProof.normalizedWorkerMatchesHistorical,true);assert.equal(proof.workerProof.outsideTimerCallSites,4);
@@ -134,24 +134,29 @@ try{
  const sourceHashes=proof.sourceHashes;
  for(const [label,repo] of [["packageBase",packageBaseRepo],["baseline",baselineRepo],["candidate",process.cwd()]])assert.equal(sourceHashes[label+"RawSha256"],sha(readFileSync(join(repo,"src/raw/index.ts"))));
  assert.notEqual(sourceHashes.baselineRawSha256,sourceHashes.candidateRawSha256);
- assert.equal(sourceHashes.baselineRecoveryOverlaySha256,sha(readFileSync(join(baselineRepo,"scripts/dominance/w05-graphql-composition-overlay.mjs"))));
+ assert.equal(sourceHashes.baselineRecoveryOverlaySha256,sha(readFileSync(join(baselineRepo,"scripts/dominance/w05-graphql-verified-overlay.mjs"))));
  assert.equal(sourceHashes.candidateRecoveryOverlaySha256,proof.overlaySourceProof.candidateSourceSha256);
- assert.equal(sourceHashes.baselineRecoveryOverlaySha256,proof.overlaySourceProof.historicalSourceSha256);
+ assert.equal(sourceHashes.baselineRecoveryOverlaySha256,sourceHashes.candidateRecoveryOverlaySha256);
+ assert.equal(sourceHashes.historicalRecoveryOverlaySha256,proof.overlaySourceProof.historicalSourceSha256);
  const built={packageBase:inventory(join(packageBaseRepo,"dist")),baseline:inventory(join(baselineRepo,"dist")),candidate:inventory(resolve("dist"))};
- assert.deepEqual(differences(built.packageBase,built.baseline),["raw/index.js"]);
- assert.deepEqual(differences(built.baseline,built.candidate),["raw/index.d.ts","raw/index.js"]);
+ assert.deepEqual(differences(built.packageBase,built.baseline),["raw/index.d.ts","raw/index.js"]);
+ assert.deepEqual(differences(built.baseline,built.candidate),["raw/index.js"]);
  assert.equal(built.packageBase.get("raw/index.js"),packageRawSha);assert.equal(built.baseline.get("raw/index.js"),oldRawSha);
- assert.deepEqual(proof.buildInventories.baseToBaselineChanged,["raw/index.js"]);
- assert.deepEqual(proof.buildInventories.changed,["raw/index.d.ts","raw/index.js"]);assert.equal(proof.buildInventories.count,built.baseline.size);
+ assert.deepEqual(proof.buildInventories.baseToBaselineChanged,["raw/index.d.ts","raw/index.js"]);
+ assert.deepEqual(proof.buildInventories.changed,["raw/index.js"]);assert.equal(proof.buildInventories.count,built.baseline.size);
  for(const label of ["packageBase",...labels])assert.equal(proof.buildInventories[label+"Digest"],treeSha(built[label]));
- assert.equal(proof.sharedControlOverlay.path,rawPath);assert.equal(proof.sharedControlOverlay.baseSha256,packageRawSha);
- assert.equal(proof.sharedControlOverlay.controlSha256,oldRawSha);assert.equal(proof.sharedControlOverlay.sourceSha256,sourceHashes.baselineRawSha256);
+ assert.deepEqual(proof.sharedControlOverlays.map(x=>x.path),controlChanges);
  initialInventories={baseline:inventory(baselineLane.pkg),candidate:inventory(candidateLane.pkg)};
  assert.deepEqual(differences(initialInventories.baseline,initialInventories.candidate),expectedChanges);
- const reconstructedBase=new Map(initialInventories.baseline);reconstructedBase.set(rawPath,packageRawSha);
+ const reconstructedBase=new Map(initialInventories.baseline);
+ for(const item of proof.sharedControlOverlays){
+  assert.equal(initialInventories.baseline.get(item.path),item.controlSha256);assert.notEqual(item.baseSha256,item.controlSha256);
+  const baseExpected=item.path===overlayPath?sourceHashes.historicalRecoveryOverlaySha256:built.packageBase.get(item.path.slice(5));
+  assert.equal(item.baseSha256,baseExpected);reconstructedBase.set(item.path,item.baseSha256);
+ }
  assert.equal(treeSha(reconstructedBase),baseStage.installedInventoryDigest);assert.equal(baseStage.installedFileCount,reconstructedBase.size);
  assert.equal(treeSha(reconstructedBase),proof.installedInventories.baseStageDigest);
- assert.deepEqual(proof.installedInventories.baseToBaselineChanged,[rawPath]);
+ assert.deepEqual(proof.installedInventories.baseToBaselineChanged,controlChanges);
  assert.equal(treeSha(initialInventories.baseline),proof.installedInventories.baselineDigest);
  assert.equal(treeSha(initialInventories.candidate),proof.installedInventories.candidateDigest);
  assert.deepEqual(proof.installedInventories.changed,expectedChanges);assert.equal(proof.installedInventories.count,initialInventories.baseline.size);
@@ -161,17 +166,17 @@ try{
   assert.deepEqual(hashes(lanes[label]),proof.installedModuleHashes[label]);assert.deepEqual(finalHashes(lanes[label]),proof.installedFinalFileHashes[label]);
   assert.equal(initialInventories[label].get(rawPath),built[label].get("raw/index.js"));assert.equal(initialInventories[label].get(declarationPath),built[label].get("raw/index.d.ts"));
   for(const item of prior.overlayProof.installedOverlayHashes){
-   const expected=label==="candidate"&&item.path===overlayPath?sourceHashes.candidateRecoveryOverlaySha256:item.sha256;
+   const expected=item.path===overlayPath?sourceHashes.candidateRecoveryOverlaySha256:item.sha256;
    assert.equal(initialInventories[label].get(item.path),expected,"Historical base-overlay exception must be explicit");
   }
   const laneOut=join(out,label);mkdirSync(laneOut);dump(join(laneOut,"measurement-inputs.json"),manifest);
   dump(join(laneOut,"installation-proof.json"),{candidate,basePackageSha:baseStage.packageSha256,overlayProof:baseStage.historicalGraphqlOverlayProof,
    overlayProofStage:"Historical base stage before explicit final overlays; not a final installed-overlay identity claim",baseStage,
-   sharedControlOverlay:proof.sharedControlOverlay,additionalCandidateOverlays:label==="candidate"?proof.additionalCandidateOverlays:[],
+   sharedControlOverlays:proof.sharedControlOverlays,additionalCandidateOverlays:label==="candidate"?proof.additionalCandidateOverlays:[],
    installedModuleHashes:proof.installedModuleHashes[label],installedFinalFileHashes:proof.installedFinalFileHashes[label],
    finalInstalledInventoryDigest:treeSha(initialInventories[label]),verifiedComparisonProof:"../installation-proof.json",
-   scope:label==="baseline"?"Historical package and GraphQL overlay followed by the measured bounded-scan RawStore control":
-    "The same actual package and historical base stage, followed by the candidate RawStore JS/declaration and verified-publication recovery overlay; not a newly qualified release tarball"});
+   scope:label==="baseline"?"Historical package and GraphQL overlay followed by the frozen batch-four verified-publication control":
+    "The same actual package and verified-publication installation, followed only by the candidate compiled rolling-scan RawStore; not a newly qualified release tarball"});
  }
  dump(join(out,"measurement-inputs.json"),manifest);
  dump(join(out,"installation-proof.json"),{candidate,...proof,independentBuiltInventoryDigests:Object.fromEntries(["packageBase",...labels].map(label=>[label,treeSha(built[label])]))});
@@ -263,7 +268,7 @@ try{
    differencesArePairedRawDurations:true,storageOnlyCausalDecomposition:false});
  }
  for(const source of studySources)assert.equal(sha(readFileSync(new URL("./"+source.name,import.meta.url))),source.sha256,"Study source changed during comparison");
- const report={schema:"hugr-lean/dominance/w05-paired-verified-publication/1",candidate,correctnessDisposition:"PAIRED_VERIFIED_PUBLICATION_EVIDENCE_PASS",errors:[],
+ const report={schema:"hugr-lean/dominance/w05-paired-rolling-scan/1",candidate,correctnessDisposition:"PAIRED_ROLLING_SCAN_EVIDENCE_PASS",errors:[],
   disposition:"HOLD_PRODUCTION_QUALIFICATION",latencyDisposition:evidence.candidate.latencyDisposition,tokenFloorDisposition:evidence.candidate.tokenFloorDisposition,
   latencyTargetMet:evidence.candidate.latencyTargetMet,tokenFloorPassed:evidence.candidate.tokenFloorPassed,
   candidateEngineeringGatePassed:evidence.candidate.latencyTargetMet&&evidence.candidate.tokenFloorPassed,
@@ -272,10 +277,10 @@ try{
   roundsPerScenarioPerArm:8,peakRecordsPerGrowingStore:176,cohortDecisionsPerArm:96,independentCaseCount:38,
   schedule:{path:"pair-schedule.jsonl",sha256:sha(readFileSync(schedulePath)),firstArm:"(round * 38 + position + scenarioOrdinal) % 2; 0 baseline, 1 candidate",
    caseIndex:"(position + round * 7) % 38",oneActiveReducerCall:true,diagnosticsAfterBothPrimaryWorkers:true,schedulingDurationsClaimed:false},
-  comparisonScope:"Same Linux runner; isolated persistent workers/stores; final RawStore JS/declaration and recovery-call overlay differ; each reducer creates its default store per call",
+  comparisonScope:"Same Linux runner; isolated persistent workers/stores; only final compiled RawStore scan differs; identical declaration and verified recovery overlay; each reducer creates its default store per call",
   historicalPackageProofStage:"base stage before explicit final overlays",finalHistoricalRecoveryOverlayUnchanged:false,
   storePairing:"Same ordered source contents, record counts and serialized occupancy; record IDs and timestamps are independently generated",
-  historicalBaseline:{candidate:"eef3836746546ab39b11131165b39367d4b8ff1c",controlCommit:"723eb0e73fb862d0890f335f26d8837402b095aa",reportSha256:"1a1a4f1b05df91d9a2ac3d390f72c40b8a1138b27b5e1327c37f41ed92316cdc",rawSha256:oldRawSha,historicalTimingsUsedAsControl:false},
+  historicalBaseline:{candidate:"48b45e7be59794eec0b4a650a4ff69732e36543a",controlCommit:"2a0d1b6648cd1f349827177f2febccacbfe6e104",reportSha256:"59c1f13ed291e8b923c8b3b5ed88a9f2ef95ad25202748bbec11eb535afedfac",rawSha256:oldRawSha,historicalTimingsUsedAsControl:false},
   measurementScope:{...evidence.candidate.measurement,scope:"Actual installed reducer with verified publication, including real storage and exact readback; unchanged worker timer"},provenance,installationProof:proof,studySources,workerReceipts,comparisons,pairs,
   laneEvidence:labels.map(label=>({label,path:label+"/report.json",sha256:sha(readFileSync(join(out,label,"report.json"))),
    correctnessDisposition:evidence[label].correctnessDisposition,latencyTargetMet:evidence[label].latencyTargetMet,tokenFloorPassed:evidence[label].tokenFloorPassed})),
@@ -283,7 +288,7 @@ try{
   modelCalls:0,producerRequests:0,nativeProcessTimingQualified:false,fullPostCaptureTimingQualified:false,modelUtilityQualified:false,productionQualified:false,
   previousQualificationTransferred:false,noObservationsRemoved:true};
  dump(join(out,"report.json"),report);
- console.log("VERIFIED_COMPARISON "+JSON.stringify({candidate,correctness:report.correctnessDisposition,latencyTargetMet:report.latencyTargetMet,tokenFloorPassed:report.tokenFloorPassed,actualReducerCalls:1216,uniqueObservations:38}));
+ console.log("ROLLING_COMPARISON "+JSON.stringify({candidate,correctness:report.correctnessDisposition,latencyTargetMet:report.latencyTargetMet,tokenFloorPassed:report.tokenFloorPassed,actualReducerCalls:1216,uniqueObservations:38}));
 }catch(error){
  dump(join(out,"study-error.json"),{candidate,error:String(error?.stack??error),completedPairs:schedules.length,workerReceipts:allWorkers.map(childReceipt),productionQualified:false});
  console.error(String(error?.stack??error));process.exitCode=1;

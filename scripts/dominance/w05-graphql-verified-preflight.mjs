@@ -24,7 +24,7 @@ for(const [oldName,newName,pin] of [
  assert.equal(current.split(auditLine).length,2);
  let normalized=body(current).replace(newImport,oldImport).replace(auditLine,"");
  if(oldName.endsWith("-study.mjs")){
-  const description=" // GraphQL rule. Compare against the activated batch-four control with its historical recovery overlay.\n";
+  const description=" // GraphQL rule. Compare against the activated batch-four control with its verified-publication recovery overlay.\n";
   assert.equal(normalized.split(description).length,2);
   normalized=normalized.replace(description," // GraphQL rule. Compare against the separately activated unmodified package.\n");
  }
@@ -34,7 +34,36 @@ for(const [oldName,newName,pin] of [
 const oldWorkflow=execFileSync("git",["show","723eb0e73fb862d0890f335f26d8837402b095aa:.github/workflows/dominance-w05-graphql-scan.yml"],{encoding:"utf8"});
 const currentWorkflow=readFileSync(".github/workflows/dominance-w05-graphql-scan.yml","utf8");
 assert.equal(currentWorkflow,oldWorkflow.slice(0,oldWorkflow.indexOf("on:\n"))+"on:\n  workflow_dispatch:\n"+oldWorkflow.slice(oldWorkflow.indexOf("permissions:\n")),"historical experiment changed beyond trigger removal");
+const baseline="2a0d1b6648cd1f349827177f2febccacbfe6e104";
+const historical=path=>execFileSync("git",["show",baseline+":"+path],{encoding:"utf8"});
+const originalRaw=historical("src/raw/index.ts"),currentRaw=readFileSync("src/raw/index.ts","utf8");
+assert.equal(sha(originalRaw),"fd91d1de941a69be23d563d4928a0a7b1e19c7375a3a6a87a1a2ee0573b8c7b4");
+function section(source,start,end){
+ assert.equal(source.split(start).length,2);assert.equal(source.split(end).length,2);
+ const from=source.indexOf(start),to=source.indexOf(end);assert.ok(to>from);
+ return {before:source.slice(0,from),body:source.slice(from,to),after:source.slice(to)};
+}
+const scanStart="  private async scan(root:",scanEnd="  private async clean(root:";
+const originalScan=section(originalRaw,scanStart,scanEnd),currentScan=section(currentRaw,scanStart,scanEnd);
+assert.equal(currentScan.before,originalScan.before,"change before scan");assert.equal(currentScan.after,originalScan.after,"change after scan");
+assert.equal(currentScan.body.slice(0,currentScan.body.indexOf("    const validate =")),
+ originalScan.body.slice(0,originalScan.body.indexOf("    const entries:")),"directory enumeration changed");
+assert.equal(currentScan.body.slice(currentScan.body.indexOf("    this.validated = seen;")),
+ originalScan.body.slice(originalScan.body.indexOf("    this.validated = seen;")),"cache publication or final ordering changed");
+const validator=source=>{
+ const start="const known = this.validated.get(id);",end="return undefined;";
+ const body=section(source,start,end).body+end;return body.split("\n").map(line=>line.trimStart()).join("\n");
+};
+assert.equal(validator(currentScan.body),validator(originalScan.body),"per-record validation changed");
+const oldDriver=historical("scripts/dominance/w05-graphql-verified-comparison.mjs"),currentDriver=read("w05-graphql-verified-comparison.mjs");
+assert.equal(sha(oldDriver),"b8ace0bb62e893bcc4d7e1ab1249a20fb0224d7cfd9008c894559fb60f6c245f");
+for(const [start,end] of [["function quantiles(values){","\nmkdirSync(out,"],[" let active=null;"," for(const source of studySources)"]]){
+ assert.equal(section(currentDriver,start,end).body,section(oldDriver,start,end).body,"paired schedule or worker/timer controller changed");
+}
+const scanProof={baseline,originalSourceSha256:sha(originalRaw),candidateSourceSha256:sha(currentRaw),
+ onlyScanChanged:true,perRecordValidatorUnchanged:true,concurrencyCapUnchanged:true};
+const pairedControllerProof={originalDriverSha256:sha(oldDriver),candidateDriverSha256:sha(currentDriver),controllerAndScheduleUnchanged:true};
 const report={candidate:process.env.GITHUB_SHA,overlay:verifyVerifiedOverlaySource(),worker:verifyPairedWorkerSource(),
- nativeSources:sourcePins,historicalWorkflowStepsPreserved:true,modelCalls:0};
+ nativeSources:sourcePins,historicalWorkflowStepsPreserved:true,scanProof,pairedControllerProof,modelCalls:0};
 mkdirSync(out,{recursive:true});writeFileSync(join(out,"preflight.json"),JSON.stringify(report,null,2)+"\n");
-console.log("VERIFIED_PREFLIGHT "+JSON.stringify(report));
+console.log("ROLLING_PREFLIGHT "+JSON.stringify(report));

@@ -304,7 +304,7 @@ try{
   }finally{chmodSync(dir,0o700);}
  });
  // Nonmatching requests retain the existing generic behavior, not a new
- // GraphQL rule. Compare against the activated batch-four control with its historical recovery overlay.
+ // GraphQL rule. Compare against the activated batch-four control with its verified-publication recovery overlay.
  assert.equal(await cli(baseline,["on"]),"on\n");
  const other=[
   ["wrong-query",urlFor("wrong-query",query+"\n"),["-q","-fsS"]],
