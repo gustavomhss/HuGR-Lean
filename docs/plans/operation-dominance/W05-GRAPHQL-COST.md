@@ -1,5 +1,7 @@
 # W05 GraphQL — actual installed reducer cost
 
+Completed: [actual installed reducer cost result](W05-GRAPHQL-COST-RESULT.md). Measurement correctness passed; both p95 targets and both holdout floors remain HOLD.
+
 ## Question and frozen boundary
 
 Measure the unmodified pinned composition's installed `reduce(source)` cost with an empty and a growing real recovery store. The [completed composition](W05-GRAPHQL-COMPOSITION-RESULT.md) established bounded foreground/lifecycle correctness, but its stimulus timings did not measure normal persistence cost.
