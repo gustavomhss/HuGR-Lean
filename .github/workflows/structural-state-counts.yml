@@ -1,10 +1,9 @@
-name: Muse Ember — literal rosters and discovery tasks
+name: Muse Ember — immediate retrieval of required fields
 on:
   push:
     branches: [research/structural-state-counts-20261211]
     paths:
       - scripts/structural-meta-state-counts.py
-      - scripts/structural-roster-display.mjs
       - .github/workflows/structural-state-counts.yml
 permissions:
   contents: read
@@ -21,43 +20,46 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22.17.1
-      - name: Restore exact qualified observations and installed package
+      - name: Restore exact roster observations and qualified package
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16550873829/zip" > "$RUNNER_TEMP/qualified.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16561896981/zip" > "$RUNNER_TEMP/roster.zip"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16470968527/zip" > "$RUNNER_TEMP/observations.zip"
           python3 - "$RUNNER_TEMP" <<'PYCODE'
           import hashlib,json,pathlib,stat,sys,zipfile
           root=pathlib.Path(sys.argv[1])
           sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-          assert sha(root/"qualified.zip")=="c20cd6d9119cc7ab8c3d10bc43d6018531d8e646c82a3854843187db74e0c68c"
+          assert sha(root/"roster.zip")=="22d93e5fbc67e841e20da0c8d80a171f28a5f36f728cbd5629be2d70a069ef7e"
           assert sha(root/"observations.zip")=="6d3e12acb44d1ea79717833f95caafc7ef65c7eb648cfae610259d161a7828c1"
-          assert not (root/"pack").exists() and not (root/"prepared-views").exists()
-          with zipfile.ZipFile(root/"qualified.zip") as z:
+          kept=("pack","prepared-views","research-display")
+          assert all(not (root/name).exists() for name in kept)
+          copied=0
+          with zipfile.ZipFile(root/"roster.zip") as z:
               assert len(z.namelist())==len(set(z.namelist()))
               for entry in z.infolist():
                   p=pathlib.PurePosixPath(entry.filename)
                   assert not p.is_absolute() and ".." not in p.parts and not stat.S_ISLNK(entry.external_attr>>16)
-                  if entry.is_dir() or p.parts[0] not in ("pack","prepared-views"):continue
+                  if entry.is_dir() or p.parts[0] not in kept:continue
                   dest=root/entry.filename;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(z.read(entry))
+                  copied+=1
+          assert copied==67
           prep=json.loads((root/"prepared-views/views.json").read_bytes())
           assert pathlib.Path(prep["installedDist"])==root/"consumer/node_modules/hugr-lean/dist"
           assert sha(root/"pack/hugr-lean-0.8.0.tgz")==prep["reportedPackageSHA256"]=="4339ed7324e764c9711e638fe16d0de723cb38deb77187643faa6c400c5d1201"
+          assert sha(root/"research-display/views.json")=="0a65860a8cadf229f1639a426d9d010f7c564057b13e41137cc44fbb05403cb4"
           PYCODE
           npm install --prefix "$RUNNER_TEMP/consumer" --offline --ignore-scripts --no-fund --no-audit --package-lock=false "$RUNNER_TEMP/pack/hugr-lean-0.8.0.tgz"
           python3 -m py_compile scripts/structural-meta-state-counts.py
-      - name: Prepare installed roster formats with exact recovery
-        run: node scripts/structural-roster-display.mjs "$RUNNER_TEMP/prepared-views" "$RUNNER_TEMP/consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/research-display"
-      - name: Compare original tasks and two discovery questions
+      - name: Compare frozen tasks with immediate required-field retrieval
         env:
           LEAN_OPENROUTER_NATIVE_TEST_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
         run: python3 scripts/structural-meta-state-counts.py "$RUNNER_TEMP/observations.zip" "$RUNNER_TEMP/prepared-views" "$RUNNER_TEMP/research-display" "$RUNNER_TEMP/model-evidence"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: muse-roster-policy-evidence
+          name: muse-required-fields-evidence
           path: |
             ${{ runner.temp }}/pack/
             ${{ runner.temp }}/prepared-views/

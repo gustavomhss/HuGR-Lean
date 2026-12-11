@@ -1,4 +1,4 @@
-"""Matched roster-policy research with two additional discovery questions."""
+"""Matched required-field prompt diagnostic with frozen roster observations."""
 import hashlib
 import json
 import os
@@ -85,6 +85,7 @@ assert prep["summarySnapshots"] == sum(r["summaryIncluded"] for r in prep["recor
 assert prep["localNativeTokens"] == sum(r["originalTokens"] for r in prep["records"].values())
 assert prep["localCompactTokens"] == sum(r["selectedTokens"] for r in prep["records"].values())
 display_bytes = (display / "views.json").read_bytes()
+assert digest(display_bytes) == "0a65860a8cadf229f1639a426d9d010f7c564057b13e41137cc44fbb05403cb4"
 shown = json.loads(display_bytes)
 assert shown["complete"] is True and shown["exactRecoveries"] == 6
 assert shown["sourcePreparedManifestSHA256"] == digest(prep_bytes)
@@ -169,15 +170,18 @@ out.mkdir(mode=0o700)
     "archiveSHA256": digest(archive.read_bytes()), "planSHA256": digest(raw_plan),
     "preparation": provenance, "execution": execution,
     "researchDisplay": {"manifestSHA256": digest(display_bytes), "scope": shown["scope"],
-                        "sourcePreparedManifestSHA256": shown["sourcePreparedManifestSHA256"]},
+                        "sourcePreparedManifestSHA256": shown["sourcePreparedManifestSHA256"],
+                        "sourceArtifact": 16561896981,
+                        "sourceCommit": "5f6d565243f723500ba6bc068a7b19c84207df7f",
+                        "sourceRun": "48858009319", "generatedInThisExecution": False},
     "initialSlots": len(slots), "originalInitialSlots": 16,
     "additionalPlanSHA256": digest(additional_plan_bytes),
     "maxCalls": 32, "maxLookupsPerSlot": 1,
-    "protocolVariant": "direct-table-or-immediate-row-lookup",
+    "protocolVariant": "direct-table-or-immediate-required-fields",
     "observations": "unchanged frozen native; research preference for installed literal rosters with exact recovery",
     "displayVariant": "literal-roster-presentation-policy",
     "selection": "exact model-provided names only; no oracle or question parsing",
-    "retrieval": "current installed-function recovery bytes; exact-name selection is research-only, not product CLI filtering",
+    "retrieval": "reused byte-exact recovery evidence from artifact 16561896981; exact-name selection is research-only, not product CLI filtering",
     "settings": "provider defaults; same lookup option for both arms",
     "comparison": "new campaign; previous runs retained separately"}, indent=2) + "\n")
 key = os.environ["LEAN_OPENROUTER_NATIVE_TEST_KEY"]
@@ -298,10 +302,10 @@ for slot in slots:
             'Use any printed state counts directly. '
             'If the observation is a complete seven-column Docker table, '
             'answer directly without requesting rows. '
-            'If the question asks for complete rows whose fields are missing or encoded, '
-            'request only those names immediately with {"read_rows":["exact-name"]}; '
-            'do not decode those fields first. Use {"read_rows":[]} only when the entire '
-            'original is necessary. One lookup is available; after it, answer the question.'
+            'If any field needed to answer is missing or encoded, request rows immediately '
+            'with {"read_rows":["exact-name"]} instead of inferring or decoding it. '
+            'Use visible information to narrow the needed names; use {"read_rows":[]} '
+            'if every row must be checked. One lookup is available; after it, answer the question.'
             '\n\nObservation:\n') + text
         messages = [{"role": "user", "content": prompt}]
         answer = ask(row, messages)
