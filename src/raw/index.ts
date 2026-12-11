@@ -59,25 +59,6 @@ function positiveInteger(value: number, name: string): number {
   return value;
 }
 
-/** Read the already-sized immutable record through EOF without another descriptor stat. */
-async function readSized(handle: FileHandle, size: number): Promise<Buffer> {
-  // Retain Node 22 readFile's signed-32-bit byte limit before allocating.
-  if (!Number.isSafeInteger(size) || size < 0 || size > 0x7fff_ffff) throw new RangeError("Raw record exceeds reader size limit");
-  // One extra byte detects growth without accepting an unvalidated suffix.
-  const buffer = Buffer.allocUnsafe(size + 1);
-  let offset = 0;
-  for (;;) {
-    const { bytesRead } = await handle.read(buffer, offset, buffer.length - offset, offset);
-    offset += bytesRead;
-    if (offset > size) throw new Error("Raw record changed size during access");
-    // Short reads can occur before EOF; only a zero-byte read completes validation.
-    if (bytesRead === 0) {
-      if (offset !== size) throw new Error("Raw record changed size during access");
-      return buffer.subarray(0, offset);
-    }
-  }
-}
-
 function checkFile(stat: Stats, links = 1): void {
   if (!stat.isFile() || stat.nlink !== links) throw new Error("Raw record must be a regular, single-link file");
   if (POSIX && ((stat.mode & 0o777) !== 0o600 || stat.uid !== process.getuid?.())) {
@@ -431,7 +412,7 @@ export class RawStore {
       checkFile(stat);
       if (!sameFile(before, stat)) throw new Error("Raw record changed during access");
       if (!Number.isSafeInteger(stat.size) || stat.size > this.maxBytes) throw new Error("Raw record exceeds maxBytes");
-      const data: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await readSized(handle, stat.size)));
+      const data: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await handle.readFile()));
       if (typeof data !== "object" || data === null || Array.isArray(data) || !("format" in data) || data.format !== FORMAT ||
           !("id" in data) || data.id !== id || !("createdAt" in data) || typeof data.createdAt !== "number" ||
           !Number.isSafeInteger(data.createdAt) || data.createdAt < 0 || !("expiresAt" in data) || typeof data.expiresAt !== "number" ||

@@ -160,7 +160,7 @@ for (const failureKind of ["read", "close", "both", "both and cleanup", "cleanup
       if (String(args[0]) !== target) return handle;
       opens++;
       return new Proxy(handle, { get(value: FileHandle, key) {
-        if (key === "read" && failsRead) return async () => { throw readFailure; };
+        if (key === "readFile" && failsRead) return async () => { throw readFailure; };
         if (key === "close") return async () => { closes++;await value.close();if (failsClose) throw closeFailure; };
         const member = Reflect.get(value, key, value);
         return typeof member === "function" ? member.bind(value) : member;

@@ -1,5 +1,9 @@
 # W05 GraphQL — prospective bounded sized-read experiment
 
+## Execution pointer
+
+Executed once at `1ebbb5aadb623570d3aee897a7d0600db1affe84` in [Linux run 48875948288](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48875948288). [The result](W05-GRAPHQL-SIZED-RESULT.md) rejects adoption and restores the verified control after correctness passed but performance did not improve. The protocol below remains the prospective record. The preserved workflow is now manual-only and expects the evaluated candidate; restored HEAD intentionally fails its source proof. It is not a current-HEAD qualification job.
+
 ## Status and hypothesis
 
 **Prospective protocol; no sized-read performance result is claimed here.** Resume from restored HEAD `31d7468897e174ea72bddfae28971d4ec3485c8e`. The measured control is the byte-identical verified-publication RawStore at `2a0d1b6648cd1f349827177f2febccacbfe6e104`; the common package base remains `ff7cb68c7c93f34333799517f0421d96b6913ece`. The rejected rolling schedule and description-template diagnostic remain documented in [their result](W05-GRAPHQL-ROLLING-RESULT.md) and are not repeated.

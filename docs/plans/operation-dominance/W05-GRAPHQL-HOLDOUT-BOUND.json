@@ -1,0 +1,459 @@
+{
+  "schema": "holdout/canonical-literal-description-family-bound-summary/1",
+  "diagnosticOnly": true,
+  "frozenAdmissionChanged": false,
+  "externalModelCalls": 0,
+  "diagnosticSourceSha256": "69aec55d413c2f72c478862c963b2d9769c8109005cedc312e7d16451b92725a",
+  "nodeVersion": "v24.24.0",
+  "sourceArtifact": {
+    "artifactId": 16558959132,
+    "runId": 48854328412,
+    "baselineDirectory": "paired/baseline",
+    "baselineReportSha256": "b988e876551cd9cea3d271f7ee979fbd7499952ad93ef479622da64e58d178bf",
+    "frozenControlCommit": "2a0d1b6648cd1f349827177f2febccacbfe6e104"
+  },
+  "tokenizer": {
+    "package": "js-tiktoken",
+    "version": "1.0.21",
+    "encoding": "o200k_base",
+    "specialTokenOptions": [
+      [],
+      []
+    ],
+    "vocabularyTokens": 199998,
+    "actualVocabularySha256": "eeeb9fa1a970ebb815085e4565c727610f830a36a111c60ebcc0c6e60a60de02",
+    "packageJsonSha256": "5040ae37366971233fd53ef33360bc8d94159fa55c0c541f5663980b53b6b3b3",
+    "moduleSha256": "e0f5359f32d5cf67c4b6d9ac20d4a27e2c7dc8d124b1f0599faf6fe620095943",
+    "vocabularyModuleSha256": "a9e8a0c1f332c58f1a9cef2f8d7be59b31bb4b42531a3a0a64d9ad3b3d19033b",
+    "ciComparison": "All128 retained baseline holdout view hashes and token counts reproduced. This is not the original @dqbd/tiktoken package."
+  },
+  "verification": {
+    "fullViewHashesMatched": 128,
+    "fullViewTokenCountsMatched": 128,
+    "acceptedBodiesAndFootersMatched": 96,
+    "sourceRecallFilesMatched": 3,
+    "canonicalLiteralOccurrencesVerified": 5248,
+    "literalAndFooterDisjointnessVerified": true,
+    "cohortDecisions": 32
+  },
+  "cases": [
+    {
+      "id": "library",
+      "sourcePath": "growing-store/recalls/0-14.bin",
+      "sourceSha256": "0c8aeaab66cca82ef888bd97eb2aa61875b9d72c9a75f4c5b57c146634c0059d",
+      "sourceBytes": 33886,
+      "sourceBasis": "Retained actual CLI recall; source producer capture archive not required",
+      "sourceSample": {
+        "identity": "holdout/library-compact",
+        "scenario": "growing-store",
+        "round": 0,
+        "viewPath": "growing-store/views/0-14.txt",
+        "recallId": "3ab19a47f5549b56ba6ec97dfc00151e",
+        "recalledSha256": "0c8aeaab66cca82ef888bd97eb2aa61875b9d72c9a75f4c5b57c146634c0059d"
+      },
+      "descriptionCount": 55,
+      "escapedDescriptionCount": 3,
+      "decodedDescriptionBytes": 4979,
+      "canonicalLiteralContentBytes": 4985,
+      "plainCanonicalLiteralContentTokens": 1018,
+      "literalDescriptionInternalTokenLowerBound": 905
+    },
+    {
+      "id": "telemetry",
+      "sourcePath": "growing-store/recalls/0-16.bin",
+      "sourceSha256": "cc2096df961d17ea23ea466603376ad8d181616c15fb492e7130296f5b7be381",
+      "sourceBytes": 31961,
+      "sourceBasis": "Retained actual CLI recall; source producer capture archive not required",
+      "sourceSample": {
+        "identity": "holdout/telemetry-compact",
+        "scenario": "growing-store",
+        "round": 0,
+        "viewPath": "growing-store/views/0-16.txt",
+        "recallId": "4a7e61035b58e96fb306f25b8da9e15d",
+        "recalledSha256": "cc2096df961d17ea23ea466603376ad8d181616c15fb492e7130296f5b7be381"
+      },
+      "descriptionCount": 55,
+      "escapedDescriptionCount": 3,
+      "decodedDescriptionBytes": 5057,
+      "canonicalLiteralContentBytes": 5063,
+      "plainCanonicalLiteralContentTokens": 1039,
+      "literalDescriptionInternalTokenLowerBound": 926
+    },
+    {
+      "id": "finance",
+      "sourcePath": "growing-store/recalls/0-20.bin",
+      "sourceSha256": "c087f06261a67e16d4b60b7324debc6b815b5fb7b55d346c48f1e6555c1e36a4",
+      "sourceBytes": 32999,
+      "sourceBasis": "Retained actual CLI recall; source producer capture archive not required",
+      "sourceSample": {
+        "identity": "holdout/finance-compact",
+        "scenario": "growing-store",
+        "round": 0,
+        "viewPath": "growing-store/views/0-20.txt",
+        "recallId": "8aabd53fada59e865f6dee41a563f3a4",
+        "recalledSha256": "c087f06261a67e16d4b60b7324debc6b815b5fb7b55d346c48f1e6555c1e36a4"
+      },
+      "descriptionCount": 54,
+      "escapedDescriptionCount": 3,
+      "decodedDescriptionBytes": 4902,
+      "canonicalLiteralContentBytes": 4908,
+      "plainCanonicalLiteralContentTokens": 1006,
+      "literalDescriptionInternalTokenLowerBound": 895
+    }
+  ],
+  "budgets": [
+    {
+      "layout": "compact",
+      "nativeTokens": 33154,
+      "refusedTokens": 8269,
+      "wholeOutputBudget": 9946,
+      "admittedBudget": 1677,
+      "rule": "after * 10 <= before * 3; unchanged laboratory refusal retained"
+    },
+    {
+      "layout": "pretty",
+      "nativeTokens": 53548,
+      "refusedTokens": 13327,
+      "wholeOutputBudget": 16064,
+      "admittedBudget": 2737,
+      "rule": "after * 10 <= before * 3; unchanged laboratory refusal retained"
+    }
+  ],
+  "descriptionBound": 2726,
+  "cohortResults": [
+    {
+      "scenario": "fresh-store",
+      "round": 0,
+      "layout": "compact",
+      "descriptionBound": 2726,
+      "footerBound": 227,
+      "combinedLowerBound": 2953,
+      "admittedBudget": 1677,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "fresh-store",
+      "round": 0,
+      "layout": "pretty",
+      "descriptionBound": 2726,
+      "footerBound": 226,
+      "combinedLowerBound": 2952,
+      "admittedBudget": 2737,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "fresh-store",
+      "round": 1,
+      "layout": "compact",
+      "descriptionBound": 2726,
+      "footerBound": 221,
+      "combinedLowerBound": 2947,
+      "admittedBudget": 1677,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "fresh-store",
+      "round": 1,
+      "layout": "pretty",
+      "descriptionBound": 2726,
+      "footerBound": 221,
+      "combinedLowerBound": 2947,
+      "admittedBudget": 2737,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "fresh-store",
+      "round": 2,
+      "layout": "compact",
+      "descriptionBound": 2726,
+      "footerBound": 224,
+      "combinedLowerBound": 2950,
+      "admittedBudget": 1677,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "fresh-store",
+      "round": 2,
+      "layout": "pretty",
+      "descriptionBound": 2726,
+      "footerBound": 218,
+      "combinedLowerBound": 2944,
+      "admittedBudget": 2737,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "fresh-store",
+      "round": 3,
+      "layout": "compact",
+      "descriptionBound": 2726,
+      "footerBound": 227,
+      "combinedLowerBound": 2953,
+      "admittedBudget": 1677,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "fresh-store",
+      "round": 3,
+      "layout": "pretty",
+      "descriptionBound": 2726,
+      "footerBound": 224,
+      "combinedLowerBound": 2950,
+      "admittedBudget": 2737,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "fresh-store",
+      "round": 4,
+      "layout": "compact",
+      "descriptionBound": 2726,
+      "footerBound": 229,
+      "combinedLowerBound": 2955,
+      "admittedBudget": 1677,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "fresh-store",
+      "round": 4,
+      "layout": "pretty",
+      "descriptionBound": 2726,
+      "footerBound": 217,
+      "combinedLowerBound": 2943,
+      "admittedBudget": 2737,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "fresh-store",
+      "round": 5,
+      "layout": "compact",
+      "descriptionBound": 2726,
+      "footerBound": 229,
+      "combinedLowerBound": 2955,
+      "admittedBudget": 1677,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "fresh-store",
+      "round": 5,
+      "layout": "pretty",
+      "descriptionBound": 2726,
+      "footerBound": 225,
+      "combinedLowerBound": 2951,
+      "admittedBudget": 2737,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "fresh-store",
+      "round": 6,
+      "layout": "compact",
+      "descriptionBound": 2726,
+      "footerBound": 224,
+      "combinedLowerBound": 2950,
+      "admittedBudget": 1677,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "fresh-store",
+      "round": 6,
+      "layout": "pretty",
+      "descriptionBound": 2726,
+      "footerBound": 219,
+      "combinedLowerBound": 2945,
+      "admittedBudget": 2737,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "fresh-store",
+      "round": 7,
+      "layout": "compact",
+      "descriptionBound": 2726,
+      "footerBound": 226,
+      "combinedLowerBound": 2952,
+      "admittedBudget": 1677,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "fresh-store",
+      "round": 7,
+      "layout": "pretty",
+      "descriptionBound": 2726,
+      "footerBound": 220,
+      "combinedLowerBound": 2946,
+      "admittedBudget": 2737,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "growing-store",
+      "round": 0,
+      "layout": "compact",
+      "descriptionBound": 2726,
+      "footerBound": 229,
+      "combinedLowerBound": 2955,
+      "admittedBudget": 1677,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "growing-store",
+      "round": 0,
+      "layout": "pretty",
+      "descriptionBound": 2726,
+      "footerBound": 219,
+      "combinedLowerBound": 2945,
+      "admittedBudget": 2737,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "growing-store",
+      "round": 1,
+      "layout": "compact",
+      "descriptionBound": 2726,
+      "footerBound": 224,
+      "combinedLowerBound": 2950,
+      "admittedBudget": 1677,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "growing-store",
+      "round": 1,
+      "layout": "pretty",
+      "descriptionBound": 2726,
+      "footerBound": 224,
+      "combinedLowerBound": 2950,
+      "admittedBudget": 2737,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "growing-store",
+      "round": 2,
+      "layout": "compact",
+      "descriptionBound": 2726,
+      "footerBound": 225,
+      "combinedLowerBound": 2951,
+      "admittedBudget": 1677,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "growing-store",
+      "round": 2,
+      "layout": "pretty",
+      "descriptionBound": 2726,
+      "footerBound": 224,
+      "combinedLowerBound": 2950,
+      "admittedBudget": 2737,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "growing-store",
+      "round": 3,
+      "layout": "compact",
+      "descriptionBound": 2726,
+      "footerBound": 229,
+      "combinedLowerBound": 2955,
+      "admittedBudget": 1677,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "growing-store",
+      "round": 3,
+      "layout": "pretty",
+      "descriptionBound": 2726,
+      "footerBound": 218,
+      "combinedLowerBound": 2944,
+      "admittedBudget": 2737,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "growing-store",
+      "round": 4,
+      "layout": "compact",
+      "descriptionBound": 2726,
+      "footerBound": 228,
+      "combinedLowerBound": 2954,
+      "admittedBudget": 1677,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "growing-store",
+      "round": 4,
+      "layout": "pretty",
+      "descriptionBound": 2726,
+      "footerBound": 219,
+      "combinedLowerBound": 2945,
+      "admittedBudget": 2737,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "growing-store",
+      "round": 5,
+      "layout": "compact",
+      "descriptionBound": 2726,
+      "footerBound": 227,
+      "combinedLowerBound": 2953,
+      "admittedBudget": 1677,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "growing-store",
+      "round": 5,
+      "layout": "pretty",
+      "descriptionBound": 2726,
+      "footerBound": 223,
+      "combinedLowerBound": 2949,
+      "admittedBudget": 2737,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "growing-store",
+      "round": 6,
+      "layout": "compact",
+      "descriptionBound": 2726,
+      "footerBound": 226,
+      "combinedLowerBound": 2952,
+      "admittedBudget": 1677,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "growing-store",
+      "round": 6,
+      "layout": "pretty",
+      "descriptionBound": 2726,
+      "footerBound": 226,
+      "combinedLowerBound": 2952,
+      "admittedBudget": 2737,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "growing-store",
+      "round": 7,
+      "layout": "compact",
+      "descriptionBound": 2726,
+      "footerBound": 219,
+      "combinedLowerBound": 2945,
+      "admittedBudget": 1677,
+      "exceedsBudget": true
+    },
+    {
+      "scenario": "growing-store",
+      "round": 7,
+      "layout": "pretty",
+      "descriptionBound": 2726,
+      "footerBound": 220,
+      "combinedLowerBound": 2946,
+      "admittedBudget": 2737,
+      "exceedsBudget": true
+    }
+  ],
+  "allLiteralAndFrozenFooterBoundsExceedBudgets": true,
+  "fullIntermediateReport": {
+    "filename": "literal-description-bound.json",
+    "bytes": 609283,
+    "sha256": "6cde35d7822164be1b78a15c4827514fc6e18e95bdfe1fb18338e4566b7239cf",
+    "persistedInRepository": false
+  },
+  "proof": "For each exact canonical JSON/GraphQL description literal content actually present in all32 accepted domain views, compute the minimum vocabulary-token cover while ignoring BPE merge/regex restrictions and allowing arbitrary token portions outside its boundaries. Subtract both possible boundary tokens. Every real tokenization must contain at least this many tokens wholly inside the literal. No literal contains or overlaps another, and all actual footer strings are also disjoint, so their internal-token bounds add. The same canonical contents and frozen footer bytes in any new surrounding layout therefore cannot consume fewer tokens than this bound.",
+  "scope": "Only layouts preserving each complete existing canonical JSON/GraphQL description literal content. The bound omits all names, types, relations, defaults, order, labels and structural syntax. The combined bound additionally preserves each actual recovery footer. It is a bound on this representation family and these outputs, not production or model-utility qualification.",
+  "exclusions": "Not an impossibility proof for arbitrary encodings, rewritten escape styles, phrase reuse, dictionary references, templates, cross-output state, compression or executable decoders. No candidate format is supplied or qualified.",
+  "reproduction": {
+    "command": "node w05-graphql-literal-description-bound.mjs --baseline-dir <rolling-artifact>/paired/baseline --tokenizer-module <js-tiktoken-1.0.21>/dist/index.js --output-dir <existing-output-directory>",
+    "inputs": "One original rolling artifact 16558959132 and the pinned tokenizer package; no separate holdout capture archive required."
+  }
+}

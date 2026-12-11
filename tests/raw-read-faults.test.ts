@@ -23,17 +23,9 @@ function recordFault(t: TestContext, path: string, options: {
   const mock = t.mock.method(fs, "open", async (...args: Parameters<typeof fs.open>) => {
     const handle = await original(...args);
     if (String(args[0]) !== path) return handle;
-    let injected: Buffer | undefined;
     return new Proxy(handle, { get(target, key) {
       if (key === "stat" && options.stat) return options.stat;
-      if (key === "read") return async (buffer: Buffer, offset: number, length: number, position: number) => {
-        reads++;
-        if (!options.read) return target.read(buffer, offset, length, position);
-        injected ??= await options.read();
-        const bytesRead = Math.max(0, Math.min(length, injected.length - position));
-        injected.copy(buffer, offset, position, position + bytesRead);
-        return { bytesRead, buffer };
-      };
+      if (key === "readFile") return async () => { reads++; return options.read ? options.read() : target.readFile(); };
       if (key === "close") return async () => {
         closes++;
         await target.close(); // Close the real handle even when injecting a close error.
@@ -111,7 +103,7 @@ for (const failure of ["read", "close"] as const) {
     const { directory, id, path, bytes } = await fixture(t), problem = new Error(`${failure} failed`);
     const fault = recordFault(t, path, failure === "read" ? { read: async () => { throw problem; } } : { close: problem });
     await assert.rejects(new RawStore({ directory }).get(id), (error) => error === problem);
-    assert.equal(fault.reads(), failure === "read" ? 1 : 2);
+    assert.equal(fault.reads(), 1);
     assert.equal(fault.closes(), 1);
     assert.deepEqual(await readFile(path), bytes);
     assert.deepEqual(await readdir(directory), [`${id}.json`]);
@@ -125,12 +117,7 @@ for (const phase of ["stat", "utf8", "json", "schema"] as const) {
     const fault = recordFault(t, path, {
       close: cleanup,
       ...(phase === "stat" ? { stat: async () => { throw primary; } } : {
-        read: async () => {
-          // Retain the original byte length so the intended semantic validator is reached.
-          const invalid = Buffer.alloc(bytes.length, 0x20);
-          (phase === "utf8" ? Buffer.from([0xff]) : Buffer.from(phase === "json" ? "{invalid" : "{}")).copy(invalid);
-          return invalid;
-        },
+        read: async () => phase === "utf8" ? Buffer.from([0xff]) : Buffer.from(phase === "json" ? "{invalid" : "{}"),
       }),
     });
     await assert.rejects(new RawStore({ directory }).get(id), (error) => {
@@ -144,7 +131,7 @@ for (const phase of ["stat", "utf8", "json", "schema"] as const) {
       return true;
     });
     assert.equal(fault.closes(), 1);
-    assert.equal(fault.reads(), phase === "stat" ? 0 : 2);
+    assert.equal(fault.reads(), phase === "stat" ? 0 : 1);
     assert.deepEqual(await readFile(path), bytes);
     assert.deepEqual(await readdir(directory), [`${id}.json`]);
   });

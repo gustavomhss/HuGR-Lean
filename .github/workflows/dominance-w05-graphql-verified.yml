@@ -1,15 +1,6 @@
 name: dominance W05 GraphQL sized read
 on:
   workflow_dispatch:
-  push:
-    branches: [dominance/w05-graphql-introspection]
-    paths:
-      - src/raw/**
-      - tests/raw*.test.ts
-      - scripts/dominance/w05-graphql-verified-*.mjs
-      - scripts/dominance/w05-graphql-sized-mutation.mjs
-      - scripts/dominance/w05-graphql-storage-diagnostic.mjs
-      - .github/workflows/dominance-w05-graphql-verified.yml
 permissions:
   contents: read
   actions: read
