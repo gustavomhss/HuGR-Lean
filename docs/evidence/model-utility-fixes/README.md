@@ -9,8 +9,10 @@ parecer da versão publicada; esta pasta pertence ao candidato do
 
 - [Protocolo inicial](../../benchmark/MODEL-UTILITY-FIXES-PROTOCOL.md).
 - [Continuação delimitada após o limite de ferramentas](../../benchmark/MODEL-UTILITY-FIXES-CONTINUATION.md).
+- [Resultado final com negativos e custo inclusivo](../../benchmark/MODEL-UTILITY-FIXES-RESULTS.md).
 - [Recibos de mutação e preservação locais](local/README.md).
 - [Índice dos arquivos brutos e hashes](raw/index.json).
+- [Auditoria independente e reprodução offline](independent/README.md).
 
 ## Primeira coleta: prova parcial preservada
 
@@ -31,6 +33,25 @@ tem o mesmo tamanho e SHA-256. O [log do job](raw/run-48881161840-job.log) conse
 os testes e a interrupção. Foram 14.230 tokens conhecidos, dos quais 1.947 na
 tarefa interrompida; nenhuma tentativa teve uso desconhecido.
 
-A continuação reaproveita as seis tarefas completas e conserva a tentativa
-interrompida no custo total. Os resultados finais serão acrescentados depois da
-coleta e da recontagem dos recibos reais.
+## Continuação concluída e recontada
+
+O [CI 48885173954](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48885173954)
+concluiu os 60 slots restantes, reaproveitando as seis tarefas completas e
+conservando a tentativa interrompida. O [ZIP original](raw/run-48885173954.zip)
+tem os mesmos 2.231.797 bytes e SHA-256 do
+[artifact 16574913623](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48885173954/artifacts/16574913623).
+Ele contém 523 arquivos. O [log original](raw/run-48885173954-job.log) conserva
+os dez testes focados, a coleta e a recontagem.
+
+São 82 gerações únicas e 246.370 tokens, incluindo os 1.947 da interrupção.
+Os nove casos candidatos acertaram 54/54 tarefas. Cinco passaram no critério
+econômico dos pares finais, dois preservam o original por identidade e dois
+falharam economicamente. Shell permanece inconclusivo quando se inclui o
+custo histórico. Os dois diagnósticos publicados ficam separados.
+
+Os nove arquivos em [final/](final/) são cópias exatas dos resultados do artifact.
+A recontagem offline os reproduziu sem diferenças após normalizar somente
+as raízes dos caminhos de evidência. A [auditoria independente](independent/audit.json)
+reconstrói gabaritos e contabilidade sem importar o harness; a
+[auditoria das buscas](independent/recall-audit.json) confere 407 condições.
+O verde de integridade não substitui os vereditos de qualidade ou economia.

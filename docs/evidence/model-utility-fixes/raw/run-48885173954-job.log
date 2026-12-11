@@ -1,0 +1,454 @@
+﻿2026-12-11T22:02:55.0323939Z Current runner version: '2.338.2'
+2026-12-11T22:02:55.0342097Z ##[group]Runner Image Provisioner
+2026-12-11T22:02:55.0342833Z Hosted Compute Agent
+2026-12-11T22:02:55.0343302Z Version: 20261111.635
+2026-12-11T22:02:55.0343884Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T22:02:55.0344474Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T22:02:55.0345378Z Worker ID: {78022871-d423-4b11-8f21-6507f29e60ce}
+2026-12-11T22:02:55.0345982Z Region: southcentralus
+2026-12-11T22:02:55.0346465Z Cloud: Azure
+2026-12-11T22:02:55.0346957Z ##[endgroup]
+2026-12-11T22:02:55.0348221Z ##[group]Operating System
+2026-12-11T22:02:55.0348732Z Ubuntu
+2026-12-11T22:02:55.0349423Z 24.04.5
+2026-12-11T22:02:55.0349907Z LTS
+2026-12-11T22:02:55.0350391Z ##[endgroup]
+2026-12-11T22:02:55.0350833Z ##[group]Runner Image
+2026-12-11T22:02:55.0351321Z Image: ubuntu-24.04
+2026-12-11T22:02:55.0351781Z Version: 20261129.29.1
+2026-12-11T22:02:55.0352839Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-11T22:02:55.0354061Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-11T22:02:55.0354839Z ##[endgroup]
+2026-12-11T22:02:55.0355749Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T22:02:55.0357694Z Contents: read
+2026-12-11T22:02:55.0358164Z Metadata: read
+2026-12-11T22:02:55.0358596Z ##[endgroup]
+2026-12-11T22:02:55.0360680Z Secret source: Actions
+2026-12-11T22:02:55.0361446Z Cache mode: write
+2026-12-11T22:02:55.0362046Z Prepare workflow directory
+2026-12-11T22:02:55.0693622Z Prepare all required actions
+2026-12-11T22:02:55.0733137Z Getting action download info
+2026-12-11T22:02:55.4867644Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-11T22:02:55.6221392Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-11T22:02:55.7605148Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-11T22:02:56.0040577Z Complete job name: continue-measurement
+2026-12-11T22:02:56.0708050Z ##[group]Run actions/checkout@v4
+2026-12-11T22:02:56.0708849Z with:
+2026-12-11T22:02:56.0709529Z   path: candidate
+2026-12-11T22:02:56.0709971Z   persist-credentials: false
+2026-12-11T22:02:56.0710503Z   repository: gustavomhss/HuGR-Lean
+2026-12-11T22:02:56.0713682Z   token: ***
+2026-12-11T22:02:56.0714150Z   ssh-strict: true
+2026-12-11T22:02:56.0714571Z   ssh-user: git
+2026-12-11T22:02:56.0714973Z   clean: true
+2026-12-11T22:02:56.0715456Z   sparse-checkout-cone-mode: true
+2026-12-11T22:02:56.0715943Z   fetch-depth: 1
+2026-12-11T22:02:56.0716352Z   fetch-tags: false
+2026-12-11T22:02:56.0716811Z   show-progress: true
+2026-12-11T22:02:56.0717229Z   lfs: false
+2026-12-11T22:02:56.0717687Z   submodules: false
+2026-12-11T22:02:56.0718118Z   set-safe-directory: true
+2026-12-11T22:02:56.0718594Z   allow-unsafe-pr-checkout: false
+2026-12-11T22:02:56.0719650Z env:
+2026-12-11T22:02:56.0720105Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T22:02:56.0720673Z ##[endgroup]
+2026-12-11T22:02:56.3249481Z Syncing repository: gustavomhss/HuGR-Lean
+2026-12-11T22:02:56.3252160Z ##[group]Getting Git version info
+2026-12-11T22:02:56.3252953Z Working directory is '/home/runner/work/HuGR-Lean/HuGR-Lean/candidate'
+2026-12-11T22:02:56.3254011Z [command]/usr/bin/git version
+2026-12-11T22:02:56.3341344Z git version 2.56.1
+2026-12-11T22:02:56.3357948Z ##[endgroup]
+2026-12-11T22:02:56.3367287Z Temporarily overriding HOME='/home/runner/work/_temp/79f74ed0-18ae-4c31-963d-e38340c29173' before making global git config changes
+2026-12-11T22:02:56.3369559Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T22:02:56.3371600Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean/candidate
+2026-12-11T22:02:56.3413279Z ##[group]Initializing the repository
+2026-12-11T22:02:56.3417878Z [command]/usr/bin/git init /home/runner/work/HuGR-Lean/HuGR-Lean/candidate
+2026-12-11T22:02:56.3527584Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T22:02:56.3528913Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T22:02:56.3530071Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T22:02:56.3530752Z hint: call:
+2026-12-11T22:02:56.3531147Z hint:
+2026-12-11T22:02:56.3531775Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T22:02:56.3532553Z hint:
+2026-12-11T22:02:56.3533101Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T22:02:56.3533924Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T22:02:56.3534903Z hint:
+2026-12-11T22:02:56.3535551Z hint: 	git branch -m <name>
+2026-12-11T22:02:56.3536236Z hint:
+2026-12-11T22:02:56.3537117Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T22:02:56.3550944Z Initialized empty Git repository in /home/runner/work/HuGR-Lean/HuGR-Lean/candidate/.git/
+2026-12-11T22:02:56.3558828Z [command]/usr/bin/git remote add origin https://github.com/gustavomhss/HuGR-Lean
+2026-12-11T22:02:56.3602858Z ##[endgroup]
+2026-12-11T22:02:56.3603622Z ##[group]Disabling automatic garbage collection
+2026-12-11T22:02:56.3604296Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T22:02:56.3627538Z ##[endgroup]
+2026-12-11T22:02:56.3629623Z ##[group]Setting up auth
+2026-12-11T22:02:56.3648849Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T22:02:56.3667865Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T22:02:56.4057004Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T22:02:56.4087694Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T22:02:56.4260031Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T22:02:56.4280500Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T22:02:56.4440863Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T22:02:56.4472917Z ##[endgroup]
+2026-12-11T22:02:56.4482138Z ##[group]Fetching the repository
+2026-12-11T22:02:56.4483867Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +35cc0c276355fad4d55de43b87a8cb8bb48e5a8f:refs/remotes/origin/codex/lean-v080-utility-fixes
+2026-12-11T22:02:58.0691362Z From https://github.com/gustavomhss/HuGR-Lean
+2026-12-11T22:02:58.0692085Z  * [new ref]         35cc0c276355fad4d55de43b87a8cb8bb48e5a8f -> origin/codex/lean-v080-utility-fixes
+2026-12-11T22:02:58.0695108Z ##[endgroup]
+2026-12-11T22:02:58.0695739Z ##[group]Determining the checkout info
+2026-12-11T22:02:58.0698845Z ##[endgroup]
+2026-12-11T22:02:58.0704095Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T22:02:58.0758470Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T22:02:58.0783839Z ##[group]Checking out the ref
+2026-12-11T22:02:58.0787734Z [command]/usr/bin/git checkout --progress --force -B codex/lean-v080-utility-fixes refs/remotes/origin/codex/lean-v080-utility-fixes
+2026-12-11T22:02:58.4739971Z Switched to a new branch 'codex/lean-v080-utility-fixes'
+2026-12-11T22:02:58.4744306Z branch 'codex/lean-v080-utility-fixes' set up to track 'origin/codex/lean-v080-utility-fixes'.
+2026-12-11T22:02:58.4758122Z ##[endgroup]
+2026-12-11T22:02:58.4796417Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T22:02:58.4818525Z 35cc0c276355fad4d55de43b87a8cb8bb48e5a8f
+2026-12-11T22:02:58.4825192Z ##[group]Removing auth
+2026-12-11T22:02:58.4828546Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T22:02:58.4853049Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T22:02:58.5022572Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T22:02:58.5043664Z http.https://github.com/.extraheader
+2026-12-11T22:02:58.5049425Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T22:02:58.5074009Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T22:02:58.5235006Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T22:02:58.5258297Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T22:02:58.5419878Z ##[endgroup]
+2026-12-11T22:02:58.5633156Z ##[group]Run actions/checkout@v4
+2026-12-11T22:02:58.5633478Z with:
+2026-12-11T22:02:58.5633795Z   ref: fc19ab2459ccaf0d40ac6f663a9174f25298563b
+2026-12-11T22:02:58.5634121Z   path: audit
+2026-12-11T22:02:58.5634417Z   persist-credentials: false
+2026-12-11T22:02:58.5634778Z   repository: gustavomhss/HuGR-Lean
+2026-12-11T22:02:58.5636869Z   token: ***
+2026-12-11T22:02:58.5637139Z   ssh-strict: true
+2026-12-11T22:02:58.5637430Z   ssh-user: git
+2026-12-11T22:02:58.5637679Z   clean: true
+2026-12-11T22:02:58.5637979Z   sparse-checkout-cone-mode: true
+2026-12-11T22:02:58.5638276Z   fetch-depth: 1
+2026-12-11T22:02:58.5638546Z   fetch-tags: false
+2026-12-11T22:02:58.5638808Z   show-progress: true
+2026-12-11T22:02:58.5639257Z   lfs: false
+2026-12-11T22:02:58.5639573Z   submodules: false
+2026-12-11T22:02:58.5639858Z   set-safe-directory: true
+2026-12-11T22:02:58.5640175Z   allow-unsafe-pr-checkout: false
+2026-12-11T22:02:58.5640462Z env:
+2026-12-11T22:02:58.5640848Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T22:02:58.5641135Z ##[endgroup]
+2026-12-11T22:02:58.6372165Z Syncing repository: gustavomhss/HuGR-Lean
+2026-12-11T22:02:58.6373542Z ##[group]Getting Git version info
+2026-12-11T22:02:58.6374171Z Working directory is '/home/runner/work/HuGR-Lean/HuGR-Lean/audit'
+2026-12-11T22:02:58.6405968Z [command]/usr/bin/git version
+2026-12-11T22:02:58.6441637Z git version 2.56.1
+2026-12-11T22:02:58.6460966Z ##[endgroup]
+2026-12-11T22:02:58.6474417Z Temporarily overriding HOME='/home/runner/work/_temp/ead1dfb7-f900-4cda-9a46-885e34f4e011' before making global git config changes
+2026-12-11T22:02:58.6475783Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T22:02:58.6479265Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean/audit
+2026-12-11T22:02:58.6503843Z ##[group]Initializing the repository
+2026-12-11T22:02:58.6507971Z [command]/usr/bin/git init /home/runner/work/HuGR-Lean/HuGR-Lean/audit
+2026-12-11T22:02:58.6538296Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T22:02:58.6539522Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T22:02:58.6541617Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T22:02:58.6542417Z hint: call:
+2026-12-11T22:02:58.6543142Z hint:
+2026-12-11T22:02:58.6543724Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T22:02:58.6544362Z hint:
+2026-12-11T22:02:58.6544682Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T22:02:58.6545178Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T22:02:58.6545561Z hint:
+2026-12-11T22:02:58.6545793Z hint: 	git branch -m <name>
+2026-12-11T22:02:58.6546191Z hint:
+2026-12-11T22:02:58.6546567Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T22:02:58.6547335Z Initialized empty Git repository in /home/runner/work/HuGR-Lean/HuGR-Lean/audit/.git/
+2026-12-11T22:02:58.6548650Z [command]/usr/bin/git remote add origin https://github.com/gustavomhss/HuGR-Lean
+2026-12-11T22:02:58.6576531Z ##[endgroup]
+2026-12-11T22:02:58.6577031Z ##[group]Disabling automatic garbage collection
+2026-12-11T22:02:58.6581536Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T22:02:58.6613107Z ##[endgroup]
+2026-12-11T22:02:58.6613556Z ##[group]Setting up auth
+2026-12-11T22:02:58.6619907Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T22:02:58.6646381Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T22:02:58.6855554Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T22:02:58.6882440Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T22:02:58.7074081Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T22:02:58.7108056Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T22:02:58.7280661Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T22:02:58.7354301Z ##[endgroup]
+2026-12-11T22:02:58.7354785Z ##[group]Fetching the repository
+2026-12-11T22:02:58.7361250Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin fc19ab2459ccaf0d40ac6f663a9174f25298563b
+2026-12-11T22:03:01.2080672Z From https://github.com/gustavomhss/HuGR-Lean
+2026-12-11T22:03:01.2081188Z  * branch            fc19ab2459ccaf0d40ac6f663a9174f25298563b -> FETCH_HEAD
+2026-12-11T22:03:01.2085188Z ##[endgroup]
+2026-12-11T22:03:01.2085795Z ##[group]Determining the checkout info
+2026-12-11T22:03:01.2088863Z ##[endgroup]
+2026-12-11T22:03:01.2094274Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T22:03:01.2133752Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T22:03:01.2159422Z ##[group]Checking out the ref
+2026-12-11T22:03:01.2164274Z [command]/usr/bin/git checkout --progress --force fc19ab2459ccaf0d40ac6f663a9174f25298563b
+2026-12-11T22:03:01.6867641Z Note: switching to 'fc19ab2459ccaf0d40ac6f663a9174f25298563b'.
+2026-12-11T22:03:01.6868252Z 
+2026-12-11T22:03:01.6868897Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-11T22:03:01.6870195Z changes and commit them, and you can discard any commits you make in this
+2026-12-11T22:03:01.6871301Z state without impacting any branches by switching back to a branch.
+2026-12-11T22:03:01.6871839Z 
+2026-12-11T22:03:01.6872610Z If you want to create a new branch to retain commits you create, you may
+2026-12-11T22:03:01.6873169Z do so (now or later) by using -c with the switch command. Example:
+2026-12-11T22:03:01.6873495Z 
+2026-12-11T22:03:01.6873684Z   git switch -c <new-branch-name>
+2026-12-11T22:03:01.6874049Z 
+2026-12-11T22:03:01.6874338Z Or undo this operation with:
+2026-12-11T22:03:01.6874539Z 
+2026-12-11T22:03:01.6874795Z   git switch -
+2026-12-11T22:03:01.6875173Z 
+2026-12-11T22:03:01.6875463Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-11T22:03:01.6876086Z 
+2026-12-11T22:03:01.6876402Z HEAD is now at fc19ab2 test(lean): close v0.8.0 model utility audit with retained Muse evidence
+2026-12-11T22:03:01.6891150Z ##[endgroup]
+2026-12-11T22:03:01.6931299Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T22:03:01.6958182Z fc19ab2459ccaf0d40ac6f663a9174f25298563b
+2026-12-11T22:03:01.6967202Z ##[group]Removing auth
+2026-12-11T22:03:01.6971435Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T22:03:01.7002443Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T22:03:01.7197724Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T22:03:01.7216374Z http.https://github.com/.extraheader
+2026-12-11T22:03:01.7222721Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T22:03:01.7249937Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T22:03:01.7415554Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T22:03:01.7438515Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T22:03:01.7596759Z ##[endgroup]
+2026-12-11T22:03:01.7743397Z ##[group]Run actions/setup-node@v4
+2026-12-11T22:03:01.7743710Z with:
+2026-12-11T22:03:01.7743956Z   node-version: 22.17.1
+2026-12-11T22:03:01.7744214Z   always-auth: false
+2026-12-11T22:03:01.7744515Z   check-latest: false
+2026-12-11T22:03:01.7746532Z   token: ***
+2026-12-11T22:03:01.7746781Z env:
+2026-12-11T22:03:01.7747034Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T22:03:01.7747297Z ##[endgroup]
+2026-12-11T22:03:01.8941003Z Attempting to download 22.17.1...
+2026-12-11T22:03:01.9097141Z (node:2407) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T22:03:01.9098505Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T22:03:02.6780227Z Acquiring 22.17.1 - x64 from https://github.com/actions/node-versions/releases/download/22.17.1-16309770702/node-22.17.1-linux-x64.tar.gz
+2026-12-11T22:03:03.2013189Z Extracting ...
+2026-12-11T22:03:03.2098801Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/1c64af6d-7e7d-4a6b-b167-d4eb49030a48 -f /home/runner/work/_temp/bd0ee328-7c09-42c1-8aa4-ef038efc3e41
+2026-12-11T22:03:04.2910081Z Adding to the cache ...
+2026-12-11T22:03:06.3810532Z ##[group]Environment details
+2026-12-11T22:03:06.5670038Z node: v22.17.1
+2026-12-11T22:03:06.5670678Z npm: 10.9.2
+2026-12-11T22:03:06.5671093Z yarn: 1.22.22
+2026-12-11T22:03:06.5671915Z ##[endgroup]
+2026-12-11T22:03:06.5796773Z ##[group]Run test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+2026-12-11T22:03:06.5797435Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-11T22:03:06.5797908Z [36;1mgit fetch --no-tags --depth=1 origin 5364aa31ce0e8c52f0d0954b01f58408fc327458[0m
+2026-12-11T22:03:06.5799466Z [36;1mgit diff --exit-code 5364aa31ce0e8c52f0d0954b01f58408fc327458 -- src tests package.json package-lock.json tsconfig.json scripts/build.mjs scripts/package-api.mjs scripts/eslint-terminal-smoke.py scripts/model-utility-fixes/prepare.mjs scripts/model-utility-fixes/run.py scripts/model-utility-fixes/reconcile.py scripts/model-utility-fixes/test_harness.py[0m
+2026-12-11T22:03:06.5800712Z [36;1mpython3 - "$RUNNER_TEMP/utility-fixes-continuation" <<'PY'[0m
+2026-12-11T22:03:06.5801170Z [36;1mimport hashlib,pathlib,shutil,stat,sys,zipfile[0m
+2026-12-11T22:03:06.5801662Z [36;1marchive=pathlib.Path('docs/evidence/model-utility-fixes/raw/run-48881161840.zip')[0m
+2026-12-11T22:03:06.5802200Z [36;1mraw=archive.read_bytes()[0m
+2026-12-11T22:03:06.5802737Z [36;1massert len(raw)==983474 and hashlib.sha256(raw).hexdigest()=='cfca97c448b3487484ee42bf97d0f315533b3c2e13eb292e69c062a336739b15'[0m
+2026-12-11T22:03:06.5803383Z [36;1mroot=pathlib.Path(sys.argv[1]); prior=root/'prior'; prior.mkdir(parents=True)[0m
+2026-12-11T22:03:06.5803879Z [36;1mwith zipfile.ZipFile(archive) as z:[0m
+2026-12-11T22:03:06.5804334Z [36;1m    assert z.testzip() is None[0m
+2026-12-11T22:03:06.5804646Z [36;1m    for info in z.infolist():[0m
+2026-12-11T22:03:06.5804972Z [36;1m        dest=prior/info.filename[0m
+2026-12-11T22:03:06.5805465Z [36;1m        assert dest.resolve().is_relative_to(prior.resolve()) and not stat.S_ISLNK(info.external_attr>>16)[0m
+2026-12-11T22:03:06.5806036Z [36;1m        if info.is_dir(): dest.mkdir(parents=True,exist_ok=True)[0m
+2026-12-11T22:03:06.5806400Z [36;1m        else:[0m
+2026-12-11T22:03:06.5806722Z [36;1m            dest.parent.mkdir(parents=True,exist_ok=True)[0m
+2026-12-11T22:03:06.5807102Z [36;1m            dest.write_bytes(z.read(info))[0m
+2026-12-11T22:03:06.5807479Z [36;1mevidence=root/'evidence'; evidence.mkdir()[0m
+2026-12-11T22:03:06.5807866Z [36;1mfor part in ('fixtures','packages'):[0m
+2026-12-11T22:03:06.5808216Z [36;1m    shutil.copytree(prior/part,evidence/part)[0m
+2026-12-11T22:03:06.5808612Z [36;1mfor directory in (evidence/'fixtures/recovery').iterdir():[0m
+2026-12-11T22:03:06.5808995Z [36;1m    if directory.is_dir():[0m
+2026-12-11T22:03:06.5809575Z [36;1m        directory.chmod(0o700)[0m
+2026-12-11T22:03:06.5809996Z [36;1m        for record in directory.glob('*.json'): record.chmod(0o600)[0m
+2026-12-11T22:03:06.5810362Z [36;1mPY[0m
+2026-12-11T22:03:06.5811127Z [36;1mnpm install --prefix "$RUNNER_TEMP/utility-fixes-continuation/candidate" "$RUNNER_TEMP/utility-fixes-continuation/evidence/packages/candidate/hugr-lean-0.8.0.tgz" --ignore-scripts --no-audit --no-fund --package-lock=false[0m
+2026-12-11T22:03:06.5844720Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T22:03:06.5845108Z env:
+2026-12-11T22:03:06.5845376Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T22:03:06.5845706Z ##[endgroup]
+2026-12-11T22:03:06.8227838Z From https://github.com/gustavomhss/HuGR-Lean
+2026-12-11T22:03:06.8228487Z  * branch            5364aa31ce0e8c52f0d0954b01f58408fc327458 -> FETCH_HEAD
+2026-12-11T22:03:07.4398072Z 
+2026-12-11T22:03:07.4398638Z added 1 package in 522ms
+2026-12-11T22:03:07.4607021Z ##[group]Run python3 scripts/model-utility-fixes/test_continuation_runner.py \
+2026-12-11T22:03:07.4607593Z [36;1mpython3 scripts/model-utility-fixes/test_continuation_runner.py \[0m
+2026-12-11T22:03:07.4608120Z [36;1m  --audit-root "$GITHUB_WORKSPACE/audit" \[0m
+2026-12-11T22:03:07.4608530Z [36;1m  --prior-evidence "$RUNNER_TEMP/utility-fixes-continuation/prior"[0m
+2026-12-11T22:03:07.4609044Z [36;1mpython3 -B scripts/model-utility-fixes/test_continuation_reconcile.py \[0m
+2026-12-11T22:03:07.4609670Z [36;1m  --audit-root "$GITHUB_WORKSPACE/audit" \[0m
+2026-12-11T22:03:07.4610087Z [36;1m  --prior-evidence "$RUNNER_TEMP/utility-fixes-continuation/prior" \[0m
+2026-12-11T22:03:07.4610644Z [36;1m  --prior-archive docs/evidence/model-utility-fixes/raw/run-48881161840.zip[0m
+2026-12-11T22:03:07.4611106Z [36;1mpython3 scripts/model-utility-fixes/run-continuation.py \[0m
+2026-12-11T22:03:07.4611545Z [36;1m  --audit-root "$GITHUB_WORKSPACE/audit" \[0m
+2026-12-11T22:03:07.4612038Z [36;1m  --prior-archive docs/evidence/model-utility-fixes/raw/run-48881161840.zip \[0m
+2026-12-11T22:03:07.4612576Z [36;1m  --prior-evidence "$RUNNER_TEMP/utility-fixes-continuation/prior" \[0m
+2026-12-11T22:03:07.4613118Z [36;1m  --cases "$RUNNER_TEMP/utility-fixes-continuation/evidence/fixtures/cases.json" \[0m
+2026-12-11T22:03:07.4613685Z [36;1m  --plan "$RUNNER_TEMP/utility-fixes-continuation/evidence/continuation-plan.json" \[0m
+2026-12-11T22:03:07.4614254Z [36;1m  --package "$RUNNER_TEMP/utility-fixes-continuation/candidate/node_modules/hugr-lean" \[0m
+2026-12-11T22:03:07.4614683Z [36;1m  --freeze-plan[0m
+2026-12-11T22:03:07.4615276Z [36;1mcmp docs/evidence/model-utility-fixes/continuation-plan.json "$RUNNER_TEMP/utility-fixes-continuation/evidence/continuation-plan.json"[0m
+2026-12-11T22:03:07.4639962Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T22:03:07.4640361Z env:
+2026-12-11T22:03:07.4640790Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T22:03:07.4641106Z ##[endgroup]
+2026-12-11T22:03:07.6368185Z ...
+2026-12-11T22:03:07.6369025Z ----------------------------------------------------------------------
+2026-12-11T22:03:07.6370144Z Ran 3 tests in 0.034s
+2026-12-11T22:03:07.6370463Z 
+2026-12-11T22:03:07.6370644Z OK
+2026-12-11T22:03:08.0868383Z .......
+2026-12-11T22:03:08.0869011Z ----------------------------------------------------------------------
+2026-12-11T22:03:08.0869851Z Ran 7 tests in 0.393s
+2026-12-11T22:03:08.0870040Z 
+2026-12-11T22:03:08.0870170Z OK
+2026-12-11T22:03:08.2069937Z {"status": "frozen-no-inference", "scheduledTasks": 60, "reusedTasks": 6, "priorKnownUsage": {"input": 6403, "output": 7827, "total": 14230}, "planSha256": "bc74cca54b68a86a4ce76d066be9ec26aaada6c356c361db0465aaeb8e5b607d"}
+2026-12-11T22:03:08.2182466Z ##[group]Run python3 scripts/model-utility-fixes/run-continuation.py \
+2026-12-11T22:03:08.2182964Z [36;1mpython3 scripts/model-utility-fixes/run-continuation.py \[0m
+2026-12-11T22:03:08.2183436Z [36;1m  --audit-root "$GITHUB_WORKSPACE/audit" \[0m
+2026-12-11T22:03:08.2183857Z [36;1m  --prior-archive docs/evidence/model-utility-fixes/raw/run-48881161840.zip \[0m
+2026-12-11T22:03:08.2184348Z [36;1m  --prior-evidence "$RUNNER_TEMP/utility-fixes-continuation/prior" \[0m
+2026-12-11T22:03:08.2184848Z [36;1m  --cases "$RUNNER_TEMP/utility-fixes-continuation/evidence/fixtures/cases.json" \[0m
+2026-12-11T22:03:08.2185381Z [36;1m  --plan "$RUNNER_TEMP/utility-fixes-continuation/evidence/continuation-plan.json" \[0m
+2026-12-11T22:03:08.2185991Z [36;1m  --package "$RUNNER_TEMP/utility-fixes-continuation/candidate/node_modules/hugr-lean" \[0m
+2026-12-11T22:03:08.2186511Z [36;1m  --output "$RUNNER_TEMP/utility-fixes-continuation/evidence/execution"[0m
+2026-12-11T22:03:08.2208841Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T22:03:08.2209340Z env:
+2026-12-11T22:03:08.2209581Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T22:03:08.2210275Z   OPENROUTER_API_KEY: ***
+2026-12-11T22:03:08.2210551Z ##[endgroup]
+2026-12-11T22:03:12.3793551Z {"case": "summarize-shell-recall", "arm": "lean", "repetition": 1, "status": "correct", "knownUsage": {"input": 3632, "output": 823, "total": 4455}, "recalls": 4, "answerRetries": 0}
+2026-12-11T22:03:16.6806507Z {"case": "summarize-shell-recall", "arm": "native", "repetition": 1, "status": "correct", "knownUsage": {"input": 4661, "output": 358, "total": 5019}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:03:19.8604532Z {"case": "summarize-read-recall", "arm": "native", "repetition": 1, "status": "correct", "knownUsage": {"input": 5121, "output": 328, "total": 5449}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:03:24.9218870Z {"case": "summarize-read-recall", "arm": "lean", "repetition": 1, "status": "correct", "knownUsage": {"input": 5045, "output": 476, "total": 5521}, "recalls": 1, "answerRetries": 0}
+2026-12-11T22:03:31.2174885Z {"case": "summarize-webfetch-recall", "arm": "lean", "repetition": 1, "status": "correct", "knownUsage": {"input": 4566, "output": 415, "total": 4981}, "recalls": 1, "answerRetries": 0}
+2026-12-11T22:03:35.6912649Z {"case": "summarize-webfetch-recall", "arm": "native", "repetition": 1, "status": "correct", "knownUsage": {"input": 5507, "output": 406, "total": 5913}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:03:53.2648880Z {"case": "profile-eslint", "arm": "native", "repetition": 1, "status": "correct", "knownUsage": {"input": 358, "output": 2048, "total": 2406}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:04:00.0540243Z {"case": "profile-eslint", "arm": "lean", "repetition": 1, "status": "correct", "knownUsage": {"input": 358, "output": 1634, "total": 1992}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:04:01.8276724Z {"case": "structured-table", "arm": "lean", "repetition": 1, "status": "correct", "knownUsage": {"input": 178, "output": 337, "total": 515}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:04:05.0983847Z {"case": "structured-table", "arm": "native", "repetition": 1, "status": "correct", "knownUsage": {"input": 213, "output": 424, "total": 637}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:04:09.8857645Z {"case": "native-curl-json-no-collision", "arm": "native", "repetition": 1, "status": "correct", "knownUsage": {"input": 1842, "output": 899, "total": 2741}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:04:23.8694133Z {"case": "native-curl-json-no-collision", "arm": "lean", "repetition": 1, "status": "correct", "knownUsage": {"input": 535, "output": 2884, "total": 3419}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:05:15.2315826Z {"case": "structured-events-published", "arm": "lean", "repetition": 1, "status": "failed_at_declared_task_limit", "knownUsage": {"input": 9050, "output": 9212, "total": 18262}, "recalls": 0, "answerRetries": 2}
+2026-12-11T22:05:18.3571456Z {"case": "structured-events-published", "arm": "native", "repetition": 1, "status": "correct", "knownUsage": {"input": 424, "output": 730, "total": 1154}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:05:22.9124443Z {"case": "native-curl-json-lexemes-published", "arm": "native", "repetition": 1, "status": "correct", "knownUsage": {"input": 1842, "output": 1013, "total": 2855}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:05:35.9989672Z {"case": "native-curl-json-lexemes-published", "arm": "lean", "repetition": 1, "status": "correct", "knownUsage": {"input": 535, "output": 2983, "total": 3518}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:05:37.9620957Z {"case": "structured-table", "arm": "native", "repetition": 2, "status": "correct", "knownUsage": {"input": 213, "output": 407, "total": 620}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:05:41.0513892Z {"case": "structured-table", "arm": "lean", "repetition": 2, "status": "correct", "knownUsage": {"input": 178, "output": 337, "total": 515}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:05:55.3242250Z {"case": "native-curl-json-no-collision", "arm": "lean", "repetition": 2, "status": "correct", "knownUsage": {"input": 535, "output": 2884, "total": 3419}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:05:59.2724120Z {"case": "native-curl-json-no-collision", "arm": "native", "repetition": 2, "status": "correct", "knownUsage": {"input": 1842, "output": 895, "total": 2737}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:06:02.4787697Z {"case": "structured-events-published", "arm": "native", "repetition": 2, "status": "correct", "knownUsage": {"input": 424, "output": 748, "total": 1172}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:06:51.6731928Z {"case": "structured-events-published", "arm": "lean", "repetition": 2, "status": "failed_at_declared_task_limit", "knownUsage": {"input": 9050, "output": 9223, "total": 18273}, "recalls": 0, "answerRetries": 2}
+2026-12-11T22:07:04.9515625Z {"case": "native-curl-json-lexemes-published", "arm": "lean", "repetition": 2, "status": "correct", "knownUsage": {"input": 535, "output": 3005, "total": 3540}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:07:09.7068295Z {"case": "native-curl-json-lexemes-published", "arm": "native", "repetition": 2, "status": "correct", "knownUsage": {"input": 1842, "output": 979, "total": 2821}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:07:13.1561779Z {"case": "structured-events", "arm": "lean", "repetition": 2, "status": "correct", "knownUsage": {"input": 315, "output": 827, "total": 1142}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:07:16.0468526Z {"case": "structured-events", "arm": "native", "repetition": 2, "status": "correct", "knownUsage": {"input": 424, "output": 746, "total": 1170}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:07:23.4534739Z {"case": "native-curl-json-lexemes", "arm": "native", "repetition": 2, "status": "correct", "knownUsage": {"input": 1842, "output": 1069, "total": 2911}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:07:29.0931948Z {"case": "native-curl-json-lexemes", "arm": "lean", "repetition": 2, "status": "correct", "knownUsage": {"input": 1842, "output": 979, "total": 2821}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:07:38.8766501Z {"case": "native-eslint-foreground", "arm": "lean", "repetition": 2, "status": "correct", "knownUsage": {"input": 358, "output": 2051, "total": 2409}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:07:49.9337735Z {"case": "native-eslint-foreground", "arm": "native", "repetition": 2, "status": "correct", "knownUsage": {"input": 358, "output": 2047, "total": 2405}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:07:52.1594301Z {"case": "summarize-shell-recall", "arm": "native", "repetition": 2, "status": "correct", "knownUsage": {"input": 4661, "output": 376, "total": 5037}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:07:57.9248393Z {"case": "summarize-shell-recall", "arm": "lean", "repetition": 2, "status": "correct", "knownUsage": {"input": 3632, "output": 824, "total": 4456}, "recalls": 4, "answerRetries": 0}
+2026-12-11T22:08:04.0518772Z {"case": "summarize-read-recall", "arm": "lean", "repetition": 2, "status": "correct", "knownUsage": {"input": 5045, "output": 476, "total": 5521}, "recalls": 1, "answerRetries": 0}
+2026-12-11T22:08:07.9652892Z {"case": "summarize-read-recall", "arm": "native", "repetition": 2, "status": "correct", "knownUsage": {"input": 5121, "output": 328, "total": 5449}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:08:11.8741906Z {"case": "summarize-webfetch-recall", "arm": "native", "repetition": 2, "status": "correct", "knownUsage": {"input": 5507, "output": 423, "total": 5930}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:08:16.4246611Z {"case": "summarize-webfetch-recall", "arm": "lean", "repetition": 2, "status": "correct", "knownUsage": {"input": 4566, "output": 415, "total": 4981}, "recalls": 1, "answerRetries": 0}
+2026-12-11T22:08:26.4982752Z {"case": "profile-eslint", "arm": "lean", "repetition": 2, "status": "correct", "knownUsage": {"input": 358, "output": 1550, "total": 1908}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:08:36.4366756Z {"case": "profile-eslint", "arm": "native", "repetition": 2, "status": "correct", "knownUsage": {"input": 358, "output": 2031, "total": 2389}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:08:41.1859612Z {"case": "summarize-shell-recall", "arm": "lean", "repetition": 3, "status": "correct", "knownUsage": {"input": 3632, "output": 823, "total": 4455}, "recalls": 4, "answerRetries": 0}
+2026-12-11T22:08:44.8669595Z {"case": "summarize-shell-recall", "arm": "native", "repetition": 3, "status": "correct", "knownUsage": {"input": 4661, "output": 377, "total": 5038}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:08:50.9492763Z {"case": "summarize-read-recall", "arm": "native", "repetition": 3, "status": "correct", "knownUsage": {"input": 5121, "output": 328, "total": 5449}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:08:55.2591346Z {"case": "summarize-read-recall", "arm": "lean", "repetition": 3, "status": "correct", "knownUsage": {"input": 5045, "output": 476, "total": 5521}, "recalls": 1, "answerRetries": 0}
+2026-12-11T22:09:01.4658497Z {"case": "summarize-webfetch-recall", "arm": "lean", "repetition": 3, "status": "correct", "knownUsage": {"input": 4566, "output": 415, "total": 4981}, "recalls": 1, "answerRetries": 0}
+2026-12-11T22:09:06.4531130Z {"case": "summarize-webfetch-recall", "arm": "native", "repetition": 3, "status": "correct", "knownUsage": {"input": 5507, "output": 423, "total": 5930}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:09:16.0956894Z {"case": "profile-eslint", "arm": "native", "repetition": 3, "status": "correct", "knownUsage": {"input": 358, "output": 2058, "total": 2416}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:09:23.1884457Z {"case": "profile-eslint", "arm": "lean", "repetition": 3, "status": "correct", "knownUsage": {"input": 358, "output": 1556, "total": 1914}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:09:25.0615021Z {"case": "structured-table", "arm": "lean", "repetition": 3, "status": "correct", "knownUsage": {"input": 178, "output": 337, "total": 515}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:09:28.5546133Z {"case": "structured-table", "arm": "native", "repetition": 3, "status": "correct", "knownUsage": {"input": 213, "output": 427, "total": 640}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:09:33.3578764Z {"case": "native-curl-json-no-collision", "arm": "native", "repetition": 3, "status": "correct", "knownUsage": {"input": 1842, "output": 899, "total": 2741}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:09:46.7420326Z {"case": "native-curl-json-no-collision", "arm": "lean", "repetition": 3, "status": "correct", "knownUsage": {"input": 535, "output": 2885, "total": 3420}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:10:44.8545322Z {"case": "structured-events-published", "arm": "lean", "repetition": 3, "status": "failed_at_declared_task_limit", "knownUsage": {"input": 9050, "output": 9207, "total": 18257}, "recalls": 0, "answerRetries": 2}
+2026-12-11T22:10:48.4625908Z {"case": "structured-events-published", "arm": "native", "repetition": 3, "status": "correct", "knownUsage": {"input": 424, "output": 751, "total": 1175}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:10:53.8064465Z {"case": "native-curl-json-lexemes-published", "arm": "native", "repetition": 3, "status": "correct", "knownUsage": {"input": 1842, "output": 1017, "total": 2859}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:11:09.9429954Z {"case": "native-curl-json-lexemes-published", "arm": "lean", "repetition": 3, "status": "correct", "knownUsage": {"input": 535, "output": 2995, "total": 3530}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:11:13.2964671Z {"case": "structured-events", "arm": "native", "repetition": 3, "status": "correct", "knownUsage": {"input": 424, "output": 730, "total": 1154}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:11:16.8434118Z {"case": "structured-events", "arm": "lean", "repetition": 3, "status": "correct", "knownUsage": {"input": 315, "output": 830, "total": 1145}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:11:22.1225777Z {"case": "native-curl-json-lexemes", "arm": "lean", "repetition": 3, "status": "correct", "knownUsage": {"input": 1842, "output": 1022, "total": 2864}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:11:27.4644591Z {"case": "native-curl-json-lexemes", "arm": "native", "repetition": 3, "status": "correct", "knownUsage": {"input": 1842, "output": 1018, "total": 2860}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:11:37.8246884Z {"case": "native-eslint-foreground", "arm": "native", "repetition": 3, "status": "correct", "knownUsage": {"input": 358, "output": 2043, "total": 2401}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:11:47.6404290Z {"case": "native-eslint-foreground", "arm": "lean", "repetition": 3, "status": "correct", "knownUsage": {"input": 358, "output": 2054, "total": 2412}, "recalls": 0, "answerRetries": 0}
+2026-12-11T22:11:47.6466350Z {"status": "completed", "harness": "frozen-observation-fixes-v1", "executionRevision": "recall-fanout8-continuation-v2", "nativeActivationClaim": false, "model": "meta/muse-ember-1.1:free", "provider": "Meta", "casesSha256": "559d3a635cbe3bc3446a38f7971aea99c2bcc670a88e8fbe897ec2cf04c49865", "source": "5364aa31ce0e8c52f0d0954b01f58408fc327458", "executorSource": "35cc0c276355fad4d55de43b87a8cb8bb48e5a8f", "run": "48885173954", "clientHTTPRetries": 0, "priorArchive": {"path": "raw/run-48881161840.zip", "sha256": "cfca97c448b3487484ee42bf97d0f315533b3c2e13eb292e69c062a336739b15", "bytes": 983474, "runId": 48881161840, "artifactId": 16571618008, "source": "5364aa31ce0e8c52f0d0954b01f58408fc327458"}, "priorRequestsAttempted": 7, "priorKnownUsage": {"input": 6403, "output": 7827, "total": 14230}, "unexecutedTasks": [], "knownUsage": {"input": 141879, "output": 90261, "total": 232140}, "knownTotalTokens": 232140, "requestsAttempted": 75, "attemptsWithUnknownUsage": 0, "elapsedSeconds": 519.314969938, "globalKnownUsage": {"input": 148282, "output": 98088, "total": 246370}, "globalRequestsAttempted": 82, "globalKnownTotalTokens": 246370, "globalAttemptsWithUnknownUsage": 0, "globalElapsedSeconds": 555.283401027}
+2026-12-11T22:11:47.6622178Z ##[group]Run python3 scripts/model-utility-fixes/reconcile-continuation.py \
+2026-12-11T22:11:47.6622871Z [36;1mpython3 scripts/model-utility-fixes/reconcile-continuation.py \[0m
+2026-12-11T22:11:47.6623323Z [36;1m  --audit-root "$GITHUB_WORKSPACE/audit" \[0m
+2026-12-11T22:11:47.6623754Z [36;1m  --prior-archive docs/evidence/model-utility-fixes/raw/run-48881161840.zip \[0m
+2026-12-11T22:11:47.6624298Z [36;1m  --prior-evidence "$RUNNER_TEMP/utility-fixes-continuation/prior" \[0m
+2026-12-11T22:11:47.6624826Z [36;1m  --cases "$RUNNER_TEMP/utility-fixes-continuation/evidence/fixtures/cases.json" \[0m
+2026-12-11T22:11:47.6625375Z [36;1m  --plan "$RUNNER_TEMP/utility-fixes-continuation/evidence/continuation-plan.json" \[0m
+2026-12-11T22:11:47.6625939Z [36;1m  --execution "$RUNNER_TEMP/utility-fixes-continuation/evidence/execution" \[0m
+2026-12-11T22:11:47.6626414Z [36;1m  --output "$RUNNER_TEMP/utility-fixes-continuation/evidence/results"[0m
+2026-12-11T22:11:47.6650832Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T22:11:47.6651237Z env:
+2026-12-11T22:11:47.6651491Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T22:11:47.6651778Z ##[endgroup]
+2026-12-11T22:11:47.8694641Z {"harness": "frozen-observation-fixes-v1", "executionRevision": "recall-fanout8-continuation-v2", "auditSource": "fc19ab2459ccaf0d40ac6f663a9174f25298563b", "source": "5364aa31ce0e8c52f0d0954b01f58408fc327458", "model": "meta/muse-ember-1.1:free", "provider": "Meta", "inferenceConfigVersion": "muse-meta-mandatory-reasoning-default-v1", "nativeActivationClaim": false, "proofLimits": "Fixed installed-observation semantic replay and exact-JSON fixture oracle, not whole native host-session economy or general answer quality.", "casesSha256": "559d3a635cbe3bc3446a38f7971aea99c2bcc670a88e8fbe897ec2cf04c49865", "executions": [{"directory": "/home/runner/work/_temp/utility-fixes-continuation/prior/execution", "planSha256": "88113ab43458d18899228c17606704df0c21fd90d5b24846cd82d0256c3d45d8", "executorSha256": "9f68aa96f4b885e0169e964c9f89eba6b65191def27754712c74e95e45fb9380", "executionRevision": "frozen-observation-fixes-v1", "executionSummarySha256": "994c641d31faa3606cca339ddcc119b7d06af464123e7d4fe8c803fd0b52c460", "counterCheckStatus": "matched", "recordedStatus": "blocked", "rawLocalCounters": {"requestsAttempted": 7, "knownUsage": {"input": 6403, "output": 7827, "total": 14230}, "knownTotalTokens": 14230, "attemptsWithUnknownUsage": 0}}, {"directory": "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution", "planSha256": "bc74cca54b68a86a4ce76d066be9ec26aaada6c356c361db0465aaeb8e5b607d", "executorSha256": "ae858adca4b21893bfd476f01921a9c827a2030823ed47d19880a671b95e2999", "executionRevision": "recall-fanout8-continuation-v2", "executionSummarySha256": "3b0d6c14141a562535029832233100528f6678e3241270cbb5b65d3a8d907e74", "counterCheckStatus": "matched", "recordedStatus": "completed", "rawLocalCounters": {"requestsAttempted": 75, "knownUsage": {"input": 141879, "output": 90261, "total": 232140}, "knownTotalTokens": 232140, "attemptsWithUnknownUsage": 0}}], "readerFork": {"originalFunctionSha256": "58eae30e6c711259dce5d0143e5a55ce2f61847a6f4f1947d50309a131579fa7", "forkFunctionSha256": "bdc1d847098f21fba3442d7bb766405f68af65a7beeac920e7139a41a5e04fe9", "allowedChange": {"before": "len(tool_calls) > 2", "after": "len(tool_calls) > 8"}}, "errors": [], "callErrorCount": 1, "newCallErrorCount": 0, "expectedHistoricalBlockedCallCount": 1, "unexpectedHistoricalCallErrorCount": 0, "taskErrorCount": 0, "historicalInterruption": {"case": "summarize-shell-recall", "repetition": 1, "arm": "lean", "knownUsage": {"input": 1264, "output": 683, "total": 1947}, "requestedRecalls": 4, "executedRecalls": 0, "generationId": "gen-1797025217-8RnGVc6MMgFjAXgHThjX", "path": "/home/runner/work/_temp/utility-fixes-continuation/prior/execution/tasks/summarize-shell-recall/r1-lean/call-1", "errorsPreserved": ["tool_call_shape_invalid", "extension:[Errno 2] No such file or directory: '/home/runner/work/_temp/utility-fixes-continuation/prior/execution/tasks/summarize-shell-recall/r1-lean/call-1/tool-0/tool-receipt.json'"], "gradeInterpretation": "The unchanged v1 reader grades non-final tool-request prose after its cap failure; this is not a model wrong-answer event."}, "statusCounts": {"PASS delimitado": 5, "PASS contenção por identidade": 2, "FAIL econômico": 2}, "diagnosticStatusCounts": {"FAIL de qualidade": 1, "FAIL econômico": 1}, "attemptedCalls": 82, "uniqueGenerationIds": 82, "knownUsage": {"input": 148282, "output": 98088, "total": 246370}, "cohorts": [{"executionRevision": "frozen-observation-fixes-v1", "attemptedCalls": 7, "knownUsage": {"input": 6403, "output": 7827, "total": 14230}, "unknownUsageAttempts": 0, "knownSubcounts": {"reasoning": 6863, "cachedInput": 2140}}, {"executionRevision": "recall-fanout8-continuation-v2", "attemptedCalls": 75, "knownUsage": {"input": 141879, "output": 90261, "total": 232140}, "unknownUsageAttempts": 0, "knownSubcounts": {"reasoning": 81742, "cachedInput": 81552}}], "knownSubcounts": {"reasoning": 88605, "cachedInput": 83692}, "unknownUsageAttempts": 0, "unknownSubcountAttempts": {"reasoning": 0, "cachedInput": 0}, "knownUsageFromFailedCalls": {"input": 1264, "output": 683, "total": 1947}, "knownUsageFromIncorrectAnswers": {"input": 27150, "output": 27642, "total": 54792}, "duplicateGenerationAttempts": 0, "unexecutedTasks": 0, "validPairs": 33, "reusedV1ValidPairs": 3, "newV2ValidPairs": 30, "attemptedPrimaryTasks": 66, "terminalPrimaryTasks": 66, "initialCorrectTasks": 54, "firstAnswerCorrectTasks": 63, "firstAnswerObservedTasks": 66, "eventualCorrectTasks": 63, "answerRetries": 6, "recallRequests": 18, "successfulCLIRecalls": 18, "successfulFindRecalls": 18, "historicalRequestedUnexecutedRecalls": 4, "globalCounterAudit": {"globalKnownUsage": {"input": 148282, "output": 98088, "total": 246370}, "globalKnownTotalTokens": 246370, "globalRequestsAttempted": 82, "globalAttemptsWithUnknownUsage": 0, "priorRequestsAttempted": 7, "priorKnownUsage": {"input": 6403, "output": 7827, "total": 14230}, "priorArchive": {"path": "raw/run-48881161840.zip", "sha256": "cfca97c448b3487484ee42bf97d0f315533b3c2e13eb292e69c062a336739b15", "bytes": 983474, "runId": 48881161840, "artifactId": 16571618008, "source": "5364aa31ce0e8c52f0d0954b01f58408fc327458"}, "reusedTasks": [{"case": "structured-events", "arm": "native", "repetition": 1, "taskSha256": "869913423fb0e0d5e2fd88a966995c465db75a51d66a7bc415487429322b8398", "knownUsage": {"input": 424, "output": 747, "total": 1171}, "generationIds": ["gen-1797025184-qOe3fEfpWTOJ7QE0I0xr"]}, {"case": "structured-events", "arm": "lean", "repetition": 1, "taskSha256": "82e845470fd8ef6bc7469cce0c955b1bf7ae032089e9c098bd2ee9b839c826c9", "knownUsage": {"input": 315, "output": 823, "total": 1138}, "generationIds": ["gen-1797025187-4WW5dakVJOkFTQnThq62"]}, {"case": "native-curl-json-lexemes", "arm": "lean", "repetition": 1, "taskSha256": "a4c762c0c8777fc76ee3cf75ab264e38e04b468e153726b6cd47b23012c60640", "knownUsage": {"input": 1842, "output": 1029, "total": 2871}, "generationIds": ["gen-1797025191-icBEK0iusiQX79JYG8eS"]}, {"case": "native-curl-json-lexemes", "arm": "native", "repetition": 1, "taskSha256": "41f2b7d636073023f65d32e1bf6d885f4391f9df54ded92bdffc3aea5f4115a8", "knownUsage": {"input": 1842, "output": 1067, "total": 2909}, "generationIds": ["gen-1797025196-jP7d6gPTju4r757Kn2OG"]}, {"case": "native-eslint-foreground", "arm": "native", "repetition": 1, "taskSha256": "a13e5867956dc47e34d799176fd3d34f10442fb913ffccce5974fb3939aa8471", "knownUsage": {"input": 358, "output": 1986, "total": 2344}, "generationIds": ["gen-1797025200-XFDmLA5kMn80GZocORXM"]}, {"case": "native-eslint-foreground", "arm": "lean", "repetition": 1, "taskSha256": "24dc0428ee84b24c773dc3523c609486586d40a0877f5cec60299640635c1216", "knownUsage": {"input": 358, "output": 1492, "total": 1850}, "generationIds": ["gen-1797025209-6TcuN2Qqsb2jQx9Q8DhT"]}], "restartedTasks": [{"case": "summarize-shell-recall", "arm": "lean", "repetition": 1, "taskSha256": "0b2994b068c1e63362b5b80bec230fe5af4cdc8ecb19bf057f6aea5dbd7d9bf9", "knownUsage": {"input": 1264, "output": 683, "total": 1947}, "generationIds": ["gen-1797025217-8RnGVc6MMgFjAXgHThjX"], "priorStatus": "tool_calls_exceed_two_per_generation", "startsFresh": true, "maximumNewCallsPerTask": 3, "priorConversationContinued": false}]}, "activeElapsedSeconds": 555.283401027, "timingLimit": "Includes harness rate limiting and API scheduling; not measured native-product speedup.", "counterexamples": {"firstInputDownTotalUp": [{"case": "summarize-read-recall", "repetition": 1, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "summarize-read-recall", "repetition": 2, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "summarize-read-recall", "repetition": 3, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "native-curl-json-no-collision", "repetition": 1, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "native-curl-json-no-collision", "repetition": 2, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "native-curl-json-no-collision", "repetition": 3, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "structured-events-published", "repetition": 1, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": false}, {"case": "structured-events-published", "repetition": 2, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": false}, {"case": "structured-events-published", "repetition": 3, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": false}, {"case": "native-curl-json-lexemes-published", "repetition": 1, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "native-curl-json-lexemes-published", "repetition": 2, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "native-curl-json-lexemes-published", "repetition": 3, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}], "cumulativeInputDownTotalUp": [{"case": "summarize-read-recall", "repetition": 1, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "summarize-read-recall", "repetition": 2, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "summarize-read-recall", "repetition": 3, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "native-curl-json-no-collision", "repetition": 1, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "native-curl-json-no-collision", "repetition": 2, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "native-curl-json-no-collision", "repetition": 3, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "native-curl-json-lexemes-published", "repetition": 1, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "native-curl-json-lexemes-published", "repetition": 2, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "native-curl-json-lexemes-published", "repetition": 3, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}], "observationBytesDownTotalUp": [{"case": "summarize-read-recall", "repetition": 1, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "summarize-read-recall", "repetition": 2, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "summarize-read-recall", "repetition": 3, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "native-curl-json-no-collision", "repetition": 1, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "native-curl-json-no-collision", "repetition": 2, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "native-curl-json-no-collision", "repetition": 3, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "structured-events-published", "repetition": 1, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": false}, {"case": "structured-events-published", "repetition": 2, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": false}, {"case": "structured-events-published", "repetition": 3, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": false}, {"case": "native-curl-json-lexemes-published", "repetition": 1, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "native-curl-json-lexemes-published", "repetition": 2, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}, {"case": "native-curl-json-lexemes-published", "repetition": 3, "executionRevision": "recall-fanout8-continuation-v2", "bothCorrect": true}]}}
+2026-12-11T22:11:47.8793018Z ##[group]Run actions/upload-artifact@v4
+2026-12-11T22:11:47.8793352Z with:
+2026-12-11T22:11:47.8793821Z   name: lean-utility-fixes-continuation-35cc0c276355fad4d55de43b87a8cb8bb48e5a8f-48885173954-1
+2026-12-11T22:11:47.8794428Z   path: /home/runner/work/_temp/utility-fixes-continuation/evidence
+2026-12-11T22:11:47.8794800Z   if-no-files-found: warn
+2026-12-11T22:11:47.8795083Z   retention-days: 90
+2026-12-11T22:11:47.8795347Z   compression-level: 6
+2026-12-11T22:11:47.8795582Z   overwrite: false
+2026-12-11T22:11:47.8795909Z   include-hidden-files: false
+2026-12-11T22:11:47.8796174Z env:
+2026-12-11T22:11:47.8796429Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T22:11:47.8796705Z ##[endgroup]
+2026-12-11T22:11:48.0140980Z (node:2896) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T22:11:48.0141676Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T22:11:48.1321344Z With the provided path, there will be 523 files uploaded
+2026-12-11T22:11:48.1322588Z Artifact name is valid!
+2026-12-11T22:11:48.1323174Z Root directory input is valid!
+2026-12-11T22:11:48.4273231Z Beginning upload of artifact content to blob storage
+2026-12-11T22:11:48.7571646Z (node:2896) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T22:11:49.2013704Z Uploaded bytes 2231797
+2026-12-11T22:11:49.2455883Z Finished uploading artifact content to blob storage!
+2026-12-11T22:11:49.2456835Z SHA256 digest of uploaded artifact zip is ab068f3dc8d7bb439baab04057794db3ba9aebaf880cd005c9b3a39672021c37
+2026-12-11T22:11:49.2457945Z Finalizing artifact upload
+2026-12-11T22:11:49.5996405Z Artifact lean-utility-fixes-continuation-35cc0c276355fad4d55de43b87a8cb8bb48e5a8f-48885173954-1.zip successfully finalized. Artifact ID 16574913623
+2026-12-11T22:11:49.5998789Z Artifact lean-utility-fixes-continuation-35cc0c276355fad4d55de43b87a8cb8bb48e5a8f-48885173954-1 has been successfully uploaded! Final size is 2231797 bytes. Artifact ID is 16574913623
+2026-12-11T22:11:49.6003465Z Artifact download URL: https://github.com/gustavomhss/HuGR-Lean/actions/runs/48885173954/artifacts/16574913623
+2026-12-11T22:11:49.6180267Z Post job cleanup.
+2026-12-11T22:11:49.7206602Z (node:2910) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T22:11:49.7207432Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T22:11:49.7475755Z Post job cleanup.
+2026-12-11T22:11:49.8245475Z [command]/usr/bin/git version
+2026-12-11T22:11:49.8278123Z git version 2.56.1
+2026-12-11T22:11:49.8305385Z Temporarily overriding HOME='/home/runner/work/_temp/c41686d4-801d-4c17-8604-9c94e87a4de1' before making global git config changes
+2026-12-11T22:11:49.8306825Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T22:11:49.8310199Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean/audit
+2026-12-11T22:11:49.8346176Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T22:11:49.8375223Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T22:11:49.8567526Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T22:11:49.8592167Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T22:11:49.8796676Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T22:11:49.8821479Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T22:11:49.9124726Z Post job cleanup.
+2026-12-11T22:11:49.9838964Z [command]/usr/bin/git version
+2026-12-11T22:11:49.9869626Z git version 2.56.1
+2026-12-11T22:11:49.9901316Z Temporarily overriding HOME='/home/runner/work/_temp/ecf7c4c5-3dbe-4cf4-8430-8a2171982395' before making global git config changes
+2026-12-11T22:11:49.9902579Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T22:11:49.9903697Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean/candidate
+2026-12-11T22:11:49.9932974Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T22:11:49.9959303Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T22:11:50.0156917Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T22:11:50.0183665Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T22:11:50.0395840Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T22:11:50.0424083Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T22:11:50.0718920Z Cleaning up orphan processes
+2026-12-11T22:11:50.0968163Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

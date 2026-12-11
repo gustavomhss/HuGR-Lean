@@ -1,0 +1,240 @@
+{
+  "status": "PASS",
+  "checks": 407,
+  "errors": [],
+  "currentToolCalls": 18,
+  "currentStatuses": {
+    "complete": 12,
+    "no_match": 6
+  },
+  "cases": {
+    "summarize-read-recall": 3,
+    "summarize-shell-recall": 12,
+    "summarize-webfetch-recall": 3
+  },
+  "recoveredRecordCount": 3,
+  "priorExecutedToolCalls": 0,
+  "priorRequestedUnexecutedToolCalls": 4,
+  "distinctQueries": [
+    "audit exports",
+    "auditPolicy",
+    "catalog",
+    "channel",
+    "confirmationCode",
+    "retentionHours"
+  ],
+  "maxOutputBytes": 817,
+  "truncatedRealResults": 0,
+  "limits": [
+    "This audits retained traces, not a fresh execution of the installed CLI.",
+    "Real recorded results cover complete and no_match only; truncation remains covered by separate product/tests, not these 18 calls.",
+    "All returned ranges address original observation lines. The read fixture includes a three-line wrapper; original source line 177 is visible literally at observation line 180.",
+    "All six query strings occur in their frozen questions and exactly match provider tool arguments; no oracle-selected hidden lookup is present in these traces."
+  ],
+  "traces": [
+    {
+      "case": "summarize-read-recall",
+      "task": "r1-lean",
+      "query": "auditPolicy",
+      "status": "complete",
+      "bytes": 679,
+      "ranges": [
+        {
+          "startLine": 178,
+          "endLine": 182
+        }
+      ]
+    },
+    {
+      "case": "summarize-read-recall",
+      "task": "r2-lean",
+      "query": "auditPolicy",
+      "status": "complete",
+      "bytes": 679,
+      "ranges": [
+        {
+          "startLine": 178,
+          "endLine": 182
+        }
+      ]
+    },
+    {
+      "case": "summarize-read-recall",
+      "task": "r3-lean",
+      "query": "auditPolicy",
+      "status": "complete",
+      "bytes": 679,
+      "ranges": [
+        {
+          "startLine": 178,
+          "endLine": 182
+        }
+      ]
+    },
+    {
+      "case": "summarize-shell-recall",
+      "task": "r1-lean",
+      "query": "channel",
+      "status": "complete",
+      "bytes": 708,
+      "ranges": [
+        {
+          "startLine": 135,
+          "endLine": 139
+        }
+      ]
+    },
+    {
+      "case": "summarize-shell-recall",
+      "task": "r1-lean",
+      "query": "retentionHours",
+      "status": "no_match",
+      "bytes": 142,
+      "ranges": []
+    },
+    {
+      "case": "summarize-shell-recall",
+      "task": "r1-lean",
+      "query": "confirmationCode",
+      "status": "no_match",
+      "bytes": 142,
+      "ranges": []
+    },
+    {
+      "case": "summarize-shell-recall",
+      "task": "r1-lean",
+      "query": "catalog",
+      "status": "complete",
+      "bytes": 708,
+      "ranges": [
+        {
+          "startLine": 135,
+          "endLine": 139
+        }
+      ]
+    },
+    {
+      "case": "summarize-shell-recall",
+      "task": "r2-lean",
+      "query": "channel",
+      "status": "complete",
+      "bytes": 708,
+      "ranges": [
+        {
+          "startLine": 135,
+          "endLine": 139
+        }
+      ]
+    },
+    {
+      "case": "summarize-shell-recall",
+      "task": "r2-lean",
+      "query": "retentionHours",
+      "status": "no_match",
+      "bytes": 142,
+      "ranges": []
+    },
+    {
+      "case": "summarize-shell-recall",
+      "task": "r2-lean",
+      "query": "confirmationCode",
+      "status": "no_match",
+      "bytes": 142,
+      "ranges": []
+    },
+    {
+      "case": "summarize-shell-recall",
+      "task": "r2-lean",
+      "query": "catalog",
+      "status": "complete",
+      "bytes": 708,
+      "ranges": [
+        {
+          "startLine": 135,
+          "endLine": 139
+        }
+      ]
+    },
+    {
+      "case": "summarize-shell-recall",
+      "task": "r3-lean",
+      "query": "channel",
+      "status": "complete",
+      "bytes": 708,
+      "ranges": [
+        {
+          "startLine": 135,
+          "endLine": 139
+        }
+      ]
+    },
+    {
+      "case": "summarize-shell-recall",
+      "task": "r3-lean",
+      "query": "retentionHours",
+      "status": "no_match",
+      "bytes": 142,
+      "ranges": []
+    },
+    {
+      "case": "summarize-shell-recall",
+      "task": "r3-lean",
+      "query": "confirmationCode",
+      "status": "no_match",
+      "bytes": 142,
+      "ranges": []
+    },
+    {
+      "case": "summarize-shell-recall",
+      "task": "r3-lean",
+      "query": "catalog",
+      "status": "complete",
+      "bytes": 708,
+      "ranges": [
+        {
+          "startLine": 135,
+          "endLine": 139
+        }
+      ]
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "task": "r1-lean",
+      "query": "audit exports",
+      "status": "complete",
+      "bytes": 817,
+      "ranges": [
+        {
+          "startLine": 177,
+          "endLine": 181
+        }
+      ]
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "task": "r2-lean",
+      "query": "audit exports",
+      "status": "complete",
+      "bytes": 817,
+      "ranges": [
+        {
+          "startLine": 177,
+          "endLine": 181
+        }
+      ]
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "task": "r3-lean",
+      "query": "audit exports",
+      "status": "complete",
+      "bytes": 817,
+      "ranges": [
+        {
+          "startLine": 177,
+          "endLine": 181
+        }
+      ]
+    }
+  ]
+}

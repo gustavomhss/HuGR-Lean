@@ -9,6 +9,17 @@
       "source": "5364aa31ce0e8c52f0d0954b01f58408fc327458",
       "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48881161840/artifacts/16571618008",
       "collectionStatus": "blocked_by_two_tool_call_limit"
+    },
+    {
+      "path": "raw/run-48885173954.zip",
+      "sha256": "ab068f3dc8d7bb439baab04057794db3ba9aebaf880cd005c9b3a39672021c37",
+      "bytes": 2231797,
+      "runId": 48885173954,
+      "artifactId": 16574913623,
+      "source": "5364aa31ce0e8c52f0d0954b01f58408fc327458",
+      "executorSource": "35cc0c276355fad4d55de43b87a8cb8bb48e5a8f",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48885173954/artifacts/16574913623",
+      "collectionStatus": "completed_60_remaining_slots"
     }
   ],
   "logs": [
@@ -18,7 +29,14 @@
       "bytes": 117709,
       "jobId": 150322783944,
       "runId": 48881161840
+    },
+    {
+      "path": "raw/run-48885173954-job.log",
+      "sha256": "79a8e3bcf05b7b2dbea23d9b8c88a4978bd527855c9b63c8cc1c89a3772bd229",
+      "bytes": 60214,
+      "jobId": 150336926578,
+      "runId": 48885173954
     }
   ],
-  "note": "Original v1 archive retained. Six correct completed tasks and one blocked task; the blocked generation has known usage and is not discarded."
+  "note": "Both original archives retained byte for byte. Six v1 tasks reused; 60 v2 tasks completed; all 82 generations counted once, including the 1947-token v1 interruption. Green integrity checks do not turn negative quality/economic results into passes."
 }

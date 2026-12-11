@@ -1,0 +1,32 @@
+[
+  {
+    "case": "summarize-shell-recall",
+    "arm": "lean",
+    "repetition": 1,
+    "execution": "/home/runner/work/_temp/utility-fixes-continuation/prior/execution",
+    "attempted": true,
+    "observationBytes": 3136,
+    "errors": [],
+    "executionRevision": "frozen-observation-fixes-v1",
+    "terminal": false,
+    "correct": false,
+    "initialCorrect": null,
+    "firstAnswerCorrect": null,
+    "knownUsage": {
+      "input": 1264,
+      "output": 683,
+      "total": 1947
+    },
+    "usageComplete": true,
+    "traceValid": false,
+    "firstInput": 1264,
+    "calls": 1,
+    "recalls": 0,
+    "answerRetries": 0,
+    "unknownUsageAttempts": 0,
+    "elapsedSeconds": 3.18222854199999,
+    "providerElapsedSeconds": 3.17957670200002,
+    "recordedStatus": "tool_calls_exceed_two_per_generation",
+    "ledgerRole": "prior_harness_interruption"
+  }
+]
