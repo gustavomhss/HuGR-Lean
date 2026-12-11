@@ -11,7 +11,7 @@ permissions:
   contents: read
 concurrency:
   group: lean-080-model-utility
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   validate:
     runs-on: ubuntu-24.04
@@ -34,6 +34,8 @@ jobs:
         run: |
           python3 scripts/model-utility-080/test_runner.py
           python3 scripts/model-utility-080/test_continuation.py
+          python3 scripts/model-utility-080/test_muse.py
+          python3 scripts/model-utility-080/test_reconcile_new.py
           npm run structure
           npm run typecheck
           node --import tsx --test tests/architecture-ledger.test.ts tests/documentation-current.test.ts
@@ -53,6 +55,7 @@ jobs:
         run: |
           node scripts/model-utility-080/setup-recovery.mjs docs/evidence/model-utility-080 docs/evidence/model-utility-080
           node scripts/model-utility-080/verify-cases.mjs docs/evidence/model-utility-080/cases.json "$RUNNER_TEMP/lean080-package/node_modules/hugr-lean" "$RUNNER_TEMP/lean080-evidence/installed-replay.json"
+          node scripts/model-utility-080/replay-supplemental.mjs docs/evidence/model-utility-080/supplemental-cases.json "$RUNNER_TEMP/lean080-package/node_modules/hugr-lean" > "$RUNNER_TEMP/lean080-evidence/supplemental-replay.json"
       - name: Run the predeclared missing semantic tasks once
         if: contains(github.event.head_commit.message, '[lean080-utility-live]') && github.run_attempt == 1
         env:
@@ -62,6 +65,17 @@ jobs:
           python3 scripts/model-utility-080/run.py \
             --cases docs/evidence/model-utility-080/cases.json \
             --plan docs/evidence/model-utility-080/plan.json \
+            --package "$RUNNER_TEMP/lean080-package/node_modules/hugr-lean" \
+            --output "$RUNNER_TEMP/lean080-evidence/execution"
+      - name: Measure remaining gaps with user-selected Muse Ember
+        if: contains(github.event.head_commit.message, '[lean080-utility-muse]') && github.run_attempt == 1
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python3 scripts/model-utility-080/run-muse.py \
+            --cases docs/evidence/model-utility-080/muse-cases.json \
+            --plan docs/evidence/model-utility-080/muse-plan.json \
             --package "$RUNNER_TEMP/lean080-package/node_modules/hugr-lean" \
             --output "$RUNNER_TEMP/lean080-evidence/execution"
       - name: Continue only the declared unattempted slots
