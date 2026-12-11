@@ -7,11 +7,15 @@ import { Tiktoken } from "js-tiktoken/lite";
 import ranks from "js-tiktoken/ranks/o200k_base";
 import type { Observation } from "../src/core/types.js";
 import { RawStore } from "../src/raw/index.js";
+import { renderReduction } from "../src/core/structured-render.js";
+import { dockerPsProfile } from "../src/profiles/docker-ps.js";
+import { proposeBoundGrouped } from "../src/profiles/structural/docker-bound-encode.js";
+import { createWorkBudget } from "../src/profiles/structural/work.js";
 import { selectBoundDocker } from "../src/profiles/structural/docker-bound-admission.js";
 import { decodeBoundDocker } from "../src/profiles/structural/docker-bound-decode.js";
 import { attachDockerRecall, buildDockerOperationalBodies } from "../src/profiles/structural/docker-operational-encode.js";
 import { readDockerOperationalView, verifyDockerOperationalView } from "../src/profiles/structural/docker-operational-read.js";
-import { persistBoundDocker, prepareBoundDocker, recoverBoundDocker } from "../src/cli/structural-bound-docker.js";
+import { persistBoundDocker, recoverBoundDocker } from "../src/cli/structural-bound-docker.js";
 import { prepareHybridDocker } from "../src/cli/structural-hybrid-docker.js";
 import type { HybridDockerPersistence } from "../src/cli/structural-docker-protocol.js";
 
@@ -44,7 +48,17 @@ const observation = (output: string): Observation => ({
   termination: { kind: "exited", code: 0 },
 });
 const homogeneous = (n: number, eol = "\n") => observation(native(Array<string>(n).fill("Up 5 seconds"), eol));
-const withoutSummary = (view: string) => view.startsWith(PREFIX) ? view.slice(view.indexOf("\n") + 1) : view;
+function legacyView(o: Observation): string {
+  const reduction = dockerPsProfile.reduce(o.output, o);
+  assert.ok(reduction);
+  const proposals = proposeBoundGrouped(renderReduction(o.output, reduction), createWorkBudget());
+  const selected = proposals.find(p => p.kind === "running") ?? proposals.find(p => p.kind === "groups");
+  assert.ok(selected);
+  assert.equal(decodeBoundDocker(selected.view)?.raw, o.output);
+  return selected.view;
+}
+const countedPartial = (view: string) => view.startsWith(PREFIX) ||
+  / partial (?:operations|roster) \([1-9][0-9]* rows, (?:raw line=row\+1; |native name order; )/.test(view.split("\n")[0]!);
 const permissiveCounter = (raw: string) => (text: string) => text === raw ? 100 : 30;
 let tokenizer: Tiktoken | undefined;
 const count = (text: string): number => (tokenizer ??= new Tiktoken(ranks)).encode(text, [], []).length;
@@ -72,14 +86,13 @@ test("strict state summary preserves special categories, native line endings and
     const o = observation(native(SPECIAL, eol));
     const selected = selectBoundDocker(o, permissiveCounter(o.output));
     assert.equal(selected.admitted, true);
-    assert.ok(selected.selected.startsWith(SPECIAL_SUMMARY));
-    const legacy = withoutSummary(selected.selected);
     assert.equal(decodeBoundDocker(selected.selected)?.raw, o.output);
+    const legacy = legacyView(o), prefixed = SPECIAL_SUMMARY + legacy;
+    assert.equal(decodeBoundDocker(prefixed)?.raw, o.output);
     assert.equal(decodeBoundDocker(legacy)?.raw, o.output);
-    assert.equal(selected.selected, SPECIAL_SUMMARY + legacy);
     assert.ok(legacy.endsWith("hugr-lean recover structural<v\n"));
     for (const bad of corruptions(SPECIAL_SUMMARY, legacy)) {
-      assert.notEqual(bad, selected.selected);
+      assert.notEqual(bad, prefixed);
       assert.equal(decodeBoundDocker(bad), undefined, "invalid summary must not produce original bytes");
     }
   }
@@ -89,8 +102,12 @@ test("operations and both roster forms independently validate counts against eve
   const id = "a".repeat(32);
   for (const eol of ["\n", "\r\n"]) {
     const o = observation(native(SPECIAL, eol));
-    const bodies = buildDockerOperationalBodies(o, text => text.length);
-    assert.ok(bodies);
+    const allBodies = buildDockerOperationalBodies(o, text => text.length);
+    assert.ok(allBodies);
+    // The new ordered-block roster has its own counted grammar; these three
+    // retained formats still accept their historical optional prefix.
+    const bodies = allBodies.filter(body => !body.body.includes("native name order"));
+    assert.equal(bodies.length, 3);
     assert.ok(bodies.some(body => body.tier === "operations"));
     assert.ok(bodies.some(body => body.tier === "roster" && body.body.includes("Name|State")));
     assert.ok(bodies.some(body => body.tier === "roster" && !body.body.includes("Name|State")));
@@ -122,7 +139,7 @@ test("actual o200k counts retain the qualified compact view when its optional su
     assert.equal(result.admitted, true);
     if (!result.admitted) throw Error("expected strict admission");
     const summary = `State counts: Up=${n}. Total=${n}.\n`;
-    const legacy = withoutSummary(result.selected);
+    const legacy = legacyView(o);
     const augmented = summary + legacy;
     const nativeTokens = count(o.output), legacyTokens = count(legacy), augmentedTokens = count(augmented);
     assert.ok(legacyTokens * 10 <= nativeTokens * 3);
@@ -136,7 +153,8 @@ test("actual o200k counts retain the qualified compact view when its optional su
       assert.equal(result.selected.startsWith(PREFIX), false);
     } else {
       assert.ok(augmentedTokens * 10 <= nativeTokens * 3, "fixture must leave room for the summary");
-      assert.equal(result.selected, augmented);
+      assert.ok(result.selected === augmented || result.selected === `Docker running (${n} rows; Up=${n})\n` + legacy,
+        "an admitted count display must use a supported complete representation");
     }
   }
 });
@@ -156,20 +174,18 @@ test("partial summary preference measures the final actual locator and publishes
       const measuredSummaries: string[] = [];
       const measure = (text: string): number => {
         if (text === o.output) return 100;
-        if (text.startsWith(PREFIX)) {
-          measuredSummaries.push(text);
-          return fits ? 30 : 31;
-        }
         if (text.endsWith("hugr-lean recover structural<v\n")) return 90;
-        if (text.includes(" partial operations (")) return tier === "operations" ? 29 : 31;
-        if (text.includes(" partial roster (")) return 29;
+        if (countedPartial(text)) measuredSummaries.push(text);
+        if (text.includes(" partial operations ("))
+          return tier !== "operations" ? 31 : countedPartial(text) ? (fits ? 30 : 31) : 29;
+        if (text.includes(" partial roster (")) return countedPartial(text) ? (fits ? 30 : 31) : 29;
         return 5;
       };
       const result = await prepareHybridDocker(o, measure, persistence);
       assert.equal(result.admitted, true);
       if (!result.admitted) throw Error("expected partial admission");
       assert.equal(result.kind, tier);
-      assert.equal(result.selected.startsWith(SPECIAL_SUMMARY), fits);
+      assert.equal(countedPartial(result.selected), fits);
       assert.equal(result.originalTokens, 100);
       assert.equal(result.selectedTokens, fits ? 30 : 29);
       assert.equal(publications, 1);
@@ -188,14 +204,12 @@ test("strict storage binds the final summary bytes while old stored views remain
   const directory = await mkdtemp(join(tmpdir(), "lean-state-summary-bound-"));
   t.after(() => rm(directory, { recursive: true, force: true }));
   const o = homogeneous(10, "\r\n");
-  const result = await prepareBoundDocker(o, permissiveCounter(o.output), directory);
-  assert.equal(result.admitted, true);
-  assert.ok(result.selected.startsWith("State counts: Up=10. Total=10.\n"));
-  const legacy = withoutSummary(result.selected);
-  assert.equal(await recoverBoundDocker(result.selected, directory), o.output);
+  const legacy = legacyView(o), prefixed = "State counts: Up=10. Total=10.\n" + legacy;
+  assert.equal(await persistBoundDocker(prefixed, o.output, directory), true);
+  assert.equal(await recoverBoundDocker(prefixed, directory), o.output);
   assert.equal(await recoverBoundDocker(legacy, directory), undefined, "the full final view is the storage identity");
-  assert.equal(await recoverBoundDocker(result.selected.replace("Up=10", "Up=9"), directory), undefined);
+  assert.equal(await recoverBoundDocker(prefixed.replace("Up=10", "Up=9"), directory), undefined);
   assert.equal(await persistBoundDocker(legacy, o.output, directory), true);
   assert.equal(await recoverBoundDocker(legacy, directory), o.output);
-  assert.equal(await recoverBoundDocker(result.selected, directory), o.output);
+  assert.equal(await recoverBoundDocker(prefixed, directory), o.output);
 });

@@ -29,6 +29,15 @@ const tokenizerHash = sha(await readFile(tokenizerFile));
 assert.equal(tokenizerHash, "e9e4dbd9f7c2a9c82cb1dc9369d319db3f96c28489337a0ea2c0c28979f2ccff");
 const encoder = createRequire(import.meta.url)(tokenizerFile).open();
 const count = text => encoder.encode(text, [], []).length;
+function presentation(view) {
+  const first = view.split("\n")[0];
+  if (first.startsWith("State counts: ")) return "prefix";
+  if (/^docker ps(?: -a| --all)? partial roster \([1-9]\d{0,2} rows, native name order; raw line=position\+1\)$/.test(first)) return "blocks";
+  if (/^(?:Docker9[RG]|Docker running) \([1-9]\d{0,2} rows; /.test(first) ||
+    /^(?:CRLF )?Docker scoped \([1-9]\d{0,2} rows, ID order; /.test(first) ||
+    /^docker ps(?: -a| --all)? partial (?:operations|roster) \([1-9]\d{0,2} rows, raw line=row\+1; /.test(first)) return "header";
+  return "none";
+}
 const packageBytes = await readFile(resolve(dist, "..", "package.json"));
 const packageInfo = JSON.parse(packageBytes);
 assert.equal(packageInfo.name, "hugr-lean");
@@ -113,18 +122,18 @@ for (const record of sourceRecords) {
     writeFile(join(caseDir, "compact.stdout"), view),
     writeFile(join(caseDir, "recovered.stdout"), recoveredBytes),
   ]);
-  const summaryIncluded = view.startsWith("State counts: ");
+  const statePresentation = presentation(view), summaryIncluded = statePresentation !== "none";
   result.records[record.key] = { view, kind: decision.kind, command,
     commandSource: header ? "retained partial-view header" : "declared docker ps -a replay for strict snapshot",
     nativeHash: sha(nativeBytes), viewHash: sha(Buffer.from(view)), recoveredHash: sha(recoveredBytes),
     originalTokens, selectedTokens, reductionPercent: 100 * (1 - selectedTokens / originalTokens),
-    summaryIncluded, rawPublications, bindRequests, rawId: publishedId ?? null };
+    summaryIncluded, statePresentation, rawPublications, bindRequests, rawId: publishedId ?? null };
   result.exactRecoveries++;
   result.summarySnapshots += Number(summaryIncluded);
   result.localNativeTokens += originalTokens;
   result.localCompactTokens += selectedTokens;
   await checkpoint();
-  console.log(JSON.stringify({ key: record.key, kind: decision.kind, summaryIncluded, originalTokens, selectedTokens,
+  console.log(JSON.stringify({ key: record.key, kind: decision.kind, summaryIncluded, statePresentation, originalTokens, selectedTokens,
     exactRecovery: true, rawPublications, bindRequests }));
 }
 result.complete = true;

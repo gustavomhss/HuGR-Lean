@@ -1,4 +1,4 @@
-"""Qualified state-count observations with lookup only for missing row fields."""
+"""Installed counted-header observations with lookup only for missing row fields."""
 import hashlib
 import json
 import os
@@ -15,6 +15,19 @@ ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
 ROUTE = {"only": ["meta"], "allow_fallbacks": False,
          "max_price": {"prompt": 0, "completion": 0, "request": 0}}
 digest = lambda b: hashlib.sha256(b).hexdigest()
+
+def presentation(view):
+    first = view.split("\n")[0]
+    if first.startswith("State counts: "):
+        return "prefix"
+    if re.fullmatch(r"docker ps(?: -a| --all)? partial roster \([1-9]\d{0,2} rows, native name order; raw line=position\+1\)", first):
+        return "blocks"
+    if (re.match(r"^(?:Docker9[RG]|Docker running) \([1-9]\d{0,2} rows; ", first)
+        or re.match(r"^(?:CRLF )?Docker scoped \([1-9]\d{0,2} rows, ID order; ", first)
+        or re.match(r"^docker ps(?: -a| --all)? partial (?:operations|roster) \([1-9]\d{0,2} rows, raw line=row\+1; ", first)):
+        return "header"
+    return "none"
+
 archive, prepared, out = map(Path, sys.argv[1:])
 assert digest(archive.read_bytes()) == "6d3e12acb44d1ea79717833f95caafc7ef65c7eb648cfae610259d161a7828c1"
 prep_bytes = (prepared / "views.json").read_bytes()
@@ -63,7 +76,8 @@ with zipfile.ZipFile(archive) as z:
         assert type(r["originalTokens"]) is int and r["originalTokens"] == record["nativeTokens"] > 0
         assert type(r["selectedTokens"]) is int and 0 < r["selectedTokens"] * 10 <= r["originalTokens"] * 3
         assert len(compact) < len(native) and r["kind"] in ("strict", "operations", "roster")
-        assert r["summaryIncluded"] is compact.startswith(b"State counts: ")
+        assert r["statePresentation"] == presentation(r["view"])
+        assert r["summaryIncluded"] is (r["statePresentation"] != "none")
         assert r["command"] in ("docker ps", "docker ps -a", "docker ps --all")
         assert (r["bindRequests"], r["rawPublications"]) == ((1, 0) if r["kind"] == "strict" else (0, 1))
         cases[k] = {"native": raw.decode(), "compact": r["view"], "recovered": recovered.decode()}
@@ -83,7 +97,8 @@ out.mkdir(mode=0o700)
     "preparation": provenance, "execution": execution,
     "initialSlots": 16, "maxCalls": 32, "maxLookupsPerSlot": 1,
     "protocolVariant": "missing-fields-only-with-selective-lookup",
-    "observations": "unchanged frozen native; compact from installed optional state-count admission",
+    "observations": "unchanged frozen native; counted headers and contiguous state blocks from installed admission",
+    "displayVariant": "counted-headers-and-contiguous-state-blocks",
     "selection": "exact model-provided names only; no oracle or question parsing",
     "retrieval": "prepared installed-function recovery bytes; exact-name selection is research-only, not product CLI filtering",
     "settings": "provider defaults; same lookup option for both arms",
@@ -284,7 +299,7 @@ result = {"model": MODEL, "attempts": attempts, "complete": complete, "failure":
           "localSnapshots": [{"key": k, "kind": r["kind"], "nativeHash": r["nativeHash"],
                               "viewHash": r["viewHash"], "recoveredHash": r["recoveredHash"],
                               "nativeTokens": r["originalTokens"], "compactTokens": r["selectedTokens"],
-                              "summaryIncluded": r["summaryIncluded"],
+                              "summaryIncluded": r["summaryIncluded"], "statePresentation": r["statePresentation"],
                               "reductionPercent": 100*(1-r["selectedTokens"]/r["originalTokens"])}
                              for k, r in prep["records"].items()]}
 save("result.json", result)

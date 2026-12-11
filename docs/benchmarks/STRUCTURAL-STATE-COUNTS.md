@@ -1,15 +1,69 @@
-# Optional Docker state counts
+# Docker state counts and contiguous rosters
 
 Implementation candidate based on frozen native-hybrid commit
 `61c9aff1a2d5b361f7930fe179283941f92dde14` (#246). This separate
 qualification branch preserves the frozen heads of #237 and #246.
 
-**Technical qualification PASS; aggregate inference economy FAIL in both
-completed diagnostics.** The initial literal-first comparison used 37,173
+**The latest candidate implements counted headers and contiguous state blocks;
+fresh Linux and model qualification are pending.** Installed local replay
+recovers all six snapshots exactly and passes the 70% floor in each. The two
+completed diagnostics below apply to the preceding optional-prefix package,
+whose technical qualification passed but aggregate inference economy failed.
+The initial literal-first comparison used 37,173
 compact versus 32,541 native tokens (+14.23%). The prompt-only follow-up used
 51,865 versus 32,818 (+58.04%). Both campaigns answered 8/8 correctly in each arm.
 
-## Motivation and behavior
+## Current candidate: integrated counts and ordered blocks
+
+The new candidate incorporates counts into existing strict and partial column
+headers. For example, `Docker9R (16 rows; Created=8; Exited=8 (codes 0=2,
+1=1, 2=1, 3=1, 4=1, 5=1, 6=1))` preserves the existing body while exposing
+family totals and the complete exit-code breakdown. Families retain native
+first-occurrence order. Exit/restart code strings are sorted lexicographically
+and remain distinct, including `-0`, `0`, `01` and `1`. Health and paused
+qualifiers remain separate states.
+
+The additional roster representation lists contiguous runs in native name
+order, for example `4 Up: metrics, cache, worker-b, worker-a`. Its header
+declares the total row count and `raw line=position+1`; the actual recall footer
+is included. Interleaved occurrences remain separate blocks. A block's count
+is the number of names in that block, not necessarily the global state total.
+
+Independent readers verify the counts against reconstructed rows, require
+canonical grammar, bound expansion, and reject duplicate names, incorrect
+totals, reordered code counts, adjacent duplicate-state blocks, or mixed old
+prefix/new header forms. Old displays remain readable. Strict storage binds
+the final counted bytes. Partial variants share one actual raw publication
+and locator. Admission keeps strict, operations, then roster priority and
+prefers the new readable form within an eligible tier only when the complete
+actual view passes the existing byte and integer 70% token floor. Legacy
+qualified displays remain the fallback when the extra counts do not fit.
+
+Local replay of a newly packed and installed candidate produced:
+
+| Snapshot | Tier | Presentation | Native tokens | Complete view tokens | Reduction |
+| --- | --- | --- | ---: | ---: | ---: |
+| a14 | strict | Counted header | 904 | 271 | 70.02% |
+| new-2 | roster | Contiguous blocks | 303 | 83 | 72.61% |
+| holdout-2 | roster | Contiguous blocks | 442 | 88 | 80.09% |
+| holdout-3 | operations | Counted header | 993 | 197 | 80.16% |
+| holdout-4 | operations | Counted header | 2,096 | 529 | 74.76% |
+| holdout-5 | strict | Counted header | 3,872 | 1,091 | 71.82% |
+| **Six distinct snapshots** | | **6/6** | **8,610** | **2,259** | **73.76%** |
+
+All six retained stores recover the original bytes. This is installed-function
+replay, not a native process observation or an inference result. Real locators
+may produce different counts in CI; each run measures its own full display.
+The a14 result is one token below failure, so the fallback remains necessary.
+
+The current workflow performs fresh regression, installed native qualification,
+same-invocation Docker observation, independent token counting, recovery, and
+model comparison. The model prompt is unchanged from the missing-fields-only
+campaign below. Model, free provider route, default parameters, questions,
+grading, lookup option, attempt limits and usage accounting are unchanged.
+New output syntax does not by itself establish lower total model usage.
+
+## First candidate: optional summary prefix
 
 The corrected plain-prompt campaign at
 [run 48813603436](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48813603436)
@@ -227,7 +281,7 @@ can be interpreted directly; partial representations still need recovery for
 fields they omit. Direct interpretation may itself cost more reasoning, so the
 result must be measured rather than inferred from fewer calls.
 
-The benchmark workflow on the current branch restores the exact package,
+For that follow-up, the benchmark workflow restored the exact package,
 prepared views, stores and recovered bytes from artifact 16543697607. It does
 not regenerate views or locators. The preparation manifest retains the original
 qualification identity; the runner records the new comparator commit/run
@@ -236,7 +290,7 @@ reads the verified recovered snapshot files. This replay does not requalify
 current CLI recovery availability or a new production package.
 
 No production source changes in this follow-up. The completed technical
-qualification above remains bound to its original code and tarball. The current
+qualification above remains bound to its original code and tarball. That
 workflow/job/artifact identify a benchmark replay; the full qualification
 workflow remains preserved at the original implementation commit. New product
 changes still require their own technical qualification.
@@ -331,11 +385,12 @@ These counts are also global totals in the retained rosters because each state
 has one contiguous block. General interleaved inputs must preserve separate
 blocks and must not mislabel a block count as a global count.
 
-These are feasibility measurements only: the candidate headers and grouped
-roster are not accepted by the current production readers, and no model run used
+These were feasibility measurements only: the candidate headers and grouped
+roster were not accepted by the readers at that point, and no model run used
 them. The a14 body still contains modulo templates even when its counts fit;
 its 271-token candidate would fail the floor at 272 tokens. Roster
 and operations projections still omit fields and require lookup for questions
 that need those fields. Supporting new grammar requires independent readers,
 exact binding/recovery and fresh native qualification. It is a distinct product
-change, not an accomplished economic fix in this replay.
+change, not an accomplished economic fix in this replay. The implementation
+and pending fresh qualification are described at the start of this report.

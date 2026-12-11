@@ -5,7 +5,7 @@ import { dockerPsProfile } from "../docker-ps.js";
 import { renderReduction } from "../../core/structured-render.js";
 import { proposeBoundGrouped, proposeBoundScoped, type BoundDockerProposal } from "./docker-bound-encode.js";
 import { decodeBoundDocker } from "./docker-bound-decode.js";
-import { dockerStateSummary } from "./docker-state-summary.js";
+import { dockerStateSummary, withDockerStateHeader } from "./docker-state-summary.js";
 import { byteSize, createWorkBudget, MAX_BYTES, requireShape, wellFormed } from "./work.js";
 
 type Refusal = { admitted:false; selected:string; reason:string; originalTokens?:number; viewTokens?:number };
@@ -49,14 +49,14 @@ export function selectBoundDocker(observation:Observation,count:(s:string)=>numb
     let selected=best.proposal.view,viewTokens=best.tokens;
     // Prefer directly usable counts only within the existing complete-view
     // budget. An optional field must not remove an already qualified view.
-    const summary=dockerStateSummary(tsv);
-    if(summary!==undefined){
-      const augmented=summary+selected;
+    const summary=dockerStateSummary(tsv),counted=withDockerStateHeader(selected,tsv);
+    for(const augmented of [counted,summary===undefined?undefined:summary+best.proposal.view]){
+      if(augmented===undefined)continue;
       if(byteSize(augmented)<byteSize(raw)&&byteSize(augmented)<=MAX_BYTES){
         const inverse=decodeBoundDocker(augmented);
         requireShape(inverse?.raw===raw&&inverse.tsv===tsv,"state summary verification");
         const tokens=measured(augmented);
-        if(eligible(tokens)){selected=augmented;viewTokens=tokens;}
+        if(eligible(tokens)){selected=augmented;viewTokens=tokens;break;}
       }
     }
     return {admitted:true,selected,reason:"qualified-bound-candidate",kind:best.proposal.kind,originalTokens,viewTokens};
