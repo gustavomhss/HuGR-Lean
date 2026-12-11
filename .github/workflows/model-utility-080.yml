@@ -11,7 +11,7 @@ permissions:
   contents: read
 concurrency:
   group: lean-080-model-utility
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-24.04
