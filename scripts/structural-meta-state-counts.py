@@ -1,4 +1,4 @@
-"""Matched research display replay; the direct-table prompt stays unchanged."""
+"""Matched roster-policy research with two additional discovery questions."""
 import hashlib
 import json
 import os
@@ -86,29 +86,77 @@ assert prep["localNativeTokens"] == sum(r["originalTokens"] for r in prep["recor
 assert prep["localCompactTokens"] == sum(r["selectedTokens"] for r in prep["records"].values())
 display_bytes = (display / "views.json").read_bytes()
 shown = json.loads(display_bytes)
+assert shown["complete"] is True and shown["exactRecoveries"] == 6
 assert shown["sourcePreparedManifestSHA256"] == digest(prep_bytes)
 assert shown["tokenizerSHA256"] == prep["tokenizerSHA256"]
+assert shown["installedModuleSHA256"] == prep["installedModuleSHA256"]
 assert set(shown["records"]) == expected
 for k, r in shown["records"].items():
     source = prep["records"][k]
     view = (display / "cases" / k / "compact.stdout").read_bytes()
     assert view == r["view"].encode() and digest(view) == r["viewHash"]
     assert r["sourceViewHash"] == source["viewHash"]
-    assert r["nativeHash"] == source["nativeHash"] and r["kind"] == source["kind"]
+    assert r["nativeHash"] == source["nativeHash"] and r["sourceKind"] == source["kind"]
+    assert r["exactRecovery"] is True
+    recovered = (display / "cases" / k / "recovered.stdout").read_bytes()
+    assert digest(recovered) == r["recoveredHash"] == source["nativeHash"]
+    assert recovered == cases[k]["native"].encode()
     assert r["originalTokens"] == source["originalTokens"]
     assert type(r["selectedTokens"]) is int and 0 < r["selectedTokens"] * 10 <= r["originalTokens"] * 3
     assert len(view) < len(cases[k]["native"].encode())
     assert r["changed"] is (r["viewHash"] != r["sourceViewHash"])
-    if source["kind"] != "operations":
-        assert not r["changed"] and r["view"] == source["view"]
+    if r["changed"]:
+        assert r["kind"] == "roster" and re.fullmatch(r"[a-f0-9]{32}", r["rawId"])
+        assert r["view"].endswith("[full output: hugr-lean recall " + r["rawId"] + "]\n")
     else:
-        assert r["view"].splitlines()[0] == source["view"].splitlines()[0]
-        assert r["view"].splitlines()[-1] == source["view"].splitlines()[-1]
+        assert r["view"] == source["view"] and r["kind"] == source["kind"]
+    assert r["rawPublications"] == (1 if source["kind"] == "strict" else 0)
+    if source["kind"] != "strict":
+        assert r["rawId"] == source["rawId"]
     cases[k]["compact"] = r["view"]
+    cases[k]["recovered"] = recovered.decode()
 assert shown["localNativeTokens"] == prep["localNativeTokens"]
 assert shown["localCompactTokens"] == sum(r["selectedTokens"] for r in shown["records"].values())
 pairs = {p["id"]: p for p in plan["pairs"]}
 assert len(pairs) == 8 and len(plan["slots"]) == 16
+original_pair_ids = list(pairs)
+slots = list(plan["slots"])
+
+# The renderer never sees these questions. Keep the original 16 slots intact
+# and append two predicates that require discovering names from omitted fields.
+additional_pairs = []
+for k, pid, criterion, predicate in (
+    ("holdout-4", "holdout-4-discover-ports", "whose PORTS field is nonempty",
+     lambda row: row[5] != ""),
+    ("holdout-5", "holdout-5-discover-image-created",
+     'whose IMAGE is exactly "alpine:3.22" and STATUS is exactly "Created"',
+     lambda row: row[1] == "alpine:3.22" and row[4] == "Created"),
+):
+    lines = cases[k]["native"].splitlines()
+    labels = ["CONTAINER ID", "IMAGE", "COMMAND", "CREATED", "STATUS", "PORTS", "NAMES"]
+    starts = [lines[0].index(label) for label in labels]
+    assert starts == sorted(set(starts)) and starts[0] == 0
+    records = [[line[start:starts[i + 1] if i < 6 else None].rstrip(" ")
+                for i, start in enumerate(starts)] for line in lines[1:]]
+    assert len(records) == prep["records"][k].get("rows", shown["records"][k]["rows"])
+    assert len({row[6] for row in records}) == len(records)
+    assert "lean-absent-never-created" not in {row[6] for row in records}
+    question = ("Find every listed container " + criterion + ". Return names, the complete "
+                "ordered list of their exact container names in native output order. "
+                "Look up the separate name lean-absent-never-created; missing must be null "
+                "if it is absent. Return only a JSON object with exactly names, an array of "
+                "exact container-name strings, and missing. If no rows match, names must be an empty array.")
+    pair = {"id": pid, "key": k, "question": question,
+            "truth": {"names": [row[6] for row in records if predicate(row)], "missing": None}}
+    assert pid not in pairs
+    pairs[pid] = pair
+    additional_pairs.append(pair)
+    arms = ("native", "compact") if len(additional_pairs) == 1 else ("compact", "native")
+    slots.extend({"id": pid + "-" + arm, "pair": pid, "key": k, "arm": arm} for arm in arms)
+assert len(pairs) == 10 and len(slots) == 20 and slots[:16] == plan["slots"]
+additional_plan = {"scope": "Two added discovery questions on reused native snapshots; original eight pairs unchanged",
+                   "sourcePlanSHA256": digest(raw_plan), "pairs": additional_pairs, "slots": slots[16:]}
+additional_plan_bytes = (json.dumps(additional_plan, ensure_ascii=False, indent=2) + "\n").encode()
 provenance = {k: v for k, v in prep.items() if k != "records"}
 provenance["preparedManifestSHA256"] = digest(prep_bytes)
 execution = {"commit": os.environ.get("GITHUB_SHA"), "run": os.environ.get("GITHUB_RUN_ID"),
@@ -116,17 +164,20 @@ execution = {"commit": os.environ.get("GITHUB_SHA"), "run": os.environ.get("GITH
 out.mkdir(mode=0o700)
 (out / "prepared-views.json").write_bytes(prep_bytes)
 (out / "display-views.json").write_bytes(display_bytes)
+(out / "additional-plan.json").write_bytes(additional_plan_bytes)
 (out / "source.json").write_text(json.dumps({
     "archiveSHA256": digest(archive.read_bytes()), "planSHA256": digest(raw_plan),
     "preparation": provenance, "execution": execution,
     "researchDisplay": {"manifestSHA256": digest(display_bytes), "scope": shown["scope"],
                         "sourcePreparedManifestSHA256": shown["sourcePreparedManifestSHA256"]},
-    "initialSlots": 16, "maxCalls": 32, "maxLookupsPerSlot": 1,
+    "initialSlots": len(slots), "originalInitialSlots": 16,
+    "additionalPlanSHA256": digest(additional_plan_bytes),
+    "maxCalls": 32, "maxLookupsPerSlot": 1,
     "protocolVariant": "direct-table-or-immediate-row-lookup",
-    "observations": "unchanged frozen native; research operations sections; other four qualified views unchanged",
-    "displayVariant": "operations-explicit-row-sections",
+    "observations": "unchanged frozen native; research preference for installed literal rosters with exact recovery",
+    "displayVariant": "literal-roster-presentation-policy",
     "selection": "exact model-provided names only; no oracle or question parsing",
-    "retrieval": "prepared installed-function recovery bytes; exact-name selection is research-only, not product CLI filtering",
+    "retrieval": "current installed-function recovery bytes; exact-name selection is research-only, not product CLI filtering",
     "settings": "provider defaults; same lookup option for both arms",
     "comparison": "new campaign; previous runs retained separately"}, indent=2) + "\n")
 key = os.environ["LEAN_OPENROUTER_NATIVE_TEST_KEY"]
@@ -234,7 +285,7 @@ def parse_answer(content):
 def exact(answer, truth):
     return json.dumps(answer, sort_keys=True) == json.dumps(truth, sort_keys=True)
 
-for slot in plan["slots"]:
+for slot in slots:
     p = pairs[slot["pair"]]
     row = {"id": slot["id"], "pair": p["id"], "arm": slot["arm"], "rounds": [],
            "correct": None, "askedForRows": False, "fullOriginal": False}
@@ -313,8 +364,18 @@ for pid in pairs:
             "compactLookup": b["askedForRows"], "compactFullOriginal": b["fullOriginal"],
             "tokenReductionPercent": 100*(1-ct["total_tokens"]/nt["total_tokens"]) if
             nt and ct and nt["total_tokens"] else None})
-complete = len(ledger) == 16 and all(r["correct"] is not None for r in ledger) and failure is None
+complete = len(ledger) == len(slots) and all(r["correct"] is not None for r in ledger) and failure is None
+groups = {}
+for name, ids in (("original-eight", original_pair_ids),
+                  ("additional-discovery", [p["id"] for p in additional_pairs])):
+    group_rows = [r for r in ledger if r["pair"] in ids]
+    group_complete = len(group_rows) == 2 * len(ids) and all(r["correct"] is not None for r in group_rows)
+    groups[name] = {"pairIds": ids, "complete": group_complete,
+                   "native": totals([r for r in group_rows if r["arm"] == "native"]) if group_complete else None,
+                   "compact": totals([r for r in group_rows if r["arm"] == "compact"]) if group_complete else None}
 result = {"model": MODEL, "attempts": attempts, "complete": complete, "failure": failure,
+          "plannedInitialSlots": len(slots),
+          "notDispatchedSlots": [s["id"] for s in slots if not any(r["id"] == s["id"] and r["rounds"] for r in ledger)],
           "correctNative": sum(r["correct"] is True and r["arm"] == "native" for r in ledger),
           "correctCompact": sum(r["correct"] is True and r["arm"] == "compact" for r in ledger),
           "lookups": {arm: sum(r["askedForRows"] for r in ledger if r["arm"] == arm)
@@ -323,12 +384,13 @@ result = {"model": MODEL, "attempts": attempts, "complete": complete, "failure":
           "native": totals([r for r in ledger if r["arm"] == "native"]) if complete else None,
           "compact": totals([r for r in ledger if r["arm"] == "compact"]) if complete else None,
           "semanticAcceptance": complete and all(r["correct"] is True for r in ledger),
-          "scope": "research display over qualified recovery bytes; new operations syntax is not admitted by the product; exact-name lookup remains research-only",
+          "scope": "research selection policy using installed grammars and exact recovery; no native policy change; exact-name lookup remains research-only",
+          "pairGroups": groups, "additionalPlanSHA256": digest(additional_plan_bytes),
           "preparation": provenance, "execution": execution,
           "researchDisplayManifestSHA256": digest(display_bytes),
-          "localSnapshots": [{"key": k, "kind": r["kind"], "nativeHash": r["nativeHash"],
+          "localSnapshots": [{"key": k, "kind": r["kind"], "sourceKind": r["sourceKind"], "nativeHash": r["nativeHash"],
                               "viewHash": r["viewHash"], "sourceViewHash": r["sourceViewHash"],
-                              "recoveredHash": prep["records"][k]["recoveredHash"],
+                              "recoveredHash": r["recoveredHash"],
                               "nativeTokens": r["originalTokens"], "compactTokens": r["selectedTokens"],
                               "changed": r["changed"],
                               "reductionPercent": 100*(1-r["selectedTokens"]/r["originalTokens"])}
