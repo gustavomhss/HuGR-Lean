@@ -1,9 +1,10 @@
-name: Muse Ember — direct tables and immediate row lookup
+name: Muse Ember — explicit operation row positions
 on:
   push:
     branches: [research/structural-state-counts-20261211]
     paths:
       - scripts/structural-meta-state-counts.py
+      - scripts/structural-operations-display.mjs
       - .github/workflows/structural-state-counts.yml
 permissions:
   contents: read
@@ -47,17 +48,20 @@ jobs:
           PYCODE
           npm install --prefix "$RUNNER_TEMP/consumer" --offline --ignore-scripts --no-fund --no-audit --package-lock=false "$RUNNER_TEMP/pack/hugr-lean-0.8.0.tgz"
           python3 -m py_compile scripts/structural-meta-state-counts.py
-      - name: Ask Muse to answer complete tables directly
+      - name: Prepare research display with the same fields and locators
+        run: node scripts/structural-operations-display.mjs "$RUNNER_TEMP/prepared-views" "$RUNNER_TEMP/consumer/node_modules/hugr-lean/dist/cli/structural-tokenizer-assets/tokenizer.cjs" "$RUNNER_TEMP/research-display"
+      - name: Compare the display with the unchanged direct-table prompt
         env:
           LEAN_OPENROUTER_NATIVE_TEST_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
-        run: python3 scripts/structural-meta-state-counts.py "$RUNNER_TEMP/observations.zip" "$RUNNER_TEMP/prepared-views" "$RUNNER_TEMP/model-evidence"
+        run: python3 scripts/structural-meta-state-counts.py "$RUNNER_TEMP/observations.zip" "$RUNNER_TEMP/prepared-views" "$RUNNER_TEMP/research-display" "$RUNNER_TEMP/model-evidence"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: muse-direct-table-evidence
+          name: muse-operation-sections-evidence
           path: |
             ${{ runner.temp }}/pack/
             ${{ runner.temp }}/prepared-views/
+            ${{ runner.temp }}/research-display/
             ${{ runner.temp }}/model-evidence/
           if-no-files-found: warn
           retention-days: 90

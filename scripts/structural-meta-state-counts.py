@@ -1,4 +1,4 @@
-"""Direct answers from complete tables and immediate lookup for encoded rows."""
+"""Matched research display replay; the direct-table prompt stays unchanged."""
 import hashlib
 import json
 import os
@@ -28,7 +28,7 @@ def presentation(view):
         return "header"
     return "none"
 
-archive, prepared, out = map(Path, sys.argv[1:])
+archive, prepared, display, out = map(Path, sys.argv[1:])
 assert digest(archive.read_bytes()) == "6d3e12acb44d1ea79717833f95caafc7ef65c7eb648cfae610259d161a7828c1"
 prep_bytes = (prepared / "views.json").read_bytes()
 prep = json.loads(prep_bytes)
@@ -84,6 +84,29 @@ with zipfile.ZipFile(archive) as z:
 assert prep["summarySnapshots"] == sum(r["summaryIncluded"] for r in prep["records"].values())
 assert prep["localNativeTokens"] == sum(r["originalTokens"] for r in prep["records"].values())
 assert prep["localCompactTokens"] == sum(r["selectedTokens"] for r in prep["records"].values())
+display_bytes = (display / "views.json").read_bytes()
+shown = json.loads(display_bytes)
+assert shown["sourcePreparedManifestSHA256"] == digest(prep_bytes)
+assert shown["tokenizerSHA256"] == prep["tokenizerSHA256"]
+assert set(shown["records"]) == expected
+for k, r in shown["records"].items():
+    source = prep["records"][k]
+    view = (display / "cases" / k / "compact.stdout").read_bytes()
+    assert view == r["view"].encode() and digest(view) == r["viewHash"]
+    assert r["sourceViewHash"] == source["viewHash"]
+    assert r["nativeHash"] == source["nativeHash"] and r["kind"] == source["kind"]
+    assert r["originalTokens"] == source["originalTokens"]
+    assert type(r["selectedTokens"]) is int and 0 < r["selectedTokens"] * 10 <= r["originalTokens"] * 3
+    assert len(view) < len(cases[k]["native"].encode())
+    assert r["changed"] is (r["viewHash"] != r["sourceViewHash"])
+    if source["kind"] != "operations":
+        assert not r["changed"] and r["view"] == source["view"]
+    else:
+        assert r["view"].splitlines()[0] == source["view"].splitlines()[0]
+        assert r["view"].splitlines()[-1] == source["view"].splitlines()[-1]
+    cases[k]["compact"] = r["view"]
+assert shown["localNativeTokens"] == prep["localNativeTokens"]
+assert shown["localCompactTokens"] == sum(r["selectedTokens"] for r in shown["records"].values())
 pairs = {p["id"]: p for p in plan["pairs"]}
 assert len(pairs) == 8 and len(plan["slots"]) == 16
 provenance = {k: v for k, v in prep.items() if k != "records"}
@@ -92,13 +115,16 @@ execution = {"commit": os.environ.get("GITHUB_SHA"), "run": os.environ.get("GITH
              "runAttempt": os.environ.get("GITHUB_RUN_ATTEMPT")}
 out.mkdir(mode=0o700)
 (out / "prepared-views.json").write_bytes(prep_bytes)
+(out / "display-views.json").write_bytes(display_bytes)
 (out / "source.json").write_text(json.dumps({
     "archiveSHA256": digest(archive.read_bytes()), "planSHA256": digest(raw_plan),
     "preparation": provenance, "execution": execution,
+    "researchDisplay": {"manifestSHA256": digest(display_bytes), "scope": shown["scope"],
+                        "sourcePreparedManifestSHA256": shown["sourcePreparedManifestSHA256"]},
     "initialSlots": 16, "maxCalls": 32, "maxLookupsPerSlot": 1,
     "protocolVariant": "direct-table-or-immediate-row-lookup",
-    "observations": "unchanged frozen native; counted headers and contiguous state blocks from installed admission",
-    "displayVariant": "counted-headers-and-contiguous-state-blocks",
+    "observations": "unchanged frozen native; research operations sections; other four qualified views unchanged",
+    "displayVariant": "operations-explicit-row-sections",
     "selection": "exact model-provided names only; no oracle or question parsing",
     "retrieval": "prepared installed-function recovery bytes; exact-name selection is research-only, not product CLI filtering",
     "settings": "provider defaults; same lookup option for both arms",
@@ -297,14 +323,16 @@ result = {"model": MODEL, "attempts": attempts, "complete": complete, "failure":
           "native": totals([r for r in ledger if r["arm"] == "native"]) if complete else None,
           "compact": totals([r for r in ledger if r["arm"] == "compact"]) if complete else None,
           "semanticAcceptance": complete and all(r["correct"] is True for r in ledger),
-          "scope": "installed-function replay; research-only exact-name lookup over recovered bytes, not product CLI name filtering",
+          "scope": "research display over qualified recovery bytes; new operations syntax is not admitted by the product; exact-name lookup remains research-only",
           "preparation": provenance, "execution": execution,
+          "researchDisplayManifestSHA256": digest(display_bytes),
           "localSnapshots": [{"key": k, "kind": r["kind"], "nativeHash": r["nativeHash"],
-                              "viewHash": r["viewHash"], "recoveredHash": r["recoveredHash"],
+                              "viewHash": r["viewHash"], "sourceViewHash": r["sourceViewHash"],
+                              "recoveredHash": prep["records"][k]["recoveredHash"],
                               "nativeTokens": r["originalTokens"], "compactTokens": r["selectedTokens"],
-                              "summaryIncluded": r["summaryIncluded"], "statePresentation": r["statePresentation"],
+                              "changed": r["changed"],
                               "reductionPercent": 100*(1-r["selectedTokens"]/r["originalTokens"])}
-                             for k, r in prep["records"].items()]}
+                             for k, r in shown["records"].items()]}
 save("result.json", result)
 print(json.dumps(result), flush=True)
 raise SystemExit(0 if complete else 1)
