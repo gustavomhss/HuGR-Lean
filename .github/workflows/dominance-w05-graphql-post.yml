@@ -1,0 +1,69 @@
+name: dominance W05 GraphQL literal POST
+on:
+  workflow_dispatch:
+  push:
+    branches: [dominance/w05-graphql-introspection]
+    paths:
+      - scripts/dominance/w05-graphql-post-*.mjs
+      - tests/w05-graphql-post*.mjs
+      - .github/workflows/dominance-w05-graphql-post.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Freeze runtime, numeric coverage and historical evidence
+        run: |
+          git diff --exit-code 55d1a10178fa48bf8670a597ce1af756dc896aea HEAD -- . ':(exclude)scripts/dominance/w05-graphql-post-*.mjs' ':(exclude)tests/w05-graphql-post*.mjs' ':(exclude).github/workflows/dominance-w05-graphql-post.yml' ':(exclude)docs/plans/operation-dominance/W05-GRAPHQL-POST*.md' ':(exclude)scripts/dominance/w05-raw-scan-validation-*.mjs' ':(exclude)docs/plans/operation-dominance/W05-RAW-SCAN-VALIDATION*'
+          for f in scripts/dominance/w05-graphql-post-*.mjs; do node --check "$f"; done
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          npm run structure
+          node scripts/check-architecture.mjs
+          node scripts/check-documentation.mjs
+          node --import tsx --test tests/architecture-ledger.test.ts tests/documentation-current.test.ts
+      - name: Build immutable runtime and pinned token oracle
+        run: |
+          npm run build
+          git worktree add --detach "$RUNNER_TEMP/w05-post-control" 2a0d1b6648cd1f349827177f2febccacbfe6e104
+          git worktree add --detach "$RUNNER_TEMP/w05-post-package-base" ff7cb68c7c93f34333799517f0421d96b6913ece
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/w05-post-control/node_modules"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/w05-post-package-base/node_modules"
+          npm --prefix "$RUNNER_TEMP/w05-post-control" run build
+          npm --prefix "$RUNNER_TEMP/w05-post-package-base" run build
+          npm install --prefix "$RUNNER_TEMP/post-oracles" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          test -x /usr/bin/curl && test -x /usr/bin/ruby && command -v python3 && command -v openssl
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-numeric-18420f6eef7b05e0e2dcedb413d806ea015ff90e
+          run-id: 48889639767
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/numeric-evidence
+      - name: Preserve immutable numeric input evidence
+        run: |
+          mkdir -p "$RUNNER_TEMP/post-results/input-proof"
+          cp -a "$RUNNER_TEMP/numeric-evidence/semantic" "$RUNNER_TEMP/post-results/semantic"
+          cp "$RUNNER_TEMP/numeric-evidence/qualification.json" "$RUNNER_TEMP/post-results/input-proof/numeric-qualification.json"
+          cp "$RUNNER_TEMP/numeric-evidence/native/report.json" "$RUNNER_TEMP/post-results/input-proof/numeric-native.json"
+      - name: Qualify literal POST parser and canonicalization witness
+        run: node scripts/dominance/w05-graphql-post-controls.mjs "$RUNNER_TEMP/numeric-evidence" "$RUNNER_TEMP/post-results/controls"
+      - name: Verify installed literal POST, native boundaries and actual recall
+        run: node --import tsx scripts/dominance/w05-graphql-post-native.mjs "$RUNNER_TEMP/numeric-evidence" "$RUNNER_TEMP/w05-post-package-base" "$RUNNER_TEMP/w05-post-control" "$RUNNER_TEMP/post-oracles" "$RUNNER_TEMP/post-results/native"
+      - name: Independently recompute persisted bytes and complete-output gates
+        run: node scripts/dominance/w05-graphql-post-audit.mjs "$RUNNER_TEMP/post-results" "$RUNNER_TEMP/post-oracles"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-graphql-post-${{ github.sha }}
+          path: ${{ runner.temp }}/post-results/
+          if-no-files-found: warn

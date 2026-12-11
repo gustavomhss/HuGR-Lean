@@ -1,0 +1,5246 @@
+{
+  "schema": "hugr-lean/w05-raw-scan-validation-study/1",
+  "phase": "cpu",
+  "sourceCommit": "8b51aba16ac005dce4eb3fd180fc66b2abc7d3aa",
+  "disposition": "CPU_FEASIBILITY_OBSERVED",
+  "studySourceSha256": "aa3f7ebfd896f4b9eaeb91b1e08ae04158e3a2aa62240f0d5dc7a704731a4189",
+  "fastPathSourceSha256": "89db1c28f495cdbde9c4401f79df6d7cb875a75939b45a6bab1ea82bf68acc0b",
+  "originalRawSourceSha256": "fd91d1de941a69be23d563d4928a0a7b1e19c7375a3a6a87a1a2ee0573b8c7b4",
+  "originalValidationBodySha256": "ce2f9e1cca6e9cac9e4a74d3557459f6be1f36e131d39cddc559dda5ead5f0d6",
+  "compiledValidationBodySha256": "897154e4b66be74c47afb34f1a64361ae676b598cd316eacd4b7bc4f99b097ba",
+  "inputReportSha256": "607a312c409bf694de87ed2a32f8f393df032246198ddca49211393d6ac904e3",
+  "chunkBytes": 4096,
+  "controls": [
+    {
+      "label": "valid/empty",
+      "passed": true,
+      "sourceSha256": "6dcc11784396283724046628b22485a58ddb9370aaea9c1365d8a0c1ede6f4bc",
+      "serializedBytes": 112,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "valid/ASCII",
+      "passed": true,
+      "sourceSha256": "7626a96ac4a4010091f4339a0797569abbd80fe1566f6331c7a9a8d3cacfef06",
+      "serializedBytes": 117,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "valid/quotes/slashes/control",
+      "passed": true,
+      "sourceSha256": "946f6d6ebbedbc8ef4574d96f2e3eaec30c6c4b46c69c4cab84531be2c100cc8",
+      "serializedBytes": 139,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "valid/Unicode/BOM",
+      "passed": true,
+      "sourceSha256": "2bb094db41c2d780ccd477fb852cbf62463e98f744703c161314dd4e15f3b361",
+      "serializedBytes": 159,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "valid/lone high surrogate",
+      "passed": true,
+      "sourceSha256": "3616d953e83563ce22245476d7d743dcc1b246de9dc89384b73f2d47646d0cb6",
+      "serializedBytes": 118,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "valid/lone low surrogate",
+      "passed": true,
+      "sourceSha256": "6af51db89904f9599ee90ffab12e75281efd4b0df0dec2f046014c4359c68187",
+      "serializedBytes": 118,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "valid/surrogate pair",
+      "passed": true,
+      "sourceSha256": "69e1c68e6151936dd88540ca5933add080bfc194baf542d95afe904da35d449a",
+      "serializedBytes": 116,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "valid/many literal bytes",
+      "passed": true,
+      "sourceSha256": "c9680f691c375a2192b57b3a85b43f429714f0f88cc139e91c73a374429e4726",
+      "serializedBytes": 12417,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\\\\"\"/0",
+      "passed": true,
+      "sourceSha256": "e30f597ac8228c90586c2d24b4796926d6a6196689f77fec4816d2e2966a9ff8",
+      "serializedBytes": 4213,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\\\\"\"/1",
+      "passed": true,
+      "sourceSha256": "1db64e7036ed1add9d791c721d27f371794f7e2a0e07e1b064e75d175abcfee9",
+      "serializedBytes": 4212,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\\\\"\"/2",
+      "passed": true,
+      "sourceSha256": "e8cb93c5de97a3b6e779f86ca7aaa19a38d1bf7b7e70fd67c48bf45f1cdec612",
+      "serializedBytes": 4211,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\\\\\\"/0",
+      "passed": true,
+      "sourceSha256": "721bf1136dbb37c70e0320579d63dd6fb9dda712e971868bb1085514d1cf80e4",
+      "serializedBytes": 4213,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\\\\\\"/1",
+      "passed": true,
+      "sourceSha256": "5f9c82c3f56b8da11a0119913fc89312d164c1f9ca5bf5198426378ff3e1ed91",
+      "serializedBytes": 4212,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\\\\\\"/2",
+      "passed": true,
+      "sourceSha256": "850e2c8ce3a349feb2850e71f4bd5a29453d21c9befd80fd43986c63ed4e835e",
+      "serializedBytes": 4211,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\/\"/0",
+      "passed": true,
+      "sourceSha256": "c942173ea63e885842f4a5c4d8868064b39ef2aee31df390edf0f42769371491",
+      "serializedBytes": 4213,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\/\"/1",
+      "passed": true,
+      "sourceSha256": "d2c4215a2395b935a152562cc2caa0bdce0becd17bff41364ce07e2b00f4cd80",
+      "serializedBytes": 4212,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\/\"/2",
+      "passed": true,
+      "sourceSha256": "26f3f43db9e703938c557139b95d01fcafe5b8aa27e0dfd41daee5e04971fbc5",
+      "serializedBytes": 4211,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\b\"/0",
+      "passed": true,
+      "sourceSha256": "9bc96e51d0e57f7c9ab7593f3c5a152eb1d1b9696d1c63f4e925a8ea10d11a3e",
+      "serializedBytes": 4213,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\b\"/1",
+      "passed": true,
+      "sourceSha256": "accf42e0cd3618a2f02ca3dc2e059eb76255b74e56a024142f75b74732ae2d96",
+      "serializedBytes": 4212,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\b\"/2",
+      "passed": true,
+      "sourceSha256": "6e8cb30d00522226a987b853e7f4ac59639c0ad727a0aca853e3957980997c0f",
+      "serializedBytes": 4211,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\f\"/0",
+      "passed": true,
+      "sourceSha256": "59fff634b93b0bec799811292a424954eeace7835d649c3c0e9b6953dd71161c",
+      "serializedBytes": 4213,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\f\"/1",
+      "passed": true,
+      "sourceSha256": "172b154e49ad5945fdf1cd869149e334cb8f6c394cbdd684fc748f4c5907367f",
+      "serializedBytes": 4212,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\f\"/2",
+      "passed": true,
+      "sourceSha256": "53560b179068173e0690ae9d2b2db52d0fd9a73dd73fb72d29e906f6cd986821",
+      "serializedBytes": 4211,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\n\"/0",
+      "passed": true,
+      "sourceSha256": "38b8b164881a7fbe62c21e6b8a1283356c79310db49d02bfabb3be31dafc8c2b",
+      "serializedBytes": 4213,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\n\"/1",
+      "passed": true,
+      "sourceSha256": "2f567addf74a199800a0e732679f55c97f32b1abe253f25cdf09624b5bcf0ccb",
+      "serializedBytes": 4212,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\n\"/2",
+      "passed": true,
+      "sourceSha256": "946ffe17693e3b9982788fb909784e0cdf195f2196a33e0968b55da87d96b817",
+      "serializedBytes": 4211,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\r\"/0",
+      "passed": true,
+      "sourceSha256": "bcbfcff73ce7e173399909b57b8693bf24ca815818eed0a1ee87296336d5f9ba",
+      "serializedBytes": 4213,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\r\"/1",
+      "passed": true,
+      "sourceSha256": "4df2266f476b65861eee25852d72cb3450c89344d5d1a52ab534b04e81547ffa",
+      "serializedBytes": 4212,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\r\"/2",
+      "passed": true,
+      "sourceSha256": "0ce8e0cf30649b013309b502719480492a3027ca4250410f743350c3ebcbd366",
+      "serializedBytes": 4211,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\t\"/0",
+      "passed": true,
+      "sourceSha256": "989b370719180c0b7f6d61169d8b6621b0685c944cf86e1436cf00784071deae",
+      "serializedBytes": 4213,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\t\"/1",
+      "passed": true,
+      "sourceSha256": "e7a5b1da322b5d7c7836aa2ee0195187774b04bf20260aade70fa4a422b72d98",
+      "serializedBytes": 4212,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\t\"/2",
+      "passed": true,
+      "sourceSha256": "68c13c1591f5503580c080898a1ac75ba9b47ff3431be836aa82b30bc3d40ed3",
+      "serializedBytes": 4211,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\u0041\"/0",
+      "passed": true,
+      "sourceSha256": "49ff5c146f58cadcce2bb1c00181a85357557a76cd379624289758703297d0da",
+      "serializedBytes": 4217,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\u0041\"/1",
+      "passed": true,
+      "sourceSha256": "3711c25bbcaaef95cfb0c8076a4c297e064ef3897128ec43ce1c08d315ae9f56",
+      "serializedBytes": 4216,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\u0041\"/2",
+      "passed": true,
+      "sourceSha256": "3746fa80d74715ce85e7e45901a033ddb71383426b6f72127407ac93df58e66b",
+      "serializedBytes": 4215,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\u0041\"/3",
+      "passed": true,
+      "sourceSha256": "fc9ca297e4d87ed0c944ed094c1b1f06d2192c9ad118239c13e0fa584f2695cc",
+      "serializedBytes": 4214,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\u0041\"/4",
+      "passed": true,
+      "sourceSha256": "1ee3701751b7555aaf907c2c4beb7ca40dd9a8f74e1bf8c1b5a40386eedc772b",
+      "serializedBytes": 4213,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\u0041\"/5",
+      "passed": true,
+      "sourceSha256": "a072e60b44b13ca8bdc36e6a6515a6a4d14f7fb73579ff543245d97a6f33fc29",
+      "serializedBytes": 4212,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\u0041\"/6",
+      "passed": true,
+      "sourceSha256": "271f7d0fc7aefcd8a31c38875e01be5e9be155671d0a1c640604ff225d5032d3",
+      "serializedBytes": 4211,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\uD800\"/0",
+      "passed": true,
+      "sourceSha256": "f41e49f9ca5f0a171b509daef1964cf1d5940e5b79a63cc2de025ffead67bd87",
+      "serializedBytes": 4217,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\uD800\"/1",
+      "passed": true,
+      "sourceSha256": "dbcb4eefaf02924eddab89fafbf3d8de721c7c340afe664c8a7890ae6bf14941",
+      "serializedBytes": 4216,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\uD800\"/2",
+      "passed": true,
+      "sourceSha256": "8242f9c553080c13d1c435a9807899360cd1629f1449db9c0978c0abf28b99c0",
+      "serializedBytes": 4215,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\uD800\"/3",
+      "passed": true,
+      "sourceSha256": "df122afe4b07e715d458eb5e775cecd412ffd7f80d0e924bf9c566c2b4ff88e6",
+      "serializedBytes": 4214,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\uD800\"/4",
+      "passed": true,
+      "sourceSha256": "8134bea67436e8aee4bac0fad387da0130bd3f55bf293c17e5533c9315354662",
+      "serializedBytes": 4213,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\uD800\"/5",
+      "passed": true,
+      "sourceSha256": "355a2045f2514a8d120ab593a4ebb76bbfb7c71d44d8edee4570dcf6ae1565d1",
+      "serializedBytes": 4212,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\uD800\"/6",
+      "passed": true,
+      "sourceSha256": "8ce689ba529cee9e3dced4561d33fcd903666ca0e4945bff6fb85629bdb47c6d",
+      "serializedBytes": 4211,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\udfff\"/0",
+      "passed": true,
+      "sourceSha256": "8865016c0856bd28fac526ba4c6e55656c53323c16ea505e311c2a9daea6d971",
+      "serializedBytes": 4217,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\udfff\"/1",
+      "passed": true,
+      "sourceSha256": "20f920768665ecd3f1893e89c80068974cc92dbf4ad8a56442df4f9119e6e882",
+      "serializedBytes": 4216,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\udfff\"/2",
+      "passed": true,
+      "sourceSha256": "0baf58b8827ce4095ad5539e7a91ff79b8b447a3a8c329085710d141b99b7e7f",
+      "serializedBytes": 4215,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\udfff\"/3",
+      "passed": true,
+      "sourceSha256": "f61e737dffa57a444446069d7077cb00cfacbe3d229e4f2b3de37280fe58a05b",
+      "serializedBytes": 4214,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\udfff\"/4",
+      "passed": true,
+      "sourceSha256": "1bf6058e91278caf58d10c1bc41994dfe5ed1150987b1388b3e062429db5c34c",
+      "serializedBytes": 4213,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\udfff\"/5",
+      "passed": true,
+      "sourceSha256": "b837e16bab26ba7636fb56b8fcea246910828c1329f95dc21e7f513e14717db4",
+      "serializedBytes": 4212,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "escape boundary/\"\\\\udfff\"/6",
+      "passed": true,
+      "sourceSha256": "45d2052d701d9f1a845fc632da3a284548b5f32dfa0cb83c8d4f08c4490eb74c",
+      "serializedBytes": 4211,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "UTF8 boundary/é/1",
+      "passed": true,
+      "sourceSha256": "7cc345631ccc897e325d2e44317b3285b56c5304fa880910b417afaaf3095d6d",
+      "serializedBytes": 4212,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "UTF8 boundary/東/1",
+      "passed": true,
+      "sourceSha256": "904f8d5ab6d4506d07f4fabf72a874c181270b236988defe32d4077191428d8f",
+      "serializedBytes": 4213,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "UTF8 boundary/東/2",
+      "passed": true,
+      "sourceSha256": "ca65a928c463f0e06f577da26fc7eefcc85b3aa0eaf47d495b5c0308e23c7c06",
+      "serializedBytes": 4212,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "UTF8 boundary/😀/1",
+      "passed": true,
+      "sourceSha256": "2be214e2a2b36d506467f4e9a1af5d878a5111e162a2bfa7c5b810c99ae153df",
+      "serializedBytes": 4214,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "UTF8 boundary/😀/2",
+      "passed": true,
+      "sourceSha256": "613bdf57f6b525e39d2385d9199b8f83ad93d0f0fbc3506b889e6105164e9152",
+      "serializedBytes": 4213,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "UTF8 boundary/😀/3",
+      "passed": true,
+      "sourceSha256": "ca10b727f66e0ff984bd91b92f4eb1f7d883ab458b4153f31a97b2342a49a2d5",
+      "serializedBytes": 4212,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "UTF8 boundary/ /1",
+      "passed": true,
+      "sourceSha256": "34308a42e2874cf7170ab77c9ac2528ba7fdb3086f9062ffaa023e58baa57325",
+      "serializedBytes": 4213,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "UTF8 boundary/ /2",
+      "passed": true,
+      "sourceSha256": "4d8ae20b53ccf46c845fb5a85cbfd4787dc60fe6708e734bebc5df93ce2035e7",
+      "serializedBytes": 4212,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "UTF8 boundary/ /1",
+      "passed": true,
+      "sourceSha256": "77daab90d0e260bb267c2a2c22d0b96236589141fd56403e7f2422df65cfd756",
+      "serializedBytes": 4213,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "UTF8 boundary/ /2",
+      "passed": true,
+      "sourceSha256": "b54111bd10b62676785043e2246bd0d79470a2b0d06a91a6dbfa6440a1091adf",
+      "serializedBytes": 4212,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "trailing backslashes/1",
+      "passed": true,
+      "sourceSha256": "4a62f4ca9faae6be263c30f6068c6d752b799370535b08502956f255432868bc",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Unterminated string in JSON at position 113 (line 1 column 114)"
+    },
+    {
+      "label": "backslashes before unicode escape/1",
+      "passed": true,
+      "sourceSha256": "bcbbdf5fa44240ec05cb6afc39a95d3a30fc6ccd2cedbffcd8639869d763dc16",
+      "serializedBytes": 118,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "backslashes before quote/1",
+      "passed": true,
+      "sourceSha256": "13c0a5d9c73214fd5e42c3e3f22431f8a1690400ca2c03044f2c099a485d6109",
+      "serializedBytes": 114,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "trailing backslashes/2",
+      "passed": true,
+      "sourceSha256": "6d7fc143612b61b6d39240220699defbf9456b1e3f03e9269ad6b2da10cbe97d",
+      "serializedBytes": 114,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "backslashes before unicode escape/2",
+      "passed": true,
+      "sourceSha256": "d9082ada3bb36a6292962c21f52ead5dafdfb2f9970e27c0550393386fb464fd",
+      "serializedBytes": 119,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "backslashes before quote/2",
+      "passed": true,
+      "sourceSha256": "13b070382c7c3201ae5961f6bb3eeaba3ddea474dde0e235bc93fc21a1ead25d",
+      "serializedBytes": 115,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Expected ',' or '}' after property value in JSON at position 113 (line 1 column 114)"
+    },
+    {
+      "label": "trailing backslashes/3",
+      "passed": true,
+      "sourceSha256": "c3633690c2b534bdfa5691df881d3e8ce52f34bf405ddfbe346c7648490258ec",
+      "serializedBytes": 115,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Unterminated string in JSON at position 115 (line 1 column 116)"
+    },
+    {
+      "label": "backslashes before unicode escape/3",
+      "passed": true,
+      "sourceSha256": "0346e6a639142e1e995fa7532e32c60e4f8d9aa67903ce3654b78dadf9759593",
+      "serializedBytes": 120,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "backslashes before quote/3",
+      "passed": true,
+      "sourceSha256": "f7b4594943546aee74cad0b3c722ffa6748bb2f1df6dd824487c40201a734270",
+      "serializedBytes": 116,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "trailing backslashes/4",
+      "passed": true,
+      "sourceSha256": "4a08cfa65494045c30f8d67c80dc7d203a34d76a610842f8d9d58ae07b09e992",
+      "serializedBytes": 116,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "backslashes before unicode escape/4",
+      "passed": true,
+      "sourceSha256": "85578e4457f611dd7912ebdfafd265891bbd2771294ca878b18e5c320392d256",
+      "serializedBytes": 121,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "backslashes before quote/4",
+      "passed": true,
+      "sourceSha256": "ce2cf6a9c993e61ce7297ecfc4684061c3bab3472f0aaee74c9646df6fd0fd03",
+      "serializedBytes": 117,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Expected ',' or '}' after property value in JSON at position 115 (line 1 column 116)"
+    },
+    {
+      "label": "trailing backslashes/5",
+      "passed": true,
+      "sourceSha256": "807aaf5f0000cfbdd38a7c4ebee37ceb0881f3a061af90d1dd0265cf4231e70b",
+      "serializedBytes": 117,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Unterminated string in JSON at position 117 (line 1 column 118)"
+    },
+    {
+      "label": "backslashes before unicode escape/5",
+      "passed": true,
+      "sourceSha256": "2c92f504df0b56fdca400e9123f3cda69f6ca1365b3a5b2793d055d73358b60b",
+      "serializedBytes": 122,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "backslashes before quote/5",
+      "passed": true,
+      "sourceSha256": "bad6fe8623aa81fa4f25211f6379a943dd46b6d3101874e800bd8f411113c19b",
+      "serializedBytes": 118,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "trailing backslashes/6",
+      "passed": true,
+      "sourceSha256": "6c3fd084a607ac44046476035aa7a54e450eee5e22361a1193460e7f30c3ceb8",
+      "serializedBytes": 118,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "backslashes before unicode escape/6",
+      "passed": true,
+      "sourceSha256": "14d12ac6f38b11ff1525aa933d12185a5ae6706dd042364d3160198c02d29cbc",
+      "serializedBytes": 123,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "backslashes before quote/6",
+      "passed": true,
+      "sourceSha256": "742c4d13e1ace72453b3513628eb3e44dfb9439390a2ab4cced27cdf548a822c",
+      "serializedBytes": 119,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Expected ',' or '}' after property value in JSON at position 117 (line 1 column 118)"
+    },
+    {
+      "label": "trailing backslashes/7",
+      "passed": true,
+      "sourceSha256": "4dfe307fef8dc5340ed253ac1ecb4dc623d0ad83df71d6ab5412733e768a94b8",
+      "serializedBytes": 119,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Unterminated string in JSON at position 119 (line 1 column 120)"
+    },
+    {
+      "label": "backslashes before unicode escape/7",
+      "passed": true,
+      "sourceSha256": "4bf27f94c1d2423d906da260c54de386d8c6527612c83569a1db0406aaae8696",
+      "serializedBytes": 124,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "backslashes before quote/7",
+      "passed": true,
+      "sourceSha256": "461c2c22fa1aa00aef1940548215441340f19ff3f35bcb714ccffabdf9615637",
+      "serializedBytes": 120,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "trailing backslashes/8",
+      "passed": true,
+      "sourceSha256": "4c26ec74de651e80721897f2fd7dfd891fd4fb6729ef419da15c4b4ab9b6af75",
+      "serializedBytes": 120,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "backslashes before unicode escape/8",
+      "passed": true,
+      "sourceSha256": "74e11ee08a79c61a951b0bbafdb47369925b56ae48f208cf2ee69c64e3727dfe",
+      "serializedBytes": 125,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "backslashes before quote/8",
+      "passed": true,
+      "sourceSha256": "468df407ece170ef84dd157ca172849ad9374f631dbef958be739366ee4f8f07",
+      "serializedBytes": 121,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Expected ',' or '}' after property value in JSON at position 119 (line 1 column 120)"
+    },
+    {
+      "label": "trailing backslashes/9",
+      "passed": true,
+      "sourceSha256": "0f5a7199a59f16713d933a89d7acd76450c01a43457f78008157377cedf74533",
+      "serializedBytes": 121,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Unterminated string in JSON at position 121 (line 1 column 122)"
+    },
+    {
+      "label": "backslashes before unicode escape/9",
+      "passed": true,
+      "sourceSha256": "0f38deeb0ee497ae8fcda07c403b41fd5549dc6c313d5961f03d3a072374cede",
+      "serializedBytes": 126,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "backslashes before quote/9",
+      "passed": true,
+      "sourceSha256": "6d0220e8d237502d79131e28441318dcb44af843ef5093a87dc82c29d29bc3f0",
+      "serializedBytes": 122,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/0",
+      "passed": true,
+      "sourceSha256": "477b2e7656beefa05bd06030ba10b1f872853ddb89a8bc4dcf8c502fe50b88c5",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/1",
+      "passed": true,
+      "sourceSha256": "b5765aff0445b5c3cff3960d93dbc5c7abdd448216c351d9f096f9fa0ff954d7",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/2",
+      "passed": true,
+      "sourceSha256": "89dea2e88fc8043fd0aa4685970a059c837b6615fd9f428a1942a7c474ff7be0",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/3",
+      "passed": true,
+      "sourceSha256": "3e387cdc0c425d376582d7e6c6a07e61645c4e45d7d9945e964fbfe8ea7ab63d",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/4",
+      "passed": true,
+      "sourceSha256": "054e6b1f6ebaa4da253204d14492aa442073f688ca5a0e9d494bc9762d7a5375",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/5",
+      "passed": true,
+      "sourceSha256": "c544f6fbf3beaa1509d5fec841fdcc262a85f2d1c02a78ae07ca13c57cdd301b",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/6",
+      "passed": true,
+      "sourceSha256": "75c5d84a52a90ea89e80900e95936c00346900b911f199616348081a409c55c0",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/7",
+      "passed": true,
+      "sourceSha256": "f9541ef388a154c16e315f730b8687e43845ef7753982e268d27d1578d3b37ce",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/8",
+      "passed": true,
+      "sourceSha256": "7988c982d0de951641d169714b0160baf289c7351fe3dde875f89e8b484aa9f2",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/9",
+      "passed": true,
+      "sourceSha256": "d9776ade570b042859e7f6f03ab281bc1ed10fa8db7d7ea76458d4d9096ac5b5",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/10",
+      "passed": true,
+      "sourceSha256": "23ddcc08e40d1b8fd61c246d0969e1dec616673e584f192742359dbb51b29f23",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/11",
+      "passed": true,
+      "sourceSha256": "ca8fd3ffb2020ee2d31a9a401ddcbd90d5ec1d1d5e5023ba9e941ff0f25d0f67",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/12",
+      "passed": true,
+      "sourceSha256": "d1f3cad1de5ae9ed184218fab14492da8bbbd495fa52635d9ffc93b6d77e6d5f",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/13",
+      "passed": true,
+      "sourceSha256": "84a20265ded2533ef1894548b454c8f741e4e28555df0cb0331c9f25c926dc98",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/14",
+      "passed": true,
+      "sourceSha256": "8a0a1058228106fc4d2a9cc6efd37ead687a662602693ac241730a5b2a8d9201",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/15",
+      "passed": true,
+      "sourceSha256": "06657de682b22705177311d91329460180bc3cf31565dd3b172b17258385e1f3",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/16",
+      "passed": true,
+      "sourceSha256": "4087eb5e6857587ecfefa602e8e0003f7af1e6c8b47e7c13b3b5c063e908d90e",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/17",
+      "passed": true,
+      "sourceSha256": "dae6454323a22871cf359e0a374fe3b706f3e514d2b369ba950a8ce6218636f3",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/18",
+      "passed": true,
+      "sourceSha256": "cfc53228aa5ce642f520a37a7810218e1746a37ac10ae5291929682aae887b18",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/19",
+      "passed": true,
+      "sourceSha256": "8f0deade8f99d7fcb35d0920e74af46aa6b6f193bb33dd0b4a2288f7138779ae",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/20",
+      "passed": true,
+      "sourceSha256": "aaa8ead5dc3d6ed69f502595271e61cd24501646d4ec8bde167c7c2f785ed99d",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/21",
+      "passed": true,
+      "sourceSha256": "5717d7e9f481c3a552b6280897797decf25ede03c5d69a98fb482a93985d4c2a",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/22",
+      "passed": true,
+      "sourceSha256": "bb197cb7c949e8d38b97f843a76aa161eacf4f9daa5b6edb6adb918d39d59f6c",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/23",
+      "passed": true,
+      "sourceSha256": "6deb8d64f2037418c5a608bf572677a22117771cec39fa07cd8eddf9d33b49ff",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/24",
+      "passed": true,
+      "sourceSha256": "203fce2e954367d959c51528e8ee3f598d4ad096dbe71789ddba655fc4cdfe6c",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/25",
+      "passed": true,
+      "sourceSha256": "7da271135b1aded7b44134fce150cab93b7bbca2b113d6ae052be2f07532438d",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/26",
+      "passed": true,
+      "sourceSha256": "9677ffc2c788cddf1a7e4a0b6bae7a849f1290951225c32d1da0804c0dd98477",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/27",
+      "passed": true,
+      "sourceSha256": "8d9f484aa923c858cbbc60d1bc77d444a829cd468e9c4a6ce4bd8565819e4623",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/28",
+      "passed": true,
+      "sourceSha256": "e8fe0ce9efa2cbf66a4b8501ee782f879e23fefa8aa6f114a68da41660cb4e83",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/29",
+      "passed": true,
+      "sourceSha256": "56e806abd94107144089bc2dee87550daec2d4e47885ca0a959f5879eca41c82",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/30",
+      "passed": true,
+      "sourceSha256": "d08488273e967a62d17a27103a30247e5a6a5a569ec82cd82cb40ac5eb789a5b",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/31",
+      "passed": true,
+      "sourceSha256": "c37e5d737c2e7bb11084fa9a4b5026209c46f72f9a2ae69be84c8da57a8f0d23",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "single payload byte/32",
+      "passed": true,
+      "sourceSha256": "231f6955913f80b553610d0e7f323ef2f23bb1a567752f7d02cdff45ef902169",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/33",
+      "passed": true,
+      "sourceSha256": "3c08ad40110c9d034d272d5dca1db8180237d1477839bab4ff60f962222f0d63",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/34",
+      "passed": true,
+      "sourceSha256": "f500f11f3731a540b29549555a3a84a54fe415517a40696c94b82b74a6b5e240",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Expected ',' or '}' after property value in JSON at position 111 (line 1 column 112)"
+    },
+    {
+      "label": "single payload byte/35",
+      "passed": true,
+      "sourceSha256": "e3ba56954c98cf5d29c428711c3cf043d8893ef4bf822bebfb2ad888d8b94de4",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/36",
+      "passed": true,
+      "sourceSha256": "d37c78e364c69f5a60b9cceaa3607729d40269ebc073e0a82278a01fc2c5e903",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/37",
+      "passed": true,
+      "sourceSha256": "f730ab8d3f88fdfd018c024f559353df81f2105f236cf30ead923ad307306aee",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/38",
+      "passed": true,
+      "sourceSha256": "e83b8801ceb5e8857a969805c4c474226a3e3d84e1c77678ccfb858ce0b957b3",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/39",
+      "passed": true,
+      "sourceSha256": "435bdcffd61cd029897cdc42bc2dce7f6d3611517602f0c8ee7a7a588d73ff8d",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/40",
+      "passed": true,
+      "sourceSha256": "348a1e27fb1cb70eb789612fba43b8b255a424a238f3a2746985dbdfbab4c33f",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/41",
+      "passed": true,
+      "sourceSha256": "fce123c62ad31c16d4d87f8b59e160573cb010600c2399c68f1436452314e6c3",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/42",
+      "passed": true,
+      "sourceSha256": "a80b290483b38b5a7f9050229a4c6a5d041650e834595818ea00a3affe5054a8",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/43",
+      "passed": true,
+      "sourceSha256": "33cbfc57d09dca637d12d891ddf171f03b93a5954029a27f30790778630cc86a",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/44",
+      "passed": true,
+      "sourceSha256": "487dbe7a6a2c6e70ca21896566596be6c7a8fa8bd130f295820afdf04272516b",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/45",
+      "passed": true,
+      "sourceSha256": "cc4275db97ba9d9df97f9412082594fa6a282184dca0c678155e70d50b2fd885",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/46",
+      "passed": true,
+      "sourceSha256": "50bece857fd730d10edcbea2561d762d22142a8003f7fa654b3754ab1c680e81",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/47",
+      "passed": true,
+      "sourceSha256": "88de0c45d6a5bc8607223e61802c7b3c07ddaab3212af089fabaae633abf8651",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/48",
+      "passed": true,
+      "sourceSha256": "5d45c609c7bff29e96869acc551e8d536e0526b41c97755e8569b08593252588",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/49",
+      "passed": true,
+      "sourceSha256": "c6750c3b9cba72e900850458716a6897c2a67178191c8763ebc7e818de1ac9d7",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/50",
+      "passed": true,
+      "sourceSha256": "db949e8ad9442054d0cfef93a3fc33ffc55f4527558e4b05176653b881721ab2",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/51",
+      "passed": true,
+      "sourceSha256": "1445d97ab2e713ac8654fed27637c301e4d2be7bfa64814766726ac1ff235a0b",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/52",
+      "passed": true,
+      "sourceSha256": "a6210be26d4abbd9a717edccdb55fa0a85745a7c5253978aa36b5bbb6d0afd00",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/53",
+      "passed": true,
+      "sourceSha256": "6d692b6d579a0547ca428513f6ff68addfa9d79a5ff0acd89b12627ce33b8d61",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/54",
+      "passed": true,
+      "sourceSha256": "ac4780ce4fc5b5524689e06cf3ee80d12fdcce9d442c9025b3f5076f07f75cc3",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/55",
+      "passed": true,
+      "sourceSha256": "dc727776d04f945e090c848029a1d114963a04640d0ff69577a26ae8f2f7eaed",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/56",
+      "passed": true,
+      "sourceSha256": "c69ad2bccc911bb033eb98f1f3b79d981318cda075cf2a0941d15408d6fa90cb",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/57",
+      "passed": true,
+      "sourceSha256": "e311e2f0656ea8e12de78056c1c2acab6bce8ea5c62f748d103bf441dcd3cee2",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/58",
+      "passed": true,
+      "sourceSha256": "f13ed242354d7f0d1c7f439a603d54c8e33bb4f9bd4e2f9237e966fbb2da8cb8",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/59",
+      "passed": true,
+      "sourceSha256": "b4340fc35ffc59ac50e6dabe0f593cf5e24416d3a0ba51e8c0b3b263c7442a28",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/60",
+      "passed": true,
+      "sourceSha256": "8ba9592f238b0d9308945e32a6733c49aeb0c2d9e6907ec56353460df450e1bf",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/61",
+      "passed": true,
+      "sourceSha256": "578eb6bf120832db9e7d5cf71decae1b3ca453684b11f587453a7ac234cd0767",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/62",
+      "passed": true,
+      "sourceSha256": "241fab955e0024da630217ae9d67bc3eeaf56161f301e7b17d720e0077dbf1ae",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/63",
+      "passed": true,
+      "sourceSha256": "2c7f227c494c90831ff8e775db6713212bbe8cf8ec93a8206cec536a471a9f84",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/64",
+      "passed": true,
+      "sourceSha256": "02ee9db9945451126e7b49eff9dd17fc9c5ccfb9381cec503b15da41eabec6b1",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/65",
+      "passed": true,
+      "sourceSha256": "91c2bb69f1b88fdb1c416d0ad446d2deee6633eb4c489e926fa3671495d0fa48",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/66",
+      "passed": true,
+      "sourceSha256": "b4061c857ffa5a545af1f5a71d5a156d5c58612237f1ef684e11e9829eb136bc",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/67",
+      "passed": true,
+      "sourceSha256": "e84d3df3d12f0956a54b3237946a33c70b9a781a33bf00ce47ca451e34460a23",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/68",
+      "passed": true,
+      "sourceSha256": "22eb9977e82357e8bbef48e28ab31ae7434d9b2c1c8e298f75e3dab9c8cfbf51",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/69",
+      "passed": true,
+      "sourceSha256": "4c6e3b9378cc499577135592d0b84dfa2ed0b2fb35f19ad725264495fd1d0195",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/70",
+      "passed": true,
+      "sourceSha256": "9732575dbfed98221a80306ac8903522346d3090b1300eaf0a4ce2d06c37ec0a",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/71",
+      "passed": true,
+      "sourceSha256": "66312b955aa5e8a54551d7abe74e6dabf87046150ae733c5c86461524719a54b",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/72",
+      "passed": true,
+      "sourceSha256": "57d8a4ac04447d16ed6f33495428bf139ecf2bc1b901c723558523921c4e0249",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/73",
+      "passed": true,
+      "sourceSha256": "c6869549abdec5c06f7d92fbebafb1d9614d27ceaa825ae7817684b02c31de3b",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/74",
+      "passed": true,
+      "sourceSha256": "846a5de35652adfa279fd561990288731700936e98c2f7ca49eb714f61691465",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/75",
+      "passed": true,
+      "sourceSha256": "11aad0006d6a2441c475938bfe982a33b272ecdebc29f81b5724bacdaff605fd",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/76",
+      "passed": true,
+      "sourceSha256": "3b0d6f0f3cbff6785175227d3a47937ace7e6d2c33f07ccab5f39be301949446",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/77",
+      "passed": true,
+      "sourceSha256": "fd4943158d2036bad41be94b44194a85788c7368c21dfb0357815b5abd193169",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/78",
+      "passed": true,
+      "sourceSha256": "838511ac9ffcc64e9f50bd2a9d18c1df7ccec4f81cd44cb264fc080a9fac2e89",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/79",
+      "passed": true,
+      "sourceSha256": "0accbe2bae4bd261dd13e87293d967a4d75f8e976b70ba3c59d822c333d0154e",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/80",
+      "passed": true,
+      "sourceSha256": "33b69a6b4ff0e00dbf4b2c4b8dd5ce565656fb91e1703e3d91ae89133d101fdd",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/81",
+      "passed": true,
+      "sourceSha256": "64762fe42c1062ba36ebcaf795ec291a85a42b9052ddf7d1fb452f75b41a3a46",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/82",
+      "passed": true,
+      "sourceSha256": "2c565e6022c2a01ff8df6504fcb2aa9d1072a7e35dc23a077862cbab1b9408c1",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/83",
+      "passed": true,
+      "sourceSha256": "4303afccf6e38d94d4b243e2d714a0a8eca02fb965223afa2c392017c3970492",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/84",
+      "passed": true,
+      "sourceSha256": "baecdebb7e09815691b7115109a06cd0ee3ad863dd909eb2f649456ae608f430",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/85",
+      "passed": true,
+      "sourceSha256": "1c7d877025d950e82ebb684d57a1fd41ce3ccf30d08ccc4577c18a3a5f3f892e",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/86",
+      "passed": true,
+      "sourceSha256": "03b840fae5e2bc674b0fbacb814f5852e523537d000b8b75869a22128642ebbd",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/87",
+      "passed": true,
+      "sourceSha256": "1a1da0f37fd8dba178ac122b939d63a6608f3c946310288303f7b553a7625d02",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/88",
+      "passed": true,
+      "sourceSha256": "fc01e6f76c935f5c924423becd534521e71b116036c75cf2859c1048d7f19a07",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/89",
+      "passed": true,
+      "sourceSha256": "be51b39e1bb3851f70428346c734130e040533173630fc9c393f817b7863187f",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/90",
+      "passed": true,
+      "sourceSha256": "bdd5213b51dde2a6553f361d679f7a9e952f29ed0817f3d046c49bbb31ebedf0",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/91",
+      "passed": true,
+      "sourceSha256": "3c93a6b9fe09449ef01ff07a76bde22aa28f5b7734ec87a6da0e78102c3b776f",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/92",
+      "passed": true,
+      "sourceSha256": "4a62f4ca9faae6be263c30f6068c6d752b799370535b08502956f255432868bc",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Unterminated string in JSON at position 113 (line 1 column 114)"
+    },
+    {
+      "label": "single payload byte/93",
+      "passed": true,
+      "sourceSha256": "f27c9529892dd6c533627004497c122ef98a4c2830adf20628840b06cd9017df",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/94",
+      "passed": true,
+      "sourceSha256": "782f7b534f25462961ba1f07e6a6dffe3884eaf4dba274f8744af9f4c8156804",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/95",
+      "passed": true,
+      "sourceSha256": "18bc3250be2f2721f0a2e547d31f8d85302f9d8a70a49e7470227265e9d322c5",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/96",
+      "passed": true,
+      "sourceSha256": "871bb20e6f6ef12a41ffddcfd05e099e5fc02d3a4978fa4bd6f6f8881a64d8bf",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/97",
+      "passed": true,
+      "sourceSha256": "a276167e80b2fabfdbc4439ec61b92068983129ac99a0af916bad7b9b5114037",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/98",
+      "passed": true,
+      "sourceSha256": "e898a2cfb74dd289bbeda3cec944591356f58b6eb5fac37bfa06187d284eaaab",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/99",
+      "passed": true,
+      "sourceSha256": "80d07b2d3e12dbae66b9520fcbcf6a2f485ea8dc8dc738ce4ecec6bfd4ecb84d",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/100",
+      "passed": true,
+      "sourceSha256": "72355ab4126d3e23439439930d43f64d75dec55d26f6ba9aed00d77cfe54be1b",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/101",
+      "passed": true,
+      "sourceSha256": "e22ce8bb410ce9483f0d45cd4d8c3bc0cd330d035275a893deb1afe39975d42f",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/102",
+      "passed": true,
+      "sourceSha256": "bc48bf8095613a254b5f203947f2e3709b2325c3c994205b5efd7e2ac87915ab",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/103",
+      "passed": true,
+      "sourceSha256": "8724eb90c702abc20358ec158d2b2024bf514772d69db4f64a8fc3a28a8946be",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/104",
+      "passed": true,
+      "sourceSha256": "46318eac4f2754b35cd1a3cc0dca3a8945a1d322aac45b8d9aae7b41ae424e4b",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/105",
+      "passed": true,
+      "sourceSha256": "b428297e990d2e1b1d96badc68282d857c03ca95145e560a14b42851f5b7b7ca",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/106",
+      "passed": true,
+      "sourceSha256": "57a9ad734f35445483cf9e9914976e6cc4f93950f53165b9711d4635fbfb3b61",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/107",
+      "passed": true,
+      "sourceSha256": "64cb7464915fc96f8d31631ecf5172a388276e5dd5ea7574af1c65339168107b",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/108",
+      "passed": true,
+      "sourceSha256": "05f8e639a9c881c415697fff34b305e58e1d8655cb486c7460c97642f1de9c39",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/109",
+      "passed": true,
+      "sourceSha256": "1312ab1aef18a42fbe1b84557fddf66fff59b361332fb1a82ee176bcdb0f178c",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/110",
+      "passed": true,
+      "sourceSha256": "e6578de28ff6a59cb880b9ffce0b0ac6578e48892ceacf9956cef8c0f939f85c",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/111",
+      "passed": true,
+      "sourceSha256": "33e0454df065b75a9dfc2766b1278ea07335c4cad47f80d2eeb3b80d833bf059",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/112",
+      "passed": true,
+      "sourceSha256": "f31c320f3235a25992c8e8840003a272190e69ce26b0bd61eb0b9acde5aab7e7",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/113",
+      "passed": true,
+      "sourceSha256": "617f903882168635edcd98a7df333bbdaf179581ada5407ea9a93ed2fc2fab4c",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/114",
+      "passed": true,
+      "sourceSha256": "d851f4c62d23ef6cf2f68ba7d4034aebae54f1cd8eaa18411240afffe9df9a2b",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/115",
+      "passed": true,
+      "sourceSha256": "e5ebd00f07050fd13b208861da06aa55660255aeadbd50584a367370c28d9f39",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/116",
+      "passed": true,
+      "sourceSha256": "11d6bf6c9bac05ba8f7956657d071fa0e7ee7508293608c8d74cc206c2fd0edc",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/117",
+      "passed": true,
+      "sourceSha256": "0323e0000620cb61a24ddd3085c620b8a5f889a59398881857946b018b2184f4",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/118",
+      "passed": true,
+      "sourceSha256": "39b392d6cf6e7d2ad7bd3907fc92f7ec31a3b26d73f4644b8b13f20f6cff83e4",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/119",
+      "passed": true,
+      "sourceSha256": "a13b17106b88aa98d2a57f4bf2354d43de851e3ff7bff5cf451c7ee3e536aa25",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/120",
+      "passed": true,
+      "sourceSha256": "1ce5dc599adbbfe237b85687f3d324a6c7b276e9297b7fb01e6066120463bf37",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/121",
+      "passed": true,
+      "sourceSha256": "bfa23500b34ba788a444e912fe1e3350162a02df69a0f8f2081ca351db595be5",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/122",
+      "passed": true,
+      "sourceSha256": "ce9c1a04071345e555aba760e236d431a3b41be189083d3cefa011738712f74c",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/123",
+      "passed": true,
+      "sourceSha256": "4946de3d93d5ffc21850e4e78268a16a089ad3d07999525e508be4b16b0f689c",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/124",
+      "passed": true,
+      "sourceSha256": "430a8833d8cdc007f5a12c58d1638beeb3346441c14bb1ab7edb8683965ad48f",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/125",
+      "passed": true,
+      "sourceSha256": "fdb88d3dd233c0d290d17746d94a0ffa2e53e37f5c9a2843a9cd6d226a72ca31",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/126",
+      "passed": true,
+      "sourceSha256": "36cb913e422d37421c23014a380d58b2af99d8c3afe25c845c250d06e4a005ff",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/127",
+      "passed": true,
+      "sourceSha256": "8656889c49b8d3142d6759168f5957f52eeacb4a1a3d2afb2630a4622c4a9921",
+      "serializedBytes": 113,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "single payload byte/128",
+      "passed": true,
+      "sourceSha256": "e34897cd4056b4fa1842b104c80d42ca033493e40fe12cdd8e08adfa428d9f91",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/129",
+      "passed": true,
+      "sourceSha256": "c277aa38de5b573c1de338b5a5decd5a600d095b141a393dbb242cc1aad3127e",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/130",
+      "passed": true,
+      "sourceSha256": "96f33b7a27ecc0b55281803413254398d7aa151af52053fc6d192333a78b8afb",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/131",
+      "passed": true,
+      "sourceSha256": "4a57e31db2c6eb8037142772bc9fbda6a9b17a0c3af8a610d7fa2b5a8c712fba",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/132",
+      "passed": true,
+      "sourceSha256": "f646685c4c497f48e8cfac0edf2eda2a4ac034ac48f670b010cfefc8a9d2a1ed",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/133",
+      "passed": true,
+      "sourceSha256": "29b05d2844cbb57f511084a2a900a55ebaa0988284013190f4bbf007e24d6d38",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/134",
+      "passed": true,
+      "sourceSha256": "12cf6687d8c1fbeddfdcc30a517030a65ee9fbd33047c1ebbd69efbdc3603558",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/135",
+      "passed": true,
+      "sourceSha256": "a1439d49e8b3cf5474782b315578dc6036a34a42b3cb1e7aeeeb212a6071950c",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/136",
+      "passed": true,
+      "sourceSha256": "fc92a0b1b77e7777fde19f90d8a4993f9b0366fa90627ef2485b4e6fd59a0be6",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/137",
+      "passed": true,
+      "sourceSha256": "6db1de81180589da53a105f72f4d2a6c1c83675a793e1bfef6ac0e610b1afaca",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/138",
+      "passed": true,
+      "sourceSha256": "31761979d4c416d907eb9bdc053548c9fd8710d60ee11b55b6da4b1ed11f7029",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/139",
+      "passed": true,
+      "sourceSha256": "aade08717f038179631cee483e9ca7df484a652f448cd57160947819fb8af431",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/140",
+      "passed": true,
+      "sourceSha256": "ed6a5e27282bb9f3f0993a0b0ce22de9e694f563960ea38c3a321225ff23cba8",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/141",
+      "passed": true,
+      "sourceSha256": "b75ceb53d193d7ffae707429168ce43b677547bc4b652a856ec4a4f55a5b665e",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/142",
+      "passed": true,
+      "sourceSha256": "a10b6085bf670676908522e81b6cab5aad540e1d2087ec27c87cc054fc7453d1",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/143",
+      "passed": true,
+      "sourceSha256": "24dbd3c308d8c1ffefbf43b38f252321f19fa864da5b0f2c52464b8ad2d300dc",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/144",
+      "passed": true,
+      "sourceSha256": "bf543c147cf9aa67dbbb559b2e7f9a77bfd57ec1757b179aff30e196bc44690e",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/145",
+      "passed": true,
+      "sourceSha256": "cdadcfc6490a5207db82156ce85d90289968df6c4d4f5461fdbd41e9a34ed925",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/146",
+      "passed": true,
+      "sourceSha256": "857f9bcc632590130a9bf171b113549ce84d4d2bfe788705d86bd7a0498161f4",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/147",
+      "passed": true,
+      "sourceSha256": "44a0e9b5b3d2a446b334ff49b737e1a732713fb31a47f5cec75923e790416de2",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/148",
+      "passed": true,
+      "sourceSha256": "71de3d5542c551628a77c55d15654129d91c83ed6256441ab1e785ac9664b844",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/149",
+      "passed": true,
+      "sourceSha256": "c51bc9434ac308cbba65452bab63d9a860b707ac7e1b51cafefd7ddf2416c419",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/150",
+      "passed": true,
+      "sourceSha256": "2a3c92fa5fc6f1e1add04cdcdd6cad4298b13fda83ba1d032c712f78cd293ef2",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/151",
+      "passed": true,
+      "sourceSha256": "d18a074b702a21aabdd2cc8fef248b4ffddee83d08f846ba134b6fb8f934ba9e",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/152",
+      "passed": true,
+      "sourceSha256": "06f7d46c2df718b3aeacc2dc68bf8a9e8766397eb0027e231805ff3f11d60381",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/153",
+      "passed": true,
+      "sourceSha256": "d7a14bd477c4713a5a811bddd6f7a3c26b9936a48a72a71ab33c8c7668892d46",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/154",
+      "passed": true,
+      "sourceSha256": "233a66297950895fee28ee98886c8cddfb0ecd05ad289a8d3d80ea81ab07598c",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/155",
+      "passed": true,
+      "sourceSha256": "c93092aa30089eabe28cafbe833a02946926ba1ad563ac28db81af656179e596",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/156",
+      "passed": true,
+      "sourceSha256": "7ed10e0b108e6b106a4dbc4ff4016af43f430dc192e090d3decd8afa32164df6",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/157",
+      "passed": true,
+      "sourceSha256": "1fd99e748b07aeefd3780dc45b1563def9c46120d74761138919ecc0099c77fd",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/158",
+      "passed": true,
+      "sourceSha256": "41ee45934aafe585dce3c4109a256e1d701a2ea727e5f245ce94934119ce9d58",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/159",
+      "passed": true,
+      "sourceSha256": "2440f17ca4888945e52cf6970a1c88f8118b3efcb8966caa74727b9f0dcdceb4",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/160",
+      "passed": true,
+      "sourceSha256": "d6ef8e7802d4ebfa0e421314de171ab356c7df1b32b406da77e949d697bec9af",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/161",
+      "passed": true,
+      "sourceSha256": "f996423ff68348147e2c2c4a9332ffaff54d714b6c6d231ec0d69bfee79eb6f5",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/162",
+      "passed": true,
+      "sourceSha256": "978eaa452c41ac2a61f1c2300f61668cf1ba55a5cc2897365bab00cf7c57a785",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/163",
+      "passed": true,
+      "sourceSha256": "461e9be945288bfe98f488568ff20effc446998fd3c4fbcdec462ad6b3395376",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/164",
+      "passed": true,
+      "sourceSha256": "d8138511fa37dcd2155822e2792944c051986a0b118c164e000dbee1e54d7973",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/165",
+      "passed": true,
+      "sourceSha256": "d3e5b513c99cff557bb67b12f7ada2e539df05ef2ecee03bfc0495278732b8a3",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/166",
+      "passed": true,
+      "sourceSha256": "54af80bc312f7f5778416d780caf6551aa8e18033cfbc50fcf579fd2ef04ac42",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/167",
+      "passed": true,
+      "sourceSha256": "96c185fb278ba1fee0e0a725698061422f2e76472b453138f0641c41b2046a71",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/168",
+      "passed": true,
+      "sourceSha256": "b33011f87fc517aac4cc240e8977326434d88b5f1c61dee54c884da7456ddb7d",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/169",
+      "passed": true,
+      "sourceSha256": "bc77ebc4e346a2bde142ff2d0e86222a6c955152f17fad64d35e3e5c436f07f2",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/170",
+      "passed": true,
+      "sourceSha256": "566c33d946605df5c65c4701b7f75e33ecfc4a6644a1aa37720d5301e4a4cda9",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/171",
+      "passed": true,
+      "sourceSha256": "92c2fa925c2c1eb296e104172f5388eb957079ca9be3a7cd2797471cde4fd861",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/172",
+      "passed": true,
+      "sourceSha256": "311ce28244721cee5304368440625ad812c35edef4269358f36c1b1270c95186",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/173",
+      "passed": true,
+      "sourceSha256": "7b54b50cff11c3f7ed22ffdb7909c86fbaa0a84f7a7a38ecb7f219e33ddd43d9",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/174",
+      "passed": true,
+      "sourceSha256": "f3025270156d1a868fe9a0e2d4e9a07c152455f76652624ef604c130e33879fb",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/175",
+      "passed": true,
+      "sourceSha256": "c795fa82f934c3d53cee7913df613d0e986e8e9be1ca10fe066a59f58dfb309e",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/176",
+      "passed": true,
+      "sourceSha256": "4e01c987fc1d1ae25efa678ddb852f422d59a0b64b6ff4bc8815c58613dffee0",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/177",
+      "passed": true,
+      "sourceSha256": "a619f1bd1215e45ecb10b200421eb8572942c20c085f2f33656821f512588ecb",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/178",
+      "passed": true,
+      "sourceSha256": "b20206810d41e08bc458cb25377f8368b018fb1999c24e5a6ff3d170d01c666f",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/179",
+      "passed": true,
+      "sourceSha256": "a5c274d1e21afc7b9d6af3c120a2b7139e5b032966f0b662ce584937ece0f886",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/180",
+      "passed": true,
+      "sourceSha256": "e2099bfd63eb73a3d490d8f87725352a52ba7e4b87801c741a2d7f9cd26f4f66",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/181",
+      "passed": true,
+      "sourceSha256": "1e1df08669a73f2ea4158a4cba275b86aa8bd9cb2dd9d0e0629c5b68fa798931",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/182",
+      "passed": true,
+      "sourceSha256": "875d0666e461d7fc603cf7b7e8ca4173a23942463b562537b5c42ec51c38458c",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/183",
+      "passed": true,
+      "sourceSha256": "2eb9aaadef5635c0d00eaa9925019818abce769301827b1c45b746039307aaf6",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/184",
+      "passed": true,
+      "sourceSha256": "51530347e732b5eb79e411aba55ab0dac1533251067f5680eda34aec6964ca5a",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/185",
+      "passed": true,
+      "sourceSha256": "9e9564dfcab875f0fbab7c110a94cbf65ebd3839cc1544f89da1578a1c3f9b26",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/186",
+      "passed": true,
+      "sourceSha256": "db135c14f32cd91f38c73a48f27a3bc641984521336448ff94a1f4ef6e79919d",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/187",
+      "passed": true,
+      "sourceSha256": "0dbf40ea552461ee101d7a059842bbc156589eb693cf53a972a6f6004d95856e",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/188",
+      "passed": true,
+      "sourceSha256": "b5ac7fe2590ac9e4a77e04a7021607f4f15f406bab9bb31871a8e67d4297e736",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/189",
+      "passed": true,
+      "sourceSha256": "68173f25be7b36a56926290c77bda22813a9520fd8341a5c04bb32966ec9543a",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/190",
+      "passed": true,
+      "sourceSha256": "b6f24d5f503f36791c999e3183a29d574f2804962353d648aca55a3129d65997",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/191",
+      "passed": true,
+      "sourceSha256": "43287965fbc162c05242c44d8b51b664491322b5bd8c2015bee25c31872ad54b",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/192",
+      "passed": true,
+      "sourceSha256": "7eb27dd3f5b68bdebb69f5dba3d1164ccdcf9999ba526f663a3908742008b88a",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/193",
+      "passed": true,
+      "sourceSha256": "59bedb198b01c1293619d94b3d8d82521f6ab274b5b16dad219ef4f344b31f1b",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/194",
+      "passed": true,
+      "sourceSha256": "749c3f5d898ee6a0bdfbd9077ea2ff36454c99469ea07f8c8d9fea9e4ba8f596",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/195",
+      "passed": true,
+      "sourceSha256": "1465fe5f437c658628d28f5b3560a28e4a41612943424fbcb6e0ea3666af12e6",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/196",
+      "passed": true,
+      "sourceSha256": "f6f5717cd5ef034b22d7c703b340a10ec16fbd1cf58ba0373272990bb3fe3921",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/197",
+      "passed": true,
+      "sourceSha256": "8bc16fdb90f1daff0f7b39ab46e67907e88715d90810b9bd29142eab66d9b17b",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/198",
+      "passed": true,
+      "sourceSha256": "2cc1d0045403758504e527756c63a1f6fdf70730a0d75d7733927f9f7ba0f9b7",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/199",
+      "passed": true,
+      "sourceSha256": "45c2a06cf87eec316d43af38b26048de1b3cfce01a7076232f1c69766014ff19",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/200",
+      "passed": true,
+      "sourceSha256": "432b0cee078f5bfb3fbcf92b6075da0aa324eafeb904189df867a1f3c4d382d7",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/201",
+      "passed": true,
+      "sourceSha256": "32d6e5298ac98e9cccc2d025bab70f91cefdd7a2968caa7787852a251636ad6b",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/202",
+      "passed": true,
+      "sourceSha256": "82a10087a531204147427b9e21dfbf92a6ed483ed0e9f44cf3e4d8d8d6d4d9a9",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/203",
+      "passed": true,
+      "sourceSha256": "28bd6170ddfb2f5247d4e2c8975571a33d184350eca2aeeb3ce1daf92e1d9fdf",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/204",
+      "passed": true,
+      "sourceSha256": "cbaff81d74217315035af0511f895f6f35fd57d25540154c19f4ebd81d77e886",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/205",
+      "passed": true,
+      "sourceSha256": "20c10b0fcfdb41ede7373c0e077205e5bcf39a508e4db383f18e97d3930ab164",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/206",
+      "passed": true,
+      "sourceSha256": "2585605a7cb5760c48e2ee7c6a024e2be80c80c8ac09fd01049cac491cc22a33",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/207",
+      "passed": true,
+      "sourceSha256": "88d53fba57d11129bd4e937508da5334c4b2d2949a808efdb79fc45c44f8f0eb",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/208",
+      "passed": true,
+      "sourceSha256": "914c19ecfb491f4cb4a374a62c69f7bc8dedcade1e359c29b7cbd799d0b11326",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/209",
+      "passed": true,
+      "sourceSha256": "a1d8879141e7e27df668531fafce3a2f9e9bf71800dc984a51c02b591d072b9c",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/210",
+      "passed": true,
+      "sourceSha256": "055084d34c4cbdf87048bb5f31cb1a03394aae2d15aec81aaea24cfae3576956",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/211",
+      "passed": true,
+      "sourceSha256": "eb00d2e02d1f31fd85a37a84a8cb31a71fb1de9d65de88c1b2ff25e694764ee1",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/212",
+      "passed": true,
+      "sourceSha256": "83aeda7cd064660d93d3098c40aa920006145bc9acc34a1db09df2ce8d8a44fa",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/213",
+      "passed": true,
+      "sourceSha256": "01a4acaeb8499dc5d1a62cce8f72964ecb837b2dd538c96926ca6b80da9c15bf",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/214",
+      "passed": true,
+      "sourceSha256": "db72e36406542c28459f605bb74498cdc6f7816456a8bd7941e410ae1f091ed9",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/215",
+      "passed": true,
+      "sourceSha256": "d7eb665c90f100f9f3cc57309b0a33ed8c1ffc2d71f1351c4a8217cab11244b1",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/216",
+      "passed": true,
+      "sourceSha256": "58bdba9d5bbbdfe6458e7ef2f3cbe736a5897ac46bcb84ff4ebb85b6883c3964",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/217",
+      "passed": true,
+      "sourceSha256": "577c8435b8e2c1df922bb7e1728c6665b89e87e085892af601df2bec7288ccf0",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/218",
+      "passed": true,
+      "sourceSha256": "7902fc9f3ae68253b33c39910db412a50021c2fd3f4150ebb3bf2c30282465b4",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/219",
+      "passed": true,
+      "sourceSha256": "3d7766d7cfa942208496b8be7f0a57f8930b4872703c67a2be7d8578baff311b",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/220",
+      "passed": true,
+      "sourceSha256": "84e230e4a4e69db9914c8c1e8224a8c13db4022be6fb8c106fa04a9f8482ac2b",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/221",
+      "passed": true,
+      "sourceSha256": "d6eeb4df26a380deca5aeee1916213c96da498ea520ded3c222ec92601cc429d",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/222",
+      "passed": true,
+      "sourceSha256": "b54a077761b9b4276dc4051e01b083fb828c6b3743d02f2fa3769ac215274743",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/223",
+      "passed": true,
+      "sourceSha256": "65c3e15f9d11d161dfb9d04ac7a04da287c9760508ba1acb0bac8e7adfbf8516",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/224",
+      "passed": true,
+      "sourceSha256": "ef70e4ec7eff9e6fae02bea5d35c5f95e51b3227d4220287f320bc4977e457a3",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/225",
+      "passed": true,
+      "sourceSha256": "c6730d748b20c9589b5d106a52555e935c86d1bac92554f74be8ca9df6e051ee",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/226",
+      "passed": true,
+      "sourceSha256": "bcdbb57f8918d8d14e1e7498f8f8aafcaf0e9c7a354bf49d55942ffe7e0ae949",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/227",
+      "passed": true,
+      "sourceSha256": "44f359ba2954f7a03426d255666b01ae7c29181faabd46a2e3ec808ce29ae46e",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/228",
+      "passed": true,
+      "sourceSha256": "115bb7e3e4e28d19ae35f31f37ea93fd7cb2c176dcbfe73ee86dcba4e0fed807",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/229",
+      "passed": true,
+      "sourceSha256": "ee262734dab50c08bc0a1724e96380c9b59797a3884d4cb2e7251f3f3c68415b",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/230",
+      "passed": true,
+      "sourceSha256": "3b4eff50feba8bf76925a89adc4cef71ea363f6dd4696c1e74a750b1b09b976b",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/231",
+      "passed": true,
+      "sourceSha256": "8ee28f99278499583e15198bcd516037ac8cc0bedd0d0c2afd5e107c5a610d64",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/232",
+      "passed": true,
+      "sourceSha256": "73ac933d74f7724e8a4cbd6734265c60a835b506f4cce8b36b59582bffd957c2",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/233",
+      "passed": true,
+      "sourceSha256": "3043beeacdb84a15dadebab20b5476b24457131458693972a20f25186b0a3e7f",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/234",
+      "passed": true,
+      "sourceSha256": "87593ee18b9dd79920e17c7ff16781b80e07261015451c8d9cda57b35a381bdf",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/235",
+      "passed": true,
+      "sourceSha256": "b4f00ea8d8abcba6d2f6cf6b4d2b36715eb4176af6de53d8c2d4b18e9fb14766",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/236",
+      "passed": true,
+      "sourceSha256": "19a5af4c00b1b2df47807ee241058dc24ece7c52c1eede100720421f38e279a8",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/237",
+      "passed": true,
+      "sourceSha256": "6f162b2c3309451cb8c1957be156e1370bb257830c17669b46ce5ac236828466",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/238",
+      "passed": true,
+      "sourceSha256": "e1093feeec4f73074b197c0a297a6c306e2a2a6c39e8399c9cfa9a7e3a3ff70a",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/239",
+      "passed": true,
+      "sourceSha256": "5fd7784d6ecbfb024bcad44a17e4fd3ca6988ba6c011732ad22599192bd2884b",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/240",
+      "passed": true,
+      "sourceSha256": "7cf9512a9a2bd2530b3a169d55a1ad12f062095d0230d808a32190f78587b846",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/241",
+      "passed": true,
+      "sourceSha256": "e1764317ab9c4170d587ebf267267a0b0fdb5165944749cf72a2ccfe811d1d15",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/242",
+      "passed": true,
+      "sourceSha256": "9bc6ccd9609295f5cd9d14081dd40450f47b83d8f37336b98503b863802ce957",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/243",
+      "passed": true,
+      "sourceSha256": "7e690fe601a15d8e6a1f4e09e045a4c889bdb38d477e52c7f813de20f88e1961",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/244",
+      "passed": true,
+      "sourceSha256": "98af24d5b29a8fadbee3bc1dea4499797e249c6737c8832e09ac40817e21977e",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/245",
+      "passed": true,
+      "sourceSha256": "edddd0d344482cd3926ceb4690ad5da3644ecc862acd6254d5012eb4c1185c31",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/246",
+      "passed": true,
+      "sourceSha256": "d9a594324cce625ff4ac44b4d5fcf9ff5e0a9f006107e00507047579336b7fbe",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/247",
+      "passed": true,
+      "sourceSha256": "75022d20717c1763bf35ca8f8fa9cafc2b84c624f0abe08c5152dccefe248575",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/248",
+      "passed": true,
+      "sourceSha256": "4e921d833979c22568f6eec000abdd46daa4818b303fd230568c2e9cd3277161",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/249",
+      "passed": true,
+      "sourceSha256": "09efa74da2175ff4f4fce5c8887045677e8dbb17a7ec13e7069ab70926023042",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/250",
+      "passed": true,
+      "sourceSha256": "de5abfb8b2df58690e8fd500b58a87e0e94a2c72ac5e3330ad80079a2f32a2c4",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/251",
+      "passed": true,
+      "sourceSha256": "b26f6882937aea5563cac40db2c7ea1ead767de26cd209b121b5c5d7b1ebfd56",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/252",
+      "passed": true,
+      "sourceSha256": "43d6fd1c62ee9e796077470a8624ee9ec38356c37221abc9f99b070e5e6b1c3c",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/253",
+      "passed": true,
+      "sourceSha256": "cc0ee52c73943cdd159751f2aeffeefbb90020afed8043e42e00444f24c9ddfb",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/254",
+      "passed": true,
+      "sourceSha256": "dd5627cb820f863af154bef617982f8ae7f4c16515b657beeac9603084a85cf2",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "single payload byte/255",
+      "passed": true,
+      "sourceSha256": "aa750fa39f076260337f6a473a2a3047abc833c7e1320b537ad7abf0ffb80afc",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "invalid UTF8/isolated continuation",
+      "passed": true,
+      "sourceSha256": "e34897cd4056b4fa1842b104c80d42ca033493e40fe12cdd8e08adfa428d9f91",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "invalid UTF8/overlong slash",
+      "passed": true,
+      "sourceSha256": "48a35ac4a2ea83be4157a3688b75d944e1b4e032cac43733521eeaf797d306fd",
+      "serializedBytes": 114,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "invalid UTF8/truncated UTF8",
+      "passed": true,
+      "sourceSha256": "44949d4c51bfc542039ce2fdab5efc27a27f22606b22cebbfcb475a726feb276",
+      "serializedBytes": 114,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "invalid UTF8/encoded high surrogate",
+      "passed": true,
+      "sourceSha256": "34b59bc3d66eb849bad953fafaa278c74db2e9242aed05fa0144beb779df93bb",
+      "serializedBytes": 115,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "invalid UTF8/encoded low surrogate",
+      "passed": true,
+      "sourceSha256": "f70de75b73513a256084ac7ddba50ed54272374d82cae9a4ec5119a8d54c1580",
+      "serializedBytes": 115,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "invalid UTF8/above Unicode maximum",
+      "passed": true,
+      "sourceSha256": "d9fea0ecc9b8a165a686a650845a4ee7719a8796d6938459eb8d2aded9ce0e1b",
+      "serializedBytes": 116,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "invalid UTF8/invalid lead",
+      "passed": true,
+      "sourceSha256": "aa750fa39f076260337f6a473a2a3047abc833c7e1320b537ad7abf0ffb80afc",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "invalid UTF8/invalid split sequence",
+      "passed": true,
+      "sourceSha256": "f0615ec9f7529d6e2af111510b3213b88a3d3997579feacd12e3f31564525c48",
+      "serializedBytes": 4210,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "TypeError",
+      "errorMessage": "The encoded data was not valid for encoding utf-8"
+    },
+    {
+      "label": "invalid string/\"\\\\\"",
+      "passed": true,
+      "sourceSha256": "4a62f4ca9faae6be263c30f6068c6d752b799370535b08502956f255432868bc",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Unterminated string in JSON at position 113 (line 1 column 114)"
+    },
+    {
+      "label": "invalid late string/\"\\\\\"",
+      "passed": true,
+      "sourceSha256": "96a835b2bfc8827205294b6fcae34033e5d6490a28d148d47fa53b181e52d2eb",
+      "serializedBytes": 8312,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Unterminated string in JSON at position 8312 (line 1 column 8313)"
+    },
+    {
+      "label": "invalid string/\"\\\\u\"",
+      "passed": true,
+      "sourceSha256": "00781ebdcd2dfd6c8a6102872ad4d5451fb1207740dbf33be6b15f8c23d27208",
+      "serializedBytes": 114,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad Unicode escape in JSON at position 112 (line 1 column 113)"
+    },
+    {
+      "label": "invalid late string/\"\\\\u\"",
+      "passed": true,
+      "sourceSha256": "9f0bbecc29cc920243316eda3fcf51b99953685d8de47d24dd33525bb2a41b75",
+      "serializedBytes": 8313,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad Unicode escape in JSON at position 8311 (line 1 column 8312)"
+    },
+    {
+      "label": "invalid string/\"\\\\u1\"",
+      "passed": true,
+      "sourceSha256": "772b4fac71aaf40e5801df80db0b2b958d2b394a64b5bcf1eded66c28c704f09",
+      "serializedBytes": 115,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad Unicode escape in JSON at position 113 (line 1 column 114)"
+    },
+    {
+      "label": "invalid late string/\"\\\\u1\"",
+      "passed": true,
+      "sourceSha256": "f732939bdc5459e714ed0216b5f8a00a81a04031746a4df92aa81cd847658554",
+      "serializedBytes": 8314,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad Unicode escape in JSON at position 8312 (line 1 column 8313)"
+    },
+    {
+      "label": "invalid string/\"\\\\u12\"",
+      "passed": true,
+      "sourceSha256": "5b8e449e717ad58cebb24a9ede3293a9dcd650da1e11af42b413c379248265a8",
+      "serializedBytes": 116,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad Unicode escape in JSON at position 114 (line 1 column 115)"
+    },
+    {
+      "label": "invalid late string/\"\\\\u12\"",
+      "passed": true,
+      "sourceSha256": "c6ee56c7af340fcf41d80b9415212e6d4aab3d4e1b0a1fa55a7399790ef4dabb",
+      "serializedBytes": 8315,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad Unicode escape in JSON at position 8313 (line 1 column 8314)"
+    },
+    {
+      "label": "invalid string/\"\\\\u123\"",
+      "passed": true,
+      "sourceSha256": "50b74e6ded4cbadded724e506937832dc0453b7e75370a9120fa39d3c9760e80",
+      "serializedBytes": 117,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad Unicode escape in JSON at position 115 (line 1 column 116)"
+    },
+    {
+      "label": "invalid late string/\"\\\\u123\"",
+      "passed": true,
+      "sourceSha256": "116722fbe5d0144e57838fbb07cea68a5b7c447d6eab0b4022c8ccaaef6d32ef",
+      "serializedBytes": 8316,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad Unicode escape in JSON at position 8314 (line 1 column 8315)"
+    },
+    {
+      "label": "invalid string/\"\\\\u123G\"",
+      "passed": true,
+      "sourceSha256": "d1e8aa13ca84424a49397acb170c3b99b5950d61441d534f6fb88b1371766113",
+      "serializedBytes": 118,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad Unicode escape in JSON at position 115 (line 1 column 116)"
+    },
+    {
+      "label": "invalid late string/\"\\\\u123G\"",
+      "passed": true,
+      "sourceSha256": "b918c18c377b03a4bdf9ad355851946eca3b53f926955babd0deedb1725fe3da",
+      "serializedBytes": 8317,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad Unicode escape in JSON at position 8314 (line 1 column 8315)"
+    },
+    {
+      "label": "invalid string/\"\\\\x41\"",
+      "passed": true,
+      "sourceSha256": "b669102add4afbdfd6df8946ad1250a1f23cd95093a41f20da432d234f352b6f",
+      "serializedBytes": 116,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad escaped character in JSON at position 111 (line 1 column 112)"
+    },
+    {
+      "label": "invalid late string/\"\\\\x41\"",
+      "passed": true,
+      "sourceSha256": "4cbcaa1cc08f99ee67665b0e95dfac87deba0ae4956cb4a419b69cc418b9133a",
+      "serializedBytes": 8315,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad escaped character in JSON at position 8310 (line 1 column 8311)"
+    },
+    {
+      "label": "invalid string/\"literal\\\"quote\"",
+      "passed": true,
+      "sourceSha256": "af653894d2fd9c489f43b4fff324a5062887527f7e95fef691ab242dbd88bbac",
+      "serializedBytes": 125,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Expected ',' or '}' after property value in JSON at position 118 (line 1 column 119)"
+    },
+    {
+      "label": "invalid late string/\"literal\\\"quote\"",
+      "passed": true,
+      "sourceSha256": "b7292cfe25ec8c542a6306278c8c2da54d7c532412ca0748843d3a07bcb79f54",
+      "serializedBytes": 8324,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Expected ',' or '}' after property value in JSON at position 8317 (line 1 column 8318)"
+    },
+    {
+      "label": "invalid string/\"\\n\"",
+      "passed": true,
+      "sourceSha256": "23ddcc08e40d1b8fd61c246d0969e1dec616673e584f192742359dbb51b29f23",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "invalid late string/\"\\n\"",
+      "passed": true,
+      "sourceSha256": "462d56d5337a154b6322a4a8476d6cae614ba9a664256a45261b3cf15e0d19c5",
+      "serializedBytes": 8312,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 8309 (line 1 column 8310)"
+    },
+    {
+      "label": "invalid string/\"\\u0000\"",
+      "passed": true,
+      "sourceSha256": "477b2e7656beefa05bd06030ba10b1f872853ddb89a8bc4dcf8c502fe50b88c5",
+      "serializedBytes": 113,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 110 (line 1 column 111)"
+    },
+    {
+      "label": "invalid late string/\"\\u0000\"",
+      "passed": true,
+      "sourceSha256": "164fddcca8f3ce0413f98140baf92c821d1b4d8707ad6141852d099f8258873e",
+      "serializedBytes": 8312,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 8309 (line 1 column 8310)"
+    },
+    {
+      "label": "literal line ending at chunk/\"\\n\"",
+      "passed": true,
+      "sourceSha256": "7aa115c47f67cf3712f1bbd5b30072fa1881b451540f8ec37ee79de30e51b244",
+      "serializedBytes": 4212,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 4205 (line 1 column 4206)"
+    },
+    {
+      "label": "literal line ending at payload/\"\\n\"",
+      "passed": true,
+      "sourceSha256": "f7600e7fcea174adeb08d109ba4684e7fdf949de7dca5e61bd195353ca19cf73",
+      "serializedBytes": 4209,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 4206 (line 1 column 4207)"
+    },
+    {
+      "label": "literal line ending at chunk/\"\\r\"",
+      "passed": true,
+      "sourceSha256": "4b226a1997943f28722d207f9a6d14236e75875a66ae2876f8fda252a1ee7031",
+      "serializedBytes": 4212,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 4205 (line 1 column 4206)"
+    },
+    {
+      "label": "literal line ending at payload/\"\\r\"",
+      "passed": true,
+      "sourceSha256": "7a31285358c32cc36cc1962950e035a3ed709a3be67f89e614df5572a81b0108",
+      "serializedBytes": 4209,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 4206 (line 1 column 4207)"
+    },
+    {
+      "label": "literal line ending at chunk/\"\\r\\n\"",
+      "passed": true,
+      "sourceSha256": "a04561e16a141d3c872aa63e035247f1dc3487e6e83504da44925cd5cebd3afe",
+      "serializedBytes": 4212,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 4204 (line 1 column 4205)"
+    },
+    {
+      "label": "literal line ending at payload/\"\\r\\n\"",
+      "passed": true,
+      "sourceSha256": "a6e194ec4383193f25ff711228c780733fa354d2818c8ef1da2f278fbe62d737",
+      "serializedBytes": 4210,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Bad control character in string literal in JSON at position 4206 (line 1 column 4207)"
+    },
+    {
+      "label": "fallback/reordered",
+      "passed": true,
+      "sourceSha256": "61e22e9cbec7a49210f24a0abb00eac3661e8e0d480ea06e200510655387aeef",
+      "serializedBytes": 120,
+      "fastPath": false,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "fallback/leading whitespace",
+      "passed": true,
+      "sourceSha256": "1b0d779cd0189aad218a40ddece42dfeef401c04bc0275837c27fdd98f7d0377",
+      "serializedBytes": 124,
+      "fastPath": false,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "fallback/trailing whitespace",
+      "passed": true,
+      "sourceSha256": "6f8bef67e5995b1216a8fcf571347ea1256dfd4429a2fbc7a2eec57d752c276a",
+      "serializedBytes": 124,
+      "fastPath": false,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "fallback/escaped key",
+      "passed": true,
+      "sourceSha256": "4aa0bed30e7da9332acb632228b05fd92ac0347f024f135d1472a3e957fccfbd",
+      "serializedBytes": 125,
+      "fastPath": false,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "fallback/duplicate text last wins",
+      "passed": true,
+      "sourceSha256": "47d77227f702c11962b6b0a5d230bb635edde021e6584b5e514600bb64567249",
+      "serializedBytes": 141,
+      "fastPath": false,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "fallback/duplicate id",
+      "passed": true,
+      "sourceSha256": "fe9cf7b6d6017608b6e0d12c133d194d4e1c9557c77cbcfd45b8158c23318838",
+      "serializedBytes": 160,
+      "fastPath": false,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "fallback/unknown field",
+      "passed": true,
+      "sourceSha256": "b27c25183cf4f6c3ea3e85793de12db5759d170f061e8fe120c2f60fd7823b95",
+      "serializedBytes": 135,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "Error",
+      "errorMessage": "Invalid raw record"
+    },
+    {
+      "label": "fallback/noncanonical integer exponent",
+      "passed": true,
+      "sourceSha256": "e9a28835b84b7165fd32c1b97d2108e49ff5fb3646adb28348239cbf23e8c5d6",
+      "serializedBytes": 119,
+      "fastPath": false,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "fallback/noncanonical integer fraction",
+      "passed": true,
+      "sourceSha256": "c6960b7fb277107ed2275d37744ef262c8d8755901a947ecfc76c6de6e540883",
+      "serializedBytes": 122,
+      "fastPath": false,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "fallback/negative zero timestamp",
+      "passed": true,
+      "sourceSha256": "b1aaf0d2ea137a52badf7a457cad4f71a932331a5c08d5c7e927aec3aad29a5f",
+      "serializedBytes": 118,
+      "fastPath": false,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "fallback/negative timestamp",
+      "passed": true,
+      "sourceSha256": "2ad24ee210a7f61dbf58f24484df216627f59c99927bff411c932a5e5362a9fe",
+      "serializedBytes": 118,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "Error",
+      "errorMessage": "Invalid raw record"
+    },
+    {
+      "label": "fallback/unsafe timestamp",
+      "passed": true,
+      "sourceSha256": "6d7a2fa4b129ded9cad24283b512195181fe163a285532b56def4879be635a87",
+      "serializedBytes": 132,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "Error",
+      "errorMessage": "Invalid raw record"
+    },
+    {
+      "label": "fallback/expiry not after creation",
+      "passed": true,
+      "sourceSha256": "71bf119017719a4024b31fec2c93aed8b3c28d325a6fb74c32349249e19a6cd1",
+      "serializedBytes": 120,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "Error",
+      "errorMessage": "Invalid raw record"
+    },
+    {
+      "label": "fallback/missing key",
+      "passed": true,
+      "sourceSha256": "06b19a94900b3a8d42bb8a893f93021ea4431cbdc0ca9e5b7040a5820df8a997",
+      "serializedBytes": 103,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "Error",
+      "errorMessage": "Invalid raw record"
+    },
+    {
+      "label": "fallback/nonstring text",
+      "passed": true,
+      "sourceSha256": "4de1f06502f8b3d24bf19b1f2e450fe00a6cb2b68eedc70c66a128a2eb86c621",
+      "serializedBytes": 128,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "Error",
+      "errorMessage": "Invalid raw record"
+    },
+    {
+      "label": "fallback/wrong format",
+      "passed": true,
+      "sourceSha256": "37a471d3f5ded37d17ef7190b8b6f1e2e07ea5d731c996bd8ad4598a0dd975db",
+      "serializedBytes": 124,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "Error",
+      "errorMessage": "Invalid raw record"
+    },
+    {
+      "label": "fallback/wrong id",
+      "passed": true,
+      "sourceSha256": "4fb58d0b736ef59179e50ec8f6f7ea9dacbe5f4fc2f86ada30231f62cb942f14",
+      "serializedBytes": 120,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "Error",
+      "errorMessage": "Invalid raw record"
+    },
+    {
+      "label": "fallback/UTF8 id metadata",
+      "passed": true,
+      "sourceSha256": "d9eba5b35f595075e6c31772f5f61082074d8ddf2c270cb9029c2014edaeadb6",
+      "serializedBytes": 152,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "Error",
+      "errorMessage": "Invalid raw record"
+    },
+    {
+      "label": "fallback/UTF8 format metadata",
+      "passed": true,
+      "sourceSha256": "33fd32cb0db1dc73b439744bf857c57a9ab8bb901fbaa9e4e97ace64a2094a84",
+      "serializedBytes": 121,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "Error",
+      "errorMessage": "Invalid raw record"
+    },
+    {
+      "label": "fallback/empty buffer",
+      "passed": true,
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "serializedBytes": 0,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Unexpected end of JSON input"
+    },
+    {
+      "label": "fallback/truncated envelope",
+      "passed": true,
+      "sourceSha256": "e80eb56a6bb286c2b6951b2870e26d248b30d3eca05221ac7aa77e7a4fee0783",
+      "serializedBytes": 119,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Expected ',' or '}' after property value in JSON at position 119 (line 1 column 120)"
+    },
+    {
+      "label": "fallback/trailing bytes",
+      "passed": true,
+      "sourceSha256": "f0e0d125f0dc9aa8c3ed45c41894a2ef726e16f4b7a49a18203ca70711b161ca",
+      "serializedBytes": 121,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Unexpected non-whitespace character after JSON at position 120 (line 1 column 121)"
+    },
+    {
+      "label": "fallback/leading BOM",
+      "passed": true,
+      "sourceSha256": "07f3f127793242f09ad4875f13def3a44a3f297c5a9246ba90d25dd17d13c484",
+      "serializedBytes": 118,
+      "fastPath": false,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "fallback/two leading BOMs",
+      "passed": true,
+      "sourceSha256": "88aeb705c7a53208c2bdffe535035a3719ba5d35b1c196537a11b0fd88934b66",
+      "serializedBytes": 121,
+      "fastPath": false,
+      "accepted": false,
+      "errorName": "SyntaxError",
+      "errorMessage": "Unexpected token '﻿', \"﻿{\"format\"\"... is not valid JSON"
+    },
+    {
+      "label": "valid/safe timestamp boundary",
+      "passed": true,
+      "sourceSha256": "f50d4cb906fe9ee5912a1b9ba4c75dbfe1983b205cc6e68a7af35f9c89e6b3e9",
+      "serializedBytes": 139,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "valid/descriptor size differs from buffer",
+      "passed": true,
+      "sourceSha256": "6c45f35bba1ad68effc71d0c871946a8d9a164e9cdfc77deccb71a784cbbfb91",
+      "serializedBytes": 127,
+      "fastPath": true,
+      "accepted": true,
+      "errorName": null,
+      "errorMessage": null
+    },
+    {
+      "label": "original fallback error identity and cause",
+      "passed": true,
+      "sameErrorObject": true,
+      "sameCauseObject": true
+    }
+  ],
+  "mutations": [
+    {
+      "label": "skip UTF8",
+      "passed": true,
+      "candidateSha256": "89db1c28f495cdbde9c4401f79df6d7cb875a75939b45a6bab1ea82bf68acc0b",
+      "mutantSha256": "ffc104760fdce9ed8babf5f6799fa5cbf8de2dfada8bc37dc0d7d74612f22cfc",
+      "witnessSha256": "aa750fa39f076260337f6a473a2a3047abc833c7e1320b537ad7abf0ffb80afc",
+      "originalAccepted": false,
+      "mutantInvalidAdmission": true
+    },
+    {
+      "label": "skip string grammar",
+      "passed": true,
+      "candidateSha256": "89db1c28f495cdbde9c4401f79df6d7cb875a75939b45a6bab1ea82bf68acc0b",
+      "mutantSha256": "18e6fcb2f67d7822c900ea66bed4f5d69ff97f4a165b9eda584b21461c26bae8",
+      "witnessSha256": "9d7ead60c3252bd0d2eb8fc22e6d9b9d8fcaff8721c3eb5a4e57acf93631c606",
+      "originalAccepted": false,
+      "mutantInvalidAdmission": true
+    },
+    {
+      "label": "accept final escape carry",
+      "passed": true,
+      "candidateSha256": "89db1c28f495cdbde9c4401f79df6d7cb875a75939b45a6bab1ea82bf68acc0b",
+      "mutantSha256": "d2b7f43fdedca4b8ef9e3d25098ebe774132b787893d0f96738fc14b70cc55e6",
+      "witnessSha256": "b71e99176c3dec0cdba0c9da73ef20dcfc49dc43bef871e0d15b9aa285b6c379",
+      "originalAccepted": false,
+      "mutantInvalidAdmission": true
+    }
+  ],
+  "recordWitnesses": [
+    {
+      "id": "7899117783959dcd23a32963dd7e370a",
+      "bytes": 21096,
+      "sha256": "6241f62846851d33035e7cbba6d7dbd61b9e4cbab5a244300a0684c01435897d",
+      "fastPath": true
+    },
+    {
+      "id": "d750b0186616036d3d7d6ef893aaa3da",
+      "bytes": 40019,
+      "sha256": "aeff1b650e39cdacc56d6eb9516d87b79d73b813507d71ee1eba16145c857e12",
+      "fastPath": true
+    },
+    {
+      "id": "3e17a5b5fd044e8973aec664d018582c",
+      "bytes": 41293,
+      "sha256": "1e24a19bd6135e6b3e226a7c7fa52bf72c166cec4df28057ba0ec92590bcc341",
+      "fastPath": true
+    },
+    {
+      "id": "7813559958a4542d9df545029f4f8731",
+      "bytes": 83535,
+      "sha256": "ccd531148ca3c2f9aac2c2ec3d938796b06712f83d645e26b0cbd9acca822f33",
+      "fastPath": true
+    },
+    {
+      "id": "f76908b03ad9bcf5ca6614d435c7ae7c",
+      "bytes": 43299,
+      "sha256": "5325dd74ae84a3962384afa6949da18bac331a7503d09149f23d47ff30a5ba27",
+      "fastPath": true
+    },
+    {
+      "id": "260d94082b8e41062e49030ec9187309",
+      "bytes": 88421,
+      "sha256": "9519ceb3834ef737700e17ce405b1f9459b7bb412117adb7c61fa1b2d67c281f",
+      "fastPath": true
+    },
+    {
+      "id": "ac9aa825da16902f7b6315fe73ba1c23",
+      "bytes": 38897,
+      "sha256": "a30db22bb204b6e45b89176e024052f90b1e7c3a6ba3059c6b0c51ce65ea8fe6",
+      "fastPath": true
+    },
+    {
+      "id": "deb95c8897cab35a87af468c548eb47f",
+      "bytes": 78124,
+      "sha256": "de3cc82c768e981062d6a5ddc87cb9fa64a0ba8c5e05cc8688fb7f1135ac7964",
+      "fastPath": true
+    },
+    {
+      "id": "fc0bc37f739ae4c27f9922eb971f4f80",
+      "bytes": 38655,
+      "sha256": "d1ce1a335733e6beb4c06beb2b475bb473b9dec24702ede2c1a4200e55dc0902",
+      "fastPath": true
+    },
+    {
+      "id": "637e3e75afb07b5bd8e4e1ae1f4a9dde",
+      "bytes": 78072,
+      "sha256": "1a71d4ad6157a048dbe6099953bd4ee24db5de709ef54e857a9a0740b5488403",
+      "fastPath": true
+    },
+    {
+      "id": "28261428301ff9e7284ab18b2adf1611",
+      "bytes": 36386,
+      "sha256": "69199f08ca90adea7c7366e3d37722174051e5a3e11f88ff3ef3de02ff2599e8",
+      "fastPath": true
+    },
+    {
+      "id": "7a225068e0526df8aafc527c72dfeeb0",
+      "bytes": 72895,
+      "sha256": "6a0e7f43ed50fce377a4e80e50a484994ede906bf1f7b2296d75d701ef8d5882",
+      "fastPath": true
+    },
+    {
+      "id": "61dae1a10116d80a35e9e808573c0fd8",
+      "bytes": 37608,
+      "sha256": "a94ea718eb4616c5802117e6bb5bcdb97a65323f71401722154a0cb84818f6a7",
+      "fastPath": true
+    },
+    {
+      "id": "5aa9f99eee053b346990ce83a7f23e4d",
+      "bytes": 75765,
+      "sha256": "82133166f19316426ce1538972636df9c1a0df070945699075474f97ac3a6830",
+      "fastPath": true
+    },
+    {
+      "id": "4b470c6181e008ecbab12160996ff12a",
+      "bytes": 30033,
+      "sha256": "9da6f43967a84b3f9573a4a140a3e3ef05f37a60e64efd923cc0e9a733d63a78",
+      "fastPath": true
+    },
+    {
+      "id": "063f19d8af6e659fc834875a75b34ab4",
+      "bytes": 58885,
+      "sha256": "0575bc9e47ba726e30f73c03a9c93d4f2c0058999592f4d2bc04b2949118de9e",
+      "fastPath": true
+    },
+    {
+      "id": "5403bcdc800b74281859cedf032109df",
+      "bytes": 32557,
+      "sha256": "9bedfb558e95f7fe7bb7ce1d90330e01d3ec7e6babcbe893b71bd87d54f2fde1",
+      "fastPath": true
+    },
+    {
+      "id": "2a172abc15655c8093c02980fed88658",
+      "bytes": 64514,
+      "sha256": "42c8df5c38af5e558bf46c96fe1281c9bdbd5041ba70c052f19a4d5b6f604f2f",
+      "fastPath": true
+    },
+    {
+      "id": "392e04c01646505393b4aa840099a89e",
+      "bytes": 57085,
+      "sha256": "daca74ec7be017104b881af67771401d93e21533b5d0c3ce27134c45a04e4718",
+      "fastPath": true
+    },
+    {
+      "id": "ef5a0b8a2174b9b352d038c766d4dc53",
+      "bytes": 29197,
+      "sha256": "0288f60b5a7644cf4f6b3fc948e4575e9920cbc5b29f9129ee92023bb1493202",
+      "fastPath": true
+    },
+    {
+      "id": "eae05858c0e7eabd6892aff590b56766",
+      "bytes": 58346,
+      "sha256": "7875b4faee51906888271332460ec75b97042a5b919594656ba03907f5fd983d",
+      "fastPath": true
+    },
+    {
+      "id": "e49e89d7f91c87532b0d7ab3f72e1adb",
+      "bytes": 29673,
+      "sha256": "1ff59ea62731067d16c163f9233f5038fddd0dce5f354c9c8f6c652ab390ae08",
+      "fastPath": true
+    },
+    {
+      "id": "5cf6b03fe4d2939141896ce500fd61ae",
+      "bytes": 78124,
+      "sha256": "32a37a7eece275dc4ed1dea0f8c8cfb4afc94c142f4f1e796ce5e7e06d42c327",
+      "fastPath": true
+    },
+    {
+      "id": "58d31b28527186c43f27f6b1b73892f4",
+      "bytes": 38655,
+      "sha256": "d3f3bd020cf220c301006e9843d09be752dec1fcda81cd1ff0c8b3c221803e51",
+      "fastPath": true
+    },
+    {
+      "id": "9dc71a35922561c58aa9220230e07c0e",
+      "bytes": 78072,
+      "sha256": "dfea1ea21cc41cd0743fa50709f7c70aec39ab692f89d9734f51ad3de0e4ded0",
+      "fastPath": true
+    },
+    {
+      "id": "3c50f992a98f68113f07bf8e6aecbfca",
+      "bytes": 36386,
+      "sha256": "31eafb1767bfdf1590533da15ab0864ea4bbc6e058f41bceae3a70d492d69417",
+      "fastPath": true
+    },
+    {
+      "id": "c92ad10d93c6bdd18f4d6950b05915c5",
+      "bytes": 72895,
+      "sha256": "4984ca478452a29b5abae83c1a0ec47c2b200bb4e7b38beee7c1f525129ab338",
+      "fastPath": true
+    },
+    {
+      "id": "8a9737709211a7cebda9a69a9144593b",
+      "bytes": 37608,
+      "sha256": "255e6a6466c72fab7cb1b268cfee1f70e3c12e4af8457620e7379623a774f863",
+      "fastPath": true
+    },
+    {
+      "id": "c7e5fe87070f4796a1474da2d275a80d",
+      "bytes": 75765,
+      "sha256": "7e48a277bd1ace8332878daa07284c2f4bc85eb6768c6d5c692219b86e4827b3",
+      "fastPath": true
+    },
+    {
+      "id": "006d04a11dc2b04e8b9e1504e43d8e67",
+      "bytes": 30033,
+      "sha256": "8bac310a85e84e1719ef622568ac7f85517e487ccfd968e0d7872d88c0cf2d2f",
+      "fastPath": true
+    },
+    {
+      "id": "13d664a6a2d858891fb6ca65656daeff",
+      "bytes": 58885,
+      "sha256": "c0b057c570b69aa391bdf535323c187e7c34af90f5b447ef33b4ab39cfa23748",
+      "fastPath": true
+    },
+    {
+      "id": "00ac12763db4bb04859a463b70a9dfd1",
+      "bytes": 32557,
+      "sha256": "85a405c77108e67f5dcc3e17f41c027ef99166ca53a06d9e3fe240572c5f40a5",
+      "fastPath": true
+    },
+    {
+      "id": "34e7fd7597ecfa8e9a5fdb98143656e4",
+      "bytes": 64514,
+      "sha256": "4bdf3a210ec38596fee1fad2f0ad4e93dc92f5241b9bdbf8fde181c9a86a7a58",
+      "fastPath": true
+    },
+    {
+      "id": "79fdbd5b467881190777e5d76516c103",
+      "bytes": 57085,
+      "sha256": "faaebcf84689e1a4834093eb8b6ccf210dece61d31436ab02c0bd6c6a69d366b",
+      "fastPath": true
+    },
+    {
+      "id": "5905ed61205eb7b0a75d07e57c452be6",
+      "bytes": 29197,
+      "sha256": "bce1e20e201f3e5e5853c69d235c05a2ee2c0a9f9ab90a793e8d3c6b8b4f1793",
+      "fastPath": true
+    },
+    {
+      "id": "a12f0bb92d4c221b3d5741259c67264c",
+      "bytes": 58346,
+      "sha256": "8a721862728a17dbb1fd4b9f146b0974539b944a84d6fe003db843f90f7be597",
+      "fastPath": true
+    },
+    {
+      "id": "b209cd660f946fa1f8eb2b93e760b4ae",
+      "bytes": 29673,
+      "sha256": "7453b8217a5f5f72e16c1cf10f78b0602a9a0ec46d01697dec44fc76329e87d6",
+      "fastPath": true
+    },
+    {
+      "id": "6ee8448fdd927ae4f8c616bfa38ece91",
+      "bytes": 21096,
+      "sha256": "6de862f18829927261d1027e91c4c55a83994f21be8b6b0fb92feb0257ce5de0",
+      "fastPath": true
+    },
+    {
+      "id": "47f1a06fbb5efe772e5b35aa49cc3681",
+      "bytes": 40019,
+      "sha256": "7e579242604f13e027b19b455d0a51e4c04d93773eb7e44c4e1192a74dc086f4",
+      "fastPath": true
+    },
+    {
+      "id": "b309a155921a32dd9a17177bfaaf5f94",
+      "bytes": 41293,
+      "sha256": "0f31a447fea120a62d63031578636faaa3d740b7479b37942c3374af7f94b8f8",
+      "fastPath": true
+    },
+    {
+      "id": "6efe9acda272538f9216388f4e243ffd",
+      "bytes": 83535,
+      "sha256": "351d2c920900704832de4240221734633befce0666be4f68ab58d7e10a42fefa",
+      "fastPath": true
+    },
+    {
+      "id": "471d389dc1e3370e751a5613361e0122",
+      "bytes": 43299,
+      "sha256": "f94283ef8bfb72c21db43a518f9de9408de78dde780e09f874a1e1afe2026bf1",
+      "fastPath": true
+    },
+    {
+      "id": "2a79a10dbeb60222126f6bebf29d7b5e",
+      "bytes": 88421,
+      "sha256": "b64acf356b86853691b820e5f14c07783fb8ed765f126464c0dc96bf92f3cdac",
+      "fastPath": true
+    },
+    {
+      "id": "cd183fbf3460fc25071f1e2beab74de0",
+      "bytes": 38897,
+      "sha256": "c5b68a7b05ece2e8bb44f8798d21a0a19868ca18be0c85f13828766a21d5bc00",
+      "fastPath": true
+    },
+    {
+      "id": "359585c21a81f39123f4037a4134cc9f",
+      "bytes": 38655,
+      "sha256": "c00606647ebabce8ed5725784cfe36647f94d988b923a0b76bba22048bfedd8d",
+      "fastPath": true
+    },
+    {
+      "id": "4d83ea24cae8277b56fc9027cd803bc6",
+      "bytes": 78072,
+      "sha256": "b000d3d0a605f96082dac967926ec57646475e76990990fd87f651436c17c54f",
+      "fastPath": true
+    },
+    {
+      "id": "ddf1477b6d8a3714d99518f01d7741bd",
+      "bytes": 36386,
+      "sha256": "2de5908f6b663c07d4d1fb66212c66723f09372227be8af40c119f23db8d005f",
+      "fastPath": true
+    },
+    {
+      "id": "43bd9888cd7e6932e24cab11dc568461",
+      "bytes": 72895,
+      "sha256": "8aad123a0438eaa30e2a44015251cb4f908cd4406e174488c12b9e2fbb247464",
+      "fastPath": true
+    },
+    {
+      "id": "d29d6f6aeb8b68dd007037c576b043f3",
+      "bytes": 37608,
+      "sha256": "28e3ca1001c03465a9d48f660c5d3c4dcb7c961ab389045a28b728d66e59d464",
+      "fastPath": true
+    },
+    {
+      "id": "96cdc1d15c8c887558cea7878cfd3ed1",
+      "bytes": 75765,
+      "sha256": "bd26de773d63b5dcaf714c7f4d21aed765262beaac4c1585a0db332ff834225e",
+      "fastPath": true
+    },
+    {
+      "id": "c411ad3caac636a955cfc86d30c99102",
+      "bytes": 30033,
+      "sha256": "6bcf016e3c4412a4bf1c42f505e7cff2ff57b0127c62311861b14427a502fbd0",
+      "fastPath": true
+    },
+    {
+      "id": "0355cb6b0d2c644ad863c926329746bc",
+      "bytes": 58885,
+      "sha256": "71d9a07894d4914f261d273e8caf84cee597b981409baf09fe3209bfcc95a896",
+      "fastPath": true
+    },
+    {
+      "id": "18885759541c854aca509197eb153f5d",
+      "bytes": 32557,
+      "sha256": "6e0a660c87b299eba3dc01d01b47918867767c4eafd253864e93d25359fdaac2",
+      "fastPath": true
+    },
+    {
+      "id": "e69c032e3bb6d5faa3cd21734e1090f8",
+      "bytes": 64514,
+      "sha256": "38516d275ab7bad17c5b4804579d84e29d27b1b972ab1fabf5360ba05918d315",
+      "fastPath": true
+    },
+    {
+      "id": "ae2efaa72b0d381d8d68361e14a90e77",
+      "bytes": 57085,
+      "sha256": "e1d788e2c2bbe2bf7c6121eb0379e2e98fe4055748cd783edd47708cf50ae12b",
+      "fastPath": true
+    },
+    {
+      "id": "7e79ec32178824ae42a881edfc400cd0",
+      "bytes": 29197,
+      "sha256": "cdab76a82c36c826687931c67d76ff3ad55b968684bab6787860117f0dcda4b0",
+      "fastPath": true
+    },
+    {
+      "id": "b6975ed3446b45839a0c249714b8ed79",
+      "bytes": 58346,
+      "sha256": "3ecb20baa863dc68839074f4d2a150c3b0e6f10c4e9aabb8a1fed8c4e34cd741",
+      "fastPath": true
+    },
+    {
+      "id": "6b43dcd9d29fb08f4ac7bff3e8278749",
+      "bytes": 29673,
+      "sha256": "d20218eb24d2d581ca64a2de6101d5292f5b94659684a6b30daec1533101c4c8",
+      "fastPath": true
+    },
+    {
+      "id": "ba87b2c64a7189f4d46562d4f344744c",
+      "bytes": 21096,
+      "sha256": "ba13811ae82e244494b99515d68696fc6097f1136c5514fe97818939c0fba07a",
+      "fastPath": true
+    },
+    {
+      "id": "b801ec78926ada734f7ea39ffd99805b",
+      "bytes": 40019,
+      "sha256": "58fc87cc0d730804e97e28a544638c6edbc608b06283b0b01667b24457935ae5",
+      "fastPath": true
+    },
+    {
+      "id": "0bcd74c678a8cec9580bfb4b5934a40b",
+      "bytes": 41293,
+      "sha256": "355e4456c61d5590a5dd99ebba577449d5fe97161e0d70c109194f6b263d2874",
+      "fastPath": true
+    },
+    {
+      "id": "0c63f7aa81ca070841838a5fabd997fb",
+      "bytes": 83535,
+      "sha256": "ed4efab7c6b48b4353434fcc234425f7925d3cf93a47e878afe69811cae393a7",
+      "fastPath": true
+    },
+    {
+      "id": "046568092c48a87d38a58ea76fc29c7e",
+      "bytes": 43299,
+      "sha256": "1f9b2f1a4147b0766de90b6ace619a46ad374411eef0e1fef0858d9ba31429c4",
+      "fastPath": true
+    },
+    {
+      "id": "d6b87656cdc62e68c13a089db48ce1dc",
+      "bytes": 88421,
+      "sha256": "c097a893d94ca8374f1055d445c25ac327d40a76c88c14054478126c34ec5225",
+      "fastPath": true
+    },
+    {
+      "id": "c31bf0b7b65179a61330f396af0ed173",
+      "bytes": 38897,
+      "sha256": "48428f05e127b292bfee3ed48ebd75f281c32e3a3caa405d1a4aa54386190eef",
+      "fastPath": true
+    },
+    {
+      "id": "05018e857e28eac9a1ca558a4ed9fe7f",
+      "bytes": 78124,
+      "sha256": "9d798dffcff318ecfec2b3f7b248d7399bd4f54ab76d633fb0389bfab75d75a4",
+      "fastPath": true
+    },
+    {
+      "id": "8c377fecb5a94684f5d74dd76080ee3c",
+      "bytes": 75765,
+      "sha256": "9355283d504ef1a1c8538c296e93462f57d8e960fbdcb57dfae72d7523762fa4",
+      "fastPath": true
+    },
+    {
+      "id": "cbb5129a980998763abd2edf8e3b9c6c",
+      "bytes": 30033,
+      "sha256": "c7fae4de592c120cc904755f5a9576091eef31862c96d4509b1cc092925e948a",
+      "fastPath": true
+    },
+    {
+      "id": "b0dd4cef3e03a62e3aa535ab068b4ec1",
+      "bytes": 58885,
+      "sha256": "edbdf246dea20896da5044c5396128ac3cb87b5769ab13534399b7f88f6bcbba",
+      "fastPath": true
+    },
+    {
+      "id": "74f05f65e62b57774e589ef6e10193bb",
+      "bytes": 32557,
+      "sha256": "c8f08f0d4dbbf21e5e7247474471b249cf4cdd19c8bc31dc4cc6b08273e99d9b",
+      "fastPath": true
+    },
+    {
+      "id": "2f5e587719a37352e524c0db1711241a",
+      "bytes": 64514,
+      "sha256": "66d17d0f232f775ff7bb3d7622a9cae84a1b59785fdb0c27dce079087e0a0a82",
+      "fastPath": true
+    },
+    {
+      "id": "603cb5708151a5a2102f36f5bfa144d5",
+      "bytes": 57085,
+      "sha256": "2708ae9f732ce4ddb70ff7e8c16162f848a595396793973333b9fa5d6b7297c5",
+      "fastPath": true
+    },
+    {
+      "id": "eb698bf1e445698fea417e89efec2984",
+      "bytes": 29197,
+      "sha256": "dbaf61f5276c4d6c86bfa6a969a2ca5d0b434b0e1d66c538010175dda54c5e8e",
+      "fastPath": true
+    },
+    {
+      "id": "3c4361ca940345c386324ef17cf834ca",
+      "bytes": 58346,
+      "sha256": "d84c4d707d378893b849e2e6e31c8f270e7342093fec84bd1741e5160f0f9a84",
+      "fastPath": true
+    },
+    {
+      "id": "4d1faac293260a3ee49cbb23ba8c175f",
+      "bytes": 29673,
+      "sha256": "9f90ad6c6802a65a6615c40811256022a829c523b3bc21c03273e00eb14176c1",
+      "fastPath": true
+    },
+    {
+      "id": "84cf95c020eedbc1646a5da8c20e5a0d",
+      "bytes": 21096,
+      "sha256": "02352a9cd2220d68d684ff7a0f3bcf8cfdacfd974972ebd228264225756a21b4",
+      "fastPath": true
+    },
+    {
+      "id": "da1265694cec52bc2e3e8f762e6fa2ad",
+      "bytes": 40019,
+      "sha256": "4b8bbadecb5f792b4428a489a01f7a658ad4b6fd5149e109ddc1d8d4fa4b6dd8",
+      "fastPath": true
+    },
+    {
+      "id": "576e31caa9b88ab72067111e843e4280",
+      "bytes": 41293,
+      "sha256": "ffcd9743206c9ac13735bdd8e20016add3f4cab13e1ceb1ad82e09b39a67c611",
+      "fastPath": true
+    },
+    {
+      "id": "4e1d5b681a2cdee7b7f3a2eb1ff17948",
+      "bytes": 83535,
+      "sha256": "355fdbf408a43be6eb6fe8b795a2b94668143dfd446275bdc79c98ea232b01fe",
+      "fastPath": true
+    },
+    {
+      "id": "99b01826e45fedf26200b9129ba8f0ce",
+      "bytes": 43299,
+      "sha256": "c74d6d32b8dd89cdf4e29c7632d4da2ebc3a499bcd8c38892550f1cf5733f9b4",
+      "fastPath": true
+    },
+    {
+      "id": "bbaad19bb3c2429e3ae9ec378ae14fcc",
+      "bytes": 88421,
+      "sha256": "50810ae78e15993f39f01138badf918a9ab7898dd5869f3a40455893e4e22ac2",
+      "fastPath": true
+    },
+    {
+      "id": "e40e0cfecc970dedff071ad916d9e5d2",
+      "bytes": 38897,
+      "sha256": "667ca1a357b027333737db9f6afc33942627f9a750d1589948f0cc2fed26cbbb",
+      "fastPath": true
+    },
+    {
+      "id": "1945f988e7c52562942e02d4cbc68388",
+      "bytes": 78124,
+      "sha256": "5bda6354419f9c1022bc31819f91a477e2210a7ff3310bc3cee56ee0b9bc76ad",
+      "fastPath": true
+    },
+    {
+      "id": "065cad68f7394408e85f1cf82864104e",
+      "bytes": 38655,
+      "sha256": "7ac975b48bd4878c227fb810c8a538dc13f9a826c3b52c5eb7eca9a2dcb8e14c",
+      "fastPath": true
+    },
+    {
+      "id": "b14b166bac60de8e8b6db47e35f5d448",
+      "bytes": 78072,
+      "sha256": "d87a52207d0c442d13ddfa4038403609873dc9d1756e8a9d9d283fc15cf2f0bb",
+      "fastPath": true
+    },
+    {
+      "id": "e9df2876b62aad14d9e9448a490d0558",
+      "bytes": 36386,
+      "sha256": "e75c6fbe9789ea65630a8267461e15aaa558b16fa782960227b8df0dbdf0da95",
+      "fastPath": true
+    },
+    {
+      "id": "5513d644c8966ae994c25c430a3bf5aa",
+      "bytes": 72895,
+      "sha256": "edc2782cdc2c5e36d79a7fd4b9b3793cf1baf6b51b8aa0e389b0b269be223c11",
+      "fastPath": true
+    },
+    {
+      "id": "364693facb39ec47e14f4849e435cd98",
+      "bytes": 37608,
+      "sha256": "5809e625ae8e377eeb9ea10ffdbc7032d9970b87bbd8ca109cebb3757ab3632c",
+      "fastPath": true
+    },
+    {
+      "id": "e5b5a7b3353f6ce9111eab731876dbdb",
+      "bytes": 30033,
+      "sha256": "85e6f671124fbc005bf2ebd06e71e2061733d032c0bf6991575356a0e05a9211",
+      "fastPath": true
+    },
+    {
+      "id": "83ee89bbf216ea435cee20a1ba2fa5be",
+      "bytes": 58885,
+      "sha256": "4c428b08cb5d36ce4ad17d69fd8567c5fe19a6b25046ae8d12e62b83c73c6121",
+      "fastPath": true
+    },
+    {
+      "id": "fab1ae044e292de3e309bcf04c97a0a9",
+      "bytes": 32557,
+      "sha256": "c626f83fc5f59b8f2e438c9472315e5dc82af41f5b73ed6af6e051704ebacb87",
+      "fastPath": true
+    },
+    {
+      "id": "41bbd266bc0c75ce09cde020e2f0ab78",
+      "bytes": 64514,
+      "sha256": "2c881de71d5ad9bdbe5450a6f3030bf6d810e4644f24a0d5fee6f06de9ea13ab",
+      "fastPath": true
+    },
+    {
+      "id": "53f5dd8efa6e0d5a97020ad1070cd52b",
+      "bytes": 57085,
+      "sha256": "804a3eb9bbab943ed3ad61deb56e72fb80bbafbda302c1737cf43494954d0e05",
+      "fastPath": true
+    },
+    {
+      "id": "dee18389a174164e142492192fe2dd4f",
+      "bytes": 29197,
+      "sha256": "d1e7e536bddef52f3fe761a56ef97c0946ac7f06d5d66090555bbd853b760c19",
+      "fastPath": true
+    },
+    {
+      "id": "24aee95a379ee6874630d40b931c4f7c",
+      "bytes": 58346,
+      "sha256": "970ebdd9cb962cf37b1e697b0ab712fa8f34a1f1a98701125ff923cae96eab8c",
+      "fastPath": true
+    },
+    {
+      "id": "aa21f3dfdc311a69df26b0a049b1ad73",
+      "bytes": 29673,
+      "sha256": "dfed3ef23633154abae122d52bc633d503d5b8928b23042688fd47c5b541fcec",
+      "fastPath": true
+    },
+    {
+      "id": "0e3165f724785bac6ac22779886b2e6d",
+      "bytes": 21096,
+      "sha256": "c6ee1bb09c273f488c651bfb0807a144bd51cbeef993dc244f330b63f38222b9",
+      "fastPath": true
+    },
+    {
+      "id": "4799bb18a5c3796d0c8e7e51cda56e0f",
+      "bytes": 40019,
+      "sha256": "567210c38910fb163f62ac55301d145f848349b9bcba0449b4c5ebc8677685f8",
+      "fastPath": true
+    },
+    {
+      "id": "7ece1ac7ddaf2d3746916f53d0c1efaa",
+      "bytes": 41293,
+      "sha256": "4144d7b74798258357f99af8e5b12324c64609bd5031e46af434ca35766d7cb6",
+      "fastPath": true
+    },
+    {
+      "id": "e520ff318af0bcee26d3bfdbc17fe676",
+      "bytes": 83535,
+      "sha256": "b8f0b953f804e1dce32b1b2cca8c823990b1bcae918cbf106d6ed3fbb2b05a1f",
+      "fastPath": true
+    },
+    {
+      "id": "4635d054c4ca06840079512151eed529",
+      "bytes": 43299,
+      "sha256": "76735499bf29ca732d1ca2fec0f81563d9eaeb70543f5cde68304bfee395dc5c",
+      "fastPath": true
+    },
+    {
+      "id": "e44f2ad15b9c9767077931bfa8867b31",
+      "bytes": 88421,
+      "sha256": "e51c1c3fb5a2db9008f431e5ee65709d27d0181b0c6b4b2cc4ca0e709e1c613a",
+      "fastPath": true
+    },
+    {
+      "id": "b8c582368a2f80b5797363ffa575cc82",
+      "bytes": 38897,
+      "sha256": "dc6c27c44a3c3893dbfcc7b3de8d1fa0674a8cd060e0a541fdb93f2c773fc5cd",
+      "fastPath": true
+    },
+    {
+      "id": "8017429794f30fa83e7dec77461a4cca",
+      "bytes": 78124,
+      "sha256": "400d1b26e96b2ec61f09524ecd07c54f68a19ca6db5ed08e227c2a6545a8f47f",
+      "fastPath": true
+    },
+    {
+      "id": "b921236323c8a56ddf0b27c81be86fd6",
+      "bytes": 38655,
+      "sha256": "5fa736a7486e327eab24dcb46ed817639162802da9027266466c2d786e967a77",
+      "fastPath": true
+    },
+    {
+      "id": "a89f8d16af51d6d56bb1b60da1d7d6f1",
+      "bytes": 78072,
+      "sha256": "74cc716fad3bdb247abcfa65320fe677f7a1d0bd7758bb96e9dbc46515dcc704",
+      "fastPath": true
+    },
+    {
+      "id": "32613afe3ac4bcefe2642308921ae112",
+      "bytes": 36386,
+      "sha256": "4d2099b8675743c89bab47281c45e67d240f4401dafe47f1b774fe20570b1cd4",
+      "fastPath": true
+    },
+    {
+      "id": "c967b0796d932304a672de8d13c4ee27",
+      "bytes": 72895,
+      "sha256": "78f637c9555d7fd2586d78ddaed54b66f71731197c6a673324243d65ca93c24f",
+      "fastPath": true
+    },
+    {
+      "id": "1ea13a6260d358cca2ee1f5fb55c95ba",
+      "bytes": 37608,
+      "sha256": "8ee162b16a918d63b2e0ea4c92d6339d6e0a7a9fc5ec40b9b3421827ac00d3ac",
+      "fastPath": true
+    },
+    {
+      "id": "33a1714936e7fc9a393ea96bad32a840",
+      "bytes": 75765,
+      "sha256": "73c0090d4c9c5278225018bf67d6ee0e9c2ef8756fc4a0b99701bef9e6bdecc1",
+      "fastPath": true
+    },
+    {
+      "id": "bdbdae082ddace529a63019cfbbf314c",
+      "bytes": 29197,
+      "sha256": "66ddf7daa17179a9818149d370597994837959c966db3afa7582751f68ccf618",
+      "fastPath": true
+    },
+    {
+      "id": "0f66e20e418a7a2386c43d8a874b3f18",
+      "bytes": 58346,
+      "sha256": "46ef94810b7bdc6525a6deedeba035ac713b930686b809514cf6fa25bfa3e6a5",
+      "fastPath": true
+    },
+    {
+      "id": "b21306f7d223cc86e3627fa886f880c4",
+      "bytes": 29673,
+      "sha256": "d240fd3548d03c257539cf9af49f181743c060c3bb6ae5908582d660404fcab8",
+      "fastPath": true
+    },
+    {
+      "id": "b2bf5ee18dc193682356120b8c98f105",
+      "bytes": 21096,
+      "sha256": "45cb0a9120957c5c972556928bba1e89d90abb8c04a4a08c2cafeac8b4355be3",
+      "fastPath": true
+    },
+    {
+      "id": "a6043ad7d15abee7392d14455a344e45",
+      "bytes": 40019,
+      "sha256": "20210303bc39bd8c79bcd894ac73e68b53f3cfc1dafcd6b2b724e5d6d2de4f0b",
+      "fastPath": true
+    },
+    {
+      "id": "6ca7d7fa5b0a7f85078be37ac901e85a",
+      "bytes": 41293,
+      "sha256": "eb3f55699da8606b267e7437737060e060f69e40333c7e6862c2603b7cb8243d",
+      "fastPath": true
+    },
+    {
+      "id": "025d57ea082fa69b2f814505c858a4a2",
+      "bytes": 83535,
+      "sha256": "871ecac3f2a9212fbbed61b14ffb3c353e05bc51bfddc1d3c482500baee9844c",
+      "fastPath": true
+    },
+    {
+      "id": "b6db8a22c37225f0c549d26711b895c0",
+      "bytes": 43299,
+      "sha256": "e5cf3f009f1c4a01927ce35686fed041e61691a69d2358b603dd4f9ec620c97f",
+      "fastPath": true
+    },
+    {
+      "id": "0f9517c5b8b622a4376e509ea11c21d5",
+      "bytes": 88421,
+      "sha256": "6c4cd3ac82d1b53b447c81b31916b8adf414c5689348c1f408436298368ca8b1",
+      "fastPath": true
+    },
+    {
+      "id": "0a6872a3b438cdc783fc2c84341c306b",
+      "bytes": 38897,
+      "sha256": "5859dd52aab394efcaa0713f384fcaaac6303f15aca29b51943bac790c73b8a1",
+      "fastPath": true
+    },
+    {
+      "id": "ecab2491873cdfdc1b4aece3c703b872",
+      "bytes": 78124,
+      "sha256": "03ff14d0ce969c76fc4ef64b71bead5bf0741fac2f184d0b065cb3b7fd662d3a",
+      "fastPath": true
+    },
+    {
+      "id": "26fa3caf212a21d6d337ae44a9a59416",
+      "bytes": 38655,
+      "sha256": "8d7e2d8fec191f0c67f5be0ce1676c966fab5aa0d809d2333f261dd63adcdf7e",
+      "fastPath": true
+    },
+    {
+      "id": "032a233e94d83f9ba669c954153a2b25",
+      "bytes": 78072,
+      "sha256": "6e371830091cbc8d1bfa5a868c362ab7fb23fc0709df44359e451a84c57f2566",
+      "fastPath": true
+    },
+    {
+      "id": "c870276c517a12dae23cec1993e63778",
+      "bytes": 36386,
+      "sha256": "a330721da1b13f7bf90428f6ab2ea0c83530c9744124eb091ceba1e217d0af1b",
+      "fastPath": true
+    },
+    {
+      "id": "27d4685d5f60396a0389bf6af13c44cf",
+      "bytes": 72895,
+      "sha256": "20e55be982b46d574f9e8427364b057bf76bdfa58e59a06b085b3cb040f66a5f",
+      "fastPath": true
+    },
+    {
+      "id": "d75e10a424f77acc835834c435358091",
+      "bytes": 37608,
+      "sha256": "7247ec1e3e756cfed8748790c8e9a58fead83fb92d41c1d98374c38a1b3cd0b1",
+      "fastPath": true
+    },
+    {
+      "id": "03859f9f316f5ca0ec594d051a2bfb16",
+      "bytes": 75765,
+      "sha256": "9e635e01a87c06dcce37b17e2bdf6d67075ff950bc1f1e9b0d267f0b37aa0288",
+      "fastPath": true
+    },
+    {
+      "id": "d8245139b1c2a5b52b024afb6c24b15a",
+      "bytes": 30033,
+      "sha256": "7187aaa903db1edb210860633c4db651bfc474defdbe51df8c4152b1742c93bb",
+      "fastPath": true
+    },
+    {
+      "id": "77b91a3aa60f0b8e318988f9c0b37517",
+      "bytes": 58885,
+      "sha256": "0f919f3ac105ae321e3c3a8a68d065ef808635d8583050c77d63bf6e25624685",
+      "fastPath": true
+    },
+    {
+      "id": "e829bba6c4e58fbcb08dc8c156eda65c",
+      "bytes": 32557,
+      "sha256": "11f46c72c30ae77f2185e80312a3acbb95728210789d996644130a9d2f9d0703",
+      "fastPath": true
+    },
+    {
+      "id": "f5afb2b2ca1c8e9a68686f49b8b9ae6e",
+      "bytes": 64514,
+      "sha256": "a70eb5105763f4d9aca4cb4c47acf0ce3cc77c3952c49464d9c6a05a466e1bbe",
+      "fastPath": true
+    },
+    {
+      "id": "e7790d51d0defe1ddf27e9dd4a5173d2",
+      "bytes": 57085,
+      "sha256": "16fc89bb40d74302aee6c4f8b2ab493929244cebccc223f733f89daaf1b690b4",
+      "fastPath": true
+    },
+    {
+      "id": "f1eb11baa83e41748016b3fcf01c2376",
+      "bytes": 43299,
+      "sha256": "c016190c28015486acceeb51fcfd41ad907102a177ee86e8edeaeaaa0e1ac31f",
+      "fastPath": true
+    },
+    {
+      "id": "ff2ceedbe2099f1931d7e23b25fd1eba",
+      "bytes": 88421,
+      "sha256": "6a8656b4a985d1aaffc27e931d7fbf30f0f5f4f803b867d303a05ff2d7bee1a7",
+      "fastPath": true
+    },
+    {
+      "id": "32e88fca45734dd5d6cf01e7b3386ce0",
+      "bytes": 38897,
+      "sha256": "a23f18570b90b52b7845701a9abf0ffc8e8b35ec39a956a1de2a3743e35f1447",
+      "fastPath": true
+    },
+    {
+      "id": "bb2138f2dc6c3c20dc97f617219b7ab0",
+      "bytes": 78124,
+      "sha256": "407fef297b19982067cb49dce7c99e47cc0ec526cb61c70cfeadcb9cd5da6070",
+      "fastPath": true
+    },
+    {
+      "id": "a30ad875672d6bff2c1b0c127bebc6a2",
+      "bytes": 38655,
+      "sha256": "aa39c85c54bf0404516334e1a04536a8094f0d1ebe5956d99d5272a503fe697b",
+      "fastPath": true
+    },
+    {
+      "id": "1d9bcc086a42effe4b790818f3ac17e6",
+      "bytes": 78072,
+      "sha256": "81b03ee34d97da582f33294d7d8d98abc3279f4aa3261724f06bcacf5e483d0c",
+      "fastPath": true
+    },
+    {
+      "id": "506de1979a1d2b92586f5d813778298d",
+      "bytes": 36386,
+      "sha256": "735915b4b4a64ff74df7aaa4c1d75f2e60c28fabf6086ce349c06feff80dd45c",
+      "fastPath": true
+    },
+    {
+      "id": "33db691bf1e2e82c98f42501b617b228",
+      "bytes": 72895,
+      "sha256": "c2247e45e94436cacc585df570588302dc235d506717769d764d0c50c19cd1c1",
+      "fastPath": true
+    },
+    {
+      "id": "5fd71d1c8e2ed0ce9acf174300c424f1",
+      "bytes": 37608,
+      "sha256": "b697c191a95505f897e04beafa9aa8e5e54002d62f53f41a703f9e3e5e3dc5ad",
+      "fastPath": true
+    },
+    {
+      "id": "467d120cca49a1ea1cb7c475da180ef8",
+      "bytes": 75765,
+      "sha256": "cc78d5905e4577c5c8823e32490531e91fb5b4008ca9c53e2d7fe3bf24bfcd0e",
+      "fastPath": true
+    },
+    {
+      "id": "86eeb7bc6021b66dd8f08051bb313c7b",
+      "bytes": 30033,
+      "sha256": "c00f5044301456390976f6d08e8de54664b6ec2c6b542d47051d684c55f631fb",
+      "fastPath": true
+    },
+    {
+      "id": "f5399f6b7343f8d16861721fac1b5ef8",
+      "bytes": 58885,
+      "sha256": "5f5ab6ae68f9978d5b11b63b62ca43751695106b8d76e8e7dbfb16f7494b5d39",
+      "fastPath": true
+    },
+    {
+      "id": "fd48ddce525e1dc072596e04cd8b4291",
+      "bytes": 32557,
+      "sha256": "c690aa213bea4dbb2129727d2499e3575112f9a58df649b92abed818d33db511",
+      "fastPath": true
+    },
+    {
+      "id": "2e1939e74b49cd96937c9787792f7d3c",
+      "bytes": 64514,
+      "sha256": "f203b9508c016dd29feb1aab3d254a6429cd2e2141261faa606f208820095adc",
+      "fastPath": true
+    },
+    {
+      "id": "2b96046b74fcf32f23ae4795329886de",
+      "bytes": 57085,
+      "sha256": "8c7913ed30b3ab21030a3d2ce66e1defdad4adf7d677cb35d3e73bf4db3f60b5",
+      "fastPath": true
+    },
+    {
+      "id": "e87ed3a92547d1472e7ae8f247e0110f",
+      "bytes": 29197,
+      "sha256": "767bcc3dc954946b634b9abe797ef5b3e6131a0464bee3b6897fa920871c4df5",
+      "fastPath": true
+    },
+    {
+      "id": "5733f4d4bbf140e88f13e4be627139c2",
+      "bytes": 58346,
+      "sha256": "4e62b35301cdccb1446b266980bc44996a5a5feadb7c6f987918bda19edfe1eb",
+      "fastPath": true
+    },
+    {
+      "id": "06308d5b57e1f51d6159bfe204e2f8ed",
+      "bytes": 29673,
+      "sha256": "d745ac620f222937f7360053b7e26e9fc6a3ac2558218174ebe9da3a0333a6d7",
+      "fastPath": true
+    },
+    {
+      "id": "c24fcc7b3e46e33792d9b4568208756c",
+      "bytes": 21096,
+      "sha256": "fd30eb6963f9fbf17a4f35432506b185c5007b65d7bb11ef6913d9c63d88cdb1",
+      "fastPath": true
+    },
+    {
+      "id": "4cb894192ed4a71ee119d72b449936e1",
+      "bytes": 40019,
+      "sha256": "8f3438762c9bb9d8f39e9dbe4750dbf3b88d6f048a5b923b55a73fe71c517163",
+      "fastPath": true
+    },
+    {
+      "id": "1e81649fc6cebd4f4d0c0839ed49a29e",
+      "bytes": 41293,
+      "sha256": "0f371a81aa3fe2556923e0b4ca4f610569631226e849008623dfe4d9e97f9fe5",
+      "fastPath": true
+    },
+    {
+      "id": "af86975e3648a0277688b691e8d1ec50",
+      "bytes": 83535,
+      "sha256": "92519d95548eff03e01d8bb52c8bfedb4a516697fd4f6d734306466ff6230554",
+      "fastPath": true
+    },
+    {
+      "id": "d04e94f1dcda00ec0d55604142661cad",
+      "bytes": 38655,
+      "sha256": "2bc50a30079cbbea5d9100cd48b76b2638c7115643be1af6928af3347bb31811",
+      "fastPath": true
+    },
+    {
+      "id": "6d229e0e259ca9f8918de2b9a810d130",
+      "bytes": 78072,
+      "sha256": "187362c75e1836f4b15055650ed57455029c2a5575a1dcc228f1d6bbee80f5f4",
+      "fastPath": true
+    },
+    {
+      "id": "b6e88e39954b3b3570daa9eeebf330b1",
+      "bytes": 36386,
+      "sha256": "2fd521a1ba6f58c5786457e8e996f85de319ef1d84b9193257a6369f5062f966",
+      "fastPath": true
+    },
+    {
+      "id": "257e8f0214958ac6fc8d9f395ddc5587",
+      "bytes": 72895,
+      "sha256": "6cd57c1222c4b73074fd62beeabc344e251a21c20f043a955e894101e502c267",
+      "fastPath": true
+    },
+    {
+      "id": "14d19cb5ddabe36435c856b05c41bdf6",
+      "bytes": 37608,
+      "sha256": "2e0e607e729a64829a531d87619f0c7b93ababae927d5d7fb91528db5bb7c59b",
+      "fastPath": true
+    },
+    {
+      "id": "53fe6521e9115d4211000dbca5092558",
+      "bytes": 75765,
+      "sha256": "9c7c097d7458532de978ed69a17589fdf7d96ccbdb8f5725c3b748c142289be6",
+      "fastPath": true
+    },
+    {
+      "id": "60d9f647480968c3a35cf24640fa5cb8",
+      "bytes": 30033,
+      "sha256": "050eccafe4d810d556f70e1bf209cfe2ec7042b407bdf60634799b8a5af1a8f8",
+      "fastPath": true
+    },
+    {
+      "id": "91d4f05ddcd19c08e3b954ef7ffef8eb",
+      "bytes": 58885,
+      "sha256": "6b3f0ad6b8fec0666f5bc81cae9da7778e6755fce931a3e823beafbc1a22bd8b",
+      "fastPath": true
+    },
+    {
+      "id": "66a6909fda6d49da4243408419081b8d",
+      "bytes": 32557,
+      "sha256": "aff876657ffbef6ea049908a237dc6b336c8dea74401d3dc60fa1ebf3847b6d1",
+      "fastPath": true
+    },
+    {
+      "id": "ba218b6349d9ef9a0df2c8c8bd0f70b7",
+      "bytes": 64514,
+      "sha256": "27d63a6f8ca567cf066023f7591f7d6857267b5787871f116648d9a62735e37f",
+      "fastPath": true
+    },
+    {
+      "id": "90f738882d9e02d78307c33a1f0af4a4",
+      "bytes": 57085,
+      "sha256": "5d44085c7157fda9a7fc2664ad3baba8f647be0d8be66c9f8d0332bd05b94a95",
+      "fastPath": true
+    },
+    {
+      "id": "3af7ea5ead1bc02cbc73fa7b1e23c919",
+      "bytes": 29197,
+      "sha256": "ee5f3840d052e86778dfda8bd70a237a11ce9647950daf39a8245247f057f73e",
+      "fastPath": true
+    },
+    {
+      "id": "a1d5083afec1ae6e261ffc2a30996e27",
+      "bytes": 58346,
+      "sha256": "06ef5326054415396c7222f4db9095a7ddfacf198016c4513570687bf7668e0c",
+      "fastPath": true
+    },
+    {
+      "id": "c9d5695ff5e982c8988315b0f04aa66b",
+      "bytes": 29673,
+      "sha256": "a72d85eebd975fc8ebe58562bde5369574f5d1eae8df0c97551ad470b31914ab",
+      "fastPath": true
+    },
+    {
+      "id": "d0247cabe434880a0c0d2c372e955654",
+      "bytes": 21096,
+      "sha256": "c4b148ad33bff0808243afb1edd37c613a8f9362009aca749c8c5901b3010896",
+      "fastPath": true
+    },
+    {
+      "id": "874eae72a744c617e73a973707ab2652",
+      "bytes": 40019,
+      "sha256": "ca3bf6d5e304a41c7a4bacf6fb908d70cb3a0e3f566ac94155d37494f174ab1c",
+      "fastPath": true
+    },
+    {
+      "id": "e22d564353fded5d31f712fcb2c003b1",
+      "bytes": 41293,
+      "sha256": "7c24ff7a9f7e915538c3d2029f769a2d86f2237f3a6118055f01bff9cd8c3888",
+      "fastPath": true
+    },
+    {
+      "id": "611bd16176716224839a9cab465856dd",
+      "bytes": 83535,
+      "sha256": "00950865101ec5ddcfb26e29b6775092da830a4dfdaf8e8726a55b36e0c1c02e",
+      "fastPath": true
+    },
+    {
+      "id": "c79562a4050b518432469d8add84000f",
+      "bytes": 43299,
+      "sha256": "d02195f0a677429419681575ef40fac618a9efb46bd6ab958f6fcbeb74dee429",
+      "fastPath": true
+    },
+    {
+      "id": "5c7db41f3c0430992fa161c3262814a7",
+      "bytes": 88421,
+      "sha256": "2a5d9cf218185de64f49ca721d4d8218fbdaadfbbb26c31dd47d05c1c6cf2905",
+      "fastPath": true
+    },
+    {
+      "id": "b54146b6f87a39e0645d3a287ed97c21",
+      "bytes": 38897,
+      "sha256": "a01dae064e6fc9c0ab949a95fce458f3356c7624627291ae8a1accc7369315e9",
+      "fastPath": true
+    },
+    {
+      "id": "1d785dcc5abcbb40f5c75b638e475fec",
+      "bytes": 78124,
+      "sha256": "8005aa116ef061be630613d6e4f615d2313952dda1c9673f81ed1145d741e2c5",
+      "fastPath": true
+    }
+  ],
+  "observations": [
+    {
+      "repeat": 0,
+      "lane": "baseline",
+      "firstLane": "baseline",
+      "records": 176,
+      "serializedBytes": 9074840,
+      "elapsedMs": 14.545062000000001,
+      "exactMetadataVerified": true
+    },
+    {
+      "repeat": 0,
+      "lane": "candidate",
+      "firstLane": "baseline",
+      "records": 176,
+      "serializedBytes": 9074840,
+      "elapsedMs": 13.258188000000018,
+      "exactMetadataVerified": true
+    },
+    {
+      "repeat": 1,
+      "lane": "candidate",
+      "firstLane": "candidate",
+      "records": 176,
+      "serializedBytes": 9074840,
+      "elapsedMs": 15.513748000000021,
+      "exactMetadataVerified": true
+    },
+    {
+      "repeat": 1,
+      "lane": "baseline",
+      "firstLane": "candidate",
+      "records": 176,
+      "serializedBytes": 9074840,
+      "elapsedMs": 14.730237999999986,
+      "exactMetadataVerified": true
+    },
+    {
+      "repeat": 2,
+      "lane": "baseline",
+      "firstLane": "baseline",
+      "records": 176,
+      "serializedBytes": 9074840,
+      "elapsedMs": 12.985030999999992,
+      "exactMetadataVerified": true
+    },
+    {
+      "repeat": 2,
+      "lane": "candidate",
+      "firstLane": "baseline",
+      "records": 176,
+      "serializedBytes": 9074840,
+      "elapsedMs": 12.573551000000009,
+      "exactMetadataVerified": true
+    }
+  ],
+  "cpuSummary": {
+    "baselineMedianMs": 14.545062000000001,
+    "candidateMedianMs": 13.258188000000018,
+    "medianRatio": 0.9115250247816075,
+    "pairedWins": 2,
+    "worthwhileForListStudy": false
+  },
+  "errors": [],
+  "timingScope": "Three passes per arm over the same 176 preloaded actual byte buffers; original complete decoding/schema checking versus complete-byte UTF8/string validation and metadata-only projection. Filesystem, imports, input loading and comparisons excluded. Both arms retain metadata only; correctness controls warm code before timing.",
+  "interpretation": "Local CPU feasibility only, not a lower bound or installed/list performance result. No observation removed; no timing-based source tuning. Predeclared next-step criterion is three paired wins and at least one-third lower median CPU duration.",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "productionSourceUnchanged": true,
+  "payloadValidationSkipped": false,
+  "rawGetChanged": false,
+  "verifiedReadbackChanged": false,
+  "persistentCacheAdded": false,
+  "productionQualified": false,
+  "latencyQualified": false,
+  "nativeQualified": false,
+  "modelCalls": 0,
+  "producerCalls": 0
+}
