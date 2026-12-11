@@ -1,0 +1,44 @@
+name: Muse Ember — readable full-row plain prompt comparison
+on:
+  push:
+    branches: [ci/structural-readable-meta-20261211]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    if: github.event.created == true && github.event.deleted == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Build reversible readable views from existing snapshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16470968527/zip" > "$RUNNER_TEMP/observations.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16364577710/zip" > "$RUNNER_TEMP/package.zip"
+          printf '%s  %s\n' 42d19a5da90e6fbc1e6fd7a86d468915772883221ddd0e9c8d1a70a7d1d3cb74 "$RUNNER_TEMP/package.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/package.zip" pack/hugr-lean-0.8.0.tgz > "$RUNNER_TEMP/candidate.tgz"
+          printf '%s  %s\n' 172e5160c98c3bd764bf67aba4fc35394ac7362bbf20be4f9d3eb5a94c9c86b1 "$RUNNER_TEMP/candidate.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/candidate.tgz" -C "$RUNNER_TEMP"
+          python3 scripts/structural_readable_view.py "$RUNNER_TEMP/observations.zip" "$RUNNER_TEMP/package/dist/cli/structural-tokenizer-assets/tokenizer.cjs" "$RUNNER_TEMP/views.json"
+      - name: Ask Muse Ember directly with readable rows, default model settings
+        env:
+          LEAN_OPENROUTER_NATIVE_TEST_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 scripts/structural-meta-readable.py "$RUNNER_TEMP/observations.zip" "$RUNNER_TEMP/readable-evidence" "$RUNNER_TEMP/views.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: meta-readable-prompt-evidence
+          path: |
+            ${{ runner.temp }}/views.json
+            ${{ runner.temp }}/readable-evidence/
+          if-no-files-found: warn
+          retention-days: 90
