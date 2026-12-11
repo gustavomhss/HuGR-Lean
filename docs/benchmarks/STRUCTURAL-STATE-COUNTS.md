@@ -10,7 +10,21 @@ Native answered directly in all eight cases; compact used six row lookups.
 Total usage was 32,346 native versus 34,131 compact tokens. The installed
 recovery proof and the per-view 70% output floor remain qualified.
 
-The newest [repeated visible-format diagnostic](STRUCTURAL-VISIBLE-FORMAT.md)
+The newest [full ten-task explicit-state comparison](STRUCTURAL-EXPLICIT-FULL.md)
+passes answer quality and retrieval coverage but **fails aggregate economy**.
+Both arms answer **10/10 correctly**, with **42,281 native / 49,111 compact
+tokens (+16.15%)** across all 28 calls. The six details tasks add 447
+tokens, the two visible tasks save 820, and the two discovery tasks add 7,203.
+All eight lookups cover the needed fields and return 85 original rows in total;
+native answers directly throughout. H4 discovery alone adds 6,908 tokens,
+including an expensive first call before retrieving all 53 rows. Independent
+audits pass, and all 92 input files remain unchanged. The presentation retains
+the 78.66% output reduction but does not establish task economy across this
+complete set. The earlier +30.71% campaign and the favourable repeated subset
+remain separate; no product-policy change is promoted. Every pair and round is
+in the report and [run 48885772557](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48885772557).
+
+The preceding [repeated visible-format diagnostic](STRUCTURAL-VISIBLE-FORMAT.md)
 compares native, the current roster and explicit per-row states on **two reused
 visible-field tasks, four repetitions each**. All 24 answers are correct and
 direct. The complete all-call sums are **19,305 native / 35,709 current /
