@@ -53,3 +53,5 @@ External verification can warm filesystem caches; residency/hit rate is not meas
 A valid comparison may demonstrate a bounded implementation improvement while the absolute target or existing holdout floors still fail. Preserve those negative results. Any runtime correctness failure is a separate blocker. Do not promote this changed RawStore based only on the earlier unchanged-store foreground/lifecycle result.
 
 Keep the original producer/process boundaries and utility limitations explicit. No provider requests, new activation, release or merge are part of this experiment. The new source and measured evidence return to lead review with PR #245 still draft.
+
+Executed outcome: [bounded scan comparison result](W05-GRAPHQL-SCAN-RESULT.md), evaluated at `eef3836746546ab39b11131165b39367d4b8ff1c`. Correctness PASS; growing-store p95 improved against the control from the same run, but both absolute latency gates and both holdout floors remain HOLD.
