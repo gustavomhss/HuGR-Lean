@@ -1,0 +1,504 @@
+{
+  "harness": "frozen-observation-fixes-v1",
+  "executionRevision": "recall-fanout8-continuation-v2",
+  "auditSource": "fc19ab2459ccaf0d40ac6f663a9174f25298563b",
+  "source": "5364aa31ce0e8c52f0d0954b01f58408fc327458",
+  "model": "meta/muse-ember-1.1:free",
+  "provider": "Meta",
+  "inferenceConfigVersion": "muse-meta-mandatory-reasoning-default-v1",
+  "nativeActivationClaim": false,
+  "proofLimits": "Fixed installed-observation semantic replay and exact-JSON fixture oracle, not whole native host-session economy or general answer quality.",
+  "casesSha256": "559d3a635cbe3bc3446a38f7971aea99c2bcc670a88e8fbe897ec2cf04c49865",
+  "executions": [
+    {
+      "directory": "/home/runner/work/_temp/utility-fixes-continuation/prior/execution",
+      "planSha256": "88113ab43458d18899228c17606704df0c21fd90d5b24846cd82d0256c3d45d8",
+      "executorSha256": "9f68aa96f4b885e0169e964c9f89eba6b65191def27754712c74e95e45fb9380",
+      "executionRevision": "frozen-observation-fixes-v1",
+      "executionSummarySha256": "994c641d31faa3606cca339ddcc119b7d06af464123e7d4fe8c803fd0b52c460",
+      "counterCheckStatus": "matched",
+      "recordedStatus": "blocked",
+      "rawLocalCounters": {
+        "requestsAttempted": 7,
+        "knownUsage": {
+          "input": 6403,
+          "output": 7827,
+          "total": 14230
+        },
+        "knownTotalTokens": 14230,
+        "attemptsWithUnknownUsage": 0
+      }
+    },
+    {
+      "directory": "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution",
+      "planSha256": "bc74cca54b68a86a4ce76d066be9ec26aaada6c356c361db0465aaeb8e5b607d",
+      "executorSha256": "ae858adca4b21893bfd476f01921a9c827a2030823ed47d19880a671b95e2999",
+      "executionRevision": "recall-fanout8-continuation-v2",
+      "executionSummarySha256": "3b0d6c14141a562535029832233100528f6678e3241270cbb5b65d3a8d907e74",
+      "counterCheckStatus": "matched",
+      "recordedStatus": "completed",
+      "rawLocalCounters": {
+        "requestsAttempted": 75,
+        "knownUsage": {
+          "input": 141879,
+          "output": 90261,
+          "total": 232140
+        },
+        "knownTotalTokens": 232140,
+        "attemptsWithUnknownUsage": 0
+      }
+    }
+  ],
+  "readerFork": {
+    "originalFunctionSha256": "58eae30e6c711259dce5d0143e5a55ce2f61847a6f4f1947d50309a131579fa7",
+    "forkFunctionSha256": "bdc1d847098f21fba3442d7bb766405f68af65a7beeac920e7139a41a5e04fe9",
+    "allowedChange": {
+      "before": "len(tool_calls) > 2",
+      "after": "len(tool_calls) > 8"
+    }
+  },
+  "errors": [],
+  "callErrorCount": 1,
+  "newCallErrorCount": 0,
+  "expectedHistoricalBlockedCallCount": 1,
+  "unexpectedHistoricalCallErrorCount": 0,
+  "taskErrorCount": 0,
+  "historicalInterruption": {
+    "case": "summarize-shell-recall",
+    "repetition": 1,
+    "arm": "lean",
+    "knownUsage": {
+      "input": 1264,
+      "output": 683,
+      "total": 1947
+    },
+    "requestedRecalls": 4,
+    "executedRecalls": 0,
+    "generationId": "gen-1797025217-8RnGVc6MMgFjAXgHThjX",
+    "path": "/home/runner/work/_temp/utility-fixes-continuation/prior/execution/tasks/summarize-shell-recall/r1-lean/call-1",
+    "errorsPreserved": [
+      "tool_call_shape_invalid",
+      "extension:[Errno 2] No such file or directory: '/home/runner/work/_temp/utility-fixes-continuation/prior/execution/tasks/summarize-shell-recall/r1-lean/call-1/tool-0/tool-receipt.json'"
+    ],
+    "gradeInterpretation": "The unchanged v1 reader grades non-final tool-request prose after its cap failure; this is not a model wrong-answer event."
+  },
+  "statusCounts": {
+    "PASS delimitado": 5,
+    "PASS contenção por identidade": 2,
+    "FAIL econômico": 2
+  },
+  "diagnosticStatusCounts": {
+    "FAIL de qualidade": 1,
+    "FAIL econômico": 1
+  },
+  "attemptedCalls": 82,
+  "uniqueGenerationIds": 82,
+  "knownUsage": {
+    "input": 148282,
+    "output": 98088,
+    "total": 246370
+  },
+  "cohorts": [
+    {
+      "executionRevision": "frozen-observation-fixes-v1",
+      "attemptedCalls": 7,
+      "knownUsage": {
+        "input": 6403,
+        "output": 7827,
+        "total": 14230
+      },
+      "unknownUsageAttempts": 0,
+      "knownSubcounts": {
+        "reasoning": 6863,
+        "cachedInput": 2140
+      }
+    },
+    {
+      "executionRevision": "recall-fanout8-continuation-v2",
+      "attemptedCalls": 75,
+      "knownUsage": {
+        "input": 141879,
+        "output": 90261,
+        "total": 232140
+      },
+      "unknownUsageAttempts": 0,
+      "knownSubcounts": {
+        "reasoning": 81742,
+        "cachedInput": 81552
+      }
+    }
+  ],
+  "knownSubcounts": {
+    "reasoning": 88605,
+    "cachedInput": 83692
+  },
+  "unknownUsageAttempts": 0,
+  "unknownSubcountAttempts": {
+    "reasoning": 0,
+    "cachedInput": 0
+  },
+  "knownUsageFromFailedCalls": {
+    "input": 1264,
+    "output": 683,
+    "total": 1947
+  },
+  "knownUsageFromIncorrectAnswers": {
+    "input": 27150,
+    "output": 27642,
+    "total": 54792
+  },
+  "duplicateGenerationAttempts": 0,
+  "unexecutedTasks": 0,
+  "validPairs": 33,
+  "reusedV1ValidPairs": 3,
+  "newV2ValidPairs": 30,
+  "attemptedPrimaryTasks": 66,
+  "terminalPrimaryTasks": 66,
+  "initialCorrectTasks": 54,
+  "firstAnswerCorrectTasks": 63,
+  "firstAnswerObservedTasks": 66,
+  "eventualCorrectTasks": 63,
+  "answerRetries": 6,
+  "recallRequests": 18,
+  "successfulCLIRecalls": 18,
+  "successfulFindRecalls": 18,
+  "historicalRequestedUnexecutedRecalls": 4,
+  "globalCounterAudit": {
+    "globalKnownUsage": {
+      "input": 148282,
+      "output": 98088,
+      "total": 246370
+    },
+    "globalKnownTotalTokens": 246370,
+    "globalRequestsAttempted": 82,
+    "globalAttemptsWithUnknownUsage": 0,
+    "priorRequestsAttempted": 7,
+    "priorKnownUsage": {
+      "input": 6403,
+      "output": 7827,
+      "total": 14230
+    },
+    "priorArchive": {
+      "path": "raw/run-48881161840.zip",
+      "sha256": "cfca97c448b3487484ee42bf97d0f315533b3c2e13eb292e69c062a336739b15",
+      "bytes": 983474,
+      "runId": 48881161840,
+      "artifactId": 16571618008,
+      "source": "5364aa31ce0e8c52f0d0954b01f58408fc327458"
+    },
+    "reusedTasks": [
+      {
+        "case": "structured-events",
+        "arm": "native",
+        "repetition": 1,
+        "taskSha256": "869913423fb0e0d5e2fd88a966995c465db75a51d66a7bc415487429322b8398",
+        "knownUsage": {
+          "input": 424,
+          "output": 747,
+          "total": 1171
+        },
+        "generationIds": [
+          "gen-1797025184-qOe3fEfpWTOJ7QE0I0xr"
+        ]
+      },
+      {
+        "case": "structured-events",
+        "arm": "lean",
+        "repetition": 1,
+        "taskSha256": "82e845470fd8ef6bc7469cce0c955b1bf7ae032089e9c098bd2ee9b839c826c9",
+        "knownUsage": {
+          "input": 315,
+          "output": 823,
+          "total": 1138
+        },
+        "generationIds": [
+          "gen-1797025187-4WW5dakVJOkFTQnThq62"
+        ]
+      },
+      {
+        "case": "native-curl-json-lexemes",
+        "arm": "lean",
+        "repetition": 1,
+        "taskSha256": "a4c762c0c8777fc76ee3cf75ab264e38e04b468e153726b6cd47b23012c60640",
+        "knownUsage": {
+          "input": 1842,
+          "output": 1029,
+          "total": 2871
+        },
+        "generationIds": [
+          "gen-1797025191-icBEK0iusiQX79JYG8eS"
+        ]
+      },
+      {
+        "case": "native-curl-json-lexemes",
+        "arm": "native",
+        "repetition": 1,
+        "taskSha256": "41f2b7d636073023f65d32e1bf6d885f4391f9df54ded92bdffc3aea5f4115a8",
+        "knownUsage": {
+          "input": 1842,
+          "output": 1067,
+          "total": 2909
+        },
+        "generationIds": [
+          "gen-1797025196-jP7d6gPTju4r757Kn2OG"
+        ]
+      },
+      {
+        "case": "native-eslint-foreground",
+        "arm": "native",
+        "repetition": 1,
+        "taskSha256": "a13e5867956dc47e34d799176fd3d34f10442fb913ffccce5974fb3939aa8471",
+        "knownUsage": {
+          "input": 358,
+          "output": 1986,
+          "total": 2344
+        },
+        "generationIds": [
+          "gen-1797025200-XFDmLA5kMn80GZocORXM"
+        ]
+      },
+      {
+        "case": "native-eslint-foreground",
+        "arm": "lean",
+        "repetition": 1,
+        "taskSha256": "24dc0428ee84b24c773dc3523c609486586d40a0877f5cec60299640635c1216",
+        "knownUsage": {
+          "input": 358,
+          "output": 1492,
+          "total": 1850
+        },
+        "generationIds": [
+          "gen-1797025209-6TcuN2Qqsb2jQx9Q8DhT"
+        ]
+      }
+    ],
+    "restartedTasks": [
+      {
+        "case": "summarize-shell-recall",
+        "arm": "lean",
+        "repetition": 1,
+        "taskSha256": "0b2994b068c1e63362b5b80bec230fe5af4cdc8ecb19bf057f6aea5dbd7d9bf9",
+        "knownUsage": {
+          "input": 1264,
+          "output": 683,
+          "total": 1947
+        },
+        "generationIds": [
+          "gen-1797025217-8RnGVc6MMgFjAXgHThjX"
+        ],
+        "priorStatus": "tool_calls_exceed_two_per_generation",
+        "startsFresh": true,
+        "maximumNewCallsPerTask": 3,
+        "priorConversationContinued": false
+      }
+    ]
+  },
+  "activeElapsedSeconds": 555.283401027,
+  "timingLimit": "Includes harness rate limiting and API scheduling; not measured native-product speedup.",
+  "counterexamples": {
+    "firstInputDownTotalUp": [
+      {
+        "case": "summarize-read-recall",
+        "repetition": 1,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "summarize-read-recall",
+        "repetition": 2,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "summarize-read-recall",
+        "repetition": 3,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-no-collision",
+        "repetition": 1,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-no-collision",
+        "repetition": 2,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-no-collision",
+        "repetition": 3,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "structured-events-published",
+        "repetition": 1,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": false
+      },
+      {
+        "case": "structured-events-published",
+        "repetition": 2,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": false
+      },
+      {
+        "case": "structured-events-published",
+        "repetition": 3,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": false
+      },
+      {
+        "case": "native-curl-json-lexemes-published",
+        "repetition": 1,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-lexemes-published",
+        "repetition": 2,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-lexemes-published",
+        "repetition": 3,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      }
+    ],
+    "cumulativeInputDownTotalUp": [
+      {
+        "case": "summarize-read-recall",
+        "repetition": 1,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "summarize-read-recall",
+        "repetition": 2,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "summarize-read-recall",
+        "repetition": 3,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-no-collision",
+        "repetition": 1,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-no-collision",
+        "repetition": 2,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-no-collision",
+        "repetition": 3,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-lexemes-published",
+        "repetition": 1,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-lexemes-published",
+        "repetition": 2,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-lexemes-published",
+        "repetition": 3,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      }
+    ],
+    "observationBytesDownTotalUp": [
+      {
+        "case": "summarize-read-recall",
+        "repetition": 1,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "summarize-read-recall",
+        "repetition": 2,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "summarize-read-recall",
+        "repetition": 3,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-no-collision",
+        "repetition": 1,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-no-collision",
+        "repetition": 2,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-no-collision",
+        "repetition": 3,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "structured-events-published",
+        "repetition": 1,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": false
+      },
+      {
+        "case": "structured-events-published",
+        "repetition": 2,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": false
+      },
+      {
+        "case": "structured-events-published",
+        "repetition": 3,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": false
+      },
+      {
+        "case": "native-curl-json-lexemes-published",
+        "repetition": 1,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-lexemes-published",
+        "repetition": 2,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-lexemes-published",
+        "repetition": 3,
+        "executionRevision": "recall-fanout8-continuation-v2",
+        "bothCorrect": true
+      }
+    ]
+  }
+}

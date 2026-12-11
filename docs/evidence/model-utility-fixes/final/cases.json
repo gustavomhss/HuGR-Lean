@@ -1,0 +1,214 @@
+[
+  {
+    "case": "structured-events",
+    "status": "PASS delimitado",
+    "selection": "candidate",
+    "economicGate": "three_correct_pairs_total_lower",
+    "nativeAndLeanIdentical": false,
+    "validPairs": 3,
+    "nativeCorrect": 3,
+    "leanCorrect": 3,
+    "totalDeltaPercentMedian": -2.393162393162393,
+    "totalDeltaPercentMin": -2.8181041844577286,
+    "totalDeltaPercentMax": -0.779896013864818,
+    "executionRevisions": [
+      "frozen-observation-fixes-v1",
+      "recall-fanout8-continuation-v2"
+    ],
+    "reusedV1PairsWithoutTools": 1,
+    "inclusiveObservedCostStatus": "PASS delimitado",
+    "inclusiveInterpretation": "Includes the previous shell Lean r1 interruption; mixed-limit history is not a new A/B pair."
+  },
+  {
+    "case": "native-curl-json-lexemes",
+    "status": "PASS contenção por identidade",
+    "selection": "candidate",
+    "economicGate": "not_applicable_identity",
+    "nativeAndLeanIdentical": true,
+    "validPairs": 3,
+    "nativeCorrect": 3,
+    "leanCorrect": 3,
+    "totalDeltaPercentMedian": -1.3062908215881746,
+    "totalDeltaPercentMin": -3.091721058055651,
+    "totalDeltaPercentMax": 0.13986013986013987,
+    "executionRevisions": [
+      "frozen-observation-fixes-v1",
+      "recall-fanout8-continuation-v2"
+    ],
+    "reusedV1PairsWithoutTools": 1,
+    "inclusiveObservedCostStatus": "PASS contenção por identidade",
+    "inclusiveInterpretation": "Includes the previous shell Lean r1 interruption; mixed-limit history is not a new A/B pair."
+  },
+  {
+    "case": "native-eslint-foreground",
+    "status": "PASS contenção por identidade",
+    "selection": "candidate",
+    "economicGate": "not_applicable_identity",
+    "nativeAndLeanIdentical": true,
+    "validPairs": 3,
+    "nativeCorrect": 3,
+    "leanCorrect": 3,
+    "totalDeltaPercentMedian": 0.16632016632016633,
+    "totalDeltaPercentMin": -21.07508532423208,
+    "totalDeltaPercentMax": 0.45814244064972925,
+    "executionRevisions": [
+      "frozen-observation-fixes-v1",
+      "recall-fanout8-continuation-v2"
+    ],
+    "reusedV1PairsWithoutTools": 1,
+    "inclusiveObservedCostStatus": "PASS contenção por identidade",
+    "inclusiveInterpretation": "Includes the previous shell Lean r1 interruption; mixed-limit history is not a new A/B pair."
+  },
+  {
+    "case": "summarize-shell-recall",
+    "status": "PASS delimitado",
+    "selection": "candidate",
+    "economicGate": "three_correct_pairs_total_lower",
+    "nativeAndLeanIdentical": false,
+    "validPairs": 3,
+    "nativeCorrect": 3,
+    "leanCorrect": 3,
+    "totalDeltaPercentMedian": -11.534643637085567,
+    "totalDeltaPercentMin": -11.572052401746724,
+    "totalDeltaPercentMax": -11.23729826658697,
+    "executionRevisions": [
+      "recall-fanout8-continuation-v2"
+    ],
+    "reusedV1PairsWithoutTools": 0,
+    "inclusiveObservedCostStatus": "INCONCLUSIVO",
+    "inclusiveInterpretation": "Includes the previous shell Lean r1 interruption; mixed-limit history is not a new A/B pair."
+  },
+  {
+    "case": "summarize-read-recall",
+    "status": "FAIL econômico",
+    "selection": "candidate",
+    "economicGate": "three_correct_pairs_total_lower",
+    "nativeAndLeanIdentical": false,
+    "validPairs": 3,
+    "nativeCorrect": 3,
+    "leanCorrect": 3,
+    "totalDeltaPercentMedian": 1.3213433657551845,
+    "totalDeltaPercentMin": 1.3213433657551845,
+    "totalDeltaPercentMax": 1.3213433657551845,
+    "executionRevisions": [
+      "recall-fanout8-continuation-v2"
+    ],
+    "reusedV1PairsWithoutTools": 0,
+    "inclusiveObservedCostStatus": "FAIL econômico",
+    "inclusiveInterpretation": "Includes the previous shell Lean r1 interruption; mixed-limit history is not a new A/B pair."
+  },
+  {
+    "case": "summarize-webfetch-recall",
+    "status": "PASS delimitado",
+    "selection": "candidate",
+    "economicGate": "three_correct_pairs_total_lower",
+    "nativeAndLeanIdentical": false,
+    "validPairs": 3,
+    "nativeCorrect": 3,
+    "leanCorrect": 3,
+    "totalDeltaPercentMedian": -16.00337268128162,
+    "totalDeltaPercentMin": -16.00337268128162,
+    "totalDeltaPercentMax": -15.76188060206325,
+    "executionRevisions": [
+      "recall-fanout8-continuation-v2"
+    ],
+    "reusedV1PairsWithoutTools": 0,
+    "inclusiveObservedCostStatus": "PASS delimitado",
+    "inclusiveInterpretation": "Includes the previous shell Lean r1 interruption; mixed-limit history is not a new A/B pair."
+  },
+  {
+    "case": "profile-eslint",
+    "status": "PASS delimitado",
+    "selection": "candidate",
+    "economicGate": "three_correct_pairs_total_lower",
+    "nativeAndLeanIdentical": false,
+    "validPairs": 3,
+    "nativeCorrect": 3,
+    "leanCorrect": 3,
+    "totalDeltaPercentMedian": -20.133947258267057,
+    "totalDeltaPercentMin": -20.778145695364238,
+    "totalDeltaPercentMax": -17.206982543640898,
+    "executionRevisions": [
+      "recall-fanout8-continuation-v2"
+    ],
+    "reusedV1PairsWithoutTools": 0,
+    "inclusiveObservedCostStatus": "PASS delimitado",
+    "inclusiveInterpretation": "Includes the previous shell Lean r1 interruption; mixed-limit history is not a new A/B pair."
+  },
+  {
+    "case": "structured-table",
+    "status": "PASS delimitado",
+    "selection": "candidate",
+    "economicGate": "three_correct_pairs_total_lower",
+    "nativeAndLeanIdentical": false,
+    "validPairs": 3,
+    "nativeCorrect": 3,
+    "leanCorrect": 3,
+    "totalDeltaPercentMedian": -19.152276295133436,
+    "totalDeltaPercentMin": -19.53125,
+    "totalDeltaPercentMax": -16.93548387096774,
+    "executionRevisions": [
+      "recall-fanout8-continuation-v2"
+    ],
+    "reusedV1PairsWithoutTools": 0,
+    "inclusiveObservedCostStatus": "PASS delimitado",
+    "inclusiveInterpretation": "Includes the previous shell Lean r1 interruption; mixed-limit history is not a new A/B pair."
+  },
+  {
+    "case": "native-curl-json-no-collision",
+    "status": "FAIL econômico",
+    "selection": "candidate",
+    "economicGate": "three_correct_pairs_total_lower",
+    "nativeAndLeanIdentical": false,
+    "validPairs": 3,
+    "nativeCorrect": 3,
+    "leanCorrect": 3,
+    "totalDeltaPercentMedian": 24.7719810288216,
+    "totalDeltaPercentMin": 24.735497993433054,
+    "totalDeltaPercentMax": 24.917793204238215,
+    "executionRevisions": [
+      "recall-fanout8-continuation-v2"
+    ],
+    "reusedV1PairsWithoutTools": 0,
+    "inclusiveObservedCostStatus": "FAIL econômico",
+    "inclusiveInterpretation": "Includes the previous shell Lean r1 interruption; mixed-limit history is not a new A/B pair."
+  },
+  {
+    "case": "structured-events-published",
+    "status": "FAIL de qualidade",
+    "selection": "published-diagnostic",
+    "economicGate": "three_correct_pairs_total_lower",
+    "nativeAndLeanIdentical": false,
+    "validPairs": 3,
+    "nativeCorrect": 3,
+    "leanCorrect": 0,
+    "totalDeltaPercentMedian": 1459.1296928327645,
+    "totalDeltaPercentMin": 1453.787234042553,
+    "totalDeltaPercentMax": 1482.4956672443675,
+    "executionRevisions": [
+      "recall-fanout8-continuation-v2"
+    ],
+    "reusedV1PairsWithoutTools": 0,
+    "inclusiveObservedCostStatus": "FAIL de qualidade",
+    "inclusiveInterpretation": "Includes the previous shell Lean r1 interruption; mixed-limit history is not a new A/B pair."
+  },
+  {
+    "case": "native-curl-json-lexemes-published",
+    "status": "FAIL econômico",
+    "selection": "published-diagnostic",
+    "economicGate": "three_correct_pairs_total_lower",
+    "nativeAndLeanIdentical": false,
+    "validPairs": 3,
+    "nativeCorrect": 3,
+    "leanCorrect": 3,
+    "totalDeltaPercentMedian": 23.46974466596712,
+    "totalDeltaPercentMin": 23.222416812609456,
+    "totalDeltaPercentMax": 25.487415809996456,
+    "executionRevisions": [
+      "recall-fanout8-continuation-v2"
+    ],
+    "reusedV1PairsWithoutTools": 0,
+    "inclusiveObservedCostStatus": "FAIL econômico",
+    "inclusiveInterpretation": "Includes the previous shell Lean r1 interruption; mixed-limit history is not a new A/B pair."
+  }
+]

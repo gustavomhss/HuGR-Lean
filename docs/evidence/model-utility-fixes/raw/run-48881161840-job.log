@@ -1,0 +1,1542 @@
+﻿2026-12-11T21:38:04.6506596Z Current runner version: '2.338.2'
+2026-12-11T21:38:04.6534134Z ##[group]Runner Image Provisioner
+2026-12-11T21:38:04.6535185Z Hosted Compute Agent
+2026-12-11T21:38:04.6535758Z Version: 20261111.635
+2026-12-11T21:38:04.6536411Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T21:38:04.6537222Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T21:38:04.6537919Z Worker ID: {f0e66876-ec30-4bde-b959-6ad20fb35622}
+2026-12-11T21:38:04.6538848Z Region: us-west-2
+2026-12-11T21:38:04.6539445Z Cloud: AWS
+2026-12-11T21:38:04.6539969Z ##[endgroup]
+2026-12-11T21:38:04.6541654Z ##[group]Operating System
+2026-12-11T21:38:04.6542292Z Ubuntu
+2026-12-11T21:38:04.6543063Z 24.04.5
+2026-12-11T21:38:04.6543569Z LTS
+2026-12-11T21:38:04.6543980Z ##[endgroup]
+2026-12-11T21:38:04.6544431Z ##[group]Runner Image
+2026-12-11T21:38:04.6544901Z Image: ubuntu-24.04
+2026-12-11T21:38:04.6545345Z Version: 20261129.29.1
+2026-12-11T21:38:04.6546398Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-11T21:38:04.6547664Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-11T21:38:04.6548449Z ##[endgroup]
+2026-12-11T21:38:04.6549353Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T21:38:04.6551247Z Contents: read
+2026-12-11T21:38:04.6551747Z Metadata: read
+2026-12-11T21:38:04.6552154Z ##[endgroup]
+2026-12-11T21:38:04.6554119Z Secret source: Actions
+2026-12-11T21:38:04.6554864Z Cache mode: write
+2026-12-11T21:38:04.6555520Z Prepare workflow directory
+2026-12-11T21:38:04.6841766Z Prepare all required actions
+2026-12-11T21:38:04.6893455Z Getting action download info
+2026-12-11T21:38:05.1639162Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-11T21:38:06.9957933Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-11T21:38:07.1935214Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-11T21:38:07.5793333Z Complete job name: validate
+2026-12-11T21:38:07.6569341Z ##[group]Run actions/checkout@v4
+2026-12-11T21:38:07.6570433Z with:
+2026-12-11T21:38:07.6571096Z   path: candidate
+2026-12-11T21:38:07.6571878Z   persist-credentials: false
+2026-12-11T21:38:07.6572732Z   repository: gustavomhss/HuGR-Lean
+2026-12-11T21:38:07.6579229Z   token: ***
+2026-12-11T21:38:07.6579917Z   ssh-strict: true
+2026-12-11T21:38:07.6580714Z   ssh-user: git
+2026-12-11T21:38:07.6581459Z   clean: true
+2026-12-11T21:38:07.6582216Z   sparse-checkout-cone-mode: true
+2026-12-11T21:38:07.6583275Z   fetch-depth: 1
+2026-12-11T21:38:07.6584003Z   fetch-tags: false
+2026-12-11T21:38:07.6584738Z   show-progress: true
+2026-12-11T21:38:07.6585512Z   lfs: false
+2026-12-11T21:38:07.6586205Z   submodules: false
+2026-12-11T21:38:07.6586943Z   set-safe-directory: true
+2026-12-11T21:38:07.6587783Z   allow-unsafe-pr-checkout: false
+2026-12-11T21:38:07.6588827Z env:
+2026-12-11T21:38:07.6589535Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T21:38:07.6590373Z ##[endgroup]
+2026-12-11T21:38:09.5575504Z Syncing repository: gustavomhss/HuGR-Lean
+2026-12-11T21:38:09.5576987Z ##[group]Getting Git version info
+2026-12-11T21:38:09.5577407Z Working directory is '/home/runner/work/HuGR-Lean/HuGR-Lean/candidate'
+2026-12-11T21:38:09.5578045Z [command]/usr/bin/git version
+2026-12-11T21:38:09.7204850Z git version 2.56.1
+2026-12-11T21:38:09.7221350Z ##[endgroup]
+2026-12-11T21:38:09.7231436Z Temporarily overriding HOME='/home/runner/work/_temp/e458cde5-011a-4957-b8a7-0b1c77991498' before making global git config changes
+2026-12-11T21:38:09.7232569Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T21:38:09.7236144Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean/candidate
+2026-12-11T21:38:09.7610399Z ##[group]Initializing the repository
+2026-12-11T21:38:09.7615877Z [command]/usr/bin/git init /home/runner/work/HuGR-Lean/HuGR-Lean/candidate
+2026-12-11T21:38:09.8489192Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T21:38:09.8490053Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T21:38:09.8490581Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T21:38:09.8490957Z hint: call:
+2026-12-11T21:38:09.8491251Z hint:
+2026-12-11T21:38:09.8491602Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T21:38:09.8491962Z hint:
+2026-12-11T21:38:09.8492305Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T21:38:09.8492752Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T21:38:09.8493278Z hint:
+2026-12-11T21:38:09.8493544Z hint: 	git branch -m <name>
+2026-12-11T21:38:09.8493824Z hint:
+2026-12-11T21:38:09.8494223Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T21:38:09.8503076Z Initialized empty Git repository in /home/runner/work/HuGR-Lean/HuGR-Lean/candidate/.git/
+2026-12-11T21:38:09.8513042Z [command]/usr/bin/git remote add origin https://github.com/gustavomhss/HuGR-Lean
+2026-12-11T21:38:09.8575213Z ##[endgroup]
+2026-12-11T21:38:09.8575801Z ##[group]Disabling automatic garbage collection
+2026-12-11T21:38:09.8578433Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T21:38:09.8603643Z ##[endgroup]
+2026-12-11T21:38:09.8604261Z ##[group]Setting up auth
+2026-12-11T21:38:09.8609218Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T21:38:09.8641270Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T21:38:10.1667136Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T21:38:10.1697685Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T21:38:10.1851018Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T21:38:10.1875853Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T21:38:10.2027753Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T21:38:10.2054964Z ##[endgroup]
+2026-12-11T21:38:10.2055373Z ##[group]Fetching the repository
+2026-12-11T21:38:10.2068524Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5364aa31ce0e8c52f0d0954b01f58408fc327458:refs/remotes/origin/codex/lean-v080-utility-fixes
+2026-12-11T21:38:11.7635333Z From https://github.com/gustavomhss/HuGR-Lean
+2026-12-11T21:38:11.7635896Z  * [new ref]         5364aa31ce0e8c52f0d0954b01f58408fc327458 -> origin/codex/lean-v080-utility-fixes
+2026-12-11T21:38:11.7639145Z ##[endgroup]
+2026-12-11T21:38:11.7641667Z ##[group]Determining the checkout info
+2026-12-11T21:38:11.7642230Z ##[endgroup]
+2026-12-11T21:38:11.7646281Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T21:38:11.7729823Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T21:38:11.7755598Z ##[group]Checking out the ref
+2026-12-11T21:38:11.7758995Z [command]/usr/bin/git checkout --progress --force -B codex/lean-v080-utility-fixes refs/remotes/origin/codex/lean-v080-utility-fixes
+2026-12-11T21:38:12.1369211Z Switched to a new branch 'codex/lean-v080-utility-fixes'
+2026-12-11T21:38:12.1383369Z branch 'codex/lean-v080-utility-fixes' set up to track 'origin/codex/lean-v080-utility-fixes'.
+2026-12-11T21:38:12.1398499Z ##[endgroup]
+2026-12-11T21:38:12.1439651Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T21:38:12.1461308Z 5364aa31ce0e8c52f0d0954b01f58408fc327458
+2026-12-11T21:38:12.1471233Z ##[group]Removing auth
+2026-12-11T21:38:12.1477873Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T21:38:12.1496445Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T21:38:12.1654827Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T21:38:12.1677602Z http.https://github.com/.extraheader
+2026-12-11T21:38:12.1682534Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T21:38:12.1705441Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T21:38:12.1860847Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T21:38:12.1883329Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T21:38:12.2034431Z ##[endgroup]
+2026-12-11T21:38:12.2236956Z ##[group]Run actions/checkout@v4
+2026-12-11T21:38:12.2237261Z with:
+2026-12-11T21:38:12.2237554Z   ref: fc19ab2459ccaf0d40ac6f663a9174f25298563b
+2026-12-11T21:38:12.2237852Z   path: audit
+2026-12-11T21:38:12.2238074Z   persist-credentials: false
+2026-12-11T21:38:12.2238376Z   repository: gustavomhss/HuGR-Lean
+2026-12-11T21:38:12.2240289Z   token: ***
+2026-12-11T21:38:12.2240525Z   ssh-strict: true
+2026-12-11T21:38:12.2240747Z   ssh-user: git
+2026-12-11T21:38:12.2240963Z   clean: true
+2026-12-11T21:38:12.2241254Z   sparse-checkout-cone-mode: true
+2026-12-11T21:38:12.2241537Z   fetch-depth: 1
+2026-12-11T21:38:12.2241760Z   fetch-tags: false
+2026-12-11T21:38:12.2241980Z   show-progress: true
+2026-12-11T21:38:12.2242192Z   lfs: false
+2026-12-11T21:38:12.2242429Z   submodules: false
+2026-12-11T21:38:12.2242711Z   set-safe-directory: true
+2026-12-11T21:38:12.2243438Z   allow-unsafe-pr-checkout: false
+2026-12-11T21:38:12.2243807Z env:
+2026-12-11T21:38:12.2244180Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T21:38:12.2244426Z ##[endgroup]
+2026-12-11T21:38:12.2919625Z Syncing repository: gustavomhss/HuGR-Lean
+2026-12-11T21:38:12.2920544Z ##[group]Getting Git version info
+2026-12-11T21:38:12.2921295Z Working directory is '/home/runner/work/HuGR-Lean/HuGR-Lean/audit'
+2026-12-11T21:38:12.2935794Z [command]/usr/bin/git version
+2026-12-11T21:38:12.2965717Z git version 2.56.1
+2026-12-11T21:38:12.2978671Z ##[endgroup]
+2026-12-11T21:38:12.2987997Z Temporarily overriding HOME='/home/runner/work/_temp/e95e3d4b-1220-4acb-8550-05666a90b895' before making global git config changes
+2026-12-11T21:38:12.2988876Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T21:38:12.2991660Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean/audit
+2026-12-11T21:38:12.3024876Z ##[group]Initializing the repository
+2026-12-11T21:38:12.3025545Z [command]/usr/bin/git init /home/runner/work/HuGR-Lean/HuGR-Lean/audit
+2026-12-11T21:38:12.3054740Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T21:38:12.3055591Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T21:38:12.3056519Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T21:38:12.3057143Z hint: call:
+2026-12-11T21:38:12.3058506Z hint:
+2026-12-11T21:38:12.3059846Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T21:38:12.3060538Z hint:
+2026-12-11T21:38:12.3061204Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T21:38:12.3061949Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T21:38:12.3062530Z hint:
+2026-12-11T21:38:12.3063192Z hint: 	git branch -m <name>
+2026-12-11T21:38:12.3063655Z hint:
+2026-12-11T21:38:12.3064505Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T21:38:12.3065390Z Initialized empty Git repository in /home/runner/work/HuGR-Lean/HuGR-Lean/audit/.git/
+2026-12-11T21:38:12.3066845Z [command]/usr/bin/git remote add origin https://github.com/gustavomhss/HuGR-Lean
+2026-12-11T21:38:12.3090142Z ##[endgroup]
+2026-12-11T21:38:12.3090586Z ##[group]Disabling automatic garbage collection
+2026-12-11T21:38:12.3093829Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T21:38:12.3116513Z ##[endgroup]
+2026-12-11T21:38:12.3116967Z ##[group]Setting up auth
+2026-12-11T21:38:12.3123514Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T21:38:12.3146363Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T21:38:12.3317122Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T21:38:12.3339641Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T21:38:12.3499554Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T21:38:12.3525338Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T21:38:12.3698909Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T21:38:12.3728364Z ##[endgroup]
+2026-12-11T21:38:12.3728876Z ##[group]Fetching the repository
+2026-12-11T21:38:12.3738102Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin fc19ab2459ccaf0d40ac6f663a9174f25298563b
+2026-12-11T21:38:16.8951864Z From https://github.com/gustavomhss/HuGR-Lean
+2026-12-11T21:38:16.8952765Z  * branch            fc19ab2459ccaf0d40ac6f663a9174f25298563b -> FETCH_HEAD
+2026-12-11T21:38:16.8956285Z ##[endgroup]
+2026-12-11T21:38:16.8956783Z ##[group]Determining the checkout info
+2026-12-11T21:38:16.8957804Z ##[endgroup]
+2026-12-11T21:38:16.8962454Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T21:38:16.8997802Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T21:38:16.9020982Z ##[group]Checking out the ref
+2026-12-11T21:38:16.9024332Z [command]/usr/bin/git checkout --progress --force fc19ab2459ccaf0d40ac6f663a9174f25298563b
+2026-12-11T21:38:17.3206988Z Note: switching to 'fc19ab2459ccaf0d40ac6f663a9174f25298563b'.
+2026-12-11T21:38:17.3207437Z 
+2026-12-11T21:38:17.3207648Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-11T21:38:17.3208114Z changes and commit them, and you can discard any commits you make in this
+2026-12-11T21:38:17.3208542Z state without impacting any branches by switching back to a branch.
+2026-12-11T21:38:17.3208826Z 
+2026-12-11T21:38:17.3209010Z If you want to create a new branch to retain commits you create, you may
+2026-12-11T21:38:17.3209380Z do so (now or later) by using -c with the switch command. Example:
+2026-12-11T21:38:17.3210029Z 
+2026-12-11T21:38:17.3210134Z   git switch -c <new-branch-name>
+2026-12-11T21:38:17.3210306Z 
+2026-12-11T21:38:17.3210428Z Or undo this operation with:
+2026-12-11T21:38:17.3210577Z 
+2026-12-11T21:38:17.3210713Z   git switch -
+2026-12-11T21:38:17.3210819Z 
+2026-12-11T21:38:17.3211015Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-11T21:38:17.3211245Z 
+2026-12-11T21:38:17.3211487Z HEAD is now at fc19ab2 test(lean): close v0.8.0 model utility audit with retained Muse evidence
+2026-12-11T21:38:17.3224531Z ##[endgroup]
+2026-12-11T21:38:17.3258604Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T21:38:17.3279381Z fc19ab2459ccaf0d40ac6f663a9174f25298563b
+2026-12-11T21:38:17.3286313Z ##[group]Removing auth
+2026-12-11T21:38:17.3289366Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T21:38:17.3313403Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T21:38:17.3477521Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T21:38:17.3495990Z http.https://github.com/.extraheader
+2026-12-11T21:38:17.3500993Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T21:38:17.3524499Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T21:38:17.3680858Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T21:38:17.3702602Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T21:38:17.3855650Z ##[endgroup]
+2026-12-11T21:38:17.3993566Z ##[group]Run actions/setup-node@v4
+2026-12-11T21:38:17.3993865Z with:
+2026-12-11T21:38:17.3994079Z   node-version: 22.17.1
+2026-12-11T21:38:17.3994295Z   cache: npm
+2026-12-11T21:38:17.3994572Z   cache-dependency-path: candidate/package-lock.json
+2026-12-11T21:38:17.3994926Z   always-auth: false
+2026-12-11T21:38:17.3995158Z   check-latest: false
+2026-12-11T21:38:17.3996899Z   token: ***
+2026-12-11T21:38:17.3997090Z env:
+2026-12-11T21:38:17.3997351Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T21:38:17.3997609Z ##[endgroup]
+2026-12-11T21:38:17.6098492Z Attempting to download 22.17.1...
+2026-12-11T21:38:17.6686690Z (node:2429) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T21:38:17.6687371Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T21:38:18.3627190Z Acquiring 22.17.1 - x64 from https://github.com/actions/node-versions/releases/download/22.17.1-16309770702/node-22.17.1-linux-x64.tar.gz
+2026-12-11T21:38:18.9823956Z Extracting ...
+2026-12-11T21:38:18.9942098Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/2f4b0f5e-5ff6-47d4-9175-2bcb27a54b62 -f /home/runner/work/_temp/209ff853-08d7-4cb8-8509-072ba1bae76a
+2026-12-11T21:38:19.9852698Z Adding to the cache ...
+2026-12-11T21:38:20.9893169Z ##[group]Environment details
+2026-12-11T21:38:21.5785570Z node: v22.17.1
+2026-12-11T21:38:21.5785942Z npm: 10.9.2
+2026-12-11T21:38:21.5786368Z yarn: 1.22.22
+2026-12-11T21:38:21.5786975Z ##[endgroup]
+2026-12-11T21:38:21.5800758Z [command]/opt/hostedtoolcache/node/22.17.1/x64/bin/npm config get cache
+2026-12-11T21:38:21.6468139Z /home/runner/.npm
+2026-12-11T21:38:21.9111458Z npm cache is not found
+2026-12-11T21:38:21.9240165Z ##[group]Run test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+2026-12-11T21:38:21.9240687Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-11T21:38:21.9241096Z [36;1mtest "$(git -C ../audit rev-parse HEAD)" = fc19ab2459ccaf0d40ac6f663a9174f25298563b[0m
+2026-12-11T21:38:22.6110995Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T21:38:22.6112092Z env:
+2026-12-11T21:38:22.6112351Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T21:38:22.6112649Z ##[endgroup]
+2026-12-11T21:38:22.6244608Z ##[group]Run sudo apt-get update -qq
+2026-12-11T21:38:22.6244923Z [36;1msudo apt-get update -qq[0m
+2026-12-11T21:38:22.6245174Z [36;1msudo apt-get install -y ruby[0m
+2026-12-11T21:38:22.6245513Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-11T21:38:22.6271322Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T21:38:22.6271706Z env:
+2026-12-11T21:38:22.6271933Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T21:38:22.6272182Z ##[endgroup]
+2026-12-11T21:38:40.9446518Z Reading package lists...
+2026-12-11T21:38:41.2288852Z Building dependency tree...
+2026-12-11T21:38:41.2295217Z Reading state information...
+2026-12-11T21:38:41.4119025Z ruby is already the newest version (1:3.2~ubuntu1).
+2026-12-11T21:38:41.4119561Z ruby set to manually installed.
+2026-12-11T21:38:41.4120288Z 0 upgraded, 0 newly installed, 0 to remove and 165 not upgraded.
+2026-12-11T21:38:42.0207055Z 
+2026-12-11T21:38:42.0207880Z added 6 packages in 572ms
+2026-12-11T21:38:42.0408873Z ##[group]Run npm run structure
+2026-12-11T21:38:42.0409231Z [36;1mnpm run structure[0m
+2026-12-11T21:38:42.0409496Z [36;1mnpm run typecheck[0m
+2026-12-11T21:38:42.0409765Z [36;1mnode --import tsx --test \[0m
+2026-12-11T21:38:42.0410138Z [36;1m  tests/structured-events.test.ts tests/structured-public.test.ts \[0m
+2026-12-11T21:38:42.0410582Z [36;1m  tests/json-references.test.ts tests/cli-eslint-terminal.test.ts \[0m
+2026-12-11T21:38:42.0411067Z [36;1m  tests/profile-eslint.test.ts tests/recall.test.ts \[0m
+2026-12-11T21:38:42.0411455Z [36;1m  tests/recall-find.test.ts tests/cli-recall-find.test.ts \[0m
+2026-12-11T21:38:42.0411828Z [36;1m  tests/raw.test.ts tests/api-surface.test.ts \[0m
+2026-12-11T21:38:42.0412153Z [36;1m  tests/plugin.test.ts tests/cli.test.ts \[0m
+2026-12-11T21:38:42.0412529Z [36;1m  tests/architecture-ledger.test.ts tests/documentation-current.test.ts[0m
+2026-12-11T21:38:42.0413317Z [36;1mpython3 scripts/model-utility-fixes/test_harness.py --audit-root "$GITHUB_WORKSPACE/audit"[0m
+2026-12-11T21:38:42.0446107Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T21:38:42.0446417Z env:
+2026-12-11T21:38:42.0446740Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T21:38:42.0447010Z ##[endgroup]
+2026-12-11T21:38:42.1135028Z 
+2026-12-11T21:38:42.1136210Z > hugr-lean@0.8.0 structure
+2026-12-11T21:38:42.1136773Z > node scripts/check-structure.mjs
+2026-12-11T21:38:42.1137005Z 
+2026-12-11T21:38:44.1240609Z Warning: src/core/structured-json.ts: 478 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T21:38:44.1241699Z Warning: src/raw/index.ts: 401 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T21:38:44.1242533Z Warning: tests/combined.test.ts: 440 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T21:38:44.1243612Z Warning: tests/gh-actions-codex-proof.test.ts: 569 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T21:38:44.1244533Z Warning: tests/gh-actions-openhands-proof.test.ts: 706 logical LOC tolerated; target 400, allowed through 600, tolerated through 750
+2026-12-11T21:38:44.1245406Z Warning: tests/gh-actions-openhands-runtime.test.ts: 407 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T21:38:44.1246184Z Warning: tests/gh-actions-openhands-trace.test.ts: 532 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T21:38:44.1246874Z Warning: tests/package-smoke.test.ts: 462 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T21:38:44.1247551Z Warning: tests/perf-core-equivalence.test.ts: 522 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T21:38:44.1248345Z Warning: tests/perf-reducers-equivalence.test.ts: 623 logical LOC tolerated; target 400, allowed through 600, tolerated through 750
+2026-12-11T21:38:44.1249101Z Warning: tests/perf-snapshot-equivalence.test.ts: 429 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T21:38:44.1249955Z Warning: tests/perf-stream-equivalence.test.ts: 472 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T21:38:44.1250686Z Warning: tests/perf-stream-reference.ts: 472 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T21:38:44.1251374Z Warning: tests/raw.test.ts: 695 logical LOC tolerated; target 400, allowed through 600, tolerated through 750
+2026-12-11T21:38:44.1252285Z Warning: tests/real-evidence.test.ts: 456 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T21:38:44.1254088Z Warning: tests/real-workloads.test.ts: 572 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T21:38:44.1255179Z Warning: tests/utility-cargo.test.ts: 589 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T21:38:44.1256225Z Warning: tests/utility-go.test.ts: 446 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T21:38:44.1257102Z Warning: scripts/real-world/host.mjs: 422 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T21:38:44.1258032Z Warning: scripts/utility-corpus.mjs: 578 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T21:38:44.1258949Z Structure OK: 570 code files, 5 modules. Documentation presence/nonempty checked; quality needs review.
+2026-12-11T21:38:44.2156386Z 
+2026-12-11T21:38:44.2157185Z > hugr-lean@0.8.0 typecheck
+2026-12-11T21:38:44.2157609Z > tsc --noEmit
+2026-12-11T21:38:44.2157731Z 
+2026-12-11T21:38:49.9825173Z TAP version 13
+2026-12-11T21:38:50.5109274Z # Subtest: public package entrypoints and their complete runtime export lists are pinned
+2026-12-11T21:38:50.5163984Z ok 1 - public package entrypoints and their complete runtime export lists are pinned
+2026-12-11T21:38:50.5175133Z   ---
+2026-12-11T21:38:50.5209404Z   duration_ms: 1.33674
+2026-12-11T21:38:50.5293453Z   type: 'test'
+2026-12-11T21:38:50.5293955Z   ...
+2026-12-11T21:38:52.4385167Z # Subtest: canonical feature ledger exactly matches delivery registries, activation and corpus
+2026-12-11T21:38:52.4414619Z ok 2 - canonical feature ledger exactly matches delivery registries, activation and corpus
+2026-12-11T21:38:52.4504346Z   ---
+2026-12-11T21:38:52.4593804Z   duration_ms: 2.084298
+2026-12-11T21:38:52.4594255Z   type: 'test'
+2026-12-11T21:38:52.4654017Z   ...
+2026-12-11T21:38:52.4705349Z # Subtest: ledger rejects extra or malformed inventory rows
+2026-12-11T21:38:52.4727110Z ok 3 - ledger rejects extra or malformed inventory rows
+2026-12-11T21:38:52.4803826Z   ---
+2026-12-11T21:38:52.4893945Z   duration_ms: 6.165691
+2026-12-11T21:38:52.4993820Z   type: 'test'
+2026-12-11T21:38:52.5023835Z   ...
+2026-12-11T21:38:52.5084333Z # Subtest: feature ledger local link targets exist
+2026-12-11T21:38:52.5130438Z ok 4 - feature ledger local link targets exist
+2026-12-11T21:38:52.5241285Z   ---
+2026-12-11T21:38:52.5337676Z   duration_ms: 0.496846
+2026-12-11T21:38:52.5346432Z   type: 'test'
+2026-12-11T21:38:52.5473738Z   ...
+2026-12-11T21:38:52.5474517Z # Subtest: production source respects layer boundaries and has no runtime import cycles
+2026-12-11T21:38:52.5504264Z ok 5 - production source respects layer boundaries and has no runtime import cycles
+2026-12-11T21:38:52.5567325Z   ---
+2026-12-11T21:38:52.5663812Z   duration_ms: 678.91425
+2026-12-11T21:38:52.5666762Z   type: 'test'
+2026-12-11T21:38:52.5723965Z   ...
+2026-12-11T21:38:52.5798788Z # Subtest: type-only reverse edge and pure named IP/hash utilities do not create runtime cycles
+2026-12-11T21:38:52.5843841Z ok 6 - type-only reverse edge and pure named IP/hash utilities do not create runtime cycles
+2026-12-11T21:38:52.5893989Z   ---
+2026-12-11T21:38:52.5933675Z   duration_ms: 4.659216
+2026-12-11T21:38:52.5934325Z   type: 'test'
+2026-12-11T21:38:52.5963707Z   ...
+2026-12-11T21:38:52.5964841Z # Subtest: architecture guard catches cycles, hidden imports and boundary mutations
+2026-12-11T21:38:52.6024186Z ok 7 - architecture guard catches cycles, hidden imports and boundary mutations
+2026-12-11T21:38:52.6040799Z   ---
+2026-12-11T21:38:52.6041473Z   duration_ms: 26.096949
+2026-12-11T21:38:52.6041910Z   type: 'test'
+2026-12-11T21:38:52.6042318Z   ...
+2026-12-11T21:38:52.6043248Z # Subtest: ESLint forwards diagnostics and refuses cosmetic terminal newline edits
+2026-12-11T21:38:52.6064127Z ok 8 - ESLint forwards diagnostics and refuses cosmetic terminal newline edits
+2026-12-11T21:38:52.6154223Z   ---
+2026-12-11T21:38:52.6184876Z   duration_ms: 1.865751
+2026-12-11T21:38:52.6249418Z   type: 'test'
+2026-12-11T21:38:52.6250127Z   ...
+2026-12-11T21:38:52.6307502Z # Subtest: ESLint foreground keeps the captured Unicode and multiline reports exact
+2026-12-11T21:38:52.6321152Z ok 9 - ESLint foreground keeps the captured Unicode and multiline reports exact
+2026-12-11T21:38:52.6374390Z   ---
+2026-12-11T21:38:52.6403552Z   duration_ms: 0.915286
+2026-12-11T21:38:52.6420486Z   type: 'test'
+2026-12-11T21:38:52.6421154Z   ...
+2026-12-11T21:38:52.6421817Z # Subtest: ESLint counts colored terminal output in UTF-8 bytes
+2026-12-11T21:38:52.6422602Z ok 10 - ESLint counts colored terminal output in UTF-8 bytes
+2026-12-11T21:38:52.6423270Z   ---
+2026-12-11T21:38:52.6423649Z   duration_ms: 1.715646
+2026-12-11T21:38:52.6424078Z   type: 'test'
+2026-12-11T21:38:52.6426702Z   ...
+2026-12-11T21:38:52.6427491Z # Subtest: ESLint admits only the pinned native binary and rejects ambiguous package scripts
+2026-12-11T21:38:52.6428417Z ok 11 - ESLint admits only the pinned native binary and rejects ambiguous package scripts
+2026-12-11T21:38:52.6429102Z   ---
+2026-12-11T21:38:52.6429473Z   duration_ms: 9.502683
+2026-12-11T21:38:52.6429868Z   type: 'test'
+2026-12-11T21:38:52.6430362Z   ...
+2026-12-11T21:38:53.5083469Z # Subtest: CLI find uses the authorized raw record and keeps original/range/namespace recall exact
+2026-12-11T21:38:53.5164482Z ok 12 - CLI find uses the authorized raw record and keeps original/range/namespace recall exact
+2026-12-11T21:38:53.5254740Z   ---
+2026-12-11T21:38:53.5335782Z   duration_ms: 2952.668146
+2026-12-11T21:38:53.5445894Z   type: 'test'
+2026-12-11T21:38:53.5562257Z   ...
+2026-12-11T21:38:56.3404462Z # Subtest: CLI find rejects incompatible and malformed options without creating a raw directory
+2026-12-11T21:38:56.3424453Z ok 13 - CLI find rejects incompatible and malformed options without creating a raw directory
+2026-12-11T21:38:56.3444332Z   ---
+2026-12-11T21:38:56.3445190Z   duration_ms: 2835.493641
+2026-12-11T21:38:56.3471877Z   type: 'test'
+2026-12-11T21:38:56.3516279Z   ...
+2026-12-11T21:38:58.3048906Z # Subtest: CLI find retains unavailable status and rejects invalid query content
+2026-12-11T21:38:58.3063413Z ok 14 - CLI find retains unavailable status and rejects invalid query content
+2026-12-11T21:38:58.3064707Z   ---
+2026-12-11T21:38:58.3065296Z   duration_ms: 1964.061614
+2026-12-11T21:38:58.3065758Z   type: 'test'
+2026-12-11T21:38:58.3066177Z   ...
+2026-12-11T21:38:58.7737005Z # Subtest: CLI find preserves POSIX record permission refusal
+2026-12-11T21:38:58.7771991Z ok 15 - CLI find preserves POSIX record permission refusal
+2026-12-11T21:38:58.7772468Z   ---
+2026-12-11T21:38:58.7773098Z   duration_ms: 468.461638
+2026-12-11T21:38:58.7773419Z   type: 'test'
+2026-12-11T21:38:58.7773675Z   ...
+2026-12-11T21:38:59.9102664Z # Subtest: launch retains the process, cwd, descriptors, exit status and literal argv
+2026-12-11T21:38:59.9113628Z ok 16 - launch retains the process, cwd, descriptors, exit status and literal argv
+2026-12-11T21:38:59.9114370Z   ---
+2026-12-11T21:38:59.9114802Z   duration_ms: 5880.045436
+2026-12-11T21:38:59.9115252Z   type: 'test'
+2026-12-11T21:38:59.9115656Z   ...
+2026-12-11T21:38:59.9116142Z # Subtest: launch keeps stdout blocking under backpressure and restores SIGPIPE
+2026-12-11T21:38:59.9116836Z ok 17 - launch keeps stdout blocking under backpressure and restores SIGPIPE
+2026-12-11T21:38:59.9117320Z   ---
+2026-12-11T21:38:59.9117606Z   duration_ms: 590.822486
+2026-12-11T21:38:59.9117863Z   type: 'test'
+2026-12-11T21:38:59.9118089Z   ...
+2026-12-11T21:38:59.9118452Z # Subtest: launch leaves cwd-dependent PATH lookup to the launched process
+2026-12-11T21:38:59.9118950Z ok 18 - launch leaves cwd-dependent PATH lookup to the launched process
+2026-12-11T21:38:59.9119316Z   ---
+2026-12-11T21:38:59.9119564Z   duration_ms: 381.039023
+2026-12-11T21:38:59.9119808Z   type: 'test'
+2026-12-11T21:38:59.9120086Z   ...
+2026-12-11T21:38:59.9120501Z # Subtest: launch activates both inherited SHELL and PATH shell lookup while retaining failures
+2026-12-11T21:38:59.9121390Z ok 19 - launch activates both inherited SHELL and PATH shell lookup while retaining failures
+2026-12-11T21:38:59.9121832Z   ---
+2026-12-11T21:38:59.9122112Z   duration_ms: 2083.965769
+2026-12-11T21:38:59.9122404Z   type: 'test'
+2026-12-11T21:38:59.9122619Z   ...
+2026-12-11T21:39:00.2264822Z # Subtest: a PATH shell and nested launcher preserve the original SHELL selector
+2026-12-11T21:39:00.2266182Z ok 20 - a PATH shell and nested launcher preserve the original SHELL selector
+2026-12-11T21:39:00.2266751Z   ---
+2026-12-11T21:39:00.2267243Z   duration_ms: 317.871082
+2026-12-11T21:39:00.2267628Z   type: 'test'
+2026-12-11T21:39:00.2267898Z   ...
+2026-12-11T21:39:00.4750346Z # Subtest: PATH aliases still run the native shell when launch metadata is missing or Node cannot load the collector
+2026-12-11T21:39:00.4751546Z ok 21 - PATH aliases still run the native shell when launch metadata is missing or Node cannot load the collector
+2026-12-11T21:39:00.4752343Z   ---
+2026-12-11T21:39:00.4752772Z   duration_ms: 248.540292
+2026-12-11T21:39:00.4753811Z   type: 'test'
+2026-12-11T21:39:00.4754194Z   ...
+2026-12-11T21:39:00.5546408Z # Subtest: launch preserves Bash startup options that affect execution
+2026-12-11T21:39:00.5547160Z ok 22 - launch preserves Bash startup options that affect execution
+2026-12-11T21:39:00.5547509Z   ---
+2026-12-11T21:39:00.5547807Z   duration_ms: 78.961052
+2026-12-11T21:39:00.5548201Z   type: 'test'
+2026-12-11T21:39:00.5548472Z   ...
+2026-12-11T21:39:00.7051781Z # Subtest: the Dash entry point preserves Bash startup options supplied by the harness
+2026-12-11T21:39:00.7052571Z ok 23 - the Dash entry point preserves Bash startup options supplied by the harness
+2026-12-11T21:39:00.7053526Z   ---
+2026-12-11T21:39:00.7053822Z   duration_ms: 150.983932
+2026-12-11T21:39:00.7054157Z   type: 'test'
+2026-12-11T21:39:00.7054427Z   ...
+2026-12-11T21:39:00.8690564Z # Subtest: compiled version and doctor report package facts from an isolated cwd
+2026-12-11T21:39:00.8691301Z ok 24 - compiled version and doctor report package facts from an isolated cwd
+2026-12-11T21:39:00.8691653Z   ---
+2026-12-11T21:39:00.8691885Z   duration_ms: 163.938267
+2026-12-11T21:39:00.8692131Z   type: 'test'
+2026-12-11T21:39:00.8692379Z   ...
+2026-12-11T21:39:01.0438751Z # Subtest: filter emits only exact admitted replacement, including unterminated output and CRLF
+2026-12-11T21:39:01.0439480Z ok 25 - filter emits only exact admitted replacement, including unterminated output and CRLF
+2026-12-11T21:39:01.0439981Z   ---
+2026-12-11T21:39:01.0440262Z   duration_ms: 174.636646
+2026-12-11T21:39:01.0440523Z   type: 'test'
+2026-12-11T21:39:01.0440737Z   ...
+2026-12-11T21:39:01.3547303Z # Subtest: missing execution metadata and failed exit never infer success
+2026-12-11T21:39:01.3548538Z ok 26 - missing execution metadata and failed exit never infer success
+2026-12-11T21:39:01.3549203Z   ---
+2026-12-11T21:39:01.3549566Z   duration_ms: 310.352633
+2026-12-11T21:39:01.3549928Z   type: 'test'
+2026-12-11T21:39:01.3550327Z   ...
+2026-12-11T21:39:02.1174437Z # Subtest: unknown commands, shell pipelines, warnings and invalid UTF-8 retain original bytes
+2026-12-11T21:39:02.1175182Z ok 27 - unknown commands, shell pipelines, warnings and invalid UTF-8 retain original bytes
+2026-12-11T21:39:02.1175679Z   ---
+2026-12-11T21:39:02.1175906Z   duration_ms: 762.74838
+2026-12-11T21:39:02.1176150Z   type: 'test'
+2026-12-11T21:39:02.1176448Z   ...
+2026-12-11T21:39:02.3232327Z # Subtest: SGR removal requires explicit terminal presentation and admitted grammar
+2026-12-11T21:39:02.3233592Z ok 28 - SGR removal requires explicit terminal presentation and admitted grammar
+2026-12-11T21:39:02.3240100Z   ---
+2026-12-11T21:39:02.3240860Z   duration_ms: 205.846101
+2026-12-11T21:39:02.3241378Z   type: 'test'
+2026-12-11T21:39:02.3241950Z   ...
+2026-12-11T21:39:02.5521124Z # Subtest: 4 MiB admission boundary uses bytes and larger input stays exact
+2026-12-11T21:39:02.5522271Z ok 29 - 4 MiB admission boundary uses bytes and larger input stays exact
+2026-12-11T21:39:02.5523526Z   ---
+2026-12-11T21:39:02.5523965Z   duration_ms: 228.978565
+2026-12-11T21:39:02.5524386Z   type: 'test'
+2026-12-11T21:39:02.5524793Z   ...
+2026-12-11T21:39:02.7116549Z # Subtest: oversized stdin streams before EOF and preserves bytes beyond 16 MiB
+2026-12-11T21:39:02.7134733Z ok 30 - oversized stdin streams before EOF and preserves bytes beyond 16 MiB
+2026-12-11T21:39:02.7136429Z   ---
+2026-12-11T21:39:02.7136983Z   duration_ms: 157.734542
+2026-12-11T21:39:02.7137465Z   type: 'test'
+2026-12-11T21:39:02.7138205Z   ...
+2026-12-11T21:39:04.6182170Z # Subtest: strict syntax rejects unknown, duplicate, missing and malformed options
+2026-12-11T21:39:04.6186395Z ok 31 - strict syntax rejects unknown, duplicate, missing and malformed options
+2026-12-11T21:39:04.6187083Z   ---
+2026-12-11T21:39:04.6187866Z   duration_ms: 1908.219958
+2026-12-11T21:39:04.6188395Z   type: 'test'
+2026-12-11T21:39:04.6188667Z   ...
+2026-12-11T21:39:04.9941904Z # Subtest: raw list/get/purge recover exact text, empty records, permissions and unavailable status
+2026-12-11T21:39:04.9942976Z ok 32 - raw list/get/purge recover exact text, empty records, permissions and unavailable status
+2026-12-11T21:39:04.9943562Z   ---
+2026-12-11T21:39:04.9943822Z   duration_ms: 375.99141
+2026-12-11T21:39:04.9944104Z   type: 'test'
+2026-12-11T21:39:04.9944394Z   ...
+2026-12-11T21:39:05.3098730Z # Subtest: raw bad identifiers and corrupt record errors preserve files
+2026-12-11T21:39:05.3099695Z ok 33 - raw bad identifiers and corrupt record errors preserve files
+2026-12-11T21:39:05.3100155Z   ---
+2026-12-11T21:39:05.3100481Z   duration_ms: 315.572033
+2026-12-11T21:39:05.3100825Z   type: 'test'
+2026-12-11T21:39:05.3101160Z   ...
+2026-12-11T21:39:05.4380057Z # Subtest: raw unsafe POSIX permissions fail loudly without modifying records
+2026-12-11T21:39:05.4381376Z ok 34 - raw unsafe POSIX permissions fail loudly without modifying records
+2026-12-11T21:39:05.4382358Z   ---
+2026-12-11T21:39:05.4383216Z   duration_ms: 128.202368
+2026-12-11T21:39:05.4384107Z   type: 'test'
+2026-12-11T21:39:05.4384606Z   ...
+2026-12-11T21:39:05.4543737Z # Subtest: current documentation links and headings remain valid in the normal root suite
+2026-12-11T21:39:05.4557776Z ok 35 - current documentation links and headings remain valid in the normal root suite
+2026-12-11T21:39:05.4558550Z   ---
+2026-12-11T21:39:05.4559089Z   duration_ms: 76.620566
+2026-12-11T21:39:05.4559566Z   type: 'test'
+2026-12-11T21:39:05.4560395Z   ...
+2026-12-11T21:39:05.4561133Z # Subtest: document guard checks local paths, directories, current-branch URLs and duplicate headings
+2026-12-11T21:39:05.4562161Z ok 36 - document guard checks local paths, directories, current-branch URLs and duplicate headings
+2026-12-11T21:39:05.4563014Z   ---
+2026-12-11T21:39:05.4563513Z   duration_ms: 7.629224
+2026-12-11T21:39:05.4563973Z   type: 'test'
+2026-12-11T21:39:05.4564364Z   ...
+2026-12-11T21:39:05.4565079Z # Subtest: document guard rejects broken or untracked targets, anchors and missing current documents
+2026-12-11T21:39:05.4566096Z ok 37 - document guard rejects broken or untracked targets, anchors and missing current documents
+2026-12-11T21:39:05.4566745Z   ---
+2026-12-11T21:39:05.4567180Z   duration_ms: 1.448099
+2026-12-11T21:39:05.4567609Z   type: 'test'
+2026-12-11T21:39:05.4568029Z   ...
+2026-12-11T21:39:05.4568804Z # Subtest: native process contract is discoverable from the public, contributor and operational entrypoints
+2026-12-11T21:39:05.4569797Z ok 38 - native process contract is discoverable from the public, contributor and operational entrypoints
+2026-12-11T21:39:05.4570524Z   ---
+2026-12-11T21:39:05.4570927Z   duration_ms: 0.558509
+2026-12-11T21:39:05.4571389Z   type: 'test'
+2026-12-11T21:39:05.4571794Z   ...
+2026-12-11T21:39:05.4572333Z # Subtest: document guard rejects unclosed fenced examples
+2026-12-11T21:39:05.4573191Z ok 39 - document guard rejects unclosed fenced examples
+2026-12-11T21:39:05.4573716Z   ---
+2026-12-11T21:39:05.4574165Z   duration_ms: 2.373539
+2026-12-11T21:39:05.4574947Z   type: 'test'
+2026-12-11T21:39:05.4575340Z   ...
+2026-12-11T21:39:05.4576063Z # Subtest: agent usage skill is discoverable and separates the execution and recovery routes
+2026-12-11T21:39:05.4577493Z ok 40 - agent usage skill is discoverable and separates the execution and recovery routes
+2026-12-11T21:39:05.4578217Z   ---
+2026-12-11T21:39:05.4578619Z   duration_ms: 3.31893
+2026-12-11T21:39:05.4579262Z   type: 'test'
+2026-12-11T21:39:05.4579644Z   ...
+2026-12-11T21:39:05.4580326Z # Subtest: public benchmark table uses original units, evidence counts and consistent arithmetic
+2026-12-11T21:39:05.4581449Z ok 41 - public benchmark table uses original units, evidence counts and consistent arithmetic
+2026-12-11T21:39:05.4582155Z   ---
+2026-12-11T21:39:05.4582583Z   duration_ms: 2.414171
+2026-12-11T21:39:05.4583202Z   type: 'test'
+2026-12-11T21:39:05.4583589Z   ...
+2026-12-11T21:39:05.4584508Z # Subtest: delivery documentation distinguishes installed registry version from qualified source and archived evidence
+2026-12-11T21:39:05.4585690Z ok 42 - delivery documentation distinguishes installed registry version from qualified source and archived evidence
+2026-12-11T21:39:05.4586412Z   ---
+2026-12-11T21:39:05.4586838Z   duration_ms: 0.333002
+2026-12-11T21:39:05.4587275Z   type: 'test'
+2026-12-11T21:39:05.4587676Z   ...
+2026-12-11T21:39:07.5225255Z # Subtest: reference expansion preserves every source token including large numeric lexemes and repeated values
+2026-12-11T21:39:07.5234375Z ok 43 - reference expansion preserves every source token including large numeric lexemes and repeated values
+2026-12-11T21:39:07.5254051Z   ---
+2026-12-11T21:39:07.5254520Z   duration_ms: 65.661684
+2026-12-11T21:39:07.5254899Z   type: 'test'
+2026-12-11T21:39:07.5255282Z   ...
+2026-12-11T21:39:07.5255889Z # Subtest: reference frames abstain when a decoded string equals an emitted @N label
+2026-12-11T21:39:07.5256634Z ok 44 - reference frames abstain when a decoded string equals an emitted @N label
+2026-12-11T21:39:07.5257172Z   ---
+2026-12-11T21:39:07.5257510Z   duration_ms: 16.091815
+2026-12-11T21:39:07.5257829Z   type: 'test'
+2026-12-11T21:39:07.5258180Z   ...
+2026-12-11T21:39:07.5258734Z # Subtest: reference collisions include nested definitions, array values and JSON keys
+2026-12-11T21:39:07.5259517Z ok 45 - reference collisions include nested definitions, array values and JSON keys
+2026-12-11T21:39:07.5259995Z   ---
+2026-12-11T21:39:07.5260297Z   duration_ms: 14.456917
+2026-12-11T21:39:07.5260702Z   type: 'test'
+2026-12-11T21:39:07.5260997Z   ...
+2026-12-11T21:39:07.5261747Z # Subtest: reference collisions match complete emitted identifiers including multiple digits
+2026-12-11T21:39:07.5262553Z ok 46 - reference collisions match complete emitted identifiers including multiple digits
+2026-12-11T21:39:07.5263313Z   ---
+2026-12-11T21:39:07.5263663Z   duration_ms: 9.11893
+2026-12-11T21:39:07.5264017Z   type: 'test'
+2026-12-11T21:39:07.5264340Z   ...
+2026-12-11T21:39:07.5264821Z # Subtest: noncolliding reference-shaped strings keep lossless compaction
+2026-12-11T21:39:07.5265545Z ok 47 - noncolliding reference-shaped strings keep lossless compaction
+2026-12-11T21:39:07.5266026Z   ---
+2026-12-11T21:39:07.5266296Z   duration_ms: 23.781499
+2026-12-11T21:39:07.5266601Z   type: 'test'
+2026-12-11T21:39:07.5266852Z   ...
+2026-12-11T21:39:07.5267642Z # Subtest: row-only and derived frames ignore references that are not emitted
+2026-12-11T21:39:07.5268124Z ok 48 - row-only and derived frames ignore references that are not emitted
+2026-12-11T21:39:07.5268446Z   ---
+2026-12-11T21:39:07.5268691Z   duration_ms: 12.991466
+2026-12-11T21:39:07.5268981Z   type: 'test'
+2026-12-11T21:39:07.5269198Z   ...
+2026-12-11T21:39:07.5269552Z # Subtest: an outer reference leaves independently repeated children eligible
+2026-12-11T21:39:07.5270011Z ok 49 - an outer reference leaves independently repeated children eligible
+2026-12-11T21:39:07.5270371Z   ---
+2026-12-11T21:39:07.5270627Z   duration_ms: 0.504836
+2026-12-11T21:39:07.5270863Z   type: 'test'
+2026-12-11T21:39:07.5271394Z   ...
+2026-12-11T21:39:07.5271755Z # Subtest: row schemas and URL prefixes preserve escaped and reordered JSON lexemes
+2026-12-11T21:39:07.5272274Z ok 50 - row schemas and URL prefixes preserve escaped and reordered JSON lexemes
+2026-12-11T21:39:07.5272629Z   ---
+2026-12-11T21:39:07.5273000Z   duration_ms: 20.152417
+2026-12-11T21:39:07.5273328Z   type: 'test'
+2026-12-11T21:39:07.5273608Z   ...
+2026-12-11T21:39:07.5274227Z # Subtest: rows elide fixed lexemes and URLs only when every named anchor rebuilds them
+2026-12-11T21:39:07.5274858Z ok 51 - rows elide fixed lexemes and URLs only when every named anchor rebuilds them
+2026-12-11T21:39:07.5275285Z   ---
+2026-12-11T21:39:07.5275578Z   duration_ms: 16.671283
+2026-12-11T21:39:07.5275840Z   type: 'test'
+2026-12-11T21:39:07.5276149Z   ...
+2026-12-11T21:39:07.5276609Z # Subtest: URL templates keep a literal scheme and can match a later path occurrence
+2026-12-11T21:39:07.5277308Z ok 52 - URL templates keep a literal scheme and can match a later path occurrence
+2026-12-11T21:39:07.5277758Z   ---
+2026-12-11T21:39:07.5277993Z   duration_ms: 12.294597
+2026-12-11T21:39:07.5278342Z   type: 'test'
+2026-12-11T21:39:07.5278641Z   ...
+2026-12-11T21:39:07.5279163Z # Subtest: round-trip proof handles Unicode separators and rejects unconsumed syntax
+2026-12-11T21:39:07.5279852Z ok 53 - round-trip proof handles Unicode separators and rejects unconsumed syntax
+2026-12-11T21:39:07.5280282Z   ---
+2026-12-11T21:39:07.5280638Z   duration_ms: 1.658703
+2026-12-11T21:39:07.5280936Z   type: 'test'
+2026-12-11T21:39:07.5281377Z   ...
+2026-12-11T21:39:07.5281947Z # Subtest: native admission is limited to a single quiet HTTPS call with config disabled
+2026-12-11T21:39:07.5282823Z ok 54 - native admission is limited to a single quiet HTTPS call with config disabled
+2026-12-11T21:39:07.5283774Z   ---
+2026-12-11T21:39:07.5284113Z   duration_ms: 0.181576
+2026-12-11T21:39:07.5284460Z   type: 'test'
+2026-12-11T21:39:07.5284703Z   ...
+2026-12-11T21:39:07.5285263Z # Subtest: lean on compacts the same interactive curl and bypasses pipes, files, errors and unsupported calls
+2026-12-11T21:39:07.5286165Z ok 55 - lean on compacts the same interactive curl and bypasses pipes, files, errors and unsupported calls
+2026-12-11T21:39:07.5286859Z   ---
+2026-12-11T21:39:07.5287168Z   duration_ms: 13833.151715
+2026-12-11T21:39:07.5287474Z   type: 'test'
+2026-12-11T21:39:07.5287803Z   ...
+2026-12-11T21:39:07.5288947Z # {"bytes": 324501, "sha256": "0b20c70e67a495849655f98445fda240ced078380c1fb745cdd010da70afdffe", "normal_status": 0, "native_error_status": 22, "killed_collector_status": 137, "exact": ["kill-during-transfer", "kill-after-curl-exit", "pipe", "redirect"]}
+2026-12-11T21:39:07.5339057Z # Subtest: production registry reduces native output and leaves all host metadata exact
+2026-12-11T21:39:07.5340285Z ok 56 - production registry reduces native output and leaves all host metadata exact
+2026-12-11T21:39:07.5340933Z   ---
+2026-12-11T21:39:07.5341386Z   duration_ms: 6.607479
+2026-12-11T21:39:07.5341745Z   type: 'test'
+2026-12-11T21:39:07.5342066Z   ...
+2026-12-11T21:39:07.5342627Z # Subtest: plugin root exports only default; tuple options are immutable snapshots
+2026-12-11T21:39:07.5343570Z ok 57 - plugin root exports only default; tuple options are immutable snapshots
+2026-12-11T21:39:07.5344028Z   ---
+2026-12-11T21:39:07.5344319Z   duration_ms: 1.788496
+2026-12-11T21:39:07.5344654Z   type: 'test'
+2026-12-11T21:39:07.5344961Z   ...
+2026-12-11T21:39:07.5345432Z # Subtest: raw retention requires both UTF-8 material thresholds
+2026-12-11T21:39:07.5346051Z ok 58 - raw retention requires both UTF-8 material thresholds
+2026-12-11T21:39:07.5346603Z   ---
+2026-12-11T21:39:07.5354193Z   duration_ms: 0.421842
+2026-12-11T21:39:07.5354632Z   type: 'test'
+2026-12-11T21:39:07.5355020Z   ...
+2026-12-11T21:39:07.5355469Z # Subtest: native failed, missing, truncated and unknown facts keep original
+2026-12-11T21:39:07.5356147Z ok 59 - native failed, missing, truncated and unknown facts keep original
+2026-12-11T21:39:07.5356851Z   ---
+2026-12-11T21:39:07.5357112Z   duration_ms: 0.909451
+2026-12-11T21:39:07.5357411Z   type: 'test'
+2026-12-11T21:39:07.5357669Z   ...
+2026-12-11T21:39:07.5358199Z # Subtest: disabled, excluded, unsupported tool and invalid options preserve output
+2026-12-11T21:39:07.5358858Z ok 60 - disabled, excluded, unsupported tool and invalid options preserve output
+2026-12-11T21:39:07.5359299Z   ---
+2026-12-11T21:39:07.5359663Z   duration_ms: 1.33101
+2026-12-11T21:39:07.5360001Z   type: 'test'
+2026-12-11T21:39:07.5360215Z   ...
+2026-12-11T21:39:07.5360551Z # Subtest: exceptions and inconsistent engine replacements fail open
+2026-12-11T21:39:07.5360978Z ok 61 - exceptions and inconsistent engine replacements fail open
+2026-12-11T21:39:07.5361434Z   ---
+2026-12-11T21:39:07.5361662Z   duration_ms: 0.387474
+2026-12-11T21:39:07.5361891Z   type: 'test'
+2026-12-11T21:39:07.5362109Z   ...
+2026-12-11T21:39:07.5362536Z # Subtest: raw is off by default, material changes store exact text, storage error preserves original
+2026-12-11T21:39:07.5363718Z ok 62 - raw is off by default, material changes store exact text, storage error preserves original
+2026-12-11T21:39:07.5364211Z   ---
+2026-12-11T21:39:07.5364423Z   duration_ms: 1.161326
+2026-12-11T21:39:07.5364708Z   type: 'test'
+2026-12-11T21:39:07.5364952Z   ...
+2026-12-11T21:39:07.5365362Z # Subtest: native literal golden predates parser and removes only approved frame
+2026-12-11T21:39:07.5365887Z ok 63 - native literal golden predates parser and removes only approved frame
+2026-12-11T21:39:07.5366252Z   ---
+2026-12-11T21:39:07.5366455Z   duration_ms: 3.023288
+2026-12-11T21:39:07.5366668Z   type: 'test'
+2026-12-11T21:39:07.5366910Z   ...
+2026-12-11T21:39:07.5367288Z # Subtest: native successful fixable and rule-less ignore diagnostics retain literal goldens
+2026-12-11T21:39:07.5367868Z ok 64 - native successful fixable and rule-less ignore diagnostics retain literal goldens
+2026-12-11T21:39:07.5368219Z   ---
+2026-12-11T21:39:07.5368414Z   duration_ms: 0.682699
+2026-12-11T21:39:07.5368680Z   type: 'test'
+2026-12-11T21:39:07.5368917Z   ...
+2026-12-11T21:39:07.5369236Z # Subtest: real direct absolute and finite npx launcher supplements
+2026-12-11T21:39:07.5369642Z ok 65 - real direct absolute and finite npx launcher supplements
+2026-12-11T21:39:07.5369919Z   ---
+2026-12-11T21:39:07.5370184Z   duration_ms: 0.877147
+2026-12-11T21:39:07.5370411Z   type: 'test'
+2026-12-11T21:39:07.5370628Z   ...
+2026-12-11T21:39:07.5370917Z # Subtest: metadata and failed native boundary never reduce
+2026-12-11T21:39:07.5371317Z ok 66 - metadata and failed native boundary never reduce
+2026-12-11T21:39:07.5371628Z   ---
+2026-12-11T21:39:07.5371838Z   duration_ms: 0.890794
+2026-12-11T21:39:07.5372067Z   type: 'test'
+2026-12-11T21:39:07.5372304Z   ...
+2026-12-11T21:39:07.5372674Z # Subtest: unknown argv, launchers, formatter, Unicode argv and silent/config output exact
+2026-12-11T21:39:07.5373410Z ok 67 - unknown argv, launchers, formatter, Unicode argv and silent/config output exact
+2026-12-11T21:39:07.5373767Z   ---
+2026-12-11T21:39:07.5374025Z   duration_ms: 0.581528
+2026-12-11T21:39:07.5374250Z   type: 'test'
+2026-12-11T21:39:07.5374481Z   ...
+2026-12-11T21:39:07.5374872Z # Subtest: missing frames, false totals, duplicate paths, malformed rows and extra logs refuse
+2026-12-11T21:39:07.5375403Z ok 68 - missing frames, false totals, duplicate paths, malformed rows and extra logs refuse
+2026-12-11T21:39:07.5375786Z   ---
+2026-12-11T21:39:07.5375994Z   duration_ms: 1.074784
+2026-12-11T21:39:07.5376232Z   type: 'test'
+2026-12-11T21:39:07.5376440Z   ...
+2026-12-11T21:39:07.5376760Z # Subtest: all C0/C1 controls, CRLF, ANSI, formatting controls refuse
+2026-12-11T21:39:07.5377191Z ok 69 - all C0/C1 controls, CRLF, ANSI, formatting controls refuse
+2026-12-11T21:39:07.5377480Z   ---
+2026-12-11T21:39:07.5377697Z   duration_ms: 0.996547
+2026-12-11T21:39:07.5377956Z   type: 'test'
+2026-12-11T21:39:07.5378144Z   ...
+2026-12-11T21:39:07.5378514Z # Subtest: unknown text between native diagnostic section and footer is not admitted
+2026-12-11T21:39:07.5379164Z ok 70 - unknown text between native diagnostic section and footer is not admitted
+2026-12-11T21:39:07.5379534Z   ---
+2026-12-11T21:39:07.5379739Z   duration_ms: 0.144624
+2026-12-11T21:39:07.5379951Z   type: 'test'
+2026-12-11T21:39:07.5380182Z   ...
+2026-12-11T21:39:07.5380600Z # Subtest: generic paths/rules, UTF-16 spans, multiline spaces and repeated records stay exact
+2026-12-11T21:39:07.5381339Z ok 71 - generic paths/rules, UTF-16 spans, multiline spaces and repeated records stay exact
+2026-12-11T21:39:07.5381722Z   ---
+2026-12-11T21:39:07.5381924Z   duration_ms: 1.396639
+2026-12-11T21:39:07.5382230Z   type: 'test'
+2026-12-11T21:39:07.5382441Z   ...
+2026-12-11T21:39:07.5382952Z # Subtest: native metadata inventory reconciles capture facts and measured statuses
+2026-12-11T21:39:07.5383468Z ok 72 - native metadata inventory reconciles capture facts and measured statuses
+2026-12-11T21:39:07.5383842Z   ---
+2026-12-11T21:39:07.5384074Z   duration_ms: 1.78322
+2026-12-11T21:39:07.5384309Z   type: 'test'
+2026-12-11T21:39:07.5384531Z   ...
+2026-12-11T21:39:07.5384936Z # Subtest: finite grammar limits, large positions and raw reducer metadata are conservative
+2026-12-11T21:39:07.5385471Z ok 73 - finite grammar limits, large positions and raw reducer metadata are conservative
+2026-12-11T21:39:07.5385853Z   ---
+2026-12-11T21:39:07.5386076Z   duration_ms: 48.807584
+2026-12-11T21:39:07.5386350Z   type: 'test'
+2026-12-11T21:39:07.5386566Z   ...
+2026-12-11T21:39:10.0241367Z # Subtest: default directory is local; construction does no I/O
+2026-12-11T21:39:10.0245790Z ok 74 - default directory is local; construction does no I/O
+2026-12-11T21:39:10.0250100Z   ---
+2026-12-11T21:39:10.0250595Z   duration_ms: 8.164144
+2026-12-11T21:39:10.0251041Z   type: 'test'
+2026-12-11T21:39:10.0251555Z   ...
+2026-12-11T21:39:10.0273397Z # Subtest: bounds reject zero, negatives, fractions, nonnumbers and unsafe integers
+2026-12-11T21:39:10.0274450Z ok 75 - bounds reject zero, negatives, fractions, nonnumbers and unsafe integers
+2026-12-11T21:39:10.0275023Z   ---
+2026-12-11T21:39:10.0275342Z   duration_ms: 3.099014
+2026-12-11T21:39:10.0275647Z   type: 'test'
+2026-12-11T21:39:10.0276054Z   ...
+2026-12-11T21:39:10.0276552Z # Subtest: exact recovery includes Unicode, CRLF, NUL, escapes and lone surrogates
+2026-12-11T21:39:10.0277314Z ok 76 - exact recovery includes Unicode, CRLF, NUL, escapes and lone surrogates
+2026-12-11T21:39:10.0277798Z   ---
+2026-12-11T21:39:10.0278162Z   duration_ms: 50.238315
+2026-12-11T21:39:10.0278503Z   type: 'test'
+2026-12-11T21:39:10.0278784Z   ...
+2026-12-11T21:39:10.0279346Z # Subtest: serialized UTF-8 bytes drive cap, including metadata and surrogate escapes
+2026-12-11T21:39:10.0280073Z ok 77 - serialized UTF-8 bytes drive cap, including metadata and surrogate escapes
+2026-12-11T21:39:10.0280612Z   ---
+2026-12-11T21:39:10.0280928Z   duration_ms: 10.637313
+2026-12-11T21:39:10.0281268Z   type: 'test'
+2026-12-11T21:39:10.0281563Z   ...
+2026-12-11T21:39:10.0281985Z # Subtest: default maxBytes is 64 MiB of serialized records
+2026-12-11T21:39:10.0282516Z ok 78 - default maxBytes is 64 MiB of serialized records
+2026-12-11T21:39:10.0283091Z   ---
+2026-12-11T21:39:10.0283344Z   duration_ms: 332.5684
+2026-12-11T21:39:10.0283615Z   type: 'test'
+2026-12-11T21:39:10.0283850Z   ...
+2026-12-11T21:39:10.0284262Z # Subtest: full-store rejection preserves every unexpired record, including oldest and accessed
+2026-12-11T21:39:10.0284837Z ok 79 - full-store rejection preserves every unexpired record, including oldest and accessed
+2026-12-11T21:39:10.0285215Z   ---
+2026-12-11T21:39:10.0285452Z   duration_ms: 13.40984
+2026-12-11T21:39:10.0285699Z   type: 'test'
+2026-12-11T21:39:10.0285912Z   ...
+2026-12-11T21:39:10.0286295Z # Subtest: expired cleanup admits new records without evicting unexpired records
+2026-12-11T21:39:10.0286752Z ok 80 - expired cleanup admits new records without evicting unexpired records
+2026-12-11T21:39:10.0287105Z   ---
+2026-12-11T21:39:10.0287328Z   duration_ms: 9.023201
+2026-12-11T21:39:10.0287883Z   type: 'test'
+2026-12-11T21:39:10.0288101Z   ...
+2026-12-11T21:39:10.0288469Z # Subtest: publication failure preserves unexpired records and removes its own temporary
+2026-12-11T21:39:10.0289024Z ok 81 - publication failure preserves unexpired records and removes its own temporary
+2026-12-11T21:39:10.0289434Z   ---
+2026-12-11T21:39:10.0289652Z   duration_ms: 5.33894
+2026-12-11T21:39:10.0289883Z   type: 'test'
+2026-12-11T21:39:10.0290171Z   ...
+2026-12-11T21:39:10.0290560Z # Subtest: TTL is lazy and expires exactly at boundary; list/get/put clean old records
+2026-12-11T21:39:10.0291069Z ok 82 - TTL is lazy and expires exactly at boundary; list/get/put clean old records
+2026-12-11T21:39:10.0291407Z   ---
+2026-12-11T21:39:10.0291613Z   duration_ms: 12.549417
+2026-12-11T21:39:10.0291830Z   type: 'test'
+2026-12-11T21:39:10.0292103Z   ...
+2026-12-11T21:39:10.0292349Z # Subtest: default TTL is seven days
+2026-12-11T21:39:10.0292648Z ok 83 - default TTL is seven days
+2026-12-11T21:39:10.0293085Z   ---
+2026-12-11T21:39:10.0293376Z   duration_ms: 4.177428
+2026-12-11T21:39:10.0293694Z   type: 'test'
+2026-12-11T21:39:10.0293974Z   ...
+2026-12-11T21:39:10.0294531Z # Subtest: purge removes only validated records, preserving unrelated files and directories
+2026-12-11T21:39:10.0295353Z ok 84 - purge removes only validated records, preserving unrelated files and directories
+2026-12-11T21:39:10.0295910Z   ---
+2026-12-11T21:39:10.0296237Z   duration_ms: 6.970814
+2026-12-11T21:39:10.0296574Z   type: 'test'
+2026-12-11T21:39:10.0296887Z   ...
+2026-12-11T21:39:10.0297523Z # Subtest: identifiers reject traversal, absolute paths, suffixes, newline anchors and coercion
+2026-12-11T21:39:10.0298431Z ok 85 - identifiers reject traversal, absolute paths, suffixes, newline anchors and coercion
+2026-12-11T21:39:10.0299010Z   ---
+2026-12-11T21:39:10.0299310Z   duration_ms: 1.340124
+2026-12-11T21:39:10.0299682Z   type: 'test'
+2026-12-11T21:39:10.0299945Z   ...
+2026-12-11T21:39:10.0300477Z # Subtest: symlink root is refused for every operation, preserving outside directory
+2026-12-11T21:39:10.0301215Z ok 86 - symlink root is refused for every operation, preserving outside directory
+2026-12-11T21:39:10.0301812Z   ---
+2026-12-11T21:39:10.0302792Z   duration_ms: 1.741079
+2026-12-11T21:39:10.0303326Z   type: 'test'
+2026-12-11T21:39:10.0303679Z   ...
+2026-12-11T21:39:10.0304236Z # Subtest: symlink record is never read or removed by get, cleanup or purge
+2026-12-11T21:39:10.0304898Z ok 87 - symlink record is never read or removed by get, cleanup or purge
+2026-12-11T21:39:10.0305444Z   ---
+2026-12-11T21:39:10.0305749Z   duration_ms: 4.960234
+2026-12-11T21:39:10.0306150Z   type: 'test'
+2026-12-11T21:39:10.0306452Z   ...
+2026-12-11T21:39:10.0306966Z # Subtest: hard-linked records are refused without mutating outside inode
+2026-12-11T21:39:10.0307710Z ok 88 - hard-linked records are refused without mutating outside inode
+2026-12-11T21:39:10.0308248Z   ---
+2026-12-11T21:39:10.0308537Z   duration_ms: 3.210263
+2026-12-11T21:39:10.0308850Z   type: 'test'
+2026-12-11T21:39:10.0309120Z   ...
+2026-12-11T21:39:10.0309654Z # Subtest: symlink or file lock is refused without following/deleting it
+2026-12-11T21:39:10.0310345Z ok 89 - symlink or file lock is refused without following/deleting it
+2026-12-11T21:39:10.0310823Z   ---
+2026-12-11T21:39:10.0311068Z   duration_ms: 1.919354
+2026-12-11T21:39:10.0311331Z   type: 'test'
+2026-12-11T21:39:10.0311657Z   ...
+2026-12-11T21:39:10.0312191Z # Subtest: POSIX directory/file modes are 0700/0600; unsafe existing modes fail
+2026-12-11T21:39:10.0313106Z ok 90 - POSIX directory/file modes are 0700/0600; unsafe existing modes fail
+2026-12-11T21:39:10.0313584Z   ---
+2026-12-11T21:39:10.0313934Z   duration_ms: 13.092962
+2026-12-11T21:39:10.0314261Z   type: 'test'
+2026-12-11T21:39:10.0314543Z   ...
+2026-12-11T21:39:10.0315031Z # Subtest: corruption is explicit and scan failures preserve every entry
+2026-12-11T21:39:10.0315683Z ok 91 - corruption is explicit and scan failures preserve every entry
+2026-12-11T21:39:10.0316419Z   ---
+2026-12-11T21:39:10.0316715Z   duration_ms: 7.96661
+2026-12-11T21:39:10.0317020Z   type: 'test'
+2026-12-11T21:39:10.0317327Z   ...
+2026-12-11T21:39:10.0317815Z # Subtest: invalid schema, mismatched IDs and malformed UTF-8 never invent valid text
+2026-12-11T21:39:10.0318585Z ok 92 - invalid schema, mismatched IDs and malformed UTF-8 never invent valid text
+2026-12-11T21:39:10.0319078Z   ---
+2026-12-11T21:39:10.0319536Z   duration_ms: 13.227704
+2026-12-11T21:39:10.0319858Z   type: 'test'
+2026-12-11T21:39:10.0320109Z   ...
+2026-12-11T21:39:10.0320703Z # Subtest: oversized disk records and filesystem failures throw, rather than report missing
+2026-12-11T21:39:10.0321540Z ok 93 - oversized disk records and filesystem failures throw, rather than report missing
+2026-12-11T21:39:10.0322070Z   ---
+2026-12-11T21:39:10.0322341Z   duration_ms: 3.735453
+2026-12-11T21:39:10.0322621Z   type: 'test'
+2026-12-11T21:39:10.0323169Z   ...
+2026-12-11T21:39:10.0323697Z # Subtest: same-process concurrent store instances publish complete unique records
+2026-12-11T21:39:10.0324379Z ok 94 - same-process concurrent store instances publish complete unique records
+2026-12-11T21:39:10.0324803Z   ---
+2026-12-11T21:39:10.0325050Z   duration_ms: 753.436984
+2026-12-11T21:39:10.0325428Z   type: 'test'
+2026-12-11T21:39:10.0325664Z   ...
+2026-12-11T21:39:10.0325977Z # Subtest: concurrent pressure respects serialized byte cap
+2026-12-11T21:39:10.0326377Z ok 95 - concurrent pressure respects serialized byte cap
+2026-12-11T21:39:10.0326760Z   ---
+2026-12-11T21:39:10.0327027Z   duration_ms: 203.795114
+2026-12-11T21:39:10.0327279Z   type: 'test'
+2026-12-11T21:39:10.0327511Z   ...
+2026-12-11T21:39:10.0327865Z # Subtest: independent filesystem observer sees only complete published JSON
+2026-12-11T21:39:10.0328345Z ok 96 - independent filesystem observer sees only complete published JSON
+2026-12-11T21:39:10.0328705Z   ---
+2026-12-11T21:39:10.0328900Z   duration_ms: 22.784269
+2026-12-11T21:39:10.0329157Z   type: 'test'
+2026-12-11T21:39:10.0329367Z   ...
+2026-12-11T21:39:10.0329772Z # Subtest: scan work is bounded and failure leaves records and unrelated files intact
+2026-12-11T21:39:10.0330252Z ok 97 - scan work is bounded and failure leaves records and unrelated files intact
+2026-12-11T21:39:10.0330564Z   ---
+2026-12-11T21:39:10.0330793Z   duration_ms: 5.681656
+2026-12-11T21:39:10.0331068Z   type: 'test'
+2026-12-11T21:39:10.0331286Z   ...
+2026-12-11T21:39:10.0331686Z # Subtest: count capacity reserves lock/new record, preserves unknown names and reuses expired slots
+2026-12-11T21:39:10.0332242Z ok 98 - count capacity reserves lock/new record, preserves unknown names and reuses expired slots
+2026-12-11T21:39:10.0332658Z   ---
+2026-12-11T21:39:10.0333123Z   duration_ms: 11.05375
+2026-12-11T21:39:10.0333403Z   type: 'test'
+2026-12-11T21:39:10.0333615Z   ...
+2026-12-11T21:39:10.0333966Z # Subtest: separate processes contend on real lock and recover exact complete records
+2026-12-11T21:39:10.0334513Z ok 99 - separate processes contend on real lock and recover exact complete records
+2026-12-11T21:39:10.0334877Z   ---
+2026-12-11T21:39:10.0335110Z   duration_ms: 647.037208
+2026-12-11T21:39:10.0335338Z   type: 'test'
+2026-12-11T21:39:10.0335573Z   ...
+2026-12-11T21:39:10.0335979Z # Subtest: proven-dead owners recover before/after publication with concurrent process reclaimers
+2026-12-11T21:39:10.0336452Z     # Subtest: partial temporary is removed
+2026-12-11T21:39:10.0336769Z     ok 1 - partial temporary is removed
+2026-12-11T21:39:10.0337104Z       ---
+2026-12-11T21:39:10.0337324Z       duration_ms: 536.774403
+2026-12-11T21:39:10.0337575Z       type: 'test'
+2026-12-11T21:39:10.0337807Z       ...
+2026-12-11T21:39:10.0338082Z     # Subtest: published link survives
+2026-12-11T21:39:10.0338358Z     ok 2 - published link survives
+2026-12-11T21:39:10.0338599Z       ---
+2026-12-11T21:39:10.0338818Z       duration_ms: 527.663891
+2026-12-11T21:39:10.0339088Z       type: 'test'
+2026-12-11T21:39:10.0339317Z       ...
+2026-12-11T21:39:10.0339517Z     1..2
+2026-12-11T21:39:10.0340088Z ok 100 - proven-dead owners recover before/after publication with concurrent process reclaimers
+2026-12-11T21:39:10.0340509Z   ---
+2026-12-11T21:39:10.0340702Z   duration_ms: 1064.96288
+2026-12-11T21:39:10.0340949Z   type: 'test'
+2026-12-11T21:39:10.0341153Z   ...
+2026-12-11T21:39:10.0341642Z # Subtest: dead-owner recovery preserves unknown lock contents and existing reclaimer claims
+2026-12-11T21:39:10.0342278Z     # Subtest: unknown lock file
+2026-12-11T21:39:10.0342627Z     ok 1 - unknown lock file
+2026-12-11T21:39:10.0343214Z       ---
+2026-12-11T21:39:10.0343497Z       duration_ms: 271.93101
+2026-12-11T21:39:10.0343819Z       type: 'test'
+2026-12-11T21:39:10.0344079Z       ...
+2026-12-11T21:39:10.0344327Z     # Subtest: existing claim
+2026-12-11T21:39:10.0344688Z     ok 2 - existing claim
+2026-12-11T21:39:10.0344974Z       ---
+2026-12-11T21:39:10.0345277Z       duration_ms: 253.232409
+2026-12-11T21:39:10.0345568Z       type: 'test'
+2026-12-11T21:39:10.0345857Z       ...
+2026-12-11T21:39:10.0346105Z     1..2
+2026-12-11T21:39:10.0346597Z ok 101 - dead-owner recovery preserves unknown lock contents and existing reclaimer claims
+2026-12-11T21:39:10.0347111Z   ---
+2026-12-11T21:39:10.0347400Z   duration_ms: 525.658445
+2026-12-11T21:39:10.0347680Z   type: 'test'
+2026-12-11T21:39:10.0347980Z   ...
+2026-12-11T21:39:10.0348445Z # Subtest: dead-owner cleanup refuses symlinks, outside hard links and nonprivate lock directories
+2026-12-11T21:39:10.0348970Z     # Subtest: temporary symlink
+2026-12-11T21:39:10.0349259Z     ok 1 - temporary symlink
+2026-12-11T21:39:10.0349504Z       ---
+2026-12-11T21:39:10.0349728Z       duration_ms: 248.1711
+2026-12-11T21:39:10.0349990Z       type: 'test'
+2026-12-11T21:39:10.0350244Z       ...
+2026-12-11T21:39:10.0350484Z     # Subtest: temporary hard link
+2026-12-11T21:39:10.0350770Z     ok 2 - temporary hard link
+2026-12-11T21:39:10.0351024Z       ---
+2026-12-11T21:39:10.0351275Z       duration_ms: 265.413888
+2026-12-11T21:39:10.0351535Z       type: 'test'
+2026-12-11T21:39:10.0351749Z       ...
+2026-12-11T21:39:10.0351967Z     # Subtest: owner symlink
+2026-12-11T21:39:10.0352246Z     ok 3 - owner symlink
+2026-12-11T21:39:10.0352481Z       ---
+2026-12-11T21:39:10.0352716Z       duration_ms: 292.873331
+2026-12-11T21:39:10.0353157Z       type: 'test'
+2026-12-11T21:39:10.0353389Z       ...
+2026-12-11T21:39:10.0353654Z     # Subtest: lock mode
+2026-12-11T21:39:10.0353905Z     ok 4 - lock mode
+2026-12-11T21:39:10.0354155Z       ---
+2026-12-11T21:39:10.0354367Z       duration_ms: 167.044833
+2026-12-11T21:39:10.0354648Z       type: 'test'
+2026-12-11T21:39:10.0354897Z       ...
+2026-12-11T21:39:10.0355092Z     1..4
+2026-12-11T21:39:10.0355518Z ok 102 - dead-owner cleanup refuses symlinks, outside hard links and nonprivate lock directories
+2026-12-11T21:39:10.0355923Z   ---
+2026-12-11T21:39:10.0356150Z   duration_ms: 974.351772
+2026-12-11T21:39:10.0356403Z   type: 'test'
+2026-12-11T21:39:10.0356605Z   ...
+2026-12-11T21:39:10.0357026Z # Subtest: malformed owners and EPERM PID probes stay ambiguous without touching lock contents
+2026-12-11T21:39:10.0357638Z ok 103 - malformed owners and EPERM PID probes stay ambiguous without touching lock contents
+2026-12-11T21:39:10.0358021Z   ---
+2026-12-11T21:39:10.0358250Z   duration_ms: 428.477463
+2026-12-11T21:39:10.0358563Z   type: 'test'
+2026-12-11T21:39:10.0358783Z   ...
+2026-12-11T21:39:10.0359160Z # Subtest: lock-acquisition EPERM follows platform bounds and preserves real errors
+2026-12-11T21:39:10.0359813Z ok 104 - lock-acquisition EPERM follows platform bounds and preserves real errors
+2026-12-11T21:39:10.0360194Z   ---
+2026-12-11T21:39:10.0360436Z   duration_ms: 5.484126
+2026-12-11T21:39:10.0360680Z   type: 'test'
+2026-12-11T21:39:10.0360895Z   ...
+2026-12-11T21:39:10.0361258Z # Subtest: abandoned lock times out even with frozen Date.now and is not stolen
+2026-12-11T21:39:10.0361789Z ok 105 - abandoned lock times out even with frozen Date.now and is not stolen
+2026-12-11T21:39:10.0362114Z   ---
+2026-12-11T21:39:10.0362327Z   duration_ms: 5006.120247
+2026-12-11T21:39:10.0362716Z   type: 'test'
+2026-12-11T21:39:10.0363148Z   ...
+2026-12-11T21:39:10.0500910Z # Subtest: literal recall merges contextual ranges while preserving CRLF, Unicode and repeated matches
+2026-12-11T21:39:10.0501859Z ok 106 - literal recall merges contextual ranges while preserving CRLF, Unicode and repeated matches
+2026-12-11T21:39:10.0502418Z   ---
+2026-12-11T21:39:10.0502666Z   duration_ms: 4.056242
+2026-12-11T21:39:10.0503365Z   type: 'test'
+2026-12-11T21:39:10.0503623Z   ...
+2026-12-11T21:39:10.0504172Z # Subtest: literal recall does not interpret regexes, fold case or trim query spaces
+2026-12-11T21:39:10.0504854Z ok 107 - literal recall does not interpret regexes, fold case or trim query spaces
+2026-12-11T21:39:10.0505305Z   ---
+2026-12-11T21:39:10.0505625Z   duration_ms: 0.507987
+2026-12-11T21:39:10.0505906Z   type: 'test'
+2026-12-11T21:39:10.0506205Z   ...
+2026-12-11T21:39:10.0506683Z # Subtest: literal recall reports no match explicitly and counts only actual source rows
+2026-12-11T21:39:10.0507390Z ok 108 - literal recall reports no match explicitly and counts only actual source rows
+2026-12-11T21:39:10.0507833Z   ---
+2026-12-11T21:39:10.0508117Z   duration_ms: 0.401571
+2026-12-11T21:39:10.0508440Z   type: 'test'
+2026-12-11T21:39:10.0508723Z   ...
+2026-12-11T21:39:10.0509278Z # Subtest: literal recall keeps separate windows and merges adjacent source ranges without invented text
+2026-12-11T21:39:10.0509924Z ok 109 - literal recall keeps separate windows and merges adjacent source ranges without invented text
+2026-12-11T21:39:10.0510327Z   ---
+2026-12-11T21:39:10.0510579Z   duration_ms: 0.200555
+2026-12-11T21:39:10.0510856Z   type: 'test'
+2026-12-11T21:39:10.0511076Z   ...
+2026-12-11T21:39:10.0511411Z # Subtest: literal recall caps at ten ranges but counts all matching lines
+2026-12-11T21:39:10.0511849Z ok 110 - literal recall caps at ten ranges but counts all matching lines
+2026-12-11T21:39:10.0512271Z   ---
+2026-12-11T21:39:10.0512542Z   duration_ms: 0.279118
+2026-12-11T21:39:10.0513316Z   type: 'test'
+2026-12-11T21:39:10.0513588Z   ...
+2026-12-11T21:39:10.0514085Z # Subtest: literal recall bounds the final escaped UTF-8 JSON without slicing a source row
+2026-12-11T21:39:10.0514783Z ok 111 - literal recall bounds the final escaped UTF-8 JSON without slicing a source row
+2026-12-11T21:39:10.0515219Z   ---
+2026-12-11T21:39:10.0515494Z   duration_ms: 0.6947
+2026-12-11T21:39:10.0515774Z   type: 'test'
+2026-12-11T21:39:10.0516132Z   ...
+2026-12-11T21:39:10.0516677Z # Subtest: literal recall marks an oversized first window instead of claiming no matches or cutting it
+2026-12-11T21:39:10.0517280Z ok 112 - literal recall marks an oversized first window instead of claiming no matches or cutting it
+2026-12-11T21:39:10.0517676Z   ---
+2026-12-11T21:39:10.0517910Z   duration_ms: 0.343459
+2026-12-11T21:39:10.0518142Z   type: 'test'
+2026-12-11T21:39:10.0518366Z   ...
+2026-12-11T21:39:10.0518726Z # Subtest: literal recall rejects empty, multiline, non-string and oversized UTF-8 queries
+2026-12-11T21:39:10.0519303Z ok 113 - literal recall rejects empty, multiline, non-string and oversized UTF-8 queries
+2026-12-11T21:39:10.0519652Z   ---
+2026-12-11T21:39:10.0519866Z   duration_ms: 0.535661
+2026-12-11T21:39:10.0520108Z   type: 'test'
+2026-12-11T21:39:10.0520343Z   ...
+2026-12-11T21:39:10.0520749Z # Subtest: explicit recall tool adds find while preserving original, ranges and unavailable behavior
+2026-12-11T21:39:10.0521329Z ok 114 - explicit recall tool adds find while preserving original, ranges and unavailable behavior
+2026-12-11T21:39:10.0521717Z   ---
+2026-12-11T21:39:10.0521959Z   duration_ms: 1.560023
+2026-12-11T21:39:10.0522174Z   type: 'test'
+2026-12-11T21:39:10.0522386Z   ...
+2026-12-11T21:39:10.0522685Z # Subtest: literal recall does not mask record access failures
+2026-12-11T21:39:10.0523321Z ok 115 - literal recall does not mask record access failures
+2026-12-11T21:39:10.0523609Z   ---
+2026-12-11T21:39:10.0523826Z   duration_ms: 0.409995
+2026-12-11T21:39:10.0524055Z   type: 'test'
+2026-12-11T21:39:10.0524380Z   ...
+2026-12-11T21:39:10.0524795Z # Subtest: summary ends with a recovery line and recall returns the exact original bytes
+2026-12-11T21:39:10.0525299Z ok 116 - summary ends with a recovery line and recall returns the exact original bytes
+2026-12-11T21:39:10.0525639Z   ---
+2026-12-11T21:39:10.0525848Z   duration_ms: 431.568663
+2026-12-11T21:39:10.0526096Z   type: 'test'
+2026-12-11T21:39:10.0526390Z   ...
+2026-12-11T21:39:10.0526754Z # Subtest: recall reports unknown ids, rejects bad ids and ranges
+2026-12-11T21:39:10.0527172Z ok 117 - recall reports unknown ids, rejects bad ids and ranges
+2026-12-11T21:39:10.0527504Z   ---
+2026-12-11T21:39:10.0527717Z   duration_ms: 10.260865
+2026-12-11T21:39:10.0527967Z   type: 'test'
+2026-12-11T21:39:10.0528172Z   ...
+2026-12-11T21:39:10.0528547Z # Subtest: plugin registers lean_recall only when summaries can be recovered
+2026-12-11T21:39:10.0529004Z ok 118 - plugin registers lean_recall only when summaries can be recovered
+2026-12-11T21:39:10.0529332Z   ---
+2026-12-11T21:39:10.0529552Z   duration_ms: 0.825806
+2026-12-11T21:39:10.0529802Z   type: 'test'
+2026-12-11T21:39:10.0530016Z   ...
+2026-12-11T21:39:10.0530392Z # Subtest: lossless mode, raw:false and storage failure never emit a lossy summary
+2026-12-11T21:39:10.0530887Z ok 119 - lossless mode, raw:false and storage failure never emit a lossy summary
+2026-12-11T21:39:10.0531273Z   ---
+2026-12-11T21:39:10.0531489Z   duration_ms: 3.321801
+2026-12-11T21:39:10.0531724Z   type: 'test'
+2026-12-11T21:39:10.0531935Z   ...
+2026-12-11T21:39:10.0532380Z # Subtest: read and webfetch summaries in the plugin carry the recovery line; small outputs do not
+2026-12-11T21:39:10.0533160Z ok 120 - read and webfetch summaries in the plugin carry the recovery line; small outputs do not
+2026-12-11T21:39:10.0533675Z   ---
+2026-12-11T21:39:10.0533938Z   duration_ms: 3.436719
+2026-12-11T21:39:10.0534286Z   type: 'test'
+2026-12-11T21:39:10.0534544Z   ...
+2026-12-11T21:39:10.0535011Z # Subtest: opt-in eviction admits new records by removing the oldest; default still rejects
+2026-12-11T21:39:10.0535685Z ok 121 - opt-in eviction admits new records by removing the oldest; default still rejects
+2026-12-11T21:39:10.0536149Z   ---
+2026-12-11T21:39:10.0536448Z   duration_ms: 24.518778
+2026-12-11T21:39:10.0536782Z   type: 'test'
+2026-12-11T21:39:10.0537035Z   ...
+2026-12-11T21:39:10.0537619Z # Subtest: recall returns the pre-rewrite original even when a lossless profile reduced the output first
+2026-12-11T21:39:10.0538380Z ok 122 - recall returns the pre-rewrite original even when a lossless profile reduced the output first
+2026-12-11T21:39:10.0538888Z   ---
+2026-12-11T21:39:10.0539139Z   duration_ms: 5.791216
+2026-12-11T21:39:10.0539458Z   type: 'test'
+2026-12-11T21:39:10.0539706Z   ...
+2026-12-11T21:39:10.0540265Z # Subtest: scan reuse never hides a record that changed after it was validated
+2026-12-11T21:39:10.0540866Z ok 123 - scan reuse never hides a record that changed after it was validated
+2026-12-11T21:39:10.0541376Z   ---
+2026-12-11T21:39:10.0541656Z   duration_ms: 10.501606
+2026-12-11T21:39:10.0541933Z   type: 'test'
+2026-12-11T21:39:10.0542219Z   ...
+2026-12-11T21:39:10.0542736Z # Subtest: events expose complete ordered records for every contiguous warning/error occurrence
+2026-12-11T21:39:10.0543782Z ok 124 - events expose complete ordered records for every contiguous warning/error occurrence
+2026-12-11T21:39:10.0544255Z   ---
+2026-12-11T21:39:10.0544505Z   duration_ms: 2.950209
+2026-12-11T21:39:10.0544879Z   type: 'test'
+2026-12-11T21:39:10.0545138Z   ...
+2026-12-11T21:39:10.0545681Z # Subtest: event counting retains the repeated reference and timestamp without interpreting aliases
+2026-12-11T21:39:10.0546267Z ok 125 - event counting retains the repeated reference and timestamp without interpreting aliases
+2026-12-11T21:39:10.0546676Z   ---
+2026-12-11T21:39:10.0546912Z   duration_ms: 0.65578
+2026-12-11T21:39:10.0547136Z   type: 'test'
+2026-12-11T21:39:10.0547364Z   ...
+2026-12-11T21:39:10.0547798Z # Subtest: events keep differing payloads, timestamps, stacks, sources, escapes and huge integers distinct
+2026-12-11T21:39:10.0548597Z ok 126 - events keep differing payloads, timestamps, stacks, sources, escapes and huge integers distinct
+2026-12-11T21:39:10.0548993Z   ---
+2026-12-11T21:39:10.0549189Z   duration_ms: 0.564234
+2026-12-11T21:39:10.0549472Z   type: 'test'
+2026-12-11T21:39:10.0549681Z   ...
+2026-12-11T21:39:10.0550155Z # Subtest: events compact nested JSON whitespace while keeping both complete lexical tuples
+2026-12-11T21:39:10.0550690Z ok 127 - events compact nested JSON whitespace while keeping both complete lexical tuples
+2026-12-11T21:39:10.0551079Z   ---
+2026-12-11T21:39:10.0551299Z   duration_ms: 0.217198
+2026-12-11T21:39:10.0551542Z   type: 'test'
+2026-12-11T21:39:10.0551767Z   ...
+2026-12-11T21:39:10.0552127Z # Subtest: events accept arbitrary JSON details and optional details absent uniformly
+2026-12-11T21:39:10.0552665Z ok 128 - events accept arbitrary JSON details and optional details absent uniformly
+2026-12-11T21:39:10.0553229Z   ---
+2026-12-11T21:39:10.0553534Z   duration_ms: 0.797827
+2026-12-11T21:39:10.0553807Z   type: 'test'
+2026-12-11T21:39:10.0554043Z   ...
+2026-12-11T21:39:10.0554427Z # Subtest: every occurrence requires its own original value spans, including identical rows
+2026-12-11T21:39:10.0554963Z ok 129 - every occurrence requires its own original value spans, including identical rows
+2026-12-11T21:39:10.0555339Z   ---
+2026-12-11T21:39:10.0555588Z   duration_ms: 0.3185
+2026-12-11T21:39:10.0555910Z   type: 'test'
+2026-12-11T21:39:10.0556213Z   ...
+2026-12-11T21:39:10.0556591Z # Subtest: events refuse unknown keys, nonuniform fields, bad order/types and malformed JSON
+2026-12-11T21:39:10.0557168Z ok 130 - events refuse unknown keys, nonuniform fields, bad order/types and malformed JSON
+2026-12-11T21:39:10.0557534Z   ---
+2026-12-11T21:39:10.0557745Z   duration_ms: 1.477292
+2026-12-11T21:39:10.0557981Z   type: 'test'
+2026-12-11T21:39:10.0558242Z   ...
+2026-12-11T21:39:10.0558578Z # Subtest: events preserve failed and incomplete captures through facade
+2026-12-11T21:39:10.0559042Z ok 131 - events preserve failed and incomplete captures through facade
+2026-12-11T21:39:10.0559358Z   ---
+2026-12-11T21:39:10.0559602Z   duration_ms: 0.154628
+2026-12-11T21:39:10.0559853Z   type: 'test'
+2026-12-11T21:39:10.0560066Z   ...
+2026-12-11T21:39:10.0560427Z # Subtest: public structured format list matches the frozen ten-format contract
+2026-12-11T21:39:10.0560948Z ok 132 - public structured format list matches the frozen ten-format contract
+2026-12-11T21:39:10.0561299Z   ---
+2026-12-11T21:39:10.0561538Z   duration_ms: 1.891077
+2026-12-11T21:39:10.0561770Z   type: 'test'
+2026-12-11T21:39:10.0561992Z   ...
+2026-12-11T21:39:10.0562358Z # Subtest: public default registry reduces json and preserves meaningful evidence
+2026-12-11T21:39:10.0563086Z ok 133 - public default registry reduces json and preserves meaningful evidence
+2026-12-11T21:39:10.0563455Z   ---
+2026-12-11T21:39:10.0563671Z   duration_ms: 1.675315
+2026-12-11T21:39:10.0563945Z   type: 'test'
+2026-12-11T21:39:10.0564150Z   ...
+2026-12-11T21:39:10.0564547Z # Subtest: public json refuses failed or incomplete metadata without replacement
+2026-12-11T21:39:10.0565012Z ok 134 - public json refuses failed or incomplete metadata without replacement
+2026-12-11T21:39:10.0565380Z   ---
+2026-12-11T21:39:10.0565585Z   duration_ms: 0.298794
+2026-12-11T21:39:10.0565797Z   type: 'test'
+2026-12-11T21:39:10.0566045Z   ...
+2026-12-11T21:39:10.0566382Z # Subtest: public json refuses malformed and duplicate-key JSON
+2026-12-11T21:39:10.0566788Z ok 135 - public json refuses malformed and duplicate-key JSON
+2026-12-11T21:39:10.0567083Z   ---
+2026-12-11T21:39:10.0567278Z   duration_ms: 0.223907
+2026-12-11T21:39:10.0567573Z   type: 'test'
+2026-12-11T21:39:10.0567783Z   ...
+2026-12-11T21:39:10.0568139Z # Subtest: public default registry reduces table and preserves meaningful evidence
+2026-12-11T21:39:10.0568628Z ok 136 - public default registry reduces table and preserves meaningful evidence
+2026-12-11T21:39:10.0569103Z   ---
+2026-12-11T21:39:10.0569317Z   duration_ms: 0.759044
+2026-12-11T21:39:10.0569540Z   type: 'test'
+2026-12-11T21:39:10.0569757Z   ...
+2026-12-11T21:39:10.0570093Z # Subtest: public table refuses failed or incomplete metadata without replacement
+2026-12-11T21:39:10.0570604Z ok 137 - public table refuses failed or incomplete metadata without replacement
+2026-12-11T21:39:10.0570939Z   ---
+2026-12-11T21:39:10.0571203Z   duration_ms: 0.260792
+2026-12-11T21:39:10.0571440Z   type: 'test'
+2026-12-11T21:39:10.0571670Z   ...
+2026-12-11T21:39:10.0572024Z # Subtest: public table refuses malformed and duplicate-key JSON
+2026-12-11T21:39:10.0572572Z ok 138 - public table refuses malformed and duplicate-key JSON
+2026-12-11T21:39:10.0573203Z   ---
+2026-12-11T21:39:10.0573499Z   duration_ms: 0.165304
+2026-12-11T21:39:10.0573775Z   type: 'test'
+2026-12-11T21:39:10.0574008Z   ...
+2026-12-11T21:39:10.0574411Z # Subtest: public default registry reduces progress and preserves meaningful evidence
+2026-12-11T21:39:10.0575005Z ok 139 - public default registry reduces progress and preserves meaningful evidence
+2026-12-11T21:39:10.0575427Z   ---
+2026-12-11T21:39:10.0575688Z   duration_ms: 0.745266
+2026-12-11T21:39:10.0575933Z   type: 'test'
+2026-12-11T21:39:10.0576207Z   ...
+2026-12-11T21:39:10.0576630Z # Subtest: public progress refuses failed or incomplete metadata without replacement
+2026-12-11T21:39:10.0577267Z ok 140 - public progress refuses failed or incomplete metadata without replacement
+2026-12-11T21:39:10.0577679Z   ---
+2026-12-11T21:39:10.0577960Z   duration_ms: 0.214358
+2026-12-11T21:39:10.0578218Z   type: 'test'
+2026-12-11T21:39:10.0578452Z   ...
+2026-12-11T21:39:10.0578879Z # Subtest: public progress refuses malformed and duplicate-key JSON
+2026-12-11T21:39:10.0579381Z ok 141 - public progress refuses malformed and duplicate-key JSON
+2026-12-11T21:39:10.0579776Z   ---
+2026-12-11T21:39:10.0580003Z   duration_ms: 0.329457
+2026-12-11T21:39:10.0580239Z   type: 'test'
+2026-12-11T21:39:10.0580490Z   ...
+2026-12-11T21:39:10.0580978Z # Subtest: public default registry reduces processes and preserves meaningful evidence
+2026-12-11T21:39:10.0581746Z ok 142 - public default registry reduces processes and preserves meaningful evidence
+2026-12-11T21:39:10.0582148Z   ---
+2026-12-11T21:39:10.0582380Z   duration_ms: 0.401238
+2026-12-11T21:39:10.0582717Z   type: 'test'
+2026-12-11T21:39:10.0583126Z   ...
+2026-12-11T21:39:10.0583590Z # Subtest: public processes refuses failed or incomplete metadata without replacement
+2026-12-11T21:39:10.0584188Z ok 143 - public processes refuses failed or incomplete metadata without replacement
+2026-12-11T21:39:10.0584643Z   ---
+2026-12-11T21:39:10.0584921Z   duration_ms: 0.097889
+2026-12-11T21:39:10.0585190Z   type: 'test'
+2026-12-11T21:39:10.0585448Z   ...
+2026-12-11T21:39:10.0585884Z # Subtest: public processes refuses malformed and duplicate-key JSON
+2026-12-11T21:39:10.0586476Z ok 144 - public processes refuses malformed and duplicate-key JSON
+2026-12-11T21:39:10.0586926Z   ---
+2026-12-11T21:39:10.0587160Z   duration_ms: 0.20762
+2026-12-11T21:39:10.0587450Z   type: 'test'
+2026-12-11T21:39:10.0587664Z   ...
+2026-12-11T21:39:10.0588028Z # Subtest: public default registry reduces files and preserves meaningful evidence
+2026-12-11T21:39:10.0588544Z ok 145 - public default registry reduces files and preserves meaningful evidence
+2026-12-11T21:39:10.0588888Z   ---
+2026-12-11T21:39:10.0589137Z   duration_ms: 0.423624
+2026-12-11T21:39:10.0589367Z   type: 'test'
+2026-12-11T21:39:10.0589623Z   ...
+2026-12-11T21:39:10.0589998Z # Subtest: public files refuses failed or incomplete metadata without replacement
+2026-12-11T21:39:10.0590503Z ok 146 - public files refuses failed or incomplete metadata without replacement
+2026-12-11T21:39:10.0590859Z   ---
+2026-12-11T21:39:10.0591067Z   duration_ms: 0.071341
+2026-12-11T21:39:10.0591293Z   type: 'test'
+2026-12-11T21:39:10.0591557Z   ...
+2026-12-11T21:39:10.0591849Z # Subtest: public files refuses malformed and duplicate-key JSON
+2026-12-11T21:39:10.0592409Z ok 147 - public files refuses malformed and duplicate-key JSON
+2026-12-11T21:39:10.0592708Z   ---
+2026-12-11T21:39:10.0593155Z   duration_ms: 0.086953
+2026-12-11T21:39:10.0593382Z   type: 'test'
+2026-12-11T21:39:10.0593582Z   ...
+2026-12-11T21:39:10.0593965Z # Subtest: public default registry reduces windows and preserves meaningful evidence
+2026-12-11T21:39:10.0594584Z ok 148 - public default registry reduces windows and preserves meaningful evidence
+2026-12-11T21:39:10.0594947Z   ---
+2026-12-11T21:39:10.0595152Z   duration_ms: 0.443802
+2026-12-11T21:39:10.0595366Z   type: 'test'
+2026-12-11T21:39:10.0595596Z   ...
+2026-12-11T21:39:10.0595990Z # Subtest: public windows refuses failed or incomplete metadata without replacement
+2026-12-11T21:39:10.0596495Z ok 149 - public windows refuses failed or incomplete metadata without replacement
+2026-12-11T21:39:10.0596836Z   ---
+2026-12-11T21:39:10.0597031Z   duration_ms: 0.076976
+2026-12-11T21:39:10.0597316Z   type: 'test'
+2026-12-11T21:39:10.0597559Z   ...
+2026-12-11T21:39:10.0597896Z # Subtest: public windows refuses malformed and duplicate-key JSON
+2026-12-11T21:39:10.0598313Z ok 150 - public windows refuses malformed and duplicate-key JSON
+2026-12-11T21:39:10.0598641Z   ---
+2026-12-11T21:39:10.0598858Z   duration_ms: 0.100424
+2026-12-11T21:39:10.0599108Z   type: 'test'
+2026-12-11T21:39:10.0599330Z   ...
+2026-12-11T21:39:10.0599713Z # Subtest: public default registry reduces events and preserves meaningful evidence
+2026-12-11T21:39:10.0600308Z ok 151 - public default registry reduces events and preserves meaningful evidence
+2026-12-11T21:39:10.0600758Z   ---
+2026-12-11T21:39:10.0601004Z   duration_ms: 0.534888
+2026-12-11T21:39:10.0601323Z   type: 'test'
+2026-12-11T21:39:10.0601574Z   ...
+2026-12-11T21:39:10.0602022Z # Subtest: public events refuses failed or incomplete metadata without replacement
+2026-12-11T21:39:10.0602672Z ok 152 - public events refuses failed or incomplete metadata without replacement
+2026-12-11T21:39:10.0603378Z   ---
+2026-12-11T21:39:10.0603668Z   duration_ms: 0.081666
+2026-12-11T21:39:10.0603898Z   type: 'test'
+2026-12-11T21:39:10.0604107Z   ...
+2026-12-11T21:39:10.0604439Z # Subtest: public events refuses malformed and duplicate-key JSON
+2026-12-11T21:39:10.0604859Z ok 153 - public events refuses malformed and duplicate-key JSON
+2026-12-11T21:39:10.0605172Z   ---
+2026-12-11T21:39:10.0605375Z   duration_ms: 0.110606
+2026-12-11T21:39:10.0605595Z   type: 'test'
+2026-12-11T21:39:10.0605860Z   ...
+2026-12-11T21:39:10.0606214Z # Subtest: public default registry reduces accessibility and preserves meaningful evidence
+2026-12-11T21:39:10.0606756Z ok 154 - public default registry reduces accessibility and preserves meaningful evidence
+2026-12-11T21:39:10.0607102Z   ---
+2026-12-11T21:39:10.0607364Z   duration_ms: 1.015053
+2026-12-11T21:39:10.0607592Z   type: 'test'
+2026-12-11T21:39:10.0607790Z   ...
+2026-12-11T21:39:10.0608183Z # Subtest: public accessibility refuses failed or incomplete metadata without replacement
+2026-12-11T21:39:10.0608730Z ok 155 - public accessibility refuses failed or incomplete metadata without replacement
+2026-12-11T21:39:10.0609110Z   ---
+2026-12-11T21:39:10.0609315Z   duration_ms: 0.070388
+2026-12-11T21:39:10.0609526Z   type: 'test'
+2026-12-11T21:39:10.0609780Z   ...
+2026-12-11T21:39:10.0610103Z # Subtest: public accessibility refuses malformed and duplicate-key JSON
+2026-12-11T21:39:10.0721931Z ok 156 - public accessibility refuses malformed and duplicate-key JSON
+2026-12-11T21:39:10.0722394Z   ---
+2026-12-11T21:39:10.0722596Z   duration_ms: 0.082958
+2026-12-11T21:39:10.0722992Z   type: 'test'
+2026-12-11T21:39:10.0723196Z   ...
+2026-12-11T21:39:10.0723680Z # Subtest: public default registry reduces accessibility-properties and preserves meaningful evidence
+2026-12-11T21:39:10.0724258Z ok 157 - public default registry reduces accessibility-properties and preserves meaningful evidence
+2026-12-11T21:39:10.0724591Z   ---
+2026-12-11T21:39:10.0724738Z   duration_ms: 1.022939
+2026-12-11T21:39:10.0724900Z   type: 'test'
+2026-12-11T21:39:10.0725295Z   ...
+2026-12-11T21:39:10.0725653Z # Subtest: public accessibility-properties refuses failed or incomplete metadata without replacement
+2026-12-11T21:39:10.0726201Z ok 158 - public accessibility-properties refuses failed or incomplete metadata without replacement
+2026-12-11T21:39:10.0726515Z   ---
+2026-12-11T21:39:10.0726664Z   duration_ms: 0.095253
+2026-12-11T21:39:10.0726828Z   type: 'test'
+2026-12-11T21:39:10.0726986Z   ...
+2026-12-11T21:39:10.0727373Z # Subtest: public accessibility-properties refuses malformed and duplicate-key JSON
+2026-12-11T21:39:10.0727820Z ok 159 - public accessibility-properties refuses malformed and duplicate-key JSON
+2026-12-11T21:39:10.0728099Z   ---
+2026-12-11T21:39:10.0728250Z   duration_ms: 0.113285
+2026-12-11T21:39:10.0728414Z   type: 'test'
+2026-12-11T21:39:10.0728558Z   ...
+2026-12-11T21:39:10.0728894Z # Subtest: public default registry reduces accessibility-scope and preserves meaningful evidence
+2026-12-11T21:39:10.0729400Z ok 160 - public default registry reduces accessibility-scope and preserves meaningful evidence
+2026-12-11T21:39:10.0729708Z   ---
+2026-12-11T21:39:10.0729851Z   duration_ms: 1.769691
+2026-12-11T21:39:10.0730010Z   type: 'test'
+2026-12-11T21:39:10.0730153Z   ...
+2026-12-11T21:39:10.0730485Z # Subtest: public accessibility-scope refuses failed or incomplete metadata without replacement
+2026-12-11T21:39:10.0730980Z ok 161 - public accessibility-scope refuses failed or incomplete metadata without replacement
+2026-12-11T21:39:10.0731281Z   ---
+2026-12-11T21:39:10.0731426Z   duration_ms: 0.072363
+2026-12-11T21:39:10.0731594Z   type: 'test'
+2026-12-11T21:39:10.0731737Z   ...
+2026-12-11T21:39:10.0732022Z # Subtest: public accessibility-scope refuses malformed and duplicate-key JSON
+2026-12-11T21:39:10.0732452Z ok 162 - public accessibility-scope refuses malformed and duplicate-key JSON
+2026-12-11T21:39:10.0732720Z   ---
+2026-12-11T21:39:10.0733001Z   duration_ms: 0.108595
+2026-12-11T21:39:10.0733202Z   type: 'test'
+2026-12-11T21:39:10.0733351Z   ...
+2026-12-11T21:39:10.0733582Z # Subtest: public semantic projections refuse unknown fields
+2026-12-11T21:39:10.0733888Z ok 163 - public semantic projections refuse unknown fields
+2026-12-11T21:39:10.0734106Z   ---
+2026-12-11T21:39:10.0734242Z   duration_ms: 0.733499
+2026-12-11T21:39:10.0734401Z   type: 'test'
+2026-12-11T21:39:10.0734536Z   ...
+2026-12-11T21:39:10.0734828Z # Subtest: public scope requires an explicit live ref and refuses scope on other formats
+2026-12-11T21:39:10.0735266Z ok 164 - public scope requires an explicit live ref and refuses scope on other formats
+2026-12-11T21:39:10.0735591Z   ---
+2026-12-11T21:39:10.0735722Z   duration_ms: 0.594454
+2026-12-11T21:39:10.0735876Z   type: 'test'
+2026-12-11T21:39:10.0736011Z   ...
+2026-12-11T21:39:10.0736352Z # Subtest: public scope preserves outside modal descendants, actionable controls and parent closure
+2026-12-11T21:39:10.0736851Z ok 165 - public scope preserves outside modal descendants, actionable controls and parent closure
+2026-12-11T21:39:10.0737153Z   ---
+2026-12-11T21:39:10.0737283Z   duration_ms: 0.741586
+2026-12-11T21:39:10.0737448Z   type: 'test'
+2026-12-11T21:39:10.0737586Z   ...
+2026-12-11T21:39:10.0737818Z # Subtest: public tree views refuse broken stable references
+2026-12-11T21:39:10.0738127Z ok 166 - public tree views refuse broken stable references
+2026-12-11T21:39:10.0738340Z   ---
+2026-12-11T21:39:10.0738478Z   duration_ms: 1.171027
+2026-12-11T21:39:10.0738631Z   type: 'test'
+2026-12-11T21:39:10.0738771Z   ...
+2026-12-11T21:39:10.0739048Z # Subtest: public progress refuses partial completion and missing result
+2026-12-11T21:39:10.0739441Z ok 167 - public progress refuses partial completion and missing result
+2026-12-11T21:39:10.0739689Z   ---
+2026-12-11T21:39:10.0739828Z   duration_ms: 0.307066
+2026-12-11T21:39:10.0739979Z   type: 'test'
+2026-12-11T21:39:10.0740113Z   ...
+2026-12-11T21:39:10.0740348Z # Subtest: public lossless JSON preserves already compact output
+2026-12-11T21:39:10.0740683Z ok 168 - public lossless JSON preserves already compact output
+2026-12-11T21:39:10.0740992Z   ---
+2026-12-11T21:39:10.0741132Z   duration_ms: 0.107975
+2026-12-11T21:39:10.0741396Z   type: 'test'
+2026-12-11T21:39:10.0741548Z   ...
+2026-12-11T21:39:10.0741683Z 1..168
+2026-12-11T21:39:10.0741824Z # tests 176
+2026-12-11T21:39:10.0741967Z # suites 0
+2026-12-11T21:39:10.0742110Z # pass 176
+2026-12-11T21:39:10.0742246Z # fail 0
+2026-12-11T21:39:10.0742384Z # cancelled 0
+2026-12-11T21:39:10.0742592Z # skipped 0
+2026-12-11T21:39:10.0742739Z # todo 0
+2026-12-11T21:39:10.0743155Z # duration_ms 20085.314032
+2026-12-11T21:39:10.3966345Z ..............
+2026-12-11T21:39:10.3966736Z ----------------------------------------------------------------------
+2026-12-11T21:39:10.3967026Z Ran 14 tests in 0.030s
+2026-12-11T21:39:10.3967148Z 
+2026-12-11T21:39:10.3967218Z OK
+2026-12-11T21:39:10.4149990Z ##[group]Run npm run build
+2026-12-11T21:39:10.4150340Z [36;1mnpm run build[0m
+2026-12-11T21:39:10.4150912Z [36;1mmkdir -p "$RUNNER_TEMP/utility-fixes/evidence/packages/candidate" "$RUNNER_TEMP/utility-fixes/evidence/packages/published"[0m
+2026-12-11T21:39:10.4152058Z [36;1mnpm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/utility-fixes/evidence/packages/candidate" > "$RUNNER_TEMP/utility-fixes/evidence/packages/candidate/pack.json"[0m
+2026-12-11T21:39:10.4153660Z [36;1mnpm pack hugr-lean@0.8.0 --ignore-scripts --json --pack-destination "$RUNNER_TEMP/utility-fixes/evidence/packages/published" > "$RUNNER_TEMP/utility-fixes/evidence/packages/published/pack.json"[0m
+2026-12-11T21:39:10.4154652Z [36;1mpython3 - "$RUNNER_TEMP/utility-fixes/evidence/packages" <<'PY'[0m
+2026-12-11T21:39:10.4155091Z [36;1mimport hashlib,json,os,pathlib,sys[0m
+2026-12-11T21:39:10.4155440Z [36;1mroot=pathlib.Path(sys.argv[1])[0m
+2026-12-11T21:39:10.4155791Z [36;1mrecords={}[0m
+2026-12-11T21:39:10.4156059Z [36;1mfor name in ('published','candidate'):[0m
+2026-12-11T21:39:10.4156415Z [36;1m    archive=root/name/'hugr-lean-0.8.0.tgz'[0m
+2026-12-11T21:39:10.4156749Z [36;1m    raw=archive.read_bytes()[0m
+2026-12-11T21:39:10.4157074Z [36;1m    digest=hashlib.sha256(raw).hexdigest()[0m
+2026-12-11T21:39:10.4157398Z [36;1m    if name=='published':[0m
+2026-12-11T21:39:10.4157859Z [36;1m        assert digest=='e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687'[0m
+2026-12-11T21:39:10.4158705Z [36;1m    records[name]={'sha256':digest,'bytes':len(raw),'source':os.environ['GITHUB_SHA'] if name=='candidate' else '624da70d48e601b9e602790db987ecf7e57284d3'}[0m
+2026-12-11T21:39:10.4159522Z [36;1massert records['published']['sha256']!=records['candidate']['sha256'][0m
+2026-12-11T21:39:10.4160338Z [36;1m(root/'provenance.json').write_text(json.dumps({'packages':records,'run':os.environ['GITHUB_RUN_ID'],'attempt':os.environ['GITHUB_RUN_ATTEMPT']},indent=2)+'\n')[0m
+2026-12-11T21:39:10.4161005Z [36;1mPY[0m
+2026-12-11T21:39:10.4161827Z [36;1mnpm install --prefix "$RUNNER_TEMP/utility-fixes/candidate" "$RUNNER_TEMP/utility-fixes/evidence/packages/candidate/hugr-lean-0.8.0.tgz" --ignore-scripts --no-audit --no-fund --package-lock=false[0m
+2026-12-11T21:39:10.4163853Z [36;1mnpm install --prefix "$RUNNER_TEMP/utility-fixes/published" "$RUNNER_TEMP/utility-fixes/evidence/packages/published/hugr-lean-0.8.0.tgz" --ignore-scripts --no-audit --no-fund --package-lock=false[0m
+2026-12-11T21:39:10.4164801Z [36;1mnode --input-type=module - "$RUNNER_TEMP/utility-fixes/candidate" <<'NODE'[0m
+2026-12-11T21:39:10.4165320Z [36;1mimport { execFileSync } from 'node:child_process';[0m
+2026-12-11T21:39:10.4165821Z [36;1mimport { PACKAGE_API_INSPECT } from './scripts/package-api.mjs';[0m
+2026-12-11T21:39:10.4166433Z [36;1mexecFileSync(process.execPath, ['--input-type=module', '-e', PACKAGE_API_INSPECT], { cwd: process.argv[2], stdio: 'inherit' });[0m
+2026-12-11T21:39:10.4166943Z [36;1mNODE[0m
+2026-12-11T21:39:10.4207052Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T21:39:10.4207439Z env:
+2026-12-11T21:39:10.4207661Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T21:39:10.4208116Z ##[endgroup]
+2026-12-11T21:39:10.4932561Z 
+2026-12-11T21:39:10.4933400Z > hugr-lean@0.8.0 build
+2026-12-11T21:39:10.4933803Z > node scripts/build.mjs
+2026-12-11T21:39:10.4933981Z 
+2026-12-11T21:39:16.5073266Z 
+2026-12-11T21:39:16.5073745Z added 1 package in 371ms
+2026-12-11T21:39:16.8756899Z 
+2026-12-11T21:39:16.8757373Z added 1 package in 328ms
+2026-12-11T21:39:16.9708006Z ##[group]Run npm install --prefix "$RUNNER_TEMP/utility-fixes/producers" --ignore-scripts --no-audit --no-fund --package-lock=false @oven/bun-linux-x64@1.3.14 pnpm@10.34.9 yarn@1.22.22 @yarnpkg/cli-dist@4.19.0
+2026-12-11T21:39:16.9708978Z [36;1mnpm install --prefix "$RUNNER_TEMP/utility-fixes/producers" --ignore-scripts --no-audit --no-fund --package-lock=false @oven/bun-linux-x64@1.3.14 pnpm@10.34.9 yarn@1.22.22 @yarnpkg/cli-dist@4.19.0[0m
+2026-12-11T21:39:16.9709555Z [36;1mpython3 scripts/eslint-terminal-smoke.py \[0m
+2026-12-11T21:39:16.9709866Z [36;1m  "$RUNNER_TEMP/utility-fixes/candidate/node_modules/.bin/hugr-lean" \[0m
+2026-12-11T21:39:16.9710281Z [36;1m  bun="$RUNNER_TEMP/utility-fixes/producers/node_modules/@oven/bun-linux-x64/bin/bun" \[0m
+2026-12-11T21:39:16.9710610Z [36;1m  npm="$(command -v npm)" \[0m
+2026-12-11T21:39:16.9710928Z [36;1m  pnpm="$RUNNER_TEMP/utility-fixes/producers/node_modules/pnpm/bin/pnpm.cjs" \[0m
+2026-12-11T21:39:16.9711384Z [36;1m  yarn-classic="$RUNNER_TEMP/utility-fixes/producers/node_modules/yarn/bin/yarn.js" \[0m
+2026-12-11T21:39:16.9711832Z [36;1m  yarn-modern="$RUNNER_TEMP/utility-fixes/producers/node_modules/@yarnpkg/cli-dist/bin/yarn.js" \[0m
+2026-12-11T21:39:16.9712230Z [36;1m  > "$RUNNER_TEMP/utility-fixes/evidence/eslint-installed.log"[0m
+2026-12-11T21:39:16.9742811Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T21:39:16.9743218Z env:
+2026-12-11T21:39:16.9743408Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T21:39:16.9743598Z ##[endgroup]
+2026-12-11T21:39:18.3855246Z 
+2026-12-11T21:39:18.3855798Z added 4 packages in 1s
+2026-12-11T21:39:44.2169211Z ##[group]Run node scripts/model-utility-fixes/prepare.mjs \
+2026-12-11T21:39:44.2169559Z [36;1mnode scripts/model-utility-fixes/prepare.mjs \[0m
+2026-12-11T21:39:44.2169828Z [36;1m  --audit-root "$GITHUB_WORKSPACE/audit" \[0m
+2026-12-11T21:39:44.2170149Z [36;1m  --published "$RUNNER_TEMP/utility-fixes/published/node_modules/hugr-lean" \[0m
+2026-12-11T21:39:44.2170638Z [36;1m  --candidate "$RUNNER_TEMP/utility-fixes/candidate/node_modules/hugr-lean" \[0m
+2026-12-11T21:39:44.2170944Z [36;1m  --candidate-source "$GITHUB_SHA" \[0m
+2026-12-11T21:39:44.2171314Z [36;1m  --published-tarball "$RUNNER_TEMP/utility-fixes/evidence/packages/published/hugr-lean-0.8.0.tgz" \[0m
+2026-12-11T21:39:44.2171825Z [36;1m  --candidate-tarball "$RUNNER_TEMP/utility-fixes/evidence/packages/candidate/hugr-lean-0.8.0.tgz" \[0m
+2026-12-11T21:39:44.2172230Z [36;1m  --output "$RUNNER_TEMP/utility-fixes/evidence/fixtures"[0m
+2026-12-11T21:39:44.2202447Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T21:39:44.2202725Z env:
+2026-12-11T21:39:44.2203031Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T21:39:44.2203223Z ##[endgroup]
+2026-12-11T21:39:44.5346522Z {"cases":11,"casesSha256":"559d3a635cbe3bc3446a38f7971aea99c2bcc670a88e8fbe897ec2cf04c49865","source":"5364aa31ce0e8c52f0d0954b01f58408fc327458","candidateDistributionSha256":"fa7cc8ba4e7b11b5b590c06dac465741279f9c82c154b5f3a8e31df504afc33b","status":"prepared-no-inference"}
+2026-12-11T21:39:44.5435792Z ##[group]Run python3 scripts/model-utility-fixes/run.py \
+2026-12-11T21:39:44.5436117Z [36;1mpython3 scripts/model-utility-fixes/run.py \[0m
+2026-12-11T21:39:44.5436381Z [36;1m  --audit-root "$GITHUB_WORKSPACE/audit" \[0m
+2026-12-11T21:39:44.5436684Z [36;1m  --cases "$RUNNER_TEMP/utility-fixes/evidence/fixtures/cases.json" \[0m
+2026-12-11T21:39:44.5437026Z [36;1m  --plan "$RUNNER_TEMP/utility-fixes/evidence/fixtures/plan.json" \[0m
+2026-12-11T21:39:44.5437376Z [36;1m  --package "$RUNNER_TEMP/utility-fixes/candidate/node_modules/hugr-lean" \[0m
+2026-12-11T21:39:44.5437822Z [36;1m  --output "$RUNNER_TEMP/utility-fixes/evidence/execution"[0m
+2026-12-11T21:39:44.5467358Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T21:39:44.5467623Z env:
+2026-12-11T21:39:44.5467789Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T21:39:44.5468496Z   OPENROUTER_API_KEY: ***
+2026-12-11T21:39:44.5468678Z ##[endgroup]
+2026-12-11T21:39:47.6824437Z {"case": "structured-events", "arm": "native", "repetition": 1, "status": "correct", "knownUsage": {"input": 424, "output": 747, "total": 1171}, "recalls": 0, "answerRetries": 0}
+2026-12-11T21:39:51.5399071Z {"case": "structured-events", "arm": "lean", "repetition": 1, "status": "correct", "knownUsage": {"input": 315, "output": 823, "total": 1138}, "recalls": 0, "answerRetries": 0}
+2026-12-11T21:39:56.0961842Z {"case": "native-curl-json-lexemes", "arm": "lean", "repetition": 1, "status": "correct", "knownUsage": {"input": 1842, "output": 1029, "total": 2871}, "recalls": 0, "answerRetries": 0}
+2026-12-11T21:40:00.6342506Z {"case": "native-curl-json-lexemes", "arm": "native", "repetition": 1, "status": "correct", "knownUsage": {"input": 1842, "output": 1067, "total": 2909}, "recalls": 0, "answerRetries": 0}
+2026-12-11T21:40:09.8812743Z {"case": "native-eslint-foreground", "arm": "native", "repetition": 1, "status": "correct", "knownUsage": {"input": 358, "output": 1986, "total": 2344}, "recalls": 0, "answerRetries": 0}
+2026-12-11T21:40:17.4067786Z {"case": "native-eslint-foreground", "arm": "lean", "repetition": 1, "status": "correct", "knownUsage": {"input": 358, "output": 1492, "total": 1850}, "recalls": 0, "answerRetries": 0}
+2026-12-11T21:40:20.5912151Z {"status": "blocked", "harness": "frozen-observation-fixes-v1", "nativeActivationClaim": false, "model": "meta/muse-ember-1.1:free", "provider": "Meta", "casesSha256": "559d3a635cbe3bc3446a38f7971aea99c2bcc670a88e8fbe897ec2cf04c49865", "source": "5364aa31ce0e8c52f0d0954b01f58408fc327458", "run": "48881161840", "clientHTTPRetries": 0, "reason": "tool_calls_exceed_two_per_generation", "unexecutedTasks": [{"case": "summarize-shell-recall", "arm": "native", "repetition": 1}, {"case": "summarize-read-recall", "arm": "native", "repetition": 1}, {"case": "summarize-read-recall", "arm": "lean", "repetition": 1}, {"case": "summarize-webfetch-recall", "arm": "lean", "repetition": 1}, {"case": "summarize-webfetch-recall", "arm": "native", "repetition": 1}, {"case": "profile-eslint", "arm": "native", "repetition": 1}, {"case": "profile-eslint", "arm": "lean", "repetition": 1}, {"case": "structured-table", "arm": "lean", "repetition": 1}, {"case": "structured-table", "arm": "native", "repetition": 1}, {"case": "native-curl-json-no-collision", "arm": "native", "repetition": 1}, {"case": "native-curl-json-no-collision", "arm": "lean", "repetition": 1}, {"case": "structured-events-published", "arm": "lean", "repetition": 1}, {"case": "structured-events-published", "arm": "native", "repetition": 1}, {"case": "native-curl-json-lexemes-published", "arm": "native", "repetition": 1}, {"case": "native-curl-json-lexemes-published", "arm": "lean", "repetition": 1}, {"case": "structured-table", "arm": "native", "repetition": 2}, {"case": "structured-table", "arm": "lean", "repetition": 2}, {"case": "native-curl-json-no-collision", "arm": "lean", "repetition": 2}, {"case": "native-curl-json-no-collision", "arm": "native", "repetition": 2}, {"case": "structured-events-published", "arm": "native", "repetition": 2}, {"case": "structured-events-published", "arm": "lean", "repetition": 2}, {"case": "native-curl-json-lexemes-published", "arm": "lean", "repetition": 2}, {"case": "native-curl-json-lexemes-published", "arm": "native", "repetition": 2}, {"case": "structured-events", "arm": "lean", "repetition": 2}, {"case": "structured-events", "arm": "native", "repetition": 2}, {"case": "native-curl-json-lexemes", "arm": "native", "repetition": 2}, {"case": "native-curl-json-lexemes", "arm": "lean", "repetition": 2}, {"case": "native-eslint-foreground", "arm": "lean", "repetition": 2}, {"case": "native-eslint-foreground", "arm": "native", "repetition": 2}, {"case": "summarize-shell-recall", "arm": "native", "repetition": 2}, {"case": "summarize-shell-recall", "arm": "lean", "repetition": 2}, {"case": "summarize-read-recall", "arm": "lean", "repetition": 2}, {"case": "summarize-read-recall", "arm": "native", "repetition": 2}, {"case": "summarize-webfetch-recall", "arm": "native", "repetition": 2}, {"case": "summarize-webfetch-recall", "arm": "lean", "repetition": 2}, {"case": "profile-eslint", "arm": "lean", "repetition": 2}, {"case": "profile-eslint", "arm": "native", "repetition": 2}, {"case": "summarize-shell-recall", "arm": "lean", "repetition": 3}, {"case": "summarize-shell-recall", "arm": "native", "repetition": 3}, {"case": "summarize-read-recall", "arm": "native", "repetition": 3}, {"case": "summarize-read-recall", "arm": "lean", "repetition": 3}, {"case": "summarize-webfetch-recall", "arm": "lean", "repetition": 3}, {"case": "summarize-webfetch-recall", "arm": "native", "repetition": 3}, {"case": "profile-eslint", "arm": "native", "repetition": 3}, {"case": "profile-eslint", "arm": "lean", "repetition": 3}, {"case": "structured-table", "arm": "lean", "repetition": 3}, {"case": "structured-table", "arm": "native", "repetition": 3}, {"case": "native-curl-json-no-collision", "arm": "native", "repetition": 3}, {"case": "native-curl-json-no-collision", "arm": "lean", "repetition": 3}, {"case": "structured-events-published", "arm": "lean", "repetition": 3}, {"case": "structured-events-published", "arm": "native", "repetition": 3}, {"case": "native-curl-json-lexemes-published", "arm": "native", "repetition": 3}, {"case": "native-curl-json-lexemes-published", "arm": "lean", "repetition": 3}, {"case": "structured-events", "arm": "native", "repetition": 3}, {"case": "structured-events", "arm": "lean", "repetition": 3}, {"case": "native-curl-json-lexemes", "arm": "lean", "repetition": 3}, {"case": "native-curl-json-lexemes", "arm": "native", "repetition": 3}, {"case": "native-eslint-foreground", "arm": "native", "repetition": 3}, {"case": "native-eslint-foreground", "arm": "lean", "repetition": 3}], "knownUsage": {"input": 6403, "output": 7827, "total": 14230}, "requestsAttempted": 7, "knownTotalTokens": 14230, "attemptsWithUnknownUsage": 0, "elapsedSeconds": 35.968431089000006}
+2026-12-11T21:40:20.6027092Z ##[error]Process completed with exit code 2.
+2026-12-11T21:40:20.6068419Z ##[group]Run python3 scripts/model-utility-fixes/reconcile.py \
+2026-12-11T21:40:20.6068785Z [36;1mpython3 scripts/model-utility-fixes/reconcile.py \[0m
+2026-12-11T21:40:20.6069063Z [36;1m  --audit-root "$GITHUB_WORKSPACE/audit" \[0m
+2026-12-11T21:40:20.6069368Z [36;1m  --cases "$RUNNER_TEMP/utility-fixes/evidence/fixtures/cases.json" \[0m
+2026-12-11T21:40:20.6069705Z [36;1m  --execution "$RUNNER_TEMP/utility-fixes/evidence/execution" \[0m
+2026-12-11T21:40:20.6070009Z [36;1m  --output "$RUNNER_TEMP/utility-fixes/evidence/results"[0m
+2026-12-11T21:40:20.6097854Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T21:40:20.6098106Z env:
+2026-12-11T21:40:20.6098295Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T21:40:20.6098489Z ##[endgroup]
+2026-12-11T21:40:20.6915353Z {"harness": "frozen-observation-fixes-v1", "auditSource": "fc19ab2459ccaf0d40ac6f663a9174f25298563b", "source": "5364aa31ce0e8c52f0d0954b01f58408fc327458", "model": "meta/muse-ember-1.1:free", "provider": "Meta", "inferenceConfigVersion": "muse-meta-mandatory-reasoning-default-v1", "nativeActivationClaim": false, "proofLimits": "Focused fixed-observation candidate replay; published diagnostics separate; no full native host-session economy claim.", "casesSha256": "559d3a635cbe3bc3446a38f7971aea99c2bcc670a88e8fbe897ec2cf04c49865", "executions": [{"directory": "/home/runner/work/_temp/utility-fixes/evidence/execution", "planSha256": "88113ab43458d18899228c17606704df0c21fd90d5b24846cd82d0256c3d45d8", "executorSha256": "9f68aa96f4b885e0169e964c9f89eba6b65191def27754712c74e95e45fb9380", "frozenHarnessSha256": "c6abda864245a5de1dc1ca76cfd32a92a140d1fc07d50ff6ad2f6691aa1507b5", "executionSummarySha256": "994c641d31faa3606cca339ddcc119b7d06af464123e7d4fe8c803fd0b52c460", "counterCheckStatus": "matched", "recordedStatus": "blocked", "rawLocalCounters": {"requestsAttempted": 7, "knownUsage": {"input": 6403, "output": 7827, "total": 14230}, "knownTotalTokens": 14230, "attemptsWithUnknownUsage": 0}}], "errors": [], "callErrorCount": 1, "taskErrorCount": 0, "statusCounts": {"BLOQUEADO/PARCIAL": 9}, "diagnosticStatusCounts": {"BLOQUEADO/PARCIAL": 2}, "attemptedCalls": 7, "uniqueGenerationIds": 7, "knownUsage": {"input": 6403, "output": 7827, "total": 14230}, "knownSubcounts": {"reasoning": 6863, "cachedInput": 2140}, "unknownUsageAttempts": 0, "unknownSubcountAttempts": {"reasoning": 0, "cachedInput": 0}, "knownUsageFromFailedCalls": {"input": 1264, "output": 683, "total": 1947}, "knownUsageFromIncorrectAnswers": {"input": 1264, "output": 683, "total": 1947}, "duplicateGenerationAttempts": 0, "unexecutedTasks": 59, "validPairs": 3, "initialCorrectTasks": 6, "eventualCorrectTasks": 6, "answerRetries": 0, "recallRequests": 0, "successfulCLIRecalls": 0, "successfulFindRecalls": 0, "counterexamples": {"firstInputDownTotalUp": [], "cumulativeInputDownTotalUp": [], "observationBytesDownTotalUp": []}}
+2026-12-11T21:40:20.6997022Z ##[error]Process completed with exit code 1.
+2026-12-11T21:40:20.7047662Z ##[group]Run actions/upload-artifact@v4
+2026-12-11T21:40:20.7047885Z with:
+2026-12-11T21:40:20.7048161Z   name: lean-utility-fixes-5364aa31ce0e8c52f0d0954b01f58408fc327458-48881161840-1
+2026-12-11T21:40:20.7048511Z   path: /home/runner/work/_temp/utility-fixes/evidence
+2026-12-11T21:40:20.7048794Z   if-no-files-found: warn
+2026-12-11T21:40:20.7048983Z   retention-days: 90
+2026-12-11T21:40:20.7049160Z   compression-level: 6
+2026-12-11T21:40:20.7049326Z   overwrite: false
+2026-12-11T21:40:20.7049491Z   include-hidden-files: false
+2026-12-11T21:40:20.7049669Z env:
+2026-12-11T21:40:20.7049840Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T21:40:20.7050017Z ##[endgroup]
+2026-12-11T21:40:20.8349835Z (node:7409) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T21:40:20.8350449Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T21:40:20.8488512Z With the provided path, there will be 72 files uploaded
+2026-12-11T21:40:20.8492429Z Artifact name is valid!
+2026-12-11T21:40:20.8492988Z Root directory input is valid!
+2026-12-11T21:40:21.3233464Z Beginning upload of artifact content to blob storage
+2026-12-11T21:40:21.4013593Z (node:7409) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T21:40:22.2129474Z Uploaded bytes 983474
+2026-12-11T21:40:22.3027192Z Finished uploading artifact content to blob storage!
+2026-12-11T21:40:22.3028670Z SHA256 digest of uploaded artifact zip is cfca97c448b3487484ee42bf97d0f315533b3c2e13eb292e69c062a336739b15
+2026-12-11T21:40:22.3029400Z Finalizing artifact upload
+2026-12-11T21:40:23.5378015Z Artifact lean-utility-fixes-5364aa31ce0e8c52f0d0954b01f58408fc327458-48881161840-1.zip successfully finalized. Artifact ID 16571618008
+2026-12-11T21:40:23.5379281Z Artifact lean-utility-fixes-5364aa31ce0e8c52f0d0954b01f58408fc327458-48881161840-1 has been successfully uploaded! Final size is 983474 bytes. Artifact ID is 16571618008
+2026-12-11T21:40:23.5383846Z Artifact download URL: https://github.com/gustavomhss/HuGR-Lean/actions/runs/48881161840/artifacts/16571618008
+2026-12-11T21:40:23.5552099Z Post job cleanup.
+2026-12-11T21:40:23.6203279Z [command]/usr/bin/git version
+2026-12-11T21:40:23.6240281Z git version 2.56.1
+2026-12-11T21:40:23.6270221Z Temporarily overriding HOME='/home/runner/work/_temp/e6801d5b-71a6-4832-af66-e7ad0206414b' before making global git config changes
+2026-12-11T21:40:23.6270862Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T21:40:23.6275205Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean/audit
+2026-12-11T21:40:23.6311134Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T21:40:23.6340362Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T21:40:23.6535288Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T21:40:23.6555970Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T21:40:23.6742736Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T21:40:23.6780538Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T21:40:23.7105456Z Post job cleanup.
+2026-12-11T21:40:23.7794882Z [command]/usr/bin/git version
+2026-12-11T21:40:23.7828329Z git version 2.56.1
+2026-12-11T21:40:23.7859089Z Temporarily overriding HOME='/home/runner/work/_temp/f7576998-3bde-4816-8232-865c64535a0b' before making global git config changes
+2026-12-11T21:40:23.7859731Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T21:40:23.7864300Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean/candidate
+2026-12-11T21:40:23.7900977Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T21:40:23.7927073Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T21:40:23.8113525Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T21:40:23.8138756Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T21:40:23.8343042Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T21:40:23.8367498Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T21:40:23.8681855Z Cleaning up orphan processes
+2026-12-11T21:40:23.8950060Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

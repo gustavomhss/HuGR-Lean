@@ -71,7 +71,7 @@ in place of the package specifier. A local build can use the absolute `file:` UR
   Its footer names `lean recall`; the current package emits
   `[full output: hugr-lean recall <id>]` and requires recovery for overwrite collapse. The actual
   model tool remains `lean_recall`.
-- When summaries can be recovered, the plugin also returns `tool: { lean_recall }`. Its args are legacy JSON-schema properties `id` and `lines` (`""` for the whole output, or `A-B`, `A-`, `A`); it returns the exact stored text or a line slice, or `unavailable: ...` for an expired/evicted id. The host may truncate a very large recall; use `lines` then.
+- When summaries can be recovered, the plugin also returns `tool: { lean_recall }`. Its args are legacy JSON-schema properties `id`, `lines` (`""` for the whole output, or `A-B`, `A-`, `A`) and optional `find` (literal text). `find` and `lines` are mutually exclusive, including an empty `lines` value. Default and line-range calls return the exact stored text or a line slice; `find` returns the bounded search JSON documented in the [raw manual](../raw/MANUAL.md#recall-and-privacy). An expired/evicted ID returns `unavailable: ...`. The host may truncate a very large full recall; use a range or a discriminating literal when one is known from the task.
 
 - The default store is plaintext local storage. It can expire/evict earlier IDs, and `lean_recall`
   exposes retrieved text to OpenCode's normal model flow. No network I/O in this package is not

@@ -1,0 +1,30 @@
+{
+  "kind": "local deterministic mutation probes; no model calls",
+  "records": [
+    {
+      "receipt": "eslint-mutation.json",
+      "source": "src/profiles/eslint.ts",
+      "sourceSha256": "4ef595b667b28234534c5b0b91073183305e4e660931a9325d897b11e9960172",
+      "receiptSha256": "2c358f30c03fbea77d8af3fd3433cb015cd23526622333efed308c82cc3d9f39"
+    },
+    {
+      "receipt": "recall-find-mutations.json",
+      "source": "src/raw/recall-find.ts",
+      "sourceSha256": "00119f0dd51b3917e6d8088eba48d6c91e27009a8fc3e6ec45eb8dd7a50f50ec",
+      "receiptSha256": "84d5ef5c27ae2855f28656d9d591f26975a1cead880be36bdd41fbe10d0f18ba"
+    },
+    {
+      "receipt": "json-mutation.json",
+      "source": "src/profiles/json-references.ts",
+      "sourceSha256": "4e11c11a2ed621da6ea0ffa77e52b8c9b8d4b944d4a34640883a5e7963437100",
+      "receiptSha256": "a8feab87f791b75e518d705120c430c84223d4af56f2c3421244870d4f465f89"
+    },
+    {
+      "receipt": "events-mutation.json",
+      "source": "src/profiles/structured-events.ts",
+      "sourceSha256": "bbc44935c531fd4b2a407f1a776e5d46c91f25c4be08c3864135d3349d8c3c8e",
+      "receiptSha256": "7ddfc8f7003a9e3a509d83ec52fa04be2b5a3cf667a486e8eca11b98fad11e9a"
+    }
+  ],
+  "note": "json-mutation.json retains its original rawLogs names; corresponding retained files are json-mutation.log and json-restored.log. ESLint and recall-find receipts contain their raw process output inline."
+}

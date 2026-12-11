@@ -115,7 +115,7 @@ Direct interactive Turbo remains native to preserve its foreground process. The 
 curl -q -fsS 'https://api.github.com/orgs/denoland/repos?per_page=20'
 ```
 
-In a compatible foreground terminal, one native curl invocation may produce a Lean JSON view of a complete successful document. Its definitions describe exact repeated JSON values, row keys and literal URL prefixes or derived recipes. The body retains the ordered original JSON lexemes after expansion. This is a display notation, **not ordinary JSON and not an exact original-whitespace archive**. Do not feed the display to a normal JSON parser.
+In a compatible foreground terminal, one native curl invocation may produce a Lean JSON view of a complete successful document. Its definitions describe exact repeated JSON values, row keys and literal URL prefixes or derived recipes. The body retains the ordered original JSON lexemes after expansion. The current candidate preserves the original if a decoded JSON string or key equals an `@N` reference emitted in the selected view, avoiding a literal/reference collision. This is a display notation, **not ordinary JSON and not an exact original-whitespace archive**. Do not feed the display to a normal JSON parser.
 
 **Real example:** [six-endpoint replay and eight same-payload comparisons in PR #191](https://github.com/gustavomhss/HuGR-Lean/pull/191). The captured GitHub repository list is 35,591 native tokens versus 4,948 in the revised Lean view (86.10% fewer on that payload); the benchmark script writes actual `*-native.json`, `*-lean.txt`, `*-pipe.json` and `results.json` files. [Reproduction](../scripts/http-json-benchmark.mjs) · [independent lexical expansion](../tests/json-reference-proof.ts).
 

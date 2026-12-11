@@ -1,0 +1,100 @@
+✖ events expose complete ordered records for every contiguous warning/error occurrence (6.340291ms)
+✖ event counting retains the repeated reference and timestamp without interpreting aliases (1.603675ms)
+✔ events keep differing payloads, timestamps, stacks, sources, escapes and huge integers distinct (1.498739ms)
+✖ events compact nested JSON whitespace while keeping both complete lexical tuples (0.555175ms)
+✔ events accept arbitrary JSON details and optional details absent uniformly (2.240363ms)
+✖ every occurrence requires its own original value spans, including identical rows (0.549117ms)
+✔ events refuse unknown keys, nonuniform fields, bad order/types and malformed JSON (1.634241ms)
+✔ events preserve failed and incomplete captures through facade (0.264563ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 4
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 281.340415
+
+✖ failing tests:
+
+test at tests/structured-events.test.ts:3:778
+✖ events expose complete ordered records for every contiguous warning/error occurrence (6.340291ms)
+  AssertionError [ERR_ASSERTION]: every event occurrence must contain its complete fields
+  
+  1 !== 5
+  
+      at reconstruct (/workspace/scratch/17f298731cc3/lean-080-utility-fixes/tests/structured-events.test.ts:30:12)
+      at TestContext.<anonymous> (/workspace/scratch/17f298731cc3/lean-080-utility-fixes/tests/structured-events.test.ts:41:20)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/structured-events.test.ts:3:1187
+✖ event counting retains the repeated reference and timestamp without interpreting aliases (1.603675ms)
+  AssertionError [ERR_ASSERTION]: every event occurrence must contain its complete fields
+  
+  1 !== 5
+  
+      at reconstruct (/workspace/scratch/17f298731cc3/lean-080-utility-fixes/tests/structured-events.test.ts:30:12)
+      at TestContext.<anonymous> (/workspace/scratch/17f298731cc3/lean-080-utility-fixes/tests/structured-events.test.ts:49:21)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/structured-events.test.ts:3:2590
+✖ events compact nested JSON whitespace while keeping both complete lexical tuples (0.555175ms)
+  AssertionError [ERR_ASSERTION]: every event occurrence must contain its complete fields
+  
+  1 !== 5
+  
+      at reconstruct (/workspace/scratch/17f298731cc3/lean-080-utility-fixes/tests/structured-events.test.ts:30:12)
+      at TestContext.<anonymous> (/workspace/scratch/17f298731cc3/lean-080-utility-fixes/tests/structured-events.test.ts:75:20)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/structured-events.test.ts:3:3214
+✖ every occurrence requires its own original value spans, including identical rows (0.549117ms)
+  AssertionError [ERR_ASSERTION]: missing occurrence at 140: "😀"
+      at TestContext.<anonymous> (/workspace/scratch/17f298731cc3/lean-080-utility-fixes/tests/structured-events.test.ts:93:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

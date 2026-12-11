@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-12-11T21:25:41.896721+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "node": "v24.24.0",
+  "mutation": "restore the published event repeat marker",
+  "source": "src/profiles/structured-events.ts",
+  "sourceSha256": "bbc44935c531fd4b2a407f1a776e5d46c91f25c4be08c3864135d3349d8c3c8e",
+  "mutantSha256": "4fd11647acec3653afc0de8408a3f2dd3341913dc0c0e769d102916e58e7d30f",
+  "mutantExitCode": 1,
+  "restoredExitCode": 0,
+  "restoredExactly": true,
+  "command": [
+    "node",
+    "--import",
+    "tsx",
+    "--test",
+    "tests/structured-events.test.ts"
+  ],
+  "logs": [
+    "events-mutation.log",
+    "events-restored.log"
+  ]
+}

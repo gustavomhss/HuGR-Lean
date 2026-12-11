@@ -1,0 +1,21 @@
+✔ reference expansion preserves every source token including large numeric lexemes and repeated values (12.459174ms)
+✔ reference frames abstain when a decoded string equals an emitted @N label (4.341803ms)
+✔ reference collisions include nested definitions, array values and JSON keys (1.621524ms)
+✔ reference collisions match complete emitted identifiers including multiple digits (1.319714ms)
+✔ noncolliding reference-shaped strings keep lossless compaction (3.217168ms)
+✔ row-only and derived frames ignore references that are not emitted (2.972374ms)
+✔ an outer reference leaves independently repeated children eligible (0.38935ms)
+✔ row schemas and URL prefixes preserve escaped and reordered JSON lexemes (3.989558ms)
+✔ rows elide fixed lexemes and URLs only when every named anchor rebuilds them (1.051545ms)
+✔ URL templates keep a literal scheme and can match a later path occurrence (1.412392ms)
+✔ round-trip proof handles Unicode separators and rejects unconsumed syntax (1.307226ms)
+✔ native admission is limited to a single quiet HTTPS call with config disabled (0.225556ms)
+﹣ lean on compacts the same interactive curl and bypasses pipes, files, errors and unsupported calls (0.042994ms) # SKIP
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 157.85383

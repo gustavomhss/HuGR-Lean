@@ -6,6 +6,8 @@ import { join, resolve } from "node:path";
 import { performance } from "node:perf_hooks";
 import { setTimeout as delay } from "node:timers/promises";
 
+export { recallFind, type RecallFindRange, type RecallFindResult } from "./recall-find.js";
+
 export interface RawOptions {
   directory?: string;
   /** Aggregate serialized record bytes; small lock metadata is bounded separately. */

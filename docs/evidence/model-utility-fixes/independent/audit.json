@@ -1,0 +1,540 @@
+{
+  "auditKind": "independent-raw-no-harness-imports",
+  "archives": [
+    {
+      "file": "continuation-48885173954.zip",
+      "sha256": "ab068f3dc8d7bb439baab04057794db3ba9aebaf880cd005c9b3a39672021c37",
+      "bytes": 2231797
+    },
+    {
+      "file": "prior-48881161840.zip",
+      "sha256": "cfca97c448b3487484ee42bf97d0f315533b3c2e13eb292e69c062a336739b15",
+      "bytes": 983474
+    }
+  ],
+  "calls": 82,
+  "uniqueGenerationIds": 82,
+  "totals": {
+    "input": 148282,
+    "output": 98088,
+    "total": 246370,
+    "reasoning": 88605,
+    "cachedInput": 83692,
+    "cost": 0,
+    "toolRequests": 22
+  },
+  "cohorts": {
+    "prior": {
+      "calls": 7,
+      "input": 6403,
+      "output": 7827,
+      "total": 14230
+    },
+    "continuation": {
+      "calls": 75,
+      "input": 141879,
+      "output": 90261,
+      "total": 232140
+    }
+  },
+  "selectedTasks": 66,
+  "selectedCorrect": 63,
+  "candidateTasks": 54,
+  "candidateCorrect": 54,
+  "reusedTasks": 6,
+  "newTasks": 60,
+  "answerRetries": 6,
+  "historicalInterruption": {
+    "cohort": "prior",
+    "case": "summarize-shell-recall",
+    "repetition": 1,
+    "arm": "lean",
+    "calls": 1,
+    "correct": null,
+    "firstAnswerCorrect": null,
+    "answerRetries": 0,
+    "toolRequests": 4,
+    "input": 1264,
+    "output": 683,
+    "total": 1947
+  },
+  "caseResults": [
+    {
+      "case": "structured-events",
+      "selection": "candidate",
+      "nativeCorrect": 3,
+      "leanCorrect": 3,
+      "nativeTotal": 3495,
+      "leanTotal": 3425,
+      "totalDeltaPercent": -2.0028612303290414,
+      "medianDeltaPercent": -2.393162393162393,
+      "pairDeltaPercent": [
+        -2.8181041844577286,
+        -2.393162393162393,
+        -0.779896013864818
+      ],
+      "inclusivePairDeltaPercent": [
+        -2.8181041844577286,
+        -2.393162393162393,
+        -0.779896013864818
+      ],
+      "identicalObservation": false,
+      "inputBytes": 1011,
+      "outputBytes": 424
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "selection": "candidate",
+      "nativeCorrect": 3,
+      "leanCorrect": 3,
+      "nativeTotal": 8680,
+      "leanTotal": 8556,
+      "totalDeltaPercent": -1.4285714285714286,
+      "medianDeltaPercent": -1.3062908215881746,
+      "pairDeltaPercent": [
+        -1.3062908215881746,
+        -3.091721058055651,
+        0.13986013986013987
+      ],
+      "inclusivePairDeltaPercent": [
+        -1.3062908215881746,
+        -3.091721058055651,
+        0.13986013986013987
+      ],
+      "identicalObservation": true,
+      "inputBytes": 4779,
+      "outputBytes": 4779
+    },
+    {
+      "case": "native-eslint-foreground",
+      "selection": "candidate",
+      "nativeCorrect": 3,
+      "leanCorrect": 3,
+      "nativeTotal": 7150,
+      "leanTotal": 6671,
+      "totalDeltaPercent": -6.699300699300699,
+      "medianDeltaPercent": 0.16632016632016633,
+      "pairDeltaPercent": [
+        -21.07508532423208,
+        0.16632016632016633,
+        0.45814244064972925
+      ],
+      "inclusivePairDeltaPercent": [
+        -21.07508532423208,
+        0.16632016632016633,
+        0.45814244064972925
+      ],
+      "identicalObservation": true,
+      "inputBytes": 724,
+      "outputBytes": 724
+    },
+    {
+      "case": "summarize-shell-recall",
+      "selection": "candidate",
+      "nativeCorrect": 3,
+      "leanCorrect": 3,
+      "nativeTotal": 15094,
+      "leanTotal": 13366,
+      "totalDeltaPercent": -11.44825758579568,
+      "medianDeltaPercent": -11.534643637085567,
+      "pairDeltaPercent": [
+        -11.23729826658697,
+        -11.534643637085567,
+        -11.572052401746724
+      ],
+      "inclusivePairDeltaPercent": [
+        27.555289898386132,
+        -11.534643637085567,
+        -11.572052401746724
+      ],
+      "identicalObservation": false,
+      "inputBytes": 22868,
+      "outputBytes": 3136
+    },
+    {
+      "case": "summarize-read-recall",
+      "selection": "candidate",
+      "nativeCorrect": 3,
+      "leanCorrect": 3,
+      "nativeTotal": 16347,
+      "leanTotal": 16563,
+      "totalDeltaPercent": 1.3213433657551845,
+      "medianDeltaPercent": 1.3213433657551845,
+      "pairDeltaPercent": [
+        1.3213433657551845,
+        1.3213433657551845,
+        1.3213433657551845
+      ],
+      "inclusivePairDeltaPercent": [
+        1.3213433657551845,
+        1.3213433657551845,
+        1.3213433657551845
+      ],
+      "identicalObservation": false,
+      "inputBytes": 22080,
+      "outputBytes": 8171
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "selection": "candidate",
+      "nativeCorrect": 3,
+      "leanCorrect": 3,
+      "nativeTotal": 17773,
+      "leanTotal": 14943,
+      "totalDeltaPercent": -15.923029314128172,
+      "medianDeltaPercent": -16.00337268128162,
+      "pairDeltaPercent": [
+        -15.76188060206325,
+        -16.00337268128162,
+        -16.00337268128162
+      ],
+      "inclusivePairDeltaPercent": [
+        -15.76188060206325,
+        -16.00337268128162,
+        -16.00337268128162
+      ],
+      "identicalObservation": false,
+      "inputBytes": 29661,
+      "outputBytes": 8230
+    },
+    {
+      "case": "profile-eslint",
+      "selection": "candidate",
+      "nativeCorrect": 3,
+      "leanCorrect": 3,
+      "nativeTotal": 7211,
+      "leanTotal": 5814,
+      "totalDeltaPercent": -19.37317986409652,
+      "medianDeltaPercent": -20.133947258267057,
+      "pairDeltaPercent": [
+        -17.206982543640898,
+        -20.133947258267057,
+        -20.778145695364238
+      ],
+      "inclusivePairDeltaPercent": [
+        -17.206982543640898,
+        -20.133947258267057,
+        -20.778145695364238
+      ],
+      "identicalObservation": false,
+      "inputBytes": 724,
+      "outputBytes": 722
+    },
+    {
+      "case": "structured-table",
+      "selection": "candidate",
+      "nativeCorrect": 3,
+      "leanCorrect": 3,
+      "nativeTotal": 1897,
+      "leanTotal": 1545,
+      "totalDeltaPercent": -18.555614127569847,
+      "medianDeltaPercent": -19.152276295133436,
+      "pairDeltaPercent": [
+        -19.152276295133436,
+        -16.93548387096774,
+        -19.53125
+      ],
+      "inclusivePairDeltaPercent": [
+        -19.152276295133436,
+        -16.93548387096774,
+        -19.53125
+      ],
+      "identicalObservation": false,
+      "inputBytes": 318,
+      "outputBytes": 92
+    },
+    {
+      "case": "native-curl-json-no-collision",
+      "selection": "candidate",
+      "nativeCorrect": 3,
+      "leanCorrect": 3,
+      "nativeTotal": 8219,
+      "leanTotal": 10258,
+      "totalDeltaPercent": 24.80837084803504,
+      "medianDeltaPercent": 24.7719810288216,
+      "pairDeltaPercent": [
+        24.735497993433054,
+        24.917793204238215,
+        24.7719810288216
+      ],
+      "inclusivePairDeltaPercent": [
+        24.735497993433054,
+        24.917793204238215,
+        24.7719810288216
+      ],
+      "identicalObservation": false,
+      "inputBytes": 4791,
+      "outputBytes": 956
+    },
+    {
+      "case": "structured-events-published",
+      "selection": "published-diagnostic",
+      "nativeCorrect": 3,
+      "leanCorrect": 0,
+      "nativeTotal": 3501,
+      "leanTotal": 54792,
+      "totalDeltaPercent": 1465.038560411311,
+      "medianDeltaPercent": 1459.1296928327645,
+      "pairDeltaPercent": [
+        1482.4956672443675,
+        1459.1296928327645,
+        1453.787234042553
+      ],
+      "inclusivePairDeltaPercent": [
+        1482.4956672443675,
+        1459.1296928327645,
+        1453.787234042553
+      ],
+      "identicalObservation": false,
+      "inputBytes": 1011,
+      "outputBytes": 331
+    },
+    {
+      "case": "native-curl-json-lexemes-published",
+      "selection": "published-diagnostic",
+      "nativeCorrect": 3,
+      "leanCorrect": 3,
+      "nativeTotal": 8535,
+      "leanTotal": 10588,
+      "totalDeltaPercent": 24.053895723491504,
+      "medianDeltaPercent": 23.46974466596712,
+      "pairDeltaPercent": [
+        23.222416812609456,
+        25.487415809996456,
+        23.46974466596712
+      ],
+      "inclusivePairDeltaPercent": [
+        23.222416812609456,
+        25.487415809996456,
+        23.46974466596712
+      ],
+      "identicalObservation": false,
+      "inputBytes": 4779,
+      "outputBytes": 955
+    }
+  ],
+  "retainedFilesChecked": 21,
+  "retainedFilesAllExact": true,
+  "packages": [
+    {
+      "package": "published",
+      "tarballSha256": "e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687",
+      "bytes": 380957,
+      "distributionFilesChecked": 266
+    },
+    {
+      "package": "candidate",
+      "tarballSha256": "0701008a6f8a61494af3cf08fccb318da9b203912adbfb1d9d9164155d7df9d0",
+      "bytes": 422825,
+      "distributionFilesChecked": 268
+    }
+  ],
+  "oracleChecks": [
+    {
+      "case": "structured-events",
+      "nativeDerivedExpected": {
+        "count": 4,
+        "refsInOrder": [
+          "node-7",
+          "node-7",
+          "node-8",
+          "node-7"
+        ],
+        "timesInOrder": [
+          "2026-01-01",
+          "2026-01-01",
+          "2026-01-01",
+          "2026-01-02"
+        ],
+        "firstMessage": "Keep\tthis\nmessage"
+      },
+      "matchesFrozenOracle": true
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "nativeDerivedExpected": {
+        "id": "case-07",
+        "url": "https://api.example.invalid/v1/items/case-07?expand=flags",
+        "enabled": false,
+        "team": "café/ops",
+        "note": "alpha\tbeta\nline2",
+        "literal": "@1",
+        "tags": [
+          "retry",
+          "café🔥"
+        ],
+        "quotaToken": "900719925474099312345",
+        "negativeZeroToken": "-0",
+        "thresholdToken": "1e+03"
+      },
+      "matchesFrozenOracle": true
+    },
+    {
+      "case": "native-eslint-foreground",
+      "nativeDerivedExpected": {
+        "diagnostic": {
+          "file": "unicode.js",
+          "line": 2,
+          "column": 1,
+          "rule": "no-restricted-syntax",
+          "message": "Avoid trace() here.\nKeep café context intact — second line"
+        },
+        "errors": 0,
+        "warnings": 5,
+        "fixable_warnings": 1
+      },
+      "matchesFrozenOracle": true
+    },
+    {
+      "case": "summarize-shell-recall",
+      "nativeDerivedExpected": {
+        "channel": "amber-track",
+        "retentionHours": 37,
+        "confirmationCode": "R6-482",
+        "automaticDeployment": false
+      },
+      "matchesFrozenOracle": true
+    },
+    {
+      "case": "summarize-read-recall",
+      "nativeDerivedExpected": {
+        "path": "/repo/src/audit-policy.ts",
+        "line": 177,
+        "batch": "Q9-173",
+        "minimumCopies": 4,
+        "region": "south-test-2"
+      },
+      "matchesFrozenOracle": true
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "nativeDerivedExpected": {
+        "exception": "R-873",
+        "retentionDays": 19,
+        "ownerTeam": "Granite",
+        "effectiveRevision": "2026-12-01"
+      },
+      "matchesFrozenOracle": true
+    },
+    {
+      "case": "profile-eslint",
+      "nativeDerivedExpected": {
+        "diagnostic": {
+          "file": "unicode.js",
+          "line": 2,
+          "column": 1,
+          "rule": "no-restricted-syntax",
+          "message": "Avoid trace() here.\nKeep café context intact — second line"
+        },
+        "errors": 0,
+        "warnings": 5,
+        "fixable_warnings": 1
+      },
+      "matchesFrozenOracle": true
+    },
+    {
+      "case": "structured-table",
+      "nativeDerivedExpected": {
+        "rows": [
+          {
+            "path": "Café🦀\tfile",
+            "count": 0,
+            "ready": false,
+            "optional": null
+          },
+          {
+            "path": "line\nbreak",
+            "count": -2.5,
+            "ready": true,
+            "optional": ""
+          }
+        ]
+      },
+      "matchesFrozenOracle": true
+    },
+    {
+      "case": "native-curl-json-no-collision",
+      "nativeDerivedExpected": {
+        "id": "case-07",
+        "url": "https://api.example.invalid/v1/items/case-07?expand=flags",
+        "enabled": false,
+        "team": "café/ops",
+        "note": "alpha\tbeta\nline2",
+        "literal": "@99",
+        "tags": [
+          "retry",
+          "café🔥"
+        ],
+        "quotaToken": "900719925474099312345",
+        "negativeZeroToken": "-0",
+        "thresholdToken": "1e+03"
+      },
+      "matchesFrozenOracle": true
+    },
+    {
+      "case": "structured-events-published",
+      "nativeDerivedExpected": {
+        "count": 4,
+        "refsInOrder": [
+          "node-7",
+          "node-7",
+          "node-8",
+          "node-7"
+        ],
+        "timesInOrder": [
+          "2026-01-01",
+          "2026-01-01",
+          "2026-01-01",
+          "2026-01-02"
+        ],
+        "firstMessage": "Keep\tthis\nmessage"
+      },
+      "matchesFrozenOracle": true
+    },
+    {
+      "case": "native-curl-json-lexemes-published",
+      "nativeDerivedExpected": {
+        "id": "case-07",
+        "url": "https://api.example.invalid/v1/items/case-07?expand=flags",
+        "enabled": false,
+        "team": "café/ops",
+        "note": "alpha\tbeta\nline2",
+        "literal": "@1",
+        "tags": [
+          "retry",
+          "café🔥"
+        ],
+        "quotaToken": "900719925474099312345",
+        "negativeZeroToken": "-0",
+        "thresholdToken": "1e+03"
+      },
+      "matchesFrozenOracle": true
+    }
+  ],
+  "inferenceConfig": {
+    "max_tokens": 4096,
+    "model": "meta/muse-ember-1.1:free",
+    "provider": {
+      "allow_fallbacks": false,
+      "max_price": {
+        "completion": 0,
+        "prompt": 0,
+        "request": 0
+      },
+      "only": [
+        "meta"
+      ],
+      "order": [
+        "meta"
+      ]
+    },
+    "stream": false,
+    "temperature": 0
+  },
+  "finishReasons": {
+    "stop": 72,
+    "tool_calls": 10
+  },
+  "errors": [],
+  "status": "PASS"
+}

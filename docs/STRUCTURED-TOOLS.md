@@ -57,7 +57,7 @@ scope. The SDK performs no raw storage or automatic tool detection.
 | `processes` | Process record array; exact observed Darwin ps header/layout | All process rows |
 | `files` | File record array | All paths, metadata and symlink targets |
 | `windows` | Window record array | All IDs, titles, focus/state and geometry |
-| `events` | Ordered event record array | All events; `=` means one exact repetition of previous complete row |
+| `events` | Ordered event record array | All occurrences as complete rows, including consecutive identical records |
 | `accessibility` | Flat `hugr-lean/a11y-v1` tree | Compact node rows, all refs/parents and semantic values |
 | `accessibility-properties` | Same tree | JSON; omits only empty optional states/actions/description |
 | `accessibility-scope` | Same tree plus explicit `scopeRef` | JSON selected subtree; complete modal subtrees and ancestors; focused nodes and ancestors; adds `scope` |

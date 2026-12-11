@@ -1,0 +1,2492 @@
+[
+  {
+    "case": "structured-events",
+    "repetition": 1,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 3.060997455000006
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 3.8573082030000023
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 424,
+        "lean": 315,
+        "difference": -109,
+        "percent": -25.70754716981132
+      },
+      "output": {
+        "native": 747,
+        "lean": 823,
+        "difference": 76,
+        "percent": 10.174029451137885
+      },
+      "total": {
+        "native": 1171,
+        "lean": 1138,
+        "difference": -33,
+        "percent": -2.8181041844577286
+      }
+    },
+    "firstInput": {
+      "native": 424,
+      "lean": 315,
+      "difference": -109,
+      "percent": -25.70754716981132
+    },
+    "observationBytes": {
+      "native": 1011,
+      "lean": 424,
+      "difference": -587,
+      "percent": -58.061325420375866
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "frozen-observation-fixes-v1",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/prior/execution/tasks/structured-events/r1-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/prior/execution/tasks/structured-events/r1-lean/call-1"
+      ]
+    }
+  },
+  {
+    "case": "structured-events",
+    "repetition": 2,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 2.890184802999954
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 3.44874384000002
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 424,
+        "lean": 315,
+        "difference": -109,
+        "percent": -25.70754716981132
+      },
+      "output": {
+        "native": 746,
+        "lean": 827,
+        "difference": 81,
+        "percent": 10.857908847184987
+      },
+      "total": {
+        "native": 1170,
+        "lean": 1142,
+        "difference": -28,
+        "percent": -2.393162393162393
+      }
+    },
+    "firstInput": {
+      "native": 424,
+      "lean": 315,
+      "difference": -109,
+      "percent": -25.70754716981132
+    },
+    "observationBytes": {
+      "native": 1011,
+      "lean": 424,
+      "difference": -587,
+      "percent": -58.061325420375866
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-events/r2-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-events/r2-lean/call-1"
+      ]
+    }
+  },
+  {
+    "case": "structured-events",
+    "repetition": 3,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 3.3528641909999806
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 3.5464253839999174
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 424,
+        "lean": 315,
+        "difference": -109,
+        "percent": -25.70754716981132
+      },
+      "output": {
+        "native": 730,
+        "lean": 830,
+        "difference": 100,
+        "percent": 13.698630136986301
+      },
+      "total": {
+        "native": 1154,
+        "lean": 1145,
+        "difference": -9,
+        "percent": -0.779896013864818
+      }
+    },
+    "firstInput": {
+      "native": 424,
+      "lean": 315,
+      "difference": -109,
+      "percent": -25.70754716981132
+    },
+    "observationBytes": {
+      "native": 1011,
+      "lean": 424,
+      "difference": -587,
+      "percent": -58.061325420375866
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-events/r3-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-events/r3-lean/call-1"
+      ]
+    }
+  },
+  {
+    "case": "native-curl-json-lexemes",
+    "repetition": 1,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 4.537651514999993
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 4.556064959999986
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 1842,
+        "lean": 1842,
+        "difference": 0,
+        "percent": 0.0
+      },
+      "output": {
+        "native": 1067,
+        "lean": 1029,
+        "difference": -38,
+        "percent": -3.561387066541706
+      },
+      "total": {
+        "native": 2909,
+        "lean": 2871,
+        "difference": -38,
+        "percent": -1.3062908215881746
+      }
+    },
+    "firstInput": {
+      "native": 1842,
+      "lean": 1842,
+      "difference": 0,
+      "percent": 0.0
+    },
+    "observationBytes": {
+      "native": 4779,
+      "lean": 4779,
+      "difference": 0,
+      "percent": 0.0
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "frozen-observation-fixes-v1",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/prior/execution/tasks/native-curl-json-lexemes/r1-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/prior/execution/tasks/native-curl-json-lexemes/r1-lean/call-1"
+      ]
+    }
+  },
+  {
+    "case": "native-curl-json-lexemes",
+    "repetition": 2,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 7.405945760000009
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 5.637234136000018
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 1842,
+        "lean": 1842,
+        "difference": 0,
+        "percent": 0.0
+      },
+      "output": {
+        "native": 1069,
+        "lean": 979,
+        "difference": -90,
+        "percent": -8.419083255378858
+      },
+      "total": {
+        "native": 2911,
+        "lean": 2821,
+        "difference": -90,
+        "percent": -3.091721058055651
+      }
+    },
+    "firstInput": {
+      "native": 1842,
+      "lean": 1842,
+      "difference": 0,
+      "percent": 0.0
+    },
+    "observationBytes": {
+      "native": 4779,
+      "lean": 4779,
+      "difference": 0,
+      "percent": 0.0
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/native-curl-json-lexemes/r2-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/native-curl-json-lexemes/r2-lean/call-1"
+      ]
+    }
+  },
+  {
+    "case": "native-curl-json-lexemes",
+    "repetition": 3,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 5.341340930999991
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 5.278574555999967
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 1842,
+        "lean": 1842,
+        "difference": 0,
+        "percent": 0.0
+      },
+      "output": {
+        "native": 1018,
+        "lean": 1022,
+        "difference": 4,
+        "percent": 0.3929273084479371
+      },
+      "total": {
+        "native": 2860,
+        "lean": 2864,
+        "difference": 4,
+        "percent": 0.13986013986013987
+      }
+    },
+    "firstInput": {
+      "native": 1842,
+      "lean": 1842,
+      "difference": 0,
+      "percent": 0.0
+    },
+    "observationBytes": {
+      "native": 4779,
+      "lean": 4779,
+      "difference": 0,
+      "percent": 0.0
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/native-curl-json-lexemes/r3-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/native-curl-json-lexemes/r3-lean/call-1"
+      ]
+    }
+  },
+  {
+    "case": "native-eslint-foreground",
+    "repetition": 1,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 9.247007015999998
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 7.524928777000014
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 358,
+        "lean": 358,
+        "difference": 0,
+        "percent": 0.0
+      },
+      "output": {
+        "native": 1986,
+        "lean": 1492,
+        "difference": -494,
+        "percent": -24.87411883182276
+      },
+      "total": {
+        "native": 2344,
+        "lean": 1850,
+        "difference": -494,
+        "percent": -21.07508532423208
+      }
+    },
+    "firstInput": {
+      "native": 358,
+      "lean": 358,
+      "difference": 0,
+      "percent": 0.0
+    },
+    "observationBytes": {
+      "native": 724,
+      "lean": 724,
+      "difference": 0,
+      "percent": 0.0
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "frozen-observation-fixes-v1",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/prior/execution/tasks/native-eslint-foreground/r1-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/prior/execution/tasks/native-eslint-foreground/r1-lean/call-1"
+      ]
+    }
+  },
+  {
+    "case": "native-eslint-foreground",
+    "repetition": 2,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 11.056366174999994
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 9.782856960999993
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 358,
+        "lean": 358,
+        "difference": 0,
+        "percent": 0.0
+      },
+      "output": {
+        "native": 2047,
+        "lean": 2051,
+        "difference": 4,
+        "percent": 0.19540791402051783
+      },
+      "total": {
+        "native": 2405,
+        "lean": 2409,
+        "difference": 4,
+        "percent": 0.16632016632016633
+      }
+    },
+    "firstInput": {
+      "native": 358,
+      "lean": 358,
+      "difference": 0,
+      "percent": 0.0
+    },
+    "observationBytes": {
+      "native": 724,
+      "lean": 724,
+      "difference": 0,
+      "percent": 0.0
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/native-eslint-foreground/r2-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/native-eslint-foreground/r2-lean/call-1"
+      ]
+    }
+  },
+  {
+    "case": "native-eslint-foreground",
+    "repetition": 3,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 10.359584208000001
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 9.815028146000031
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 358,
+        "lean": 358,
+        "difference": 0,
+        "percent": 0.0
+      },
+      "output": {
+        "native": 2043,
+        "lean": 2054,
+        "difference": 11,
+        "percent": 0.5384238864415076
+      },
+      "total": {
+        "native": 2401,
+        "lean": 2412,
+        "difference": 11,
+        "percent": 0.45814244064972925
+      }
+    },
+    "firstInput": {
+      "native": 358,
+      "lean": 358,
+      "difference": 0,
+      "percent": 0.0
+    },
+    "observationBytes": {
+      "native": 724,
+      "lean": 724,
+      "difference": 0,
+      "percent": 0.0
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/native-eslint-foreground/r3-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/native-eslint-foreground/r3-lean/call-1"
+      ]
+    }
+  },
+  {
+    "case": "summarize-shell-recall",
+    "repetition": 1,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 4.3009127560000024
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 2,
+        "recalls": 4,
+        "answerRetries": 0,
+        "elapsedSeconds": 4.048508669
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 4661,
+        "lean": 3632,
+        "difference": -1029,
+        "percent": -22.07680755202746
+      },
+      "output": {
+        "native": 358,
+        "lean": 823,
+        "difference": 465,
+        "percent": 129.88826815642457
+      },
+      "total": {
+        "native": 5019,
+        "lean": 4455,
+        "difference": -564,
+        "percent": -11.23729826658697
+      }
+    },
+    "firstInput": {
+      "native": 4661,
+      "lean": 1264,
+      "difference": -3397,
+      "percent": -72.88135593220339
+    },
+    "observationBytes": {
+      "native": 22868,
+      "lean": 3136,
+      "difference": -19732,
+      "percent": -86.2865139058947
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-shell-recall/r1-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-shell-recall/r1-lean/call-1",
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-shell-recall/r1-lean/call-2"
+      ]
+    }
+  },
+  {
+    "case": "summarize-shell-recall",
+    "repetition": 2,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 2.2251072550000117
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 2,
+        "recalls": 4,
+        "answerRetries": 0,
+        "elapsedSeconds": 5.764870249000012
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 4661,
+        "lean": 3632,
+        "difference": -1029,
+        "percent": -22.07680755202746
+      },
+      "output": {
+        "native": 376,
+        "lean": 824,
+        "difference": 448,
+        "percent": 119.14893617021276
+      },
+      "total": {
+        "native": 5037,
+        "lean": 4456,
+        "difference": -581,
+        "percent": -11.534643637085567
+      }
+    },
+    "firstInput": {
+      "native": 4661,
+      "lean": 1264,
+      "difference": -3397,
+      "percent": -72.88135593220339
+    },
+    "observationBytes": {
+      "native": 22868,
+      "lean": 3136,
+      "difference": -19732,
+      "percent": -86.2865139058947
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-shell-recall/r2-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-shell-recall/r2-lean/call-1",
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-shell-recall/r2-lean/call-2"
+      ]
+    }
+  },
+  {
+    "case": "summarize-shell-recall",
+    "repetition": 3,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 3.6806301889999986
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 2,
+        "recalls": 4,
+        "answerRetries": 0,
+        "elapsedSeconds": 4.748403003000021
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 4661,
+        "lean": 3632,
+        "difference": -1029,
+        "percent": -22.07680755202746
+      },
+      "output": {
+        "native": 377,
+        "lean": 823,
+        "difference": 446,
+        "percent": 118.3023872679045
+      },
+      "total": {
+        "native": 5038,
+        "lean": 4455,
+        "difference": -583,
+        "percent": -11.572052401746724
+      }
+    },
+    "firstInput": {
+      "native": 4661,
+      "lean": 1264,
+      "difference": -3397,
+      "percent": -72.88135593220339
+    },
+    "observationBytes": {
+      "native": 22868,
+      "lean": 3136,
+      "difference": -19732,
+      "percent": -86.2865139058947
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-shell-recall/r3-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-shell-recall/r3-lean/call-1",
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-shell-recall/r3-lean/call-2"
+      ]
+    }
+  },
+  {
+    "case": "summarize-read-recall",
+    "repetition": 1,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 3.1794578189999925
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 2,
+        "recalls": 1,
+        "answerRetries": 0,
+        "elapsedSeconds": 5.060867748000007
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 5121,
+        "lean": 5045,
+        "difference": -76,
+        "percent": -1.4840851396211678
+      },
+      "output": {
+        "native": 328,
+        "lean": 476,
+        "difference": 148,
+        "percent": 45.1219512195122
+      },
+      "total": {
+        "native": 5449,
+        "lean": 5521,
+        "difference": 72,
+        "percent": 1.3213433657551845
+      }
+    },
+    "firstInput": {
+      "native": 5121,
+      "lean": 2270,
+      "difference": -2851,
+      "percent": -55.67272017184144
+    },
+    "observationBytes": {
+      "native": 22080,
+      "lean": 8171,
+      "difference": -13909,
+      "percent": -62.99365942028985
+    },
+    "firstInputDownTotalUp": true,
+    "cumulativeInputDownTotalUp": true,
+    "observationBytesDownTotalUp": true,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-read-recall/r1-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-read-recall/r1-lean/call-1",
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-read-recall/r1-lean/call-2"
+      ]
+    }
+  },
+  {
+    "case": "summarize-read-recall",
+    "repetition": 2,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 3.91285637499999
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 2,
+        "recalls": 1,
+        "answerRetries": 0,
+        "elapsedSeconds": 6.126456407000035
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 5121,
+        "lean": 5045,
+        "difference": -76,
+        "percent": -1.4840851396211678
+      },
+      "output": {
+        "native": 328,
+        "lean": 476,
+        "difference": 148,
+        "percent": 45.1219512195122
+      },
+      "total": {
+        "native": 5449,
+        "lean": 5521,
+        "difference": 72,
+        "percent": 1.3213433657551845
+      }
+    },
+    "firstInput": {
+      "native": 5121,
+      "lean": 2270,
+      "difference": -2851,
+      "percent": -55.67272017184144
+    },
+    "observationBytes": {
+      "native": 22080,
+      "lean": 8171,
+      "difference": -13909,
+      "percent": -62.99365942028985
+    },
+    "firstInputDownTotalUp": true,
+    "cumulativeInputDownTotalUp": true,
+    "observationBytesDownTotalUp": true,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-read-recall/r2-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-read-recall/r2-lean/call-1",
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-read-recall/r2-lean/call-2"
+      ]
+    }
+  },
+  {
+    "case": "summarize-read-recall",
+    "repetition": 3,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 6.081717701999992
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 2,
+        "recalls": 1,
+        "answerRetries": 0,
+        "elapsedSeconds": 4.309147688999985
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 5121,
+        "lean": 5045,
+        "difference": -76,
+        "percent": -1.4840851396211678
+      },
+      "output": {
+        "native": 328,
+        "lean": 476,
+        "difference": 148,
+        "percent": 45.1219512195122
+      },
+      "total": {
+        "native": 5449,
+        "lean": 5521,
+        "difference": 72,
+        "percent": 1.3213433657551845
+      }
+    },
+    "firstInput": {
+      "native": 5121,
+      "lean": 2270,
+      "difference": -2851,
+      "percent": -55.67272017184144
+    },
+    "observationBytes": {
+      "native": 22080,
+      "lean": 8171,
+      "difference": -13909,
+      "percent": -62.99365942028985
+    },
+    "firstInputDownTotalUp": true,
+    "cumulativeInputDownTotalUp": true,
+    "observationBytesDownTotalUp": true,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-read-recall/r3-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-read-recall/r3-lean/call-1",
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-read-recall/r3-lean/call-2"
+      ]
+    }
+  },
+  {
+    "case": "summarize-webfetch-recall",
+    "repetition": 1,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 4.473212189000009
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 2,
+        "recalls": 1,
+        "answerRetries": 0,
+        "elapsedSeconds": 6.295044914000002
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 5507,
+        "lean": 4566,
+        "difference": -941,
+        "percent": -17.08734338115126
+      },
+      "output": {
+        "native": 406,
+        "lean": 415,
+        "difference": 9,
+        "percent": 2.2167487684729066
+      },
+      "total": {
+        "native": 5913,
+        "lean": 4981,
+        "difference": -932,
+        "percent": -15.76188060206325
+      }
+    },
+    "firstInput": {
+      "native": 5507,
+      "lean": 2061,
+      "difference": -3446,
+      "percent": -62.574904666787724
+    },
+    "observationBytes": {
+      "native": 29661,
+      "lean": 8230,
+      "difference": -21431,
+      "percent": -72.25312700178686
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-webfetch-recall/r1-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-webfetch-recall/r1-lean/call-1",
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-webfetch-recall/r1-lean/call-2"
+      ]
+    }
+  },
+  {
+    "case": "summarize-webfetch-recall",
+    "repetition": 2,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 3.9082733950000375
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 2,
+        "recalls": 1,
+        "answerRetries": 0,
+        "elapsedSeconds": 4.549962848999996
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 5507,
+        "lean": 4566,
+        "difference": -941,
+        "percent": -17.08734338115126
+      },
+      "output": {
+        "native": 423,
+        "lean": 415,
+        "difference": -8,
+        "percent": -1.8912529550827424
+      },
+      "total": {
+        "native": 5930,
+        "lean": 4981,
+        "difference": -949,
+        "percent": -16.00337268128162
+      }
+    },
+    "firstInput": {
+      "native": 5507,
+      "lean": 2061,
+      "difference": -3446,
+      "percent": -62.574904666787724
+    },
+    "observationBytes": {
+      "native": 29661,
+      "lean": 8230,
+      "difference": -21431,
+      "percent": -72.25312700178686
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-webfetch-recall/r2-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-webfetch-recall/r2-lean/call-1",
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-webfetch-recall/r2-lean/call-2"
+      ]
+    }
+  },
+  {
+    "case": "summarize-webfetch-recall",
+    "repetition": 3,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 4.986321019999991
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 2,
+        "recalls": 1,
+        "answerRetries": 0,
+        "elapsedSeconds": 6.206159721000006
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 5507,
+        "lean": 4566,
+        "difference": -941,
+        "percent": -17.08734338115126
+      },
+      "output": {
+        "native": 423,
+        "lean": 415,
+        "difference": -8,
+        "percent": -1.8912529550827424
+      },
+      "total": {
+        "native": 5930,
+        "lean": 4981,
+        "difference": -949,
+        "percent": -16.00337268128162
+      }
+    },
+    "firstInput": {
+      "native": 5507,
+      "lean": 2061,
+      "difference": -3446,
+      "percent": -62.574904666787724
+    },
+    "observationBytes": {
+      "native": 29661,
+      "lean": 8230,
+      "difference": -21431,
+      "percent": -72.25312700178686
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-webfetch-recall/r3-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-webfetch-recall/r3-lean/call-1",
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/summarize-webfetch-recall/r3-lean/call-2"
+      ]
+    }
+  },
+  {
+    "case": "profile-eslint",
+    "repetition": 1,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 17.544437168
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 6.788511753999998
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 358,
+        "lean": 358,
+        "difference": 0,
+        "percent": 0.0
+      },
+      "output": {
+        "native": 2048,
+        "lean": 1634,
+        "difference": -414,
+        "percent": -20.21484375
+      },
+      "total": {
+        "native": 2406,
+        "lean": 1992,
+        "difference": -414,
+        "percent": -17.206982543640898
+      }
+    },
+    "firstInput": {
+      "native": 358,
+      "lean": 358,
+      "difference": 0,
+      "percent": 0.0
+    },
+    "observationBytes": {
+      "native": 724,
+      "lean": 722,
+      "difference": -2,
+      "percent": -0.27624309392265195
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/profile-eslint/r1-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/profile-eslint/r1-lean/call-1"
+      ]
+    }
+  },
+  {
+    "case": "profile-eslint",
+    "repetition": 2,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 9.937902223000037
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 10.073045543000035
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 358,
+        "lean": 358,
+        "difference": 0,
+        "percent": 0.0
+      },
+      "output": {
+        "native": 2031,
+        "lean": 1550,
+        "difference": -481,
+        "percent": -23.682914820285575
+      },
+      "total": {
+        "native": 2389,
+        "lean": 1908,
+        "difference": -481,
+        "percent": -20.133947258267057
+      }
+    },
+    "firstInput": {
+      "native": 358,
+      "lean": 358,
+      "difference": 0,
+      "percent": 0.0
+    },
+    "observationBytes": {
+      "native": 724,
+      "lean": 722,
+      "difference": -2,
+      "percent": -0.27624309392265195
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/profile-eslint/r2-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/profile-eslint/r2-lean/call-1"
+      ]
+    }
+  },
+  {
+    "case": "profile-eslint",
+    "repetition": 3,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 9.639383086999999
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 7.092138965999993
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 358,
+        "lean": 358,
+        "difference": 0,
+        "percent": 0.0
+      },
+      "output": {
+        "native": 2058,
+        "lean": 1556,
+        "difference": -502,
+        "percent": -24.392614188532555
+      },
+      "total": {
+        "native": 2416,
+        "lean": 1914,
+        "difference": -502,
+        "percent": -20.778145695364238
+      }
+    },
+    "firstInput": {
+      "native": 358,
+      "lean": 358,
+      "difference": 0,
+      "percent": 0.0
+    },
+    "observationBytes": {
+      "native": 724,
+      "lean": 722,
+      "difference": -2,
+      "percent": -0.27624309392265195
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/profile-eslint/r3-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/profile-eslint/r3-lean/call-1"
+      ]
+    }
+  },
+  {
+    "case": "structured-table",
+    "repetition": 1,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 3.2703007970000044
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 1.7730503679999998
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 213,
+        "lean": 178,
+        "difference": -35,
+        "percent": -16.431924882629108
+      },
+      "output": {
+        "native": 424,
+        "lean": 337,
+        "difference": -87,
+        "percent": -20.5188679245283
+      },
+      "total": {
+        "native": 637,
+        "lean": 515,
+        "difference": -122,
+        "percent": -19.152276295133436
+      }
+    },
+    "firstInput": {
+      "native": 213,
+      "lean": 178,
+      "difference": -35,
+      "percent": -16.431924882629108
+    },
+    "observationBytes": {
+      "native": 318,
+      "lean": 92,
+      "difference": -226,
+      "percent": -71.06918238993711
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-table/r1-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-table/r1-lean/call-1"
+      ]
+    }
+  },
+  {
+    "case": "structured-table",
+    "repetition": 2,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 1.962571132999983
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 3.088775924999993
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 213,
+        "lean": 178,
+        "difference": -35,
+        "percent": -16.431924882629108
+      },
+      "output": {
+        "native": 407,
+        "lean": 337,
+        "difference": -70,
+        "percent": -17.1990171990172
+      },
+      "total": {
+        "native": 620,
+        "lean": 515,
+        "difference": -105,
+        "percent": -16.93548387096774
+      }
+    },
+    "firstInput": {
+      "native": 213,
+      "lean": 178,
+      "difference": -35,
+      "percent": -16.431924882629108
+    },
+    "observationBytes": {
+      "native": 318,
+      "lean": 92,
+      "difference": -226,
+      "percent": -71.06918238993711
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-table/r2-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-table/r2-lean/call-1"
+      ]
+    }
+  },
+  {
+    "case": "structured-table",
+    "repetition": 3,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 3.49252317600002
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 1.8724917100000198
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 213,
+        "lean": 178,
+        "difference": -35,
+        "percent": -16.431924882629108
+      },
+      "output": {
+        "native": 427,
+        "lean": 337,
+        "difference": -90,
+        "percent": -21.07728337236534
+      },
+      "total": {
+        "native": 640,
+        "lean": 515,
+        "difference": -125,
+        "percent": -19.53125
+      }
+    },
+    "firstInput": {
+      "native": 213,
+      "lean": 178,
+      "difference": -35,
+      "percent": -16.431924882629108
+    },
+    "observationBytes": {
+      "native": 318,
+      "lean": 92,
+      "difference": -226,
+      "percent": -71.06918238993711
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-table/r3-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-table/r3-lean/call-1"
+      ]
+    }
+  },
+  {
+    "case": "native-curl-json-no-collision",
+    "repetition": 1,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 4.786883835000012
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 13.980123687000003
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 1842,
+        "lean": 535,
+        "difference": -1307,
+        "percent": -70.95548317046688
+      },
+      "output": {
+        "native": 899,
+        "lean": 2884,
+        "difference": 1985,
+        "percent": 220.80088987764182
+      },
+      "total": {
+        "native": 2741,
+        "lean": 3419,
+        "difference": 678,
+        "percent": 24.735497993433054
+      }
+    },
+    "firstInput": {
+      "native": 1842,
+      "lean": 535,
+      "difference": -1307,
+      "percent": -70.95548317046688
+    },
+    "observationBytes": {
+      "native": 4791,
+      "lean": 956,
+      "difference": -3835,
+      "percent": -80.04591943226883
+    },
+    "firstInputDownTotalUp": true,
+    "cumulativeInputDownTotalUp": true,
+    "observationBytesDownTotalUp": true,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/native-curl-json-no-collision/r1-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/native-curl-json-no-collision/r1-lean/call-1"
+      ]
+    }
+  },
+  {
+    "case": "native-curl-json-no-collision",
+    "repetition": 2,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 3.9475888100000134
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 14.272217271000017
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 1842,
+        "lean": 535,
+        "difference": -1307,
+        "percent": -70.95548317046688
+      },
+      "output": {
+        "native": 895,
+        "lean": 2884,
+        "difference": 1989,
+        "percent": 222.23463687150837
+      },
+      "total": {
+        "native": 2737,
+        "lean": 3419,
+        "difference": 682,
+        "percent": 24.917793204238215
+      }
+    },
+    "firstInput": {
+      "native": 1842,
+      "lean": 535,
+      "difference": -1307,
+      "percent": -70.95548317046688
+    },
+    "observationBytes": {
+      "native": 4791,
+      "lean": 956,
+      "difference": -3835,
+      "percent": -80.04591943226883
+    },
+    "firstInputDownTotalUp": true,
+    "cumulativeInputDownTotalUp": true,
+    "observationBytesDownTotalUp": true,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/native-curl-json-no-collision/r2-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/native-curl-json-no-collision/r2-lean/call-1"
+      ]
+    }
+  },
+  {
+    "case": "native-curl-json-no-collision",
+    "repetition": 3,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 4.7997597379999775
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 13.383309441999984
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 1842,
+        "lean": 535,
+        "difference": -1307,
+        "percent": -70.95548317046688
+      },
+      "output": {
+        "native": 899,
+        "lean": 2885,
+        "difference": 1986,
+        "percent": 220.91212458286986
+      },
+      "total": {
+        "native": 2741,
+        "lean": 3420,
+        "difference": 679,
+        "percent": 24.7719810288216
+      }
+    },
+    "firstInput": {
+      "native": 1842,
+      "lean": 535,
+      "difference": -1307,
+      "percent": -70.95548317046688
+    },
+    "observationBytes": {
+      "native": 4791,
+      "lean": 956,
+      "difference": -3835,
+      "percent": -80.04591943226883
+    },
+    "firstInputDownTotalUp": true,
+    "cumulativeInputDownTotalUp": true,
+    "observationBytesDownTotalUp": true,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/native-curl-json-no-collision/r3-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/native-curl-json-no-collision/r3-lean/call-1"
+      ]
+    }
+  },
+  {
+    "case": "structured-events-published",
+    "repetition": 1,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": false,
+    "bothCorrect": false,
+    "qualityRegression": true,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 3.1250258690000123
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": false,
+        "correct": false,
+        "calls": 3,
+        "recalls": 0,
+        "answerRetries": 2,
+        "elapsedSeconds": 51.361583908
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 424,
+        "lean": 9050,
+        "difference": 8626,
+        "percent": 2034.433962264151
+      },
+      "output": {
+        "native": 730,
+        "lean": 9212,
+        "difference": 8482,
+        "percent": 1161.9178082191781
+      },
+      "total": {
+        "native": 1154,
+        "lean": 18262,
+        "difference": 17108,
+        "percent": 1482.4956672443675
+      }
+    },
+    "firstInput": {
+      "native": 424,
+      "lean": 273,
+      "difference": -151,
+      "percent": -35.613207547169814
+    },
+    "observationBytes": {
+      "native": 1011,
+      "lean": 331,
+      "difference": -680,
+      "percent": -67.26013847675569
+    },
+    "firstInputDownTotalUp": true,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": true,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-events-published/r1-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-events-published/r1-lean/call-1",
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-events-published/r1-lean/call-2",
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-events-published/r1-lean/call-3"
+      ]
+    }
+  },
+  {
+    "case": "structured-events-published",
+    "repetition": 2,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": false,
+    "bothCorrect": false,
+    "qualityRegression": true,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 3.2058276039999782
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": false,
+        "correct": false,
+        "calls": 3,
+        "recalls": 0,
+        "answerRetries": 2,
+        "elapsedSeconds": 49.19381625099999
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 424,
+        "lean": 9050,
+        "difference": 8626,
+        "percent": 2034.433962264151
+      },
+      "output": {
+        "native": 748,
+        "lean": 9223,
+        "difference": 8475,
+        "percent": 1133.0213903743315
+      },
+      "total": {
+        "native": 1172,
+        "lean": 18273,
+        "difference": 17101,
+        "percent": 1459.1296928327645
+      }
+    },
+    "firstInput": {
+      "native": 424,
+      "lean": 273,
+      "difference": -151,
+      "percent": -35.613207547169814
+    },
+    "observationBytes": {
+      "native": 1011,
+      "lean": 331,
+      "difference": -680,
+      "percent": -67.26013847675569
+    },
+    "firstInputDownTotalUp": true,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": true,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-events-published/r2-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-events-published/r2-lean/call-1",
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-events-published/r2-lean/call-2",
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-events-published/r2-lean/call-3"
+      ]
+    }
+  },
+  {
+    "case": "structured-events-published",
+    "repetition": 3,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": false,
+    "bothCorrect": false,
+    "qualityRegression": true,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 3.6075591029999714
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": false,
+        "correct": false,
+        "calls": 3,
+        "recalls": 0,
+        "answerRetries": 2,
+        "elapsedSeconds": 58.11048233199995
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 424,
+        "lean": 9050,
+        "difference": 8626,
+        "percent": 2034.433962264151
+      },
+      "output": {
+        "native": 751,
+        "lean": 9207,
+        "difference": 8456,
+        "percent": 1125.965379494008
+      },
+      "total": {
+        "native": 1175,
+        "lean": 18257,
+        "difference": 17082,
+        "percent": 1453.787234042553
+      }
+    },
+    "firstInput": {
+      "native": 424,
+      "lean": 273,
+      "difference": -151,
+      "percent": -35.613207547169814
+    },
+    "observationBytes": {
+      "native": 1011,
+      "lean": 331,
+      "difference": -680,
+      "percent": -67.26013847675569
+    },
+    "firstInputDownTotalUp": true,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": true,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-events-published/r3-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-events-published/r3-lean/call-1",
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-events-published/r3-lean/call-2",
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/structured-events-published/r3-lean/call-3"
+      ]
+    }
+  },
+  {
+    "case": "native-curl-json-lexemes-published",
+    "repetition": 1,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 4.554798664999993
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 13.085775929000022
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 1842,
+        "lean": 535,
+        "difference": -1307,
+        "percent": -70.95548317046688
+      },
+      "output": {
+        "native": 1013,
+        "lean": 2983,
+        "difference": 1970,
+        "percent": 194.47186574531096
+      },
+      "total": {
+        "native": 2855,
+        "lean": 3518,
+        "difference": 663,
+        "percent": 23.222416812609456
+      }
+    },
+    "firstInput": {
+      "native": 1842,
+      "lean": 535,
+      "difference": -1307,
+      "percent": -70.95548317046688
+    },
+    "observationBytes": {
+      "native": 4779,
+      "lean": 955,
+      "difference": -3824,
+      "percent": -80.01673990374556
+    },
+    "firstInputDownTotalUp": true,
+    "cumulativeInputDownTotalUp": true,
+    "observationBytesDownTotalUp": true,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/native-curl-json-lexemes-published/r1-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/native-curl-json-lexemes-published/r1-lean/call-1"
+      ]
+    }
+  },
+  {
+    "case": "native-curl-json-lexemes-published",
+    "repetition": 2,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 4.754665649000003
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 13.277796783999975
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 1842,
+        "lean": 535,
+        "difference": -1307,
+        "percent": -70.95548317046688
+      },
+      "output": {
+        "native": 979,
+        "lean": 3005,
+        "difference": 2026,
+        "percent": 206.9458631256384
+      },
+      "total": {
+        "native": 2821,
+        "lean": 3540,
+        "difference": 719,
+        "percent": 25.487415809996456
+      }
+    },
+    "firstInput": {
+      "native": 1842,
+      "lean": 535,
+      "difference": -1307,
+      "percent": -70.95548317046688
+    },
+    "observationBytes": {
+      "native": 4779,
+      "lean": 955,
+      "difference": -3824,
+      "percent": -80.01673990374556
+    },
+    "firstInputDownTotalUp": true,
+    "cumulativeInputDownTotalUp": true,
+    "observationBytesDownTotalUp": true,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/native-curl-json-lexemes-published/r2-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/native-curl-json-lexemes-published/r2-lean/call-1"
+      ]
+    }
+  },
+  {
+    "case": "native-curl-json-lexemes-published",
+    "repetition": 3,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 5.343285661000095
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 16.135969746
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 1842,
+        "lean": 535,
+        "difference": -1307,
+        "percent": -70.95548317046688
+      },
+      "output": {
+        "native": 1017,
+        "lean": 2995,
+        "difference": 1978,
+        "percent": 194.4936086529007
+      },
+      "total": {
+        "native": 2859,
+        "lean": 3530,
+        "difference": 671,
+        "percent": 23.46974466596712
+      }
+    },
+    "firstInput": {
+      "native": 1842,
+      "lean": 535,
+      "difference": -1307,
+      "percent": -70.95548317046688
+    },
+    "observationBytes": {
+      "native": 4779,
+      "lean": 955,
+      "difference": -3824,
+      "percent": -80.01673990374556
+    },
+    "firstInputDownTotalUp": true,
+    "cumulativeInputDownTotalUp": true,
+    "observationBytesDownTotalUp": true,
+    "executionRevision": "recall-fanout8-continuation-v2",
+    "taskProofs": {
+      "native": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/native-curl-json-lexemes-published/r3-native/call-1"
+      ],
+      "lean": [
+        "/home/runner/work/_temp/utility-fixes-continuation/evidence/execution/tasks/native-curl-json-lexemes-published/r3-lean/call-1"
+      ]
+    }
+  }
+]

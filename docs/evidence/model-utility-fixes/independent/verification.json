@@ -1,0 +1,113 @@
+{
+  "status": "PASS",
+  "candidateSource": "5364aa31ce0e8c52f0d0954b01f58408fc327458",
+  "executorSource": "35cc0c276355fad4d55de43b87a8cb8bb48e5a8f",
+  "auditSource": "fc19ab2459ccaf0d40ac6f663a9174f25298563b",
+  "packages": [
+    {
+      "kind": "published",
+      "source": "624da70d48e601b9e602790db987ecf7e57284d3",
+      "archiveBytes": 380957,
+      "tarballSha256": "e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687",
+      "distributionFiles": 266,
+      "distributionSha256": "9b7da606ab97157c6a4376abc4d7dbf2f181a00104dd047ab13954a7d939c0d8",
+      "packageManifestSha256": "0cc7750953325b24bf820fa64b276fc58c05374b13f2fefbdc5cfa3c6d2b2555",
+      "status": "PASS"
+    },
+    {
+      "kind": "candidate",
+      "source": "5364aa31ce0e8c52f0d0954b01f58408fc327458",
+      "archiveBytes": 422825,
+      "tarballSha256": "0701008a6f8a61494af3cf08fccb318da9b203912adbfb1d9d9164155d7df9d0",
+      "distributionFiles": 268,
+      "distributionSha256": "fa7cc8ba4e7b11b5b590c06dac465741279f9c82c154b5f3a8e31df504afc33b",
+      "packageManifestSha256": "0cc7750953325b24bf820fa64b276fc58c05374b13f2fefbdc5cfa3c6d2b2555",
+      "status": "PASS"
+    }
+  ],
+  "results": [
+    {
+      "file": "calls.json",
+      "retainedSha256": "3365e89e1c4e467c4f41ef0d757d964e1e594ed15a445beacaea6b89b463ecdb",
+      "exactCopyFromArtifact": true,
+      "offlineReplayEqualAfterRootNormalization": true
+    },
+    {
+      "file": "cases.json",
+      "retainedSha256": "3dc5d767270a28d3fbbe53e3eda6234f69d29eea5578f5e969e70cc78d0fc430",
+      "exactCopyFromArtifact": true,
+      "offlineReplayEqualAfterRootNormalization": true
+    },
+    {
+      "file": "inclusive-pairs.json",
+      "retainedSha256": "b51bbd4797de5d885493208c7b054ea19a347842c877c0093cbb675d1783a027",
+      "exactCopyFromArtifact": true,
+      "offlineReplayEqualAfterRootNormalization": true
+    },
+    {
+      "file": "pairs.csv",
+      "retainedSha256": "6d53841105a57ad0b33da884d45b9457978abef1df035be8940bd578baa65a1b",
+      "exactCopyFromArtifact": true,
+      "offlineReplayEqualAfterRootNormalization": true
+    },
+    {
+      "file": "pairs.json",
+      "retainedSha256": "6be01b1a350b64839c91a950cfd10195789f7974ef35f6a2abe2dfb0f4961c23",
+      "exactCopyFromArtifact": true,
+      "offlineReplayEqualAfterRootNormalization": true
+    },
+    {
+      "file": "report.md",
+      "retainedSha256": "78973996eb01fac419c58195309a783334c285367657b41315a7af7c76c6bf99",
+      "exactCopyFromArtifact": true,
+      "offlineReplayEqualAfterRootNormalization": true
+    },
+    {
+      "file": "summary.json",
+      "retainedSha256": "527a3bc07d2b18b69bae94d06b9b95bd4efcad284739be17260e7297a7d8509a",
+      "exactCopyFromArtifact": true,
+      "offlineReplayEqualAfterRootNormalization": true
+    },
+    {
+      "file": "task-history.json",
+      "retainedSha256": "2592213e9e461b538aa8342453e3f290c1a057f7a021bb665f316644fcedf9a4",
+      "exactCopyFromArtifact": true,
+      "offlineReplayEqualAfterRootNormalization": true
+    },
+    {
+      "file": "tasks.json",
+      "retainedSha256": "b643272c9b3e568f0e0cc1ddae952a81483e17e08823ad75005ef81b4e0bd8a8",
+      "exactCopyFromArtifact": true,
+      "offlineReplayEqualAfterRootNormalization": true
+    }
+  ],
+  "independentReproduction": [
+    {
+      "file": "audit.json",
+      "sha256": "9bff98e06037701a78f054383ce0a1e48cc40d73487806698cc548e1339e2411",
+      "portableScriptOutputExact": true
+    },
+    {
+      "file": "calls.json",
+      "sha256": "282f042acbe3f6fd914e5e1b9c646f9f48e485f2e3a9a98e7cd8bb52bd5bcd61",
+      "portableScriptOutputExact": true
+    },
+    {
+      "file": "pairs.json",
+      "sha256": "c788c0307d52d1984c2dd577735def601e473fca46ed5c4d20d493b53ef3cf25",
+      "portableScriptOutputExact": true
+    },
+    {
+      "file": "preserved-files.json",
+      "sha256": "d35afb0ff91dcb98ec4b45c56709d96447bcd0e0766ee16c660d6ef2dde5d74a",
+      "portableScriptOutputExact": true
+    },
+    {
+      "file": "recall-audit.json",
+      "sha256": "a7f8b498fad585cd861e11919663a87434c1e3f3d9cd447919b23f358b21e4e3",
+      "portableScriptOutputExact": true
+    }
+  ],
+  "normalization": "Only absolute prior/evidence directory roots; no fields removed or ignored.",
+  "newInferenceCalls": 0
+}

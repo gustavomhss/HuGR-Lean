@@ -1,0 +1,20 @@
+{
+  "mutation": "disable the final emitted-label collision guard",
+  "originalSha256": "4e11c11a2ed621da6ea0ffa77e52b8c9b8d4b944d4a34640883a5e7963437100",
+  "mutantSha256": "a6d170fc58169c8998ffc84b48b6c713289b6cc13857d2a018b7f8afe9472157",
+  "restoredSha256": "4e11c11a2ed621da6ea0ffa77e52b8c9b8d4b944d4a34640883a5e7963437100",
+  "mutationExitCode": 1,
+  "restoredExitCode": 0,
+  "mutationCommand": [
+    "node",
+    "--import",
+    "tsx",
+    "--test",
+    "--test-name-pattern=reference (frames abstain|collisions include|collisions match)",
+    "tests/json-references.test.ts"
+  ],
+  "rawLogs": [
+    "mutation.log",
+    "restored.log"
+  ]
+}

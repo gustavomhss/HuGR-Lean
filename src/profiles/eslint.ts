@@ -140,10 +140,10 @@ export function eslintWarningTerminalReport() {
       if (Buffer.byteLength(output) > LIMIT) return;
       const newline = /\r?\n$/u.exec(output);
       if (!newline || !warningEnvelope(visible(output).replace(/\r\n/gu, "\n"))) return;
-      // The leading separator and diagnostics have already reached the user. Only
-      // omit the final blank line's newline. In a colored report that line also
-      // carries closing SGR codes, which must still reach the original terminal.
-      return output.slice(0, newline.index);
+      // This report's only reduction was the final blank newline. That cosmetic
+      // edit has no demonstrated input-token benefit. Decline it so the relay
+      // flushes the exact native suffix, including its closing SGR codes.
+      return undefined;
     },
   };
 }

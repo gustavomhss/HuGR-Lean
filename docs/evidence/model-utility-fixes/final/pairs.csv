@@ -1,0 +1,34 @@
+case,rep,revision,valid,nativeCorrect,leanCorrect,inputNative,inputLean,outputNative,outputLean,totalNative,totalLean,totalDeltaPercent,inclusiveLeanTotal,inclusiveEconomicStatus
+structured-events,1,frozen-observation-fixes-v1,True,True,True,424,315,747,823,1171,1138,-2.8181041844577286,1138,custo menor
+structured-events,2,recall-fanout8-continuation-v2,True,True,True,424,315,746,827,1170,1142,-2.393162393162393,1142,custo menor
+structured-events,3,recall-fanout8-continuation-v2,True,True,True,424,315,730,830,1154,1145,-0.779896013864818,1145,custo menor
+native-curl-json-lexemes,1,frozen-observation-fixes-v1,True,True,True,1842,1842,1067,1029,2909,2871,-1.3062908215881746,2871,custo menor
+native-curl-json-lexemes,2,recall-fanout8-continuation-v2,True,True,True,1842,1842,1069,979,2911,2821,-3.091721058055651,2821,custo menor
+native-curl-json-lexemes,3,recall-fanout8-continuation-v2,True,True,True,1842,1842,1018,1022,2860,2864,0.13986013986013987,2864,custo maior
+native-eslint-foreground,1,frozen-observation-fixes-v1,True,True,True,358,358,1986,1492,2344,1850,-21.07508532423208,1850,custo menor
+native-eslint-foreground,2,recall-fanout8-continuation-v2,True,True,True,358,358,2047,2051,2405,2409,0.16632016632016633,2409,custo maior
+native-eslint-foreground,3,recall-fanout8-continuation-v2,True,True,True,358,358,2043,2054,2401,2412,0.45814244064972925,2412,custo maior
+summarize-shell-recall,1,recall-fanout8-continuation-v2,True,True,True,4661,3632,358,823,5019,4455,-11.23729826658697,6402,custo maior
+summarize-shell-recall,2,recall-fanout8-continuation-v2,True,True,True,4661,3632,376,824,5037,4456,-11.534643637085567,4456,custo menor
+summarize-shell-recall,3,recall-fanout8-continuation-v2,True,True,True,4661,3632,377,823,5038,4455,-11.572052401746724,4455,custo menor
+summarize-read-recall,1,recall-fanout8-continuation-v2,True,True,True,5121,5045,328,476,5449,5521,1.3213433657551845,5521,custo maior
+summarize-read-recall,2,recall-fanout8-continuation-v2,True,True,True,5121,5045,328,476,5449,5521,1.3213433657551845,5521,custo maior
+summarize-read-recall,3,recall-fanout8-continuation-v2,True,True,True,5121,5045,328,476,5449,5521,1.3213433657551845,5521,custo maior
+summarize-webfetch-recall,1,recall-fanout8-continuation-v2,True,True,True,5507,4566,406,415,5913,4981,-15.76188060206325,4981,custo menor
+summarize-webfetch-recall,2,recall-fanout8-continuation-v2,True,True,True,5507,4566,423,415,5930,4981,-16.00337268128162,4981,custo menor
+summarize-webfetch-recall,3,recall-fanout8-continuation-v2,True,True,True,5507,4566,423,415,5930,4981,-16.00337268128162,4981,custo menor
+profile-eslint,1,recall-fanout8-continuation-v2,True,True,True,358,358,2048,1634,2406,1992,-17.206982543640898,1992,custo menor
+profile-eslint,2,recall-fanout8-continuation-v2,True,True,True,358,358,2031,1550,2389,1908,-20.133947258267057,1908,custo menor
+profile-eslint,3,recall-fanout8-continuation-v2,True,True,True,358,358,2058,1556,2416,1914,-20.778145695364238,1914,custo menor
+structured-table,1,recall-fanout8-continuation-v2,True,True,True,213,178,424,337,637,515,-19.152276295133436,515,custo menor
+structured-table,2,recall-fanout8-continuation-v2,True,True,True,213,178,407,337,620,515,-16.93548387096774,515,custo menor
+structured-table,3,recall-fanout8-continuation-v2,True,True,True,213,178,427,337,640,515,-19.53125,515,custo menor
+native-curl-json-no-collision,1,recall-fanout8-continuation-v2,True,True,True,1842,535,899,2884,2741,3419,24.735497993433054,3419,custo maior
+native-curl-json-no-collision,2,recall-fanout8-continuation-v2,True,True,True,1842,535,895,2884,2737,3419,24.917793204238215,3419,custo maior
+native-curl-json-no-collision,3,recall-fanout8-continuation-v2,True,True,True,1842,535,899,2885,2741,3420,24.7719810288216,3420,custo maior
+structured-events-published,1,recall-fanout8-continuation-v2,True,True,False,424,9050,730,9212,1154,18262,1482.4956672443675,18262,sem prova suficiente
+structured-events-published,2,recall-fanout8-continuation-v2,True,True,False,424,9050,748,9223,1172,18273,1459.1296928327645,18273,sem prova suficiente
+structured-events-published,3,recall-fanout8-continuation-v2,True,True,False,424,9050,751,9207,1175,18257,1453.787234042553,18257,sem prova suficiente
+native-curl-json-lexemes-published,1,recall-fanout8-continuation-v2,True,True,True,1842,535,1013,2983,2855,3518,23.222416812609456,3518,custo maior
+native-curl-json-lexemes-published,2,recall-fanout8-continuation-v2,True,True,True,1842,535,979,3005,2821,3540,25.487415809996456,3540,custo maior
+native-curl-json-lexemes-published,3,recall-fanout8-continuation-v2,True,True,True,1842,535,1017,2995,2859,3530,23.46974466596712,3530,custo maior

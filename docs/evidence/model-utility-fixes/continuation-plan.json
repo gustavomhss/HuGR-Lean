@@ -1,0 +1,505 @@
+{
+  "schema": "hugr-lean/model-utility-fixes-continuation/v1",
+  "harness": "frozen-observation-fixes-v1",
+  "delegatedHarness": "frozen-observation-080-v1",
+  "auditSource": "fc19ab2459ccaf0d40ac6f663a9174f25298563b",
+  "source": "5364aa31ce0e8c52f0d0954b01f58408fc327458",
+  "publishedSource": "624da70d48e601b9e602790db987ecf7e57284d3",
+  "nativeActivationClaim": false,
+  "model": "meta/muse-ember-1.1:free",
+  "provider": "Meta",
+  "inferenceConfigVersion": "muse-meta-mandatory-reasoning-default-v1",
+  "repetitions": 3,
+  "maximumCallsPerTask": 3,
+  "maximumRequests": 198,
+  "maximumKnownTokens": 750000,
+  "maximumSeconds": 2700,
+  "minimumRequestSpacingSeconds": 3.1,
+  "requestTimeoutSeconds": 90,
+  "maximumInFlight": 1,
+  "clientHTTPRetries": 0,
+  "cases": 11,
+  "caseIds": [
+    "structured-events",
+    "native-curl-json-lexemes",
+    "native-eslint-foreground",
+    "summarize-shell-recall",
+    "summarize-read-recall",
+    "summarize-webfetch-recall",
+    "profile-eslint",
+    "structured-table",
+    "native-curl-json-no-collision",
+    "structured-events-published",
+    "native-curl-json-lexemes-published"
+  ],
+  "scheduledTasks": [
+    {
+      "case": "summarize-shell-recall",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "summarize-shell-recall",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "summarize-read-recall",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "summarize-read-recall",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-eslint",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "profile-eslint",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "structured-table",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "structured-table",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-curl-json-no-collision",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-curl-json-no-collision",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "structured-events-published",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "structured-events-published",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-curl-json-lexemes-published",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "native-curl-json-lexemes-published",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "structured-table",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-table",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-curl-json-no-collision",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-curl-json-no-collision",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-events-published",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-events-published",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-curl-json-lexemes-published",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-curl-json-lexemes-published",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "structured-events",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "structured-events",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-eslint-foreground",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "native-eslint-foreground",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "summarize-shell-recall",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "summarize-shell-recall",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "summarize-read-recall",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "summarize-read-recall",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-eslint",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "profile-eslint",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "summarize-shell-recall",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "summarize-shell-recall",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "summarize-read-recall",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "summarize-read-recall",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "summarize-webfetch-recall",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-eslint",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "profile-eslint",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-table",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-table",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-curl-json-no-collision",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-curl-json-no-collision",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-events-published",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-events-published",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-curl-json-lexemes-published",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-curl-json-lexemes-published",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "structured-events",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "structured-events",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-eslint-foreground",
+      "arm": "native",
+      "repetition": 3
+    },
+    {
+      "case": "native-eslint-foreground",
+      "arm": "lean",
+      "repetition": 3
+    }
+  ],
+  "casesSha256": "559d3a635cbe3bc3446a38f7971aea99c2bcc670a88e8fbe897ec2cf04c49865",
+  "provenanceSha256": "b646ed9f7cecc22182fc1aa30565412de53e5d8b4da59ea0325212cb74b9d5a4",
+  "recoveryManifestSha256": "32e1486e60f3e2b6180fcf8a7c770f11b554099884ceace0371d2c12592d4e47",
+  "executorSha256": "ae858adca4b21893bfd476f01921a9c827a2030823ed47d19880a671b95e2999",
+  "preparerSha256": "1b183dbd2354d2965614d4a9b899f55f3e6564a264dad08e8387bc6298efcf4a",
+  "reconcilerSha256": "525e9dd5580853c42033ad9bce2c0635c241860bc44d48f8dd572682d9b096ab",
+  "harnessTestsSha256": "bb25741d73141b495ce5da2e7debfe4b19398bb6eb6dd75f2be9d7f7397858e2",
+  "localPreparationOnly": false,
+  "frozenHarnessSha256": "c6abda864245a5de1dc1ca76cfd32a92a140d1fc07d50ff6ad2f6691aa1507b5",
+  "frozenReconcilerSha256": "0c7a095584add3cb93923749519497f2ee79141dc3b8f5aab2b2c9b962ddbd06",
+  "stopRule": "preserve every request; stop on provider/config/budget failure; no retries or dropped costs",
+  "executionRevision": "recall-fanout8-continuation-v2",
+  "priorPlanSha256": "88113ab43458d18899228c17606704df0c21fd90d5b24846cd82d0256c3d45d8",
+  "priorExecutorSha256": "9f68aa96f4b885e0169e964c9f89eba6b65191def27754712c74e95e45fb9380",
+  "priorReconcilerSha256": "525e9dd5580853c42033ad9bce2c0635c241860bc44d48f8dd572682d9b096ab",
+  "continuationReconcilerSha256": "c8091f22e0a0da275512359274712e0f39039f492067b21b1d587857bbdf8e07",
+  "maximumToolCallsPerGeneration": 8,
+  "priorMaximumToolCallsPerGeneration": 2,
+  "priorArchive": {
+    "path": "raw/run-48881161840.zip",
+    "sha256": "cfca97c448b3487484ee42bf97d0f315533b3c2e13eb292e69c062a336739b15",
+    "bytes": 983474,
+    "runId": 48881161840,
+    "artifactId": 16571618008,
+    "source": "5364aa31ce0e8c52f0d0954b01f58408fc327458"
+  },
+  "priorExecutionSha256": "994c641d31faa3606cca339ddcc119b7d06af464123e7d4fe8c803fd0b52c460",
+  "priorRuntimeSha256": "5031ef83a62d69df2104028e44d38cda8234476a836981fb06a50f716c65532a",
+  "priorKnownUsage": {
+    "input": 6403,
+    "output": 7827,
+    "total": 14230
+  },
+  "priorRequestsAttempted": 7,
+  "priorAttemptsWithUnknownUsage": 0,
+  "priorElapsedSeconds": 35.968431089000006,
+  "priorGenerationIds": [
+    "gen-1797025184-qOe3fEfpWTOJ7QE0I0xr",
+    "gen-1797025187-4WW5dakVJOkFTQnThq62",
+    "gen-1797025191-icBEK0iusiQX79JYG8eS",
+    "gen-1797025196-jP7d6gPTju4r757Kn2OG",
+    "gen-1797025200-XFDmLA5kMn80GZocORXM",
+    "gen-1797025209-6TcuN2Qqsb2jQx9Q8DhT",
+    "gen-1797025217-8RnGVc6MMgFjAXgHThjX"
+  ],
+  "reusedTasks": [
+    {
+      "case": "structured-events",
+      "arm": "native",
+      "repetition": 1,
+      "taskSha256": "869913423fb0e0d5e2fd88a966995c465db75a51d66a7bc415487429322b8398",
+      "knownUsage": {
+        "input": 424,
+        "output": 747,
+        "total": 1171
+      },
+      "generationIds": [
+        "gen-1797025184-qOe3fEfpWTOJ7QE0I0xr"
+      ]
+    },
+    {
+      "case": "structured-events",
+      "arm": "lean",
+      "repetition": 1,
+      "taskSha256": "82e845470fd8ef6bc7469cce0c955b1bf7ae032089e9c098bd2ee9b839c826c9",
+      "knownUsage": {
+        "input": 315,
+        "output": 823,
+        "total": 1138
+      },
+      "generationIds": [
+        "gen-1797025187-4WW5dakVJOkFTQnThq62"
+      ]
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "arm": "lean",
+      "repetition": 1,
+      "taskSha256": "a4c762c0c8777fc76ee3cf75ab264e38e04b468e153726b6cd47b23012c60640",
+      "knownUsage": {
+        "input": 1842,
+        "output": 1029,
+        "total": 2871
+      },
+      "generationIds": [
+        "gen-1797025191-icBEK0iusiQX79JYG8eS"
+      ]
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "arm": "native",
+      "repetition": 1,
+      "taskSha256": "41f2b7d636073023f65d32e1bf6d885f4391f9df54ded92bdffc3aea5f4115a8",
+      "knownUsage": {
+        "input": 1842,
+        "output": 1067,
+        "total": 2909
+      },
+      "generationIds": [
+        "gen-1797025196-jP7d6gPTju4r757Kn2OG"
+      ]
+    },
+    {
+      "case": "native-eslint-foreground",
+      "arm": "native",
+      "repetition": 1,
+      "taskSha256": "a13e5867956dc47e34d799176fd3d34f10442fb913ffccce5974fb3939aa8471",
+      "knownUsage": {
+        "input": 358,
+        "output": 1986,
+        "total": 2344
+      },
+      "generationIds": [
+        "gen-1797025200-XFDmLA5kMn80GZocORXM"
+      ]
+    },
+    {
+      "case": "native-eslint-foreground",
+      "arm": "lean",
+      "repetition": 1,
+      "taskSha256": "24dc0428ee84b24c773dc3523c609486586d40a0877f5cec60299640635c1216",
+      "knownUsage": {
+        "input": 358,
+        "output": 1492,
+        "total": 1850
+      },
+      "generationIds": [
+        "gen-1797025209-6TcuN2Qqsb2jQx9Q8DhT"
+      ]
+    }
+  ],
+  "restartedTasks": [
+    {
+      "case": "summarize-shell-recall",
+      "arm": "lean",
+      "repetition": 1,
+      "taskSha256": "0b2994b068c1e63362b5b80bec230fe5af4cdc8ecb19bf057f6aea5dbd7d9bf9",
+      "knownUsage": {
+        "input": 1264,
+        "output": 683,
+        "total": 1947
+      },
+      "generationIds": [
+        "gen-1797025217-8RnGVc6MMgFjAXgHThjX"
+      ],
+      "priorStatus": "tool_calls_exceed_two_per_generation",
+      "startsFresh": true,
+      "maximumNewCallsPerTask": 3,
+      "priorConversationContinued": false
+    }
+  ],
+  "maximumNewRequestsBySlots": 180,
+  "maximumCombinedRequestsBySlots": 187,
+  "candidateTarballSha256": "0701008a6f8a61494af3cf08fccb318da9b203912adbfb1d9d9164155d7df9d0",
+  "candidateDistributionSha256": "fa7cc8ba4e7b11b5b590c06dac465741279f9c82c154b5f3a8e31df504afc33b",
+  "taskFunctionAllowedChanges": [
+    {
+      "before": "len(message[\"tool_calls\"]) > 2",
+      "after": "len(message[\"tool_calls\"]) > 8"
+    },
+    {
+      "before": "tool_calls_exceed_two_per_generation",
+      "after": "tool_calls_exceed_eight_per_generation"
+    }
+  ],
+  "continuationPolicy": "Reuse six completed tasks; restart shell Lean r1 as a new v2 task with up to three generations; never continue its v1 conversation. Preserve all v1 requests, tokens and active elapsed time in the global budget. Report the interrupted 1947 tokens in both total campaign accounting and the separately labeled shell task history; do not describe that history as one identical-harness pair.",
+  "sourceTaskFunctionSha256": "77f468d637786fb08c7a411f9c481936e34a52d435ebd5de341e18d0135db27e",
+  "taskFunctionSha256": "2a25a6a7bd6abbb515d3bbc984a9a26ea611c1f43e79e831aff3f62bce20602e"
+}
