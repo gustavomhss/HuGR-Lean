@@ -1,0 +1,148 @@
+✖ reference frames abstain when a decoded string equals an emitted @N label (9.011242ms)
+✖ reference collisions include nested definitions, array values and JSON keys (1.297541ms)
+✖ reference collisions match complete emitted identifiers including multiple digits (1.80722ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 344.100621
+
+✖ failing tests:
+
+test at tests/json-references.test.ts:1:2032
+✖ reference frames abstain when a decoded string equals an emitted @N label (9.011242ms)
+  AssertionError [ERR_ASSERTION]: "@1"
+  + actual - expected
+  
+  + 'Lean JSON | @N refers to a value defined above the body. %N lists row keys. ^N prefixes a string.\n' +
+  +   '@1 = {"spaces":"  kept  ","tag":"literal @1","id":9223372036854775807,"exponent":1e+03,"empty":[],"null":null,"utf8":"☀","escape":"\\u0061"}\n' +
+  +   '%1 = ["id","owner","literal"]\n' +
+  +   '---\n' +
+  +   '[%1[0,@1,"@1"],\n' +
+  +   '%1[1,@1,"@1"],\n' +
+  +   '%1[2,@1,"@1"],\n' +
+  +   '%1[3,@1,"@1"],\n' +
+  +   '%1[4,@1,"@1"],\n' +
+  +   '%1[5,@1,"@1"],\n' +
+  +   '%1[6,@1,"@1"],\n' +
+  +   '%1[7,@1,"@1"],\n' +
+  +   '%1[8,@1,"@1"],\n' +
+  +   '%1[9,@1,"@1"],\n' +
+  +   '%1[10,@1,"@1"],\n' +
+  +   '%1[11,@1,"@1"]]\n'
+  - undefined
+  
+      at TestContext.<anonymous> (/workspace/scratch/17f298731cc3/lean-080-fix-json/tests/json-references.test.ts:43:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Lean JSON | @N refers to a value defined above the body. %N lists row keys. ^N prefixes a string.\n@1 = {"spaces":"  kept  ","tag":"literal @1","id":9223372036854775807,"exponent":1e+03,"empty":[],"null":null,"utf8":"☀","escape":"\\u0061"}\n%1 = ["id","owner","literal"]\n---\n[%1[0,@1,"@1"],\n%1[1,@1,"@1"],\n%1[2,@1,"@1"],\n%1[3,@1,"@1"],\n%1[4,@1,"@1"],\n%1[5,@1,"@1"],\n%1[6,@1,"@1"],\n%1[7,@1,"@1"],\n%1[8,@1,"@1"],\n%1[9,@1,"@1"],\n%1[10,@1,"@1"],\n%1[11,@1,"@1"]]\n',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/json-references.test.ts:1:2520
+✖ reference collisions include nested definitions, array values and JSON keys (1.297541ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Lean JSON | @N refers to a value defined above the body\n' +
+  +   '@1 = {"spaces":"  kept  ","tag":"literal @1","id":9223372036854775807,"exponent":1e+03,"empty":[],"null":null,"utf8":"☀","escape":"\\u0061"}\n' +
+  +   '---\n' +
+  +   '[@1,\n' +
+  +   '@1,\n' +
+  +   '@1,\n' +
+  +   '@1,\n' +
+  +   '@1,\n' +
+  +   '@1,\n' +
+  +   '@1,\n' +
+  +   '@1,\n' +
+  +   '@1,\n' +
+  +   '@1,\n' +
+  +   '@1,\n' +
+  +   '@1,\n' +
+  +   '"@1"]\n'
+  - undefined
+  
+      at TestContext.<anonymous> (/workspace/scratch/17f298731cc3/lean-080-fix-json/tests/json-references.test.ts:57:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Lean JSON | @N refers to a value defined above the body\n@1 = {"spaces":"  kept  ","tag":"literal @1","id":9223372036854775807,"exponent":1e+03,"empty":[],"null":null,"utf8":"☀","escape":"\\u0061"}\n---\n[@1,\n@1,\n@1,\n@1,\n@1,\n@1,\n@1,\n@1,\n@1,\n@1,\n@1,\n@1,\n"@1"]\n',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/json-references.test.ts:1:2944
+✖ reference collisions match complete emitted identifiers including multiple digits (1.80722ms)
+  AssertionError [ERR_ASSERTION]: @1
+  + actual - expected
+  
+  + 'Lean JSON | @N refers to a value defined above the body\n' +
+  +   '@1 = {"id":10,"payload":"group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-"}\n' +
+  +   '@2 = {"id":11,"payload":"group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-"}\n' +
+  +   '@3 = {"id":0,"payload":"group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-"}\n' +
+  +   '@4 = {"id":1,"payload":"group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-"}\n' +
+  +   '@5 = {"id":2,"payload":"group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-"}\n' +
+  +   '@6 = {"id":3,"payload":"group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-"}\n' +
+  +   '@7 = {"id":4,"payload":"group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-"}\n' +
+  +   '@8 = {"id":5,"payload":"group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-"}\n' +
+  +   '@9 = {"id":6,"payload":"group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-"}\n' +
+  +   '@10 = {"id":7,"payload":"group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-"}\n' +
+  +   '@11 = {"id":8,"payload":"group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-"}\n' +
+  +   '@12 = {"id":9,"payload":"group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-"}\n' +
+  +   '---\n' +
+  +   '[@3,\n' +
+  +   '@3,\n' +
+  +   '@4,\n' +
+  +   '@4,\n' +
+  +   '@5,\n' +
+  +   '@5,\n' +
+  +   '@6,\n' +
+  +   '@6,\n' +
+  +   '@7,\n' +
+  +   '@7,\n' +
+  +   '@8,\n' +
+  +   '@8,\n' +
+  +   '@9,\n' +
+  +   '@9,\n' +
+  +   '@10,\n' +
+  +   '@10,\n' +
+  +   '@11,\n' +
+  +   '@11,\n' +
+  +   '@12,\n' +
+  +   '@12,\n' +
+  +   '@1,\n' +
+  +   '@1,\n' +
+  +   '@2,\n' +
+  +   '@2,\n' +
+  +   '"@1"]\n'
+  - undefined
+  
+      at TestContext.<anonymous> (/workspace/scratch/17f298731cc3/lean-080-fix-json/tests/json-references.test.ts:67:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Lean JSON | @N refers to a value defined above the body\n@1 = {"id":10,"payload":"group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-"}\n@2 = {"id":11,"payload":"group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-"}\n@3 = {"id":0,"payload":"group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-"}\n@4 = {"id":1,"payload":"group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-"}\n@5 = {"id":2,"payload":"group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-"}\n@6 = {"id":3,"payload":"group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-"}\n@7 = {"id":4,"payload":"group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-"}\n@8 = {"id":5,"payload":"group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-"}\n@9 = {"id":6,"payload":"group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-"}\n@10 = {"id":7,"payload":"group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-"}\n@11 = {"id":8,"payload":"group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-"}\n@12 = {"id":9,"payload":"group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-"}\n---\n[@3,\n@3,\n@4,\n@4,\n@5,\n@5,\n@6,\n@6,\n@7,\n@7,\n@8,\n@8,\n@9,\n@9,\n@10,\n@10,\n@11,\n@11,\n@12,\n@12,\n@1,\n@1,\n@2,\n@2,\n"@1"]\n',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

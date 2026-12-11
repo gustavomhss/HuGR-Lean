@@ -1,0 +1,16 @@
+✔ events expose complete ordered records for every contiguous warning/error occurrence (3.593115ms)
+✔ event counting retains the repeated reference and timestamp without interpreting aliases (0.905386ms)
+✔ events keep differing payloads, timestamps, stacks, sources, escapes and huge integers distinct (1.005586ms)
+✔ events compact nested JSON whitespace while keeping both complete lexical tuples (0.474495ms)
+✔ events accept arbitrary JSON details and optional details absent uniformly (1.94988ms)
+✔ every occurrence requires its own original value spans, including identical rows (0.44365ms)
+✔ events refuse unknown keys, nonuniform fields, bad order/types and malformed JSON (1.243079ms)
+✔ events preserve failed and incomplete captures through facade (0.270953ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 153.811141

@@ -59,6 +59,8 @@ const entries = await store.list();
 - `recallLines(text, range?)` returns the exact text when the range is absent or empty, or the
   selected 1-based inclusive LF-delimited lines for `A-B`, `A-` or `A`, joined with LF. Invalid
   range syntax throws `RangeError`; a line slice is not a byte-range read.
+- `recallFind(text, find)` returns a compact JSON string with literal, case-sensitive matches and up to two context lines on each side. `find` must be a nonempty, single-line string of at most 256 UTF-8 bytes. It does not interpret regex, normalize case, or read a record itself.
+- Search reports `totalLines`, `matchedLines` (matching lines, not occurrences), `returnedMatchedLines`, `contextLines`, `ranges` with original 1-based `startLine`/`endLine` and source `text`, plus explicit status/truncation/limit fields. Overlapping contexts merge. At most ten ranges and 8,192 bytes of final serialized JSON are returned; individual source lines are never cut. Dense or oversized matches can therefore require a later line-range or full recall. Zero matches is a successful search, not a missing record.
 - Standalone `hugr-lean recall`/`raw get` use the same record format. Supply the writer's custom
   directory when applicable. Importing `RawStore` registers no model tool and grants no recipient
   access. Records are plaintext, and recalled content goes wherever the caller sends it.
