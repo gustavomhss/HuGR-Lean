@@ -7,6 +7,7 @@ npm run typecheck && npm run build
 ```
 1. Reproduce with a disposable dedicated directory, exact text/options, filesystem state, and actual owner/PID evidence; preserve existing records when diagnosing corruption.
 2. Add success/refusal controls for serialized bytes, TTL boundary, identifier/link checks, unknown files, and exact Unicode/lone-surrogate recovery as relevant.
+   The [scan concurrency tests](../../tests/raw-scan.test.ts) must prove bounded overlap, full draining before lock release, ordered failure identity, unchanged cache after failure, and preservation when a later record is corrupt. An early-reject mutation must fail the drain witness; restore the candidate before ordinary validation.
    Fault-injection fixtures must resolve temporary-directory aliases before comparing filesystem paths; retain the symlink-parent regression for macOS `/var` and Windows junctions.
    For parent-directory swap faults, close the owner handle before renaming so Windows sharing restrictions do not abort the intended replacement; assert that the swap actually ran.
 3. Use the real-process crash/reclaimer tests for publication or lock changes. Live, `EPERM`, malformed, or missing owners are ambiguous; age never proves death.
@@ -15,3 +16,4 @@ npm run typecheck && npm run build
 Windows permission tests do not establish ACL isolation; inspect CI skips and keep POSIX ownership/mode assertions distinct from caller-managed ACLs on all OSes.
 File budget: target 400 LOC, allow 600, tolerate 750; above 750 split record handling from locking within this package.
 Update [manual](MANUAL.md) and [blast radius](BLAST_RADIUS.md) for format, defaults, retention, or error changes.
+

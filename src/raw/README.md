@@ -5,6 +5,7 @@ Local exact-string recovery, exposed through `hugr-lean/raw`; [index.ts](index.t
 ## Scope
 - `RawStore` constructs without I/O; `put`, `get`, `list`, and `purge` operate on a dedicated local directory.
 - Defaults: `~/.cache/hugr-lean/raw`, 64 MiB aggregate serialized UTF-8 record bytes, seven-day TTL, bounded separate lock metadata.
+- A scan first counts the bounded directory, then validates records in batches of at most four. Every started validation and its cleanup settles before failure can release the lock; the per-instance cache is committed only after a complete successful scan. See the [scan contract](MANUAL.md#bounded-concurrent-scans).
 - Expiry cleanup is lazy. By default, full byte/count capacity rejects new writes after expired
   cleanup. `evict: true` permits removal of the oldest unexpired records to admit new ones.
 - In current delivery source, cooperative writers publish complete JSON atomically before
@@ -21,3 +22,4 @@ Local exact-string recovery, exposed through `hugr-lean/raw`; [index.ts](index.t
   archive or secure erase. See [security guidance](../../SECURITY.md).
 
 Evidence: [fault tests](../../tests/raw-faults.test.ts), [raw tests](../../tests/raw.test.ts), [plugin tests](../../tests/plugin.test.ts). Read [ownership](OWNERSHIP.md), [maintenance](MAINTENANCE.md), [manual](MANUAL.md), and [blast radius](BLAST_RADIUS.md).
+

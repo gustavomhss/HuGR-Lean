@@ -11,5 +11,7 @@
   operation may have published a complete record; postpublication residue can exceed normal
   admission caps. Verify [fault tests](../../tests/raw-faults.test.ts) and physical scan headroom.
 - TTL/cap/scan changes affect retained recovery evidence; locking/publication changes affect concurrent writers and crash boundaries. Run the full raw suite, including real-process tests and platform lanes.
+- Bounded parallel scans change I/O scheduling and transient buffer pressure. Every launched validation and its cleanup must settle before failure reaches lock cleanup; cache publication and record mutation still require a fully successful scan. Directory/count failure now precedes record reads, so simultaneous-fault priority can differ. See [scan tests](../../tests/raw-scan.test.ts).
 - Adapter material-save or storage-error behavior needs [plugin tests](../../tests/plugin.test.ts); raw errors can suppress model-visible replacement when saving is required.
 - Purge/cleanup affect validated record files only; unknown names and ambiguous lock/recovery state must survive. Review [maintenance](MAINTENANCE.md) and [manual](MANUAL.md).
+

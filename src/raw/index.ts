@@ -33,6 +33,7 @@ const FORMAT = "hugr-lean/raw/2";
 const LOCK_FORMAT = "hugr-lean/raw-lock/1";
 const LOCK_MS = 5_000;
 const SCAN_LIMIT = 10_000;
+const SCAN_CONCURRENCY = 4;
 const POSIX = process.platform !== "win32";
 const NOFOLLOW = constants.O_NOFOLLOW ?? 0;
 type StoredEntry = RawEntry & { expiresAt: number; stat: Stats };
@@ -406,26 +407,40 @@ export class RawStore {
   }
 
   private async scan(root: string): Promise<{ entries: StoredEntry[]; count: number }> {
-    const entries: StoredEntry[] = [], seen = new Map<string, StoredEntry>();
+    const ids: string[] = [];
     let visited = 0;
-    // One bounded, nonrecursive pass. Unknown names are never opened or removed.
+    // Count the bounded, nonrecursive directory before starting any record read.
+    // Unknown names count too, but are never opened or removed.
     for await (const file of await opendir(root)) {
       if (++visited > this.scanLimit) throw new Error("Raw directory scan limit exceeded");
       if (file.name.length !== 37) continue;
       const id = FILE.exec(file.name)?.[1];
-      if (!id) continue;
-      const known = this.validated.get(id);
-      if (known) {
-        const stat = await lstat(join(root, file.name));
-        checkFile(stat);
-        if (sameFile(known.stat, stat) && stat.size === known.stat.size && stat.mtimeMs === known.stat.mtimeMs && stat.ctimeMs === known.stat.ctimeMs) {
-          entries.push(known); seen.set(id, known); continue;
+      if (id) ids.push(id);
+    }
+    const entries: StoredEntry[] = [], seen = new Map<string, StoredEntry>();
+    for (let offset = 0; offset < ids.length; offset += SCAN_CONCURRENCY) {
+      const results = await Promise.allSettled(ids.slice(offset, offset + SCAN_CONCURRENCY).map(async (id) => {
+        const known = this.validated.get(id);
+        if (known) {
+          const stat = await lstat(join(root, id + ".json"));
+          checkFile(stat);
+          if (sameFile(known.stat, stat) && stat.size === known.stat.size && stat.mtimeMs === known.stat.mtimeMs && stat.ctimeMs === known.stat.ctimeMs) {
+            return known;
+          }
         }
-      }
-      const record = await this.read(root, id);
-      if (record) {
-        const entry = { id, createdAt: record.createdAt, expiresAt: record.expiresAt, bytes: record.bytes, stat: record.stat };
-        entries.push(entry); seen.set(id, entry);
+        const record = await this.read(root, id);
+        if (record) {
+          return { id, createdAt: record.createdAt, expiresAt: record.expiresAt, bytes: record.bytes, stat: record.stat };
+        }
+        return undefined;
+      }));
+      // Drain every read and its handle cleanup before failure can release the lock.
+      // Input order, not completion order, selects the original failure object.
+      for (const result of results) if (result.status === "rejected") throw result.reason;
+      for (const result of results) {
+        if (result.status === "fulfilled" && result.value) {
+          entries.push(result.value); seen.set(result.value.id, result.value);
+        }
       }
     }
     this.validated = seen;

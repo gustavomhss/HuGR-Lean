@@ -30,6 +30,18 @@ const entries = await store.list();
   nothing was published: a later cleanup/deletion error can occur after publication.
 - Behavior witnesses: [raw tests](../../tests/raw.test.ts); limits/guarantees are local cooperative-storage guarantees, not a filesystem sandbox.
 
+## Bounded concurrent scans
+
+A scan holds the existing cooperative lock while it enumerates and closes the directory, counting every root name against the unchanged 10,000-name bound. Unknown names still count and are never opened. Every canonical record name is validated, including names that refer to a nonregular entry; those entries are not silently filtered out.
+
+Validation runs in fixed batches of at most four, using the existing per-file checks and the existing instance-local validation cache. All launched operations, including their cleanup promises, settle before a batch failure is returned. The first rejected result in directory-enumeration order retains its original Error or AggregateError identity. Successful metadata is staged locally; the validation cache is replaced only after the complete scan succeeds. Chronological/ID sorting and the callers' later cleanup, capacity, publication and eviction order are unchanged.
+
+Enumeration or count-limit failure can now be reported before a corrupt record that an older serial scan might have visited first. Both outcomes reject before record cleanup, eviction or publication. No claim of identical first-error priority is made for a directory with several faults. A failed close still propagates its error; waiting for cleanup to settle does not guarantee that an unsuccessful OS close released the descriptor.
+
+At most four record validations overlap, each subject to the existing per-record maxBytes check. Simultaneous serialized buffers can approach four times that limit, with additional decoded-string and JSON overhead. This is not a hard resident-memory bound. The aggregate admission cap does not bound malformed or interrupted-cleanup disk state. Completed scan results retain metadata only, not the decoded record text.
+
+No persisted cache/index, new option, record format or cross-process validation authority is added. A new RawStore instance still validates its existing records. The change schedules those checks concurrently; it does not promise a latency target on unmeasured environments.
+
 ## Publication, eviction and failure recovery
 
 - With `evict: true` (opt-in for direct `RawStore`; enabled by OpenCode summarize mode unless
@@ -64,3 +76,4 @@ const entries = await store.list();
   access. Records are plaintext, and recalled content goes wherever the caller sends it.
 - Expired files are removed lazily; expiry and purge are not secure erase and do not remove backups.
   Store construction without I/O is not an access-control check. Restrict the directory before use.
+
