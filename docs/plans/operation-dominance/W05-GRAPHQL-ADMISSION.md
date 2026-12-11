@@ -1,5 +1,7 @@
 # W05 GraphQL — bounded semantic guard feasibility
 
+Current measured disposition: [semantic admission review and qualification result](W05-GRAPHQL-ADMISSION-RESULT.md). The finite semantic suite passes; the current 70% reduction gate remains HOLD.
+
 [Validity audit 48693643035](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48693643035), candidate 56390a0ce0006b10c8022e8ecb3f66239932d99d, completed all 38 archived observations (24 eligible), 38 negatives and five positive witnesses. All archived positives qualified; 32 of 38 negatives were still admitted by the exact fact-preserving proof. Counts: four input/output type positions, five interface contracts, three input contracts, two required-deprecation constraints, five reserved names, seven typed defaults and six pinned standard-contract mismatches. The latter category includes differences from this GraphQL.js producer contract, not proof all alternate server definitions are invalid. Artifact 16478236994, SHA-256 01b6338366c496c366244820890e5ef98f6403367e0e497ac5d321562a77f7af. No data-loss claim. The audit intentionally remained red.
 
 ## Prospective bounded repair, not a second GraphQL engine

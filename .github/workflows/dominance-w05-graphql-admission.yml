@@ -30,6 +30,12 @@ jobs:
           npm run typecheck
           npm run build
           npm install --prefix "$RUNNER_TEMP/admission-oracles" --save-exact --ignore-scripts --no-audit --no-fund graphql@16.11.0 @dqbd/tiktoken@1.0.22
+      - name: Repository structure, architecture and documentation contracts
+        run: |
+          npm run structure
+          node scripts/check-architecture.mjs
+          node scripts/check-documentation.mjs
+          node --import tsx --test tests/architecture-ledger.test.ts tests/documentation-current.test.ts
       - uses: actions/download-artifact@v4
         with:
           name: dominance-w05-graphql-introspection-4d36bb0ca85b0cc1b3478938c15a780f3b160de5
