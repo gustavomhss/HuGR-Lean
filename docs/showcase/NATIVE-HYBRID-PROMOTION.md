@@ -1,5 +1,10 @@
 # Native hybrid promotion — isolated successor
 
+The optional state-count successor is documented in
+[Optional Docker state counts](../benchmarks/STRUCTURAL-STATE-COUNTS.md).
+Its implementation, installed evidence and model economics are qualified
+separately from the historical runs below.
+
 Base: frozen V38 research executor `135093ade072602c264e7ca158bd61971240653d`, PR #237. This branch is an implementation candidate, not the reviewed executor or a release. The frozen V37/V38 live-admission identities remain on the base branch; do not use this changed build for that approved research plan.
 
 ## Contract

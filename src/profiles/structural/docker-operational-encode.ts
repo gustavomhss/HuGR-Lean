@@ -3,10 +3,11 @@
 import type { Observation } from "../../core/types.js";
 import { renderReduction } from "../../core/structured-render.js";
 import { dockerPsProfile } from "../docker-ps.js";
+import { dockerStateSummary } from "./docker-state-summary.js";
 import { byteSize, createWorkBudget, MAX_BYTES, requireShape as check, wellFormed, type WorkBudget } from "./work.js";
 
 export type OperationalTier = "operations" | "roster";
-export type OperationalBody = { tier: OperationalTier; body: string };
+export type OperationalBody = { tier: OperationalTier; body: string; summary?: string };
 const HEAD=["CONTAINER ID","IMAGE","COMMAND","CREATED","STATUS","PORTS","NAMES"];
 const safe=(s:unknown):s is string=>typeof s==="string"&&s.length<=2048&&/^[\x20-\x7e]*$/.test(s);
 const equal=(a:readonly string[],b:readonly string[]):boolean=>a.length===b.length&&a.every((v,i)=>v===b[i]);
@@ -87,6 +88,7 @@ export function buildDockerOperationalBodies(o:Observation,count:(s:string)=>num
   const rows=tsv.slice(0,-eol.length).split(eol).map(v=>v.split("\t"));
   check(equal(rows.shift()??[],HEAD));
   check(rows.length>0&&rows.length<=256&&rows.every(r=>r.length===7&&r.every(safe)&&/^[a-f0-9]{12}$/.test(r[0]!)));
+  const summary=dockerStateSummary(tsv);
   const names=rows.map(r=>r[6]!);
   // Native link aliases (including comma/slash lists) are not a single
   // unambiguous actionable name. Refuse the partial contract on ambiguity.
@@ -96,7 +98,7 @@ export function buildDockerOperationalBodies(o:Observation,count:(s:string)=>num
   const operational=[...common,column("Image",rows.map(r=>r[1]!),count,work),column("Ports",rows.map(r=>r[5]!),count,work)];
   const make=(tier:OperationalTier,fields:string[]):OperationalBody=>{
     const body=[o.command+" partial "+tier+" ("+rows.length+" rows; raw line=row+1)",...fields].join("\n")+"\n";
-    check(byteSize(body)<MAX_BYTES);return {tier,body};
+    check(byteSize(body)<MAX_BYTES);return {tier,body,...(summary===undefined?{}:{summary})};
   };
   // Row-oriented roster for irregular small reports. A declared default
   // only abbreviates a literal state, never identity or row order.
@@ -105,7 +107,7 @@ export function buildDockerOperationalBodies(o:Observation,count:(s:string)=>num
   const body=[o.command+" partial roster (raw line=row+1)",
     defaultUp?"Name|State (default Up)":"Name|State",
     ...names.map((name,i)=>defaultUp&&states[i]==="Up"?name:name+"|"+states[i])].join("\n")+"\n";
-  if(byteSize(body)<MAX_BYTES)out.push({tier:"roster",body});
+  if(byteSize(body)<MAX_BYTES)out.push({tier:"roster",body,...(summary===undefined?{}:{summary})});
   return out;
 }
 export function attachDockerRecall(body:string,id:string):string{

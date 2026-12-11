@@ -3,6 +3,7 @@
 import type { Observation } from "../../core/types.js";
 import { dockerPsProfile } from "../docker-ps.js";
 import { byteSize, MAX_BYTES, requireShape as check } from "./work.js";
+import { takeDockerStateSummary, verifyDockerStateSummary } from "./docker-state-summary-read.js";
 
 type Tier="operations"|"roster";
 type View={ command:string; tier:Tier; n:number; id:string; fields:Map<string,string[]> };
@@ -62,7 +63,7 @@ const validOperationalState=(s:string):boolean=>/^(?:Created|Dead|Removal In Pro
 export function readDockerOperationalView(view:string):View|undefined{
   try{
     check(typeof view==="string"&&view.endsWith("\n")&&!view.includes("\r")&&byteSize(view)<=MAX_BYTES);
-    const lines=view.slice(0,-1).split("\n");
+    const lines=view.slice(0,-1).split("\n"),summary=takeDockerStateSummary(lines);
     const header=lines.shift()??"";
     const rowHeader=/^(docker ps(?: -a| --all)?) partial roster \(raw line=row\+1\)$/.exec(header);
     if(rowHeader){
@@ -78,6 +79,7 @@ export function readDockerOperationalView(view:string):View|undefined{
         names.push(nameValue);states.push(state);
       }
       check(new Set(names).size===names.length);
+      verifyDockerStateSummary(summary,states);
       return {command:rowHeader[1]!,tier:"roster",n:names.length,id:f[1]!,
         fields:new Map([["Names",names],["State(no times)",states]])};
     }
@@ -98,6 +100,7 @@ export function readDockerOperationalView(view:string):View|undefined{
     const names=fields.get("Names")!,states=fields.get("State(no times)")!;
     check(names.every(v=>name.test(v))&&new Set(names).size===n);
     check(states.every(validOperationalState));
+    verifyDockerStateSummary(summary,states);
     return {command,tier,n,id:f[1]!,fields};
   }catch{return undefined;}
 }

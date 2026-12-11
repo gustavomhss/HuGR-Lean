@@ -55,14 +55,26 @@ export async function prepareHybridDocker(o:Observation,count:(s:string)=>number
     // Prefer the richer tier; within a tier choose the least expensive
     // verified complete view using the same already-persisted locator.
     for(const tier of ["operations","roster"] as const){
-      let best:{view:string;tokens:number}|undefined;
+      let best:{view:string;tokens:number;summary?:string}|undefined;
       for(const b of potential.filter(b=>b.tier===tier)){
         const view=attachDockerRecall(b.body,id);
         if(!verifyDockerOperationalView(view,o,id))return native("visible-field-verification");
         const n=measured(view);
-        if(eligible(n)&&(!best||n<best.tokens||(n===best.tokens&&byteSize(view)<byteSize(best.view))))best={view,tokens:n};
+        if(eligible(n)&&(!best||n<best.tokens||(n===best.tokens&&byteSize(view)<byteSize(best.view))))
+          best={view,tokens:n,...(b.summary===undefined?{}:{summary:b.summary})};
       }
-      if(best)return {admitted:true,kind:tier,selected:best.view,reason:"qualified-hybrid-candidate",originalTokens,selectedTokens:best.tokens};
+      if(best){
+        let selected=best.view,selectedTokens=best.tokens;
+        if(best.summary!==undefined){
+          const augmented=best.summary+selected;
+          if(byteSize(augmented)<byteSize(raw)&&byteSize(augmented)<=MAX_BYTES){
+            check(verifyDockerOperationalView(augmented,o,id),"state summary verification");
+            const n=measured(augmented);
+            if(eligible(n)){selected=augmented;selectedTokens=n;}
+          }
+        }
+        return {admitted:true,kind:tier,selected,reason:"qualified-hybrid-candidate",originalTokens,selectedTokens};
+      }
     }
     // Do not retry publication with a different locator to pass the floor.
     // An unreferenced record, if created, expires through existing TTL.
