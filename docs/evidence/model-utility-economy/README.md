@@ -1,5 +1,10 @@
 # Read and JSON economy evidence
 
+These artifacts measure the frozen reconstruction/recovery probes. Their
+negative costs remain valid for those tasks; they do not establish ordinary
+workload or whole-session economy. See the [scope correction](../../benchmark/MODEL-UTILITY-ECONOMY-RESULTS.md#scope-correction-after-collection)
+and the separate [contextual protocol](../../benchmark/MODEL-UTILITY-CONTEXT-PROTOCOL.md).
+
 This candidate follows the completed [#250 experiment](../model-utility-fixes/README.md).
 Its [protocol](../../benchmark/MODEL-UTILITY-ECONOMY-PROTOCOL.md) freezes five
 cases and a new 30-task Muse collection. Previous results and costs remain

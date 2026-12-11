@@ -1,9 +1,27 @@
-# Focused read and JSON economy: correct answers, economic HOLD
+# Focused reconstruction tasks: correct answers, bounded economic HOLD
+
+## Scope correction after collection
+
+The five tasks below are **reconstruction and recovery probes**, not a sample
+of ordinary engineering work. The read questions demand original line numbers,
+including one declaration visible in a view that deliberately omits individual
+line prefixes. The JSON questions demand ten reconstructed fields and exact
+number spellings. Those requirements are valid fidelity checks, but can require
+work that a normal decision would not need. Each starts a fresh conversation;
+none measures a complete working session.
+
+The recorded answers, costs, comparisons and negative results remain unchanged.
+The HOLD applies to this frozen five-case gate. It does not establish that Lean
+is uneconomic for ordinary tasks, nor does the new study erase these costs.
+The separate [contextual protocol](MODEL-UTILITY-CONTEXT-PROTOCOL.md) evaluates
+work decisions with the same frozen product, first-final-answer grading and
+all recovery costs. It is still a small contextual replay, not a native-session
+or population-wide claim.
 
 ## Decision
 
 **The candidate passes preservation, package integrity and the 70% observation
-token floor, but does not pass the complete economic acceptance gate.** All
+token floor, but does not pass the frozen five-case reconstruction gate.** All
 30 tasks are correct. Two cases pass, two are more expensive in every pair,
 and one has mixed signs. PR #251 remains a draft for review; a green CI run
 does not turn its negative measurements into economic approval.

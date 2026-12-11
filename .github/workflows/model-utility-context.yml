@@ -1,0 +1,113 @@
+name: model utility contextual decisions
+
+on:
+  push:
+    branches: [codex/lean-v080-utility-economy]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: model-utility-context-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: contains(github.event.head_commit.message, '[lean-utility-context')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out the frozen evaluation
+        uses: actions/checkout@v4
+        with:
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out the immutable transport and accounting source
+        uses: actions/checkout@v4
+        with:
+          ref: fc19ab2459ccaf0d40ac6f663a9174f25298563b
+          path: audit
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify the unchanged product and retain its exact installed package
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C ../audit rev-parse HEAD)" = fc19ab2459ccaf0d40ac6f663a9174f25298563b
+          git diff --exit-code 215750db5e37893fa8c94079f6ced98116991acc -- src package.json package-lock.json tsconfig.json
+          mkdir -p "$RUNNER_TEMP/utility-context/evidence/packages/candidate"
+          python3 - "$RUNNER_TEMP/utility-context/evidence/packages/candidate" <<'PYCODE'
+          import hashlib, json, sys, zipfile
+          from pathlib import Path
+          source = Path('docs/evidence/model-utility-economy/raw/run-48893293253.zip')
+          assert hashlib.sha256(source.read_bytes()).hexdigest() == 'f964d3e31a20fe73199c4b00629ea568b63bd9c17d350c49e2b364b41b633497'
+          with zipfile.ZipFile(source) as archive:
+              raw = archive.read('packages/candidate/hugr-lean-0.8.0.tgz')
+          digest = hashlib.sha256(raw).hexdigest()
+          assert digest == '9897ed8edf14ccf229f173eb9bd3bd4d26de7a83aa0550fbee20a3fef73398bd'
+          output = Path(sys.argv[1])
+          (output / 'hugr-lean-0.8.0.tgz').write_bytes(raw)
+          (output / 'source.json').write_text(json.dumps({'productSource': '215750db5e37893fa8c94079f6ced98116991acc', 'retainedRun': 48893293253, 'retainedArtifact': 16578183107, 'tarballSha256': digest, 'bytes': len(raw)}, indent=2) + '\n')
+          PYCODE
+          npm install --prefix "$RUNNER_TEMP/utility-context/candidate" "$RUNNER_TEMP/utility-context/evidence/packages/candidate/hugr-lean-0.8.0.tgz" --ignore-scripts --no-audit --no-fund --package-lock=false
+          node --input-type=module - "$RUNNER_TEMP/utility-context/candidate" <<'NODE'
+          import { execFileSync } from 'node:child_process';
+          import { PACKAGE_API_INSPECT } from './scripts/package-api.mjs';
+          execFileSync(process.execPath, ['--input-type=module', '-e', PACKAGE_API_INSPECT], { cwd: process.argv[2], stdio: 'inherit' });
+          NODE
+      - name: Check the new executor without provider calls
+        run: |
+          node --check scripts/model-utility-context/prepare.mjs
+          python3 scripts/model-utility-context/test_context.py --audit-root "$GITHUB_WORKSPACE/audit" \
+            2>&1 | tee "$RUNNER_TEMP/utility-context/evidence/harness-tests.log"
+      - name: Freeze contextual tasks and verify installed recovery
+        run: |
+          node scripts/model-utility-context/prepare.mjs \
+            --source-root "$PWD" \
+            --candidate "$RUNNER_TEMP/utility-context/candidate/node_modules/hugr-lean" \
+            --candidate-tarball "$RUNNER_TEMP/utility-context/evidence/packages/candidate/hugr-lean-0.8.0.tgz" \
+            --candidate-source 215750db5e37893fa8c94079f6ced98116991acc \
+            --executor-source "$GITHUB_SHA" \
+            --output "$RUNNER_TEMP/utility-context/evidence/fixtures"
+          python3 scripts/model-utility-context/run.py \
+            --audit-root "$GITHUB_WORKSPACE/audit" \
+            --cases "$RUNNER_TEMP/utility-context/evidence/fixtures/cases.json" \
+            --plan "$RUNNER_TEMP/utility-context/evidence/fixtures/plan.json" \
+            --package "$RUNNER_TEMP/utility-context/candidate/node_modules/hugr-lean" \
+            --check-only
+      - name: Collect the 30 frozen contextual Muse tasks once
+        id: inference
+        if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[lean-utility-context-muse]')
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: |
+          python3 scripts/model-utility-context/run.py \
+            --audit-root "$GITHUB_WORKSPACE/audit" \
+            --cases "$RUNNER_TEMP/utility-context/evidence/fixtures/cases.json" \
+            --plan "$RUNNER_TEMP/utility-context/evidence/fixtures/plan.json" \
+            --package "$RUNNER_TEMP/utility-context/candidate/node_modules/hugr-lean" \
+            --output "$RUNNER_TEMP/utility-context/evidence/execution"
+      - name: Independently recount every raw response and prepare blind answers
+        if: always() && (steps.inference.outcome == 'success' || steps.inference.outcome == 'failure' || steps.inference.outcome == 'cancelled')
+        run: |
+          python3 scripts/model-utility-context/reconcile.py \
+            --audit-root "$GITHUB_WORKSPACE/audit" \
+            --cases "$RUNNER_TEMP/utility-context/evidence/fixtures/cases.json" \
+            --execution "$RUNNER_TEMP/utility-context/evidence/execution" \
+            --output "$RUNNER_TEMP/utility-context/evidence/results"
+      - name: Retain originals, first answers, recoveries and all known usage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-utility-context-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/utility-context/evidence
+          if-no-files-found: warn
+          retention-days: 90
