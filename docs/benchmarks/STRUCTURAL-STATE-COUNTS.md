@@ -10,6 +10,10 @@ correctly in each arm but used 60,229 compact versus 34,447 native tokens.
 Installed recovery and the per-view 70% floor passed. Counts visible in all
 six model snapshots did not establish lower inference usage.
 
+A follow-up changes only the prompt to request complete encoded rows
+immediately. It reuses the exact qualified package and views; its result is
+pending, and the completed negative result above remains unchanged.
+
 The two preceding diagnostics below apply to the optional-prefix package.
 Its technical qualification also passed, while aggregate inference economy
 failed. The initial literal-first comparison used 37,173
@@ -59,7 +63,7 @@ replay, not a native process observation or an inference result. Real locators
 produce different counts in CI; each run measures its own full display.
 The a14 result is one token below failure, so the fallback remains necessary.
 
-The current workflow completed fresh regression, installed native qualification,
+The qualification workflow at `8b477d7` completed regression, installed native qualification,
 same-invocation Docker observation, independent token counting, recovery, and
 model comparison. The model prompt is unchanged from the missing-fields-only
 campaign below. Model, free provider route, default parameters, questions,
@@ -222,6 +226,39 @@ their versions and declared identities are recorded by the workflow/receipts.
 Trace reconstruction and recomputation from retained bytes do not imply a new
 execution of those absent binaries. The local Zsh failure and CI skip remain
 explicit above.
+
+## Follow-up: immediate lookup of requested encoded rows
+
+The counted-header campaign spent 41,515 tokens in its initial compact calls,
+before adding 18,714 in continuations. Its 96-row strict case spent 21,846 tokens
+before requesting three names already supplied explicitly by the question.
+The next diagnostic therefore changes the instruction about how to use the
+observation, while preserving all data and the model's API defaults:
+
+```text
+Use any printed state counts directly. If the question asks for complete rows
+whose fields are missing or encoded, request only those names immediately with
+{"read_rows":["exact-name"]}; do not decode those fields first.
+```
+
+The condition applies to questions asking for complete rows. The two questions
+asking only for counts and names can still use the visible information, including
+expansion of an explicit name range. Native observations contain their complete
+rows literally. Both arms receive the same instruction. The JSON convention,
+`missing: null`, full-original option, one-lookup protocol, questions, grading,
+alternating order, model, provider route and all API settings are unchanged.
+
+The workflow restores exactly the 28 files under `pack/` and `prepared-views/`
+from artifact 16550873829, using its pinned ZIP and package digests. It does not
+regenerate displays, locators or stores, and does not change product code.
+Preparation remains bound to `8b477d7` / run 48834849118; the new comparator's
+commit and run are recorded separately as execution identity. The research
+lookup reads the previously verified recovered bytes. This is a benchmark
+replay, not fresh native qualification or a new claim of live store availability.
+
+All actual attempts and usage will be retained, including any changed lookup
+decisions. There are at most 32 calls, no automatic retry and no inference on a
+rerun of the workflow. The result is pending; no new savings are claimed.
 
 ## First candidate: optional summary prefix
 

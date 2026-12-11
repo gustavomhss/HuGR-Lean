@@ -1,4 +1,4 @@
-"""Installed counted-header observations with lookup only for missing row fields."""
+"""Qualified observations with immediate lookup for requested encoded rows."""
 import hashlib
 import json
 import os
@@ -96,7 +96,7 @@ out.mkdir(mode=0o700)
     "archiveSHA256": digest(archive.read_bytes()), "planSHA256": digest(raw_plan),
     "preparation": provenance, "execution": execution,
     "initialSlots": 16, "maxCalls": 32, "maxLookupsPerSlot": 1,
-    "protocolVariant": "missing-fields-only-with-selective-lookup",
+    "protocolVariant": "immediate-row-lookup",
     "observations": "unchanged frozen native; counted headers and contiguous state blocks from installed admission",
     "displayVariant": "counted-headers-and-contiguous-state-blocks",
     "selection": "exact model-provided names only; no oracle or question parsing",
@@ -218,9 +218,10 @@ for slot in plan["slots"]:
         text = cases[slot["key"]][slot["arm"]]
         prompt = p["question"] + (
             '\n\nReturn the final answer as JSON; for an absent name use "missing": null. '
-            'Answer directly from the observation. '
-            'If required row fields are missing, request only the needed names '
-            'with {"read_rows":["exact-name"]}. Use {"read_rows":[]} only when the entire '
+            'Use any printed state counts directly. '
+            'If the question asks for complete rows whose fields are missing or encoded, '
+            'request only those names immediately with {"read_rows":["exact-name"]}; '
+            'do not decode those fields first. Use {"read_rows":[]} only when the entire '
             'original is necessary. One lookup is available; after it, answer the question.'
             '\n\nObservation:\n') + text
         messages = [{"role": "user", "content": prompt}]
