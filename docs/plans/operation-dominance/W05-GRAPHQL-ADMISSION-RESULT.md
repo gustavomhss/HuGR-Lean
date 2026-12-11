@@ -2,8 +2,8 @@
 
 **Semantic admission: bounded suite PASS. Current output-reduction qualification: HOLD. Production promotion: HOLD.**
 
-Evaluated code: [`b30a45c4538786d7b75b0f26623bb55a289c00c7`](https://github.com/gustavomhss/HuGR-Lean/commit/b30a45c4538786d7b75b0f26623bb55a289c00c7).
-Completed [Linux CI 48809293427](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48809293427) ran all 105 controls and 38 archived observations. The job intentionally exits nonzero for four misses of the current 70% floor. It is not an incomplete semantic run or an infrastructure failure.
+Latest evaluated commit: [`8e15d127ba3a43499b6f7019400ead0a203c9e23`](https://github.com/gustavomhss/HuGR-Lean/commit/8e15d127ba3a43499b6f7019400ead0a203c9e23). The guard is unchanged from independently reviewed `b30a45c4538786d7b75b0f26623bb55a289c00c7`; the latest commit adds the repository gates and documentation.
+Completed [Linux CI 48810159029](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48810159029) ran all 105 controls and 38 archived observations. The job intentionally exits nonzero for four misses of the current 70% floor. It is not an incomplete semantic run or an infrastructure failure.
 
 This record supplements the [admission protocol](W05-GRAPHQL-ADMISSION.md), [native feasibility record](W05-GRAPHQL-NATIVE-RESULT.md) and [frozen V3 utility result](W05-GRAPHQL-TASKCYCLE-RESULT.md). Historical failures and historical 40% protocols remain intact. The new qualification explicitly requires 70% in each of the six predeclared eligible layout cohorts.
 
@@ -79,13 +79,13 @@ The final CI recorded 64 in-process guarded-proof samples over all eight V3 obse
 
 | Statistic | Milliseconds |
 | --- | ---: |
-| p50 | 1.6482 |
-| p95 | 2.8283 |
-| Maximum | 3.0973 |
+| p50 | 2.2862 |
+| p95 | 3.9041 |
+| Maximum | 4.5306 |
 
 These timings exclude filesystem persistence, producer/network time, installed activation and the independent GraphQL semantic oracle. They do not repair the historical 14.37–19.38 ms post-capture/storage p95 target miss or qualify native incremental overhead.
 
-The final code run passed syntax checks, locked dependency installation, TypeScript checking, package build and the frozen-source diff check. The workflow now additionally runs the repository's existing structure, architecture, documentation and architecture/ledger regression gates, as required by PLAN.md and docs/ARCHITECTURE.md. Read the associated run receipt for those gates; this record does not imply that unrelated product-wide CI or historical red runs became green.
+The latest run passed syntax checks, locked dependency installation, TypeScript checking, package build and the frozen-source diff check. It also passed the repository's existing structure, architecture and documentation checks, plus 14/14 architecture/ledger/documentation regression tests, as required by PLAN.md and docs/ARCHITECTURE.md. Structure inspected 602 code files across five production modules. The job failed only at the declared 70% reduction gate. This does not imply that unrelated product-wide CI or historical red runs became green.
 
 ## Immutable evidence
 
@@ -94,8 +94,9 @@ The final code run passed syntax checks, locked dependency installation, TypeScr
 | [48694594048](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48694594048), `95f31e4` | Stopped before semantic suite: older report lacks `candidate` | 16478034846 | `36b303223bc5891e82d831b4df50e84b8308844f9dea3d24072427037d357885` |
 | [48808750023](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48808750023), `71bfef5` | 104/104 semantic controls; current 70% floor HOLD | 16536005362 | `532986c199669271657e44980dadb3f38cecd02f10e2c1e008528b29ca087f9d` |
 | [48809293427](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48809293427), `b30a45c` | 105/105 semantic controls; current 70% floor HOLD | 16536220828 | `b69027ca76a2f3eb1dfd2e445aa5f69a8e62601619da4db1e9c01f182834ee4a` |
+| [48810159029](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48810159029), `8e15d12` | Repository gates and 14/14 regressions PASS; 105/105 semantic controls; current 70% floor HOLD | 16536790973 | `db69c010670dd0a4c79b08ed40c815b40c0c39efe7cbc4fc34f14c633774f970` |
 
-Final report JSON SHA-256: `20c55e94c9c1f76a1cbaa15560878102262167455363252224345f2f43f9b28c`.
+Latest report JSON SHA-256: `3d31a5317f8a8af3eb16191c63128304b0a37e23da65c9ec2a8f6aee2aaaffd5`. The latest artifact digest was verified after download, and its complete cohort results, failed-cohort set and archived facts match the reviewed guard run exactly (elapsed timings excluded).
 
 The inverse-artifact wiring correction binds the exact existing report digest rather than asserting a field that report never contained. Artifact 16463308801, run 48664969921 and its real workflow head `b5c42148750b17d6fff9f5e8bd099e5be3d375f7` were verified. No archived evidence or model response was regenerated.
 
