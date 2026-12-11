@@ -25,6 +25,7 @@ jobs:
       - name: Freeze product, previously qualified research and historical trials
         run: |
           git diff --exit-code 1af3ec14ff33f857e3e29ac044edac5b4362a9bc HEAD -- src tests package.json package-lock.json scripts/dominance/w05-graphql-direct-* scripts/dominance/w05-graphql-inverse* scripts/dominance/w05-graphql-utility-* scripts/dominance/w05-graphql-taskcycle-* scripts/dominance/w05-graphql-cycle-* scripts/dominance/w05-graphql-latency*
+          git diff --exit-code 51b585d9d4f3e5ea16a952d830cdc052d2028607 HEAD -- scripts/dominance/w05-graphql-native-overlay.mjs
           node --check scripts/dominance/w05-graphql-native-overlay.mjs
           node --check scripts/dominance/w05-graphql-native-study.mjs
           npm ci --ignore-scripts --no-audit --no-fund

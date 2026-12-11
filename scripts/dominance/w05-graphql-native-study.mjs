@@ -84,8 +84,21 @@ function overlay(base,candidate){
  return {changed:changes,originalPackageFiles:a.size,candidateFiles:after.size,originalCurlReportSha:a.get("dist/cli/curl-json.js"),
   installedOverlayHashes:changes.map(path=>({path,sha256:after.get(path)}))};
 }
-async function terminal(lane,commands){
- const r=await exec("python3",["-c",interactiveDockerTerminal,"/bin/bash",work,JSON.stringify(commands)],{cwd:work,env:lane.env,encoding:"utf8",timeout:90000,maxBuffer:8*1024*1024});
+// Observe actual terminal delivery without touching the broker or curl argv.
+// The server holds the remaining bytes until the external PTY reader has
+// seen an exact source prefix. A server-side sleep alone is not evidence
+// of an idle interval at the broker (curl can buffer short writes).
+const observingTerminal=interactiveDockerTerminal
+ .replace("import errno,", "import hashlib, errno,")
+ .replace("shell, work, encoded = sys.argv[1:]", "shell, work, encoded, witness_file, prefix_file = sys.argv[1:]\nexpected_prefix = open(prefix_file, 'rb').read()")
+ .replace("def read_prompt():", "def read_prompt(observe=False):")
+ .replace("            pending += data", "            pending += data\n            if observe and len(pending) >= 4096 and expected_prefix.startswith(pending) and not os.path.exists(witness_file):\n                with open(witness_file + '.tmp', 'w') as receipt:\n                    json.dump({'bytes': len(pending), 'sha256': hashlib.sha256(pending).hexdigest()}, receipt)\n                os.replace(witness_file + '.tmp', witness_file)")
+ .replace("results.append(read_prompt())", "results.append(read_prompt(True))");
+assert.ok(observingTerminal.includes("expected_prefix.startswith(pending)")&&observingTerminal.includes("read_prompt(True)")&&observingTerminal.includes("import hashlib"));
+async function terminal(lane,commands,idleWitness){
+ const script=idleWitness?observingTerminal:interactiveDockerTerminal;
+ const extra=idleWitness?[idleWitness.path,idleWitness.prefixPath]:[];
+ const r=await exec("python3",["-c",script,"/bin/bash",work,JSON.stringify(commands),...extra],{cwd:work,env:lane.env,encoding:"utf8",timeout:90000,maxBuffer:8*1024*1024});
  assert.equal(r.stderr,"");
  const output=JSON.parse(r.stdout);
  assert.equal(output.results.length,commands.length);
@@ -132,9 +145,15 @@ async function invoke(lane,label,address,bytes,{suffix="",flags=["-q","-fsS"],ht
  writeFileSync(join(work,"url.txt"),address+"\n");
  const cmd='IFS= read -r fixture_url < url.txt; curl '+flags.join(" ")+' "$fixture_url"'+suffix;
  const argv=["curl",...flags,address];
- activeRequest={label,lane:lane.label,url:address,target:reqURL.pathname+reqURL.search,argv,env:lane.env,bytes,httpStatus,slow};
+ const idleWitness=slow?{path:join(work,"idle-delivery.json"),prefixPath:join(work,"idle-prefix.bin"),prefixBytes:Math.min(16384,bytes.length-1)}:null;
+ if(idleWitness){
+  assert.ok(idleWitness.prefixBytes>=8192);
+  assert.ok(!existsSync(idleWitness.path));
+  writeFileSync(idleWitness.prefixPath,bytes.subarray(0,idleWitness.prefixBytes));
+ }
+ activeRequest={label,lane:lane.label,url:address,target:reqURL.pathname+reqURL.search,argv,env:lane.env,bytes,httpStatus,idleWitness};
  let r;
- try{[r]=await terminal(lane,[cmd]);}
+ try{[r]=await terminal(lane,[cmd],idleWitness);}
  finally{activeRequest=null;}
  const requests=requestReceipts.slice(before);
  assert.equal(requests.length,expectedRequests,label+" request count");
@@ -159,11 +178,36 @@ try{
    assert.equal(req.headers.authorization,undefined);assert.equal(req.headers["content-length"],undefined);
    witness=actualProcess(a.url,a.argv,a.env);
    const values=new URL(req.url,origin).searchParams.getAll("query");
-   requestReceipts.push({label:a.label,lane:a.lane,ok:true,requestTargetSha:sha(req.url),queryCount:values.length,
-    querySha:values.length===1?sha(values[0]):null,sourceSha:sha(a.bytes),status:a.httpStatus,...witness});
+   const receipt={label:a.label,lane:a.lane,ok:true,requestTargetSha:sha(req.url),queryCount:values.length,
+    querySha:values.length===1?sha(values[0]):null,sourceSha:sha(a.bytes),status:a.httpStatus,...witness};
+   requestReceipts.push(receipt);
    res.writeHead(a.httpStatus,{"Content-Type":"application/json; charset=utf-8","Content-Length":a.bytes.length,"Connection":"close"});
-   if(a.slow){const at=Math.min(128,a.bytes.length-1);res.write(a.bytes.subarray(0,at));setTimeout(()=>res.end(a.bytes.subarray(at)),900);}
-   else res.end(a.bytes);
+   if(a.idleWitness){
+    const w=a.idleWitness,started=performance.now();
+    receipt.idle={prefixSentBytes:w.prefixBytes,terminalObserved:false,terminalPrefixBytes:0,terminalPrefixSha:null,observedAfterMs:null,suffixReleasedAfterMs:null};
+    res.write(a.bytes.subarray(0,w.prefixBytes));
+    const release=()=>{
+     receipt.idle.suffixReleasedAfterMs=performance.now()-started;
+     if(!res.destroyed&&!res.writableEnded)res.end(a.bytes.subarray(w.prefixBytes));
+    };
+    const poll=()=>{
+     if(res.destroyed||res.writableEnded)return;
+     try{
+      if(existsSync(w.path)){
+       const observed=read(w.path);
+       assert.ok(Number.isSafeInteger(observed.bytes)&&observed.bytes>=4096&&observed.bytes<=w.prefixBytes);
+       assert.equal(observed.sha256,sha(a.bytes.subarray(0,observed.bytes)));
+       Object.assign(receipt.idle,{terminalObserved:true,terminalPrefixBytes:observed.bytes,terminalPrefixSha:observed.sha256,observedAfterMs:performance.now()-started});
+       setTimeout(release,100);
+      }else if(performance.now()-started>=5000){
+       // Finish the real request to preserve its native outcome; absence of
+       // the early terminal witness is a failed test, never an idle PASS.
+       receipt.idle.reason="NO_EARLY_TERMINAL_WITNESS";release();
+      }else setTimeout(poll,15);
+     }catch(e){receipt.idle.reason=String(e);release();}
+    };
+    setTimeout(poll,15);
+   }else res.end(a.bytes);
   }catch(e){requestReceipts.push({label:a?.label??"unexpected",ok:false,error:String(e)});res.writeHead(500);res.end();}
  });
  server.listen(0,"127.0.0.1");await once(server,"listening");origin="https://127.0.0.1:"+server.address().port;
@@ -230,6 +274,11 @@ try{
  });
  await add("idle flush preserves original bytes",async()=>{
   const before=records(candidate.env),r=await invoke(candidate,"idle",urlFor("idle"),full,{slow:true});
+  const idle=r.requests[0].idle;
+  console.log("IDLE_WITNESS "+JSON.stringify(idle));
+  assert.ok(idle?.terminalObserved,JSON.stringify(idle));
+  assert.ok(idle.observedAfterMs>=500,JSON.stringify(idle));
+  assert.ok(idle.suffixReleasedAfterMs>=idle.observedAfterMs+90,JSON.stringify(idle));
   assert.equal(r.status,0);assert.equal(r.output,c.native);assert.deepEqual(records(candidate.env),before);
  });
  await add("real storage mode refusal preserves original",async()=>{
@@ -266,7 +315,7 @@ try{
   const a=results.filter(r=>layout==="all"||r.layout===layout),before=a.reduce((n,r)=>n+r.nativeTokens,0),after=a.reduce((n,r)=>n+(r.visibleTokens??r.nativeTokens),0);
   summary.push({layout,observations:a.length,reduced:a.filter(r=>r.state==="REDUCED").length,before,after,reductionPct:100*(1-after/before)});
  }
- const passed=errors.length===0&&results.length===8&&results.every(r=>r.state==="REDUCED")&&summary.every(r=>r.reductionPct>=40)&&requestReceipts.every(x=>x.ok);
+ const passed=errors.length===0&&controls.length===48&&results.length===8&&results.every(r=>r.state==="REDUCED")&&summary.every(r=>r.reductionPct>=40)&&requestReceipts.every(x=>x.ok);
  const disposition=passed?"DISPOSABLE_INSTALLED_FOREGROUND_WITNESS_PASS_ONLY":"HOLD_OR_INCOMPLETE";
  const report={candidate:process.env.GITHUB_SHA,sourceCandidate:"1af3ec14ff33f857e3e29ac044edac5b4362a9bc",scope:"scratch installed package overlay; loopback HTTPS GET foreground only; archived synthetic responses",
   disposition,basePackageSha,overlayProof,results,summary,controls,errors,requestReceipts,modelCalls:0,productionInstalled:false,installedRecallWitness:true,
