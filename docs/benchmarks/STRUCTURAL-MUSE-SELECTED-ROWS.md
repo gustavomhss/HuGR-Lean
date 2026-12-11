@@ -84,4 +84,59 @@ Shared wrapper:
 
 This tests two concrete failures seen in campaign 1: redundant native consultation and the scalar-null output shape. It is a new prompt variant, not a replacement for campaign 1.
 
-Live result: pending.
+### Campaign 2 result
+
+[Run 48813603436](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48813603436), commit `0071bcc3145a4e487b34d31bed309cfaab37f048`, completed with 22 calls. [Artifact 16539105330](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48813603436/artifacts/16539105330), SHA-256 `a890579a62e251f1ab5b167ac2b813921104196228bc7ed558b32b405056f9a8`; 53 files, independently downloaded and audited.
+
+| Measure | Native | Compact |
+| --- | ---: | ---: |
+| Exact final answers | 8/8 | 8/8 |
+| Calls | 8 | 14 |
+| Lookups | 0 | 6 |
+| Full-original lookups | 0 | 0 |
+| Prompt tokens | 11,924 | 9,154 |
+| Completion tokens | 22,746 | 44,393 |
+| Total tokens | 34,670 | 53,547 |
+| Reasoning, included in completion | 20,566 | 41,559 |
+| Provider-reported cost | $0 | $0 |
+
+All six compact lookups requested exactly three names. The 18 returned rows, order, receipts and follow-up prompts match the original snapshots. No lookup used expected-answer selectors. Both arms satisfy the unchanged exact answer contract, including scalar null for absence. No redundant native lookup or full-original continuation occurred.
+
+Prompt usage decreased 23.23%, but total usage increased **54.45%**, or 18,877 tokens: 2,770 fewer prompt tokens, 20,993 more reported reasoning tokens, and 654 more non-reasoning completion tokens. Reasoning is counted once.
+
+For the six detail questions, native answers use 27,543 tokens. Compact lookup-request calls use 19,120 and their final-answer calls another 27,243, totaling 46,363. The final stage alone nearly equals native complete usage. Seven of eight pairs are more expensive in compact form; all six detail pairs regress. Only holdout-2-visible improves (3,592 compact vs 4,860 native).
+
+Decision: **semantic PASS, economic FAIL for this observed campaign**. The corrected wrapper resolves the specific protocol behaviors from campaign 1, but selective retrieval alone does not establish savings. Retain both campaigns. This comparison batch is complete; do not retry individual answers, merge either frozen PR, or label the research helper a product CLI feature.
+
+## Prepared next product investigation: generic state counts
+
+This is a source-based design direction, not implemented or qualified output. It moves deterministic counting into the representation.
+
+Source reviewed at frozen native-hybrid commit `61c9aff1a2d5b361f7930fe179283941f92dde14`:
+
+- Strict views: `src/profiles/structural/docker-bound-encode.ts`, `docker-bound-decode.ts`, and `docker-bound-admission.ts` (`selectBoundDocker`).
+- Partial views: `docker-operational-encode.ts` (`buildDockerOperationalBodies`, `attachDockerRecall`) and `docker-operational-read.ts` (`readDockerOperationalView`, `verifyDockerOperationalView`).
+- Complete-view admission/persistence: `src/cli/structural-hybrid-docker.ts` (`prepareHybridDocker`), `structural-bound-docker.ts`, and `structural-docker-protocol.ts`.
+
+A display-only prefix currently breaks strict decoding/partial validation. A summary must be an optional validated grammar field: derive counts from validated native rows, have an independent reader recompute them, and reject changed totals or duplicate categories. Retain exit/restart codes, health and pause categories. Finalize the complete strict view before binding its storage identity.
+
+Offline sizing used the pinned tokenizer and an ordinary line such as:
+
+```text
+State counts: Up=35, Created=9, Exited (3)=2, Exited (2)=2, Exited (1)=2, Exited (0)=2, Exited (4)=1. Total=53.
+```
+
+| Snapshot | Native | Existing view | View plus this line | Reduction with line | 70% floor |
+| --- | ---: | ---: | ---: | ---: | --- |
+| a14 | 904 | 222 | 282 | 68.81% | Fails |
+| new-2 | 303 | 76 | 106 | 65.02% | Fails |
+| holdout-2 | 442 | 79 | 109 | 75.34% | Passes |
+| holdout-3 | 993 | 172 | 201 | 79.76% | Passes |
+| holdout-4 | 2,096 | 490 | 540 | 74.24% | Passes |
+| holdout-5 | 3,872 | 1,049 | 1,099 | 71.62% | Passes |
+
+These are token-size observations only. The augmented views do not yet pass the existing grammar/recovery path. A future implementation must measure the entire actual display, including recovery instructions, and prefer the summary only when it still achieves at least 70%; otherwise preserve the already qualified original view. Adding a longer candidate to the existing shortest-view competition would never select it, so the preference must be explicit and subject to the unchanged floor.
+
+Exact-name lookup is not yet a product CLI feature. At this commit, `recall` offers `--lines` and `--directory`; `recallLines` accepts a numeric inclusive range; `recoverStructural` accepts the full structural document. The Python selector is a research helper. A CLI name-selection extension requires separate implementation and validation.
+
+No state-count format changes or further model calls are part of this completed comparison batch.
