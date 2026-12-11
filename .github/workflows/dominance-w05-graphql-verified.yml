@@ -1,6 +1,15 @@
-name: dominance W05 GraphQL rolling scan
+name: dominance W05 GraphQL sized read
 on:
   workflow_dispatch:
+  push:
+    branches: [dominance/w05-graphql-introspection]
+    paths:
+      - src/raw/**
+      - tests/raw*.test.ts
+      - scripts/dominance/w05-graphql-verified-*.mjs
+      - scripts/dominance/w05-graphql-sized-mutation.mjs
+      - scripts/dominance/w05-graphql-storage-diagnostic.mjs
+      - .github/workflows/dominance-w05-graphql-verified.yml
 permissions:
   contents: read
   actions: read
@@ -18,8 +27,9 @@ jobs:
           node-version: 22.17.1
       - name: Freeze prior code and install pinned dependencies
         run: |
-          git diff --exit-code 2a0d1b6648cd1f349827177f2febccacbfe6e104 HEAD -- . ':(exclude)src/raw/index.ts' ':(exclude)src/raw/README.md' ':(exclude)src/raw/MANUAL.md' ':(exclude)src/raw/MAINTENANCE.md' ':(exclude)src/raw/BLAST_RADIUS.md' ':(exclude)tests/raw-scan.test.ts' ':(exclude).github/workflows/dominance-w05-graphql-verified.yml' ':(exclude)scripts/dominance/w05-graphql-verified-*' ':(exclude)scripts/dominance/w05-graphql-rolling-mutation.mjs' ':(exclude)scripts/dominance/w05-graphql-name-template-diagnostic.mjs' ':(exclude)docs/plans/operation-dominance/W05-GRAPHQL-ROLLING*.md'
-          for f in scripts/dominance/w05-graphql-verified-*.mjs scripts/dominance/w05-graphql-rolling-mutation.mjs scripts/dominance/w05-graphql-name-template-diagnostic.mjs; do node --check "$f"; done
+          git diff --exit-code 31d7468897e174ea72bddfae28971d4ec3485c8e HEAD -- . ':(exclude)src/raw/index.ts' ':(exclude)src/raw/README.md' ':(exclude)src/raw/MANUAL.md' ':(exclude)src/raw/MAINTENANCE.md' ':(exclude)src/raw/BLAST_RADIUS.md' ':(exclude)tests/raw-sized-read.test.ts' ':(exclude)tests/raw-verified.test.ts' ':(exclude)tests/raw-read-faults.test.ts' ':(exclude).github/workflows/dominance-w05-graphql-verified.yml' ':(exclude)scripts/dominance/w05-graphql-verified-*' ':(exclude)scripts/dominance/w05-graphql-sized-mutation.mjs' ':(exclude)scripts/dominance/w05-graphql-storage-diagnostic.mjs' ':(exclude)docs/plans/operation-dominance/W05-GRAPHQL-SIZED*.md' ':(exclude)scripts/dominance/w05-graphql-literal-description-bound.mjs' ':(exclude)docs/plans/operation-dominance/W05-GRAPHQL-HOLDOUT-BOUND.md' ':(exclude)docs/plans/operation-dominance/W05-GRAPHQL-HOLDOUT-BOUND.json'
+          for f in scripts/dominance/w05-graphql-verified-*.mjs scripts/dominance/w05-graphql-sized-mutation.mjs scripts/dominance/w05-graphql-storage-diagnostic.mjs; do node --check "$f"; done
+          if test -f scripts/dominance/w05-graphql-literal-description-bound.mjs; then node --check scripts/dominance/w05-graphql-literal-description-bound.mjs; fi
           npm ci --ignore-scripts --no-audit --no-fund
           npm run typecheck
           node scripts/dominance/w05-graphql-verified-preflight.mjs "$RUNNER_TEMP/verified-results"
@@ -27,8 +37,8 @@ jobs:
         run: node --import tsx --test tests/raw*.test.ts tests/plugin.test.ts
       - name: Reject isolated skipped-verification mutation
         run: node scripts/dominance/w05-graphql-verified-mutation.mjs "$RUNNER_TEMP/verified-results/mutation"
-      - name: Reject isolated rolling dispatch and early-release mutations
-        run: node scripts/dominance/w05-graphql-rolling-mutation.mjs "$RUNNER_TEMP/verified-results/rolling-mutations"
+      - name: Reject isolated EOF, shrink and short-read mutations
+        run: node scripts/dominance/w05-graphql-sized-mutation.mjs "$RUNNER_TEMP/verified-results/sized-mutations"
       - name: Repository structure, architecture and documentation contracts
         run: |
           npm run structure
@@ -78,8 +88,6 @@ jobs:
           path: ${{ runner.temp }}/prior-pinned
       - name: Measure and verify paired installed reducers
         run: node scripts/dominance/w05-graphql-verified-comparison.mjs "$RUNNER_TEMP/w05-verified-package-base" "$RUNNER_TEMP/w05-verified-baseline" "$RUNNER_TEMP/development" "$RUNNER_TEMP/holdout" "$RUNNER_TEMP/v3" "$RUNNER_TEMP/prior-composition" "$RUNNER_TEMP/verified-results/paired" "$RUNNER_TEMP/verified-oracles"
-      - name: Measure the separate holdout description-template diagnostic
-        run: node scripts/dominance/w05-graphql-name-template-diagnostic.mjs "$RUNNER_TEMP/verified-results/paired" "$RUNNER_TEMP/verified-oracles" "$RUNNER_TEMP/verified-results/holdout-name-templates"
       - name: Requalify all original installed foreground controls
         env:
           W05_VERIFIED_PACKAGE_BASE_REPO: ${{ runner.temp }}/w05-verified-package-base
@@ -92,6 +100,8 @@ jobs:
           W05_VERIFIED_BASELINE_REPO: ${{ runner.temp }}/w05-verified-baseline
           W05_VERIFIED_PRIOR_COMPOSITION: ${{ runner.temp }}/prior-composition
         run: node --import tsx scripts/dominance/w05-graphql-verified-lifecycle.mjs "$RUNNER_TEMP/v3" "$RUNNER_TEMP/verified-results/foreground" "$RUNNER_TEMP/verified-results/lifecycle" "$RUNNER_TEMP/verified-oracles"
+      - name: Attribute storage cost in separate post-measurement copies
+        run: node scripts/dominance/w05-graphql-storage-diagnostic.mjs "$RUNNER_TEMP/w05-verified-baseline" "$RUNNER_TEMP/verified-results/paired" "$RUNNER_TEMP/verified-results/storage-diagnostic"
       - name: Independently enforce candidate latency and all cohort floors
         run: |
           node --input-type=module - "$RUNNER_TEMP/verified-results" <<'JS'
@@ -101,9 +111,9 @@ jobs:
           const out=process.argv[2],read=name=>JSON.parse(readFileSync(join(out,name),'utf8'));
           const report=read('paired/report.json'),candidate=read('paired/candidate/report.json');
           const foreground=read('foreground/report.json'),lifecycle=read('lifecycle/report.json');
-          const diagnostic=read('holdout-name-templates/report.json');
+          const diagnostic=read('storage-diagnostic/report.json');
           for(const r of [report,candidate,foreground,lifecycle]){assert.equal(r.candidate,process.env.GITHUB_SHA);assert.deepEqual(r.errors,[]);assert.equal(r.modelCalls,0);}
-          assert.equal(report.correctnessDisposition,'PAIRED_ROLLING_SCAN_EVIDENCE_PASS');
+          assert.equal(report.correctnessDisposition,'PAIRED_SIZED_READ_EVIDENCE_PASS');
           assert.equal(report.disposition,'HOLD_PRODUCTION_QUALIFICATION');assert.equal(report.productionQualified,false);
           assert.equal(report.pairedAttempts,608);assert.equal(report.actualReducerCalls,1216);assert.equal(report.actualCliRecalls,704);assert.equal(report.producerRequests,0);
           assert.equal(candidate.correctnessDisposition,'INSTALLED_REDUCER_COST_EVIDENCE_PASS');
@@ -136,23 +146,22 @@ jobs:
             assert.equal(saved.before,before);assert.equal(saved.after,after);nativeCohorts.push({corpus,layout,before,after,passed:after*10<=before*3});
           }
           const nativeFloorPassed=nativeCohorts.every(x=>x.passed);
-          assert.equal(diagnostic.candidate,process.env.GITHUB_SHA);assert.equal(diagnostic.disposition,'DIAGNOSTIC_ONLY_NO_PROMOTION');
-          assert.equal(diagnostic.observations,128);assert.equal(diagnostic.transformedObservations,96);assert.equal(diagnostic.unchangedRefusals,32);
-          assert.equal(diagnostic.cohorts.length,32);assert.equal(diagnostic.modelCalls,0);assert.equal(diagnostic.productionQualified,false);
-          assert.equal(diagnostic.modelUtilityQualified,false);assert.equal(diagnostic.inputHashesPreserved,true);
-          for(const key of ['primaryOutputsChanged','admissionChanged','qualificationGatesChanged'])assert.equal(diagnostic[key],false);
-          assert.equal(diagnostic.hypotheticalFailedCohorts,diagnostic.cohorts.filter(x=>x.hypotheticalAfter*10>x.before*3).length);
-          assert.equal(diagnostic.hypotheticalFloorPassed,diagnostic.cohorts.every(x=>x.hypotheticalAfter*10<=x.before*3));
+          assert.equal(diagnostic.candidate,process.env.GITHUB_SHA);assert.deepEqual(diagnostic.errors,[]);
+          assert.equal(diagnostic.disposition,'STORAGE_DIAGNOSTIC_EVIDENCE_PASS');assert.equal(diagnostic.modelCalls,0);
+          assert.equal(diagnostic.qualificationChanged,false);assert.equal(diagnostic.productionQualified,false);
+          assert.equal(diagnostic.primaryTimingInstrumented,false);assert.equal(diagnostic.primaryInputsUnchanged,true);
+          assert.equal(diagnostic.archiveRecords,176);assert.equal(diagnostic.rows.length,24);assert.equal(diagnostic.summaries.length,6);
+          assert.ok(diagnostic.rows.every(x=>x.recallExact&&x.oldRecordsPreserved));
           const qualification={candidate:report.candidate,correctness:report.correctnessDisposition,latency,latencyTargetMet,tokenFloorPassed,
             cohortDecisions:96,failedCohortDecisions:candidate.cohorts.filter(x=>x.after*10>x.before*3).length,
             foregroundControls:67,lifecycleControls:8,nativeCohorts,nativeFloorPassed,promotion:report.disposition,productionQualified:false,
-            diagnosticOnly:{disposition:diagnostic.disposition,hypotheticalFailedCohorts:diagnostic.hypotheticalFailedCohorts,hypotheticalFloorPassed:diagnostic.hypotheticalFloorPassed,changesQualification:false}};
+            diagnosticOnly:{disposition:diagnostic.disposition,primaryTimingInstrumented:false,changesQualification:false}};
           writeFileSync(join(out,'qualification.json'),JSON.stringify(qualification,null,2)+'\n');console.log('QUALIFICATION '+JSON.stringify(qualification));
           if(!latencyTargetMet||!tokenFloorPassed||!nativeFloorPassed)process.exitCode=1;
           JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dominance-w05-graphql-rolling-${{ github.sha }}
+          name: dominance-w05-graphql-sized-${{ github.sha }}
           path: ${{ runner.temp }}/verified-results/
           if-no-files-found: warn

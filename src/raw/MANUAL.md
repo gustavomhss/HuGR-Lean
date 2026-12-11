@@ -43,6 +43,16 @@ At most four record validations overlap, each subject to the existing per-record
 
 No persisted cache/index, new option, record format or cross-process validation authority is added. A new RawStore instance still validates its existing records. The change schedules those checks concurrently; it does not promise a latency target on unmeasured environments.
 
+## Sized record reads
+
+After the existing path and descriptor identity, ownership, mode, link and byte-limit checks, an uncached record read allocates the descriptor's validated size plus one byte. It reads through that descriptor until a zero-byte read establishes EOF. A short positive read continues; partial UTF-8 sequences are joined before the unchanged fatal decoder and JSON/schema validation run. Only populated bytes are decoded.
+
+Any byte beyond the validated size, or EOF before that size, rejects as a changed record. This explicitly strengthens length-change detection: even an appended whitespace suffix or a shortened file containing otherwise valid JSON is refused. The helper bounds its buffer and accepted byte count; it does not establish a filesystem snapshot against hostile concurrent modification, detect every same-length rewrite or add protection against hostile directory swaps. Cooperative writers still publish complete immutable records under the existing lock.
+
+The helper reuses the existing descriptor stat instead of asking `FileHandle.readFile` to obtain another one. A normal complete read still needs a later EOF observation, so fewer filesystem operations or a latency improvement is not assumed. Every uncached record is still read and validated in full. Before allocation, the helper retains Node 22's `readFile` limit of 2,147,483,647 record bytes, even when a caller configures a larger `maxBytes`; oversized descriptors reject with a reader-size error. The four-reader scan can hold up to four sized buffers, each at most the configured per-record limit plus one byte, with additional decoding/JSON overhead. Runtime buffer limits still apply; this is not a hard resident-memory bound.
+
+Record handles remain open through byte/schema validation and are closed by the unchanged cleanup wrapper. Read, validation and close errors preserve their identities or combined causes; scan failure still drains launched readers before lock cleanup, and verified-publication failure still precedes planned unexpired eviction. Owner metadata retains its separate existing reader. See the [sized-read tests](../../tests/raw-sized-read.test.ts) and [read-fault tests](../../tests/raw-read-faults.test.ts).
+
 ## Verified publication
 
 `putVerified(text)` performs one cooperative lock lifecycle around the existing scan, expired-record cleanup, capacity plan, write/sync/close and atomic publication. It then reads the published file through the same validated disk reader used by `get`, checks the earlier writer-expiry or reader-TTL deadline, and compares the recovered JavaScript string with the original. Empty strings, Unicode and lone surrogates retain the same exact-string contract. The existing `put` and `get` methods remain available with their original behavior.

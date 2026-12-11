@@ -1,5 +1,5 @@
-// Rolling-scan comparison: both lanes use the frozen verified-publication
-// installation. Only the candidate's compiled RawStore scan differs.
+// Sized-read comparison: both lanes use the frozen verified-publication
+// installation. Only the candidate's compiled RawStore reader differs.
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {execFileSync} from "node:child_process";
@@ -111,7 +111,7 @@ export function prepareVerifiedInstallations({packageBaseRepo,baselineRepo,fixtu
  const finalPaths={...modulePaths,installedRawDeclarationSha256:DECLARATION_PATH,installedRecoveryOverlaySha256:OVERLAY_PATH};
  const hashLanes=paths=>Object.fromEntries(Object.entries(lanes).map(([label,lane])=>[label,Object.fromEntries(Object.entries(paths).map(([name,path])=>[name,sha(readFileSync(join(lane.pkg,path)))]))]));
  const proof={basePackageSha:common.packageSha256,packageBaseCommit:PACKAGE_BASE,baselineCommit:BASELINE,candidateCommit:process.env.GITHUB_SHA,
-  scope:"Historical package and GraphQL overlay form a base stage. Both lanes then receive identical verified-publication overlays; only the candidate RawStore scan differs.",
+  scope:"Historical package and GraphQL overlay form a base stage. Both lanes then receive identical verified-publication overlays; only the candidate RawStore reader differs.",
   baseStage:{...common,installedInventoryDigest:treeSha(baseStageTree),installedFileCount:baseStageTree.size,finalHistoricalOverlayUnchanged:false},
   sharedControlOverlays:controlChanges.map(path=>({path,baseSha256:baseStageTree.get(path),controlSha256:baselineTree.get(path)})),
   additionalCandidateOverlays:changed.map(path=>({path,baselineSha256:baselineTree.get(path),candidateSha256:candidateTree.get(path)})),

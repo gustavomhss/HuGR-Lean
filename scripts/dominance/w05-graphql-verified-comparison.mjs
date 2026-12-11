@@ -1,4 +1,4 @@
-// Rolling-four versus batch-four scan with identical verified publication.
+// Bounded sized reader versus readFile with identical scan and verified publication.
 // Historical package proofs describe the base stage; final raw-only differences are explicit.
 // Coordination, recovery verification and IPC stay outside the reducer timer.
 import assert from "node:assert/strict";
@@ -176,7 +176,7 @@ try{
    installedModuleHashes:proof.installedModuleHashes[label],installedFinalFileHashes:proof.installedFinalFileHashes[label],
    finalInstalledInventoryDigest:treeSha(initialInventories[label]),verifiedComparisonProof:"../installation-proof.json",
    scope:label==="baseline"?"Historical package and GraphQL overlay followed by the frozen batch-four verified-publication control":
-    "The same actual package and verified-publication installation, followed only by the candidate compiled rolling-scan RawStore; not a newly qualified release tarball"});
+    "The same actual package and verified-publication installation, followed only by the candidate compiled sized-reader RawStore; not a newly qualified release tarball"});
  }
  dump(join(out,"measurement-inputs.json"),manifest);
  dump(join(out,"installation-proof.json"),{candidate,...proof,independentBuiltInventoryDigests:Object.fromEntries(["packageBase",...labels].map(label=>[label,treeSha(built[label])]))});
@@ -268,7 +268,7 @@ try{
    differencesArePairedRawDurations:true,storageOnlyCausalDecomposition:false});
  }
  for(const source of studySources)assert.equal(sha(readFileSync(new URL("./"+source.name,import.meta.url))),source.sha256,"Study source changed during comparison");
- const report={schema:"hugr-lean/dominance/w05-paired-rolling-scan/1",candidate,correctnessDisposition:"PAIRED_ROLLING_SCAN_EVIDENCE_PASS",errors:[],
+ const report={schema:"hugr-lean/dominance/w05-paired-sized-read/1",candidate,correctnessDisposition:"PAIRED_SIZED_READ_EVIDENCE_PASS",errors:[],
   disposition:"HOLD_PRODUCTION_QUALIFICATION",latencyDisposition:evidence.candidate.latencyDisposition,tokenFloorDisposition:evidence.candidate.tokenFloorDisposition,
   latencyTargetMet:evidence.candidate.latencyTargetMet,tokenFloorPassed:evidence.candidate.tokenFloorPassed,
   candidateEngineeringGatePassed:evidence.candidate.latencyTargetMet&&evidence.candidate.tokenFloorPassed,
@@ -277,7 +277,7 @@ try{
   roundsPerScenarioPerArm:8,peakRecordsPerGrowingStore:176,cohortDecisionsPerArm:96,independentCaseCount:38,
   schedule:{path:"pair-schedule.jsonl",sha256:sha(readFileSync(schedulePath)),firstArm:"(round * 38 + position + scenarioOrdinal) % 2; 0 baseline, 1 candidate",
    caseIndex:"(position + round * 7) % 38",oneActiveReducerCall:true,diagnosticsAfterBothPrimaryWorkers:true,schedulingDurationsClaimed:false},
-  comparisonScope:"Same Linux runner; isolated persistent workers/stores; only final compiled RawStore scan differs; identical declaration and verified recovery overlay; each reducer creates its default store per call",
+  comparisonScope:"Same Linux runner; isolated persistent workers/stores; only final compiled RawStore reader differs; identical declaration and verified recovery overlay; each reducer creates its default store per call",
   historicalPackageProofStage:"base stage before explicit final overlays",finalHistoricalRecoveryOverlayUnchanged:false,
   storePairing:"Same ordered source contents, record counts and serialized occupancy; record IDs and timestamps are independently generated",
   historicalBaseline:{candidate:"48b45e7be59794eec0b4a650a4ff69732e36543a",controlCommit:"2a0d1b6648cd1f349827177f2febccacbfe6e104",reportSha256:"59c1f13ed291e8b923c8b3b5ed88a9f2ef95ad25202748bbec11eb535afedfac",rawSha256:oldRawSha,historicalTimingsUsedAsControl:false},
@@ -288,7 +288,7 @@ try{
   modelCalls:0,producerRequests:0,nativeProcessTimingQualified:false,fullPostCaptureTimingQualified:false,modelUtilityQualified:false,productionQualified:false,
   previousQualificationTransferred:false,noObservationsRemoved:true};
  dump(join(out,"report.json"),report);
- console.log("ROLLING_COMPARISON "+JSON.stringify({candidate,correctness:report.correctnessDisposition,latencyTargetMet:report.latencyTargetMet,tokenFloorPassed:report.tokenFloorPassed,actualReducerCalls:1216,uniqueObservations:38}));
+ console.log("SIZED_READ_COMPARISON "+JSON.stringify({candidate,correctness:report.correctnessDisposition,latencyTargetMet:report.latencyTargetMet,tokenFloorPassed:report.tokenFloorPassed,actualReducerCalls:1216,uniqueObservations:38}));
 }catch(error){
  dump(join(out,"study-error.json"),{candidate,error:String(error?.stack??error),completedPairs:schedules.length,workerReceipts:allWorkers.map(childReceipt),productionQualified:false});
  console.error(String(error?.stack??error));process.exitCode=1;

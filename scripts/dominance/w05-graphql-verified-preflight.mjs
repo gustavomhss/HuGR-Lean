@@ -43,27 +43,31 @@ function section(source,start,end){
  const from=source.indexOf(start),to=source.indexOf(end);assert.ok(to>from);
  return {before:source.slice(0,from),body:source.slice(from,to),after:source.slice(to)};
 }
+const helperStart="/** Read the already-sized immutable record through EOF without another descriptor stat. */\n";
+const helperEnd="function checkFile(stat: Stats, links = 1): void {";
+assert.equal(originalRaw.includes(helperStart),false);
+const helper=section(currentRaw,helperStart,helperEnd);
+assert.match(helper.body,/^\/\*\*[^\n]+\*\/\nasync function readSized\(handle: FileHandle, size: number\): Promise<Buffer> \{/u);
+const sizedCall="await readSized(handle, stat.size)",oldCall="await handle.readFile()";
+assert.equal(currentRaw.split(sizedCall).length,2);
+const readerStart="  private async read(root:",readerEnd="  private async scan(root:";
+assert.equal(section(currentRaw,readerStart,readerEnd).body.split(sizedCall).length,2);
+assert.equal(section(originalRaw,readerStart,readerEnd).body.split(oldCall).length,2);
+assert.equal(helper.before+helper.after.replace(sizedCall,oldCall),originalRaw,
+ "change outside sized-read helper and its single call site");
 const scanStart="  private async scan(root:",scanEnd="  private async clean(root:";
-const originalScan=section(originalRaw,scanStart,scanEnd),currentScan=section(currentRaw,scanStart,scanEnd);
-assert.equal(currentScan.before,originalScan.before,"change before scan");assert.equal(currentScan.after,originalScan.after,"change after scan");
-assert.equal(currentScan.body.slice(0,currentScan.body.indexOf("    const validate =")),
- originalScan.body.slice(0,originalScan.body.indexOf("    const entries:")),"directory enumeration changed");
-assert.equal(currentScan.body.slice(currentScan.body.indexOf("    this.validated = seen;")),
- originalScan.body.slice(originalScan.body.indexOf("    this.validated = seen;")),"cache publication or final ordering changed");
-const validator=source=>{
- const start="const known = this.validated.get(id);",end="return undefined;";
- const body=section(source,start,end).body+end;return body.split("\n").map(line=>line.trimStart()).join("\n");
-};
-assert.equal(validator(currentScan.body),validator(originalScan.body),"per-record validation changed");
+assert.equal(section(currentRaw,scanStart,scanEnd).body,section(originalRaw,scanStart,scanEnd).body,
+ "scan, cache or concurrency changed");
 const oldDriver=historical("scripts/dominance/w05-graphql-verified-comparison.mjs"),currentDriver=read("w05-graphql-verified-comparison.mjs");
 assert.equal(sha(oldDriver),"b8ace0bb62e893bcc4d7e1ab1249a20fb0224d7cfd9008c894559fb60f6c245f");
 for(const [start,end] of [["function quantiles(values){","\nmkdirSync(out,"],[" let active=null;"," for(const source of studySources)"]]){
  assert.equal(section(currentDriver,start,end).body,section(oldDriver,start,end).body,"paired schedule or worker/timer controller changed");
 }
-const scanProof={baseline,originalSourceSha256:sha(originalRaw),candidateSourceSha256:sha(currentRaw),
- onlyScanChanged:true,perRecordValidatorUnchanged:true,concurrencyCapUnchanged:true};
+const sizedReadProof={baseline,originalSourceSha256:sha(originalRaw),candidateSourceSha256:sha(currentRaw),
+ helperSha256:sha(helper.body),onlySizedHelperAndCallChanged:true,scanAndCacheUnchanged:true,
+ decodingAndSchemaUnchanged:true,lockAndCleanupUnchanged:true,concurrencyCapUnchanged:true};
 const pairedControllerProof={originalDriverSha256:sha(oldDriver),candidateDriverSha256:sha(currentDriver),controllerAndScheduleUnchanged:true};
 const report={candidate:process.env.GITHUB_SHA,overlay:verifyVerifiedOverlaySource(),worker:verifyPairedWorkerSource(),
- nativeSources:sourcePins,historicalWorkflowStepsPreserved:true,scanProof,pairedControllerProof,modelCalls:0};
+ nativeSources:sourcePins,historicalWorkflowStepsPreserved:true,sizedReadProof,pairedControllerProof,modelCalls:0};
 mkdirSync(out,{recursive:true});writeFileSync(join(out,"preflight.json"),JSON.stringify(report,null,2)+"\n");
-console.log("ROLLING_PREFLIGHT "+JSON.stringify(report));
+console.log("SIZED_READ_PREFLIGHT "+JSON.stringify(report));
