@@ -121,8 +121,14 @@ console.log("REFERENCE_FINGERPRINTS "+JSON.stringify(manifest));
 const previous=read(join(audit,"report.json"));
 assert.equal(previous.candidate,"56390a0ce0006b10c8022e8ecb3f66239932d99d");assert.equal(previous.disposition,"SEMANTIC_ADMISSION_GAPS_CONFIRMED");
 assert.equal(previous.errors.length,0);assert.equal(previous.acceptedInvalid.length,32);assert.equal(previous.negative.length,38);
-const prior=read(join(proof,"report.json"));
-assert.equal(prior.candidate,"b5c42148750b17d6fff9f5e8bd099e5be3d375f7");assert.equal(prior.disposition,"DEPENDENCY_FREE_FACT_ROUNDTRIP_PASS_OFFLINE_ONLY");
+// This immutable report predates a candidate field. Bind its exact bytes,
+// whose ZIP digest and workflow head were checked against artifact metadata.
+const inverseEvidence={run:48664969921,artifact:16463308801,candidate:"b5c42148750b17d6fff9f5e8bd099e5be3d375f7",
+ archiveSha256:"d8f7cfe313a5f172bc6377c5867193d24b5d7df1570e3e5992accafed78135ca",
+ reportSha256:"b34f2316883ca335c0db684a16fae958ecccb09370ff9eb7942dbee990efb115"};
+const priorText=exact(join(proof,"report.json"));assert.equal(sha(priorText),inverseEvidence.reportSha256);
+const prior=JSON.parse(priorText);assert.equal(prior.querySha,sha(query));assert.equal(prior.referenceDepth,9);assert.equal(prior.queryIdentityBound,true);
+assert.equal(prior.disposition,"DEPENDENCY_FREE_FACT_ROUNDTRIP_PASS_OFFLINE_ONLY");
 assert.equal(prior.errors.length,0);assert.equal(prior.results.length,30);assert.equal(prior.controls.length,27);assert.ok(prior.controls.every(x=>x.passed));
 const token=s=>enc.encode(s,[],[]).length;
 function evaluate(source,withOracle=true){
@@ -237,7 +243,26 @@ try{
  changed("valid one-of default accepted",s=>arg(s,"AuditRoot","match","selector").defaultValue='{id: "abc"}',true);
  changed("reserved introspection type reference refused",s=>field(s,"Note","text").type={kind:"OBJECT",name:"__Schema",ofType:null},false,"RESERVED_TYPE_REFERENCE");
  changed("unreferenced specified scalar refused",s=>{if(s.types.some(t=>t.name==="Float")){for(const t of s.types){for(const f of t.inputFields??[]){if(t.name==="Settings"&&f.name==="weights"){f.type={kind:"SCALAR",name:"String",ofType:null};f.defaultValue=null;}}}const a=arg(s,"AuditRoot","match","settings");a.defaultValue="{level: LOW, limit: 7}";}},false,"UNREFERENCED_STANDARD_SCALAR");
- assert.equal(controls.length,84);
+ // Independently reviewed regression: JSON spellings of these controls
+ // passed the old proof but are not GraphQL canonical defaults.
+ function setTextDefault(s,scalar,token){
+  if(scalar==="String")s.directives.find(d=>d.name==="tag").args[0].defaultValue=token;
+  else arg(s,"AuditRoot","match","selector").defaultValue="{id: "+token+"}";
+ }
+ for(const scalar of ["String","ID"]){
+  for(const cp of [0x0b,0x0e,0x1a,0x7f,0x80,0x9f]){
+   const x=JSON.parse(baseline);setTextDefault(x.data.__schema,scalar,JSON.stringify(String.fromCodePoint(cp)));
+   const source=JSON.stringify(x)+"\n",r=evaluate(source);
+   check("reviewed "+scalar+" control U+"+cp.toString(16).toUpperCase(),()=>{
+    assert.ok(verifiedProjection(source,query),"regression must reach the semantic guard");
+    assert.equal(r.oracle.accepted,false,"independent oracle must detect the noncanonical source");
+    assert.equal(r.accepted,false);assert.equal(r.refusal,"DEFAULT_STRING_SUBSET");
+   });
+  }
+  for(const [label,value] of [["newline","\n"],["tab","\t"],["NUL","\u0000"],["NBSP","\u00a0"]])
+   changed("reviewed "+scalar+" canonical "+label,s=>setTextDefault(s,scalar,JSON.stringify(value)),true);
+ }
+ assert.equal(controls.length,104);
  // Repeated guarded proof timings on every V3 eligible case; refused
  // cases remain included, not silently dropped from a latency denominator.
  const v3Inputs=sources.filter(r=>r.corpus==="v3");assert.equal(v3Inputs.length,8);
@@ -255,14 +280,18 @@ try{
   const cohort={corpus,layout,scope,count:rows.length,reduced:rows.filter(r=>r.accepted).length,before,after,previous,reductionPct:100*(1-after/before),previousReductionPct:100*(1-previous/before)};
   cohorts.push(cohort);console.log("COHORT "+JSON.stringify(cohort));
  }
- const missed=cohorts.filter(c=>c.corpus!=="all"&&c.layout!=="all"&&c.scope==="eligible"&&c.reductionPct<40);
- const disposition=errors.length||missed.length?"HOLD_GUARD_INCOMPLETE_OR_FLOOR_MISS":"BOUNDED_GUARD_FEASIBLE_OFFLINE_ONLY";
+ const gated=cohorts.filter(c=>c.corpus!=="all"&&c.layout!=="all"&&c.scope==="eligible");
+ assert.equal(gated.length,6);
+ const historicalMissed=gated.filter(c=>c.reductionPct<40),missed=gated.filter(c=>c.reductionPct<70);
+ const semanticDisposition=errors.length?"HOLD_SEMANTIC_GUARD":"BOUNDED_SEMANTIC_SUITE_PASS";
+ const disposition=errors.length?"HOLD_SEMANTIC_GUARD":missed.length?"HOLD_CURRENT_70_PERCENT_FLOOR":"BOUNDED_GUARD_FEASIBLE_OFFLINE_ONLY";
  const report={candidate:process.env.GITHUB_SHA,sourceCandidate:"56390a0ce0006b10c8022e8ecb3f66239932d99d",disposition,
-  referenceManifest:manifest,referenceManifestPinned:false,archive,witnesses,controls,errors,cohorts,missed,timing,metrics,
+  referenceManifest:manifest,referenceManifestPinned:false,inverseEvidence,semanticDisposition,
+  requiredReductionPct:70,historicalReductionPct:40,historicalMissed,archive,witnesses,controls,errors,cohorts,missed,timing,metrics,
   modelCalls:0,productionModified:false,fullSchemaValidator:false,nativePromotion:false};
  dump(join(out,"report.json"),report);
  console.log("TIMING "+JSON.stringify(timing));
  for(const e of errors)console.log("ERROR_DETAIL "+JSON.stringify(e).slice(0,2000));
- console.log("DISPOSITION "+JSON.stringify({disposition,archive:archive.length,eligible:sources.length,reduced:sources.filter(x=>x.admitted).length,controls:controls.length,passed:controls.filter(x=>x.passed).length,errors:errors.length,missed,modelCalls:0}));
+ console.log("DISPOSITION "+JSON.stringify({disposition,semanticDisposition,requiredReductionPct:70,historicalMissed:historicalMissed.length,archive:archive.length,eligible:sources.length,reduced:sources.filter(x=>x.admitted).length,controls:controls.length,passed:controls.filter(x=>x.passed).length,errors:errors.length,missed,modelCalls:0}));
  if(errors.length||missed.length)process.exitCode=1;
 }finally{enc.free();}

@@ -17,7 +17,11 @@ export function validateCanonicalDefault(text,type,types){
  function string(){
   const token=match(/^"(?:[^"\\\u0000-\u001f]|\\(?:["\\bfnrt]|u[0-9a-fA-F]{4}))*"/u);
   const value=JSON.parse(token);
-  need(value.isWellFormed()&&JSON.stringify(value)===token);
+  need(value.isWellFormed());
+  // GraphQL's canonical printer differs from JSON for these controls.
+  // Keep them outside this subset rather than silently normalize facts.
+  need(!/[\u000b\u000e-\u001f\u007f-\u009f]/u.test(value),"DEFAULT_STRING_SUBSET");
+  need(JSON.stringify(value)===token);
   return {token,value};
  }
  function number(){
