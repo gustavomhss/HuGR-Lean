@@ -1,0 +1,141 @@
+name: V39 Meta Muse Ember 1.1 free — one-shot matched comparison
+on:
+  push:
+    branches: [ci/structural-v39-meta-live-20261210]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v39-meta-live-20261210
+  cancel-in-progress: false
+jobs:
+  matched:
+    if: github.event.created == true && github.event.deleted == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify isolated live-only delta
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "53424cbb8cc973d18a64c06f197e8d4360b41133"
+          git diff --check HEAD^ HEAD
+          test "$(git diff-tree --no-commit-id --name-only -r HEAD | sort)" = "$(printf '%s\n' '.github/workflows/structural-v39-meta-live.yml' 'scripts/structural-model-name-bound-meta.py')"
+      - name: Verify and extract the exact approved-for-review V37 plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16336093326/zip" > "$RUNNER_TEMP/plan.zip"
+          printf '%s  %s\n' e1cdd2e938156dd4c6f710e524b0ec22001ca298c428c808cd1ea587bfc5cfee "$RUNNER_TEMP/plan.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import pathlib,sys,zipfile,stat,re,hashlib
+          root=pathlib.Path(sys.argv[1]);out=root/"plan";out.mkdir()
+          with zipfile.ZipFile(root/"plan.zip") as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              files=[n for n in z.namelist() if n.startswith("utility-plan/")]
+              assert len(files)==30
+              for name in files:
+                  relative=name[len("utility-plan/"):]
+                  assert re.fullmatch(r'(?:plan\.(?:json|sha256)|cases/(?:a\d{2}|new-\d+|holdout-\d+)/(?:native|compact)\.stdout|requests/[a-z0-9-]+\.json)',relative)
+                  info=z.getinfo(name)
+                  assert not info.is_dir() and not stat.S_ISLNK(info.external_attr>>16) and info.file_size<=262144
+                  dest=out/relative;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(z.read(info))
+          assert hashlib.sha256((out/"plan.json").read_bytes()).hexdigest()=="24be6bc305dce23ae2c6831c185bcf70514a1b8a96b42e837c1e8d443bb96317"
+          PY
+      - name: Verify and install retained frozen package offline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16364577710/zip" > "$RUNNER_TEMP/reviewed.zip"
+          printf '%s  %s\n' 42d19a5da90e6fbc1e6fd7a86d468915772883221ddd0e9c8d1a70a7d1d3cb74 "$RUNNER_TEMP/reviewed.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import sys,pathlib,zipfile,hashlib
+          p=pathlib.Path(sys.argv[1])
+          with zipfile.ZipFile(p/"reviewed.zip") as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              b=z.read("pack/hugr-lean-0.8.0.tgz")
+              assert hashlib.sha256(b).hexdigest()=="172e5160c98c3bd764bf67aba4fc35394ac7362bbf20be4f9d3eb5a94c9c86b1"
+              (p/"candidate.tgz").write_bytes(b)
+          PY
+          mkdir "$RUNNER_TEMP/consumer"
+          npm install --prefix "$RUNNER_TEMP/consumer" --offline --ignore-scripts --no-fund --no-audit --package-lock=false "$RUNNER_TEMP/candidate.tgz"
+      - name: Verify exact offline V39 evidence and extract pinned plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16470968527/zip" > "$RUNNER_TEMP/v39-offline.zip"
+          printf '%s  %s\n' 6d3e12acb44d1ea79717833f95caafc7ef65c7eb648cfae610259d161a7828c1 "$RUNNER_TEMP/v39-offline.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import pathlib,sys,zipfile,stat,re,hashlib,json
+          p=pathlib.Path(sys.argv[1]);q=p/"qualified";q.mkdir()
+          with zipfile.ZipFile(p/"v39-offline.zip") as z:
+              assert len(z.namelist())==len(set(z.namelist())) and z.testzip() is None
+              names=[n for n in z.namelist() if n in ("result.json","provenance.json") or n.startswith("plan/")]
+              assert len(names)==32
+              for name in names:
+                  assert re.fullmatch(r'(?:result\.json|provenance\.json|plan/(?:plan\.(?:json|sha256)|cases/(?:a\d{2}|new-\d+|holdout-\d+)/(?:native|compact)\.stdout|requests/[a-z0-9-]+\.json))',name)
+                  info=z.getinfo(name)
+                  assert not info.is_dir() and not stat.S_ISLNK(info.external_attr>>16) and info.file_size<=262144
+                  dest=q/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(z.read(info))
+          assert hashlib.sha256((q/"plan/plan.json").read_bytes()).hexdigest()=="062eb2906ce387befc42f80f51f91483ad8d012c2ccff967f02e78075c4b46be"
+          PY
+      - name: Bind admission and run same executor offline before credential access
+        run: |
+          set -euo pipefail
+          unset LEAN_OPENROUTER_NATIVE_TEST_KEY OPENROUTER_API_KEY
+          runner=scripts/structural-model-name-bound-meta.py
+          dist="$RUNNER_TEMP/consumer/node_modules/hugr-lean/dist"
+          python3 "$runner" prepare "$RUNNER_TEMP/plan" "$RUNNER_TEMP/qualified" "$dist" "$RUNNER_TEMP/admission" --package "$RUNNER_TEMP/candidate.tgz"
+          python3 "$runner" fixture "$RUNNER_TEMP/plan" "$RUNNER_TEMP/qualified" "$dist" "$RUNNER_TEMP/fixture" --package "$RUNNER_TEMP/candidate.tgz"
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import sys,pathlib,json,hashlib
+          p=pathlib.Path(sys.argv[1]);q=p/"fixture";r=json.loads((q/"result.json").read_bytes());a=json.loads((p/"admission/admission-controls.json").read_bytes())
+          assert r["complete"] and r["correctSlots"]==16 and r["attempts"]==22 and r["externalRequests"]==0
+          assert r["planSHA256"]=="c532607189391f450f4f593f105d48063cba2362ad2feac9c3c72116f27b3190"
+          assert hashlib.sha256((p/"admission/meta-plan/plan.json").read_bytes()).hexdigest()==r["planSHA256"]
+          assert r["verifiedRounds"]==22 and r["unverifiedRounds"]==0 and len(r["controls"])==37 and all(r["controls"].values())
+          assert len(a["controls"])==7 and all(a["controls"].values()) and a["externalRequests"]==0
+          l=json.loads((q/"ledger.json").read_bytes());assert len(l["rows"])==16 and l["attempts"]==22
+          for row in l["rows"]:
+              assert row["correct"] and row["status"]=="COMPLETE"
+              for rd in row["rounds"]:
+                  stem=row["id"]+"-round"+str(rd["round"])
+                  for suffix in ("request","response"):
+                      assert hashlib.sha256((q/(stem+"."+suffix+".json")).read_bytes()).hexdigest()==rd[suffix+"SHA256"]
+          print("Actual Meta live-executor fixture and 37 route/protocol plus 7 admission controls PASS; no external inference.")
+          PY
+      - name: Public endpoint preflight before credential access
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import sys,pathlib,importlib.util
+          p=pathlib.Path(sys.argv[1]);spec=importlib.util.spec_from_file_location("r","scripts/structural-model-name-bound-meta.py")
+          r=importlib.util.module_from_spec(spec);spec.loader.exec_module(r)
+          (p/"admission/preflight.json").write_bytes(r.encode(r.preflight()))
+          PY
+      - name: Execute exact new plan once using authorized zero-price key
+        env:
+          LEAN_OPENROUTER_NATIVE_TEST_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: |
+          set -euo pipefail
+          python3 scripts/structural-model-name-bound-meta.py live "$RUNNER_TEMP/plan" "$RUNNER_TEMP/qualified" "$RUNNER_TEMP/consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/live" --package "$RUNNER_TEMP/candidate.tgz" --admission "$RUNNER_TEMP/admission/admission.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: v39-meta-live-evidence
+          path: |
+            ${{ runner.temp }}/admission/
+            ${{ runner.temp }}/fixture/result.json
+            ${{ runner.temp }}/fixture/ledger.json
+            ${{ runner.temp }}/live/
+          if-no-files-found: warn
+          retention-days: 90
