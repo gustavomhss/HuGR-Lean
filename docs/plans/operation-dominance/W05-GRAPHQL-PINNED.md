@@ -1,5 +1,7 @@
 # W05 GraphQL — immutable standard policy and holdout feasibility
 
+Completed: [immutable-policy result](W05-GRAPHQL-PINNED-RESULT.md). All 42 policy controls pass; output is unchanged and both real holdout cohorts remain HOLD.
+
 ## Goal and boundary
 
 Close the research candidate's caller-supplied standard-manifest gap without changing its presentation or semantic subset. Measure whether changing the standard block alone can close the remaining holdout floor. This is a distinct qualification step after [compact-v1](W05-GRAPHQL-COMPACT-RESULT.md), not a new compression result or production promotion.
