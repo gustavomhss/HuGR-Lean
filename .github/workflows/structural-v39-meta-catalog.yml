@@ -1,0 +1,45 @@
+name: V39 Meta public catalog compatibility diagnostic (no inference)
+on:
+  push:
+    branches: [audit/structural-v39-meta-catalog-20261210]
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Inspect exact free model endpoint without credentials
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import json, urllib.request, pathlib, sys, hashlib
+          model="meta/muse-ember-1.1:free"
+          url="https://openrouter.ai/api/v1/models/"+model+"/endpoints"
+          with urllib.request.urlopen(urllib.request.Request(url,headers={"Accept":"application/json"}),timeout=20) as response:
+              raw=response.read(524289)
+              assert len(raw)<=524288
+              status=response.status
+          data=json.loads(raw)["data"]
+          required=["reasoning","temperature","max_tokens","tools","tool_choice"]
+          rows=[]
+          for ep in data["endpoints"]:
+              supported=ep.get("supported_parameters") or []
+              row={k:ep.get(k) for k in ("tag","provider_name","model_id","supported_parameters","supports_tool_choice","pricing")}
+              row["missingParameters"]=[p for p in required if p not in supported]
+              row["matchesModelId"]=ep.get("model_id")==model
+              choices=ep.get("supports_tool_choice")
+              row["supportsAutoAndNone"]=isinstance(choices,dict) and choices.get("auto") is True and choices.get("none") is True
+              rows.append(row)
+          out={"httpStatus":status,"catalogModelId":data["id"],"catalogSHA256":hashlib.sha256(raw).hexdigest(),"requiredParameters":required,"endpoints":rows,"externalInferenceRequests":0,"credentialAccess":False}
+          path=pathlib.Path(sys.argv[1])/"meta-catalog.json"
+          path.write_text(json.dumps(out,indent=2))
+          print(json.dumps(out,sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: meta-public-catalog-compatibility
+          path: ${{ runner.temp }}/meta-catalog.json
+          if-no-files-found: warn
+          retention-days: 30
