@@ -1,5 +1,7 @@
 # W05 GraphQL — verified publication candidate
 
+Execution completed at `48b45e7be59794eec0b4a650a4ff69732e36543a`; see the [verified-publication result](W05-GRAPHQL-VERIFIED-RESULT.md). Regression, paired correctness and fresh native controls pass. Empty-store p95 improves against the same-run control, but growing-store p95 and both holdout floors still fail. The prospective requirements below remain unchanged.
+
 ## Problem and frozen control
 
 The [bounded-scan comparison](W05-GRAPHQL-SCAN-RESULT.md) reduced growing-store p95 but still missed the strict 10 ms gate. The installed reducer performs one historical-record scan in `put`, then reacquires the root/owner/lock lifecycle in `get` to verify its new record. There is no second historical-record scan to remove.
