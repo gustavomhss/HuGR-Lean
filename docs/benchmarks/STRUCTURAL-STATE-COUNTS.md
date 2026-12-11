@@ -69,10 +69,11 @@ formats, both native EOL conventions and exact storage identity.
 
 ## Qualification protocol
 
-The Linux workflow runs general regression, focused contracts, installed native
-routes and actual recovery, cancellation, and same-invocation Docker output.
-It requires at least one real observation to exercise the summary. Controlled
-tokenizer absence/corruption checks finish before replay uses the same consumer.
+The initial Linux qualification at `87a26ca` ran general regression, focused
+contracts, installed native routes and actual recovery, cancellation, and
+same-invocation Docker output. It required at least one real observation to
+exercise the summary. Controlled tokenizer absence/corruption checks finished
+before replay used the same consumer.
 
 The model comparison keeps the frozen eight V39 questions, original native
 bytes, alternating paired order, corrected literal-first prompt and
@@ -205,3 +206,39 @@ makes useful aggregates directly readable where admitted. The matched campaign
 still **fails aggregate total-token economy**. Retain the draft for technical
 review and further economic work; do not promote it as a demonstrated overall
 provider saving or remove the costly cases from the aggregate.
+
+## Follow-up: recover only missing fields
+
+The literal-first comparator required a lookup whenever row fields were
+"omitted or encoded" and restricted direct answers to explicitly printed
+values. This also required retrieval for the two strict complete formats.
+The next comparison changes only those two instructions:
+
+```text
+Answer directly from the observation.
+If required row fields are missing, request only the needed names ...
+```
+
+The JSON answer convention, exact-name lookup protocol, one-lookup limit,
+questions, slot order, model, provider route and model defaults stay the same.
+Both arms run again with the new wrapper. A complete encoded representation
+can be interpreted directly; partial representations still need recovery for
+fields they omit. Direct interpretation may itself cost more reasoning, so the
+result must be measured rather than inferred from fewer calls.
+
+The benchmark workflow on the current branch restores the exact package,
+prepared views, stores and recovered bytes from artifact 16543697607. It does
+not regenerate views or locators. The preparation manifest retains the original
+qualification identity; the runner records the new comparator commit/run
+separately. The restored stores are historical evidence, and the model lookup
+reads the verified recovered snapshot files. This replay does not requalify
+current CLI recovery availability or a new production package.
+
+No production source changes in this follow-up. The completed technical
+qualification above remains bound to its original code and tarball. The current
+workflow/job/artifact identify a benchmark replay; the full qualification
+workflow remains preserved at the original implementation commit. New product
+changes still require their own technical qualification.
+
+The new comparison is pending at this source checkpoint. All earlier results,
+including the 14.23% aggregate regression, remain recorded above.

@@ -1,4 +1,4 @@
-"""Installed optional state-count views with unchanged literal-first model prompts."""
+"""Qualified state-count observations with lookup only for missing row fields."""
 import hashlib
 import json
 import os
@@ -74,12 +74,15 @@ pairs = {p["id"]: p for p in plan["pairs"]}
 assert len(pairs) == 8 and len(plan["slots"]) == 16
 provenance = {k: v for k, v in prep.items() if k != "records"}
 provenance["preparedManifestSHA256"] = digest(prep_bytes)
+execution = {"commit": os.environ.get("GITHUB_SHA"), "run": os.environ.get("GITHUB_RUN_ID"),
+             "runAttempt": os.environ.get("GITHUB_RUN_ATTEMPT")}
 out.mkdir(mode=0o700)
 (out / "prepared-views.json").write_bytes(prep_bytes)
 (out / "source.json").write_text(json.dumps({
     "archiveSHA256": digest(archive.read_bytes()), "planSHA256": digest(raw_plan),
-    "preparation": provenance, "initialSlots": 16, "maxCalls": 32, "maxLookupsPerSlot": 1,
-    "protocolVariant": "literal-first-with-selective-lookup",
+    "preparation": provenance, "execution": execution,
+    "initialSlots": 16, "maxCalls": 32, "maxLookupsPerSlot": 1,
+    "protocolVariant": "missing-fields-only-with-selective-lookup",
     "observations": "unchanged frozen native; compact from installed optional state-count admission",
     "selection": "exact model-provided names only; no oracle or question parsing",
     "retrieval": "prepared installed-function recovery bytes; exact-name selection is research-only, not product CLI filtering",
@@ -200,8 +203,8 @@ for slot in plan["slots"]:
         text = cases[slot["key"]][slot["arm"]]
         prompt = p["question"] + (
             '\n\nReturn the final answer as JSON; for an absent name use "missing": null. '
-            'Answer directly from values printed explicitly in the observation. '
-            'If required row fields are omitted or encoded, request only the needed names '
+            'Answer directly from the observation. '
+            'If required row fields are missing, request only the needed names '
             'with {"read_rows":["exact-name"]}. Use {"read_rows":[]} only when the entire '
             'original is necessary. One lookup is available; after it, answer the question.'
             '\n\nObservation:\n') + text
@@ -277,7 +280,7 @@ result = {"model": MODEL, "attempts": attempts, "complete": complete, "failure":
           "compact": totals([r for r in ledger if r["arm"] == "compact"]) if complete else None,
           "semanticAcceptance": complete and all(r["correct"] is True for r in ledger),
           "scope": "installed-function replay; research-only exact-name lookup over recovered bytes, not product CLI name filtering",
-          "preparation": provenance,
+          "preparation": provenance, "execution": execution,
           "localSnapshots": [{"key": k, "kind": r["kind"], "nativeHash": r["nativeHash"],
                               "viewHash": r["viewHash"], "recoveredHash": r["recoveredHash"],
                               "nativeTokens": r["originalTokens"], "compactTokens": r["selectedTokens"],
