@@ -1,4 +1,4 @@
-"""Matched required-field prompt diagnostic with frozen roster observations."""
+"""Full ten-task comparison using retained explicit-state selections and unchanged protocol."""
 import hashlib
 import json
 import os
@@ -84,25 +84,37 @@ with zipfile.ZipFile(archive) as z:
 assert prep["summarySnapshots"] == sum(r["summaryIncluded"] for r in prep["records"].values())
 assert prep["localNativeTokens"] == sum(r["originalTokens"] for r in prep["records"].values())
 assert prep["localCompactTokens"] == sum(r["selectedTokens"] for r in prep["records"].values())
+previous_bytes = (prepared.parent / "research-display/views.json").read_bytes()
+assert digest(previous_bytes) == "0a65860a8cadf229f1639a426d9d010f7c564057b13e41137cc44fbb05403cb4"
+previous = json.loads(previous_bytes)
+assert previous["complete"] is True and previous["sourcePreparedManifestSHA256"] == digest(prep_bytes)
 display_bytes = (display / "views.json").read_bytes()
-assert digest(display_bytes) == "0a65860a8cadf229f1639a426d9d010f7c564057b13e41137cc44fbb05403cb4"
+assert digest(display_bytes) == "c7e08935f479012d88b534fb7af1c8648fa6a819401df266eea74a5f08f50d24"
 shown = json.loads(display_bytes)
-assert shown["complete"] is True and shown["exactRecoveries"] == 6
+assert shown["complete"] is True and shown["sourceInputFilesUnchanged"] is True
 assert shown["sourcePreparedManifestSHA256"] == digest(prep_bytes)
+assert shown["sourceDisplayManifestSHA256"] == digest(previous_bytes)
 assert shown["tokenizerSHA256"] == prep["tokenizerSHA256"]
 assert shown["installedModuleSHA256"] == prep["installedModuleSHA256"]
-assert set(shown["records"]) == expected
+assert shown["counters"]["candidates"] == shown["counters"]["installedReaderAccepted"] == 6
+assert shown["counters"]["reusedRecoveryByteComparisons"] == 6
+assert shown["counters"]["newRawPublications"] == shown["counters"]["recoveryFunctionsInvoked"] == shown["counters"]["inferenceCalls"] == 0
+assert set(shown["records"]) == set(previous["records"]) == expected
 for k, r in shown["records"].items():
     source = prep["records"][k]
+    prior = previous["records"][k]
+    assert prior["sourceViewHash"] == source["viewHash"] and prior["sourceKind"] == source["kind"]
     view = (display / "cases" / k / "compact.stdout").read_bytes()
     assert view == r["view"].encode() and digest(view) == r["viewHash"]
-    assert r["sourceViewHash"] == source["viewHash"]
-    assert r["nativeHash"] == source["nativeHash"] and r["sourceKind"] == source["kind"]
-    assert r["exactRecovery"] is True
+    assert r["sourceViewHash"] == prior["viewHash"] and r["sourceKind"] == prior["kind"]
+    assert r["nativeHash"] == prior["nativeHash"] == source["nativeHash"]
+    assert r["reusedRecoveryBytesVerified"] is True
     recovered = (display / "cases" / k / "recovered.stdout").read_bytes()
     assert digest(recovered) == r["recoveredHash"] == source["nativeHash"]
     assert recovered == cases[k]["native"].encode()
+    assert (display / "cases" / k / "native.stdout").read_bytes() == recovered
     assert r["originalTokens"] == source["originalTokens"]
+    assert r["currentTokens"] == prior["selectedTokens"]
     assert type(r["selectedTokens"]) is int and 0 < r["selectedTokens"] * 10 <= r["originalTokens"] * 3
     assert len(view) < len(cases[k]["native"].encode())
     assert r["changed"] is (r["viewHash"] != r["sourceViewHash"])
@@ -110,14 +122,12 @@ for k, r in shown["records"].items():
         assert r["kind"] == "roster" and re.fullmatch(r"[a-f0-9]{32}", r["rawId"])
         assert r["view"].endswith("[full output: hugr-lean recall " + r["rawId"] + "]\n")
     else:
-        assert r["view"] == source["view"] and r["kind"] == source["kind"]
-    assert r["rawPublications"] == (1 if source["kind"] == "strict" else 0)
-    if source["kind"] != "strict":
-        assert r["rawId"] == source["rawId"]
+        assert r["view"] == prior["view"] and r["kind"] == prior["kind"]
+    assert r["candidateRawId"] == prior["candidateRawId"] and r["rawId"] == prior["rawId"]
     cases[k]["compact"] = r["view"]
     cases[k]["recovered"] = recovered.decode()
 assert shown["localNativeTokens"] == prep["localNativeTokens"]
-assert shown["localCompactTokens"] == sum(r["selectedTokens"] for r in shown["records"].values())
+assert shown["localCompactTokens"] == sum(r["selectedTokens"] for r in shown["records"].values()) == 1837
 pairs = {p["id"]: p for p in plan["pairs"]}
 assert len(pairs) == 8 and len(plan["slots"]) == 16
 original_pair_ids = list(pairs)
@@ -171,17 +181,18 @@ out.mkdir(mode=0o700)
     "preparation": provenance, "execution": execution,
     "researchDisplay": {"manifestSHA256": digest(display_bytes), "scope": shown["scope"],
                         "sourcePreparedManifestSHA256": shown["sourcePreparedManifestSHA256"],
-                        "sourceArtifact": 16561896981,
-                        "sourceCommit": "5f6d565243f723500ba6bc068a7b19c84207df7f",
-                        "sourceRun": "48858009319", "generatedInThisExecution": False},
+                        "sourceDisplayManifestSHA256": digest(previous_bytes),
+                        "sourceArtifact": 16569953474,
+                        "sourceCommit": "6c217d820e713ed36058c323e8ab2d22eaf2d4b7",
+                        "sourceRun": "48878236526", "generatedInThisExecution": False},
     "initialSlots": len(slots), "originalInitialSlots": 16,
     "additionalPlanSHA256": digest(additional_plan_bytes),
     "maxCalls": 32, "maxLookupsPerSlot": 1,
     "protocolVariant": "direct-table-or-immediate-required-fields",
-    "observations": "unchanged frozen native; research preference for installed literal rosters with exact recovery",
-    "displayVariant": "literal-roster-presentation-policy",
+    "observations": "unchanged frozen native; retained explicit-state roster selections with the original strict and block fallbacks",
+    "displayVariant": "explicit-state-roster-selections",
     "selection": "exact model-provided names only; no oracle or question parsing",
-    "retrieval": "reused byte-exact recovery evidence from artifact 16561896981; exact-name selection is research-only, not product CLI filtering",
+    "retrieval": "reused byte-exact recovery evidence retained in artifact 16569953474; exact-name selection is research-only, not product CLI filtering",
     "settings": "provider defaults; same lookup option for both arms",
     "comparison": "new campaign; previous runs retained separately"}, indent=2) + "\n")
 key = os.environ["LEAN_OPENROUTER_NATIVE_TEST_KEY"]
