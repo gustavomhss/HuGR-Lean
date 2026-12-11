@@ -1,0 +1,99 @@
+name: V39 name-bound recovery — frozen plan and offline installed qualification
+on:
+  push:
+    branches: [research/structural-v39-name-bound-20261210]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify isolated research delta
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "135093ade072602c264e7ca158bd61971240653d"
+          git diff --check HEAD^ HEAD
+          test "$(git diff-tree --no-commit-id --name-only -r HEAD | sort)" = "$(printf '%s\n' '.github/workflows/structural-v39-name-bound-offline.yml' 'docs/showcase/STRUCTURAL-V39-NAME-BOUND.md' 'scripts/structural-model-name-bound.py')"
+      - name: Verify and extract the exact approved-for-review V37 plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16336093326/zip" > "$RUNNER_TEMP/plan.zip"
+          printf '%s  %s\n' e1cdd2e938156dd4c6f710e524b0ec22001ca298c428c808cd1ea587bfc5cfee "$RUNNER_TEMP/plan.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import pathlib,sys,zipfile,stat,re,hashlib
+          root=pathlib.Path(sys.argv[1]);out=root/"plan";out.mkdir()
+          with zipfile.ZipFile(root/"plan.zip") as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              files=[n for n in z.namelist() if n.startswith("utility-plan/")]
+              assert len(files)==30
+              for name in files:
+                  relative=name[len("utility-plan/"):]
+                  assert re.fullmatch(r'(?:plan\.(?:json|sha256)|cases/(?:a\d{2}|new-\d+|holdout-\d+)/(?:native|compact)\.stdout|requests/[a-z0-9-]+\.json)',relative)
+                  info=z.getinfo(name)
+                  assert not info.is_dir() and not stat.S_ISLNK(info.external_attr>>16) and info.file_size<=262144
+                  dest=out/relative;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(z.read(info))
+          assert hashlib.sha256((out/"plan.json").read_bytes()).hexdigest()=="24be6bc305dce23ae2c6831c185bcf70514a1b8a96b42e837c1e8d443bb96317"
+          PY
+      - name: Verify and install retained frozen package offline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16364577710/zip" > "$RUNNER_TEMP/reviewed.zip"
+          printf '%s  %s\n' 42d19a5da90e6fbc1e6fd7a86d468915772883221ddd0e9c8d1a70a7d1d3cb74 "$RUNNER_TEMP/reviewed.zip" | sha256sum -c -
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import sys,pathlib,zipfile,hashlib
+          p=pathlib.Path(sys.argv[1])
+          with zipfile.ZipFile(p/"reviewed.zip") as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              b=z.read("pack/hugr-lean-0.8.0.tgz")
+              assert hashlib.sha256(b).hexdigest()=="172e5160c98c3bd764bf67aba4fc35394ac7362bbf20be4f9d3eb5a94c9c86b1"
+              (p/"candidate.tgz").write_bytes(b)
+          PY
+          mkdir "$RUNNER_TEMP/consumer"
+          npm install --prefix "$RUNNER_TEMP/consumer" --offline --ignore-scripts --no-fund --no-audit --package-lock=false "$RUNNER_TEMP/candidate.tgz"
+      - name: Qualify new plan, installed recovery and synthetic protocol offline
+        run: |
+          set -euo pipefail
+          unset LEAN_OPENROUTER_NATIVE_TEST_KEY OPENROUTER_API_KEY
+          runner=scripts/structural-model-name-bound.py
+          dist="$RUNNER_TEMP/consumer/node_modules/hugr-lean/dist"
+          if python3 "$runner" live "$RUNNER_TEMP/plan" "$dist" "$RUNNER_TEMP/forbidden-live" --package "$RUNNER_TEMP/candidate.tgz"; then exit 1; fi
+          test ! -e "$RUNNER_TEMP/forbidden-live"
+          python3 "$runner" fixture "$RUNNER_TEMP/plan" "$dist" "$RUNNER_TEMP/v39" --package "$RUNNER_TEMP/candidate.tgz"
+          python3 - "$RUNNER_TEMP/v39" <<'PY'
+          import hashlib,json,pathlib,sys
+          p=pathlib.Path(sys.argv[1]);r=json.loads((p/"result.json").read_bytes())
+          assert r["planSHA256"]=="062eb2906ce387befc42f80f51f91483ad8d012c2ccff967f02e78075c4b46be"
+          assert hashlib.sha256((p/"plan/plan.json").read_bytes()).hexdigest()==r["planSHA256"]
+          assert r["correctFixtureSlots"]==16 and r["fixtureRounds"]==22 and r["fixtureRecoveryRounds"]==6
+          assert r["exactRows"]==18 and r["exactAbsences"]==6 and r["exactFullRecoveries"]==6
+          assert r["controlCount"]==29 and all(r["controls"].values())
+          assert r["externalRequests"]==0 and r["providerTotals"] is None and r["semanticAcceptance"] is None
+          rows=json.loads((p/"ledger.json").read_bytes());assert len(rows)==16
+          for row in rows:
+              assert row["correct"]
+              for rd in row["rounds"]:
+                  stem=row["id"]+"-round"+str(rd["round"])
+                  for suffix in ("request","response"):
+                      assert hashlib.sha256((p/"fixture"/(stem+"."+suffix+".json")).read_bytes()).hexdigest()==rd[suffix+"SHA256"]
+          print("22 synthetic rounds, 6 installed recovery continuations, all exact controls; no external inference")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: v39-name-bound-offline-evidence
+          path: ${{ runner.temp }}/v39/
+          if-no-files-found: warn
+          retention-days: 90
