@@ -4,16 +4,17 @@ Implementation candidate based on frozen native-hybrid commit
 `61c9aff1a2d5b361f7930fe179283941f92dde14` (#246). This separate
 qualification branch preserves the frozen heads of #237 and #246.
 
-**Latest Linux qualification PASS; aggregate total-token economy FAIL
-(+74.85%).** The counted-header/contiguous-block candidate answered 8/8
-correctly in each arm but used 60,229 compact versus 34,447 native tokens.
-Installed recovery and the per-view 70% floor passed. Counts visible in all
-six model snapshots did not establish lower inference usage.
+**Product qualification PASS; the latest clean-baseline model comparison
+still FAILS aggregate economy (+5.52%).** Both arms answered 8/8 correctly.
+Native answered directly in all eight cases; compact used six row lookups.
+Total usage was 32,346 native versus 34,131 compact tokens. The installed
+recovery proof and the per-view 70% output floor remain qualified.
 
-The immediate-lookup follow-up preserved 8/8 correct answers in both arms and
-reported 33.32% fewer compact tokens, but the native arm made a redundant
-lookup. This is not accepted as a clean-baseline saving. A single shared
-complete-table clarification is being checked with the same qualified inputs.
+The initial counted-header campaign used 60,229 compact versus 34,447 native
+tokens (+74.85%). The immediate-lookup follow-up reported a nominal 33.32%
+saving but included a redundant native lookup; it was not accepted as a clean
+baseline. The complete-table clarification was then measured in both arms
+with the same qualified inputs. All campaigns and every pair remain below.
 
 The two preceding diagnostics below apply to the optional-prefix package.
 Its technical qualification also passed, while aggregate inference economy
@@ -333,7 +334,87 @@ Only this shared sentence, the reporting label and workflow/artifact labels
 change. The same 28 frozen input/package files are reused. Both arms are run
 again with the new prompt; existing native responses will not be reused as a
 substitute. All actual calls, failures, lookup decisions and usage remain in
-the evidence. The clarified run is pending.
+the evidence. The clarified run completed; its audited outcome follows.
+
+### Direct-table clarification: completed result
+
+- Comparator: [`29d8c73a78dada36b1d9edda6d711eb887ed94a1`](https://github.com/gustavomhss/HuGR-Lean/commit/29d8c73a78dada36b1d9edda6d711eb887ed94a1).
+- [Run 48843751244](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48843751244), attempt 1, completed successfully.
+- [Artifact 16553629780](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48843751244/artifacts/16553629780): 82 files, ZIP SHA-256 `4dc5dcc41c810e1524f68d57635548995736947999f656294d7aeff1a2e29ec3`.
+
+Independent auditing confirmed all 28 package/prepared files are byte-identical
+to qualification artifact 16550873829 and to the immediate-lookup replay.
+Qualification remains `8b477d7` / run 48834849118; this comparator's execution
+identity is separate. Each of the 16 initial requests adds only the shared
+complete-table sentence to the preceding wrapper. Questions, observations,
+model, provider defaults, grading and selection remain unchanged.
+
+**The native baseline answers directly in all eight cases.** Both arms answer
+8/8 correctly, including exact seven-string rows and scalar `missing: null`.
+The six compact detail questions request three names each; all 18 recovered
+rows match the original bytes and native order. The two visible-only questions
+answer directly. There are no full-original lookups. All 22 response IDs are
+unique and new, all calls terminate normally, and reported cost is zero.
+
+| Measurement | Native | Compact |
+| --- | ---: | ---: |
+| Correct answers | 8/8 | 8/8 |
+| Calls | 8 | 14 |
+| Row lookups | 0 | 6 |
+| Prompt tokens | 12,132 | 9,901 |
+| Completion tokens | 20,214 | 24,230 |
+| Reasoning included in completion | 18,103 | 21,661 |
+| **Total tokens** | 32,346 | 34,131 |
+
+Compact saves **2,231 prompt tokens (18.39%)**, but adds **4,016 completion
+tokens**, for **1,785 more total tokens (+5.52%)**. The 3,558 additional reported
+reasoning tokens are part of completion and are not counted again.
+
+| Pair | Native total | Compact first call | Compact continuation | Compact total | Compact change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| a14-details | 3,900 | 2,166 | 3,169 | 5,335 | +36.79% |
+| new-2-details | 2,400 | 1,134 | 2,576 | 3,710 | +54.58% |
+| holdout-2-details | 3,007 | 1,651 | 2,690 | 4,341 | +44.36% |
+| holdout-3-details | 3,839 | 1,328 | 3,073 | 4,401 | +14.64% |
+| holdout-4-details | 7,858 | 1,997 | 2,477 | 4,474 | -43.06% |
+| holdout-5-details | 7,021 | 3,331 | 3,446 | 6,777 | -3.48% |
+| holdout-2-visible | 1,955 | 2,580 | — | 2,580 | +31.97% |
+| holdout-3-visible | 2,366 | 2,513 | — | 2,513 | +6.21% |
+| **Total** | **32,346** | **16,700** | **17,431** | **34,131** | **+5.52%** |
+
+Only the 53-row and 96-row detail cases save tokens in this run, together
+saving 3,628. The four smaller detail cases add 4,641 and the two visible-only
+questions add 772, giving the net 1,785-token overhead. These descriptive
+groups are not a validated row-count admission rule; all eight cases remain.
+
+The previously redundant native 96-row case now answers directly in 7,021
+tokens. Its compact counterpart uses 3,331 before lookup and 3,446 afterward,
+for 6,777. The compact first call had used 21,846 in the initial counted-header
+campaign. The current compact total is 43.33% below that campaign's 60,229 and
+3.46% below the immediate-lookup run's 35,355. These are observed changes
+between single runs, not causal estimates attributable solely to a sentence.
+
+| Same-input campaign | Native total | Compact total | Native/compact lookups | Status |
+| --- | ---: | ---: | --- | --- |
+| Counted headers, missing-fields prompt | 34,447 | 60,229 | 0 / 6 | +74.85% overhead |
+| Immediate row lookup | 53,025 | 35,355 | 1 / 6 | Nominal -33.32%; redundant native lookup |
+| Direct tables plus immediate row lookup | 32,346 | 34,131 | 0 / 6 | +5.52% overhead |
+
+### Final status of these prompt diagnostics
+
+The clarified prompt avoids the observed redundant native lookup and retains
+perfect correctness on these eight questions. It is retained as the clearer
+benchmark instruction. The latest matched total still exceeds native usage,
+so aggregate economy remains **FAIL**. There is no promotion, merge or release.
+
+The intermediate nominal saving remains explicitly limited by the redundant
+native retrieval. Neither that inflated total nor a historical native answer
+is substituted into the final comparison. These are reused development inputs
+with one response per arm/question, not an unseen evaluation or an estimate
+of general expected savings. The prior product qualification and its Zsh and
+runtime-evidence limitations remain unchanged. The independent audits verified
+all usage totals, strict answers, requests, provider identities and input bytes;
+no product test or model call was added during auditing.
 
 ## First candidate: optional summary prefix
 
