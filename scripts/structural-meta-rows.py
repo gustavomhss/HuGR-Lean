@@ -34,6 +34,7 @@ out.mkdir(mode=0o700)
 (out / "source.json").write_text(json.dumps({
     "archiveSHA256": digest(archive.read_bytes()), "planSHA256": digest(raw_plan),
     "initialSlots": 16, "maxCalls": 32, "maxLookupsPerSlot": 1,
+    "protocolVariant": "literal-first-with-selective-lookup",
     "observations": "unchanged native and compact bytes; no added state summary",
     "selection": "exact model-provided names only; no oracle or question parsing",
     "retrieval": "frozen original snapshot text, not installed recovery CLI",
@@ -153,10 +154,12 @@ for slot in plan["slots"]:
     try:
         text = cases[slot["key"]][slot["arm"]]
         prompt = p["question"] + (
-            '\n\nReturn the final answer as JSON. If consulting original rows would help, '
-            'first reply only with {"read_rows":["exact-name"]}, listing the names you need. '
-            'Use {"read_rows":[]} for the full original. One lookup is available; '
-            'after it, answer the original question.\n\nObservation:\n') + text
+            '\n\nReturn the final answer as JSON; for an absent name use "missing": null. '
+            'Answer directly from values printed explicitly in the observation. '
+            'If required row fields are omitted or encoded, request only the needed names '
+            'with {"read_rows":["exact-name"]}. Use {"read_rows":[]} only when the entire '
+            'original is necessary. One lookup is available; after it, answer the question.'
+            '\n\nObservation:\n') + text
         messages = [{"role": "user", "content": prompt}]
         answer = ask(row, messages)
         request = parse_answer(answer)

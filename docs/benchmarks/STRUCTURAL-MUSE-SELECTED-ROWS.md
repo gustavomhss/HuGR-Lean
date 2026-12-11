@@ -50,4 +50,38 @@ One observation per arm supports a diagnostic finding, not repeatability or a ge
 
 Prepared on the existing research branch `ci/structural-readable-meta-20261211`. Workflow `.github/workflows/structural-meta-rows.yml` runs only for changes to itself or `scripts/structural-meta-rows.py`, on Linux, with a 20-minute job timeout. Reruns are skipped. Documentation-only updates do not start another model campaign.
 
+### Campaign 1: broad optional lookup
+
+[Run 48811763637](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48811763637), commit `c4decaec52fc96283a21a0ef90caf403eed6d3a0`, completed with 27 calls. [Artifact 16536887957](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48811763637/artifacts/16536887957), SHA-256 `75284ef2f699e1b5bad368ef3de135bc5da10c70e14b5ae9b6c7c6cf5cdb354b`; 68 files, independently downloaded and audited.
+
+| Measure | Native | Compact |
+| --- | ---: | ---: |
+| Exact final answers | 8/8 | 6/8 |
+| Correct container facts | 8/8 | 8/8 |
+| Calls | 13 | 14 |
+| Lookups | 5 | 6 |
+| Prompt tokens | 22,335 | 11,548 |
+| Completion tokens | 37,866 | 41,052 |
+| Total tokens | 60,201 | 52,600 |
+| Reasoning, included in completion | 35,138 | 38,270 |
+| Provider-reported cost | $0 | $0 |
+
+The compact arm used 12.63% fewer total tokens within this campaign. This is not economic qualification: the native arm made five redundant lookups for data already printed in its initial observation. Their second calls used 26,980 tokens (44.82% of native usage). The native total is descriptively 79.97% higher than the earlier direct-prompt native baseline of 33,451; prompts and samples differ, so do not interpret that as a controlled causal estimate. Subtracting those calls would not create a valid no-lookup baseline because five initial answers were only lookup requests.
+
+The two compact failures, new-2-details and holdout-4-details, returned a name-to-null object for `missing`, rather than scalar null. All other fields are exact. Keep these strict failures. Three compact lookups requested the full original and three selected three named rows. The five native lookups selected rows. All 11 lookup receipts and second prompts were independently reconstructed from model-supplied names and original bytes.
+
+Both visible-only pairs used more total tokens in the compact arm, despite no lookup: 2,380 vs 1,770 and 5,109 vs 2,694. Selective retrieval does not by itself solve the cost of interpreting the original encoding.
+
+Decision: complete and retained; strict semantic acceptance false; no production promotion or savings claim.
+
+### Campaign 2: prefer printed values, clarify null
+
+A separate follow-up changes only the shared wrapper and records its variant in source.json. Original observations, questions, expected answers, route, defaults, limits and lookup implementation remain unchanged. No state summary is added and no failed answer is normalized or retried.
+
+Shared wrapper:
+
+> Return the final answer as JSON; for an absent name use "missing": null. Answer directly from values printed explicitly in the observation. If required row fields are omitted or encoded, request only the needed names with {"read_rows":["exact-name"]}. Use {"read_rows":[]} only when the entire original is necessary. One lookup is available; after it, answer the question.
+
+This tests two concrete failures seen in campaign 1: redundant native consultation and the scalar-null output shape. It is a new prompt variant, not a replacement for campaign 1.
+
 Live result: pending.
