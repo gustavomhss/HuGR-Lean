@@ -10,7 +10,23 @@ Native answered directly in all eight cases; compact used six row lookups.
 Total usage was 32,346 native versus 34,131 compact tokens. The installed
 recovery proof and the per-view 70% output floor remain qualified.
 
-A subsequent [research-only operation-sections diagnostic](STRUCTURAL-OPERATIONS-SECTIONS.md)
+The latest [research-only roster-preference diagnostic](STRUCTURAL-ROSTER-POLICY.md)
+keeps the installed grammars but displays fewer fields initially. Its actual
+six views reduce 8,610 → 1,618 tokens (81.21%), with exact recovery. Across all
+ten tasks, compact answers 10/10 correctly versus native 9/10 and uses
+**56,809 versus 40,574 tokens**. The observed +40.01% is at unequal quality:
+native returns one wrong image in h4-details. The original eight cost
+31,668 native / 30,965 compact but have 7/8 versus 8/8 correct answers. The two
+added discovery tasks are correct in both arms and cost 8,906 native / 25,844
+compact (+190.19%). All 28 calls and 85 recovered rows are counted, including
+one full 53-row retrieval. **Roster preference is not promoted into the
+product.** Workflow completion is not semantic acceptance; the raw result's
+`semanticAcceptance` is false. See
+[run 48858009319](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48858009319)
+and the linked report for every pair, the factual error, retrieval coverage,
+unchanged model defaults and the prompt's discovery limitation.
+
+The preceding [research-only operation-sections diagnostic](STRUCTURAL-OPERATIONS-SECTIONS.md)
 replaced two operations displays while retaining the exact final prompt and
 the other four views. It answered 8/8 in both arms and used **32,505 native /
 32,452 compact tokens**, a nominal **53-token saving (0.16%)**. The three pairs
