@@ -1,0 +1,76 @@
+name: dominance W05 GraphQL compact presentation
+on:
+  push:
+    branches:
+      - dominance/w05-graphql-introspection
+    paths:
+      - .github/workflows/dominance-w05-graphql-compact.yml
+      - scripts/dominance/w05-graphql-compact-*
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Freeze existing renderer, inverse, runtime and evidence
+        run: |
+          git diff --exit-code 34d9fddeb7dc2ff8368c127681baa0b8ca9b9a6b HEAD -- src tests package.json package-lock.json scripts/dominance/w05-graphql-direct-* scripts/dominance/w05-graphql-inverse* scripts/dominance/w05-graphql-validity-* scripts/dominance/w05-graphql-native-* scripts/dominance/w05-graphql-lifecycle-* scripts/dominance/w05-graphql-cycle-* scripts/dominance/w05-graphql-taskcycle-* scripts/dominance/w05-graphql-admission-*
+          for f in scripts/dominance/w05-graphql-compact-*.mjs; do node --check "$f"; done
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          npm run build
+          npm install --prefix "$RUNNER_TEMP/compact-oracles" --save-exact --ignore-scripts --no-audit --no-fund graphql@16.11.0 @dqbd/tiktoken@1.0.22
+      - name: Repository structure, architecture and documentation contracts
+        run: |
+          npm run structure
+          node scripts/check-architecture.mjs
+          node scripts/check-documentation.mjs
+          node --import tsx --test tests/architecture-ledger.test.ts tests/documentation-current.test.ts
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-introspection-4d36bb0ca85b0cc1b3478938c15a780f3b160de5
+          run-id: 48644884752
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/development
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-holdout-evidence-75aedb1eff6606aff9e9b6396d92ed5c40c29947
+          run-id: 48645641107
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/holdout
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-taskcycle-evidence-2a8211e164370660ceffe39e41b073684e22f094
+          run-id: 48673919235
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/v3
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-inverse-b5c42148750b17d6fff9f5e8bd099e5be3d375f7
+          run-id: 48664969921
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-admission-8e15d127ba3a43499b6f7019400ead0a203c9e23
+          run-id: 48810159029
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/previous-admission
+      - name: Measure compact codec, exact facts and all fixed cohorts
+        run: node scripts/dominance/w05-graphql-compact-study.mjs "$RUNNER_TEMP/development" "$RUNNER_TEMP/holdout" "$RUNNER_TEMP/v3" "$RUNNER_TEMP/proof" "$RUNNER_TEMP/previous-admission" "$RUNNER_TEMP/compact-oracles" "$RUNNER_TEMP/compact-results"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-graphql-compact-${{ github.sha }}
+          path: ${{ runner.temp }}/compact-results/
+          if-no-files-found: warn

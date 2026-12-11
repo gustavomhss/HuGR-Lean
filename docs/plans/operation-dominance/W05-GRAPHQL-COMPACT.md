@@ -55,7 +55,7 @@ The previous 105 semantic controls remain retained evidence for the unchanged gu
 
 Use pinned GraphQL.js 16.11.0 as an independent oracle: compare complete application and standard ASTs, validate the rebuilt application schema, compare complete standard definitions, and reintrospect all facts. Only top-level type/directive ordering may be restored from the original order before exact comparison.
 
-Exercise the new risks: literal spelling, quoted delimiters/escapes/empty strings, word/number boundaries, nested defaults, the numeric-default/description regression, metadata shape/order/duplicate/missing entries, scalar facts, malformed version/section boundaries and factual mutation detection. The independently reviewed codec had 46 focused checks; this is separate reviewer evidence, not an addition to the CI control count.
+The new CI suite contains 39 controls, including a reconciliation of all 24 genuine archived footers. Exercise the new risks: literal spelling, quoted delimiters/escapes/empty strings, word/number boundaries, nested defaults, the numeric-default/description regression, metadata shape/order/duplicate/missing entries, scalar facts, malformed version/section boundaries and factual mutation detection. The independently reviewed codec had 46 focused checks; this is separate reviewer evidence, not an addition to the CI control count.
 
 Tokenize each **complete body plus actual footer** with `o200k_base` from `@dqbd/tiktoken@1.0.22`. Section token counts are diagnostic and need not add to the total because tokenization crosses boundaries. Keep every original row and full native cost on every refusal. Report eligible/global counts, old/new totals and all six cohort results.
 
