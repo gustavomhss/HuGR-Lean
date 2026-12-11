@@ -39,6 +39,8 @@ Run representative stdout pipe/redirection controls on admitted and unsupported 
 
 Tokenize each actual complete observed view with `o200k_base` from `@dqbd/tiktoken@1.0.22`, including its freshly generated plain-ID footer. Every refusal retains full native cost. Report all six eligible corpus/layout cohorts, eligible aggregate and global aggregate; compare source and body identity with the pinned report while measuring footer-dependent costs afresh. Record all failures. Shell/invocation wall times are descriptive, not an incremental overhead or persistence p95 qualification.
 
+The foreground study contains 67 controls and expects 102 loopback HTTPS requests, including 38 paired archive observations. The lifecycle study below has a separate eight controls and twelve requests.
+
 ## Fresh lifecycle qualification
 
 Adapt the frozen eight-control lifecycle study as a new file. Bind the main composition report to the same current commit, passing foreground controls, 38/24/22 counts, the exact package SHA and full installed overlay proof. The known numeric HOLD must not prevent lifecycle measurement.
