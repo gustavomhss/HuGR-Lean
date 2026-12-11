@@ -4,11 +4,39 @@ Implementation candidate based on frozen native-hybrid commit
 `61c9aff1a2d5b361f7930fe179283941f92dde14` (#246). This separate
 qualification branch preserves the frozen heads of #237 and #246.
 
-**Product qualification PASS; the latest clean-baseline comparison of that
-qualified product still FAILS aggregate economy (+5.52%).** Both arms answered 8/8 correctly.
-Native answered directly in all eight cases; compact used six row lookups.
-Total usage was 32,346 native versus 34,131 compact tokens. The installed
-recovery proof and the per-view 70% output floor remain qualified.
+**The existing product retains its technical qualification.** The historical
+model experiments below measure their stated tasks and protocols; they do not
+establish performance for a representative production workload.
+
+## Correction to the model benchmark
+
+The earlier model wrapper instructed a complete seven-column table to answer
+directly, but required recovery rather than interpretation whenever a needed
+field was encoded. The task mix largely asked for global inventories or exact
+row reconstruction. The named-row lookup was a research helper and each slot
+was limited to one lookup. These choices confound ordinary model use with
+benchmark-specific behavior. The historical term “clean baseline” describes
+the narrower absence of redundant native lookup in that run; it does not remove
+these methodological limitations. Both favorable and unfavorable historical
+results remain recorded under the protocols that produced them.
+
+The [corrected operational-task comparison](STRUCTURAL-OPERATIONAL-TASKS.md)
+uses nine prospectively fixed tasks: seven local checks and two global controls.
+It uses the six actual outputs of the qualified candidate, the same situational
+question for both arms, free-form final answers and optional full-original
+access. It gives neither format a rule to answer or retrieve, permits use of
+encoded information, and counts every request and continuation. The original
+snapshot is the common recovery path; range retrieval is outside this limited
+comparison. The reused fixtures and chosen 7/2 mix are not production workload
+measurements. The new comparison is pending; earlier numbers are not borrowed
+as its native control.
+
+The previous controlled-table experiment of the qualified candidate itself
+returned 32,346 native / 34,131 compact tokens (+5.52%), with 8/8 correct in both
+arms. Its recovery and full-view 70% output-floor evidence remain applicable to
+the qualified package. Its inference result remains scoped to that experiment.
+
+## Historical model experiments
 
 The newest [full ten-task literal-ports research comparison](STRUCTURAL-LITERAL-PORTS.md)
 passes answer quality and evidence coverage but **fails aggregate economy**.

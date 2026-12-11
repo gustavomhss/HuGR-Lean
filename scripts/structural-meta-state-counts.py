@@ -1,4 +1,5 @@
-"""Full ten-task research comparison with literal ports and unchanged model protocol."""
+"""Neutral operational tasks on retained qualified views; free final answers, no factual auto-grading."""
+from collections import deque
 import hashlib
 import json
 import os
@@ -8,7 +9,6 @@ import sys
 import time
 import urllib.error
 import urllib.request
-import zipfile
 
 MODEL = "meta/muse-ember-1.1:free"
 ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
@@ -16,212 +16,20 @@ ROUTE = {"only": ["meta"], "allow_fallbacks": False,
          "max_price": {"prompt": 0, "completion": 0, "request": 0}}
 digest = lambda b: hashlib.sha256(b).hexdigest()
 
-def presentation(view):
-    first = view.split("\n")[0]
-    if first.startswith("State counts: "):
-        return "prefix"
-    if re.fullmatch(r"docker ps(?: -a| --all)? partial roster \([1-9]\d{0,2} rows, native name order; raw line=position\+1\)", first):
-        return "blocks"
-    if (re.match(r"^(?:Docker9[RG]|Docker running) \([1-9]\d{0,2} rows; ", first)
-        or re.match(r"^(?:CRLF )?Docker scoped \([1-9]\d{0,2} rows, ID order; ", first)
-        or re.match(r"^docker ps(?: -a| --all)? partial (?:operations|roster) \([1-9]\d{0,2} rows, raw line=row\+1; ", first)):
-        return "header"
-    return "none"
-
-archive, prepared, display, out = map(Path, sys.argv[1:])
-assert digest(archive.read_bytes()) == "6d3e12acb44d1ea79717833f95caafc7ef65c7eb648cfae610259d161a7828c1"
-prep_bytes = (prepared / "views.json").read_bytes()
-prep = json.loads(prep_bytes)
-assert prep["complete"] is True and type(prep["exactRecoveries"]) is int and prep["exactRecoveries"] == 6
-expected = {"a14", "new-2", "holdout-2", "holdout-3", "holdout-4", "holdout-5"}
-assert set(prep["records"]) == expected
-modules = {"cli/structural-hybrid-docker.js", "cli/structural-bound-docker.js", "raw/index.js",
-    "profiles/structural/docker-bound-decode.js", "profiles/structural/docker-operational-read.js",
-    "profiles/structural/docker-state-summary.js", "profiles/structural/docker-state-summary-read.js",
-    "profiles/structural/docker-bound-admission.js", "profiles/structural/docker-operational-encode.js"}
-assert set(prep["installedModuleSHA256"]) == modules
-installed = Path(prep["installedDist"])
-for name, sha in prep["installedModuleSHA256"].items():
-    assert re.fullmatch(r"[a-f0-9]{64}", sha) and digest((installed / name).read_bytes()) == sha
-assert prep["tokenizerSHA256"] == "e9e4dbd9f7c2a9c82cb1dc9369d319db3f96c28489337a0ea2c0c28979f2ccff"
-assert digest((installed / "cli/structural-tokenizer-assets/tokenizer.cjs").read_bytes()) == prep["tokenizerSHA256"]
-manifest = (installed.parent / "package.json").read_bytes()
-package = json.loads(manifest)
-assert prep["installedPackage"] == {"name": "hugr-lean", "version": package["version"], "manifestSHA256": digest(manifest)}
-assert package["name"] == "hugr-lean"
-assert set(prep["reportedSource"]) == {"commit", "run", "runAttempt"}
-for field, pattern in (("commit", r"[a-f0-9]{40}"), ("run", r"[0-9]+"), ("runAttempt", r"[1-9][0-9]*")):
-    value = prep["reportedSource"][field]
-    assert value is None or isinstance(value, str) and re.fullmatch(pattern, value)
-if "reportedPackageSHA256" in prep:
-    assert re.fullmatch(r"[a-f0-9]{64}", prep["reportedPackageSHA256"])
-with zipfile.ZipFile(archive) as z:
-    raw_plan = z.read("plan/plan.json")
-    assert digest(raw_plan) == prep["planSHA256"] == "062eb2906ce387befc42f80f51f91483ad8d012c2ccff967f02e78075c4b46be"
-    plan = json.loads(raw_plan)
-    assert len(plan["records"]) == 6 and {r["key"] for r in plan["records"]} == expected
-    cases = {}
-    for record in plan["records"]:
-        k = record["key"]
-        raw = z.read(f"plan/cases/{k}/native.stdout")
-        assert digest(raw) == record["rawHash"]
-        assert digest(z.read(f"plan/cases/{k}/compact.stdout")) == record["viewHash"]
-        r = prep["records"][k]
-        native = (prepared / "cases" / k / "native.stdout").read_bytes()
-        compact = (prepared / "cases" / k / "compact.stdout").read_bytes()
-        recovered = (prepared / "cases" / k / "recovered.stdout").read_bytes()
-        assert native == recovered == raw
-        assert digest(native) == r["nativeHash"] == r["recoveredHash"] == digest(recovered)
-        assert digest(compact) == r["viewHash"] and compact == r["view"].encode()
-        assert type(r["originalTokens"]) is int and r["originalTokens"] == record["nativeTokens"] > 0
-        assert type(r["selectedTokens"]) is int and 0 < r["selectedTokens"] * 10 <= r["originalTokens"] * 3
-        assert len(compact) < len(native) and r["kind"] in ("strict", "operations", "roster")
-        assert r["statePresentation"] == presentation(r["view"])
-        assert r["summaryIncluded"] is (r["statePresentation"] != "none")
-        assert r["command"] in ("docker ps", "docker ps -a", "docker ps --all")
-        assert (r["bindRequests"], r["rawPublications"]) == ((1, 0) if r["kind"] == "strict" else (0, 1))
-        cases[k] = {"native": raw.decode(), "compact": r["view"], "recovered": recovered.decode()}
-assert prep["summarySnapshots"] == sum(r["summaryIncluded"] for r in prep["records"].values())
-assert prep["localNativeTokens"] == sum(r["originalTokens"] for r in prep["records"].values())
-assert prep["localCompactTokens"] == sum(r["selectedTokens"] for r in prep["records"].values())
-roster_bytes = (prepared.parent / "research-display/views.json").read_bytes()
-assert digest(roster_bytes) == "0a65860a8cadf229f1639a426d9d010f7c564057b13e41137cc44fbb05403cb4"
-roster = json.loads(roster_bytes)
-previous_bytes = (prepared.parent.parent / "explicit-display/views.json").read_bytes()
-assert digest(previous_bytes) == "c7e08935f479012d88b534fb7af1c8648fa6a819401df266eea74a5f08f50d24"
-previous = json.loads(previous_bytes)
-assert previous["complete"] is True and previous["sourcePreparedManifestSHA256"] == digest(prep_bytes)
-assert previous["sourceDisplayManifestSHA256"] == digest(roster_bytes)
-display_bytes = (display / "views.json").read_bytes()
-shown = json.loads(display_bytes)
-assert shown["complete"] is True and shown["sourceInputFilesUnchanged"] is True
-assert shown["productAdmission"] is False
-assert shown["sourcePreparedManifestSHA256"] == digest(prep_bytes)
-assert shown["sourceDisplayManifestSHA256"] == digest(previous_bytes)
-input_hashes = shown["sourceInputSHA256"]
-assert len(input_hashes) == 92
-assert digest(json.dumps(sorted(input_hashes.items()), separators=(",", ":")).encode()) == shown["sourceInputSetSHA256"] == "74a317761d76e1a371da808bc1aaf334f8025aa50807dd3e5a8612e6a30959f1"
-for name, sha in input_hashes.items():
-    assert digest((prepared.parent.parent / name).read_bytes()) == sha
-assert shown["tokenizerSHA256"] == prep["tokenizerSHA256"]
-assert shown["installedModuleSHA256"] == prep["installedModuleSHA256"]
-assert shown["counters"]["candidates"] == shown["counters"]["researchLiteralVerifiedCandidates"] == 6
-assert shown["counters"]["installedReaderRejectedCandidates"] == 6
-assert shown["counters"]["installedReaderAcceptedCandidates"] == 0
-assert shown["counters"]["reusedRecoveryByteComparisons"] == 6
-assert shown["counters"]["newRawPublications"] == shown["counters"]["recoveryFunctionsInvoked"] == shown["counters"]["inferenceCalls"] == 0
-assert set(shown["records"]) == set(previous["records"]) == expected
-for k, r in shown["records"].items():
-    source = prep["records"][k]
-    prior = previous["records"][k]
-    earlier = roster["records"][k]
-    assert earlier["sourceViewHash"] == source["viewHash"] and earlier["sourceKind"] == source["kind"]
-    assert prior["sourceViewHash"] == earlier["viewHash"] and prior["sourceKind"] == earlier["kind"]
-    view = (display / "cases" / k / "compact.stdout").read_bytes()
-    assert view == r["view"].encode() and digest(view) == r["viewHash"]
-    assert r["sourceViewHash"] == prior["viewHash"] and r["sourceKind"] == prior["kind"]
-    assert r["nativeHash"] == prior["nativeHash"] == source["nativeHash"]
-    assert r["reusedRecoveryBytesVerified"] is True
-    recovered = (display / "cases" / k / "recovered.stdout").read_bytes()
-    assert digest(recovered) == r["recoveredHash"] == source["nativeHash"]
-    assert recovered == cases[k]["native"].encode()
-    assert (display / "cases" / k / "native.stdout").read_bytes() == recovered
-    assert r["originalTokens"] == source["originalTokens"]
-    assert r["sourceTokens"] == prior["selectedTokens"]
-    assert type(r["selectedTokens"]) is int and 0 < r["selectedTokens"] * 10 <= r["originalTokens"] * 3
-    assert len(view) < len(cases[k]["native"].encode())
-    assert r["changed"] is (r["viewHash"] != r["sourceViewHash"])
-    candidate = r["candidate"]
-    candidate_bytes = (display / "candidates" / k / "state-ports.stdout").read_bytes()
-    assert candidate_bytes == candidate["view"].encode() and digest(candidate_bytes) == candidate["viewHash"]
-    assert candidate["installedReaderAccepted"] is candidate["installedReaderVerified"] is candidate["productAdmission"] is False
-    assert candidate["researchLiteralVerification"]["passed"] is True
-    assert candidate["selectedForResearch"] is r["changed"] is (k in {"holdout-4", "holdout-5"})
-    if r["changed"]:
-        assert view == candidate_bytes
-        assert r["kind"] == "roster" and re.fullmatch(r"[a-f0-9]{32}", r["rawId"])
-        assert r["view"].endswith("[full output: hugr-lean recall " + r["rawId"] + "]\n")
-    else:
-        assert r["view"] == prior["view"] and r["kind"] == prior["kind"]
-    assert r["candidateRawId"] == prior["candidateRawId"] and r["rawId"] == prior["rawId"]
-    cases[k]["compact"] = r["view"]
-    cases[k]["recovered"] = recovered.decode()
-assert shown["localNativeTokens"] == prep["localNativeTokens"]
-assert shown["localCompactTokens"] == sum(r["selectedTokens"] for r in shown["records"].values()) == 2230
-pairs = {p["id"]: p for p in plan["pairs"]}
-assert len(pairs) == 8 and len(plan["slots"]) == 16
-original_pair_ids = list(pairs)
-slots = list(plan["slots"])
-
-# The renderer never sees these questions. Keep the original 16 slots intact
-# and append two predicates that require discovering names from omitted fields.
-additional_pairs = []
-for k, pid, criterion, predicate in (
-    ("holdout-4", "holdout-4-discover-ports", "whose PORTS field is nonempty",
-     lambda row: row[5] != ""),
-    ("holdout-5", "holdout-5-discover-image-created",
-     'whose IMAGE is exactly "alpine:3.22" and STATUS is exactly "Created"',
-     lambda row: row[1] == "alpine:3.22" and row[4] == "Created"),
-):
-    lines = cases[k]["native"].splitlines()
-    labels = ["CONTAINER ID", "IMAGE", "COMMAND", "CREATED", "STATUS", "PORTS", "NAMES"]
-    starts = [lines[0].index(label) for label in labels]
-    assert starts == sorted(set(starts)) and starts[0] == 0
-    records = [[line[start:starts[i + 1] if i < 6 else None].rstrip(" ")
-                for i, start in enumerate(starts)] for line in lines[1:]]
-    assert len(records) == prep["records"][k].get("rows", shown["records"][k]["rows"])
-    assert len({row[6] for row in records}) == len(records)
-    assert "lean-absent-never-created" not in {row[6] for row in records}
-    question = ("Find every listed container " + criterion + ". Return names, the complete "
-                "ordered list of their exact container names in native output order. "
-                "Look up the separate name lean-absent-never-created; missing must be null "
-                "if it is absent. Return only a JSON object with exactly names, an array of "
-                "exact container-name strings, and missing. If no rows match, names must be an empty array.")
-    pair = {"id": pid, "key": k, "question": question,
-            "truth": {"names": [row[6] for row in records if predicate(row)], "missing": None}}
-    assert pid not in pairs
-    pairs[pid] = pair
-    additional_pairs.append(pair)
-    arms = ("native", "compact") if len(additional_pairs) == 1 else ("compact", "native")
-    slots.extend({"id": pid + "-" + arm, "pair": pid, "key": k, "arm": arm} for arm in arms)
-assert len(pairs) == 10 and len(slots) == 20 and slots[:16] == plan["slots"]
-additional_plan = {"scope": "Two added discovery questions on reused native snapshots; original eight pairs unchanged",
-                   "sourcePlanSHA256": digest(raw_plan), "pairs": additional_pairs, "slots": slots[16:]}
-additional_plan_bytes = (json.dumps(additional_plan, ensure_ascii=False, indent=2) + "\n").encode()
-provenance = {k: v for k, v in prep.items() if k != "records"}
-provenance["preparedManifestSHA256"] = digest(prep_bytes)
-execution = {"commit": os.environ.get("GITHUB_SHA"), "run": os.environ.get("GITHUB_RUN_ID"),
-             "runAttempt": os.environ.get("GITHUB_RUN_ATTEMPT")}
-out.mkdir(mode=0o700)
-(out / "prepared-views.json").write_bytes(prep_bytes)
-(out / "display-views.json").write_bytes(display_bytes)
-(out / "additional-plan.json").write_bytes(additional_plan_bytes)
-(out / "source.json").write_text(json.dumps({
-    "archiveSHA256": digest(archive.read_bytes()), "planSHA256": digest(raw_plan),
-    "preparation": provenance, "execution": execution,
-    "researchDisplay": {"manifestSHA256": digest(display_bytes), "scope": shown["scope"],
-                        "sourcePreparedManifestSHA256": shown["sourcePreparedManifestSHA256"],
-                        "sourceDisplayManifestSHA256": digest(previous_bytes),
-                        "sourceArtifact": 16574453986,
-                        "sourceCommit": "45d13c72a8a61bf8dbb50815d72c9d7f12c7c15d",
-                        "sourceRun": "48885772557", "generatedInThisExecution": True,
-                        "productAdmission": False, "installedReaderRejectedCandidates": 6},
-    "initialSlots": len(slots), "originalInitialSlots": 16,
-    "additionalPlanSHA256": digest(additional_plan_bytes),
-    "maxCalls": 32, "maxLookupsPerSlot": 1,
-    "protocolVariant": "direct-table-or-immediate-required-fields",
-    "observations": "unchanged frozen native; research-only literal ports on H4/H5; four byte-identical explicit-state selections",
-    "displayVariant": "research-literal-ports-selections",
-    "selection": "exact model-provided names only; no oracle or question parsing",
-    "retrieval": "reused byte-exact recovery evidence retained in artifact 16574453986; exact-name selection is research-only, not product CLI filtering",
-    "settings": "provider defaults; same lookup option for both arms",
-    "comparison": "new campaign; previous runs retained separately"}, indent=2) + "\n")
-key = os.environ["LEAN_OPENROUTER_NATIVE_TEST_KEY"]
-assert digest(key.encode()) == "f210970228157b54b4c900a37eda4d305f1c9715e57ece9cbbe850d707171936"
-ledger = []
-attempts = 0
-last = 0.0
-failure = None
+TASKS = json.loads(r'''[
+    {"id": "job-exit-diagnosis", "snapshot": "a14", "scope": "local", "question": "For a failed-job investigation, what exit code and configured command does this snapshot show for lean-scale-22867-1796783607066844484-job-4?", "requiredNativeFields": ["NAMES", "STATUS", "COMMAND"], "targetNames": ["lean-scale-22867-1796783607066844484-job-4"], "expectedAnswer": {"exit_code": 4, "command": "sh -c 'exit 4'"}},
+    {"id": "published-api-cache-endpoints", "snapshot": "new-2", "scope": "local", "question": "For api and cache, which host address and port are mapped to container port 8080/tcp in this snapshot?", "requiredNativeFields": ["NAMES", "PORTS"], "targetNames": ["api", "cache"], "expectedAnswer": {"api": "127.0.0.1:32769", "cache": "127.0.0.1:32770"}},
+    {"id": "queue-db-triage", "snapshot": "holdout-2", "scope": "local", "question": "For triage, report the current operational condition of db and queue, including any pause or health annotation; elapsed time is not needed.", "requiredNativeFields": ["NAMES", "STATUS"], "targetNames": ["db", "queue"], "expectedAnswer": {"db": "Up (unhealthy)", "queue": "Up (Paused)"}},
+    {"id": "task-launch-check", "snapshot": "holdout-3", "scope": "local", "question": "Before starting task-17, check its current operational state, configured image and configured command.", "requiredNativeFields": ["NAMES", "STATUS", "IMAGE", "COMMAND"], "targetNames": ["task-17"], "expectedAnswer": {"state": "Created", "image": "alpine:3.22", "command": "sleep 660"}},
+    {"id": "api-runtime-comparison", "snapshot": "holdout-4", "scope": "local", "question": "Compare api-blue with api-west for incident triage: report whether each is Up or Exited, and the exit code for any exited container.", "requiredNativeFields": ["NAMES", "STATUS"], "targetNames": ["api-blue", "api-west"], "expectedAnswer": {"api-blue": {"state": "Exited", "exit_code": 3}, "api-west": {"state": "Up", "exit_code": null}}},
+    {"id": "service-configuration-check", "snapshot": "holdout-5", "scope": "local", "question": "To check the configuration of service-40, which image and command are shown for it?", "requiredNativeFields": ["NAMES", "IMAGE", "COMMAND"], "targetNames": ["service-40"], "expectedAnswer": {"image": "busybox:1.37.0", "command": "sleep 630"}},
+    {"id": "launch-recency-comparison", "snapshot": "holdout-5", "scope": "local", "question": "Which was created more recently, service-24 or service-25? Give the creation age in seconds shown for each; use creation age, not uptime.", "requiredNativeFields": ["NAMES", "CREATED"], "targetNames": ["service-24", "service-25"], "expectedAnswer": {"more_recently_created": "service-25", "created_seconds_ago": {"service-24": 10, "service-25": 9}}},
+    {"id": "batch-outcome-summary", "snapshot": "a14", "scope": "global", "question": "Summarize this job batch for follow-up: how many containers exited successfully with code 0, how many exited with a nonzero code, and how many are still Created?", "requiredNativeFields": ["NAMES", "STATUS"], "targetNames": [], "expectedAnswer": {"exited_successfully": 2, "exited_nonzero": 6, "created": 8}},
+    {"id": "running-image-inventory", "snapshot": "holdout-4", "scope": "global", "question": "For the image inventory of currently running containers, count how many use each image tag. Include only rows whose STATUS is Up; exclude Created and Exited.", "requiredNativeFields": ["NAMES", "STATUS", "IMAGE"], "targetNames": [], "expectedAnswer": {"busybox:1.37.0": 18, "alpine:3.22": 17}}
+]''')
+PROPOSAL_SHA256 = "7556890e4d8f05af5103adba746322e1eecab625eb8312630e40ade788cc6515"
+GRADING_RUBRIC_SHA256 = "6ff8b372581d9ecc5014d9c37828730be356ac47c8c6473b2d8adb049a65932b"
+INPUT_SET_SHA256 = 'cb06156ca71e78deef761775ed0216256cbd6ccd72ac325a0f9714318316e2e2'
 
 def save(name, value):
     path = out / name
@@ -233,8 +41,6 @@ def checkpoint():
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         return None
-
-opener = urllib.request.build_opener(NoRedirect())
 
 def ask(row, messages):
     global attempts, last
@@ -293,23 +99,6 @@ def strict_json(text):
         raise ValueError("invalid JSON constant")
     return json.loads(text, object_pairs_hook=unique, parse_constant=invalid)
 
-def select_rows(native, names):
-    """Select only from model-provided names; preserve complete original lines."""
-    if not isinstance(names, list) or any(type(n) is not str for n in names):
-        raise ValueError("read_rows must be an array of exact names")
-    lines = native.splitlines(keepends=True)
-    start = lines[0].index("NAMES")
-    records = [(line[start:].rstrip("\r\n"), line) for line in lines[1:]]
-    if len({name for name, _ in records}) != len(records):
-        raise ValueError("duplicate snapshot names")
-    wanted = set(names)
-    found = [(name, line) for name, line in records if not names or name in wanted]
-    absent = [name for name in dict.fromkeys(names) if name not in {n for n, _ in records}]
-    selected = lines[0] + "".join(line for _, line in found)
-    return {"names": names, "returnedNames": [name for name, _ in found],
-            "absentNames": absent, "fullOriginal": not names,
-            "text": selected, "sha256": digest(selected.encode())}
-
 def parse_answer(content):
     content = content.strip()
     fence = re.fullmatch(r"\x60\x60\x60(?:json)?\s*(.*?)\s*\x60\x60\x60", content, re.S | re.I)
@@ -317,60 +106,6 @@ def parse_answer(content):
         return strict_json(fence.group(1) if fence else content)
     except (ValueError, TypeError):
         return None
-
-def exact(answer, truth):
-    return json.dumps(answer, sort_keys=True) == json.dumps(truth, sort_keys=True)
-
-for slot in slots:
-    p = pairs[slot["pair"]]
-    row = {"id": slot["id"], "pair": p["id"], "arm": slot["arm"], "rounds": [],
-           "correct": None, "askedForRows": False, "fullOriginal": False}
-    ledger.append(row)
-    checkpoint()
-    try:
-        text = cases[slot["key"]][slot["arm"]]
-        prompt = p["question"] + (
-            '\n\nReturn the final answer as JSON; for an absent name use "missing": null. '
-            'Use any printed state counts directly. '
-            'If the observation is a complete seven-column Docker table, '
-            'answer directly without requesting rows. '
-            'If any field needed to answer is missing or encoded, request rows immediately '
-            'with {"read_rows":["exact-name"]} instead of inferring or decoding it. '
-            'Use visible information to narrow the needed names; use {"read_rows":[]} '
-            'if every row must be checked. One lookup is available; after it, answer the question.'
-            '\n\nObservation:\n') + text
-        messages = [{"role": "user", "content": prompt}]
-        answer = ask(row, messages)
-        request = parse_answer(answer)
-        if isinstance(request, dict) and set(request) == {"read_rows"}:
-            try:
-                selected = select_rows(cases[slot["key"]]["recovered"], request["read_rows"])
-            except ValueError as e:
-                row["lookupError"] = str(e)
-            else:
-                row["askedForRows"] = True
-                row["fullOriginal"] = selected["fullOriginal"]
-                row["requestedNames"] = selected["names"]
-                save(row["id"] + ".lookup.json", selected)
-                label = "Full original observation" if selected["fullOriginal"] else (
-                    "Requested rows from the same snapshot. Other containers are not shown; "
-                    "retain whole-snapshot counts from the first observation")
-                answer = ask(row, messages + [
-                    {"role": "assistant", "content": answer},
-                    {"role": "user", "content": label + ":\n" + selected["text"] +
-                        "\nRequested names confirmed absent from the entire snapshot: " +
-                        json.dumps(selected["absentNames"]) +
-                        "\nAnswer the original question in JSON."}])
-        row["correct"] = exact(parse_answer(answer), p["truth"])
-        checkpoint()
-        print(json.dumps({"slot": row["id"], "correct": row["correct"],
-                          "rounds": len(row["rounds"]), "attempts": attempts}), flush=True)
-    except Exception as e:
-        failure = {"slot": row["id"], "type": type(e).__name__}
-        if isinstance(e, RuntimeError):
-            failure["reason"] = str(e)
-        checkpoint()
-        break
 
 def totals(rows):
     rounds = [rd for row in rows for rd in row["rounds"]]
@@ -388,50 +123,184 @@ def totals(rows):
         isinstance(rd["usage"].get("cost"), (int, float)) for rd in rounds) else None
     return result
 
-comparisons = []
-for pid in pairs:
-    rows = [r for r in ledger if r["pair"] == pid]
-    a = next((r for r in rows if r["arm"] == "native"), None)
-    b = next((r for r in rows if r["arm"] == "compact"), None)
-    if a and b and a["correct"] is not None and b["correct"] is not None:
-        nt, ct = totals([a]), totals([b])
-        comparisons.append({"pair": pid, "nativeCorrect": a["correct"], "compactCorrect": b["correct"],
-            "native": nt, "compact": ct, "nativeLookup": a["askedForRows"],
-            "compactLookup": b["askedForRows"], "compactFullOriginal": b["fullOriginal"],
-            "tokenReductionPercent": 100*(1-ct["total_tokens"]/nt["total_tokens"]) if
-            nt and ct and nt["total_tokens"] else None})
-complete = len(ledger) == len(slots) and all(r["correct"] is not None for r in ledger) and failure is None
-groups = {}
-for name, ids in (("original-eight", original_pair_ids),
-                  ("additional-discovery", [p["id"] for p in additional_pairs])):
-    group_rows = [r for r in ledger if r["pair"] in ids]
-    group_complete = len(group_rows) == 2 * len(ids) and all(r["correct"] is not None for r in group_rows)
-    groups[name] = {"pairIds": ids, "complete": group_complete,
-                   "native": totals([r for r in group_rows if r["arm"] == "native"]) if group_complete else None,
-                   "compact": totals([r for r in group_rows if r["arm"] == "compact"]) if group_complete else None}
-result = {"model": MODEL, "attempts": attempts, "complete": complete, "failure": failure,
-          "plannedInitialSlots": len(slots),
-          "notDispatchedSlots": [s["id"] for s in slots if not any(r["id"] == s["id"] and r["rounds"] for r in ledger)],
-          "correctNative": sum(r["correct"] is True and r["arm"] == "native" for r in ledger),
-          "correctCompact": sum(r["correct"] is True and r["arm"] == "compact" for r in ledger),
-          "lookups": {arm: sum(r["askedForRows"] for r in ledger if r["arm"] == arm)
-                      for arm in ("native", "compact")},
-          "fullOriginalLookups": sum(r["fullOriginal"] for r in ledger), "pairs": comparisons,
-          "native": totals([r for r in ledger if r["arm"] == "native"]) if complete else None,
-          "compact": totals([r for r in ledger if r["arm"] == "compact"]) if complete else None,
-          "semanticAcceptance": complete and all(r["correct"] is True for r in ledger),
-          "scope": "research-only literal ports grammar rejected by the installed reader; reused exact recovery bytes; no native policy change; exact-name lookup remains research-only",
-          "pairGroups": groups, "additionalPlanSHA256": digest(additional_plan_bytes),
-          "preparation": provenance, "execution": execution,
-          "researchDisplayManifestSHA256": digest(display_bytes),
-          "localSnapshots": [{"key": k, "kind": r["kind"], "sourceKind": r["sourceKind"], "nativeHash": r["nativeHash"],
-                              "viewHash": r["viewHash"], "sourceViewHash": r["sourceViewHash"],
-                              "recoveredHash": r["recoveredHash"],
-                              "nativeTokens": r["originalTokens"], "compactTokens": r["selectedTokens"],
-                              "changed": r["changed"],
-                              "reductionPercent": 100*(1-r["selectedTokens"]/r["originalTokens"])}
-                             for k, r in shown["records"].items()]}
-save("result.json", result)
-print(json.dumps(result), flush=True)
-raise SystemExit(0 if complete else 1)
+def prompt(question, view):
+    return ('Using this captured Docker snapshot, answer the following task.\n\n' + question +
+            '\n\nIf you need the complete original snapshot, reply with {"read_original":true}.' +
+            '\n\nObservation:\n' + view)
 
+def input_hashes():
+    result = {}
+    for label, folder in (("pack", prepared.parent / "pack"), ("prepared-views", prepared)):
+        assert folder.is_dir() and not folder.is_symlink()
+        for file in sorted(folder.rglob("*")):
+            assert not file.is_symlink()
+            if file.is_file():
+                result[label + "/" + file.relative_to(folder).as_posix()] = digest(file.read_bytes())
+    return result
+
+def collect():
+    queue = deque(ledger)
+    failure = None
+    while queue and attempts < 32:
+        row = queue.popleft()
+        try:
+            row["status"] = "ACTIVE"
+            answer = ask(row, messages[row["id"]])
+            request = parse_answer(answer)
+            if isinstance(request, dict) and set(request) == {"read_original"} and request["read_original"] is True:
+                original = cases[row["snapshot"]]["recovered"]
+                reply = "Complete original snapshot:\n" + original
+                index = len(row["lookups"])
+                receipt = {"index": index, "requestRound": len(row["rounds"]) - 1,
+                           "requestAttempt": row["rounds"][-1]["attempt"],
+                           "snapshot": row["snapshot"], "originalSHA256": digest(original.encode()),
+                           "text": original, "replySHA256": digest(reply.encode())}
+                save(row["id"] + "-lookup" + str(index) + ".json", receipt)
+                row["lookups"].append({k: v for k, v in receipt.items() if k != "text"})
+                messages[row["id"]].extend([{"role": "assistant", "content": answer},
+                                             {"role": "user", "content": reply}])
+                row["status"] = "PENDING_ORIGINAL_CONTINUATION"
+                queue.append(row)
+            else:
+                row["finalAnswer"] = answer
+                row["finalAnswerSHA256"] = digest(answer.encode())
+                (out / (row["id"] + ".answer.txt")).write_bytes(answer.encode())
+                row["status"] = "FINAL" if answer.strip() else "EMPTY_FINAL"
+            checkpoint()
+            print(json.dumps({"slot": row["id"], "status": row["status"],
+                              "rounds": len(row["rounds"]), "attempts": attempts}), flush=True)
+        except Exception as error:
+            row["status"] = "ERROR"
+            failure = {"slot": row["id"], "type": type(error).__name__}
+            if isinstance(error, RuntimeError):
+                failure["reason"] = str(error)
+            checkpoint()
+            break
+    return failure, [row["id"] for row in queue]
+
+def usage(rows):
+    rounds = [rd for row in rows for rd in row["rounds"]]
+    fields = ("prompt_tokens", "completion_tokens", "total_tokens")
+    known = [rd for rd in rounds if isinstance(rd.get("usage"), dict)
+             and all(type(rd["usage"].get(k)) is int and rd["usage"][k] >= 0 for k in fields)
+             and rd["usage"]["total_tokens"] == rd["usage"]["prompt_tokens"] + rd["usage"]["completion_tokens"]]
+    # Reuse the prior sums; a known received/error usage is still an actual cost.
+    known_total = totals([{"rounds": [{**rd, "status": "COMPLETE"} for rd in known]}])
+    return {"calls": len(rounds), "knownUsageCalls": len(known),
+            "unknownUsageAttempts": [rd["attempt"] for rd in rounds if rd not in known],
+            "knownUsage": known_total, "usage": known_total if len(known) == len(rounds) else None,
+            "tokenUsageCompleteForRecordedCalls": len(known) == len(rounds)}
+
+def group(rows):
+    return {"slots": len(rows), "finalAnswers": sum(row["status"] == "FINAL" for row in rows),
+            "protocolComplete": bool(rows) and all(row["status"] == "FINAL" for row in rows),
+            "requestedOriginal": sum(len(row["lookups"]) for row in rows),
+            "originalContinuationCalls": sum(max(0, len(row["rounds"]) - 1) for row in rows),
+            **usage(rows)}
+
+assert len(sys.argv) == 3, "Usage: structural-meta-state-counts.py prepared-dir new-out-dir"
+prepared, out = (Path(value).resolve() for value in sys.argv[1:])
+assert not out.exists()
+for protected in (prepared, prepared.parent / "pack"):
+    assert out != protected and protected not in out.parents
+source_hashes = input_hashes()
+assert len(source_hashes) == 28
+assert sum(name.startswith("pack/") for name in source_hashes) == 3
+assert sum(name.startswith("prepared-views/") for name in source_hashes) == 25
+assert digest(json.dumps(sorted(source_hashes.items()), separators=(",", ":")).encode()) == INPUT_SET_SHA256
+prep_bytes = (prepared / "views.json").read_bytes()
+assert digest(prep_bytes) == "b146874edaf786ea3c6916efaf694e0b31eb4d2f45ca9aa28fe70d6e1a260481"
+prep = json.loads(prep_bytes)
+assert prep["complete"] is True and prep["exactRecoveries"] == 6
+assert prep["reportedSource"] == {"commit": "8b477d76130a5133f2d2ac4048c51c448c237747", "run": "48834849118", "runAttempt": "1"}
+assert prep["reportedPackageSHA256"] == source_hashes["pack/hugr-lean-0.8.0.tgz"] == "4339ed7324e764c9711e638fe16d0de723cb38deb77187643faa6c400c5d1201"
+installed = Path(prep["installedDist"])
+assert out != installed and installed not in out.parents
+modules = {"cli/structural-hybrid-docker.js", "cli/structural-bound-docker.js", "raw/index.js",
+    "profiles/structural/docker-bound-decode.js", "profiles/structural/docker-operational-read.js",
+    "profiles/structural/docker-state-summary.js", "profiles/structural/docker-state-summary-read.js",
+    "profiles/structural/docker-bound-admission.js", "profiles/structural/docker-operational-encode.js"}
+assert set(prep["installedModuleSHA256"]) == modules
+for name, sha in prep["installedModuleSHA256"].items():
+    assert digest((installed / name).read_bytes()) == sha
+assert prep["tokenizerSHA256"] == "e9e4dbd9f7c2a9c82cb1dc9369d319db3f96c28489337a0ea2c0c28979f2ccff"
+assert digest((installed / "cli/structural-tokenizer-assets/tokenizer.cjs").read_bytes()) == prep["tokenizerSHA256"]
+package_bytes = (installed.parent / "package.json").read_bytes()
+package = json.loads(package_bytes)
+assert prep["installedPackage"] == {"name": package["name"], "version": package["version"], "manifestSHA256": digest(package_bytes)}
+assert package["name"] == "hugr-lean" and package["version"] == "0.8.0"
+cases = {}
+for snapshot, record in prep["records"].items():
+    directory = prepared / "cases" / snapshot
+    native, compact, recovered = [(directory / name).read_bytes() for name in ("native.stdout", "compact.stdout", "recovered.stdout")]
+    assert native == recovered and digest(native) == record["nativeHash"] == record["recoveredHash"]
+    assert compact == record["view"].encode() and digest(compact) == record["viewHash"]
+    assert record["selectedTokens"] * 10 <= record["originalTokens"] * 3 and len(compact) < len(native)
+    cases[snapshot] = {"native": native.decode(), "compact": compact.decode(), "recovered": recovered.decode()}
+assert sum(record["originalTokens"] for record in prep["records"].values()) == 8610
+assert sum(record["selectedTokens"] for record in prep["records"].values()) == 2263
+assert len(TASKS) == len({task["id"] for task in TASKS}) == 9
+assert {task["snapshot"] for task in TASKS} == set(cases) and len(cases) == 6
+assert [task["scope"] for task in TASKS].count("local") == 7 and [task["scope"] for task in TASKS].count("global") == 2
+slots, messages = [], {}
+for number, task in enumerate(TASKS):
+    arms = ("native", "compact") if number % 2 == 0 else ("compact", "native")
+    for arm in arms:
+        sid = task["id"] + "-" + arm
+        message = [{"role": "user", "content": prompt(task["question"], cases[task["snapshot"]][arm])}]
+        request = {"model": MODEL, "messages": message, "provider": ROUTE}
+        slots.append({"id": sid, "task": task["id"], "snapshot": task["snapshot"], "scope": task["scope"], "arm": arm,
+                      "initialRequestSHA256": digest(json.dumps(request, ensure_ascii=False).encode())})
+        messages[sid] = message
+plan = {"scope": "Nine operational tasks on retained qualified views; contemporaneous native/compact comparison with free final answers",
+        "sourceProposalSHA256": PROPOSAL_SHA256, "gradingRubricSHA256": GRADING_RUBRIC_SHA256,
+        "tasks": TASKS, "slots": slots, "initialSlots": len(slots), "maxCalls": 32,
+        "scheduler": "round-robin; all initial slots precede continuations; each original request rejoins the queue",
+        "perSlotLookupLimit": None, "originalRequest": {"read_original": True},
+        "originalReplyPrefix": "Complete original snapshot:\n", "finalAnswerFormat": "free text; factual review is separate",
+        "promptTemplate": prompt("{question}", "{view}"), "model": MODEL, "provider": ROUTE,
+        "sourceInputSetSHA256": INPUT_SET_SHA256, "preparedManifestSHA256": digest(prep_bytes),
+        "selectionLimit": "Tasks selected from native outputs on a reused synthetic corpus; prior conversation knowledge prevents a blinding or unseen-validation claim"}
+plan_bytes = (json.dumps(plan, ensure_ascii=False, indent=2) + "\n").encode()
+execution = {"commit": os.environ.get("GITHUB_SHA"), "run": os.environ.get("GITHUB_RUN_ID"), "runAttempt": os.environ.get("GITHUB_RUN_ATTEMPT")}
+source = {"inputSHA256": source_hashes, "inputSetSHA256": INPUT_SET_SHA256,
+          "transportSource": {"artifact": 16578977898, "run": "48891815835", "commit": "f3d2b3e9a9bcb2605d0840b5b092376eb58f1031",
+                              "zipSHA256": "7f2deb26325d00eb7064e7af0f2390b8cc7aee63b05efd23abeb7cb8e71d9aa0"},
+          "qualifiedArtifact": 16550873829, "preparation": {k: v for k, v in prep.items() if k != "records"},
+          "preparedManifestSHA256": digest(prep_bytes), "planSHA256": digest(plan_bytes), "execution": execution,
+          "observations": "Exact qualified prepared views and their native counterparts; no research display or renderer",
+          "recovery": "Same optional full-original resource for both arms, replaying retained byte-exact recovery evidence; no new CLI recovery execution",
+          "settings": "provider defaults; no retries; every attempted model call is retained"}
+out.mkdir(mode=0o700)
+(out / "plan.json").write_bytes(plan_bytes)
+(out / "prepared-views.json").write_bytes(prep_bytes)
+save("source.json", source)
+key = os.environ["LEAN_OPENROUTER_NATIVE_TEST_KEY"]
+assert digest(key.encode()) == "f210970228157b54b4c900a37eda4d305f1c9715e57ece9cbbe850d707171936"
+
+ledger = [{**slot, "rounds": [], "lookups": [], "status": "PENDING", "finalAnswer": None, "finalAnswerSHA256": None} for slot in slots]
+attempts, last = 0, 0.0
+opener = urllib.request.build_opener(NoRedirect())
+checkpoint()
+failure, queued = collect()
+protocol_complete = failure is None and all(row["status"] == "FINAL" for row in ledger)
+all_usage = usage(ledger)
+all_calls = sorted([{"slot": row["id"], "task": row["task"], "arm": row["arm"], "scope": row["scope"], "round": number, **rd}
+                    for row in ledger for number, rd in enumerate(row["rounds"])], key=lambda rd: rd["attempt"])
+result = {"model": MODEL, "planSHA256": digest(plan_bytes), "execution": execution,
+          "protocolComplete": protocol_complete, "semanticEvaluation": "Not performed by this collector; independent free-answer factual rubric is frozen in the plan",
+          "attempts": attempts, "recordedCalls": len(all_calls), "plannedInitialSlots": len(slots), "failure": failure,
+          "requestCapReached": attempts >= 32, "queuedSlots": queued,
+          "unfinishedSlots": [row["id"] for row in ledger if row["status"] != "FINAL"],
+          "notDispatchedSlots": [row["id"] for row in ledger if not row["rounds"]],
+          "usageAccountingComplete": all_usage["tokenUsageCompleteForRecordedCalls"] and len(all_calls) == attempts,
+          "allUsage": all_usage, "byArm": {arm: group([row for row in ledger if row["arm"] == arm]) for arm in ("native", "compact")},
+          "byScope": {scope: {arm: group([row for row in ledger if row["scope"] == scope and row["arm"] == arm])
+                              for arm in ("native", "compact")} for scope in ("local", "global")},
+          "byTask": {task["id"]: {arm: group([row for row in ledger if row["task"] == task["id"] and row["arm"] == arm])
+                                  for arm in ("native", "compact")} for task in TASKS},
+          "slots": ledger, "calls": all_calls, "sourceInputFilesUnchanged": input_hashes() == source_hashes,
+          "scope": "Neutral task/resource collection on frozen qualified outputs. Protocol completion is not factual acceptance or a product qualification."}
+save("result.json", result)
+print(json.dumps({"protocolComplete": protocol_complete, "attempts": attempts, "byArm": result["byArm"], "failure": failure}), flush=True)
+raise SystemExit(0 if protocol_complete else 1)

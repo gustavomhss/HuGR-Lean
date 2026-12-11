@@ -1,5 +1,17 @@
 # Literal ports across all ten existing tasks
 
+> **Methodological correction, 2026-12-11.** These numbers describe the
+> earlier controlled-table protocol. That protocol explicitly told the model
+> to answer a complete seven-column table directly and to retrieve required
+> encoded fields instead of decoding them. Its task mix emphasized global
+> enumeration or exact-row reconstruction, used a research-only name lookup,
+> and limited each slot to one lookup. Identical wording therefore did not
+> imply representation-neutral behavior. Retain every measured result, but do
+> not use this campaign as a general verdict on normal Lean-assisted work or
+> as a causal estimate of the display change. The
+> [corrected operational-task comparison](STRUCTURAL-OPERATIONAL-TASKS.md)
+> uses the qualified outputs, ordinary answers and optional original access.
+
 **Answer quality and evidence coverage PASS; aggregate economy FAIL.** Both
 arms answered **10/10 correctly**. All 28 calls used **45,277 native / 61,394
 selected-ports tokens**, a **16,117-token increase (+35.60%)**. Compact still
