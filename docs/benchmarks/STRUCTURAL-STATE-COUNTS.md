@@ -10,7 +10,21 @@ Native answered directly in all eight cases; compact used six row lookups.
 Total usage was 32,346 native versus 34,131 compact tokens. The installed
 recovery proof and the per-view 70% output floor remain qualified.
 
-The latest [prompt-only follow-up on the exact roster views](STRUCTURAL-REQUIRED-FIELDS-PROMPT.md)
+The newest [repeated visible-format diagnostic](STRUCTURAL-VISIBLE-FORMAT.md)
+compares native, the current roster and explicit per-row states on **two reused
+visible-field tasks, four repetitions each**. All 24 answers are correct and
+direct. The complete all-call sums are **19,305 native / 35,709 current /
+17,643 explicit tokens**: explicit uses **50.59% less than current** and
+**8.61% less than native** in this run. It wins 7/8 triplets against current
+and 5/8 against native. Nearly half the primary saving comes from one costly
+current response, retained in full; cache exposure also differs. The actual
+six selected views reduce **8,610 → 1,837 tokens (78.66%)**, with four explicit
+rosters and two unchanged fallbacks. Independent audits pass. This limited
+diagnostic supports retaining a research candidate, not general inference
+savings or a production-policy change. All calls, losses and limits are in the
+report and [run 48878236526](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48878236526).
+
+The preceding [ten-task prompt-only follow-up on the exact roster views](STRUCTURAL-REQUIRED-FIELDS-PROMPT.md)
 generalizes immediate retrieval to any required missing or encoded field.
 Both arms answer **10/10 correctly**, with native answering directly throughout.
 All 28 calls total **41,792 native / 54,627 compact tokens (+30.71%)**. Original
