@@ -1,0 +1,48 @@
+name: dominance W05 GraphQL existing foreground route witness
+on:
+  push:
+    branches:
+      - dominance/w05-graphql-introspection
+    paths:
+      - .github/workflows/dominance-w05-graphql-native-witness.yml
+      - scripts/dominance/w05-graphql-native-*
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  witness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Freeze product, previously qualified research and historical trials
+        run: |
+          git diff --exit-code 1af3ec14ff33f857e3e29ac044edac5b4362a9bc HEAD -- src tests package.json package-lock.json scripts/dominance/w05-graphql-direct-* scripts/dominance/w05-graphql-inverse* scripts/dominance/w05-graphql-utility-* scripts/dominance/w05-graphql-taskcycle-* scripts/dominance/w05-graphql-cycle-* scripts/dominance/w05-graphql-latency*
+          node --check scripts/dominance/w05-graphql-native-overlay.mjs
+          node --check scripts/dominance/w05-graphql-native-study.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          npm run build
+          npm install --prefix "$RUNNER_TEMP/native-oracles" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          test -x /usr/bin/curl && test -x /usr/bin/ruby && command -v python3 && command -v openssl
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-taskcycle-evidence-2a8211e164370660ceffe39e41b073684e22f094
+          run-id: 48673919235
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/evidence
+      - name: Pack actual Lean, isolate experimental overlay and observe loopback native curl
+        run: node --import tsx scripts/dominance/w05-graphql-native-study.mjs "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/native-results" "$RUNNER_TEMP/native-oracles"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-graphql-native-witness-${{ github.sha }}
+          path: ${{ runner.temp }}/native-results/
+          if-no-files-found: warn
