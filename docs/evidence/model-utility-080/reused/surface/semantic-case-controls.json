@@ -1,0 +1,282 @@
+{
+  "sourceSha": "624da70d48e601b9e602790db987ecf7e57284d3",
+  "packageSha256": "e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687",
+  "cases": 24,
+  "checks": [
+    {
+      "id": "structured-json",
+      "control": {
+        "completeness": "truncated"
+      },
+      "status": "passthrough",
+      "reason": "incomplete_observation"
+    },
+    {
+      "id": "structured-json",
+      "control": {
+        "termination": {
+          "kind": "exited",
+          "code": 1
+        }
+      },
+      "status": "passthrough",
+      "reason": "nonzero_exit"
+    },
+    {
+      "id": "structured-table",
+      "control": {
+        "completeness": "truncated"
+      },
+      "status": "passthrough",
+      "reason": "incomplete_observation"
+    },
+    {
+      "id": "structured-table",
+      "control": {
+        "termination": {
+          "kind": "exited",
+          "code": 1
+        }
+      },
+      "status": "passthrough",
+      "reason": "nonzero_exit"
+    },
+    {
+      "id": "structured-progress",
+      "control": {
+        "completeness": "truncated"
+      },
+      "status": "passthrough",
+      "reason": "incomplete_observation"
+    },
+    {
+      "id": "structured-progress",
+      "control": {
+        "termination": {
+          "kind": "exited",
+          "code": 1
+        }
+      },
+      "status": "passthrough",
+      "reason": "nonzero_exit"
+    },
+    {
+      "id": "structured-processes",
+      "control": {
+        "completeness": "truncated"
+      },
+      "status": "passthrough",
+      "reason": "incomplete_observation"
+    },
+    {
+      "id": "structured-processes",
+      "control": {
+        "termination": {
+          "kind": "exited",
+          "code": 1
+        }
+      },
+      "status": "passthrough",
+      "reason": "nonzero_exit"
+    },
+    {
+      "id": "structured-files",
+      "control": {
+        "completeness": "truncated"
+      },
+      "status": "passthrough",
+      "reason": "incomplete_observation"
+    },
+    {
+      "id": "structured-files",
+      "control": {
+        "termination": {
+          "kind": "exited",
+          "code": 1
+        }
+      },
+      "status": "passthrough",
+      "reason": "nonzero_exit"
+    },
+    {
+      "id": "structured-windows",
+      "control": {
+        "completeness": "truncated"
+      },
+      "status": "passthrough",
+      "reason": "incomplete_observation"
+    },
+    {
+      "id": "structured-windows",
+      "control": {
+        "termination": {
+          "kind": "exited",
+          "code": 1
+        }
+      },
+      "status": "passthrough",
+      "reason": "nonzero_exit"
+    },
+    {
+      "id": "structured-events",
+      "control": {
+        "completeness": "truncated"
+      },
+      "status": "passthrough",
+      "reason": "incomplete_observation"
+    },
+    {
+      "id": "structured-events",
+      "control": {
+        "termination": {
+          "kind": "exited",
+          "code": 1
+        }
+      },
+      "status": "passthrough",
+      "reason": "nonzero_exit"
+    },
+    {
+      "id": "structured-accessibility",
+      "control": {
+        "completeness": "truncated"
+      },
+      "status": "passthrough",
+      "reason": "incomplete_observation"
+    },
+    {
+      "id": "structured-accessibility",
+      "control": {
+        "termination": {
+          "kind": "exited",
+          "code": 1
+        }
+      },
+      "status": "passthrough",
+      "reason": "nonzero_exit"
+    },
+    {
+      "id": "structured-accessibility-properties",
+      "control": {
+        "completeness": "truncated"
+      },
+      "status": "passthrough",
+      "reason": "incomplete_observation"
+    },
+    {
+      "id": "structured-accessibility-properties",
+      "control": {
+        "termination": {
+          "kind": "exited",
+          "code": 1
+        }
+      },
+      "status": "passthrough",
+      "reason": "nonzero_exit"
+    },
+    {
+      "id": "structured-accessibility-scope",
+      "control": {
+        "completeness": "truncated"
+      },
+      "status": "passthrough",
+      "reason": "incomplete_observation"
+    },
+    {
+      "id": "structured-accessibility-scope",
+      "control": {
+        "termination": {
+          "kind": "exited",
+          "code": 1
+        }
+      },
+      "status": "passthrough",
+      "reason": "nonzero_exit"
+    },
+    {
+      "id": "auto-cli-ps",
+      "control": "truncated",
+      "status": "passthrough",
+      "reason": "incomplete_or_failed_tool"
+    },
+    {
+      "id": "auto-cli-ls",
+      "control": "truncated",
+      "status": "passthrough",
+      "reason": "incomplete_or_failed_tool"
+    },
+    {
+      "id": "auto-cli-ffmpeg",
+      "control": "truncated",
+      "status": "passthrough",
+      "reason": "incomplete_or_failed_tool"
+    },
+    {
+      "id": "auto-files-glob",
+      "control": "truncated",
+      "status": "passthrough",
+      "reason": "incomplete_or_failed_tool"
+    },
+    {
+      "id": "auto-files-directory",
+      "control": "truncated",
+      "status": "passthrough",
+      "reason": "incomplete_or_failed_tool"
+    },
+    {
+      "id": "auto-files-grep",
+      "control": "truncated",
+      "status": "passthrough",
+      "reason": "incomplete_or_failed_tool"
+    },
+    {
+      "id": "auto-snapshot-playwright-before",
+      "control": "truncated",
+      "status": "passthrough",
+      "reason": "incomplete_or_failed_tool"
+    },
+    {
+      "id": "auto-snapshot-devtools-before",
+      "control": "truncated",
+      "status": "passthrough",
+      "reason": "incomplete_or_failed_tool"
+    },
+    {
+      "id": "auto-snapshot-playwright-modal",
+      "control": "truncated",
+      "status": "passthrough",
+      "reason": "incomplete_or_failed_tool"
+    },
+    {
+      "id": "auto-snapshot-devtools-modal",
+      "control": "truncated",
+      "status": "passthrough",
+      "reason": "incomplete_or_failed_tool"
+    },
+    {
+      "id": "auto-cdp-modal",
+      "control": "truncated",
+      "status": "passthrough",
+      "reason": "incomplete_or_failed_tool"
+    },
+    {
+      "id": "auto-json-playwright-dom",
+      "control": "truncated",
+      "status": "passthrough",
+      "reason": "incomplete_or_failed_tool"
+    },
+    {
+      "id": "auto-json-mcp-json",
+      "control": "truncated",
+      "status": "passthrough",
+      "reason": "incomplete_or_failed_tool"
+    },
+    {
+      "id": "auto-json-mcp-ndjson",
+      "control": "truncated",
+      "status": "passthrough",
+      "reason": "incomplete_or_failed_tool"
+    }
+  ],
+  "method": "exact installed API vs compiled CLI/direct explicit hook, plus passthrough refusal controls; no inference or actual host invocation"
+}

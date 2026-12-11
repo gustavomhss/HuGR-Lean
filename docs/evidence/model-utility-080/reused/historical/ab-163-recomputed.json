@@ -1,0 +1,426 @@
+{
+  "source_commit": "6929a7fec5420a7424ab3a31f4a65a84831ef89a",
+  "source_sha256": "12362de0293239b8d4bdb59bd6ad54e99ca00d5900a342e5d700f296519501ae",
+  "schema_note": "OpenCode export excludes cache from input and reasoning from output. Reconstructed subtotals lack raw provider receipts and excluded-attempt usage.",
+  "pairs": [
+    {
+      "task": "t1-rust-semver",
+      "run": "r3",
+      "base": {
+        "input": 327268,
+        "output_visible": 1261,
+        "reasoning": 174,
+        "total_reconstructed": 328703,
+        "calls": 11,
+        "success": true,
+        "summaries": 0,
+        "recalls": 0,
+        "extra_reads": 0
+      },
+      "lean": {
+        "input": 259243,
+        "output_visible": 1162,
+        "reasoning": 445,
+        "total_reconstructed": 260850,
+        "calls": 13,
+        "success": true,
+        "summaries": 3,
+        "recalls": 0,
+        "extra_reads": 2
+      },
+      "delta_input": -68025,
+      "delta_total": -67853,
+      "delta_total_pct": -20.6426470096105,
+      "input_down_total_up": false
+    },
+    {
+      "task": "t2-go-pflag",
+      "run": "r3",
+      "base": {
+        "input": 278230,
+        "output_visible": 1426,
+        "reasoning": 386,
+        "total_reconstructed": 280042,
+        "calls": 12,
+        "success": true,
+        "summaries": 0,
+        "recalls": 0,
+        "extra_reads": 0
+      },
+      "lean": {
+        "input": 126006,
+        "output_visible": 881,
+        "reasoning": 205,
+        "total_reconstructed": 127092,
+        "calls": 11,
+        "success": true,
+        "summaries": 1,
+        "recalls": 0,
+        "extra_reads": 3
+      },
+      "delta_input": -152224,
+      "delta_total": -152950,
+      "delta_total_pct": -54.616807478878165,
+      "input_down_total_up": false
+    },
+    {
+      "task": "t3-py-more-itertools",
+      "run": "r1",
+      "base": {
+        "input": 212497,
+        "output_visible": 1234,
+        "reasoning": 972,
+        "total_reconstructed": 214703,
+        "calls": 18,
+        "success": true,
+        "summaries": 0,
+        "recalls": 0,
+        "extra_reads": 3
+      },
+      "lean": {
+        "input": 178197,
+        "output_visible": 1024,
+        "reasoning": 756,
+        "total_reconstructed": 179977,
+        "calls": 18,
+        "success": true,
+        "summaries": 0,
+        "recalls": 0,
+        "extra_reads": 4
+      },
+      "delta_input": -34300,
+      "delta_total": -34726,
+      "delta_total_pct": -16.1739705546732,
+      "input_down_total_up": false
+    },
+    {
+      "task": "t3-py-more-itertools",
+      "run": "r3",
+      "base": {
+        "input": 370403,
+        "output_visible": 1690,
+        "reasoning": 1734,
+        "total_reconstructed": 373827,
+        "calls": 28,
+        "success": false,
+        "summaries": 0,
+        "recalls": 0,
+        "extra_reads": 6
+      },
+      "lean": {
+        "input": 159320,
+        "output_visible": 1021,
+        "reasoning": 438,
+        "total_reconstructed": 160779,
+        "calls": 17,
+        "success": true,
+        "summaries": 0,
+        "recalls": 0,
+        "extra_reads": 5
+      },
+      "delta_input": -211083,
+      "delta_total": -213048,
+      "delta_total_pct": -56.99106806089448,
+      "input_down_total_up": false
+    },
+    {
+      "task": "t4-vitest-ufo",
+      "run": "r1",
+      "base": {
+        "input": 108686,
+        "output_visible": 881,
+        "reasoning": 0,
+        "total_reconstructed": 109567,
+        "calls": 11,
+        "success": true,
+        "summaries": 0,
+        "recalls": 0,
+        "extra_reads": 1
+      },
+      "lean": {
+        "input": 98289,
+        "output_visible": 893,
+        "reasoning": 117,
+        "total_reconstructed": 99299,
+        "calls": 10,
+        "success": true,
+        "summaries": 1,
+        "recalls": 0,
+        "extra_reads": 1
+      },
+      "delta_input": -10397,
+      "delta_total": -10268,
+      "delta_total_pct": -9.37143482983015,
+      "input_down_total_up": false
+    },
+    {
+      "task": "t5-git-review",
+      "run": "r1",
+      "base": {
+        "input": 185186,
+        "output_visible": 2098,
+        "reasoning": 113,
+        "total_reconstructed": 187397,
+        "calls": 10,
+        "success": true,
+        "summaries": 0,
+        "recalls": 0,
+        "extra_reads": 0
+      },
+      "lean": {
+        "input": 130220,
+        "output_visible": 1817,
+        "reasoning": 78,
+        "total_reconstructed": 132115,
+        "calls": 10,
+        "success": true,
+        "summaries": 5,
+        "recalls": 0,
+        "extra_reads": 0
+      },
+      "delta_input": -54966,
+      "delta_total": -55282,
+      "delta_total_pct": -29.499938632955704,
+      "input_down_total_up": false
+    },
+    {
+      "task": "t5-git-review",
+      "run": "r2",
+      "base": {
+        "input": 145494,
+        "output_visible": 1532,
+        "reasoning": 127,
+        "total_reconstructed": 147153,
+        "calls": 7,
+        "success": true,
+        "summaries": 0,
+        "recalls": 0,
+        "extra_reads": 0
+      },
+      "lean": {
+        "input": 104399,
+        "output_visible": 1712,
+        "reasoning": 159,
+        "total_reconstructed": 106270,
+        "calls": 10,
+        "success": true,
+        "summaries": 2,
+        "recalls": 0,
+        "extra_reads": 0
+      },
+      "delta_input": -41095,
+      "delta_total": -40883,
+      "delta_total_pct": -27.78264799222578,
+      "input_down_total_up": false
+    },
+    {
+      "task": "t6-ci-log",
+      "run": "r2",
+      "base": {
+        "input": 74427,
+        "output_visible": 792,
+        "reasoning": 97,
+        "total_reconstructed": 75316,
+        "calls": 7,
+        "success": true,
+        "summaries": 0,
+        "recalls": 0,
+        "extra_reads": 0
+      },
+      "lean": {
+        "input": 161073,
+        "output_visible": 1310,
+        "reasoning": 158,
+        "total_reconstructed": 162541,
+        "calls": 13,
+        "success": true,
+        "summaries": 2,
+        "recalls": 0,
+        "extra_reads": 2
+      },
+      "delta_input": 86646,
+      "delta_total": 87225,
+      "delta_total_pct": 115.81204524934941,
+      "input_down_total_up": false
+    },
+    {
+      "task": "t6-ci-log",
+      "run": "r3",
+      "base": {
+        "input": 277858,
+        "output_visible": 1103,
+        "reasoning": 0,
+        "total_reconstructed": 278961,
+        "calls": 11,
+        "success": true,
+        "summaries": 0,
+        "recalls": 0,
+        "extra_reads": 2
+      },
+      "lean": {
+        "input": 113808,
+        "output_visible": 815,
+        "reasoning": 83,
+        "total_reconstructed": 114706,
+        "calls": 11,
+        "success": true,
+        "summaries": 2,
+        "recalls": 0,
+        "extra_reads": 0
+      },
+      "delta_input": -164050,
+      "delta_total": -164255,
+      "delta_total_pct": -58.8809905327268,
+      "input_down_total_up": false
+    },
+    {
+      "task": "t7-large-file",
+      "run": "r1",
+      "base": {
+        "input": 70611,
+        "output_visible": 1518,
+        "reasoning": 221,
+        "total_reconstructed": 72350,
+        "calls": 7,
+        "success": true,
+        "summaries": 0,
+        "recalls": 0,
+        "extra_reads": 5
+      },
+      "lean": {
+        "input": 195806,
+        "output_visible": 2336,
+        "reasoning": 0,
+        "total_reconstructed": 198142,
+        "calls": 16,
+        "success": false,
+        "summaries": 0,
+        "recalls": 0,
+        "extra_reads": 9
+      },
+      "delta_input": 125195,
+      "delta_total": 125792,
+      "delta_total_pct": 173.86592950932965,
+      "input_down_total_up": false
+    },
+    {
+      "task": "t7-large-file",
+      "run": "r3",
+      "base": {
+        "input": 112393,
+        "output_visible": 1724,
+        "reasoning": 226,
+        "total_reconstructed": 114343,
+        "calls": 10,
+        "success": true,
+        "summaries": 0,
+        "recalls": 0,
+        "extra_reads": 7
+      },
+      "lean": {
+        "input": 190671,
+        "output_visible": 2090,
+        "reasoning": 276,
+        "total_reconstructed": 193037,
+        "calls": 16,
+        "success": true,
+        "summaries": 0,
+        "recalls": 0,
+        "extra_reads": 6
+      },
+      "delta_input": 78278,
+      "delta_total": 78694,
+      "delta_total_pct": 68.82275259526162,
+      "input_down_total_up": false
+    },
+    {
+      "task": "t8-control",
+      "run": "r2",
+      "base": {
+        "input": 50335,
+        "output_visible": 355,
+        "reasoning": 0,
+        "total_reconstructed": 50690,
+        "calls": 5,
+        "success": true,
+        "summaries": 0,
+        "recalls": 0,
+        "extra_reads": 0
+      },
+      "lean": {
+        "input": 39585,
+        "output_visible": 572,
+        "reasoning": 17,
+        "total_reconstructed": 40174,
+        "calls": 5,
+        "success": true,
+        "summaries": 1,
+        "recalls": 0,
+        "extra_reads": 0
+      },
+      "delta_input": -10750,
+      "delta_total": -10516,
+      "delta_total_pct": -20.745709212862497,
+      "input_down_total_up": false
+    }
+  ],
+  "totals": {
+    "base": {
+      "input": 2213388,
+      "output_visible": 15614,
+      "reasoning": 4050,
+      "total_reconstructed": 2233052,
+      "calls": 137,
+      "summaries": 0,
+      "recalls": 0,
+      "extra_reads": 24
+    },
+    "lean": {
+      "input": 1756617,
+      "output_visible": 15633,
+      "reasoning": 2732,
+      "total_reconstructed": 1774982,
+      "calls": 150,
+      "summaries": 17,
+      "recalls": 0,
+      "extra_reads": 32
+    }
+  },
+  "excluded": [
+    {
+      "runId": "t1-rust-semver__base__r1",
+      "attempt": 1,
+      "reason": "no-session: OpenCode exited after 37 s without creating a session while the disk was full; cell not rerun"
+    },
+    {
+      "runId": "t2-go-pflag__base__r2",
+      "attempt": 1,
+      "reason": "no-session: OpenCode exited after 37 s without creating a session while the disk was full; cell not rerun"
+    },
+    {
+      "runId": "t3-py-more-itertools__lean__r1",
+      "attempt": 1,
+      "reason": "ENOSPC in a pytest tool output; disk-full takes precedence over the timeout"
+    },
+    {
+      "runId": "t3-py-more-itertools__lean__r3",
+      "attempt": 1,
+      "reason": "ENOSPC in a pytest tool output; disk-full takes precedence over the timeout"
+    },
+    {
+      "runId": "t4-vitest-ufo__lean__r3",
+      "attempt": 1,
+      "reason": "workspace-clone: ENOSPC while cloning the template; no session started; cell not rerun (not needed for the 24-record plan)"
+    },
+    {
+      "runId": "t7-large-file__lean__r3",
+      "attempt": 1,
+      "reason": "disk-full: ENOSPC during the session (951 s); redone from a fresh workspace"
+    },
+    {
+      "runId": "t7-large-file__lean__r3",
+      "attempt": 2,
+      "reason": "no-session: OpenCode exited after 36 s without creating a session while the disk was full; redone"
+    }
+  ]
+}

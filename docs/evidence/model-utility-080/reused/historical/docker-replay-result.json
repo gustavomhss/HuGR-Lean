@@ -1,0 +1,319 @@
+{
+  "schema": "hugr-lean/validation/docker-historical-replay/1",
+  "base": "624da70d48e601b9e602790db987ecf7e57284d3",
+  "oldPackageSha256": "f803ac2a694416fb8a850b497ee18afc12fb2d900ce066815274833165ae9515",
+  "newPackageSha256": "e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687",
+  "artifact": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47470151847/artifacts/15911845218",
+  "artifactSha256": "1e3a1202f3ce16ce97f5ace30ca4248c9cb2f730ea8177ab08e997b013d5ebed",
+  "fileIdentity": [
+    {
+      "path": "dist/profiles/docker-ps.js",
+      "oldSha256": "74fc2fecaf4607f47940e27eca105104ea35a07576f7fb7189d680ee70d04ccd",
+      "newSha256": "74fc2fecaf4607f47940e27eca105104ea35a07576f7fb7189d680ee70d04ccd",
+      "identical": true
+    },
+    {
+      "path": "dist/cli/docker-ps.js",
+      "oldSha256": "7636ef51b7313bb79d55391b5627f4615266400ac77775f0feb018ebf8f314a7",
+      "newSha256": "7636ef51b7313bb79d55391b5627f4615266400ac77775f0feb018ebf8f314a7",
+      "identical": true
+    },
+    {
+      "path": "dist/core/index.js",
+      "oldSha256": "e22b844192eb9a9972fec9a273b242aa1d58e7392bfba264fb23e625c57ce9da",
+      "newSha256": "e22b844192eb9a9972fec9a273b242aa1d58e7392bfba264fb23e625c57ce9da",
+      "identical": true
+    },
+    {
+      "path": "dist/core/engine.js",
+      "oldSha256": "7c4f9c43f06056fdcb661b58e1710f3b1a496ceb5670091d68347151191e4014",
+      "newSha256": "64114db38aae1da9da6d37b0dd2c7e201bfc682e9535ddb4a1be5e85bc264894",
+      "identical": false
+    },
+    {
+      "path": "dist/core/command.js",
+      "oldSha256": "e29d480c5b04cb9adc117c781581ed0da4f0c82d2e25ceaf26a3c0413113f1d6",
+      "newSha256": "e29d480c5b04cb9adc117c781581ed0da4f0c82d2e25ceaf26a3c0413113f1d6",
+      "identical": true
+    },
+    {
+      "path": "dist/core/normalize.js",
+      "oldSha256": "5255b027b3366594069dc7e1465e00940dab4a1a8ce40e48523ec89def0b541f",
+      "newSha256": "5255b027b3366594069dc7e1465e00940dab4a1a8ce40e48523ec89def0b541f",
+      "identical": true
+    },
+    {
+      "path": "dist/core/lines.js",
+      "oldSha256": "6530753a4da7053fd277c596153728bbc61feefe5332da2dbffcca64ac15d580",
+      "newSha256": "6530753a4da7053fd277c596153728bbc61feefe5332da2dbffcca64ac15d580",
+      "identical": true
+    },
+    {
+      "path": "dist/core/profile-selection.js",
+      "oldSha256": "f3b840646a972b347bf7d51079e1edc2ee9028a173a423da1c255df0e7d1dda3",
+      "newSha256": "f3b840646a972b347bf7d51079e1edc2ee9028a173a423da1c255df0e7d1dda3",
+      "identical": true
+    },
+    {
+      "path": "dist/profiles/index.js",
+      "oldSha256": "f87ec7bf38ae431edb9d8222de15cc17c3c792f83bde28e5690f81dde5bfc167",
+      "newSha256": "bfb9969a24dea3be760f28db79acf14d745e5169e8c7df29ba919bff599e1fbd",
+      "identical": false
+    },
+    {
+      "path": "dist/cli/runner.js",
+      "oldSha256": "420f0afb968881d7c8bb777a01d5b1b417f24b8e410f8089d4d9e849abccde5a",
+      "newSha256": "70765a1656875f097d2f0bf97b27c09becebdd3713b08984dd904e6c4f738d47",
+      "identical": false
+    },
+    {
+      "path": "dist/cli/shell-relay.js",
+      "oldSha256": "fd16aa5d9d074adb09d9354b609000819645f34d05e1bb97f5bf915bab22d1c0",
+      "newSha256": "e5f14edcdcf1ae5103971178ed084bfa36101e6be5cfc40595bb9c9ac7c7d094",
+      "identical": false
+    },
+    {
+      "path": "dist/cli/global.js",
+      "oldSha256": "c945706e520f52709697b3616b7c9fba78200b5d60e97a06be1bffa461fbf37d",
+      "newSha256": "59dc32ddb3dd9da2e99ab6d1ded3c6820e2c02151653f8c891776e25de3d308f",
+      "identical": false
+    },
+    {
+      "path": "dist/cli/global-run.js",
+      "oldSha256": "ff67880709f54e3fa748394a81e9c3ded8a409724cb19cddeece6edaa316ed5b",
+      "newSha256": "1c49d960949c32b0a2d6be4df5d5d6ded42abf6b5e7eecf9d5c3531d66660409",
+      "identical": false
+    },
+    {
+      "path": "dist/cli/docker-context.js",
+      "oldSha256": "03d7c6c7eb9f0fa50cae5de5dcf32c5ff609559f7f8db594ec7bfc8f668c6034",
+      "newSha256": "03d7c6c7eb9f0fa50cae5de5dcf32c5ff609559f7f8db594ec7bfc8f668c6034",
+      "identical": true
+    },
+    {
+      "path": "dist/cli/foreground-terminal.js",
+      "oldSha256": "63a42c2616df44e5b7ef1d10207bff26a666c0941110ce9e79817f96d5f1b90b",
+      "newSha256": "822d779dc6a2874ab56342f132354dbadf51314ddb8b26b7a87e44e0ae3ca230",
+      "identical": false
+    }
+  ],
+  "cases": [
+    {
+      "sourcePath": "execution/terminal-off.native.stdout",
+      "historicalCommand": "docker ps -a",
+      "replayCommand": "docker ps",
+      "inputSha256": "e4d42e75ea2006494376e7c20eab79a915827c1c5354be6094b5c6d5b4c59530",
+      "inputBytes": 656,
+      "outputBytes": 463,
+      "outputSha256": "f95507ba8424baee7abb001ffec5653d2fa0b68b32b87fd6970af9c92d296171",
+      "identical": true,
+      "historicalModelConsumedExactPayload": false,
+      "limitation": "Alias presentation equivalence on archived ps -a data; not a native capture or model run of this alias."
+    },
+    {
+      "sourcePath": "execution/terminal-off.native.stdout",
+      "historicalCommand": "docker ps -a",
+      "replayCommand": "docker ps -a",
+      "inputSha256": "e4d42e75ea2006494376e7c20eab79a915827c1c5354be6094b5c6d5b4c59530",
+      "inputBytes": 656,
+      "outputBytes": 463,
+      "outputSha256": "f95507ba8424baee7abb001ffec5653d2fa0b68b32b87fd6970af9c92d296171",
+      "identical": true,
+      "historicalModelConsumedExactPayload": false,
+      "limitation": "Offline deterministic renderer replay, not a new native harness execution."
+    },
+    {
+      "sourcePath": "execution/terminal-off.native.stdout",
+      "historicalCommand": "docker ps -a",
+      "replayCommand": "docker ps --all",
+      "inputSha256": "e4d42e75ea2006494376e7c20eab79a915827c1c5354be6094b5c6d5b4c59530",
+      "inputBytes": 656,
+      "outputBytes": 463,
+      "outputSha256": "f95507ba8424baee7abb001ffec5653d2fa0b68b32b87fd6970af9c92d296171",
+      "identical": true,
+      "historicalModelConsumedExactPayload": false,
+      "limitation": "Alias presentation equivalence on archived ps -a data; not a native capture or model run of this alias."
+    },
+    {
+      "sourcePath": "execution/harness-off/native.stdout",
+      "historicalCommand": "docker ps -a",
+      "replayCommand": "docker ps",
+      "inputSha256": "cba22b33f55f15da81cf30fc89d308c15fc2a667f2c625e04d078d9cb73bd26d",
+      "inputBytes": 660,
+      "outputBytes": 468,
+      "outputSha256": "0b9b5db88e2853c8384c8c5a8543047f134fb6f51b0914a314144b1ab50da14d",
+      "identical": true,
+      "historicalModelConsumedExactPayload": false,
+      "limitation": "Alias presentation equivalence on archived ps -a data; not a native capture or model run of this alias."
+    },
+    {
+      "sourcePath": "execution/harness-off/native.stdout",
+      "historicalCommand": "docker ps -a",
+      "replayCommand": "docker ps -a",
+      "inputSha256": "cba22b33f55f15da81cf30fc89d308c15fc2a667f2c625e04d078d9cb73bd26d",
+      "inputBytes": 660,
+      "outputBytes": 468,
+      "outputSha256": "0b9b5db88e2853c8384c8c5a8543047f134fb6f51b0914a314144b1ab50da14d",
+      "identical": true,
+      "historicalModelConsumedExactPayload": false,
+      "limitation": "Offline deterministic renderer replay, not a new native harness execution."
+    },
+    {
+      "sourcePath": "execution/harness-off/native.stdout",
+      "historicalCommand": "docker ps -a",
+      "replayCommand": "docker ps --all",
+      "inputSha256": "cba22b33f55f15da81cf30fc89d308c15fc2a667f2c625e04d078d9cb73bd26d",
+      "inputBytes": 660,
+      "outputBytes": 468,
+      "outputSha256": "0b9b5db88e2853c8384c8c5a8543047f134fb6f51b0914a314144b1ab50da14d",
+      "identical": true,
+      "historicalModelConsumedExactPayload": false,
+      "limitation": "Alias presentation equivalence on archived ps -a data; not a native capture or model run of this alias."
+    },
+    {
+      "sourcePath": "execution/terminal-on.native.stdout",
+      "historicalCommand": "docker ps -a",
+      "replayCommand": "docker ps",
+      "inputSha256": "9dcaa7d4540d1bf9036cfb51e9175c60c6d1d6119640dbc3d6fa090d444adc1e",
+      "inputBytes": 668,
+      "outputBytes": 474,
+      "outputSha256": "52d7acf45db3eff395c4b49cdefff8e922f6520587399e7cbf39fd0b69849934",
+      "identical": true,
+      "historicalModelConsumedExactPayload": false,
+      "limitation": "Alias presentation equivalence on archived ps -a data; not a native capture or model run of this alias."
+    },
+    {
+      "sourcePath": "execution/terminal-on.native.stdout",
+      "historicalCommand": "docker ps -a",
+      "replayCommand": "docker ps -a",
+      "inputSha256": "9dcaa7d4540d1bf9036cfb51e9175c60c6d1d6119640dbc3d6fa090d444adc1e",
+      "inputBytes": 668,
+      "outputBytes": 474,
+      "outputSha256": "52d7acf45db3eff395c4b49cdefff8e922f6520587399e7cbf39fd0b69849934",
+      "identical": true,
+      "historicalModelConsumedExactPayload": false,
+      "limitation": "Offline deterministic renderer replay, not a new native harness execution."
+    },
+    {
+      "sourcePath": "execution/terminal-on.native.stdout",
+      "historicalCommand": "docker ps -a",
+      "replayCommand": "docker ps --all",
+      "inputSha256": "9dcaa7d4540d1bf9036cfb51e9175c60c6d1d6119640dbc3d6fa090d444adc1e",
+      "inputBytes": 668,
+      "outputBytes": 474,
+      "outputSha256": "52d7acf45db3eff395c4b49cdefff8e922f6520587399e7cbf39fd0b69849934",
+      "identical": true,
+      "historicalModelConsumedExactPayload": false,
+      "limitation": "Alias presentation equivalence on archived ps -a data; not a native capture or model run of this alias."
+    },
+    {
+      "sourcePath": "execution/harness-on/native.stdout",
+      "historicalCommand": "docker ps -a",
+      "replayCommand": "docker ps",
+      "inputSha256": "6a2392b2244db644db603d1a9bd446bf6ad6c8f5b364ebe13d944c766a11231d",
+      "inputBytes": 668,
+      "outputBytes": 474,
+      "outputSha256": "8d0a84f57cb96cf17af246185782e6706fd27aff5df6038d582dc231b307aba1",
+      "identical": true,
+      "historicalModelConsumedExactPayload": false,
+      "limitation": "Alias presentation equivalence on archived ps -a data; not a native capture or model run of this alias."
+    },
+    {
+      "sourcePath": "execution/harness-on/native.stdout",
+      "historicalCommand": "docker ps -a",
+      "replayCommand": "docker ps -a",
+      "inputSha256": "6a2392b2244db644db603d1a9bd446bf6ad6c8f5b364ebe13d944c766a11231d",
+      "inputBytes": 668,
+      "outputBytes": 474,
+      "outputSha256": "8d0a84f57cb96cf17af246185782e6706fd27aff5df6038d582dc231b307aba1",
+      "identical": true,
+      "historicalModelConsumedExactPayload": true,
+      "limitation": "Offline deterministic renderer replay, not a new native harness execution."
+    },
+    {
+      "sourcePath": "execution/harness-on/native.stdout",
+      "historicalCommand": "docker ps -a",
+      "replayCommand": "docker ps --all",
+      "inputSha256": "6a2392b2244db644db603d1a9bd446bf6ad6c8f5b364ebe13d944c766a11231d",
+      "inputBytes": 668,
+      "outputBytes": 474,
+      "outputSha256": "8d0a84f57cb96cf17af246185782e6706fd27aff5df6038d582dc231b307aba1",
+      "identical": true,
+      "historicalModelConsumedExactPayload": false,
+      "limitation": "Alias presentation equivalence on archived ps -a data; not a native capture or model run of this alias."
+    },
+    {
+      "sourcePath": "execution/terminal-disabled.native.stdout",
+      "historicalCommand": "docker ps -a",
+      "replayCommand": "docker ps",
+      "inputSha256": "ee328902641f71d918558ca16e6dc4a0987d75aeb59aeab0bdd9f81bcd169fac",
+      "inputBytes": 668,
+      "outputBytes": 474,
+      "outputSha256": "c90f52857a2a179dc053f527c28c1a64180463b04970fb75c495313e897d03cf",
+      "identical": true,
+      "historicalModelConsumedExactPayload": false,
+      "limitation": "Alias presentation equivalence on archived ps -a data; not a native capture or model run of this alias."
+    },
+    {
+      "sourcePath": "execution/terminal-disabled.native.stdout",
+      "historicalCommand": "docker ps -a",
+      "replayCommand": "docker ps -a",
+      "inputSha256": "ee328902641f71d918558ca16e6dc4a0987d75aeb59aeab0bdd9f81bcd169fac",
+      "inputBytes": 668,
+      "outputBytes": 474,
+      "outputSha256": "c90f52857a2a179dc053f527c28c1a64180463b04970fb75c495313e897d03cf",
+      "identical": true,
+      "historicalModelConsumedExactPayload": false,
+      "limitation": "Offline deterministic renderer replay, not a new native harness execution."
+    },
+    {
+      "sourcePath": "execution/terminal-disabled.native.stdout",
+      "historicalCommand": "docker ps -a",
+      "replayCommand": "docker ps --all",
+      "inputSha256": "ee328902641f71d918558ca16e6dc4a0987d75aeb59aeab0bdd9f81bcd169fac",
+      "inputBytes": 668,
+      "outputBytes": 474,
+      "outputSha256": "c90f52857a2a179dc053f527c28c1a64180463b04970fb75c495313e897d03cf",
+      "identical": true,
+      "historicalModelConsumedExactPayload": false,
+      "limitation": "Alias presentation equivalence on archived ps -a data; not a native capture or model run of this alias."
+    },
+    {
+      "sourcePath": "execution/harness-disabled/native.stdout",
+      "historicalCommand": "docker ps -a",
+      "replayCommand": "docker ps",
+      "inputSha256": "a893a4f6c86952e56fac74d9cd0679e7891edb6491f412ed5338f3812cdebc42",
+      "inputBytes": 668,
+      "outputBytes": 474,
+      "outputSha256": "1d9e585f3fb931264224ff18b8b8493a22cade5e675835d42087557123148bf7",
+      "identical": true,
+      "historicalModelConsumedExactPayload": false,
+      "limitation": "Alias presentation equivalence on archived ps -a data; not a native capture or model run of this alias."
+    },
+    {
+      "sourcePath": "execution/harness-disabled/native.stdout",
+      "historicalCommand": "docker ps -a",
+      "replayCommand": "docker ps -a",
+      "inputSha256": "a893a4f6c86952e56fac74d9cd0679e7891edb6491f412ed5338f3812cdebc42",
+      "inputBytes": 668,
+      "outputBytes": 474,
+      "outputSha256": "1d9e585f3fb931264224ff18b8b8493a22cade5e675835d42087557123148bf7",
+      "identical": true,
+      "historicalModelConsumedExactPayload": false,
+      "limitation": "Offline deterministic renderer replay, not a new native harness execution."
+    },
+    {
+      "sourcePath": "execution/harness-disabled/native.stdout",
+      "historicalCommand": "docker ps -a",
+      "replayCommand": "docker ps --all",
+      "inputSha256": "a893a4f6c86952e56fac74d9cd0679e7891edb6491f412ed5338f3812cdebc42",
+      "inputBytes": 668,
+      "outputBytes": 474,
+      "outputSha256": "1d9e585f3fb931264224ff18b8b8493a22cade5e675835d42087557123148bf7",
+      "identical": true,
+      "historicalModelConsumedExactPayload": false,
+      "limitation": "Alias presentation equivalence on archived ps -a data; not a native capture or model run of this alias."
+    }
+  ],
+  "verdict": "Identical delivered Docker representation demonstrated on six historical observations across three admitted aliases. Historical IDs/header quality evidence transfers only to these payloads; updated startup, runner, relay and terminal delivery still require their own published-version qualification. No task-level economic PASS follows from one off/on/off sample."
+}

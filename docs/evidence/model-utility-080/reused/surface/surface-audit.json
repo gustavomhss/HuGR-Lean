@@ -1,0 +1,2783 @@
+{
+  "author": "/root/surface_and_feature_ledger",
+  "phase": "evidence search before new model calls",
+  "source": "624da70d48e601b9e602790db987ecf7e57284d3",
+  "publishedPackageSha256": "e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687",
+  "artifact": 16228098853,
+  "artifactSha256": "e05b138c2680aed9f99f7f0b775ea541f82b2952f293364143bc572e3178edcf",
+  "localCountersOnly": true,
+  "inventory": [
+    {
+      "key": "surface/hugr-lean/core",
+      "group": "surface",
+      "id": "hugr-lean/core",
+      "classification": "released-inventory",
+      "description": "[core](../src/core/MANUAL.md) — Pure filter, automatic and structured APIs; no command execution or persistence. Source-backed evidence and strict smaller-byte acceptance.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "surface/summarize()",
+      "group": "surface",
+      "id": "summarize()",
+      "classification": "released-inventory",
+      "description": "[core](../src/core/MANUAL.md) — Separate lossy/recovery contract for bounded eligible text; callers must save before exposing material summaries. Not the conservative API.",
+      "cases": 4,
+      "reduced": 0,
+      "inputLocalTokens": 98424,
+      "outputLocalTokens": 4946,
+      "inputBytes": 270472,
+      "outputBytes": 12962,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "controlled-summary-fixture",
+          "cases": 4,
+          "tokens": {
+            "before": 98424,
+            "after": 4946,
+            "weightedReductionPercent": 94.97480289360318
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "surface/Root / hugr-lean/server",
+      "group": "surface",
+      "id": "Root / hugr-lean/server",
+      "classification": "released-inventory",
+      "description": "[OpenCode adapter](../src/opencode/MANUAL.md) — Native after-hook and bounded MCP text blocks; host owns execution and metadata; default summarize mode, configurable lossless mode and recall.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "surface/hugr-lean/raw",
+      "group": "surface",
+      "id": "hugr-lean/raw",
+      "classification": "released-inventory",
+      "description": "[raw](../src/raw/MANUAL.md) — Local exact-string store, capacity/TTL/lock bounds, optional eviction and caller-managed access control.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "surface/hugr-lean filter",
+      "group": "surface",
+      "id": "hugr-lean filter",
+      "classification": "released-inventory",
+      "description": "[CLI](../src/cli/MANUAL.md) — Captured stdin, actual exit/completeness, explicit command or structured format; exact passthrough on refusal; never executes the command.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "surface/raw list/get/purge, recall",
+      "group": "surface",
+      "id": "raw list/get/purge, recall",
+      "classification": "released-inventory",
+      "description": "[CLI and raw](../src/cli/MANUAL.md) — Record ID or line-range recovery, explicit missing/expired status; not an archive service.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "surface/doctor, version",
+      "group": "surface",
+      "id": "doctor, version",
+      "classification": "released-inventory",
+      "description": "[CLI](../src/cli/MANUAL.md) — Installed package facts and version; not a real-host compatibility test.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "surface/on/off/status, launch, terminal, hugr-lean-shell",
+      "group": "surface",
+      "id": "on/off/status, launch, terminal, hugr-lean-shell",
+      "classification": "released-inventory",
+      "description": "[activation and execution](../src/cli/MANUAL.md#global-activation) — Managed shell/terminal boundaries; literal executable/argv, native fallback, descriptor and process checks.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "surface/recover kubectl-pods-json[-v2]",
+      "group": "surface",
+      "id": "recover kubectl-pods-json[-v2]",
+      "classification": "released-inventory",
+      "description": "[CLI recovery](../src/cli/MANUAL.md#candidate-pod-json-recovery) — Integrated standalone decoders; only v2 native compaction enabled, v1 decoder is retained compatibility/research.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "profile/cargo-test",
+      "group": "profile",
+      "id": "cargo-test",
+      "classification": "released-inventory",
+      "description": "Bounded Cargo test grammar; preserve suites, executables, skips, metrics.",
+      "cases": 53,
+      "reduced": 41,
+      "inputLocalTokens": 13241,
+      "outputLocalTokens": 9758,
+      "inputBytes": 40881,
+      "outputBytes": 29089,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 53,
+          "tokens": {
+            "before": 13241,
+            "after": 9758,
+            "weightedReductionPercent": 26.30465976889963
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/cargo-build",
+      "group": "profile",
+      "id": "cargo-build",
+      "classification": "released-inventory",
+      "description": "Bounded build grammar; only admitted leading progress.",
+      "cases": 15,
+      "reduced": 10,
+      "inputLocalTokens": 1754,
+      "outputLocalTokens": 1145,
+      "inputBytes": 4996,
+      "outputBytes": 3470,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 15,
+          "tokens": {
+            "before": 1754,
+            "after": 1145,
+            "weightedReductionPercent": 34.72063854047891
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/cargo-check",
+      "group": "profile",
+      "id": "cargo-check",
+      "classification": "released-inventory",
+      "description": "Bounded check grammar; diagnostic suffix exact.",
+      "cases": 13,
+      "reduced": 10,
+      "inputLocalTokens": 1975,
+      "outputLocalTokens": 1290,
+      "inputBytes": 5729,
+      "outputBytes": 3955,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 13,
+          "tokens": {
+            "before": 1975,
+            "after": 1290,
+            "weightedReductionPercent": 34.68354430379747
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/pytest",
+      "group": "profile",
+      "id": "pytest",
+      "classification": "released-inventory",
+      "description": "Recognized wrapped passing progress; preserve skips/warnings/summary.",
+      "cases": 18,
+      "reduced": 5,
+      "inputLocalTokens": 6269,
+      "outputLocalTokens": 5782,
+      "inputBytes": 26501,
+      "outputBytes": 21208,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 18,
+          "tokens": {
+            "before": 6269,
+            "after": 5782,
+            "weightedReductionPercent": 7.768384112298612
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/go-test-verbose",
+      "group": "profile",
+      "id": "go-test-verbose",
+      "classification": "released-inventory",
+      "description": "Bounded Go text test grammar; retain nested/parallel evidence.",
+      "cases": 26,
+      "reduced": 7,
+      "inputLocalTokens": 3702,
+      "outputLocalTokens": 2453,
+      "inputBytes": 13294,
+      "outputBytes": 7732,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 26,
+          "tokens": {
+            "before": 3702,
+            "after": 2453,
+            "weightedReductionPercent": 33.73851971907077
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/jest",
+      "group": "profile",
+      "id": "jest",
+      "classification": "released-inventory",
+      "description": "Identity for admitted plaintext; safe presentation normalization separate.",
+      "cases": 16,
+      "reduced": 0,
+      "inputLocalTokens": 2338,
+      "outputLocalTokens": 2338,
+      "inputBytes": 8213,
+      "outputBytes": 8213,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 16,
+          "tokens": {
+            "before": 2338,
+            "after": 2338,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/vitest",
+      "group": "profile",
+      "id": "vitest",
+      "classification": "released-inventory",
+      "description": "Identity for admitted plaintext; separate terminal route is not this profile.",
+      "cases": 15,
+      "reduced": 0,
+      "inputLocalTokens": 6016,
+      "outputLocalTokens": 6016,
+      "inputBytes": 19068,
+      "outputBytes": 19068,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 15,
+          "tokens": {
+            "before": 6016,
+            "after": 6016,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/git-status",
+      "group": "profile",
+      "id": "git-status",
+      "classification": "released-inventory",
+      "description": "English human status, enumerated advice only; conflicts and associations remain.",
+      "cases": 1,
+      "reduced": 1,
+      "inputLocalTokens": 144,
+      "outputLocalTokens": 75,
+      "inputBytes": 532,
+      "outputBytes": 282,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 1,
+          "tokens": {
+            "before": 144,
+            "after": 75,
+            "weightedReductionPercent": 47.916666666666664
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/rg",
+      "group": "profile",
+      "id": "rg",
+      "classification": "released-inventory",
+      "description": "Unambiguous numbered matches, consecutive same-path grouping.",
+      "cases": 1,
+      "reduced": 1,
+      "inputLocalTokens": 40,
+      "outputLocalTokens": 28,
+      "inputBytes": 114,
+      "outputBytes": 79,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 1,
+          "tokens": {
+            "before": 40,
+            "after": 28,
+            "weightedReductionPercent": 30
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/tsc",
+      "group": "profile",
+      "id": "tsc",
+      "classification": "released-inventory",
+      "description": "Bounded verbose reference builds, repeated timestamp prefixes.",
+      "cases": 27,
+      "reduced": 6,
+      "inputLocalTokens": 7055,
+      "outputLocalTokens": 6964,
+      "inputBytes": 22283,
+      "outputBytes": 22114,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 27,
+          "tokens": {
+            "before": 7055,
+            "after": 6964,
+            "weightedReductionPercent": 1.2898653437278527
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/node-test",
+      "group": "profile",
+      "id": "node-test",
+      "classification": "released-inventory",
+      "description": "Admitted Node/tsx TAP, only silent passing leaf blocks removable.",
+      "cases": 10,
+      "reduced": 4,
+      "inputLocalTokens": 5920,
+      "outputLocalTokens": 1852,
+      "inputBytes": 26177,
+      "outputBytes": 5347,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 10,
+          "tokens": {
+            "before": 5920,
+            "after": 1852,
+            "weightedReductionPercent": 68.71621621621621
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/go-test-json",
+      "group": "profile",
+      "id": "go-test-json",
+      "classification": "released-inventory",
+      "description": "Closed event lifecycle, preserve every Output and relevant metrics.",
+      "cases": 5,
+      "reduced": 2,
+      "inputLocalTokens": 5704,
+      "outputLocalTokens": 4730,
+      "inputBytes": 16608,
+      "outputBytes": 13869,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 5,
+          "tokens": {
+            "before": 5704,
+            "after": 4730,
+            "weightedReductionPercent": 17.075736325385694
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/pnpm-install",
+      "group": "profile",
+      "id": "pnpm-install",
+      "classification": "released-inventory",
+      "description": "Closed flags, validated install progress only.",
+      "cases": 28,
+      "reduced": 7,
+      "inputLocalTokens": 4836,
+      "outputLocalTokens": 4570,
+      "inputBytes": 24597,
+      "outputBytes": 23799,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 28,
+          "tokens": {
+            "before": 4836,
+            "after": 4570,
+            "weightedReductionPercent": 5.500413564929694
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/cargo-clippy",
+      "group": "profile",
+      "id": "cargo-clippy",
+      "classification": "released-inventory",
+      "description": "Leading compile/check progress only; diagnostic suffix intact.",
+      "cases": 9,
+      "reduced": 4,
+      "inputLocalTokens": 5101,
+      "outputLocalTokens": 4902,
+      "inputBytes": 16644,
+      "outputBytes": 16098,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 9,
+          "tokens": {
+            "before": 5101,
+            "after": 4902,
+            "weightedReductionPercent": 3.9011958439521663
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/eslint",
+      "group": "profile",
+      "id": "eslint",
+      "classification": "released-inventory",
+      "description": "Admitted stylish warnings, two outer LF bytes only.",
+      "cases": 13,
+      "reduced": 6,
+      "inputLocalTokens": 2027,
+      "outputLocalTokens": 2021,
+      "inputBytes": 6957,
+      "outputBytes": 6945,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 13,
+          "tokens": {
+            "before": 2027,
+            "after": 2021,
+            "weightedReductionPercent": 0.2960039467192896
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/biome",
+      "group": "profile",
+      "id": "biome",
+      "classification": "released-inventory",
+      "description": "Admitted check/lint decorative bars only.",
+      "cases": 18,
+      "reduced": 2,
+      "inputLocalTokens": 12038,
+      "outputLocalTokens": 11996,
+      "inputBytes": 29698,
+      "outputBytes": 29128,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 18,
+          "tokens": {
+            "before": 12038,
+            "after": 11996,
+            "weightedReductionPercent": 0.34889516530985215
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/ruff",
+      "group": "profile",
+      "id": "ruff",
+      "classification": "released-inventory",
+      "description": "Closed exit-zero JSON grammar, lexical layout only.",
+      "cases": 16,
+      "reduced": 1,
+      "inputLocalTokens": 1574,
+      "outputLocalTokens": 1448,
+      "inputBytes": 4820,
+      "outputBytes": 4447,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 16,
+          "tokens": {
+            "before": 1574,
+            "after": 1448,
+            "weightedReductionPercent": 8.005082592121981
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/go-mod",
+      "group": "profile",
+      "id": "go-mod",
+      "classification": "released-inventory",
+      "description": "Admitted default get, exact paired same-version download/addition.",
+      "cases": 19,
+      "reduced": 3,
+      "inputLocalTokens": 1478,
+      "outputLocalTokens": 1415,
+      "inputBytes": 3821,
+      "outputBytes": 3648,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 19,
+          "tokens": {
+            "before": 1478,
+            "after": 1415,
+            "weightedReductionPercent": 4.2625169147496615
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/pyright",
+      "group": "profile",
+      "id": "pyright",
+      "classification": "released-inventory",
+      "description": "Closed versioned JSON schema, lexical layout only.",
+      "cases": 14,
+      "reduced": 4,
+      "inputLocalTokens": 3513,
+      "outputLocalTokens": 3157,
+      "inputBytes": 11890,
+      "outputBytes": 10043,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 14,
+          "tokens": {
+            "before": 3513,
+            "after": 3157,
+            "weightedReductionPercent": 10.13378878451466
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/pylint",
+      "group": "profile",
+      "id": "pylint",
+      "classification": "released-inventory",
+      "description": "Separate admitted JSON/JSON2 schemas, lexical layout only.",
+      "cases": 41,
+      "reduced": 4,
+      "inputLocalTokens": 16402,
+      "outputLocalTokens": 15939,
+      "inputBytes": 73281,
+      "outputBytes": 71387,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 41,
+          "tokens": {
+            "before": 16402,
+            "after": 15939,
+            "weightedReductionPercent": 2.8228264845750517
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/docker-ps",
+      "group": "profile",
+      "id": "docker-ps",
+      "classification": "released-inventory",
+      "description": "Integrated after v0.7.0; default tables, alignment padding only.",
+      "cases": 9,
+      "reduced": 3,
+      "inputLocalTokens": 1447,
+      "outputLocalTokens": 1433,
+      "inputBytes": 4707,
+      "outputBytes": 4181,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 9,
+          "tokens": {
+            "before": 1447,
+            "after": 1433,
+            "weightedReductionPercent": 0.967519004837595
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "profile/turbo",
+      "group": "profile",
+      "id": "turbo",
+      "classification": "released-inventory",
+      "description": "Integrated after v0.7.0; direct profile reducer folds task prefixes and validated inventory. Built-in core filter and captured-shell route may also use the source-backed warning index.",
+      "cases": 2,
+      "reduced": 2,
+      "inputLocalTokens": 1279,
+      "outputLocalTokens": 1011,
+      "inputBytes": 3568,
+      "outputBytes": 3017,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 2,
+          "tokens": {
+            "before": 1279,
+            "after": 1011,
+            "weightedReductionPercent": 20.953870211102423
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "automatic/auto-cli",
+      "group": "automatic",
+      "id": "auto-cli",
+      "classification": "released-inventory",
+      "description": "Bounded ps, ls and ffmpeg observations.",
+      "cases": 15,
+      "reduced": 13,
+      "inputLocalTokens": 40496,
+      "outputLocalTokens": 36269,
+      "inputBytes": 136131,
+      "outputBytes": 124789,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "controlled-capture-shape",
+          "cases": 2,
+          "tokens": {
+            "before": 351,
+            "after": 303,
+            "weightedReductionPercent": 13.675213675213675
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        },
+        {
+          "kind": "negative-control",
+          "cases": 2,
+          "tokens": {
+            "before": 351,
+            "after": 351,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        },
+        {
+          "kind": "retained-capture-replay",
+          "cases": 11,
+          "tokens": {
+            "before": 39794,
+            "after": 35615,
+            "weightedReductionPercent": 10.501583153239181
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "automatic/auto-files",
+      "group": "automatic",
+      "id": "auto-files",
+      "classification": "released-inventory",
+      "description": "Metadata-bound native glob, grep and directory read.",
+      "cases": 12,
+      "reduced": 4,
+      "inputLocalTokens": 4107,
+      "outputLocalTokens": 2883,
+      "inputBytes": 12910,
+      "outputBytes": 9663,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "controlled-capture-shape",
+          "cases": 4,
+          "tokens": {
+            "before": 1954,
+            "after": 758,
+            "weightedReductionPercent": 61.207778915046056
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        },
+        {
+          "kind": "negative-control",
+          "cases": 4,
+          "tokens": {
+            "before": 1954,
+            "after": 1954,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        },
+        {
+          "kind": "controlled-grammar-fixture",
+          "cases": 4,
+          "tokens": {
+            "before": 199,
+            "after": 171,
+            "weightedReductionPercent": 14.07035175879397
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "automatic/auto-snapshot",
+      "group": "automatic",
+      "id": "auto-snapshot",
+      "classification": "released-inventory",
+      "description": "Admitted Playwright/DevTools ref-leading accessibility snapshots.",
+      "cases": 8,
+      "reduced": 4,
+      "inputLocalTokens": 11184,
+      "outputLocalTokens": 10545,
+      "inputBytes": 33276,
+      "outputBytes": 31503,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-capture-replay",
+          "cases": 2,
+          "tokens": {
+            "before": 396,
+            "after": 354,
+            "weightedReductionPercent": 10.606060606060606
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        },
+        {
+          "kind": "negative-control",
+          "cases": 4,
+          "tokens": {
+            "before": 5592,
+            "after": 5592,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        },
+        {
+          "kind": "controlled-capture-shape",
+          "cases": 2,
+          "tokens": {
+            "before": 5196,
+            "after": 4599,
+            "weightedReductionPercent": 11.48960739030023
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "automatic/auto-cdp",
+      "group": "automatic",
+      "id": "auto-cdp",
+      "classification": "released-inventory",
+      "description": "Bounded CDP accessibility-node JSON; not live event streaming.",
+      "cases": 4,
+      "reduced": 1,
+      "inputLocalTokens": 132534,
+      "outputLocalTokens": 132281,
+      "inputBytes": 515600,
+      "outputBytes": 513439,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-capture-replay",
+          "cases": 1,
+          "tokens": {
+            "before": 4269,
+            "after": 4016,
+            "weightedReductionPercent": 5.926446474584211
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        },
+        {
+          "kind": "negative-control",
+          "cases": 2,
+          "tokens": {
+            "before": 66267,
+            "after": 66267,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        },
+        {
+          "kind": "controlled-capture-shape",
+          "cases": 1,
+          "tokens": {
+            "before": 61998,
+            "after": 61998,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "automatic/auto-json",
+      "group": "automatic",
+      "id": "auto-json",
+      "classification": "released-inventory",
+      "description": "Generic lexical JSON/NDJSON last; not arbitrary cross-call deduplication.",
+      "cases": 8,
+      "reduced": 4,
+      "inputLocalTokens": 5480,
+      "outputLocalTokens": 5124,
+      "inputBytes": 17528,
+      "outputBytes": 16550,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "controlled-capture-shape",
+          "cases": 4,
+          "tokens": {
+            "before": 2740,
+            "after": 2384,
+            "weightedReductionPercent": 12.992700729927007
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        },
+        {
+          "kind": "negative-control",
+          "cases": 4,
+          "tokens": {
+            "before": 2740,
+            "after": 2740,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "structured/json",
+      "group": "structured",
+      "id": "json",
+      "classification": "released-inventory",
+      "description": "Lexical whitespace compaction; no numeric reserialization.",
+      "cases": 3,
+      "reduced": 1,
+      "inputLocalTokens": 168,
+      "outputLocalTokens": 158,
+      "inputBytes": 357,
+      "outputBytes": 343,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "controlled-schema-fixture",
+          "cases": 1,
+          "tokens": {
+            "before": 56,
+            "after": 46,
+            "weightedReductionPercent": 17.857142857142858
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        },
+        {
+          "kind": "negative-control",
+          "cases": 2,
+          "tokens": {
+            "before": 112,
+            "after": 112,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "structured/table",
+      "group": "structured",
+      "id": "table",
+      "classification": "released-inventory",
+      "description": "JSON-lexeme TSV; retain all rows.",
+      "cases": 3,
+      "reduced": 1,
+      "inputLocalTokens": 234,
+      "outputLocalTokens": 198,
+      "inputBytes": 954,
+      "outputBytes": 728,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "controlled-schema-fixture",
+          "cases": 1,
+          "tokens": {
+            "before": 78,
+            "after": 42,
+            "weightedReductionPercent": 46.15384615384615
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        },
+        {
+          "kind": "negative-control",
+          "cases": 2,
+          "tokens": {
+            "before": 156,
+            "after": 156,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "structured/progress",
+      "group": "structured",
+      "id": "progress",
+      "classification": "released-inventory",
+      "description": "Last completed progress and every result/warning/diagnostic.",
+      "cases": 3,
+      "reduced": 1,
+      "inputLocalTokens": 555,
+      "outputLocalTokens": 481,
+      "inputBytes": 2211,
+      "outputBytes": 1908,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "controlled-schema-fixture",
+          "cases": 1,
+          "tokens": {
+            "before": 185,
+            "after": 111,
+            "weightedReductionPercent": 40
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        },
+        {
+          "kind": "negative-control",
+          "cases": 2,
+          "tokens": {
+            "before": 370,
+            "after": 370,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "structured/processes",
+      "group": "structured",
+      "id": "processes",
+      "classification": "released-inventory",
+      "description": "Retain every process row in admitted record layout.",
+      "cases": 3,
+      "reduced": 1,
+      "inputLocalTokens": 228,
+      "outputLocalTokens": 195,
+      "inputBytes": 666,
+      "outputBytes": 527,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "controlled-schema-fixture",
+          "cases": 1,
+          "tokens": {
+            "before": 76,
+            "after": 43,
+            "weightedReductionPercent": 43.421052631578945
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        },
+        {
+          "kind": "negative-control",
+          "cases": 2,
+          "tokens": {
+            "before": 152,
+            "after": 152,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "structured/files",
+      "group": "structured",
+      "id": "files",
+      "classification": "released-inventory",
+      "description": "Retain paths, metadata and symlink targets.",
+      "cases": 3,
+      "reduced": 1,
+      "inputLocalTokens": 291,
+      "outputLocalTokens": 262,
+      "inputBytes": 909,
+      "outputBytes": 740,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "controlled-schema-fixture",
+          "cases": 1,
+          "tokens": {
+            "before": 97,
+            "after": 68,
+            "weightedReductionPercent": 29.896907216494846
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        },
+        {
+          "kind": "negative-control",
+          "cases": 2,
+          "tokens": {
+            "before": 194,
+            "after": 194,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "structured/windows",
+      "group": "structured",
+      "id": "windows",
+      "classification": "released-inventory",
+      "description": "Retain IDs, titles, focus, state and geometry.",
+      "cases": 3,
+      "reduced": 1,
+      "inputLocalTokens": 231,
+      "outputLocalTokens": 208,
+      "inputBytes": 876,
+      "outputBytes": 704,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "controlled-schema-fixture",
+          "cases": 1,
+          "tokens": {
+            "before": 77,
+            "after": 54,
+            "weightedReductionPercent": 29.87012987012987
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        },
+        {
+          "kind": "negative-control",
+          "cases": 2,
+          "tokens": {
+            "before": 154,
+            "after": 154,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "structured/events",
+      "group": "structured",
+      "id": "events",
+      "classification": "released-inventory",
+      "description": "Explicit completed event array; exact repeat markers preserve multiplicity.",
+      "cases": 3,
+      "reduced": 1,
+      "inputLocalTokens": 894,
+      "outputLocalTokens": 744,
+      "inputBytes": 3033,
+      "outputBytes": 2353,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "controlled-schema-fixture",
+          "cases": 1,
+          "tokens": {
+            "before": 298,
+            "after": 148,
+            "weightedReductionPercent": 50.33557046979866
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        },
+        {
+          "kind": "negative-control",
+          "cases": 2,
+          "tokens": {
+            "before": 596,
+            "after": 596,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "structured/accessibility",
+      "group": "structured",
+      "id": "accessibility",
+      "classification": "released-inventory",
+      "description": "All admitted nodes and relationships.",
+      "cases": 3,
+      "reduced": 1,
+      "inputLocalTokens": 1203,
+      "outputLocalTokens": 1072,
+      "inputBytes": 5301,
+      "outputBytes": 4096,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "controlled-schema-fixture",
+          "cases": 1,
+          "tokens": {
+            "before": 401,
+            "after": 270,
+            "weightedReductionPercent": 32.66832917705736
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        },
+        {
+          "kind": "negative-control",
+          "cases": 2,
+          "tokens": {
+            "before": 802,
+            "after": 802,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "structured/accessibility-properties",
+      "group": "structured",
+      "id": "accessibility-properties",
+      "classification": "released-inventory",
+      "description": "Only specified empty optional properties omitted.",
+      "cases": 3,
+      "reduced": 1,
+      "inputLocalTokens": 1203,
+      "outputLocalTokens": 1010,
+      "inputBytes": 5301,
+      "outputBytes": 4289,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "controlled-schema-fixture",
+          "cases": 1,
+          "tokens": {
+            "before": 401,
+            "after": 208,
+            "weightedReductionPercent": 48.12967581047381
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        },
+        {
+          "kind": "negative-control",
+          "cases": 2,
+          "tokens": {
+            "before": 802,
+            "after": 802,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "structured/accessibility-scope",
+      "group": "structured",
+      "id": "accessibility-scope",
+      "classification": "released-inventory",
+      "description": "Explicit scoped selection; retain protected modal trees, focus and ancestry.",
+      "cases": 3,
+      "reduced": 1,
+      "inputLocalTokens": 1203,
+      "outputLocalTokens": 1147,
+      "inputBytes": 5301,
+      "outputBytes": 5083,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "controlled-schema-fixture",
+          "cases": 1,
+          "tokens": {
+            "before": 401,
+            "after": 345,
+            "weightedReductionPercent": 13.965087281795512
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        },
+        {
+          "kind": "negative-control",
+          "cases": 2,
+          "tokens": {
+            "before": 802,
+            "after": 802,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "activation/bash",
+      "group": "activation",
+      "id": "bash",
+      "classification": "released-inventory",
+      "description": "Captured literal shell commands; managed shell selection.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "activation/sh",
+      "group": "activation",
+      "id": "sh",
+      "classification": "released-inventory",
+      "description": "Captured literal shell commands; native fallback.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "activation/rg",
+      "group": "activation",
+      "id": "rg",
+      "classification": "released-inventory",
+      "description": "Narrow numbered foreground search; original descriptors/session checked.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "activation/bun",
+      "group": "activation",
+      "id": "bun",
+      "classification": "released-inventory",
+      "description": "Bounded install/build/test captures and admitted foreground run scripts.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "activation/tsc",
+      "group": "activation",
+      "id": "tsc",
+      "classification": "released-inventory",
+      "description": "Admitted verbose compiler reports.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "activation/tsgo",
+      "group": "activation",
+      "id": "tsgo",
+      "classification": "released-inventory",
+      "description": "Admitted native compiler forced-build reports.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "activation/npm",
+      "group": "activation",
+      "id": "npm",
+      "classification": "released-inventory",
+      "description": "Admitted local run scripts and producer-aware framing; not arbitrary install compaction.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "activation/pnpm",
+      "group": "activation",
+      "id": "pnpm",
+      "classification": "released-inventory",
+      "description": "Admitted local run scripts; configuration restrictions.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "activation/yarn",
+      "group": "activation",
+      "id": "yarn",
+      "classification": "released-inventory",
+      "description": "Admitted local run scripts; configuration restrictions.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "activation/vite",
+      "group": "activation",
+      "id": "vite",
+      "classification": "released-inventory",
+      "description": "Narrow producer-aware foreground reports; fixture exact-only status is separate.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "activation/vitest",
+      "group": "activation",
+      "id": "vitest",
+      "classification": "released-inventory",
+      "description": "Narrow foreground report route, not plain profile reduction.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "activation/eslint",
+      "group": "activation",
+      "id": "eslint",
+      "classification": "released-inventory",
+      "description": "Admitted foreground diagnostic reports.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "activation/docker",
+      "group": "activation",
+      "id": "docker",
+      "classification": "released-inventory",
+      "description": "Integrated, unreleased: literal default ps tables, prompt/descriptor guards.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "activation/turbo",
+      "group": "activation",
+      "id": "turbo",
+      "classification": "released-inventory",
+      "description": "Integrated, unreleased: complete captured stdout; direct interactive stays native.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "activation/curl",
+      "group": "activation",
+      "id": "curl",
+      "classification": "released-inventory",
+      "description": "Integrated, unreleased: literal foreground HTTPS JSON; ordinary pipes/files native.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "activation/kubectl",
+      "group": "activation",
+      "id": "kubectl",
+      "classification": "released-inventory",
+      "description": "Integrated, unreleased: bounded Linux Pod JSON v2 and exact self-contained recovery.",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "activation/gh",
+      "group": "activation",
+      "id": "gh",
+      "classification": "released-inventory",
+      "description": "Integrated, unreleased after v0.7.0: bounded foreground-terminal matrix-log view, verified local receipt and exact recovery. #233 integrated the additional qualified Linux Bash captured-shell entry (including global activation). Ordinary non-TTY producer shim and unqualified hosts stay native; see the [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md).",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "corpus/biome",
+      "group": "corpus",
+      "id": "biome",
+      "classification": "released-inventory",
+      "description": "Enrolled, not marked identity-only",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "corpus/cargo-build",
+      "group": "corpus",
+      "id": "cargo-build",
+      "classification": "released-inventory",
+      "description": "Enrolled, not marked identity-only",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "corpus/cargo-clippy",
+      "group": "corpus",
+      "id": "cargo-clippy",
+      "classification": "released-inventory",
+      "description": "Enrolled, not marked identity-only",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "corpus/cargo-test",
+      "group": "corpus",
+      "id": "cargo-test",
+      "classification": "released-inventory",
+      "description": "Enrolled, not marked identity-only",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "corpus/docker-ps",
+      "group": "corpus",
+      "id": "docker-ps",
+      "classification": "released-inventory",
+      "description": "Enrolled, not marked identity-only",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "corpus/eslint",
+      "group": "corpus",
+      "id": "eslint",
+      "classification": "released-inventory",
+      "description": "Enrolled, not marked identity-only",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "corpus/go-mod",
+      "group": "corpus",
+      "id": "go-mod",
+      "classification": "released-inventory",
+      "description": "Enrolled, not marked identity-only",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "corpus/go-test-json",
+      "group": "corpus",
+      "id": "go-test-json",
+      "classification": "released-inventory",
+      "description": "Enrolled, not marked identity-only",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "corpus/go-test-text",
+      "group": "corpus",
+      "id": "go-test-text",
+      "classification": "released-inventory",
+      "description": "Enrolled, not marked identity-only",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "corpus/jest",
+      "group": "corpus",
+      "id": "jest",
+      "classification": "released-inventory",
+      "description": "Enrolled, not marked identity-only",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "corpus/pnpm-install",
+      "group": "corpus",
+      "id": "pnpm-install",
+      "classification": "released-inventory",
+      "description": "Enrolled, not marked identity-only",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "corpus/pylint",
+      "group": "corpus",
+      "id": "pylint",
+      "classification": "released-inventory",
+      "description": "Enrolled, not marked identity-only",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "corpus/pyright",
+      "group": "corpus",
+      "id": "pyright",
+      "classification": "released-inventory",
+      "description": "Enrolled, not marked identity-only",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "corpus/pytest",
+      "group": "corpus",
+      "id": "pytest",
+      "classification": "released-inventory",
+      "description": "Enrolled, not marked identity-only",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "corpus/ruff",
+      "group": "corpus",
+      "id": "ruff",
+      "classification": "released-inventory",
+      "description": "Enrolled, not marked identity-only",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "corpus/tsc",
+      "group": "corpus",
+      "id": "tsc",
+      "classification": "released-inventory",
+      "description": "Enrolled, not marked identity-only",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "corpus/turbo",
+      "group": "corpus",
+      "id": "turbo",
+      "classification": "released-inventory",
+      "description": "Enrolled, not marked identity-only",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "corpus/vitest",
+      "group": "corpus",
+      "id": "vitest",
+      "classification": "released-inventory",
+      "description": "Enrolled, not marked identity-only",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "corpus-identity/bun-install",
+      "group": "corpus-identity",
+      "id": "bun-install",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 28,
+      "reduced": 0,
+      "inputLocalTokens": 3317,
+      "outputLocalTokens": 3317,
+      "inputBytes": 11120,
+      "outputBytes": 11120,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 28,
+          "tokens": {
+            "before": 3317,
+            "after": 3317,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/bun-test",
+      "group": "corpus-identity",
+      "id": "bun-test",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 14,
+      "reduced": 0,
+      "inputLocalTokens": 2538,
+      "outputLocalTokens": 2538,
+      "inputBytes": 9143,
+      "outputBytes": 9143,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 14,
+          "tokens": {
+            "before": 2538,
+            "after": 2538,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/cargo-bench",
+      "group": "corpus-identity",
+      "id": "cargo-bench",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 7,
+      "reduced": 0,
+      "inputLocalTokens": 1416,
+      "outputLocalTokens": 1416,
+      "inputBytes": 4532,
+      "outputBytes": 4532,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 7,
+          "tokens": {
+            "before": 1416,
+            "after": 1416,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/cargo-doc",
+      "group": "corpus-identity",
+      "id": "cargo-doc",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 20,
+      "reduced": 0,
+      "inputLocalTokens": 4648,
+      "outputLocalTokens": 4648,
+      "inputBytes": 13093,
+      "outputBytes": 13093,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 20,
+          "tokens": {
+            "before": 4648,
+            "after": 4648,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/cargo-fetch",
+      "group": "corpus-identity",
+      "id": "cargo-fetch",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 14,
+      "reduced": 0,
+      "inputLocalTokens": 5904,
+      "outputLocalTokens": 5904,
+      "inputBytes": 17838,
+      "outputBytes": 17838,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 14,
+          "tokens": {
+            "before": 5904,
+            "after": 5904,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/cargo-fmt",
+      "group": "corpus-identity",
+      "id": "cargo-fmt",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 11,
+      "reduced": 0,
+      "inputLocalTokens": 834,
+      "outputLocalTokens": 834,
+      "inputBytes": 2526,
+      "outputBytes": 2526,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 11,
+          "tokens": {
+            "before": 834,
+            "after": 834,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/cargo-nextest",
+      "group": "corpus-identity",
+      "id": "cargo-nextest",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 23,
+      "reduced": 0,
+      "inputLocalTokens": 12819,
+      "outputLocalTokens": 12819,
+      "inputBytes": 50537,
+      "outputBytes": 50537,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 23,
+          "tokens": {
+            "before": 12819,
+            "after": 12819,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/esbuild",
+      "group": "corpus-identity",
+      "id": "esbuild",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 6,
+      "reduced": 0,
+      "inputLocalTokens": 488,
+      "outputLocalTokens": 488,
+      "inputBytes": 1639,
+      "outputBytes": 1639,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 6,
+          "tokens": {
+            "before": 488,
+            "after": 488,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/go-bench",
+      "group": "corpus-identity",
+      "id": "go-bench",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 8,
+      "reduced": 0,
+      "inputLocalTokens": 999,
+      "outputLocalTokens": 999,
+      "inputBytes": 2677,
+      "outputBytes": 2677,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 8,
+          "tokens": {
+            "before": 999,
+            "after": 999,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/go-build",
+      "group": "corpus-identity",
+      "id": "go-build",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 16,
+      "reduced": 0,
+      "inputLocalTokens": 1876,
+      "outputLocalTokens": 1876,
+      "inputBytes": 5995,
+      "outputBytes": 5995,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 16,
+          "tokens": {
+            "before": 1876,
+            "after": 1876,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/golangci-lint",
+      "group": "corpus-identity",
+      "id": "golangci-lint",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 39,
+      "reduced": 0,
+      "inputLocalTokens": 21059,
+      "outputLocalTokens": 21059,
+      "inputBytes": 78045,
+      "outputBytes": 78045,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 39,
+          "tokens": {
+            "before": 21059,
+            "after": 21059,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/markdownlint",
+      "group": "corpus-identity",
+      "id": "markdownlint",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 13,
+      "reduced": 0,
+      "inputLocalTokens": 2863,
+      "outputLocalTokens": 2863,
+      "inputBytes": 9003,
+      "outputBytes": 9003,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 13,
+          "tokens": {
+            "before": 2863,
+            "after": 2863,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/mypy",
+      "group": "corpus-identity",
+      "id": "mypy",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 20,
+      "reduced": 0,
+      "inputLocalTokens": 11007,
+      "outputLocalTokens": 11007,
+      "inputBytes": 34155,
+      "outputBytes": 34155,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 20,
+          "tokens": {
+            "before": 11007,
+            "after": 11007,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/next",
+      "group": "corpus-identity",
+      "id": "next",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 11,
+      "reduced": 0,
+      "inputLocalTokens": 3071,
+      "outputLocalTokens": 3071,
+      "inputBytes": 10467,
+      "outputBytes": 10467,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 11,
+          "tokens": {
+            "before": 3071,
+            "after": 3071,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/npm-install",
+      "group": "corpus-identity",
+      "id": "npm-install",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 22,
+      "reduced": 0,
+      "inputLocalTokens": 2200,
+      "outputLocalTokens": 2200,
+      "inputBytes": 7177,
+      "outputBytes": 7177,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 22,
+          "tokens": {
+            "before": 2200,
+            "after": 2200,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/pip-install",
+      "group": "corpus-identity",
+      "id": "pip-install",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 14,
+      "reduced": 0,
+      "inputLocalTokens": 1907,
+      "outputLocalTokens": 1907,
+      "inputBytes": 6562,
+      "outputBytes": 6562,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 14,
+          "tokens": {
+            "before": 1907,
+            "after": 1907,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/playwright",
+      "group": "corpus-identity",
+      "id": "playwright",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 14,
+      "reduced": 0,
+      "inputLocalTokens": 39252,
+      "outputLocalTokens": 39252,
+      "inputBytes": 152692,
+      "outputBytes": 152692,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 14,
+          "tokens": {
+            "before": 39252,
+            "after": 39252,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/prettier",
+      "group": "corpus-identity",
+      "id": "prettier",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 38,
+      "reduced": 0,
+      "inputLocalTokens": 781,
+      "outputLocalTokens": 781,
+      "inputBytes": 3119,
+      "outputBytes": 3119,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 38,
+          "tokens": {
+            "before": 781,
+            "after": 781,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/rollup",
+      "group": "corpus-identity",
+      "id": "rollup",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 14,
+      "reduced": 0,
+      "inputLocalTokens": 2107,
+      "outputLocalTokens": 2107,
+      "inputBytes": 6421,
+      "outputBytes": 6421,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 14,
+          "tokens": {
+            "before": 2107,
+            "after": 2107,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/shellcheck",
+      "group": "corpus-identity",
+      "id": "shellcheck",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 48,
+      "reduced": 0,
+      "inputLocalTokens": 6457,
+      "outputLocalTokens": 6457,
+      "inputBytes": 22901,
+      "outputBytes": 22901,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 48,
+          "tokens": {
+            "before": 6457,
+            "after": 6457,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/stylelint",
+      "group": "corpus-identity",
+      "id": "stylelint",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 21,
+      "reduced": 0,
+      "inputLocalTokens": 2549,
+      "outputLocalTokens": 2549,
+      "inputBytes": 8206,
+      "outputBytes": 8206,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 21,
+          "tokens": {
+            "before": 2549,
+            "after": 2549,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/uv-install",
+      "group": "corpus-identity",
+      "id": "uv-install",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 20,
+      "reduced": 0,
+      "inputLocalTokens": 2094,
+      "outputLocalTokens": 2094,
+      "inputBytes": 5771,
+      "outputBytes": 5771,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 20,
+          "tokens": {
+            "before": 2094,
+            "after": 2094,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/vite",
+      "group": "corpus-identity",
+      "id": "vite",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 5,
+      "reduced": 0,
+      "inputLocalTokens": 1037,
+      "outputLocalTokens": 1037,
+      "inputBytes": 3092,
+      "outputBytes": 3092,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 5,
+          "tokens": {
+            "before": 1037,
+            "after": 1037,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/webpack",
+      "group": "corpus-identity",
+      "id": "webpack",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 30,
+      "reduced": 0,
+      "inputLocalTokens": 82307,
+      "outputLocalTokens": 82307,
+      "inputBytes": 289842,
+      "outputBytes": 289842,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 30,
+          "tokens": {
+            "before": 82307,
+            "after": 82307,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "corpus-identity/yarn-install",
+      "group": "corpus-identity",
+      "id": "yarn-install",
+      "classification": "identity-only-corpus",
+      "description": "Identity-only corpus",
+      "cases": 31,
+      "reduced": 0,
+      "inputLocalTokens": 4219,
+      "outputLocalTokens": 4219,
+      "inputBytes": 11556,
+      "outputBytes": 11556,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": [
+        {
+          "kind": "retained-corpus-replay",
+          "cases": 31,
+          "tokens": {
+            "before": 4219,
+            "after": 4219,
+            "weightedReductionPercent": 0
+          },
+          "preservation": "all declared checks passed",
+          "modelAccuracy": null
+        }
+      ]
+    },
+    {
+      "key": "research/GitHub Actions matrix logs",
+      "group": "research",
+      "id": "GitHub Actions matrix logs",
+      "classification": "released-special-route",
+      "description": "Delivery #217: foreground terminal compaction/recovery. #233: integrated qualified Linux Bash generic captured shell with exact recall, one activation, real-source measurement. Ordinary direct Codex and other unqualified routes remain native. Not in published v0.7.0. — [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) · [generic proof](plans/GH-GENERIC-CAPTURE-CANDIDATE.md)",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "research/Kafka search and multi-hop copy",
+      "group": "research",
+      "id": "Kafka search and multi-hop copy",
+      "classification": "research-not-promoted",
+      "description": "HOLD, absent from default automatic registry — [research](RESEARCH.md#kafka-and-multi-hop)",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "research/Named-field and JSON packing",
+      "group": "research",
+      "id": "Named-field and JSON packing",
+      "classification": "research-not-promoted",
+      "description": "HOLD / incomplete; historical negative utility evidence preserved — [research](RESEARCH.md#kafka-and-multi-hop)",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "research/Guarded request transport / Git context",
+      "group": "research",
+      "id": "Guarded request transport / Git context",
+      "classification": "research-not-promoted",
+      "description": "Research PASS: #218, 18 real receipts, 71.89% complete tokens, all 288 facts and nine answer pairs exact; not enabled — [terminal report](plans/observed-output/GIT-GUARDED-MATCHED-RESULTS.md)",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "research/CDP continuous events / WebSocket / SSE",
+      "group": "research",
+      "id": "CDP continuous events / WebSocket / SSE",
+      "classification": "research-not-promoted",
+      "description": "Unqualified and inactive — [research](RESEARCH.md#cdp-websocket-and-sse-events)",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    },
+    {
+      "key": "research/Kubernetes describe and v1 JSON",
+      "group": "research",
+      "id": "Kubernetes describe and v1 JSON",
+      "classification": "research-not-promoted",
+      "description": "Historical research; v1 decoder retained; no native compaction — [research](RESEARCH.md#historical-kubernetes-alternatives)",
+      "cases": 0,
+      "reduced": 0,
+      "inputLocalTokens": 0,
+      "outputLocalTokens": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "taskModelUtility": "NOT_MEASURED_BY_THIS_ARTIFACT",
+      "cohorts": []
+    }
+  ],
+  "localTokenExpansions": [
+    {
+      "id": "auto-cli/darwin-ls-l.json",
+      "key": "automatic/auto-cli",
+      "source": "fixtures/automatic/cli/darwin-ls-l.json",
+      "status": "reduced",
+      "bytes": {
+        "before": 306,
+        "after": 296,
+        "saved": 10,
+        "reductionPercent": 3.2679738562091503
+      },
+      "tokens": {
+        "before": 129,
+        "after": 135,
+        "saved": -6,
+        "reductionPercent": -4.651162790697675
+      },
+      "inputSha256": "34e9656a9c20a5eb0f937d604d63866a5f1e66a1ace854f968067b7017b6bbed",
+      "outputSha256": "12e000b2b2ca83d5b8c164949d3a47e95a18e529e02a303d498e4da9f5322421"
+    },
+    {
+      "id": "auto-cli/darwin-ls-la.json",
+      "key": "automatic/auto-cli",
+      "source": "fixtures/automatic/cli/darwin-ls-la.json",
+      "status": "reduced",
+      "bytes": {
+        "before": 451,
+        "after": 413,
+        "saved": 38,
+        "reductionPercent": 8.425720620842572
+      },
+      "tokens": {
+        "before": 183,
+        "after": 188,
+        "saved": -5,
+        "reductionPercent": -2.73224043715847
+      },
+      "inputSha256": "4bd9de54d21421570001de468d1be08a2928e060e4393ec3351b82b303a5496c",
+      "outputSha256": "b37162d846ee7fc11293de22077e1cda573c42228976bcb39fb6ff2802d80152"
+    },
+    {
+      "id": "auto-cli/darwin-ls-al.json",
+      "key": "automatic/auto-cli",
+      "source": "fixtures/automatic/cli/darwin-ls-al.json",
+      "status": "reduced",
+      "bytes": {
+        "before": 451,
+        "after": 413,
+        "saved": 38,
+        "reductionPercent": 8.425720620842572
+      },
+      "tokens": {
+        "before": 183,
+        "after": 188,
+        "saved": -5,
+        "reductionPercent": -2.73224043715847
+      },
+      "inputSha256": "4bd9de54d21421570001de468d1be08a2928e060e4393ec3351b82b303a5496c",
+      "outputSha256": "b37162d846ee7fc11293de22077e1cda573c42228976bcb39fb6ff2802d80152"
+    },
+    {
+      "id": "auto-cli/darwin-ls-cwd.json",
+      "key": "automatic/auto-cli",
+      "source": "fixtures/automatic/cli/darwin-ls-cwd.json",
+      "status": "reduced",
+      "bytes": {
+        "before": 306,
+        "after": 296,
+        "saved": 10,
+        "reductionPercent": 3.2679738562091503
+      },
+      "tokens": {
+        "before": 129,
+        "after": 135,
+        "saved": -6,
+        "reductionPercent": -4.651162790697675
+      },
+      "inputSha256": "34e9656a9c20a5eb0f937d604d63866a5f1e66a1ace854f968067b7017b6bbed",
+      "outputSha256": "12e000b2b2ca83d5b8c164949d3a47e95a18e529e02a303d498e4da9f5322421"
+    },
+    {
+      "id": "auto-cli/darwin-ls-file.json",
+      "key": "automatic/auto-cli",
+      "source": "fixtures/automatic/cli/darwin-ls-file.json",
+      "status": "reduced",
+      "bytes": {
+        "before": 64,
+        "after": 62,
+        "saved": 2,
+        "reductionPercent": 3.125
+      },
+      "tokens": {
+        "before": 29,
+        "after": 31,
+        "saved": -2,
+        "reductionPercent": -6.896551724137931
+      },
+      "inputSha256": "c0d526471fa24c3f060817231cf4d709444f9e5fd5a508abceab6cf923eb9951",
+      "outputSha256": "abb703296e691160e853e8762bb77bea0a1dde6bf938dda0eed580fae6b4a9aa"
+    },
+    {
+      "id": "auto-cli/darwin-ls-link.json",
+      "key": "automatic/auto-cli",
+      "source": "fixtures/automatic/cli/darwin-ls-link.json",
+      "status": "reduced",
+      "bytes": {
+        "before": 89,
+        "after": 87,
+        "saved": 2,
+        "reductionPercent": 2.247191011235955
+      },
+      "tokens": {
+        "before": 35,
+        "after": 36,
+        "saved": -1,
+        "reductionPercent": -2.857142857142857
+      },
+      "inputSha256": "dc9ef0e187c82e30a560db4d85995d23013ccb884c6bbbd50f7391877951b57f",
+      "outputSha256": "e477613a9f2cd2fc623a99916d8f6075b97fee9e23a3fa1b16903c1a8eb25367"
+    }
+  ],
+  "accountingErrors": [],
+  "verifiedCohorts": 82,
+  "workloads": 937,
+  "declaredLocalTimingSamples": 93700,
+  "measuredInventoryRows": 63
+}

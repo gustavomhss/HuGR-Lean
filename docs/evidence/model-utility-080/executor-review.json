@@ -1,0 +1,31 @@
+{
+  "reviewer": "/root/surface_and_feature_ledger",
+  "scope": "Independent offline pre-inference executor measurement, preservation, grading and fairness gates. No network or model calls.",
+  "executorPath": "scripts/model-utility-080/run.py",
+  "executorSha256": "9f0d0736dc2b6c38f740f7143e97baabc64088491f8012f2bc6dafa16e31d1d6",
+  "testPath": "scripts/model-utility-080/test_runner.py",
+  "testSha256": "b8baf498fb6e94907e16344aafa5c45fa8f9bfcc5a99f1de9c26fbedd67b49b4",
+  "testsPassed": 17,
+  "testsFailed": 0,
+  "resolved": [
+    "Preserves known official usage from rejected or unsuccessful attempts in final aggregate",
+    "Retains failed task and all unexecuted planned slots in final index",
+    "Writes attempt-start receipt and terminal malformed-response records",
+    "Alternates AB/BA per original case index independently of case rotation",
+    "Rejects duplicate JSON keys, wrong value types, extra or missing fields, invalid constants and trailing content",
+    "Counts reasoning/cache as subcounts only; invalid subcounts remain null with diagnostic flags",
+    "Rejects boolean, missing, non-finite or nonzero reported cost",
+    "Normalizes invalid receipt identity metadata while preserving valid official input/output/total usage",
+    "Bounds and validates tool calls and malformed assistant messages",
+    "Freezes executor and cases hashes before requests"
+  ],
+  "findingsRemaining": [],
+  "disposition": "PASS for reviewed offline measurement gates; this is not a provider semantic result or a native-activation claim.",
+  "caseReplayVerification": {
+    "receipt": "semantic-cases-ci-verifier.json",
+    "cases": 24,
+    "distributionFilesMatched": 266,
+    "status": "PASS"
+  },
+  "testOutput": "test_false_cost_is_not_numeric_zero (__main__.RunnerGates.test_false_cost_is_not_numeric_zero) ... ok\ntest_first_failed_http_response_with_usage_is_in_final_index (__main__.RunnerGates.test_first_failed_http_response_with_usage_is_in_final_index) ... ok\ntest_first_failed_unknown_usage_is_not_promoted_to_zero_spending (__main__.RunnerGates.test_first_failed_unknown_usage_is_not_promoted_to_zero_spending) ... ok\ntest_invalid_subcounts_are_unknown_without_discarding_official_totals (__main__.RunnerGates.test_invalid_subcounts_are_unknown_without_discarding_official_totals) ... ok\ntest_malformed_assistant_content_has_terminal_blocked_record (__main__.RunnerGates.test_malformed_assistant_content_has_terminal_blocked_record) ... ok\ntest_malformed_tool_call_has_terminal_blocked_record (__main__.RunnerGates.test_malformed_tool_call_has_terminal_blocked_record) ... ok\ntest_malformed_top_level_response_preserves_attempt (__main__.RunnerGates.test_malformed_top_level_response_preserves_attempt) ... ok\ntest_malformed_usage_is_unknown_without_exception (__main__.RunnerGates.test_malformed_usage_is_unknown_without_exception) ... ok\ntest_missing_optional_details_remain_unknown (__main__.RunnerGates.test_missing_optional_details_remain_unknown) ... ok\ntest_nonfinite_receipt_fields_do_not_discard_known_official_usage (__main__.RunnerGates.test_nonfinite_receipt_fields_do_not_discard_known_official_usage) ... ok\ntest_per_case_arm_order_alternates_even_with_rotation (__main__.RunnerGates.test_per_case_arm_order_alternates_even_with_rotation) ... ok\ntest_reasoning_and_cache_are_not_added_twice (__main__.RunnerGates.test_reasoning_and_cache_are_not_added_twice) ... ok\ntest_strict_grader_preserves_types_and_order (__main__.RunnerGates.test_strict_grader_preserves_types_and_order) ... ok\ntest_strict_grader_rejects_duplicate_keys_at_all_depths (__main__.RunnerGates.test_strict_grader_rejects_duplicate_keys_at_all_depths) ... ok\ntest_usage_requires_consistent_nonnegative_integer_totals (__main__.RunnerGates.test_usage_requires_consistent_nonnegative_integer_totals) ... ok\ntest_wrong_initial_answer_is_retained_and_counted_before_correction (__main__.RunnerGates.test_wrong_initial_answer_is_retained_and_counted_before_correction) ... ok\ntest_wrong_model_usage_is_still_retained (__main__.RunnerGates.test_wrong_model_usage_is_still_retained) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.115s\n\nOK\n"
+}

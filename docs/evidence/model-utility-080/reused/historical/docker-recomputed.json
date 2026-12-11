@@ -1,0 +1,214 @@
+{
+  "schema": "hugr-lean/validation/docker-history-accounting/1",
+  "run": 47470151847,
+  "attempt": 1,
+  "candidate": "df7382864222cf09604b50511c9700d74f389965",
+  "artifact": 15911845218,
+  "rows": [
+    {
+      "phase": "off",
+      "source": "execution/harness-off/session-export.json",
+      "source_sha256": "bc4bbb4b827fa4631930cb59be5d5072912d82d02f98db38850c8cd7bafb3501",
+      "calls": [
+        {
+          "message_id": "msg_2441ff86a001ItXnBhLY5ofHaa",
+          "model": "opencode/big-pickle",
+          "input_uncached": 6135,
+          "cache_read": 1792,
+          "cache_write": 0,
+          "input_total": 7927,
+          "output_visible": 41,
+          "reasoning": 38,
+          "output_total": 79,
+          "total": 8006,
+          "cost": 0,
+          "finish": "tool-calls"
+        },
+        {
+          "message_id": "msg_2442006130015QhsFoEG75KB9E",
+          "model": "opencode/big-pickle",
+          "input_uncached": 417,
+          "cache_read": 7808,
+          "cache_write": 0,
+          "input_total": 8225,
+          "output_visible": 57,
+          "reasoning": 82,
+          "output_total": 139,
+          "total": 8364,
+          "cost": 0,
+          "finish": "stop"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "bash",
+          "id": "call_3d5c843f911a4d169333d658",
+          "input": {
+            "command": "docker ps -a"
+          },
+          "output_sha256": "cba22b33f55f15da81cf30fc89d308c15fc2a667f2c625e04d078d9cb73bd26d"
+        }
+      ],
+      "quality": "PASS for exact seven headers and three IDs in observed order",
+      "final_answer": "{\"columns\":[\"CONTAINER ID\",\"IMAGE\",\"COMMAND\",\"CREATED\",\"STATUS\",\"PORTS\",\"NAMES\"],\"container_ids\":[\"48e4e89891dc\",\"9605db30e621\",\"8f6bc4022365\"]}",
+      "recall_count": 0,
+      "retry_count": 0,
+      "totals": {
+        "input_uncached": 6552,
+        "cache_read": 9600,
+        "cache_write": 0,
+        "input_total": 16152,
+        "output_visible": 98,
+        "reasoning": 120,
+        "output_total": 218,
+        "total": 16370,
+        "cost": 0
+      }
+    },
+    {
+      "phase": "on",
+      "source": "execution/harness-on/session-export.json",
+      "source_sha256": "025f13d6f56a15a4cbeaac9265c22589d9024a2572c7f824aee22b8a64f0eb00",
+      "calls": [
+        {
+          "message_id": "msg_244202a9e001zeBVHDuGV7bmgX",
+          "model": "opencode/big-pickle",
+          "input_uncached": 6135,
+          "cache_read": 1792,
+          "cache_write": 0,
+          "input_total": 7927,
+          "output_visible": 41,
+          "reasoning": 43,
+          "output_total": 84,
+          "total": 8011,
+          "cost": 0,
+          "finish": "tool-calls"
+        },
+        {
+          "message_id": "msg_244203aac0016s0h4YcJmXL5M6",
+          "model": "opencode/big-pickle",
+          "input_uncached": 427,
+          "cache_read": 7808,
+          "cache_write": 0,
+          "input_total": 8235,
+          "output_visible": 57,
+          "reasoning": 43,
+          "output_total": 100,
+          "total": 8335,
+          "cost": 0,
+          "finish": "stop"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "bash",
+          "id": "call_fb31973c790b4be58efcbb66",
+          "input": {
+            "command": "docker ps -a"
+          },
+          "output_sha256": "8d0a84f57cb96cf17af246185782e6706fd27aff5df6038d582dc231b307aba1"
+        }
+      ],
+      "quality": "PASS for exact seven headers and three IDs in observed order",
+      "final_answer": "{\"columns\":[\"CONTAINER ID\",\"IMAGE\",\"COMMAND\",\"CREATED\",\"STATUS\",\"PORTS\",\"NAMES\"],\"container_ids\":[\"48e4e89891dc\",\"9605db30e621\",\"8f6bc4022365\"]}",
+      "recall_count": 0,
+      "retry_count": 0,
+      "totals": {
+        "input_uncached": 6562,
+        "cache_read": 9600,
+        "cache_write": 0,
+        "input_total": 16162,
+        "output_visible": 98,
+        "reasoning": 86,
+        "output_total": 184,
+        "total": 16346,
+        "cost": 0
+      }
+    },
+    {
+      "phase": "disabled",
+      "source": "execution/harness-disabled/session-export.json",
+      "source_sha256": "e00efca052fc43aa984ad475708d10f2b8b351d0619cb7129cdc84aeda4781f6",
+      "calls": [
+        {
+          "message_id": "msg_2442053d8001sud8vYPJSsEQO1",
+          "model": "opencode/big-pickle",
+          "input_uncached": 6135,
+          "cache_read": 1792,
+          "cache_write": 0,
+          "input_total": 7927,
+          "output_visible": 41,
+          "reasoning": 30,
+          "output_total": 71,
+          "total": 7998,
+          "cost": 0,
+          "finish": "tool-calls"
+        },
+        {
+          "message_id": "msg_244205ea6001AVC9f5ARh4t34z",
+          "model": "opencode/big-pickle",
+          "input_uncached": 409,
+          "cache_read": 7808,
+          "cache_write": 0,
+          "input_total": 8217,
+          "output_visible": 57,
+          "reasoning": 0,
+          "output_total": 57,
+          "total": 8274,
+          "cost": 0,
+          "finish": "stop"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "bash",
+          "id": "call_ffdc8e6280ad41f0b7c7a234",
+          "input": {
+            "command": "docker ps -a"
+          },
+          "output_sha256": "a893a4f6c86952e56fac74d9cd0679e7891edb6491f412ed5338f3812cdebc42"
+        }
+      ],
+      "quality": "PASS for exact seven headers and three IDs in observed order",
+      "final_answer": "{\"columns\":[\"CONTAINER ID\",\"IMAGE\",\"COMMAND\",\"CREATED\",\"STATUS\",\"PORTS\",\"NAMES\"],\"container_ids\":[\"48e4e89891dc\",\"9605db30e621\",\"8f6bc4022365\"]}",
+      "recall_count": 0,
+      "retry_count": 0,
+      "totals": {
+        "input_uncached": 6544,
+        "cache_read": 9600,
+        "cache_write": 0,
+        "input_total": 16144,
+        "output_visible": 98,
+        "reasoning": 30,
+        "output_total": 128,
+        "total": 16272,
+        "cost": 0
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "baseline": "off",
+      "delta_input": 10,
+      "delta_output": -34,
+      "delta_total": -24,
+      "delta_total_pct": -0.14660965180207697,
+      "input_down_total_up": false
+    },
+    {
+      "baseline": "disabled",
+      "delta_input": 18,
+      "delta_output": 56,
+      "delta_total": 74,
+      "delta_total_pct": 0.45476892822025566,
+      "input_down_total_up": false
+    }
+  ],
+  "counting_rule": "Sum assistant info.tokens once per message; do not also sum duplicate step-finish parts. OpenCode input excludes cache; output excludes reasoning. Official total identity verified for every call.",
+  "limits": [
+    "One off/on/off sequence, one active sample, changing age labels.",
+    "No predeclared economic acceptance or repeated balanced A/B.",
+    "Source package differs from v0.8.0; deterministic renderer transfer is a separate receipt.",
+    "Reported cost zero is the historical public provider observation only."
+  ]
+}
