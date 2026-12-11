@@ -4,9 +4,10 @@ Implementation candidate based on frozen native-hybrid commit
 `61c9aff1a2d5b361f7930fe179283941f92dde14` (#246). This separate
 qualification branch preserves the frozen heads of #237 and #246.
 
-**Completed result: technical qualification PASS; aggregate inference economy
-FAIL in this diagnostic.** Both arms answered 8/8 correctly, but compact used
-37,173 total provider tokens versus 32,541 native (+14.23%).
+**Technical qualification PASS; aggregate inference economy FAIL in both
+completed diagnostics.** The initial literal-first comparison used 37,173
+compact versus 32,541 native tokens (+14.23%). The prompt-only follow-up used
+51,865 versus 32,818 (+58.04%). Both campaigns answered 8/8 correctly in each arm.
 
 ## Motivation and behavior
 
@@ -240,5 +241,101 @@ workflow/job/artifact identify a benchmark replay; the full qualification
 workflow remains preserved at the original implementation commit. New product
 changes still require their own technical qualification.
 
-The new comparison is pending at this source checkpoint. All earlier results,
-including the 14.23% aggregate regression, remain recorded above.
+The follow-up completed successfully as a benchmark execution. It did not
+reduce the number of lookups or establish total-token economy. The earlier
+14.23% aggregate regression remains recorded above.
+
+### Missing-fields-only result
+
+- Comparator commit: [`8df11692a8673e6327f45f9f49fac81439282c76`](https://github.com/gustavomhss/HuGR-Lean/commit/8df11692a8673e6327f45f9f49fac81439282c76).
+- [Benchmark run 48826334220](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48826334220), attempt 1.
+- [Artifact 16544564054](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48826334220/artifacts/16544564054): 82 files, ZIP SHA-256 `736c67370bc87c0a6d166799bd9c47f7e10a88516f214a3e5242213022d6ad60`.
+- Production package, preparation and native qualification remain those of `87a26ca`; this job is a replay, not a new product qualification.
+
+Independent auditing confirmed that all 28 files under pack/ and prepared-views/
+are byte-identical to the preceding campaign. All 22 serialized request bodies
+are identical after replacing exactly the two authorized sentences, including
+the six continuations. The selected names, their order and all 18 returned rows
+also stayed identical. The 22 response IDs are new and unique; every response
+reports Meta, the selected Muse model and zero cost.
+
+| Measurement | Native | Compact |
+| --- | ---: | ---: |
+| Strictly correct answers | 8/8 | 8/8 |
+| Actual calls | 8 | 14 |
+| Row lookups | 0 | 6 |
+| Prompt tokens | 11,876 | 9,448 |
+| Completion tokens | 20,942 | 42,417 |
+| Reported reasoning, included in completion | 18,772 | 39,718 |
+| **Total tokens** | **32,818** | **51,865** |
+| Reported cost | US$0 | US$0 |
+
+Compact reduced prompt tokens by **20.44%**, but added **19,047 total tokens
+(+58.04%)**. All pairs are retained:
+
+| Pair | Native total | Compact first call | Compact continuation | Compact total | Change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| a14-details | 2,431 | 5,967 | 4,481 | 10,448 | +329.78% |
+| new-2-details | 2,687 | 1,711 | 2,931 | 4,642 | +72.76% |
+| holdout-2-details | 2,821 | 1,434 | 3,005 | 4,439 | +57.36% |
+| holdout-3-details | 3,949 | 1,404 | 2,271 | 3,675 | -6.94% |
+| holdout-4-details | 6,758 | 2,070 | 2,624 | 4,694 | -30.54% |
+| holdout-5-details | 9,071 | 16,674 | 3,182 | 19,856 | +118.90% |
+| holdout-2-visible | 2,369 | 1,637 | — | 1,637 | -30.90% |
+| holdout-3-visible | 2,732 | 2,474 | — | 2,474 | -9.44% |
+| **Total** | **32,818** | **33,371** | **18,494** | **51,865** | **+58.04%** |
+
+The two strict complete formats still requested the same three rows each.
+The dominant case was holdout-5: its first call used 16,674 tokens, including
+15,105 reported reasoning tokens, before asking for those rows. Its first call
+had used 2,772 tokens in the previous campaign. The provider's brief reasoning
+summary describes attempts to resolve indices, dictionaries, ranges and field
+formatting before requesting exact rows; this is supporting diagnostic text,
+not a full account of how the reported tokens were spent.
+
+Across campaigns, compact initial calls increased from 18,193 to 33,371 tokens;
+continuations decreased from 18,980 to 18,494. The growth therefore did not come
+from additional lookups, more selected rows or more retrieved text. Within the
+new campaign, the two strict detail cases add 18,802 tokens over their natives;
+the four partial detail cases add 1,235; the visible questions save 990. These
+sum to the full 19,047-token overhead.
+
+This is one new response per arm and question. Input identity makes the
+comparison auditable; it does not establish that every difference between runs
+was caused by the two sentences. The observed unchanged lookup decisions do
+not support the practical hypothesis that removing the encoded-field lookup
+instruction would be sufficient to solve the cost. Retain the more accurate
+missing-fields wording and the negative outcome; no model parameters, cases or
+acceptance rules are changed to obtain a positive result.
+
+### Separate offline format investigation
+
+A scratch-only investigation found that directly counted state blocks and
+counts integrated into existing headers can fit within the 70% floor. The
+variants preserve explicit native name order and raw-line mapping and include
+the complete footer with the retained actual locator:
+
+| Snapshot | Native tokens | Current qualified view | Offline candidate | Reduction |
+| --- | ---: | ---: | ---: | ---: |
+| a14 | 904 | 222 | 271 | 70.02% |
+| new-2 | 303 | 76 | 83 | 72.61% |
+| holdout-2 | 442 | 110 | 87 | 80.32% |
+| holdout-3 | 993 | 203 | 198 | 80.06% |
+| holdout-4 | 2,096 | 536 | 525 | 74.95% |
+| holdout-5 | 3,872 | 1,099 | 1,091 | 71.82% |
+| **Total** | **8,610** | **2,246** | **2,255** | **73.81%** |
+
+For example, the seven-container roster can print a four-name Up block followed
+by the three single-name qualified-state blocks, retaining row order and recall.
+These counts are also global totals in the retained rosters because each state
+has one contiguous block. General interleaved inputs must preserve separate
+blocks and must not mislabel a block count as a global count.
+
+These are feasibility measurements only: the candidate headers and grouped
+roster are not accepted by the current production readers, and no model run used
+them. The a14 body still contains modulo templates even when its counts fit;
+its 271-token candidate would fail the floor at 272 tokens. Roster
+and operations projections still omit fields and require lookup for questions
+that need those fields. Supporting new grammar requires independent readers,
+exact binding/recovery and fresh native qualification. It is a distinct product
+change, not an accomplished economic fix in this replay.
