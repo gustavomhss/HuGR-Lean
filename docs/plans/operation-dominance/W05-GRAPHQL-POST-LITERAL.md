@@ -1,5 +1,9 @@
 # W05 GraphQL — literal-body HTTPS POST qualification
 
+## Execution record
+
+The first prospective execution at `bca809927f8465e9e9bee9d438072df8ce1299d6` passed the declared literal-body POST route, native controls, exact recovery and six full-output token gates. See [measured result and retained evidence](W05-GRAPHQL-POST-LITERAL-RESULT.md). The original piped-stdin POST remains native passthrough, and overall W05 remains HOLD. The prospective scope and criteria below are unchanged.
+
 ## Prospective scope
 
 This is an additive research candidate after the completed numeric-default qualification at `18420f6eef7b05e0e2dcedb413d806ea015ff90e` and its result head `55d1a10178fa48bf8670a597ce1af756dc896aea`. It exercises a new exact POST invocation through the existing Linux foreground terminal boundary. It does not change tracked production source, the broker, descriptor ownership, global activation, RawStore, the numeric semantic subset or the query/body representation.
