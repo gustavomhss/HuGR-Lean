@@ -1,16 +1,5 @@
 name: dominance W05 GraphQL rolling scan
 on:
-  push:
-    branches:
-      - dominance/w05-graphql-introspection
-    paths:
-      - .github/workflows/dominance-w05-graphql-verified.yml
-      - scripts/dominance/w05-graphql-verified-*
-      - src/raw/index.ts
-      - tests/raw-verified.test.ts
-      - tests/raw-scan.test.ts
-      - scripts/dominance/w05-graphql-rolling-mutation.mjs
-      - scripts/dominance/w05-graphql-name-template-diagnostic.mjs
   workflow_dispatch:
 permissions:
   contents: read

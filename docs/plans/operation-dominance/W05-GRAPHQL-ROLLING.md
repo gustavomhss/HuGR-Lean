@@ -1,5 +1,7 @@
 # W05 GraphQL — rolling scan experiment
 
+> Experiment completed at `0da699a448bb08c6b4030ee9b938e5435b5b6f10`; see the [rolling-scan result](W05-GRAPHQL-ROLLING-RESULT.md). Correctness passed, but rolling scheduling showed no consistent benefit and the template diagnostic increased tokens. Both candidates were rejected, and the current runtime/tests/module docs were restored exactly to the verified-publication control. The requirements below describe the preserved evaluated experiment, not current-HEAD qualification; replay refers to its recorded run/commit.
+
 ## Problem and frozen control
 
 The [verified-publication result](W05-GRAPHQL-VERIFIED-RESULT.md) retained correctness and fresh bounded native evidence, but growing-store p95 was 39.475089 ms against its same-run control's 39.154817 ms. Removing the second lock lifecycle did not establish a growing-store tail-latency improvement. The scan still waits at a barrier after every group of four records.
