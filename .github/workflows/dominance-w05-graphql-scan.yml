@@ -1,0 +1,116 @@
+name: dominance W05 GraphQL bounded raw scan comparison
+on:
+  push:
+    branches:
+      - dominance/w05-graphql-introspection
+    paths:
+      - .github/workflows/dominance-w05-graphql-scan.yml
+      - scripts/dominance/w05-graphql-scan-*
+      - src/raw/index.ts
+      - tests/raw-scan.test.ts
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Freeze prior code and install pinned dependencies
+        run: |
+          git diff --exit-code ff7cb68c7c93f34333799517f0421d96b6913ece HEAD -- . ':(exclude)src/raw/index.ts' ':(exclude)src/raw/README.md' ':(exclude)src/raw/MANUAL.md' ':(exclude)src/raw/MAINTENANCE.md' ':(exclude)src/raw/BLAST_RADIUS.md' ':(exclude)tests/raw-scan.test.ts' ':(exclude).github/workflows/dominance-w05-graphql-scan.yml' ':(exclude)scripts/dominance/w05-graphql-scan-*' ':(exclude)docs/plans/operation-dominance/W05-GRAPHQL-SCAN*.md'
+          for f in scripts/dominance/w05-graphql-scan-*.mjs; do node --check "$f"; done
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+      - name: Complete RawStore and plugin regression suites
+        run: node --import tsx --test tests/raw*.test.ts tests/plugin.test.ts
+      - name: Reject isolated early-cleanup mutation
+        run: node scripts/dominance/w05-graphql-scan-mutation.mjs "$RUNNER_TEMP/scan-results/mutation"
+      - name: Repository structure, architecture and documentation contracts
+        run: |
+          npm run structure
+          node scripts/check-architecture.mjs
+          node scripts/check-documentation.mjs
+          node --import tsx --test tests/architecture-ledger.test.ts tests/documentation-current.test.ts
+      - name: Build candidate and immutable baseline with identical dependencies
+        run: |
+          npm run build
+          git worktree add --detach "$RUNNER_TEMP/w05-scan-baseline" ff7cb68c7c93f34333799517f0421d96b6913ece
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/w05-scan-baseline/node_modules"
+          npm --prefix "$RUNNER_TEMP/w05-scan-baseline" run build
+          npm install --prefix "$RUNNER_TEMP/scan-oracles" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-introspection-4d36bb0ca85b0cc1b3478938c15a780f3b160de5
+          run-id: 48644884752
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/development
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-holdout-evidence-75aedb1eff6606aff9e9b6396d92ed5c40c29947
+          run-id: 48645641107
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/holdout
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-taskcycle-evidence-2a8211e164370660ceffe39e41b073684e22f094
+          run-id: 48673919235
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/v3
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-composition-52aa44593298b2d81701e5f017c4f3db7c8dd28f
+          run-id: 48825275422
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/prior-composition
+      - name: Measure and verify paired installed reducers
+        run: node scripts/dominance/w05-graphql-scan-comparison.mjs "$RUNNER_TEMP/w05-scan-baseline" "$RUNNER_TEMP/development" "$RUNNER_TEMP/holdout" "$RUNNER_TEMP/v3" "$RUNNER_TEMP/prior-composition" "$RUNNER_TEMP/scan-results" "$RUNNER_TEMP/scan-oracles"
+      - name: Independently enforce candidate latency and all cohort floors
+        run: |
+          node --input-type=module - "$RUNNER_TEMP/scan-results/report.json" <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {dirname,join} from 'node:path';
+          const path=process.argv[2],out=dirname(path),report=JSON.parse(readFileSync(path,'utf8'));
+          assert.equal(report.candidate,process.env.GITHUB_SHA);
+          assert.deepEqual(report.errors,[]);
+          assert.equal(report.correctnessDisposition,'PAIRED_INSTALLED_SCAN_EVIDENCE_PASS');
+          assert.equal(report.disposition,'HOLD_PRODUCTION_QUALIFICATION');
+          assert.equal(report.productionQualified,false);assert.equal(report.modelCalls,0);assert.equal(report.producerRequests,0);
+          assert.equal(report.pairedAttempts,608);assert.equal(report.actualReducerCalls,1216);assert.equal(report.actualCliRecalls,704);
+          const candidate=JSON.parse(readFileSync(join(out,'candidate/report.json'),'utf8'));
+          assert.equal(candidate.candidate,report.candidate);assert.deepEqual(candidate.errors,[]);
+          assert.equal(candidate.correctnessDisposition,'INSTALLED_REDUCER_COST_EVIDENCE_PASS');
+          assert.equal(candidate.measurement.verifiedCalls,608);assert.equal(candidate.sampleAudit.length,608);
+          const latency=['fresh-store','growing-store'].map(scenario=>{
+            const times=candidate.sampleAudit.filter(x=>x.scenario===scenario&&x.accepted).map(x=>x.reduceMs).sort((a,b)=>a-b);
+            assert.equal(times.length,176);assert.ok(times.every(x=>Number.isFinite(x)&&x>=0));
+            return {scenario,p95Ms:times[Math.ceil(times.length*.95)-1]};
+          });
+          const latencyTargetMet=latency.every(x=>x.p95Ms<10);
+          assert.equal(report.latencyTargetMet,latencyTargetMet);assert.equal(candidate.latencyTargetMet,latencyTargetMet);
+          assert.equal(candidate.cohorts.length,96);assert.ok(candidate.cohorts.every(x=>x.complete&&x.count===4));
+          const tokenFloorPassed=candidate.cohorts.every(x=>x.after*10<=x.before*3);
+          assert.equal(report.tokenFloorPassed,tokenFloorPassed);assert.equal(candidate.tokenFloorPassed,tokenFloorPassed);
+          assert.equal(report.candidateEngineeringGatePassed,latencyTargetMet&&tokenFloorPassed);
+          const qualification={candidate:report.candidate,correctness:report.correctnessDisposition,latency,
+            latencyTargetMet,tokenFloorPassed,cohortDecisions:96,failedCohortDecisions:candidate.cohorts.filter(x=>x.after*10>x.before*3).length,
+            promotion:report.disposition,productionQualified:false};
+          writeFileSync(join(out,'qualification.json'),JSON.stringify(qualification,null,2)+'\n');
+          console.log('QUALIFICATION '+JSON.stringify(qualification));
+          if(!latencyTargetMet||!tokenFloorPassed)process.exitCode=1;
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-graphql-scan-${{ github.sha }}
+          path: ${{ runner.temp }}/scan-results/
+          if-no-files-found: warn
