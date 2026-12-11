@@ -1,0 +1,53 @@
+name: dominance W05 GraphQL installed lifecycle controls
+on:
+  push:
+    branches:
+      - dominance/w05-graphql-introspection
+    paths:
+      - .github/workflows/dominance-w05-graphql-lifecycle.yml
+      - scripts/dominance/w05-graphql-lifecycle-study.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lifecycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Freeze successful overlay, capture and product
+        run: |
+          git diff --exit-code 0a3043fd7115f160ec349ce6bb5b2f08454226c0 HEAD -- src tests package.json package-lock.json scripts/dominance/w05-graphql-native-* scripts/dominance/w05-graphql-direct-* scripts/dominance/w05-graphql-inverse* scripts/dominance/w05-graphql-utility-* scripts/dominance/w05-graphql-taskcycle-* scripts/dominance/w05-graphql-cycle-*
+          node --check scripts/dominance/w05-graphql-lifecycle-study.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          npm run build
+          npm install --prefix "$RUNNER_TEMP/lifecycle-oracles" --save-exact --ignore-scripts --no-audit --no-fund @dqbd/tiktoken@1.0.22
+          test -x /usr/bin/curl && test -x /usr/bin/ruby && command -v python3 && command -v openssl
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-taskcycle-evidence-2a8211e164370660ceffe39e41b073684e22f094
+          run-id: 48673919235
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/evidence
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-native-witness-0a3043fd7115f160ec349ce6bb5b2f08454226c0
+          run-id: 48691117235
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/prior
+      - name: Compare interrupted native and activated foreground execution
+        run: node --import tsx scripts/dominance/w05-graphql-lifecycle-study.mjs "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/prior" "$RUNNER_TEMP/lifecycle-results" "$RUNNER_TEMP/lifecycle-oracles"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-graphql-lifecycle-${{ github.sha }}
+          path: ${{ runner.temp }}/lifecycle-results/
+          if-no-files-found: warn

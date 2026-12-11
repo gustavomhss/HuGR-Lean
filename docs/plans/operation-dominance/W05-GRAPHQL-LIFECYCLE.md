@@ -1,0 +1,16 @@
+# W05 GraphQL — installed foreground lifecycle extension
+
+The [corrected installed-overlay witness 48691117235](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48691117235) at 0a3043fd7115f160ec349ce6bb5b2f08454226c0 passed all 48 controls, 51 loopback requests, eight eligible views and eight exact installed CLI recalls. 69,214 -> 18,513 output tokens (73.25%); compact 26,646 -> 9,260 (65.25%); pretty 42,568 -> 9,253 (78.26%). The independent PTY reader observed 12,288 exact original bytes after 515.21 ms; the server did not release its remaining bytes until 615.55 ms. Idle fallback is now established on that fixture. Artifact 16476394521 SHA-256 714aa4956aefc6256d31830581d44022b78af9f49536238aefc3fd49a3e760f0. Previous failure remains archived. This is a bounded scratch-install experiment only.
+
+## Distinct lifecycle gates
+
+Freeze the five-file overlay, producer/capture broker, activation, RawStore and recall dispatcher. Reuse the setup and loopback proof helpers from the successful study (source 0a3043fd7115f160ec349ce6bb5b2f08454226c0, script w05-graphql-native-study.mjs); compare installed overlay hashes against the successful artifact. No new representation or provider calls. Use the same archived gallery-exhibits native document, real HTTPS curl, normal certificate verification, existing activated foreground route, separate unmodified baseline, native argv and selected environment witness. Eight controls, twelve requests total, no repeat of the prior 48:
+
+1. Positive candidate and installed exact recall establishes this particular setup.
+2. Truncated transfer (full Content-Length, only source prefix) compares exact output and curl status 18 to native.
+3. SIGINT and SIGTERM addressed to the native child or candidate wrapper before body delivery, compare status and output exactly to native.
+4. SIGTERM after verified early terminal prefix, compare original visible output and exit status to native; no suffix released to the interrupted request.
+5. Real ambiguous RawStore lock forces exact original output and bounded normal exit before the five-second storage lock timeout. Verify the existing empty lock's inode/content is untouched, no record added.
+6. SIGINT and SIGTERM after the observed native curl has been reaped and the wrapper remains alive under the same lock, verify shell-visible signal status and full original output (including the previously observed native shell signal diagnostic), and lock/record preservation.
+
+Signal only the exact local fixture process or the identified wrapper in its verified ancestry and group, recheck PID start time. No unrelated process signal. Observe producer and wrapper disappearance after each call; receipt includes one request/argv hash and exact output hash. Post-native timing witness establishes the producer is gone for at least 150 ms while wrapper alive, not an internal hook or proof of arbitrary races. All controls must pass; retain failures. No modification of tracked production code or broker timeout. This is not SIGKILL, arbitrary downstream close, late descendant-output, nonterminal generic capture, or native production qualification. Shared persistence latency and first-screen utility HOLD remain; no merge/release. Stop for lead review before any product promotion or additional provider trial.
