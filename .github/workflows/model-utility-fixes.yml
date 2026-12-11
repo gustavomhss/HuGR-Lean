@@ -13,6 +13,7 @@ concurrency:
 
 jobs:
   validate:
+    if: ${{ !contains(github.event.head_commit.message, '[lean-utility-fixes-resume]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     env:
@@ -134,5 +135,109 @@ jobs:
         with:
           name: lean-utility-fixes-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/utility-fixes/evidence
+          if-no-files-found: warn
+          retention-days: 90
+
+  continue-measurement:
+    if: contains(github.event.head_commit.message, '[lean-utility-fixes-resume]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: fc19ab2459ccaf0d40ac6f663a9174f25298563b
+          path: audit
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Verify unchanged product and retain the interrupted collection
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --no-tags --depth=1 origin 5364aa31ce0e8c52f0d0954b01f58408fc327458
+          git diff --exit-code 5364aa31ce0e8c52f0d0954b01f58408fc327458 -- src tests package.json package-lock.json tsconfig.json scripts/build.mjs scripts/package-api.mjs scripts/eslint-terminal-smoke.py scripts/model-utility-fixes/prepare.mjs scripts/model-utility-fixes/run.py scripts/model-utility-fixes/reconcile.py scripts/model-utility-fixes/test_harness.py
+          python3 - "$RUNNER_TEMP/utility-fixes-continuation" <<'PY'
+          import hashlib,pathlib,shutil,stat,sys,zipfile
+          archive=pathlib.Path('docs/evidence/model-utility-fixes/raw/run-48881161840.zip')
+          raw=archive.read_bytes()
+          assert len(raw)==983474 and hashlib.sha256(raw).hexdigest()=='cfca97c448b3487484ee42bf97d0f315533b3c2e13eb292e69c062a336739b15'
+          root=pathlib.Path(sys.argv[1]); prior=root/'prior'; prior.mkdir(parents=True)
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              for info in z.infolist():
+                  dest=prior/info.filename
+                  assert dest.resolve().is_relative_to(prior.resolve()) and not stat.S_ISLNK(info.external_attr>>16)
+                  if info.is_dir(): dest.mkdir(parents=True,exist_ok=True)
+                  else:
+                      dest.parent.mkdir(parents=True,exist_ok=True)
+                      dest.write_bytes(z.read(info))
+          evidence=root/'evidence'; evidence.mkdir()
+          for part in ('fixtures','packages'):
+              shutil.copytree(prior/part,evidence/part)
+          for directory in (evidence/'fixtures/recovery').iterdir():
+              if directory.is_dir():
+                  directory.chmod(0o700)
+                  for record in directory.glob('*.json'): record.chmod(0o600)
+          PY
+          npm install --prefix "$RUNNER_TEMP/utility-fixes-continuation/candidate" "$RUNNER_TEMP/utility-fixes-continuation/evidence/packages/candidate/hugr-lean-0.8.0.tgz" --ignore-scripts --no-audit --no-fund --package-lock=false
+      - name: Freeze the exact remaining schedule and combined budget
+        run: |
+          python3 scripts/model-utility-fixes/test_continuation_runner.py \
+            --audit-root "$GITHUB_WORKSPACE/audit" \
+            --prior-evidence "$RUNNER_TEMP/utility-fixes-continuation/prior"
+          python3 -B scripts/model-utility-fixes/test_continuation_reconcile.py \
+            --audit-root "$GITHUB_WORKSPACE/audit" \
+            --prior-evidence "$RUNNER_TEMP/utility-fixes-continuation/prior" \
+            --prior-archive docs/evidence/model-utility-fixes/raw/run-48881161840.zip
+          python3 scripts/model-utility-fixes/run-continuation.py \
+            --audit-root "$GITHUB_WORKSPACE/audit" \
+            --prior-archive docs/evidence/model-utility-fixes/raw/run-48881161840.zip \
+            --prior-evidence "$RUNNER_TEMP/utility-fixes-continuation/prior" \
+            --cases "$RUNNER_TEMP/utility-fixes-continuation/evidence/fixtures/cases.json" \
+            --plan "$RUNNER_TEMP/utility-fixes-continuation/evidence/continuation-plan.json" \
+            --package "$RUNNER_TEMP/utility-fixes-continuation/candidate/node_modules/hugr-lean" \
+            --freeze-plan
+          cmp docs/evidence/model-utility-fixes/continuation-plan.json "$RUNNER_TEMP/utility-fixes-continuation/evidence/continuation-plan.json"
+      - name: Collect only the 60 unfinished slots with Muse
+        id: continuation
+        if: github.run_attempt == 1
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: |
+          python3 scripts/model-utility-fixes/run-continuation.py \
+            --audit-root "$GITHUB_WORKSPACE/audit" \
+            --prior-archive docs/evidence/model-utility-fixes/raw/run-48881161840.zip \
+            --prior-evidence "$RUNNER_TEMP/utility-fixes-continuation/prior" \
+            --cases "$RUNNER_TEMP/utility-fixes-continuation/evidence/fixtures/cases.json" \
+            --plan "$RUNNER_TEMP/utility-fixes-continuation/evidence/continuation-plan.json" \
+            --package "$RUNNER_TEMP/utility-fixes-continuation/candidate/node_modules/hugr-lean" \
+            --output "$RUNNER_TEMP/utility-fixes-continuation/evidence/execution"
+      - name: Recount both collections and the full interrupted task cost
+        if: always() && (steps.continuation.outcome == 'success' || steps.continuation.outcome == 'failure' || steps.continuation.outcome == 'cancelled')
+        run: |
+          python3 scripts/model-utility-fixes/reconcile-continuation.py \
+            --audit-root "$GITHUB_WORKSPACE/audit" \
+            --prior-archive docs/evidence/model-utility-fixes/raw/run-48881161840.zip \
+            --prior-evidence "$RUNNER_TEMP/utility-fixes-continuation/prior" \
+            --cases "$RUNNER_TEMP/utility-fixes-continuation/evidence/fixtures/cases.json" \
+            --plan "$RUNNER_TEMP/utility-fixes-continuation/evidence/continuation-plan.json" \
+            --execution "$RUNNER_TEMP/utility-fixes-continuation/evidence/execution" \
+            --output "$RUNNER_TEMP/utility-fixes-continuation/evidence/results"
+      - name: Retain continuation receipts and all negative outcomes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-utility-fixes-continuation-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/utility-fixes-continuation/evidence
           if-no-files-found: warn
           retention-days: 90
