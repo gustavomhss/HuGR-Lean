@@ -1,5 +1,7 @@
 # W05 GraphQL — pinned compact composition through the existing terminal path
 
+Completed: [installed composition result](W05-GRAPHQL-COMPOSITION-RESULT.md). All 67 foreground and eight fresh lifecycle controls pass; both holdout cohorts remain below the 70% floor.
+
 ## Goal and frozen boundary
 
 Qualify the [immutable pinned compact entry point](W05-GRAPHQL-PINNED-RESULT.md) through the existing native foreground-document seam in a disposable installation of the actual package. Measure capture, refusal, original recovery, actual footer cost and bounded lifecycle behavior. Preserve the fixed six 70% cohort gates; this experiment does not repair the known holdout floor or transfer earlier model utility.
