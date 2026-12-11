@@ -4,11 +4,22 @@ Implementation candidate based on frozen native-hybrid commit
 `61c9aff1a2d5b361f7930fe179283941f92dde14` (#246). This separate
 qualification branch preserves the frozen heads of #237 and #246.
 
-**Product qualification PASS; the latest clean-baseline model comparison
-still FAILS aggregate economy (+5.52%).** Both arms answered 8/8 correctly.
+**Product qualification PASS; the latest clean-baseline comparison of that
+qualified product still FAILS aggregate economy (+5.52%).** Both arms answered 8/8 correctly.
 Native answered directly in all eight cases; compact used six row lookups.
 Total usage was 32,346 native versus 34,131 compact tokens. The installed
 recovery proof and the per-view 70% output floor remain qualified.
+
+A subsequent [research-only operation-sections diagnostic](STRUCTURAL-OPERATIONS-SECTIONS.md)
+replaced two operations displays while retaining the exact final prompt and
+the other four views. It answered 8/8 in both arms and used **32,505 native /
+32,452 compact tokens**, a nominal **53-token saving (0.16%)**. The three pairs
+with changed displays cost 354 more tokens; the five unchanged pairs saved
+407. The new grammar was **not promoted into the product**. The slight aggregate
+win does not establish an improvement from the format change or general
+inference savings. All 22 calls, all eight pairs, and the failed offline
+full-field alternatives are retained in the linked report and
+[run 48853158957](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48853158957).
 
 The initial counted-header campaign used 60,229 compact versus 34,447 native
 tokens (+74.85%). The immediate-lookup follow-up reported a nominal 33.32%

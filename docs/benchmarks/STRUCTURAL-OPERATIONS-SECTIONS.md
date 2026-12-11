@@ -104,8 +104,114 @@ complete-view token floor. The qualified package and prepared files are kept
 unchanged. Lookup responses use their already recovered exact native bytes;
 exact-name selection remains a research helper, not a product CLI feature.
 
-## Outcome
+## Completed campaign and decision
 
-The offline candidate is eligible for the matched diagnostic. Inference results
-will be recorded here after the campaign and independent raw-response audit.
-No saving or product qualification is inferred from offline eligibility.
+**Semantic acceptance PASS; nominal total-token saving 0.16%; no evidence to
+promote this additional grammar into the product.** The matched native baseline
+answered directly. Both arms answered all eight questions correctly, but the
+three pairs whose compact observations changed consumed 354 more tokens than
+their native counterparts. The five unchanged pairs saved 407 tokens. Their
+sum produces the 53-token saving; it does not establish a benefit from the new
+format.
+
+- Comparator: [`5087a0cf197ed93fdd6c1decaec154a79403ebc6`](https://github.com/gustavomhss/HuGR-Lean/commit/5087a0cf197ed93fdd6c1decaec154a79403ebc6), tree `6a06acab78323b685fab7b9f8a38d0a16276f727`.
+- [Run 48853158957](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48853158957), job 150223771206, attempt 1, completed successfully on 2026-12-11.
+- [Artifact 16559786933](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48853158957/artifacts/16559786933): 90 files, 1,974,503 bytes; ZIP SHA-256 `fa0f54cd0b0294bfffe012be75446d45ad97190ff71d0e296ff2782922903b74`.
+- Research display manifest SHA-256: `01c9457bb8d6bb5cfb7e646b315b4d8ce7a9d882bcd999de1012af09e3def6b7`.
+- Renderer SHA-256: `93838a3e69aad31867896b62a807430d72c7d20159207f785c44d4872eb4918b`.
+
+### Usage and answer quality
+
+| Measurement | Native | Compact |
+| --- | ---: | ---: |
+| Strictly correct answers | 8/8 | 8/8 |
+| Calls | 8 | 14 |
+| Selective lookups | 0 | 6 |
+| Prompt tokens | 12,132 | 10,177 |
+| Completion tokens, including reasoning | 20,373 | 22,275 |
+| **Total tokens** | **32,505** | **32,452** |
+| Reported reasoning, already within completion | 18,280 | 19,866 |
+
+Compact saved **1,955 prompt tokens (16.11%)** and added **1,902 completion
+tokens**, leaving **53 fewer total tokens (0.1631%)**. All 22 calls are included,
+with the exact requested model, Meta provider, distinct response IDs, normal
+stop finishes and zero reported cost. No retries or full-original requests
+occurred. The six selective lookups each returned the three exact requested
+rows, preserving native row order and all seven original cells. The 18 rows
+were checked independently against the frozen native snapshots.
+
+Compact's eight first calls used 4,816 prompt plus 10,086 completion tokens,
+**14,902 total**. Its six continuations used 5,361 prompt plus 12,189 completion
+tokens, **17,550 total**. Reported reasoning was 9,387 and 10,479 respectively;
+it is included in completion, not added again. Native used only its eight
+first calls. The extra lookup round remains part of task cost.
+
+### Every pair, including the losing cases
+
+Delta is compact minus native; a positive value means more total tokens.
+
+| Pair | Display changed | Native total | Compact first | Compact continuation | Compact total | Delta |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| a14 details | No | 3,706 | 2,035 | 2,819 | 4,854 | +1,148 |
+| new-2 details | No | 2,888 | 1,489 | 2,087 | 3,576 | +688 |
+| holdout-2 details | No | 2,773 | 1,128 | 2,130 | 3,258 | +485 |
+| holdout-3 details | Yes | 3,546 | 1,537 | 3,843 | 5,380 | +1,834 |
+| holdout-4 details | Yes | 5,948 | 2,302 | 3,304 | 5,606 | -342 |
+| holdout-5 details | No | 8,371 | 2,444 | 3,367 | 5,811 | -2,560 |
+| holdout-2 visible | No | 1,951 | 1,783 | 0 | 1,783 | -168 |
+| holdout-3 visible | Yes | 3,322 | 2,184 | 0 | 2,184 | -1,138 |
+| **All eight** | | **32,505** | **14,902** | **17,550** | **32,452** | **-53** |
+
+Four pairs save tokens and four add tokens. Grouping by the predetermined
+display intervention gives:
+
+| Group | Native total | Compact total | Delta | Relative difference |
+| --- | ---: | ---: | ---: | ---: |
+| Three pairs with changed observations | 12,816 | 13,170 | +354 | +2.76% |
+| Five pairs with unchanged observations | 19,689 | 19,282 | -407 | -2.07% |
+| All eight pairs | 32,505 | 32,452 | -53 | -0.16% |
+
+These are descriptive groups within this campaign, not different admission
+policies. Neither group nor any losing case is removed from the aggregate.
+
+### Comparison with the preceding direct-table campaign
+
+The preceding comparator used 34,131 compact tokens. This run used 32,452,
+an observed decrease of 1,679 (4.92%). However, the compact total for the three
+changed pairs rose from **11,388 to 13,170 (+1,782)**, while the five unchanged
+pairs fell from **22,743 to 19,282 (-3,461)**. The native total also changed,
+from 32,346 to 32,505, with identical native prompts.
+
+For the two changed detail questions, the compact first-call cost increased
+by 209 tokens in holdout-3 and 305 in holdout-4; their continuation cost rose
+by 770 and 827 respectively. The changed visible-fields question decreased
+by 329 without a lookup. Thus the proposed reduction in the cost of requesting
+complete rows did not appear in either changed detail case in this execution.
+
+Consequently, the aggregate cross-run decrease cannot be attributed to the
+new presentation. Single completions vary even with identical input and
+provider defaults. No significance, causal effect, general savings guarantee,
+or benefit on unseen tasks is claimed. The 0.16% nominal win is recorded as
+measured; it is insufficient evidence to justify another production grammar.
+
+### Independent audit and retained qualification boundary
+
+The raw-response audit checked exact request bodies, shared prompts, model and
+provider, attempt ledger, strict answers, selected row bytes, both usage sums,
+and the three changed versus five unchanged pairs. It confirmed that
+**13 of 16 initial requests are byte-identical** to the preceding
+direct-table campaign; the other three differ only in the intended compact
+observation. The two new displays preserve all **304 retained cell values**
+(76 rows times four fields), their associations and the native name order.
+The package/prepared audit
+compared all **28 historical inputs** byte for byte with artifact 16550873829.
+The **seven research-display files** match the independently checked local
+renderer output, and both manifest copies inside model evidence are exact.
+The source qualification remains `8b477d7` / run 48834849118; the new execution
+is `5087a0c` / run 48853158957. Their identities are not conflated.
+
+The prior product qualification is retained. No production reader, selection
+policy, persistence implementation, published route, merge or release changed.
+The prototype and complete campaign remain reproducible research evidence.
+The implementation decision is to **retain the existing qualified format**
+and not add this new operation grammar on the strength of this result.
