@@ -1,8 +1,22 @@
 # Distribution status
 
-## Current version and delivery source
+## Published 0.8.0 — artifact identity
 
-The latest versioned publication remains [v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0). At the 8 December 2026 closeout, #232 had merged the qualified 0.8.0 source into delivery, but its manifest version did not identify a published npm or GitHub artifact. Do not transfer the v0.7.0 attestation, registry metadata or release evidence to 0.8.0. See [delivery status](DELIVERY.md), [release gate](RELEASE.md), [extension guide](EXTENSIONS.md) and [showcase claim sheet](SHOWCASE-0.8.0.md).
+- [GitHub release v0.8.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.8.0)
+  and [npm hugr-lean@0.8.0](https://www.npmjs.com/package/hugr-lean/v/0.8.0), published 8 December 2026 UTC.
+- Tag source: [`624da70d48e601b9e602790db987ecf7e57284d3`](https://github.com/gustavomhss/HuGR-Lean/commit/624da70d48e601b9e602790db987ecf7e57284d3).
+- Published tarball: `hugr-lean-0.8.0.tgz`, 380,957 bytes and 364 files. SHA-256
+  `e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687`.
+- [Final qualification](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48141524155):
+  15/15 jobs passed, including Linux/macOS/Windows package checks, six native Linux lanes and
+  installed smoke over 856 fixtures. [PR #235](https://github.com/gustavomhss/HuGR-Lean/pull/235)
+  qualified source `a290f2bd900bdb7fe86e2d54f337bcf0a087641c`, with the same tree as the tag.
+- [Registry readback and GitHub Release](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48164875898)
+  verified the public npm archive against the retained qualified bytes.
+
+Use the [installation guide](../README.md#install) for the pinned npm command.
+For platform and route coverage, see [delivery status](DELIVERY.md) and the
+[extension guide](EXTENSIONS.md).
 
 ## Qualified 0.8.0 candidate — immutable rehearsal evidence
 

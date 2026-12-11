@@ -130,15 +130,18 @@ test("public benchmark table uses original units, evidence counts and consistent
 });
 
 
-test("delivery documentation distinguishes installed registry version from qualified source and archived evidence", () => {
+test("published v0.8.0 documentation pins installation and shows how to verify and disable activation", () => {
   const read = (path: string) => readFileSync(join(root, path), "utf8");
   const readme = read("README.md"), extensions = read("docs/EXTENSIONS.md"), skill = read("skills/hugr-lean/SKILL.md");
-  assert.ok(readme.includes("latest published registry version"));
-  assert.ok(readme.includes("hugr-lean --version"));
-  assert.match(extensions, /npm install -g hugr-lean\nhugr-lean --version\nhugr-lean on/u);
-  assert.match(extensions, /only after its publication/u);
-  assert.match(skill, /only after that version is published/u);
+  assert.match(readme, /npm install -g hugr-lean@0\.8\.0\nhugr-lean --version\nhugr-lean on/u);
+  const demoSearch = 'rg -n --no-heading --with-filename --color=never \'lean-demo\' "$lean_demo_dir/example.txt"';
+  assert.equal(readme.split(demoSearch).length, 3);
+  assert.ok(readme.includes(`hugr-lean off\nhugr-lean status\n${demoSearch}`));
+  assert.match(extensions, /\]\(\.\.\/README\.md#install\)/u);
+  assert.match(skill, /"hugr-lean@0\.8\.0"/u);
   const distribution = read("docs/DISTRIBUTION.md");
+  assert.ok(distribution.includes("624da70d48e601b9e602790db987ecf7e57284d3"));
+  assert.ok(distribution.includes("e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687"));
   assert.ok(distribution.includes("d3dfee8d759b3e6a6245184bf8577ed6783a3f38"));
   assert.ok(distribution.includes("a056a3d78e617010d49b20ff663d07929a23f13d"));
   assert.ok(distribution.includes("da2c5843f932389f8a3471f74352449671371ec0142c97859e6ac9c8cee8f456"));

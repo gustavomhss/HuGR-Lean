@@ -38,7 +38,7 @@ The repository provides this skill; installing the npm CLI alone does not regist
 ## 2. Native activation and normal commands
 
 For a user-authorized setup, follow the install instructions for the intended
-release in the [CLI manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md).
+release in the [quickstart](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/README.md#install).
 Global activation is for compatible Linux/macOS Bash or Zsh with Node 22.15+
 and changes shell startup files. System Ruby is required for supported foreground
 terminal routes. Do not install globally, edit shell or host configuration, enable
@@ -93,9 +93,7 @@ exposing a material summary that requires recovery.
 This existing API is independent of native process activation and is not the
 extension model for new native routes. Merge the following entry into the existing plugin list only when the user
 chooses this route; do not replace unrelated configuration. This example targets
-0.8.0 and explicitly selects conservative filtering without storage. Use the versioned
-entry only after that version is published; before publication use the intended already
-published version, not an unreleased registry reference. Confirm the artifact first.
+the published 0.8.0 package and selects conservative filtering without storage.
 
 ```json
 {

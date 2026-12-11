@@ -1,8 +1,8 @@
 # Feature ledger
 
-**Delivery-source inventory, 8 December 2026.** This is the canonical map of registered
-features, execution routes, evidence-only families and research dispositions.
-Delivery manifest: **v0.8.0**; [#232 merged after exact-artifact qualification](DISTRIBUTION.md#qualified-080-candidate--immutable-rehearsal-evidence). At this dated closeout, the latest public artifact remained **v0.7.0**. Publication requires the separate authorized tag workflow and registry readback. This ledger describes source registration, not automatic availability in earlier installed versions.
+This is the canonical map of registered features, execution routes, evidence-only
+families and research dispositions. The [published 0.8.0 artifact](DISTRIBUTION.md#published-080--artifact-identity)
+contains the product routes below, subject to their listed boundaries.
 See [delivery](DELIVERY.md), [release preparation](RELEASE.md), [coverage contracts](COVERAGE.md),
 [extension examples](EXTENSIONS.md), [benchmark evidence](benchmark/EXTENSION-RESULTS.md)
 and [research history](RESEARCH.md).
@@ -25,7 +25,7 @@ fixture directory or decoder is not an assertion of universal compaction.
 | `raw list/get/purge`, `recall` | [CLI and raw](../src/cli/MANUAL.md) | Record ID or line-range recovery, explicit missing/expired status; not an archive service. |
 | `doctor`, `version` | [CLI](../src/cli/MANUAL.md) | Installed package facts and version; not a real-host compatibility test. |
 | `on/off/status`, `launch`, `terminal`, `hugr-lean-shell` | [activation and execution](../src/cli/MANUAL.md#global-activation) | Managed shell/terminal boundaries; literal executable/argv, native fallback, descriptor and process checks. |
-| `recover kubectl-pods-json[-v2]` | [CLI recovery](../src/cli/MANUAL.md#candidate-pod-json-recovery) | Integrated standalone decoders; only v2 native compaction enabled, v1 decoder is retained compatibility/research. |
+| `recover kubectl-pods-json[-v2]` | [CLI recovery](../src/cli/MANUAL.md#kubernetes-pod-json-recovery) | Integrated standalone decoders; only v2 native compaction enabled, v1 decoder is retained compatibility/research. |
 
 ## Default profile registry
 
@@ -56,8 +56,8 @@ profile needs complete exit-zero observations; the ordinary core does not run a 
 | `go-mod` | Admitted default get, exact paired same-version download/addition. |
 | `pyright` | Closed versioned JSON schema, lexical layout only. |
 | `pylint` | Separate admitted JSON/JSON2 schemas, lexical layout only. |
-| `docker-ps` | Integrated after v0.7.0; default tables, alignment padding only. |
-| `turbo` | Integrated after v0.7.0; direct profile reducer folds task prefixes and validated inventory. Built-in core filter and captured-shell route may also use the source-backed warning index. |
+| `docker-ps` | Published in 0.8.0; default tables, alignment padding only. |
+| `turbo` | Published in 0.8.0; direct profile reducer folds task prefixes and validated inventory. Built-in core filter and captured-shell route may also use the source-backed warning index. |
 
 ## Default automatic registry
 
@@ -116,11 +116,11 @@ is the executable/argv/configuration contract, not this inventory.
 | `vite` | Narrow producer-aware foreground reports; fixture exact-only status is separate. |
 | `vitest` | Narrow foreground report route, not plain profile reduction. |
 | `eslint` | Admitted foreground diagnostic reports. |
-| `docker` | Integrated, unreleased: literal default ps tables, prompt/descriptor guards. |
-| `turbo` | Integrated, unreleased: complete captured stdout; direct interactive stays native. |
-| `curl` | Integrated, unreleased: literal foreground HTTPS JSON; ordinary pipes/files native. |
-| `kubectl` | Integrated, unreleased: bounded Linux Pod JSON v2 and exact self-contained recovery. |
-| `gh` | Integrated, unreleased after v0.7.0: bounded foreground-terminal matrix-log view, verified local receipt and exact recovery. #233 integrated the additional qualified Linux Bash captured-shell entry (including global activation). Ordinary non-TTY producer shim and unqualified hosts stay native; see the [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). |
+| `docker` | Published in 0.8.0: literal default ps tables, prompt/descriptor guards. |
+| `turbo` | Published in 0.8.0: complete captured stdout; direct interactive stays native. |
+| `curl` | Published in 0.8.0: literal foreground HTTPS JSON; ordinary pipes/files native. |
+| `kubectl` | Published in 0.8.0: bounded Linux Pod JSON v2 and exact self-contained recovery. |
+| `gh` | Published in 0.8.0: bounded foreground-terminal matrix-log view, verified local receipt and exact recovery. #233 integrated the additional qualified Linux Bash captured-shell entry (including global activation). Ordinary non-TTY producer shim and unqualified hosts stay native; see the [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). |
 
 Configured Zsh shell selection and managed terminal are separate entry paths, not extra
 `globalPrograms` IDs. Installed native proof is route-specific; do not extrapolate hosts.
@@ -194,7 +194,6 @@ Corpus classification is not the same as separately qualified native Bun/Vite/et
 
 | Capability | Current disposition | Evidence |
 | --- | --- | --- |
-| GitHub Actions matrix logs | Delivery #217: foreground terminal compaction/recovery. #233: integrated qualified Linux Bash generic captured shell with exact recall, one activation, real-source measurement. Ordinary direct Codex and other unqualified routes remain native. Not in published v0.7.0. | [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) · [generic proof](plans/GH-GENERIC-CAPTURE-CANDIDATE.md) |
 | Kafka search and multi-hop copy | HOLD, absent from default automatic registry | [research](RESEARCH.md#kafka-and-multi-hop) |
 | Named-field and JSON packing | HOLD / incomplete; historical negative utility evidence preserved | [research](RESEARCH.md#kafka-and-multi-hop) |
 | Guarded request transport / Git context | Research PASS: #218, 18 real receipts, 71.89% complete tokens, all 288 facts and nine answer pairs exact; not enabled | [terminal report](plans/observed-output/GIT-GUARDED-MATCHED-RESULTS.md) |

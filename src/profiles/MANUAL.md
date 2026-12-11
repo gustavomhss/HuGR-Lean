@@ -4,7 +4,7 @@ The internal `gh-actions*` parser/view is separate from the conservative registr
 below. Its bounded first view omits bytes and is eligible only behind the CLI's
 verified whole-output receipt. It exposes exact UTF-16 source spans and original
 line locations; it performs no filesystem, network or model I/O. See the
-[native terminal contract](../cli/MANUAL.md#github-actions-matrix-logs-unreleased-candidate).
+[native terminal contract](../cli/MANUAL.md#github-actions-matrix-logs).
 Its `gh-actions-scope.ts` helper validates complete native Run headers and retains
 all original command echoes as the script identity. Expanded comparisons require
 both full script excerpts and an exact result subject; they preserve `UNKNOWN
@@ -18,7 +18,7 @@ TAP failures keep their original indentation, assertion body and exact diagnosti
 continuation range instead of showing only the later parent-suite failure.
 
 `profiles`, `runnerProfiles`, and `formatProfiles` are internal readonly arrays, not package subpath exports. Consumers use `filter` from `hugr-lean/core`.
-Each entry implements `match(argv): boolean` and `reduce(output, observation): Reduction | undefined`; core resolves identity and validates/renders the result. This table covers integrated source, not just the published v0.7.0 package. Docker and Turbo are integrated but unreleased; see the [extension guide](../../docs/EXTENSIONS.md).
+Each entry implements `match(argv): boolean` and `reduce(output, observation): Reduction | undefined`; core resolves identity and validates/renders the result. The 0.8.0 registry includes Docker and Turbo; see the [extension guide](../../docs/EXTENSIONS.md).
 
 | ID | Bounded invocation / success grammar (source owns exact closed flags) | Retained evidence / permitted change |
 | --- | --- | --- |

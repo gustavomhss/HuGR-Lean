@@ -8,9 +8,11 @@ The [native process contract](../../docs/NATIVE-PROCESS-CONTRACT.md) governs act
 no per-harness tool hook, command rewrite or policy workaround. If the actual process
 and stream boundary is not qualified, keep native execution and output.
 
-Requires Node 22+. Install with `npm install -g hugr-lean@0.8.0` after publication, or build the
-checkout and run `node dist/cli/index.js`. `tests/cli.test.ts` exercises the compiled entry;
-clean-installed package/bin smoke is separate. This manual also describes delivery-branch routes not present in the published v0.7.0 package: Docker, Turborepo, HTTP JSON, Kubernetes pod JSON and GitHub Actions matrix logs. See the [extension guide](../../docs/EXTENSIONS.md) for an isolated preview setup and [delivery status](../../docs/DELIVERY.md) for the release boundary.
+Requires Node 22+. Install the published version with `npm install -g hugr-lean@0.8.0`.
+Follow the [quickstart](../../README.md#install) to test activation and turn it off.
+For a local checkout, build and run `node dist/cli/index.js`. The [extension guide](../../docs/EXTENSIONS.md)
+covers the commands added in 0.8.0, and the [distribution record](../../docs/DISTRIBUTION.md)
+identifies the verified package.
 
 ```text
 hugr-lean filter --command 'cargo build' [--exit-code 0] [--complete] [--terminal-rendered]
@@ -51,16 +53,17 @@ hugr-lean --version
 
 ## Native shell selection
 
-### Candidate pod JSON recovery
+<a name="candidate-pod-json-recovery"></a>
 
-The integrated, unreleased v2 format uses `hugr-lean recover kubectl-pods-json-v2 < view.txt`.
+### Kubernetes Pod JSON recovery
+
+The v2 format uses `hugr-lean recover kubectl-pods-json-v2 < view.txt`.
 It receives only the serialized view and verifies the original plus the entire
 visible index before stdout. Existing v1 views retain the command below. Both
 format modules remain pure and are not registered as legacy profiles. Decoder
-installation alone is not evidence of native terminal/harness behavior. The
-integrated, unreleased v2 route is described below.
+installation alone is not evidence of native terminal/harness behavior.
 
-The pod-JSON research candidate includes a self-contained decoder:
+The CLI also decodes existing v1 research views.
 
 ```sh
 hugr-lean recover kubectl-pods-json < view.txt > original.json
@@ -74,15 +77,17 @@ an altered display/hash or input beyond 1 MiB fails with nonzero status and no
 partial original. The decoder also accepts uniform CRLF transport of the view,
 while restoring the independently recorded original line endings.
 
-Both decoders are included in the integrated development source, not asserted for
-the published v0.7.0 npm artifact. Decoder installation alone does not activate
-kubectl comparison. Only the separate v2 native route below is integrated; v1 remains research.
+The 0.8.0 package includes both decoders. Native kubectl compaction uses the v2
+format on the supported route below.
 
-### Candidate pod JSON integration
+<a name="candidate-pod-json-integration"></a>
 
-The integrated but unreleased source adds a finite native route after the existing global
-activation. [Extension guide](../../docs/EXTENSIONS.md#kubernetes-compare-observed-pod-replicas) and [final integrated evidence](../../docs/benchmark/EXTENSION-RESULTS.md#kubernetes-pod-json). Open a new compatible terminal after running `hugr-lean on`, then
-use the original command:
+### Kubernetes Pod JSON activation
+
+Version 0.8.0 supports this native route after global activation on Linux.
+Open a new compatible terminal after running `hugr-lean on` and use the original
+command. [Extension guide](../../docs/EXTENSIONS.md#kubernetes-compare-observed-pod-replicas) ·
+[Qualification](../../docs/benchmark/EXTENSION-RESULTS.md#kubernetes-pod-json)
 
 ```sh
 kubectl get pods -n checkout -l app=checkout -o json
@@ -112,7 +117,7 @@ Foreground Bash/Zsh use the existing terminal broker and a compatible complete
 command context. The additive Kubernetes block extends only Lean's recognized
 Docker hooks. Alias/function calls, compounds, ordinary pipelines, redirections,
 foreign hooks and missing context remain native. Existing Docker startup bytes
-are preserved; running `on` again stages the candidate's additional shim/block.
+remain in place. Run `hugr-lean on` again after upgrading to stage the Kubernetes entry.
 
 For normal noninteractive tools, the initial route is Linux with the configured
 Bash shell entry, a literal `-c` command, separate captured stdout/stderr and the
@@ -132,15 +137,14 @@ The native process route is separate from those APIs.
 The user accepted the measured 67–76% token reduction with correct answers.
 Historical K3 timing remains unchanged: it did not improve in both measured
 cases. The [installed qualification protocol](../../docs/benchmark/kubectl-native-protocol-2026-12-07.md)
-defines the exact client, shell and harness evidence; this candidate description
-does not assert a new npm release or support beyond the recorded tests.
+records the exact client, shell and harness configurations exercised.
 
 ### Global activation
 
 Install Lean and enable filtering for your user:
 
 ```sh
-npm install -g hugr-lean
+npm install -g hugr-lean@0.8.0
 hugr-lean on
 ```
 
@@ -175,7 +179,7 @@ and no `RIPGREP_CONFIG_PATH`. Terminal session leaders, redirections, other dire
 and missing or extra standard descriptors take the native path. Failures and unknown output
 are passed through. Terminal filtering requires `ps` to verify the terminal session.
 
-In integrated but unreleased source, the same activation admits the literal commands `docker ps`, `docker ps -a`,
+The same activation admits the literal commands `docker ps`, `docker ps -a`,
 and `docker ps --all`. The original Docker command runs once with its original
 arguments. Successful default ASCII tables keep all seven headers and fields,
 empty ports and row order; Lean replaces only alignment padding with tabs.
@@ -238,7 +242,7 @@ See the [pipe capture notes](../../fixtures/bun-session/SOURCES.md) for producer
 
 ### Turborepo task reports
 
-In integrated but unreleased source, with global activation, Turbo runs directly on its inherited terminal with its
+With global activation, interactive Turbo runs directly on its inherited terminal with its
 original arguments and shell-visible process ID. Output goes straight to the
 terminal, so bytes already written remain visible even if Turbo receives
 SIGKILL.
@@ -255,8 +259,7 @@ native output.
 
 ### HTTP JSON terminal view
 
-In integrated but unreleased source, after normal activation, a compatible
-foreground terminal admits exactly one native invocation:
+After normal activation, a compatible foreground terminal admits this literal invocation.
 
 ```sh
 curl -q -fsS 'https://api.github.com/orgs/denoland/repos?per_page=20'
@@ -383,6 +386,9 @@ at invocation time. [Installed terminal smoke](../../scripts/eslint-terminal-smo
 
 `hugr-lean status` reports the current shared setting. `hugr-lean off` stops filtering
 in sessions that have the PATH entry. Its entry points keep delegating to native tools.
+
+### Uninstall
+
 To uninstall, run `hugr-lean off` and remove the marked `hugr-lean PATH`,
 `hugr-lean SHELL`, `hugr-lean Docker context` and `hugr-lean terminal session` blocks from the startup files. Restore any harness or terminal
 profile configured to launch through Lean and remove its `HUGR_LEAN_REAL_SHELL` setting. Open a new terminal and run
@@ -394,12 +400,12 @@ inherits the managed selection after normal shell startup.
 If setup was interrupted and left an `install.lock` directory under the global configuration
 path, remove the empty directory after verifying that the installer has exited.
 
-### GitHub Actions matrix logs (unreleased candidate)
+<a name="github-actions-matrix-logs-unreleased-candidate"></a>
 
-**Status: integrated in the delivery source after v0.7.0; not present in the published v0.7.0 package.**
+### GitHub Actions matrix logs
 
-After installing a package built from this delivery source, run `hugr-lean on` once and open a normal new
-Bash or Zsh terminal. Keep the original command:
+Install 0.8.0, run `hugr-lean on` and open a new normal Bash or Zsh terminal.
+Use the original command.
 
 ```sh
 gh run view 47482515888 --log -R cli/cli
@@ -420,8 +426,8 @@ collector preserves that native result. A signal received after acknowledgement
 of native exit can still interrupt pending output processing or receipt readback.
 Every received signal prevents publication of a compact replacement.
 
-The separately qualified, merged #233 delivery-source extension also supports the
-existing generic captured-shell entry on Linux Bash, without a TTY. After
+Version 0.8.0 also supports the qualified #233 generic captured-shell entry on Linux Bash
+without a TTY. After
 `hugr-lean on`, a caller that uses the advertised configured `SHELL` can
 capture the same command. The existing explicit `hugr-lean-shell` and
 `hugr-lean launch` inherited shell entry share this path. It requires a

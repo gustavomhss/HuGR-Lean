@@ -14,28 +14,17 @@ In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavo
 repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
 environment name blank. The workflow publishes the verified tag with npm provenance.
 
-## Current 0.8.0 candidate status (not published)
+## Published 0.8.0 status
 
-The 0.8.0 candidate [#232](https://github.com/gustavomhss/HuGR-Lean/pull/232) passed the complete no-publication
-rehearsal and merged into delivery with an identical tested tree. The
-[immutable rehearsal record](DISTRIBUTION.md#qualified-080-candidate--immutable-rehearsal-evidence)
-binds the source, package digest and all six native lanes. Editorial or later
-source changes require a fresh exact-artifact gate. At the dated closeout,
-the latest public npm/GitHub release remained
-[v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) until an
-explicitly authorized `v0.8.0` tag runs the complete release workflow, registry
-readback and GitHub Release creation.
+[HuGR-Lean 0.8.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.8.0) is available as
+`hugr-lean@0.8.0`. The [published artifact record](DISTRIBUTION.md#published-080--artifact-identity)
+links the exact source tag, tarball digest, final qualification and successful registry readback.
+The [installation guide](../README.md#install) shows how to install, verify and disable it.
 
-The candidate includes Docker tables, Turborepo warning navigation, foreground
-HTTP JSON, Kubernetes Pod JSON v2 and the supported foreground-terminal GitHub
-Actions matrix-log route and the existing qualified Linux Bash generic captured-shell entry.
-Ordinary non-TTY direct calls and ambiguous/unqualified routes remain native. Kafka,
-complete-request/Git-context, event-stream and structural-encoder research are
-not active product capabilities. See the [0.8.0 changelog](../CHANGELOG.md#080--2026-12-08),
-[extension guide](EXTENSIONS.md), [qualification index](benchmark/EXTENSION-RESULTS.md),
-[feature ledger](FEATURES.md) and [showcase claim sheet](SHOWCASE-0.8.0.md).
-
-The owner's merge authorization for #232 did not authorize a tag, npm publication or GitHub Release.
+The release includes Docker tables, Turborepo warning navigation, foreground HTTP JSON,
+Kubernetes Pod JSON v2, foreground GitHub Actions matrix logs and the qualified Linux Bash
+generic captured-shell entry. Ordinary non-TTY direct calls and ambiguous routes retain
+native output. See the [extension guide](EXTENSIONS.md) and [qualification index](benchmark/EXTENSION-RESULTS.md).
 
 ### Final publication gate
 
