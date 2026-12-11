@@ -1,0 +1,387 @@
+{
+  "kind": "Independent primary-selection and taxonomy review; no inference or raw grading edits",
+  "generatorSha256": "d39f12d04528a8abf202a2abb22c063c3b219038afd63c2b00eeac66e66b1a35",
+  "reconcilerResultsByteIdentical": {
+    "summary": true,
+    "cases": true,
+    "pairs": true,
+    "tasks": true,
+    "calls": true
+  },
+  "primarySelection": {
+    "nemotron": [
+      "structured-events",
+      "native-curl-json-lexemes"
+    ],
+    "museCaseCount": 62,
+    "uniqueCaseCount": 64,
+    "poolModels": false
+  },
+  "primaryDispositions": {
+    "FAIL_ECONOMICO": 25,
+    "PASS_DELIMITADO": 30,
+    "FAIL_QUALIDADE": 2,
+    "INCONCLUSIVO": 7
+  },
+  "rowDispositions": {
+    "FAIL_ECONOMICO": 23,
+    "PASS_DELIMITADO": 25,
+    "FORA_DO_CRIVO_DE_ECONOMIA": 31,
+    "INCONCLUSIVO": 4,
+    "FAIL_QUALIDADE": 2,
+    "PASS_DELIMITADO_REAPROVEITADO": 1,
+    "PARCIAL": 3
+  },
+  "primaryValidPairs": 188,
+  "allObservedPairsByCohort": {
+    "nemotron": 75,
+    "muse": 186,
+    "muse-rejected": 0
+  },
+  "muse": {
+    "model": "meta/muse-ember-1.1:free",
+    "provider": "Meta",
+    "config": "muse-meta-mandatory-reasoning-default-v1",
+    "calls": 414,
+    "pairs": 186,
+    "input": 573549,
+    "outputIncludingReasoning": 388447,
+    "reasoningSubset": 346877,
+    "total": 961996,
+    "unknownAttempts": 0,
+    "nativeFinalCorrectTasks": 181,
+    "leanFinalCorrectTasks": 183,
+    "taskDenominatorPerArm": 186,
+    "counterexamples": {
+      "firstInputDownTotalUp": {
+        "pairs": 74,
+        "cases": 27
+      },
+      "cumulativeInputDownTotalUp": {
+        "pairs": 59,
+        "cases": 22
+      },
+      "observationBytesDownTotalUp": {
+        "pairs": 83,
+        "cases": 30
+      }
+    },
+    "ranges": [
+      {
+        "status": "PASS delimitado",
+        "cases": 30,
+        "medianMin": {
+          "case": "profile-node-test",
+          "percent": -47.09576138147567
+        },
+        "medianMax": {
+          "case": "native-tsgo-warm",
+          "percent": -1.1
+        },
+        "pairMin": {
+          "case": "profile-node-test",
+          "repetition": 1,
+          "native": 2519,
+          "lean": 1320,
+          "difference": -1199,
+          "percent": -47.59825327510917
+        },
+        "pairMax": {
+          "case": "native-tsgo-warm",
+          "repetition": 1,
+          "native": 996,
+          "lean": 990,
+          "difference": -6,
+          "percent": -0.6024096385542169
+        }
+      },
+      {
+        "status": "FAIL econômico",
+        "cases": 25,
+        "medianMin": {
+          "case": "auto-files-directory",
+          "percent": 0.199203187250996
+        },
+        "medianMax": {
+          "case": "native-eslint-foreground",
+          "percent": 344.9287510477787
+        },
+        "pairMin": {
+          "case": "native-bun-pipes-test",
+          "repetition": 1,
+          "native": 1104,
+          "lean": 1106,
+          "difference": 2,
+          "percent": 0.18115942028985507
+        },
+        "pairMax": {
+          "case": "native-eslint-foreground",
+          "repetition": 3,
+          "native": 1851,
+          "lean": 10590,
+          "difference": 8739,
+          "percent": 472.12317666126415
+        }
+      }
+    ],
+    "inconclusive": [
+      {
+        "case": "auto-snapshot-devtools-before",
+        "reason": "Qualidade final 3/3 nos dois braços; sinais de custo mistos: um aumento e duas reduções.",
+        "validPairs": 3,
+        "nativeCorrectFinal": 3,
+        "leanCorrectFinal": 3,
+        "pairTotalDeltaPercent": [
+          0.11467889908256881,
+          -3.8802660753880267,
+          -5.4748603351955305
+        ],
+        "medianTotalDeltaPercent": -3.8802660753880267,
+        "totalTokensByPair": [
+          {
+            "repetition": 1,
+            "native": 872,
+            "lean": 873,
+            "difference": 1,
+            "percent": 0.11467889908256881
+          },
+          {
+            "repetition": 2,
+            "native": 902,
+            "lean": 867,
+            "difference": -35,
+            "percent": -3.8802660753880267
+          },
+          {
+            "repetition": 3,
+            "native": 895,
+            "lean": 846,
+            "difference": -49,
+            "percent": -5.4748603351955305
+          }
+        ]
+      },
+      {
+        "case": "profile-docker-ps",
+        "reason": "Qualidade final 3/3 nos dois braços; sinais de custo mistos: dois aumentos e uma redução de um token.",
+        "validPairs": 3,
+        "nativeCorrectFinal": 3,
+        "leanCorrectFinal": 3,
+        "pairTotalDeltaPercent": [
+          1.595298068849706,
+          1.4273719563392107,
+          -0.08382229673093043
+        ],
+        "medianTotalDeltaPercent": 1.4273719563392107,
+        "totalTokensByPair": [
+          {
+            "repetition": 1,
+            "native": 1191,
+            "lean": 1210,
+            "difference": 19,
+            "percent": 1.595298068849706
+          },
+          {
+            "repetition": 2,
+            "native": 1191,
+            "lean": 1208,
+            "difference": 17,
+            "percent": 1.4273719563392107
+          },
+          {
+            "repetition": 3,
+            "native": 1193,
+            "lean": 1192,
+            "difference": -1,
+            "percent": -0.08382229673093043
+          }
+        ]
+      },
+      {
+        "case": "profile-docker-ps-running",
+        "reason": "O oráculo exige published como objeto; todas as 18 respostas dos dois braços usam lista de um objeto. Os fatos correspondem ao esperado após normalização de forma, mas a nota exata congelada continua 0/3 em cada braço. Sem base correta para qualificar economia.",
+        "validPairs": 3,
+        "nativeCorrectFinal": 0,
+        "leanCorrectFinal": 0,
+        "pairTotalDeltaPercent": [
+          -5.3633767058076804,
+          -5.133110154630958,
+          -6.050500238208671
+        ],
+        "medianTotalDeltaPercent": -5.3633767058076804,
+        "totalTokensByPair": [
+          {
+            "repetition": 1,
+            "native": 6302,
+            "lean": 5964,
+            "difference": -338,
+            "percent": -5.3633767058076804
+          },
+          {
+            "repetition": 2,
+            "native": 6273,
+            "lean": 5951,
+            "difference": -322,
+            "percent": -5.133110154630958
+          },
+          {
+            "repetition": 3,
+            "native": 6297,
+            "lean": 5916,
+            "difference": -381,
+            "percent": -6.050500238208671
+          }
+        ]
+      },
+      {
+        "case": "native-bun-test",
+        "reason": "Qualidade final 3/3 nos dois braços; sinais de custo mistos: uma redução e dois aumentos.",
+        "validPairs": 3,
+        "nativeCorrectFinal": 3,
+        "leanCorrectFinal": 3,
+        "pairTotalDeltaPercent": [
+          -0.5706134094151213,
+          0.5772005772005772,
+          0.5050505050505051
+        ],
+        "medianTotalDeltaPercent": 0.5050505050505051,
+        "totalTokensByPair": [
+          {
+            "repetition": 1,
+            "native": 1402,
+            "lean": 1394,
+            "difference": -8,
+            "percent": -0.5706134094151213
+          },
+          {
+            "repetition": 2,
+            "native": 1386,
+            "lean": 1394,
+            "difference": 8,
+            "percent": 0.5772005772005772
+          },
+          {
+            "repetition": 3,
+            "native": 1386,
+            "lean": 1393,
+            "difference": 7,
+            "percent": 0.5050505050505051
+          }
+        ]
+      },
+      {
+        "case": "native-vitest-run",
+        "reason": "Lean satisfaz o oráculo em 3/3; original satisfaz em 1/3, depois de duas novas tentativas. As divergências incluem elapsed com detalhamento adicional, prefixo v em version e chamadas cortadas por limite de geração. Sem três pares com ambos corretos.",
+        "validPairs": 3,
+        "nativeCorrectFinal": 1,
+        "leanCorrectFinal": 3,
+        "pairTotalDeltaPercent": [
+          -77.40116029222175,
+          -78.88504189874052,
+          -77.99843219231774
+        ],
+        "medianTotalDeltaPercent": -77.99843219231774,
+        "totalTokensByPair": [
+          {
+            "repetition": 1,
+            "native": 18616,
+            "lean": 4207,
+            "difference": -14409,
+            "percent": -77.40116029222175
+          },
+          {
+            "repetition": 2,
+            "native": 19929,
+            "lean": 4208,
+            "difference": -15721,
+            "percent": -78.88504189874052
+          },
+          {
+            "repetition": 3,
+            "native": 19135,
+            "lean": 4210,
+            "difference": -14925,
+            "percent": -77.99843219231774
+          }
+        ]
+      },
+      {
+        "case": "native-npm-run",
+        "reason": "Qualidade final 3/3 nos dois braços; sinais de custo mistos: duas reduções e um aumento de um token.",
+        "validPairs": 3,
+        "nativeCorrectFinal": 3,
+        "leanCorrectFinal": 3,
+        "pairTotalDeltaPercent": [
+          -5.960264900662252,
+          -2.9100529100529102,
+          0.1366120218579235
+        ],
+        "medianTotalDeltaPercent": -2.9100529100529102,
+        "totalTokensByPair": [
+          {
+            "repetition": 1,
+            "native": 755,
+            "lean": 710,
+            "difference": -45,
+            "percent": -5.960264900662252
+          },
+          {
+            "repetition": 2,
+            "native": 756,
+            "lean": 734,
+            "difference": -22,
+            "percent": -2.9100529100529102
+          },
+          {
+            "repetition": 3,
+            "native": 732,
+            "lean": 733,
+            "difference": 1,
+            "percent": 0.1366120218579235
+          }
+        ]
+      },
+      {
+        "case": "native-yarn-run",
+        "reason": "Qualidade final 3/3 nos dois braços; sinais de custo mistos: dois aumentos e uma redução.",
+        "validPairs": 3,
+        "nativeCorrectFinal": 3,
+        "leanCorrectFinal": 3,
+        "pairTotalDeltaPercent": [
+          4.774193548387097,
+          -0.36809815950920244,
+          0.24691358024691357
+        ],
+        "medianTotalDeltaPercent": 0.24691358024691357,
+        "totalTokensByPair": [
+          {
+            "repetition": 1,
+            "native": 775,
+            "lean": 812,
+            "difference": 37,
+            "percent": 4.774193548387097
+          },
+          {
+            "repetition": 2,
+            "native": 815,
+            "lean": 812,
+            "difference": -3,
+            "percent": -0.36809815950920244
+          },
+          {
+            "repetition": 3,
+            "native": 810,
+            "lean": 812,
+            "difference": 2,
+            "percent": 0.24691358024691357
+          }
+        ]
+      }
+    ]
+  },
+  "administrativeKnownAllCohortSubtotal": 1238651,
+  "administrativeUnknownAttempts": 4,
+  "wholeNativeSessionEconomyClaim": false,
+  "rawProof": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48854415226/artifacts/16561554189",
+  "artifactSha256": "78d069064068dcbd9a1f005d16bc7e8b11750192b91b494022a01574367c42fe"
+}

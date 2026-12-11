@@ -1,0 +1,74 @@
+{
+  "harness": "frozen-observation-080-v1",
+  "nativeActivationClaim": false,
+  "model": "meta/muse-ember-1.1:free",
+  "provider": "Meta",
+  "inferenceConfigVersion": "muse-meta-disabled-reasoning-v1",
+  "proofLimits": "Controlled fixed-observation semantic replay; not native producer/host activation or full native session economy.",
+  "casesSha256": "2ae6f40982a87c58993ed999551569885afd0cc76c7a3581a37a0ad1c444ca76",
+  "planSha256": "db20d0b090dbf706bcd7858d6aea6f6b310015f3fd632cbbe31865419c1c52ad",
+  "executions": [
+    {
+      "directory": "/workspace/scratch/17f298731cc3/lean080-muse1/execution",
+      "planSha256": "db20d0b090dbf706bcd7858d6aea6f6b310015f3fd632cbbe31865419c1c52ad",
+      "executorSha256": "d9194321b78e85d2fb86308723441c1a6f93c3e980734e28e7f8bb5c6b40120e",
+      "requiredExecutorSha256s": [
+        "d9194321b78e85d2fb86308723441c1a6f93c3e980734e28e7f8bb5c6b40120e"
+      ],
+      "executionSummarySha256": "b5cedb15a11a520182b179439e855825c03e3d2b87faadc059ea2bbcf08827e7",
+      "counterCheckStatus": "matched",
+      "recordedStatus": "blocked",
+      "rawLocalCounters": {
+        "requestsAttempted": 1,
+        "knownUsage": {
+          "input": 0,
+          "output": 0,
+          "total": 0
+        },
+        "knownTotalTokens": 0,
+        "attemptsWithUnknownUsage": 1
+      }
+    }
+  ],
+  "runnerHashChecked": true,
+  "errors": [],
+  "limitations": [],
+  "statusCounts": {
+    "BLOQUEADO/PARCIAL": 62
+  },
+  "attemptedCalls": 1,
+  "uniqueGenerationIds": 0,
+  "knownUsage": {
+    "input": 0,
+    "output": 0,
+    "total": 0
+  },
+  "knownSubcounts": {
+    "reasoning": 0,
+    "cachedInput": 0
+  },
+  "unknownSubcountAttempts": {
+    "reasoning": 1,
+    "cachedInput": 1
+  },
+  "unknownUsageAttempts": 1,
+  "attemptsAccountingComplete": false,
+  "knownUsageFromFailedCalls": {
+    "input": 0,
+    "output": 0,
+    "total": 0
+  },
+  "knownUsageFromIncorrectAnswers": {
+    "input": 0,
+    "output": 0,
+    "total": 0
+  },
+  "duplicateGenerationAttempts": 0,
+  "unexecutedTasks": 371,
+  "validPairs": 0,
+  "counterexamples": {
+    "firstInputDownTotalUp": [],
+    "cumulativeInputDownTotalUp": [],
+    "observationBytesDownTotalUp": []
+  }
+}

@@ -1,5 +1,7 @@
 # Matriz inicial de evidência da main 0.8.0
 
+> Esta matriz é o ponto de partida preservado. O encerramento está no [parecer final](LEAN-080-MODEL-UTILITY-FINAL.md), com [matriz por funcionalidade](../evidence/model-utility-080/final-matrix.md), [resultados por caso e modelo](../evidence/model-utility-080/model-results.md) e [índice de recibos](../evidence/model-utility-080/README.md).
+
 Base `624da70d48e601b9e602790db987ecf7e57284d3`. Esta triagem orienta buscas. Uma pista ausente nesta tabela não demonstra ausência de prova. Antes de classificar uma linha como pendente, siga o [procedimento do briefing](LEAN-080-MODEL-UTILITY-BRIEF.md#1-procurar-e-validar-a-evidência-existente) e registre o que consultou.
 
 ## Rotas com recibos de modelo real identificados

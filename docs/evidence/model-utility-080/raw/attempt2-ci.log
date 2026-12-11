@@ -1,0 +1,510 @@
+﻿2026-12-11T18:38:29.4499655Z Current runner version: '2.338.2'
+2026-12-11T18:38:29.4520876Z ##[group]Runner Image Provisioner
+2026-12-11T18:38:29.4521593Z Hosted Compute Agent
+2026-12-11T18:38:29.4522164Z Version: 20261111.635
+2026-12-11T18:38:29.4522705Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T18:38:29.4523634Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T18:38:29.4524344Z Worker ID: {0811da80-4adc-46b3-86b4-7b3e54bc2ce8}
+2026-12-11T18:38:29.4525079Z Region: westus2
+2026-12-11T18:38:29.4525593Z Cloud: Azure
+2026-12-11T18:38:29.4526061Z ##[endgroup]
+2026-12-11T18:38:29.4527435Z ##[group]Operating System
+2026-12-11T18:38:29.4528067Z Ubuntu
+2026-12-11T18:38:29.4528568Z 24.04.5
+2026-12-11T18:38:29.4529055Z LTS
+2026-12-11T18:38:29.4529509Z ##[endgroup]
+2026-12-11T18:38:29.4530009Z ##[group]Runner Image
+2026-12-11T18:38:29.4530625Z Image: ubuntu-24.04
+2026-12-11T18:38:29.4531117Z Version: 20261129.29.1
+2026-12-11T18:38:29.4532232Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-11T18:38:29.4533521Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-11T18:38:29.4534441Z ##[endgroup]
+2026-12-11T18:38:29.4535525Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T18:38:29.4537365Z Contents: read
+2026-12-11T18:38:29.4537929Z Metadata: read
+2026-12-11T18:38:29.4538473Z ##[endgroup]
+2026-12-11T18:38:29.4540157Z Secret source: Actions
+2026-12-11T18:38:29.4541034Z Cache mode: write
+2026-12-11T18:38:29.4541635Z Prepare workflow directory
+2026-12-11T18:38:29.4858375Z Prepare all required actions
+2026-12-11T18:38:29.4899360Z Getting action download info
+2026-12-11T18:38:29.9565175Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-11T18:38:30.0919706Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-11T18:38:30.2139420Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-11T18:38:30.4342044Z Complete job name: validate
+2026-12-11T18:38:30.5051798Z ##[group]Run actions/checkout@v4
+2026-12-11T18:38:30.5052514Z with:
+2026-12-11T18:38:30.5052940Z   ref: 2b599cfde128ded2b1e43fb286231ead9ee10ea6
+2026-12-11T18:38:30.5053480Z   persist-credentials: false
+2026-12-11T18:38:30.5053942Z   repository: gustavomhss/HuGR-Lean
+2026-12-11T18:38:30.5057648Z   token: ***
+2026-12-11T18:38:30.5058049Z   ssh-strict: true
+2026-12-11T18:38:30.5058439Z   ssh-user: git
+2026-12-11T18:38:30.5058817Z   clean: true
+2026-12-11T18:38:30.5059210Z   sparse-checkout-cone-mode: true
+2026-12-11T18:38:30.5059678Z   fetch-depth: 1
+2026-12-11T18:38:30.5060057Z   fetch-tags: false
+2026-12-11T18:38:30.5060457Z   show-progress: true
+2026-12-11T18:38:30.5060854Z   lfs: false
+2026-12-11T18:38:30.5061213Z   submodules: false
+2026-12-11T18:38:30.5061605Z   set-safe-directory: true
+2026-12-11T18:38:30.5062061Z   allow-unsafe-pr-checkout: false
+2026-12-11T18:38:30.5062735Z ##[endgroup]
+2026-12-11T18:38:30.7711254Z Syncing repository: gustavomhss/HuGR-Lean
+2026-12-11T18:38:30.7712911Z ##[group]Getting Git version info
+2026-12-11T18:38:30.7713536Z Working directory is '/home/runner/work/HuGR-Lean/HuGR-Lean'
+2026-12-11T18:38:30.7714411Z [command]/usr/bin/git version
+2026-12-11T18:38:30.7813013Z git version 2.56.1
+2026-12-11T18:38:30.7831474Z ##[endgroup]
+2026-12-11T18:38:30.7844006Z Temporarily overriding HOME='/home/runner/work/_temp/27f38fb1-d3b8-46e5-b11d-ef253abee256' before making global git config changes
+2026-12-11T18:38:30.7845998Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T18:38:30.7848634Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean
+2026-12-11T18:38:30.7906794Z Deleting the contents of '/home/runner/work/HuGR-Lean/HuGR-Lean'
+2026-12-11T18:38:30.7916269Z ##[group]Initializing the repository
+2026-12-11T18:38:30.7924540Z [command]/usr/bin/git init /home/runner/work/HuGR-Lean/HuGR-Lean
+2026-12-11T18:38:30.8048469Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T18:38:30.8049554Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T18:38:30.8050365Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T18:38:30.8050996Z hint: call:
+2026-12-11T18:38:30.8051357Z hint:
+2026-12-11T18:38:30.8051835Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T18:38:30.8052371Z hint:
+2026-12-11T18:38:30.8052871Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T18:38:30.8053673Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T18:38:30.8054337Z hint:
+2026-12-11T18:38:30.8054716Z hint: 	git branch -m <name>
+2026-12-11T18:38:30.8055374Z hint:
+2026-12-11T18:38:30.8055919Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T18:38:30.8058039Z Initialized empty Git repository in /home/runner/work/HuGR-Lean/HuGR-Lean/.git/
+2026-12-11T18:38:30.8069202Z [command]/usr/bin/git remote add origin https://github.com/gustavomhss/HuGR-Lean
+2026-12-11T18:38:30.8122693Z ##[endgroup]
+2026-12-11T18:38:30.8123379Z ##[group]Disabling automatic garbage collection
+2026-12-11T18:38:30.8126542Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T18:38:30.8162026Z ##[endgroup]
+2026-12-11T18:38:30.8163087Z ##[group]Setting up auth
+2026-12-11T18:38:30.8168266Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T18:38:30.8203952Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T18:38:30.8602315Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T18:38:30.8640172Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T18:38:30.8843819Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T18:38:30.8881994Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T18:38:30.9087332Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T18:38:30.9158292Z ##[endgroup]
+2026-12-11T18:38:30.9159451Z ##[group]Fetching the repository
+2026-12-11T18:38:30.9169010Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 2b599cfde128ded2b1e43fb286231ead9ee10ea6
+2026-12-11T18:38:33.2707362Z From https://github.com/gustavomhss/HuGR-Lean
+2026-12-11T18:38:33.2708149Z  * branch            2b599cfde128ded2b1e43fb286231ead9ee10ea6 -> FETCH_HEAD
+2026-12-11T18:38:33.2711981Z ##[endgroup]
+2026-12-11T18:38:33.2712618Z ##[group]Determining the checkout info
+2026-12-11T18:38:33.2713815Z ##[endgroup]
+2026-12-11T18:38:33.2719298Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T18:38:33.2786923Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T18:38:33.2829209Z ##[group]Checking out the ref
+2026-12-11T18:38:33.2832934Z [command]/usr/bin/git checkout --progress --force 2b599cfde128ded2b1e43fb286231ead9ee10ea6
+2026-12-11T18:38:33.7062261Z Note: switching to '2b599cfde128ded2b1e43fb286231ead9ee10ea6'.
+2026-12-11T18:38:33.7062697Z 
+2026-12-11T18:38:33.7062935Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-11T18:38:33.7063508Z changes and commit them, and you can discard any commits you make in this
+2026-12-11T18:38:33.7064049Z state without impacting any branches by switching back to a branch.
+2026-12-11T18:38:33.7064382Z 
+2026-12-11T18:38:33.7064648Z If you want to create a new branch to retain commits you create, you may
+2026-12-11T18:38:33.7065909Z do so (now or later) by using -c with the switch command. Example:
+2026-12-11T18:38:33.7066223Z 
+2026-12-11T18:38:33.7066362Z   git switch -c <new-branch-name>
+2026-12-11T18:38:33.7066594Z 
+2026-12-11T18:38:33.7066712Z Or undo this operation with:
+2026-12-11T18:38:33.7066909Z 
+2026-12-11T18:38:33.7067014Z   git switch -
+2026-12-11T18:38:33.7067212Z 
+2026-12-11T18:38:33.7067441Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-11T18:38:33.7067781Z 
+2026-12-11T18:38:33.7068170Z HEAD is now at 2b599cf test(lean): preserve interruption and continue only unattempted tasks [lean080-utility-continue]
+2026-12-11T18:38:33.7088082Z ##[endgroup]
+2026-12-11T18:38:33.7138946Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T18:38:33.7171456Z 2b599cfde128ded2b1e43fb286231ead9ee10ea6
+2026-12-11T18:38:33.7180238Z ##[group]Removing auth
+2026-12-11T18:38:33.7183781Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T18:38:33.7221299Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T18:38:33.7435417Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T18:38:33.7466076Z http.https://github.com/.extraheader
+2026-12-11T18:38:33.7472530Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T18:38:33.7507678Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T18:38:33.7713766Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T18:38:33.7747280Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T18:38:33.7955861Z ##[endgroup]
+2026-12-11T18:38:33.8249126Z ##[group]Run actions/setup-node@v4
+2026-12-11T18:38:33.8249369Z with:
+2026-12-11T18:38:33.8249556Z   node-version: 22.17.1
+2026-12-11T18:38:33.8249748Z   cache: npm
+2026-12-11T18:38:33.8249920Z   always-auth: false
+2026-12-11T18:38:33.8250107Z   check-latest: false
+2026-12-11T18:38:33.8252329Z   token: ***
+2026-12-11T18:38:33.8252515Z ##[endgroup]
+2026-12-11T18:38:33.9724373Z Attempting to download 22.17.1...
+2026-12-11T18:38:33.9975255Z (node:2198) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T18:38:33.9976258Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T18:38:34.5307906Z Acquiring 22.17.1 - x64 from https://github.com/actions/node-versions/releases/download/22.17.1-16309770702/node-22.17.1-linux-x64.tar.gz
+2026-12-11T18:38:34.8984616Z Extracting ...
+2026-12-11T18:38:34.9093225Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/282bb8a0-9191-4297-aac5-769391630e8b -f /home/runner/work/_temp/533e35c7-ac56-4d3a-aaaf-3304380ddce2
+2026-12-11T18:38:35.9241290Z Adding to the cache ...
+2026-12-11T18:38:37.8315417Z ##[group]Environment details
+2026-12-11T18:38:38.0375255Z node: v22.17.1
+2026-12-11T18:38:38.0375576Z npm: 10.9.2
+2026-12-11T18:38:38.0375813Z yarn: 1.22.22
+2026-12-11T18:38:38.0376399Z ##[endgroup]
+2026-12-11T18:38:38.0391576Z [command]/opt/hostedtoolcache/node/22.17.1/x64/bin/npm config get cache
+2026-12-11T18:38:38.1138934Z /home/runner/.npm
+2026-12-11T18:38:38.3639888Z npm cache is not found
+2026-12-11T18:38:38.3815989Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+2026-12-11T18:38:38.3816380Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-11T18:38:38.3861243Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T18:38:38.3861545Z ##[endgroup]
+2026-12-11T18:38:39.0712471Z 
+2026-12-11T18:38:39.0718870Z added 6 packages in 639ms
+2026-12-11T18:38:39.1076655Z ##[group]Run python3 scripts/model-utility-080/test_runner.py
+2026-12-11T18:38:39.1077068Z [36;1mpython3 scripts/model-utility-080/test_runner.py[0m
+2026-12-11T18:38:39.1077406Z [36;1mpython3 scripts/model-utility-080/test_continuation.py[0m
+2026-12-11T18:38:39.1077694Z [36;1mnpm run structure[0m
+2026-12-11T18:38:39.1077892Z [36;1mnpm run typecheck[0m
+2026-12-11T18:38:39.1078265Z [36;1mnode --import tsx --test tests/architecture-ledger.test.ts tests/documentation-current.test.ts[0m
+2026-12-11T18:38:39.1117848Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T18:38:39.1118146Z ##[endgroup]
+2026-12-11T18:38:39.3908679Z .................
+2026-12-11T18:38:39.3909203Z ----------------------------------------------------------------------
+2026-12-11T18:38:39.3909711Z Ran 17 tests in 0.155s
+2026-12-11T18:38:39.3909893Z 
+2026-12-11T18:38:39.3910014Z OK
+2026-12-11T18:38:40.3159864Z ......
+2026-12-11T18:38:40.3160420Z ----------------------------------------------------------------------
+2026-12-11T18:38:40.3160782Z Ran 6 tests in 0.846s
+2026-12-11T18:38:40.3160916Z 
+2026-12-11T18:38:40.4016995Z OK
+2026-12-11T18:38:40.4017250Z 
+2026-12-11T18:38:40.4017387Z > hugr-lean@0.8.0 structure
+2026-12-11T18:38:40.4017700Z > node scripts/check-structure.mjs
+2026-12-11T18:38:40.4017856Z 
+2026-12-11T18:38:42.4582067Z Warning: src/core/structured-json.ts: 478 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T18:38:42.4583442Z Warning: tests/combined.test.ts: 440 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T18:38:42.4584667Z Warning: tests/gh-actions-codex-proof.test.ts: 569 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T18:38:42.4586193Z Warning: tests/gh-actions-openhands-proof.test.ts: 706 logical LOC tolerated; target 400, allowed through 600, tolerated through 750
+2026-12-11T18:38:42.4587581Z Warning: tests/gh-actions-openhands-runtime.test.ts: 407 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T18:38:42.4588933Z Warning: tests/gh-actions-openhands-trace.test.ts: 532 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T18:38:42.4590308Z Warning: tests/package-smoke.test.ts: 462 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T18:38:42.4591497Z Warning: tests/perf-core-equivalence.test.ts: 522 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T18:38:42.4592587Z Warning: tests/perf-reducers-equivalence.test.ts: 623 logical LOC tolerated; target 400, allowed through 600, tolerated through 750
+2026-12-11T18:38:42.4593651Z Warning: tests/perf-snapshot-equivalence.test.ts: 429 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T18:38:42.4595011Z Warning: tests/perf-stream-equivalence.test.ts: 472 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T18:38:42.4596274Z Warning: tests/perf-stream-reference.ts: 472 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T18:38:42.4597035Z Warning: tests/raw.test.ts: 695 logical LOC tolerated; target 400, allowed through 600, tolerated through 750
+2026-12-11T18:38:42.4597680Z Warning: tests/real-evidence.test.ts: 456 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T18:38:42.4598337Z Warning: tests/real-workloads.test.ts: 572 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T18:38:42.4599062Z Warning: tests/utility-cargo.test.ts: 589 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T18:38:42.4599751Z Warning: tests/utility-go.test.ts: 446 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T18:38:42.4600812Z Warning: scripts/real-world/host.mjs: 422 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T18:38:42.4602021Z Warning: scripts/utility-corpus.mjs: 578 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-11T18:38:42.4602758Z Structure OK: 569 code files, 5 modules. Documentation presence/nonempty checked; quality needs review.
+2026-12-11T18:38:42.5668201Z 
+2026-12-11T18:38:42.5668550Z > hugr-lean@0.8.0 typecheck
+2026-12-11T18:38:42.5668908Z > tsc --noEmit
+2026-12-11T18:38:42.5669069Z 
+2026-12-11T18:38:49.1277090Z TAP version 13
+2026-12-11T18:38:50.4431145Z # Subtest: canonical feature ledger exactly matches delivery registries, activation and corpus
+2026-12-11T18:38:50.4439213Z ok 1 - canonical feature ledger exactly matches delivery registries, activation and corpus
+2026-12-11T18:38:50.4439761Z   ---
+2026-12-11T18:38:50.4440007Z   duration_ms: 1.755387
+2026-12-11T18:38:50.4440273Z   type: 'test'
+2026-12-11T18:38:50.4440521Z   ...
+2026-12-11T18:38:50.4442213Z # Subtest: ledger rejects extra or malformed inventory rows
+2026-12-11T18:38:50.4443385Z ok 2 - ledger rejects extra or malformed inventory rows
+2026-12-11T18:38:50.4443801Z   ---
+2026-12-11T18:38:50.4444053Z   duration_ms: 3.298333
+2026-12-11T18:38:50.4444335Z   type: 'test'
+2026-12-11T18:38:50.4444582Z   ...
+2026-12-11T18:38:50.4462670Z # Subtest: feature ledger local link targets exist
+2026-12-11T18:38:50.4464285Z ok 3 - feature ledger local link targets exist
+2026-12-11T18:38:50.4465786Z   ---
+2026-12-11T18:38:50.4466050Z   duration_ms: 0.461007
+2026-12-11T18:38:50.4466339Z   type: 'test'
+2026-12-11T18:38:50.4466598Z   ...
+2026-12-11T18:38:50.4467394Z # Subtest: production source respects layer boundaries and has no runtime import cycles
+2026-12-11T18:38:50.4468615Z ok 4 - production source respects layer boundaries and has no runtime import cycles
+2026-12-11T18:38:50.4469122Z   ---
+2026-12-11T18:38:50.4469370Z   duration_ms: 333.288297
+2026-12-11T18:38:50.4469657Z   type: 'test'
+2026-12-11T18:38:50.4469901Z   ...
+2026-12-11T18:38:50.4471251Z # Subtest: type-only reverse edge and pure named IP/hash utilities do not create runtime cycles
+2026-12-11T18:38:50.4472250Z ok 5 - type-only reverse edge and pure named IP/hash utilities do not create runtime cycles
+2026-12-11T18:38:50.4472961Z   ---
+2026-12-11T18:38:50.4473208Z   duration_ms: 2.157205
+2026-12-11T18:38:50.4473490Z   type: 'test'
+2026-12-11T18:38:50.4473740Z   ...
+2026-12-11T18:38:50.4474275Z # Subtest: architecture guard catches cycles, hidden imports and boundary mutations
+2026-12-11T18:38:50.4485457Z ok 6 - architecture guard catches cycles, hidden imports and boundary mutations
+2026-12-11T18:38:50.4486032Z   ---
+2026-12-11T18:38:50.4486302Z   duration_ms: 13.424541
+2026-12-11T18:38:50.4486604Z   type: 'test'
+2026-12-11T18:38:50.4486854Z   ...
+2026-12-11T18:38:50.4712271Z # Subtest: current documentation links and headings remain valid in the normal root suite
+2026-12-11T18:38:50.4713238Z ok 7 - current documentation links and headings remain valid in the normal root suite
+2026-12-11T18:38:50.4713780Z   ---
+2026-12-11T18:38:50.4714071Z   duration_ms: 54.867546
+2026-12-11T18:38:50.4714419Z   type: 'test'
+2026-12-11T18:38:50.4714682Z   ...
+2026-12-11T18:38:50.4715537Z # Subtest: document guard checks local paths, directories, current-branch URLs and duplicate headings
+2026-12-11T18:38:50.4716538Z ok 8 - document guard checks local paths, directories, current-branch URLs and duplicate headings
+2026-12-11T18:38:50.4717134Z   ---
+2026-12-11T18:38:50.4717407Z   duration_ms: 7.463798
+2026-12-11T18:38:50.4717708Z   type: 'test'
+2026-12-11T18:38:50.4717978Z   ...
+2026-12-11T18:38:50.4718642Z # Subtest: document guard rejects broken or untracked targets, anchors and missing current documents
+2026-12-11T18:38:50.4719621Z ok 9 - document guard rejects broken or untracked targets, anchors and missing current documents
+2026-12-11T18:38:50.4720166Z   ---
+2026-12-11T18:38:50.4720426Z   duration_ms: 1.531739
+2026-12-11T18:38:50.4720730Z   type: 'test'
+2026-12-11T18:38:50.4720970Z   ...
+2026-12-11T18:38:50.4721984Z # Subtest: native process contract is discoverable from the public, contributor and operational entrypoints
+2026-12-11T18:38:50.4723273Z ok 10 - native process contract is discoverable from the public, contributor and operational entrypoints
+2026-12-11T18:38:50.4723905Z   ---
+2026-12-11T18:38:50.4724171Z   duration_ms: 0.579097
+2026-12-11T18:38:50.4724465Z   type: 'test'
+2026-12-11T18:38:50.4724720Z   ...
+2026-12-11T18:38:50.4725397Z # Subtest: document guard rejects unclosed fenced examples
+2026-12-11T18:38:50.4725982Z ok 11 - document guard rejects unclosed fenced examples
+2026-12-11T18:38:50.4726371Z   ---
+2026-12-11T18:38:50.4726626Z   duration_ms: 0.735073
+2026-12-11T18:38:50.4726908Z   type: 'test'
+2026-12-11T18:38:50.4727363Z   ...
+2026-12-11T18:38:50.4727999Z # Subtest: agent usage skill is discoverable and separates the execution and recovery routes
+2026-12-11T18:38:50.4728854Z ok 12 - agent usage skill is discoverable and separates the execution and recovery routes
+2026-12-11T18:38:50.4729379Z   ---
+2026-12-11T18:38:50.4729650Z   duration_ms: 0.447758
+2026-12-11T18:38:50.4729958Z   type: 'test'
+2026-12-11T18:38:50.4730213Z   ...
+2026-12-11T18:38:50.4730813Z # Subtest: public benchmark table uses original units, evidence counts and consistent arithmetic
+2026-12-11T18:38:50.4731719Z ok 13 - public benchmark table uses original units, evidence counts and consistent arithmetic
+2026-12-11T18:38:50.4732269Z   ---
+2026-12-11T18:38:50.4732526Z   duration_ms: 3.369521
+2026-12-11T18:38:50.4732813Z   type: 'test'
+2026-12-11T18:38:50.4733059Z   ...
+2026-12-11T18:38:50.4733830Z # Subtest: delivery documentation distinguishes installed registry version from qualified source and archived evidence
+2026-12-11T18:38:50.4735187Z ok 14 - delivery documentation distinguishes installed registry version from qualified source and archived evidence
+2026-12-11T18:38:50.4736037Z   ---
+2026-12-11T18:38:50.4736300Z   duration_ms: 0.325593
+2026-12-11T18:38:50.4736607Z   type: 'test'
+2026-12-11T18:38:50.4736866Z   ...
+2026-12-11T18:38:50.4737125Z 1..14
+2026-12-11T18:38:50.4737358Z # tests 14
+2026-12-11T18:38:50.4737624Z # suites 0
+2026-12-11T18:38:50.4737868Z # pass 14
+2026-12-11T18:38:50.4738117Z # fail 0
+2026-12-11T18:38:50.4738370Z # cancelled 0
+2026-12-11T18:38:50.4738621Z # skipped 0
+2026-12-11T18:38:50.4738879Z # todo 0
+2026-12-11T18:38:50.4739159Z # duration_ms 1355.29709
+2026-12-11T18:38:50.4798146Z ##[group]Run mkdir -p "$RUNNER_TEMP/lean080-package" "$RUNNER_TEMP/lean080-evidence"
+2026-12-11T18:38:50.4798636Z [36;1mmkdir -p "$RUNNER_TEMP/lean080-package" "$RUNNER_TEMP/lean080-evidence"[0m
+2026-12-11T18:38:50.4799246Z [36;1mnpm pack hugr-lean@0.8.0 --ignore-scripts --json --pack-destination "$RUNNER_TEMP/lean080-package" > "$RUNNER_TEMP/lean080-evidence/npm-pack.json"[0m
+2026-12-11T18:38:50.4799987Z [36;1mpython3 - "$RUNNER_TEMP/lean080-package/hugr-lean-0.8.0.tgz" "$RUNNER_TEMP/lean080-evidence/package.json" <<'PY'[0m
+2026-12-11T18:38:50.4800430Z [36;1mimport hashlib,json,pathlib,sys,os[0m
+2026-12-11T18:38:50.4800699Z [36;1mraw=pathlib.Path(sys.argv[1]).read_bytes()[0m
+2026-12-11T18:38:50.4800985Z [36;1mdigest=hashlib.sha256(raw).hexdigest()[0m
+2026-12-11T18:38:50.4801351Z [36;1massert digest=='e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687'[0m
+2026-12-11T18:38:50.4802322Z [36;1mpathlib.Path(sys.argv[2]).write_text(json.dumps({'source':'624da70d48e601b9e602790db987ecf7e57284d3','packageSha256':digest,'bytes':len(raw),'run':os.environ['GITHUB_RUN_ID'],'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'validationCommit':os.environ['GITHUB_SHA']},indent=2)+'\n')[0m
+2026-12-11T18:38:50.4803113Z [36;1mPY[0m
+2026-12-11T18:38:50.4803618Z [36;1mnpm install --prefix "$RUNNER_TEMP/lean080-package" "$RUNNER_TEMP/lean080-package/hugr-lean-0.8.0.tgz" --ignore-scripts --no-audit --no-fund --package-lock=false[0m
+2026-12-11T18:38:50.4841818Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T18:38:50.4842110Z ##[endgroup]
+2026-12-11T18:38:51.3911962Z 
+2026-12-11T18:38:51.3912354Z added 1 package in 445ms
+2026-12-11T18:38:51.4033325Z ##[group]Run node scripts/model-utility-080/setup-recovery.mjs docs/evidence/model-utility-080 docs/evidence/model-utility-080
+2026-12-11T18:38:51.4034215Z [36;1mnode scripts/model-utility-080/setup-recovery.mjs docs/evidence/model-utility-080 docs/evidence/model-utility-080[0m
+2026-12-11T18:38:51.4035318Z [36;1mnode scripts/model-utility-080/verify-cases.mjs docs/evidence/model-utility-080/cases.json "$RUNNER_TEMP/lean080-package/node_modules/hugr-lean" "$RUNNER_TEMP/lean080-evidence/installed-replay.json"[0m
+2026-12-11T18:38:51.4072821Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T18:38:51.4073108Z ##[endgroup]
+2026-12-11T18:38:51.4401555Z {"records":6,"source":"retained exact RawStore format v2","status":"ready"}
+2026-12-11T18:38:52.0191962Z {"cases":62,"distributionFilesMatched":266,"status":"PASS"}
+2026-12-11T18:38:52.0302122Z ##[group]Run python3 scripts/model-utility-080/continue.py \
+2026-12-11T18:38:52.0302512Z [36;1mpython3 scripts/model-utility-080/continue.py \[0m
+2026-12-11T18:38:52.0302834Z [36;1m  --cases docs/evidence/model-utility-080/cases.json \[0m
+2026-12-11T18:38:52.0303208Z [36;1m  --plan docs/evidence/model-utility-080/continuation-plan.json \[0m
+2026-12-11T18:38:52.0303595Z [36;1m  --prior docs/evidence/model-utility-080/attempt1-execution.json \[0m
+2026-12-11T18:38:52.0303979Z [36;1m  --package "$RUNNER_TEMP/lean080-package/node_modules/hugr-lean" \[0m
+2026-12-11T18:38:52.0304324Z [36;1m  --output "$RUNNER_TEMP/lean080-evidence/execution"[0m
+2026-12-11T18:38:52.0341444Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T18:38:52.0341732Z env:
+2026-12-11T18:38:52.0342345Z   OPENROUTER_API_KEY: ***
+2026-12-11T18:38:52.0342579Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-11T18:38:52.0342791Z ##[endgroup]
+2026-12-11T18:38:53.5269713Z {"case": "auto-cli-ls", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 307, "output": 36, "total": 343}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:38:56.2505188Z {"case": "auto-cli-ls", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 300, "output": 36, "total": 336}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:38:59.2613452Z {"case": "auto-cli-ffmpeg", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 339, "output": 59, "total": 398}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:39:04.1897794Z {"case": "auto-cli-ffmpeg", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 241, "output": 59, "total": 300}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:39:06.1285755Z {"case": "auto-files-glob", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 169, "output": 74, "total": 243}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:39:10.6996916Z {"case": "auto-files-glob", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 194, "output": 74, "total": 268}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:39:11.6286472Z {"case": "auto-files-directory", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 182, "output": 46, "total": 228}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:39:14.8826179Z {"case": "auto-files-directory", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 176, "output": 46, "total": 222}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:39:20.3580386Z {"case": "auto-files-grep", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 256, "output": 226, "total": 482}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:39:31.1658479Z {"case": "auto-files-grep", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 354, "output": 226, "total": 580}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:39:44.1048146Z {"case": "auto-snapshot-playwright-before", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 371, "output": 34, "total": 405}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:39:45.7597817Z {"case": "auto-snapshot-playwright-before", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 345, "output": 34, "total": 379}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:39:48.3898048Z {"case": "auto-snapshot-devtools-before", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 338, "output": 31, "total": 369}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:39:51.9803482Z {"case": "auto-snapshot-devtools-before", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 350, "output": 31, "total": 381}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:39:55.1715047Z {"case": "auto-snapshot-playwright-modal", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 420, "output": 33, "total": 453}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:39:57.9926296Z {"case": "auto-snapshot-playwright-modal", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 383, "output": 33, "total": 416}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:40:02.2377138Z {"case": "auto-snapshot-devtools-modal", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 230, "output": 33, "total": 263}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:40:04.1353679Z {"case": "auto-snapshot-devtools-modal", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 236, "output": 33, "total": 269}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:40:08.2170060Z {"case": "auto-cdp-modal", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 3541, "output": 85, "total": 3626}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:40:10.1186527Z {"case": "auto-cdp-modal", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 3234, "output": 59, "total": 3293}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:40:17.1976581Z {"case": "auto-json-playwright-dom", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 262, "output": 66, "total": 328}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:40:22.8623070Z {"case": "auto-json-playwright-dom", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 309, "output": 84, "total": 393}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:40:24.7813938Z {"case": "auto-json-mcp-json", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 295, "output": 68, "total": 363}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:40:27.4978148Z {"case": "auto-json-mcp-json", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 246, "output": 68, "total": 314}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:40:30.3665198Z {"case": "auto-json-mcp-ndjson", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 245, "output": 68, "total": 313}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:40:32.3182508Z {"caseBlocked": {"case": "auto-json-mcp-ndjson", "arm": "native", "repetition": 1, "httpStatus": 502, "reason": "provider_blocked_or_request_incomplete", "knownUsage": {"input": 0, "output": 0, "total": 0}, "completeAccounting": false}}
+2026-12-11T18:40:43.1284183Z {"case": "profile-cargo-test", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 3537, "output": 252, "total": 3789}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:40:52.7417958Z {"case": "profile-cargo-test", "arm": "lean", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1890, "output": 258, "total": 2148}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:40:55.8921232Z {"case": "profile-cargo-build", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 341, "output": 115, "total": 456}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:41:01.7829878Z {"case": "profile-cargo-build", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 511, "output": 115, "total": 626}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:41:03.9119428Z {"case": "profile-cargo-check", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 479, "output": 115, "total": 594}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:41:07.8579093Z {"case": "profile-cargo-check", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 311, "output": 115, "total": 426}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:41:41.0295242Z {"case": "profile-pytest", "arm": "lean", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 2103, "output": 447, "total": 2550}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:41:52.1263282Z {"case": "profile-pytest", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 2655, "output": 447, "total": 3102}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:42:02.0295200Z {"case": "profile-go-test-verbose", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 3681, "output": 459, "total": 4140}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:42:17.2349162Z {"case": "profile-go-test-verbose", "arm": "lean", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1773, "output": 498, "total": 2271}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:42:19.8881347Z {"case": "profile-git-status", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 256, "output": 113, "total": 369}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:42:22.9563765Z {"case": "profile-git-status", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 325, "output": 113, "total": 438}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:42:36.2626503Z {"case": "profile-rg", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1032, "output": 267, "total": 1299}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:42:44.6577427Z {"case": "profile-rg", "arm": "lean", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 996, "output": 267, "total": 1263}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:42:48.5822956Z {"case": "profile-node-test", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 515, "output": 156, "total": 671}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:42:51.9471739Z {"case": "profile-node-test", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 1696, "output": 156, "total": 1852}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:43:01.4524606Z {"case": "profile-biome", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 2943, "output": 345, "total": 3288}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:43:19.8537153Z {"case": "profile-biome", "arm": "lean", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 2373, "output": 345, "total": 2718}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:43:26.0724417Z {"case": "profile-cargo-clippy", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 935, "output": 170, "total": 1105}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:43:32.5282715Z {"case": "profile-cargo-clippy", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 996, "output": 170, "total": 1166}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:43:43.8333836Z {"case": "profile-docker-ps", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1920, "output": 396, "total": 2316}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:43:55.6255072Z {"case": "profile-docker-ps", "arm": "lean", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1926, "output": 396, "total": 2322}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:44:10.7318688Z {"case": "profile-eslint", "arm": "lean", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 2223, "output": 873, "total": 3096}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:44:25.3420956Z {"case": "profile-eslint", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 2223, "output": 873, "total": 3096}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:44:29.3390973Z {"case": "profile-go-mod", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 220, "output": 92, "total": 312}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:44:48.2690135Z {"case": "profile-go-mod", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 186, "output": 92, "total": 278}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:45:04.4356388Z {"case": "profile-go-test-json", "arm": "lean", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 7875, "output": 579, "total": 8454}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:45:22.1299437Z {"case": "profile-go-test-json", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 9807, "output": 591, "total": 10398}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:45:30.3039097Z {"case": "profile-pnpm-install", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1548, "output": 390, "total": 1938}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:45:41.3876177Z {"case": "profile-pnpm-install", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 299, "output": 103, "total": 402}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:45:44.1455787Z {"case": "profile-pylint", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 602, "output": 103, "total": 705}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:45:47.7248379Z {"case": "profile-pylint", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 761, "output": 103, "total": 864}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:45:51.2002421Z {"case": "profile-pyright", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 879, "output": 137, "total": 1016}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:45:54.3615997Z {"case": "profile-pyright", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 700, "output": 137, "total": 837}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:46:05.3019298Z {"case": "profile-ruff", "arm": "lean", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1830, "output": 321, "total": 2151}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:46:13.5537373Z {"case": "profile-ruff", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 2184, "output": 321, "total": 2505}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:46:25.2069238Z {"case": "profile-tsc", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1650, "output": 210, "total": 1860}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:46:28.4319779Z {"case": "profile-tsc", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 412, "output": 66, "total": 478}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:46:31.9572553Z {"case": "profile-turbo", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 786, "output": 170, "total": 956}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:46:35.0137058Z {"case": "profile-turbo", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 881, "output": 170, "total": 1051}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:46:45.3390914Z {"case": "profile-docker-ps-running", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1644, "output": 414, "total": 2058}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:46:57.1849298Z {"case": "profile-docker-ps-running", "arm": "lean", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1647, "output": 414, "total": 2061}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:47:01.5416432Z {"case": "profile-turbo-direct", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 713, "output": 170, "total": 883}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:47:04.3016437Z {"case": "profile-turbo-direct", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 881, "output": 170, "total": 1051}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:47:12.6608571Z {"case": "gh-log-named", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 22035, "output": 291, "total": 22326}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:47:19.2608443Z {"case": "gh-log-named", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 9908, "output": 155, "total": 10063}, "recalls": 1, "answerRetries": 0}
+2026-12-11T18:47:29.0493889Z {"case": "gh-log-unknown", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 10078, "output": 158, "total": 10236}, "recalls": 1, "answerRetries": 0}
+2026-12-11T18:47:36.9988229Z {"case": "gh-log-unknown", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 22416, "output": 294, "total": 22710}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:47:49.0047230Z {"case": "gh-log-failed-unknown", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 9063, "output": 252, "total": 9315}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:47:54.3035281Z {"case": "gh-log-failed-unknown", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 4555, "output": 140, "total": 4695}, "recalls": 1, "answerRetries": 0}
+2026-12-11T18:48:05.1995399Z {"case": "summarize-shell-recall", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 7476, "output": 96, "total": 7572}, "recalls": 1, "answerRetries": 0}
+2026-12-11T18:48:06.6277712Z {"case": "summarize-shell-recall", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 5508, "output": 43, "total": 5551}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:48:11.4642067Z {"case": "summarize-read-recall", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 5689, "output": 56, "total": 5745}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:48:17.0951934Z {"case": "summarize-read-recall", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 7106, "output": 123, "total": 7229}, "recalls": 1, "answerRetries": 0}
+2026-12-11T18:48:21.8822583Z {"case": "summarize-webfetch-recall", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 9788, "output": 100, "total": 9888}, "recalls": 1, "answerRetries": 0}
+2026-12-11T18:48:25.2437232Z {"case": "summarize-webfetch-recall", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 6117, "output": 51, "total": 6168}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:48:30.2125341Z {"case": "native-curl-json-lexemes", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 2083, "output": 115, "total": 2198}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:48:40.7921653Z {"case": "native-curl-json-lexemes", "arm": "lean", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 2361, "output": 363, "total": 2724}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:48:59.0436771Z {"case": "native-bun-install", "arm": "lean", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1224, "output": 117, "total": 1341}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:49:08.7122121Z {"case": "native-bun-install", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1236, "output": 117, "total": 1353}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:49:11.8874130Z {"case": "native-bun-build", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 237, "output": 39, "total": 276}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:49:14.3675172Z {"case": "native-bun-build", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 225, "output": 39, "total": 264}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:49:20.0879260Z {"case": "native-bun-test", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 886, "output": 70, "total": 956}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:49:22.4393205Z {"case": "native-bun-test", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 926, "output": 70, "total": 996}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:49:26.8472860Z {"case": "native-tsgo-warm", "arm": "native", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 329, "output": 137, "total": 466}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:49:28.0788617Z {"case": "native-tsgo-warm", "arm": "lean", "repetition": 1, "status": "correct", "correct": true, "knownUsage": {"input": 289, "output": 93, "total": 382}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:49:38.0416797Z {"case": "native-vite-build", "arm": "lean", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1173, "output": 171, "total": 1344}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:49:47.4029910Z {"case": "native-vite-build", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1176, "output": 171, "total": 1347}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:49:57.5443914Z {"case": "native-vitest-run", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1767, "output": 255, "total": 2022}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:50:08.0533717Z {"case": "native-vitest-run", "arm": "lean", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1758, "output": 255, "total": 2013}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:50:16.5944910Z {"case": "native-npm-run", "arm": "lean", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1158, "output": 177, "total": 1335}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:50:26.6933926Z {"case": "native-npm-run", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1194, "output": 177, "total": 1371}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:50:46.2665904Z {"case": "native-pnpm-run", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1134, "output": 177, "total": 1311}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:50:54.5319808Z {"case": "native-pnpm-run", "arm": "lean", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1098, "output": 177, "total": 1275}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:51:03.3492064Z {"case": "native-yarn-run", "arm": "lean", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1170, "output": 177, "total": 1347}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:51:12.7791383Z {"case": "native-yarn-run", "arm": "native", "repetition": 1, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1206, "output": 177, "total": 1383}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:51:20.0893733Z {"case": "structured-accessibility", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 597, "output": 68, "total": 665}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:51:23.8380966Z {"case": "structured-accessibility", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 473, "output": 68, "total": 541}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:51:26.2039358Z {"case": "structured-accessibility-properties", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 401, "output": 33, "total": 434}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:51:28.4698271Z {"case": "structured-accessibility-properties", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 580, "output": 33, "total": 613}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:51:32.7367762Z {"case": "structured-accessibility-scope", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 597, "output": 68, "total": 665}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:51:35.7507781Z {"case": "structured-accessibility-scope", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 548, "output": 68, "total": 616}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:51:38.4188222Z {"case": "auto-cli-ls", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 300, "output": 36, "total": 336}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:51:40.2248874Z {"case": "auto-cli-ls", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 307, "output": 36, "total": 343}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:51:43.4208867Z {"case": "auto-cli-ffmpeg", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 241, "output": 59, "total": 300}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:51:47.1667244Z {"case": "auto-cli-ffmpeg", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 339, "output": 59, "total": 398}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:51:50.0255987Z {"case": "auto-files-glob", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 194, "output": 74, "total": 268}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:51:54.5445150Z {"case": "auto-files-glob", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 169, "output": 74, "total": 243}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:51:57.8276218Z {"case": "auto-files-directory", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 176, "output": 46, "total": 222}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:51:59.1000297Z {"case": "auto-files-directory", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 182, "output": 46, "total": 228}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:52:07.3211862Z {"case": "auto-files-grep", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 354, "output": 226, "total": 580}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:52:11.9400539Z {"case": "auto-files-grep", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 256, "output": 226, "total": 482}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:52:12.6353284Z {"case": "auto-snapshot-playwright-before", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 345, "output": 34, "total": 379}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:52:15.9959825Z {"case": "auto-snapshot-playwright-before", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 371, "output": 34, "total": 405}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:52:19.7581977Z {"case": "auto-snapshot-devtools-before", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 350, "output": 31, "total": 381}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:52:23.4121394Z {"case": "auto-snapshot-devtools-before", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 338, "output": 31, "total": 369}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:52:25.5224553Z {"case": "auto-snapshot-playwright-modal", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 383, "output": 33, "total": 416}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:52:28.5840051Z {"case": "auto-snapshot-playwright-modal", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 420, "output": 33, "total": 453}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:52:31.5703564Z {"case": "auto-snapshot-devtools-modal", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 236, "output": 33, "total": 269}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:52:34.5373640Z {"case": "auto-snapshot-devtools-modal", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 230, "output": 33, "total": 263}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:52:37.9730875Z {"case": "auto-cdp-modal", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 3234, "output": 59, "total": 3293}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:52:48.0349465Z {"case": "auto-cdp-modal", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 3541, "output": 59, "total": 3600}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:52:49.8203263Z {"case": "auto-json-playwright-dom", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 309, "output": 84, "total": 393}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:52:52.3060939Z {"case": "auto-json-playwright-dom", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 262, "output": 66, "total": 328}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:52:57.1601642Z {"case": "auto-json-mcp-json", "arm": "lean", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 246, "output": 68, "total": 314}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:52:59.1794265Z {"case": "auto-json-mcp-json", "arm": "native", "repetition": 2, "status": "correct", "correct": true, "knownUsage": {"input": 295, "output": 68, "total": 363}, "recalls": 0, "answerRetries": 0}
+2026-12-11T18:53:09.3445408Z {"case": "profile-cargo-test", "arm": "lean", "repetition": 2, "status": "failed_at_declared_task_limit", "correct": false, "knownUsage": {"input": 1884, "output": 252, "total": 2136}, "recalls": 0, "answerRetries": 2}
+2026-12-11T18:53:11.7420077Z ##[error]The operation was canceled.
+2026-12-11T18:53:11.7495040Z ##[group]Run actions/upload-artifact@v4
+2026-12-11T18:53:11.7495291Z with:
+2026-12-11T18:53:11.7495607Z   name: lean080-model-utility-2b599cfde128ded2b1e43fb286231ead9ee10ea6-48849493736-1
+2026-12-11T18:53:11.7496005Z   path: /home/runner/work/_temp/lean080-evidence
+2026-12-11T18:53:11.7496260Z   if-no-files-found: warn
+2026-12-11T18:53:11.7496456Z   retention-days: 90
+2026-12-11T18:53:11.7496642Z   compression-level: 6
+2026-12-11T18:53:11.7496828Z   overwrite: false
+2026-12-11T18:53:11.7497011Z   include-hidden-files: false
+2026-12-11T18:53:11.7497214Z ##[endgroup]
+2026-12-11T18:53:11.8913497Z (node:2778) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T18:53:11.8914301Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T18:53:12.1024948Z With the provided path, there will be 1223 files uploaded
+2026-12-11T18:53:12.1029306Z Artifact name is valid!
+2026-12-11T18:53:12.1030019Z Root directory input is valid!
+2026-12-11T18:53:12.5082945Z Beginning upload of artifact content to blob storage
+2026-12-11T18:53:12.9806820Z (node:2778) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T18:53:13.6288552Z Uploaded bytes 879501
+2026-12-11T18:53:13.7097648Z Finished uploading artifact content to blob storage!
+2026-12-11T18:53:13.7098495Z SHA256 digest of uploaded artifact zip is 37208473f56f2737da721b91283fb3826661c71c5569bfedc95786788496b858
+2026-12-11T18:53:13.7098980Z Finalizing artifact upload
+2026-12-11T18:53:14.1632792Z Artifact lean080-model-utility-2b599cfde128ded2b1e43fb286231ead9ee10ea6-48849493736-1.zip successfully finalized. Artifact ID 16558862094
+2026-12-11T18:53:14.1634576Z Artifact lean080-model-utility-2b599cfde128ded2b1e43fb286231ead9ee10ea6-48849493736-1 has been successfully uploaded! Final size is 879501 bytes. Artifact ID is 16558862094
+2026-12-11T18:53:14.1636294Z Artifact download URL: https://github.com/gustavomhss/HuGR-Lean/actions/runs/48849493736/artifacts/16558862094
+2026-12-11T18:53:14.1892915Z Post job cleanup.
+2026-12-11T18:53:14.2614355Z [command]/usr/bin/git version
+2026-12-11T18:53:14.2653501Z git version 2.56.1
+2026-12-11T18:53:14.2685275Z Temporarily overriding HOME='/home/runner/work/_temp/39c88c0c-6a2a-4779-8bb4-16ae6a7bb0e5' before making global git config changes
+2026-12-11T18:53:14.2688358Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T18:53:14.2690117Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean
+2026-12-11T18:53:14.2727608Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T18:53:14.2761095Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T18:53:14.3019436Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T18:53:14.3062706Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T18:53:14.3337029Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T18:53:14.3411646Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T18:53:14.3766785Z Cleaning up orphan processes
+2026-12-11T18:53:14.3938287Z Terminate orphan process: pid (2465) (python3)
+2026-12-11T18:53:14.4018057Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,100 @@
+{
+  "matrix": "docs/evidence/model-utility-080/matrix-with-supplemental.json",
+  "case_files": [
+    "docs/evidence/model-utility-080/cases.json",
+    "docs/evidence/model-utility-080/supplemental-cases.json"
+  ],
+  "selection_file": "docs/evidence/model-utility-080/muse-selection.json",
+  "selection_plan": "docs/evidence/model-utility-080/muse-r2-plan.json",
+  "allow_unfinished_cohorts": false,
+  "cohorts": [
+    {
+      "id": "nemotron",
+      "case_file": "docs/evidence/model-utility-080/cases.json",
+      "directory": "docs/evidence/model-utility-080/results-nemotron",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "Nvidia",
+      "inferenceConfigVersion": "nemotron-nvidia-disabled-reasoning-seeded-v1",
+      "role": "stopped_by_user_model_switch"
+    },
+    {
+      "id": "muse-rejected",
+      "case_file": "docs/evidence/model-utility-080/muse-cases.json",
+      "directory": "docs/evidence/model-utility-080/results-muse-rejected",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "Meta",
+      "inferenceConfigVersion": "muse-meta-disabled-reasoning-v1",
+      "role": "rejected_setup_configuration"
+    },
+    {
+      "id": "muse",
+      "case_file": "docs/evidence/model-utility-080/muse-cases.json",
+      "directory": "docs/evidence/model-utility-080/results-muse",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "Meta",
+      "inferenceConfigVersion": "muse-meta-mandatory-reasoning-default-v1",
+      "role": "primary_remaining_gaps"
+    }
+  ],
+  "executions": [
+    {
+      "id": "run1",
+      "directory": "/workspace/scratch/17f298731cc3/lean080-run1/execution",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48846859804/artifacts/16555378173",
+      "run": "48846859804",
+      "attempt": 1,
+      "artifact": "16555378173",
+      "sha256": "a6b978a9485223c33522ee4cfbc7932400c0dea18e9384c0336f15bc402e3d67",
+      "commit": "d34c6bc70fffceb2d4be064b1f8e6389f7406333",
+      "cohort": "nemotron"
+    },
+    {
+      "id": "run2",
+      "directory": "/workspace/scratch/17f298731cc3/lean080-run2/execution",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48849493736/artifacts/16558862094",
+      "run": "48849493736",
+      "attempt": 1,
+      "artifact": "16558862094",
+      "sha256": "37208473f56f2737da721b91283fb3826661c71c5569bfedc95786788496b858",
+      "commit": "2b599cfde128ded2b1e43fb286231ead9ee10ea6",
+      "cohort": "nemotron"
+    },
+    {
+      "id": "muse-rejected",
+      "directory": "/workspace/scratch/17f298731cc3/lean080-muse1/execution",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48853519332/artifacts/16557534177",
+      "run": "48853519332",
+      "attempt": 1,
+      "artifact": "16557534177",
+      "sha256": "53fa97f24c90c4662be2b034f76453808d266c128b0acd7330fc74c0fea1a141",
+      "commit": "5a548b268f56f78fe774ad9ec5ebc1c171037c2a",
+      "cohort": "muse-rejected"
+    },
+    {
+      "id": "muse",
+      "cohort": "muse",
+      "directory": "/workspace/scratch/17f298731cc3/lean080-muse2/execution",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48854415226/artifacts/16561554189",
+      "run": "48854415226",
+      "attempt": 1,
+      "artifact": "16561554189",
+      "sha256": "78d069064068dcbd9a1f005d16bc7e8b11750192b91b494022a01574367c42fe",
+      "commit": "b67eac1bae31723b8cc25cf08e47b6851a9e8256"
+    }
+  ],
+  "output_directory": "docs/evidence/model-utility-080",
+  "presentation_proofs": [
+    {
+      "evidenceId": "CASOS-INSTALADOS",
+      "executionId": "run1",
+      "member": "installed-replay.json",
+      "memberSha256": "6b8182fbcd6d5feaa865f3afe0786a3ff364f63bd61e403567b226702ae77b8e"
+    },
+    {
+      "evidenceId": "SUPLEMENTO-INSTALADO",
+      "executionId": "muse-rejected",
+      "member": "supplemental-replay.json",
+      "memberSha256": "d501b195d5a128459590c642d0a3651aa8fe4eccc13d41c9d47e788c5c6446e6"
+    }
+  ]
+}

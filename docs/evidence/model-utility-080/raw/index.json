@@ -1,0 +1,154 @@
+{
+  "schema": "hugr-lean/model-utility-080/final-archive-index/1",
+  "groups": {
+    "nemotron": {
+      "cases": "cases.json",
+      "caseCount": 62,
+      "results": "results-nemotron",
+      "runners": [
+        "run.py",
+        "continue.py"
+      ],
+      "reconciler": "reconcile-provider.py",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "Nvidia",
+      "inferenceConfigVersion": "nemotron-nvidia-disabled-reasoning-seeded-v1"
+    },
+    "muse-rejected": {
+      "cases": "muse-cases.json",
+      "caseCount": 62,
+      "results": "results-muse-rejected",
+      "runners": [
+        "run-muse.py"
+      ],
+      "reconciler": "reconcile-provider.py",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "Meta",
+      "inferenceConfigVersion": "muse-meta-disabled-reasoning-v1"
+    },
+    "muse": {
+      "cases": "muse-cases.json",
+      "caseCount": 62,
+      "results": "results-muse",
+      "runners": [
+        "run-muse-r2.py"
+      ],
+      "reconciler": "reconcile-provider.py",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "Meta",
+      "inferenceConfigVersion": "muse-meta-mandatory-reasoning-default-v1"
+    }
+  },
+  "records": [
+    {
+      "id": "attempt1",
+      "group": "nemotron",
+      "file": "raw/attempt1.zip",
+      "sha256": "a6b978a9485223c33522ee4cfbc7932400c0dea18e9384c0336f15bc402e3d67",
+      "executionPrefix": "execution",
+      "source": {
+        "run": "48846859804",
+        "attempt": 1,
+        "commit": "d34c6bc70fffceb2d4be064b1f8e6389f7406333",
+        "artifactId": "16555378173",
+        "artifactUrl": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48846859804/artifacts/16555378173"
+      },
+      "preflight": {
+        "package": {
+          "member": "package.json",
+          "sha256": "de2a3e3d371ee58cbe146c81630c0eb148c14c43a9b97927297569f697d7e75b"
+        },
+        "installed": {
+          "member": "installed-replay.json",
+          "sha256": "6b8182fbcd6d5feaa865f3afe0786a3ff364f63bd61e403567b226702ae77b8e",
+          "cases": "cases.json"
+        }
+      }
+    },
+    {
+      "id": "attempt2",
+      "group": "nemotron",
+      "file": "raw/attempt2.zip",
+      "sha256": "37208473f56f2737da721b91283fb3826661c71c5569bfedc95786788496b858",
+      "executionPrefix": "execution",
+      "source": {
+        "run": "48849493736",
+        "attempt": 1,
+        "commit": "2b599cfde128ded2b1e43fb286231ead9ee10ea6",
+        "artifactId": "16558862094",
+        "artifactUrl": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48849493736/artifacts/16558862094"
+      },
+      "preflight": {
+        "package": {
+          "member": "package.json",
+          "sha256": "9e033e533cbc1d03dd604a0e132e6623068d76cdcb7d4dd60726f0d95fa63150"
+        },
+        "installed": {
+          "member": "installed-replay.json",
+          "sha256": "6b8182fbcd6d5feaa865f3afe0786a3ff364f63bd61e403567b226702ae77b8e",
+          "cases": "cases.json"
+        }
+      }
+    },
+    {
+      "id": "muse-rejected",
+      "group": "muse-rejected",
+      "file": "raw/muse-rejected.zip",
+      "sha256": "53fa97f24c90c4662be2b034f76453808d266c128b0acd7330fc74c0fea1a141",
+      "executionPrefix": "execution",
+      "source": {
+        "run": "48853519332",
+        "attempt": 1,
+        "commit": "5a548b268f56f78fe774ad9ec5ebc1c171037c2a",
+        "artifactId": "16557534177",
+        "artifactUrl": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48853519332/artifacts/16557534177"
+      },
+      "preflight": {
+        "package": {
+          "member": "package.json",
+          "sha256": "853da2560d93f93c0a3d8792b529491f5c2ae64023511c49534115197be4b421"
+        },
+        "installed": {
+          "member": "installed-replay.json",
+          "sha256": "6b8182fbcd6d5feaa865f3afe0786a3ff364f63bd61e403567b226702ae77b8e",
+          "cases": "cases.json"
+        },
+        "supplemental": {
+          "member": "supplemental-replay.json",
+          "sha256": "d501b195d5a128459590c642d0a3651aa8fe4eccc13d41c9d47e788c5c6446e6",
+          "cases": "supplemental-cases.json"
+        }
+      }
+    },
+    {
+      "id": "muse",
+      "group": "muse",
+      "file": "raw/muse.zip",
+      "sha256": "78d069064068dcbd9a1f005d16bc7e8b11750192b91b494022a01574367c42fe",
+      "executionPrefix": "execution",
+      "source": {
+        "run": "48854415226",
+        "attempt": 1,
+        "commit": "b67eac1bae31723b8cc25cf08e47b6851a9e8256",
+        "artifactId": "16561554189",
+        "artifactUrl": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48854415226/artifacts/16561554189"
+      },
+      "preflight": {
+        "package": {
+          "member": "package.json",
+          "sha256": "7282d9a8afdef62e1f9d18e1ad7e0ee8d4c2408cc2f3d365dbb2de27de96039d"
+        },
+        "installed": {
+          "member": "installed-replay.json",
+          "sha256": "6b8182fbcd6d5feaa865f3afe0786a3ff364f63bd61e403567b226702ae77b8e",
+          "cases": "cases.json"
+        },
+        "supplemental": {
+          "member": "supplemental-replay.json",
+          "sha256": "d501b195d5a128459590c642d0a3651aa8fe4eccc13d41c9d47e788c5c6446e6",
+          "cases": "supplemental-cases.json"
+        }
+      }
+    }
+  ]
+}

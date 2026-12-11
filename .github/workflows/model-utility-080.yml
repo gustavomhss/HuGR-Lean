@@ -19,6 +19,8 @@ jobs:
     defaults:
       run:
         shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,10 +39,25 @@ jobs:
           python3 scripts/model-utility-080/test_muse.py
           python3 scripts/model-utility-080/test_muse_r2.py
           python3 scripts/model-utility-080/test_reconcile_new.py
+          python3 scripts/model-utility-080/test_reconcile_provider.py
+          python3 scripts/model-utility-080/test_verify_final.py
+          python3 scripts/model-utility-080/test-finalize.py
           npm run structure
           npm run typecheck
           node --import tsx --test tests/architecture-ledger.test.ts tests/documentation-current.test.ts
+      - name: Reconcile all retained provider receipts offline
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean080-evidence"
+          python3 scripts/model-utility-080/verify-final.py \
+            --evidence docs/evidence/model-utility-080 \
+            --scripts scripts/model-utility-080 \
+            > "$RUNNER_TEMP/lean080-evidence/retained-evidence-verification.json"
+          python3 scripts/model-utility-080/finalize-matrix.py \
+            --config docs/evidence/model-utility-080/finalize-config.json \
+            --check \
+            > "$RUNNER_TEMP/lean080-evidence/final-matrix-verification.json"
       - name: Retrieve and verify the exact published archive
+        if: github.run_attempt == 1 && (contains(github.event.head_commit.message, '[lean080-utility-live]') || contains(github.event.head_commit.message, '[lean080-utility-continue]') || contains(github.event.head_commit.message, '[lean080-utility-muse-r2]'))
         run: |
           mkdir -p "$RUNNER_TEMP/lean080-package" "$RUNNER_TEMP/lean080-evidence"
           npm pack hugr-lean@0.8.0 --ignore-scripts --json --pack-destination "$RUNNER_TEMP/lean080-package" > "$RUNNER_TEMP/lean080-evidence/npm-pack.json"
@@ -53,6 +70,7 @@ jobs:
           PY
           npm install --prefix "$RUNNER_TEMP/lean080-package" "$RUNNER_TEMP/lean080-package/hugr-lean-0.8.0.tgz" --ignore-scripts --no-audit --no-fund --package-lock=false
       - name: Replay every frozen presentation and actual recovery before inference
+        if: github.run_attempt == 1 && (contains(github.event.head_commit.message, '[lean080-utility-live]') || contains(github.event.head_commit.message, '[lean080-utility-continue]') || contains(github.event.head_commit.message, '[lean080-utility-muse-r2]'))
         run: |
           node scripts/model-utility-080/setup-recovery.mjs docs/evidence/model-utility-080 docs/evidence/model-utility-080
           node scripts/model-utility-080/verify-cases.mjs docs/evidence/model-utility-080/cases.json "$RUNNER_TEMP/lean080-package/node_modules/hugr-lean" "$RUNNER_TEMP/lean080-evidence/installed-replay.json"

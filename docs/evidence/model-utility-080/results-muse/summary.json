@@ -1,0 +1,1159 @@
+{
+  "harness": "frozen-observation-080-v1",
+  "nativeActivationClaim": false,
+  "model": "meta/muse-ember-1.1:free",
+  "provider": "Meta",
+  "inferenceConfigVersion": "muse-meta-mandatory-reasoning-default-v1",
+  "proofLimits": "Controlled fixed-observation semantic replay; not native producer/host activation or full native session economy.",
+  "casesSha256": "2ae6f40982a87c58993ed999551569885afd0cc76c7a3581a37a0ad1c444ca76",
+  "planSha256": "dbaedfb9782341215126f95a93ba1b6d3e4b40e4219d0f6f928d1161f860dd7a",
+  "executions": [
+    {
+      "directory": "/workspace/scratch/17f298731cc3/lean080-muse2/execution",
+      "planSha256": "dbaedfb9782341215126f95a93ba1b6d3e4b40e4219d0f6f928d1161f860dd7a",
+      "executorSha256": "c6abda864245a5de1dc1ca76cfd32a92a140d1fc07d50ff6ad2f6691aa1507b5",
+      "requiredExecutorSha256s": [
+        "c6abda864245a5de1dc1ca76cfd32a92a140d1fc07d50ff6ad2f6691aa1507b5"
+      ],
+      "executionSummarySha256": "48cd868ed65717677f6dc4deb7a81231e67ffeb8928f8960d6cb596f8c6f77e6",
+      "counterCheckStatus": "matched",
+      "recordedStatus": "completed",
+      "rawLocalCounters": {
+        "requestsAttempted": 414,
+        "knownUsage": {
+          "input": 573549,
+          "output": 388447,
+          "total": 961996
+        },
+        "knownTotalTokens": 961996,
+        "attemptsWithUnknownUsage": 0
+      }
+    }
+  ],
+  "runnerHashChecked": true,
+  "errors": [],
+  "limitations": [],
+  "statusCounts": {
+    "FAIL econômico": 25,
+    "PASS delimitado": 30,
+    "INCONCLUSIVO": 7
+  },
+  "attemptedCalls": 414,
+  "uniqueGenerationIds": 414,
+  "knownUsage": {
+    "input": 573549,
+    "output": 388447,
+    "total": 961996
+  },
+  "knownSubcounts": {
+    "reasoning": 346877,
+    "cachedInput": 270456
+  },
+  "unknownSubcountAttempts": {
+    "reasoning": 0,
+    "cachedInput": 0
+  },
+  "unknownUsageAttempts": 0,
+  "attemptsAccountingComplete": true,
+  "knownUsageFromFailedCalls": {
+    "input": 0,
+    "output": 0,
+    "total": 0
+  },
+  "knownUsageFromIncorrectAnswers": {
+    "input": 47005,
+    "output": 52051,
+    "total": 99056
+  },
+  "duplicateGenerationAttempts": 0,
+  "unexecutedTasks": 0,
+  "validPairs": 186,
+  "counterexamples": {
+    "firstInputDownTotalUp": [
+      {
+        "case": "structured-json",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "structured-json",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "structured-json",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "structured-processes",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "structured-processes",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "structured-processes",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "structured-windows",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "structured-windows",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "structured-windows",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "structured-accessibility-scope",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "structured-accessibility-scope",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "structured-accessibility-scope",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "auto-files-glob",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-files-glob",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "auto-files-glob",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "auto-files-directory",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-files-directory",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "auto-files-directory",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "auto-snapshot-devtools-before",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-snapshot-devtools-modal",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-snapshot-devtools-modal",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "auto-snapshot-devtools-modal",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "auto-json-mcp-json",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-json-mcp-json",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "auto-json-mcp-json",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "auto-json-mcp-ndjson",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-json-mcp-ndjson",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "auto-json-mcp-ndjson",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "profile-cargo-test",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-cargo-test",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-cargo-test",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "profile-pytest",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-pytest",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-pytest",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "profile-rg",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-rg",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-rg",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "profile-cargo-clippy",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-cargo-clippy",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-cargo-clippy",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "profile-docker-ps",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-docker-ps",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-pnpm-install",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-pnpm-install",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-pnpm-install",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "profile-tsc",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-tsc",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-tsc",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "gh-log-named",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "gh-log-named",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "gh-log-named",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "gh-log-unknown",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "gh-log-unknown",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "gh-log-unknown",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "summarize-shell-recall",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "summarize-shell-recall",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "summarize-shell-recall",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "summarize-read-recall",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "summarize-read-recall",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "summarize-read-recall",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "summarize-webfetch-recall",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "summarize-webfetch-recall",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "summarize-webfetch-recall",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "native-bun-build",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "native-bun-build",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "native-bun-build",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "native-bun-test",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "native-bun-test",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "native-npm-run",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "native-yarn-run",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "native-yarn-run",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "native-bun-pipes-test",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "native-bun-pipes-test",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "native-bun-pipes-test",
+        "repetition": 3,
+        "valid": true
+      }
+    ],
+    "cumulativeInputDownTotalUp": [
+      {
+        "case": "structured-json",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "structured-json",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "structured-json",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "structured-processes",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "structured-processes",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "structured-processes",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "structured-windows",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "structured-windows",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "structured-windows",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "structured-accessibility-scope",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "structured-accessibility-scope",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "structured-accessibility-scope",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "auto-files-glob",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-files-glob",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "auto-files-glob",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "auto-files-directory",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-files-directory",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "auto-files-directory",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "auto-snapshot-devtools-before",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-snapshot-devtools-modal",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-snapshot-devtools-modal",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "auto-snapshot-devtools-modal",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "auto-json-mcp-json",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-json-mcp-json",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "auto-json-mcp-json",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "auto-json-mcp-ndjson",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-json-mcp-ndjson",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "auto-json-mcp-ndjson",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "profile-cargo-test",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-cargo-test",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-cargo-test",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "profile-pytest",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-pytest",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-pytest",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "profile-rg",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-rg",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-rg",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "profile-cargo-clippy",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-cargo-clippy",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-cargo-clippy",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "profile-docker-ps",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-docker-ps",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-pnpm-install",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-pnpm-install",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-pnpm-install",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "profile-tsc",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-tsc",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-tsc",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "native-bun-build",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "native-bun-build",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "native-bun-build",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "native-bun-test",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "native-bun-test",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "native-npm-run",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "native-yarn-run",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "native-yarn-run",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "native-bun-pipes-test",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "native-bun-pipes-test",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "native-bun-pipes-test",
+        "repetition": 3,
+        "valid": true
+      }
+    ],
+    "observationBytesDownTotalUp": [
+      {
+        "case": "structured-json",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "structured-json",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "structured-json",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "structured-processes",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "structured-processes",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "structured-processes",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "structured-windows",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "structured-windows",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "structured-windows",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "structured-accessibility-scope",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "structured-accessibility-scope",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "structured-accessibility-scope",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "auto-cli-ls",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-cli-ls",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "auto-cli-ls",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "auto-files-glob",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-files-glob",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "auto-files-glob",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "auto-files-directory",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-files-directory",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "auto-files-directory",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "auto-snapshot-devtools-before",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-snapshot-devtools-modal",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-snapshot-devtools-modal",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "auto-snapshot-devtools-modal",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "auto-json-mcp-json",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-json-mcp-json",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "auto-json-mcp-json",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "auto-json-mcp-ndjson",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-json-mcp-ndjson",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "auto-json-mcp-ndjson",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "profile-cargo-test",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-cargo-test",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-cargo-test",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "profile-pytest",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-pytest",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-pytest",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "profile-rg",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-rg",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-rg",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "profile-cargo-clippy",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-cargo-clippy",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-cargo-clippy",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "profile-docker-ps",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-docker-ps",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-pnpm-install",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-pnpm-install",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-pnpm-install",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "profile-tsc",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-tsc",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-tsc",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "gh-log-named",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "gh-log-named",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "gh-log-named",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "gh-log-unknown",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "gh-log-unknown",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "gh-log-unknown",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "summarize-shell-recall",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "summarize-shell-recall",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "summarize-shell-recall",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "summarize-read-recall",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "summarize-read-recall",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "summarize-read-recall",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "summarize-webfetch-recall",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "summarize-webfetch-recall",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "summarize-webfetch-recall",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "native-bun-install",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "native-bun-install",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "native-bun-install",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "native-bun-build",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "native-bun-build",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "native-bun-build",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "native-bun-test",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "native-bun-test",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "native-npm-run",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "native-yarn-run",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "native-yarn-run",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "native-bun-pipes-test",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "native-bun-pipes-test",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "native-bun-pipes-test",
+        "repetition": 3,
+        "valid": true
+      },
+      {
+        "case": "native-eslint-foreground",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "native-eslint-foreground",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "native-eslint-foreground",
+        "repetition": 3,
+        "valid": true
+      }
+    ]
+  }
+}

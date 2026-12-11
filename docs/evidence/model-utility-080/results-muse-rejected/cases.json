@@ -1,0 +1,804 @@
+[
+  {
+    "case": "structured-json",
+    "routes": [
+      "structured/json",
+      "core.filterStructured/json",
+      "cli.filter--format/json",
+      "opencode.explicit-binding.lossless/json"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-table",
+    "routes": [
+      "structured/table",
+      "core.filterStructured/table",
+      "cli.filter--format/table",
+      "opencode.explicit-binding.lossless/table"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-progress",
+    "routes": [
+      "structured/progress",
+      "core.filterStructured/progress",
+      "cli.filter--format/progress",
+      "opencode.explicit-binding.lossless/progress"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-processes",
+    "routes": [
+      "structured/processes",
+      "core.filterStructured/processes",
+      "cli.filter--format/processes",
+      "opencode.explicit-binding.lossless/processes"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-files",
+    "routes": [
+      "structured/files",
+      "core.filterStructured/files",
+      "cli.filter--format/files",
+      "opencode.explicit-binding.lossless/files"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-windows",
+    "routes": [
+      "structured/windows",
+      "core.filterStructured/windows",
+      "cli.filter--format/windows",
+      "opencode.explicit-binding.lossless/windows"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-accessibility",
+    "routes": [
+      "structured/accessibility",
+      "core.filterStructured/accessibility",
+      "cli.filter--format/accessibility",
+      "opencode.explicit-binding.lossless/accessibility"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-accessibility-properties",
+    "routes": [
+      "structured/accessibility-properties",
+      "core.filterStructured/accessibility-properties",
+      "cli.filter--format/accessibility-properties",
+      "opencode.explicit-binding.lossless/accessibility-properties"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-accessibility-scope",
+    "routes": [
+      "structured/accessibility-scope",
+      "core.filterStructured/accessibility-scope",
+      "cli.filter--format/accessibility-scope",
+      "opencode.explicit-binding.lossless/accessibility-scope"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-cli-ps",
+    "routes": [
+      "auto-cli",
+      "core.filterAutomatic/auto-cli-ps",
+      "opencode.lossless/auto-cli-ps"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-cli-ls",
+    "routes": [
+      "auto-cli",
+      "core.filterAutomatic/auto-cli-ls",
+      "opencode.lossless/auto-cli-ls"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-cli-ffmpeg",
+    "routes": [
+      "auto-cli",
+      "core.filterAutomatic/auto-cli-ffmpeg",
+      "opencode.lossless/auto-cli-ffmpeg"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-files-glob",
+    "routes": [
+      "auto-files",
+      "core.filterAutomatic/auto-files-glob",
+      "opencode.lossless/auto-files-glob"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-files-directory",
+    "routes": [
+      "auto-files",
+      "core.filterAutomatic/auto-files-directory",
+      "opencode.lossless/auto-files-directory"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-files-grep",
+    "routes": [
+      "auto-files",
+      "core.filterAutomatic/auto-files-grep",
+      "opencode.lossless/auto-files-grep"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-snapshot-playwright-before",
+    "routes": [
+      "auto-snapshot",
+      "core.filterAutomatic/auto-snapshot-playwright-before",
+      "opencode.lossless/auto-snapshot-playwright-before"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-snapshot-devtools-before",
+    "routes": [
+      "auto-snapshot",
+      "core.filterAutomatic/auto-snapshot-devtools-before",
+      "opencode.lossless/auto-snapshot-devtools-before"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-snapshot-playwright-modal",
+    "routes": [
+      "auto-snapshot",
+      "core.filterAutomatic/auto-snapshot-playwright-modal",
+      "opencode.lossless/auto-snapshot-playwright-modal"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-snapshot-devtools-modal",
+    "routes": [
+      "auto-snapshot",
+      "core.filterAutomatic/auto-snapshot-devtools-modal",
+      "opencode.lossless/auto-snapshot-devtools-modal"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-cdp-modal",
+    "routes": [
+      "auto-cdp",
+      "core.filterAutomatic/auto-cdp-modal",
+      "opencode.lossless/auto-cdp-modal"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-json-playwright-dom",
+    "routes": [
+      "auto-json",
+      "core.filterAutomatic/auto-json-playwright-dom",
+      "opencode.lossless/auto-json-playwright-dom"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-json-mcp-json",
+    "routes": [
+      "auto-json",
+      "core.filterAutomatic/auto-json-mcp-json",
+      "opencode.lossless/auto-json-mcp-json"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-json-mcp-ndjson",
+    "routes": [
+      "auto-json",
+      "core.filterAutomatic/auto-json-mcp-ndjson",
+      "opencode.lossless/auto-json-mcp-ndjson"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-cargo-test",
+    "routes": [
+      "cargo-test"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-cargo-build",
+    "routes": [
+      "cargo-build"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-cargo-check",
+    "routes": [
+      "cargo-check"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-pytest",
+    "routes": [
+      "pytest"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-go-test-verbose",
+    "routes": [
+      "go-test-verbose"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-git-status",
+    "routes": [
+      "git-status"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-rg",
+    "routes": [
+      "rg"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-node-test",
+    "routes": [
+      "node-test"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-biome",
+    "routes": [
+      "biome"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-cargo-clippy",
+    "routes": [
+      "cargo-clippy"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-docker-ps",
+    "routes": [
+      "docker-ps"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-eslint",
+    "routes": [
+      "eslint"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-go-mod",
+    "routes": [
+      "go-mod"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-go-test-json",
+    "routes": [
+      "go-test-json"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-pnpm-install",
+    "routes": [
+      "pnpm-install"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-pylint",
+    "routes": [
+      "pylint"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-pyright",
+    "routes": [
+      "pyright"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-ruff",
+    "routes": [
+      "ruff"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-tsc",
+    "routes": [
+      "tsc"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-turbo",
+    "routes": [
+      "turbo"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-docker-ps-running",
+    "routes": [
+      "docker-ps"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-turbo-direct",
+    "routes": [
+      "turbo"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "gh-log-named",
+    "routes": [
+      "gh-log"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "gh-log-unknown",
+    "routes": [
+      "gh-log"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "gh-log-failed-unknown",
+    "routes": [
+      "gh-log-failed"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "summarize-shell-recall",
+    "routes": [
+      "summarize-bash"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "summarize-read-recall",
+    "routes": [
+      "summarize-read"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "summarize-webfetch-recall",
+    "routes": [
+      "summarize-webfetch"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-bun-install",
+    "routes": [
+      "native.terminal-session/bun-install"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-bun-build",
+    "routes": [
+      "native.terminal-session/bun-build",
+      "native.foreground/yarn-run-modern (no frame; same-byte replay)"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-bun-test",
+    "routes": [
+      "native.terminal-session/bun-test"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-tsgo-warm",
+    "routes": [
+      "native.foreground/tsgo",
+      "native.foreground/tsc (same captured grammar; same-byte replay)"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-vite-build",
+    "routes": [
+      "native.foreground/vite"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-vitest-run",
+    "routes": [
+      "native.foreground/vitest"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-npm-run",
+    "routes": [
+      "native.foreground/npm-run"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-pnpm-run",
+    "routes": [
+      "native.foreground/pnpm-run",
+      "native.foreground/bun-run (same plain frame; same-byte replay)"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-yarn-run",
+    "routes": [
+      "native.foreground/yarn-run"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-bun-pipes-test",
+    "routes": [
+      "native.separate-pipes/bun-test"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-eslint-foreground",
+    "routes": [
+      "native.foreground/eslint-warning-stylish"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  }
+]

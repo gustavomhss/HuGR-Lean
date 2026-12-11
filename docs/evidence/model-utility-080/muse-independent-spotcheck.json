@@ -1,0 +1,244 @@
+{
+  "archiveSha256": "78d069064068dcbd9a1f005d16bc7e8b11750192b91b494022a01574367c42fe",
+  "calls": 414,
+  "generationIds": 414,
+  "tasks": 372,
+  "sum": {
+    "input": 573549,
+    "output": 388447,
+    "total": 961996,
+    "reasoning": 346877,
+    "cachedInput": 270456
+  },
+  "finalCorrectTasks": 364,
+  "firstCorrectTasks": 339,
+  "taskFailures": [
+    {
+      "case": "native-vitest-run",
+      "rep": 1,
+      "arm": "native",
+      "calls": 3,
+      "finish": [
+        "stop",
+        "length",
+        "stop"
+      ]
+    },
+    {
+      "case": "native-vitest-run",
+      "rep": 2,
+      "arm": "native",
+      "calls": 3,
+      "finish": [
+        "stop",
+        "length",
+        "stop"
+      ]
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "rep": 1,
+      "arm": "lean",
+      "calls": 3,
+      "finish": [
+        "stop",
+        "stop",
+        "stop"
+      ]
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "rep": 1,
+      "arm": "native",
+      "calls": 3,
+      "finish": [
+        "stop",
+        "stop",
+        "stop"
+      ]
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "rep": 2,
+      "arm": "lean",
+      "calls": 3,
+      "finish": [
+        "stop",
+        "stop",
+        "stop"
+      ]
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "rep": 2,
+      "arm": "native",
+      "calls": 3,
+      "finish": [
+        "stop",
+        "stop",
+        "stop"
+      ]
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "rep": 3,
+      "arm": "lean",
+      "calls": 3,
+      "finish": [
+        "stop",
+        "stop",
+        "stop"
+      ]
+    },
+    {
+      "case": "profile-docker-ps-running",
+      "rep": 3,
+      "arm": "native",
+      "calls": 3,
+      "finish": [
+        "stop",
+        "stop",
+        "stop"
+      ]
+    }
+  ],
+  "firstCallKinds": {
+    "correct": 339,
+    "tool": 21,
+    "incorrect_or_length": 12
+  },
+  "selectedCounterexamples": [
+    {
+      "case": "structured-processes",
+      "rep": 3,
+      "arms": {
+        "native": {
+          "calls": 1,
+          "correct": true,
+          "input": 201,
+          "output": 425,
+          "total": 626,
+          "reasoning": 395,
+          "cachedInput": 116,
+          "answer": "{\"pid\":43,\"ppid\":42,\"state\":\"R+\",\"command\":\"task\\tchild\"}",
+          "generationIds": [
+            "gen-1797017981-8485ZshDQTxamrnss4J2"
+          ]
+        },
+        "lean": {
+          "calls": 1,
+          "correct": true,
+          "input": 168,
+          "output": 732,
+          "total": 900,
+          "reasoning": 677,
+          "cachedInput": 0,
+          "answer": "{\"pid\":43,\"ppid\":42,\"state\":\"R+\",\"command\":\"task\\tchild\"}",
+          "generationIds": [
+            "gen-1797017978-QgQf9hQjqODUzS39xuWZ"
+          ]
+        }
+      },
+      "totalDeltaPct": 43.76996805111821
+    },
+    {
+      "case": "profile-cargo-clippy",
+      "rep": 1,
+      "arms": {
+        "native": {
+          "calls": 1,
+          "correct": true,
+          "input": 902,
+          "output": 836,
+          "total": 1738,
+          "reasoning": 703,
+          "cachedInput": 0,
+          "answer": "{\"diagnostics\":[{\"lint\":\"clippy::needless_bool\",\"file\":\"alpha/src/detail.rs\",\"line\":2,\"column\":5,\"replacement\":\"value\"},{\"lint\":\"clippy::get_first\",\"file\":\"alpha/src/lib.rs\",\"line\":4,\"column\":5,\"replacement\":\"values.first()\"},{\"lint\":\"clippy::manual_contains\",\"file\":\"beta/src/lib.rs\",\"line\":2,\"column\":5,\"replacement\":\"values.contains(&value)\"}],\"warning_count\":4}",
+          "generationIds": [
+            "gen-1797016208-EsJKLRcvquXeLe4LWv7s"
+          ]
+        },
+        "lean": {
+          "calls": 1,
+          "correct": true,
+          "input": 853,
+          "output": 1432,
+          "total": 2285,
+          "reasoning": 1250,
+          "cachedInput": 116,
+          "answer": "{\"diagnostics\": [{\"lint\": \"clippy::needless_bool\", \"file\": \"alpha/src/detail.rs\", \"line\": 2, \"column\": 5, \"replacement\": \"value\"}, {\"lint\": \"clippy::get_first\", \"file\": \"alpha/src/lib.rs\", \"line\": 4, \"column\": 5, \"replacement\": \"values.first()\"}, {\"lint\": \"clippy::manual_contains\", \"file\": \"beta/src/lib.rs\", \"line\": 2, \"column\": 5, \"replacement\": \"values.contains(&value)\"}], \"warning_count\": 4}",
+          "generationIds": [
+            "gen-1797016212-y0XfqSvye6FWiwnL8SGe"
+          ]
+        }
+      },
+      "totalDeltaPct": 31.472957422324512
+    },
+    {
+      "case": "structured-windows",
+      "rep": 1,
+      "arms": {
+        "native": {
+          "calls": 1,
+          "correct": true,
+          "input": 212,
+          "output": 383,
+          "total": 595,
+          "reasoning": 339,
+          "cachedInput": 116,
+          "answer": "{\"id\":\"w🦀\",\"title\":\"Café\\tbuffer\",\"focused\":false,\"bounds\":[0,-2,800,600],\"state\":[\"visible\",\"normal\"]}",
+          "generationIds": [
+            "gen-1797015989-7xcovT7ksnJF6W75Rz2q"
+          ]
+        },
+        "lean": {
+          "calls": 1,
+          "correct": true,
+          "input": 190,
+          "output": 592,
+          "total": 782,
+          "reasoning": 528,
+          "cachedInput": 0,
+          "answer": "{\"id\":\"w🦀\",\"title\":\"Café\\tbuffer\",\"focused\":false,\"bounds\":[0,-2,800,600],\"state\":[\"visible\",\"normal\"]}",
+          "generationIds": [
+            "gen-1797015985-wvVVENcDs4rJ29ojZh9S"
+          ]
+        }
+      },
+      "totalDeltaPct": 31.428571428571427
+    },
+    {
+      "case": "profile-rg",
+      "rep": 3,
+      "arms": {
+        "native": {
+          "calls": 1,
+          "correct": true,
+          "input": 191,
+          "output": 538,
+          "total": 729,
+          "reasoning": 459,
+          "cachedInput": 116,
+          "answer": "{\"matches\":[{\"file\":\"src/main.rs\",\"line\":42,\"text\":\"fn main() {\"},{\"file\":\"src/main.rs\",\"line\":58,\"text\":\"fn cleanup() {\"}],\"process_line\":25,\"process_before_main\":true}",
+          "generationIds": [
+            "gen-1797017521-uwe64dLV2YujP5OIFUKw"
+          ]
+        },
+        "lean": {
+          "calls": 1,
+          "correct": true,
+          "input": 179,
+          "output": 756,
+          "total": 935,
+          "reasoning": 658,
+          "cachedInput": 0,
+          "answer": "{\"matches\":[{\"file\":\"src/main.rs\",\"line\":42,\"text\":\"fn main() {\"},{\"file\":\"src/main.rs\",\"line\":58,\"text\":\"fn cleanup() {\"}],\"process_line\":25,\"process_before_main\":true}",
+          "generationIds": [
+            "gen-1797017517-KSwRDHZj2lq8BOJJ8mFz"
+          ]
+        }
+      },
+      "totalDeltaPct": 28.257887517146777
+    }
+  ]
+}

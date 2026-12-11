@@ -1,0 +1,4154 @@
+{
+  "schema": "hugr-lean-080-final-matrix-skeleton-v1",
+  "language": "pt-BR",
+  "preparedOn": "2026-12-11",
+  "phase": "prepared_for_final_reconciliation_not_final_results",
+  "sourceCommit": "624da70d48e601b9e602790db987ecf7e57284d3",
+  "tag": "v0.8.0",
+  "packageSha256": "e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687",
+  "caseFile": "docs/evidence/model-utility-080/cases.json",
+  "casesSha256": "2b0e25a65fdb4e096a7a6a5735fcb4c7d05872870578f936f185c8f69ef67a67",
+  "plannedUniqueCases": 64,
+  "extraCasesAlreadyMergedIdentically": 10,
+  "countingRule": "62 são observações/tarefas congeladas, não funcionalidades. 22 perfis, 5 automáticos, 10 estruturados e 17 programas de ativação se sobrepõem. Linhas separam contratos/modos e não devem ser somadas como mercado de cobertura.",
+  "resultRule": "Nenhum resultado novo foi lido ou antecipado neste esqueleto. newResult e finalDisposition ficam null para consolidação independente.",
+  "statusLegend": {
+    "PENDENTE_RESULTADOS": "O caso foi congelado; aguarda recibos, regrade e contabilidade. Não é PASS.",
+    "PASS_DELIMITADO_REAPROVEITADO": "Qualidade/custo fechados somente no recorte histórico explicitamente transferido.",
+    "PASS_MECANICO_REAPROVEITADO": "Preservação, identidade ou entrega aprovadas no recorte; não fecha utilidade de modelo.",
+    "PARCIAL_REAPROVEITADO": "Há prova utilizável, mas não todos os braços, tentativas, modos ou custos.",
+    "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL": "Não preencher zeros nem inventar economia; distinguir controle/apoio de lacuna real.",
+    "NAO_PLANEJADO_NESTA_CAMPANHA": "Não existe novo caso próprio; há reaproveitamento, relação limitada ou lacuna explícita."
+  },
+  "evidenceIndex": [
+    {
+      "id": "PUBLICADO",
+      "status": "IDENTIDADE_VERIFICADA",
+      "title": "Fonte, tag e pacote 0.8.0 congelados",
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/pull/235",
+        "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48164875898",
+        "https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.8.0"
+      ],
+      "auditFiles": [
+        "docs/evidence/model-utility-080/published-dist-manifest.json"
+      ],
+      "scope": "Commit/tag e tarball SHA-256 declarados; a nomenclatura unreleased em manuais antigos não muda a publicação 0.8.0.",
+      "limits": "Identidade do pacote não demonstra qualidade de tarefa ou economia de modelo."
+    },
+    {
+      "id": "CORPUS-PASS",
+      "status": "PASS_MECANICO_REAPROVEITADO",
+      "title": "Corpus histórico reconciliado contra o instalado",
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/pull/236",
+        "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48184016695/artifacts/16228098853"
+      ],
+      "auditFiles": [
+        "docs/evidence/model-utility-080/reused/surface/corpus-replay-reconciliation.json",
+        "docs/evidence/model-utility-080/reused/surface/surface-audit.json"
+      ],
+      "scope": "856 observações, hashes de entrada/saída, bytes, status e goldens reconciliados; 123 reduções em 20 perfis. 82 grupos de métricas recalculados.",
+      "limits": "Tokens de tokenizer local e tempos locais; nenhuma inferência nem custo total de tarefa neste artefato."
+    },
+    {
+      "id": "AUTO-HOST",
+      "status": "PASS_TRANSPORTE_HISTORICO_DELIMITADO",
+      "title": "OpenCode e MCP/browser reais, modelo local determinístico",
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/pull/153",
+        "https://github.com/gustavomhss/HuGR-Lean/pull/157",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/docs/AUTOMATIC-VERIFICATION.md"
+      ],
+      "auditFiles": [
+        "docs/evidence/model-utility-080/reused/surface/searched-sources.json"
+      ],
+      "scope": "Fronteiras nativas/MCP registradas e próxima requisição do host; capturas de browser e grep retidas.",
+      "limits": "Não é inferência externa, nem A/B semântico. Recibos completos de host eram locais; não generalizar plataformas/produtores."
+    },
+    {
+      "id": "ESTRUTURADO",
+      "status": "PASS_CONTRATO_REAPROVEITADO",
+      "title": "Dez schemas explícitos e portas públicas",
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/pull/146",
+        "https://github.com/gustavomhss/HuGR-Lean/pull/146#issuecomment-6093484647",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/tests/structured-public.test.ts"
+      ],
+      "auditFiles": [
+        "docs/evidence/model-utility-080/reused/surface/semantic-case-controls.json"
+      ],
+      "scope": "Schemas/oráculos, API, CLI --format e binding configurado do hook; dez casos atuais têm igualdade de payload verificada no instalado.",
+      "limits": "Não qualifica acesso arbitrário à GUI nem decisão de modelo em aplicações reais."
+    },
+    {
+      "id": "CASOS-INSTALADOS",
+      "status": "PROVA_MECANICA_DE_APRESENTACAO",
+      "title": "Casos e receitas congelados para o novo A/B",
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/src/core/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/src/cli/index.ts"
+      ],
+      "auditFiles": [
+        "docs/evidence/model-utility-080/cases.json",
+        "scripts/model-utility-080/verify-cases.mjs",
+        "docs/evidence/model-utility-080/published-dist-manifest.json"
+      ],
+      "scope": "Cada caso guarda original, apresentação instalada, pergunta, oráculo independente, hashes e receita de regeneração. A verificação de CI deve ser anexada ao resultado.",
+      "limits": "A presença do caso não implica execução, resposta correta ou economia. Renderer invocado diretamente não prova admissão/ativação no host."
+    },
+    {
+      "id": "K8S-R2",
+      "status": "PASS_DELIMITADO_REAPROVEITADO",
+      "title": "Pod JSON v2, R2 cart/dispatch",
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/pull/195",
+        "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47842958783/artifacts/16071390979",
+        "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48141524155/artifacts/16205524946"
+      ],
+      "auditFiles": [
+        "docs/evidence/model-utility-080/reused/k8s-capture/k8s-recomputed.json",
+        "docs/evidence/model-utility-080/reused/k8s-capture/k8s-published-replay.json"
+      ],
+      "scope": "10 pares, 10/10 corretos em cada braço; entrada 468910→143860, saída 4100→4100, total 473010→147960 (-68.7195%). Views e recuperação do instalado conferidas; entrega nativa publicada ligada por hashes.",
+      "limits": "Mesma pergunta R2, Nemotron 3 Ultra/Nvidia, raciocínio desligado, sem ferramentas/recall, um turno por tarefa. K3 de velocidade não passou; R1 falho permanece falho; não é custo de sessão completa OpenCode."
+    },
+    {
+      "id": "K8S-R1",
+      "status": "FALHA_HISTORICA_PRESERVADA",
+      "title": "R1 não é reclassificado por R2",
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47823492860/artifacts/16061551931"
+      ],
+      "auditFiles": [
+        "docs/evidence/model-utility-080/reused/k8s-capture/k8s-recomputed.json"
+      ],
+      "scope": "Cart 1/5 vs 1/5; inventory 0/5 vs 0/5. Saída de inventory cresce 2655→3030 apesar de total menor.",
+      "limits": "Redução de custo em tarefa errada não demonstra conclusão bem-sucedida; pergunta R2 foi alterada antes da execução."
+    },
+    {
+      "id": "DOCKER-PARCIAL",
+      "status": "PARCIAL_REAPROVEITADO",
+      "title": "Docker em OpenCode real, off/on/off",
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/pull/189",
+        "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47470151847/artifacts/15911845218"
+      ],
+      "auditFiles": [
+        "docs/evidence/model-utility-080/reused/historical/docker-recomputed.json",
+        "docs/evidence/model-utility-080/reused/historical/docker-replay-result.json"
+      ],
+      "scope": "Três respostas reavaliadas, cabeçalhos/IDs corretos. Totais 16370/16346/16272 em seis chamadas. Payload ativo reproduzido no publicado; 18/18 replays de renderers idênticos.",
+      "limits": "Observações de produtor variam; sem repetições balanceadas ou margem econômica. Comparado ao último off, bytes caem e total sobe 74. Bootstrap/relay publicados mudaram; não transferir toda a entrega nativa."
+    },
+    {
+      "id": "GH-PARCIAL",
+      "status": "PARCIAL_REAPROVEITADO",
+      "title": "OpenHands terminal e respostas estritas históricas",
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/pull/217",
+        "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47952779343/artifacts/16119027703"
+      ],
+      "auditFiles": [
+        "docs/evidence/model-utility-080/reused/k8s-capture/gh-existing-reconciled.json"
+      ],
+      "scope": "11 observações históricas distintas; sucessos compactos e falhas preservados. Último sucesso: 41652 entrada + 526 saída = 42178 tokens, duas chamadas.",
+      "limits": "Sem braço off correspondente; chamadas de falhas não têm uso íntegro; raw provider completions ausentes. O modelo não executou recall. Pacote histórico distinto e original completo não retido."
+    },
+    {
+      "id": "GH-CAPTURA",
+      "status": "PASS_ENTREGA_PRESERVACAO_REAPROVEITADO",
+      "title": "Captura genérica Linux Bash no tarball publicado",
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/pull/233",
+        "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48141524155/artifacts/16207832892",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md"
+      ],
+      "auditFiles": [
+        "docs/evidence/model-utility-080/reused/k8s-capture/FINDINGS.md"
+      ],
+      "scope": "49 controles instalados, mutações/restauração e duas capturas de fonte real com recall byte-exato. Tokenizer local 2034193→3293/3289.",
+      "limits": "Zero chamadas externas de modelo. Codex direto e OpenCode comum sem PTY continuam nativos; foreground e captura genérica são entradas distintas."
+    },
+    {
+      "id": "SUMMARY-163",
+      "status": "PARCIAL_HISTORICO_INCONCLUSIVO",
+      "title": "Campanha OpenCode 0.4.0",
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/pull/163",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/6929a7fec5420a7424ab3a31f4a65a84831ef89a/bench/results/ab-0.4.0.json"
+      ],
+      "auditFiles": [
+        "docs/evidence/model-utility-080/reused/historical/ab-163-recomputed.json",
+        "docs/evidence/model-utility-080/reused/historical/HISTORICAL-FINDINGS.md"
+      ],
+      "scope": "12 pares agregados, resultado registrado 11/12 vs 11/12; regressões e falha Lean mantidas.",
+      "limits": "Sem exports brutos de sessão/respostas/recall/uso das tentativas excluídas. Mudanças em summarize e opções impedem promover o agregado a prova completa da 0.8.0."
+    },
+    {
+      "id": "NATIVO-CONTRATO",
+      "status": "INVENTARIO_QUALIFICADO_LIMITADO",
+      "title": "Processo, terminal e ativação têm contratos próprios",
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/src/cli/MANUAL.md",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/docs/COVERAGE.md",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/docs/NATIVE-PROCESS-CONTRACT.md",
+        "https://github.com/gustavomhss/HuGR-Lean/pull/185"
+      ],
+      "auditFiles": [
+        "docs/evidence/model-utility-080/reused/surface/surface-audit.json"
+      ],
+      "scope": "Entradas e formas admitidas do artefato congelado, scripts de smoke instalados e proveniência de capturas documentados.",
+      "limits": "Referência ao contrato/smoke não significa que este audit executou todos os hosts. Sem nova prova de modelo no host para os novos replays."
+    },
+    {
+      "id": "TURBO-LOCAL",
+      "status": "PASS_PRESERVACAO_LOCAL_DELIMITADO",
+      "title": "Turbo publicado: perfil e índice de avisos",
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/pull/190",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/docs/benchmark/turbo-warnings.md"
+      ],
+      "auditFiles": [
+        "docs/evidence/model-utility-080/reused/surface/surface-audit.md"
+      ],
+      "scope": "Replay anterior de 32 tarefas e 522 linhas de aviso; corpus publicado recomposto. Modelo de host da rodada menor era local determinístico.",
+      "limits": "Perfil direto e core/CLI com índice não têm payload idêntico. Campanha de extensão posterior falhou por hash de fonte; não inventar uma nova medição."
+    },
+    {
+      "id": "CURL-LOCAL",
+      "status": "PARCIAL_LOCAL_REAPROVEITADO",
+      "title": "Seis capturas HTTPS/JSON",
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/pull/191",
+        "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48184016821/artifacts/16227319758",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/docs/benchmark/EXTENSION-RESULTS.md"
+      ],
+      "auditFiles": [
+        "docs/evidence/model-utility-080/reused/surface/surface-audit.md"
+      ],
+      "scope": "Medição lexical/local de endpoints; novo artefato recalculado 68468→18047 tokens locais, 230504→51338 bytes.",
+      "limits": "Artefato contém hashes/counters, não os corpos brutos. Não é custo de tarefa de modelo; números originais do #191 pertencem a outro run."
+    },
+    {
+      "id": "SUPLEMENTO-INSTALADO",
+      "status": "PROVA_MECANICA_DE_APRESENTACAO",
+      "title": "Bun pipes e ESLint foreground distintos; equivalência rg pós-admissão",
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/fixtures/bun-session/captures.json",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/src/profiles/bun-session.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/src/profiles/eslint.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/src/cli/global-run.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/src/cli/shell-relay.ts"
+      ],
+      "auditFiles": [
+        "docs/evidence/model-utility-080/supplemental-cases.json",
+        "docs/evidence/model-utility-080/supplemental-reconciliation.json",
+        "scripts/model-utility-080/replay-supplemental.mjs"
+      ],
+      "scope": "Dois payloads reproduzidos no instalado, cinco controles; igualdade rg com profile-rg após admissão. Oráculos lidos apenas dos originais.",
+      "limits": "A preparação não antecipa resultado de modelo. Nenhuma nova ativação nativa ou economia de sessão completa é declarada."
+    }
+  ],
+  "entryPoints": [
+    {
+      "id": "E-CORE",
+      "category": "api",
+      "mode": "conservador",
+      "surface": "hugr-lean/core: filter; getProfiles().reduce quando explicitamente indicado",
+      "admission": "Observação shell, terminação/completude/apresentação explícitas; menor saída em bytes, gramática registrada. Não executa comandos.",
+      "nativeDelivery": "NÃO APLICÁVEL: o chamador entrega o resultado ao modelo.",
+      "proofs": [
+        "PUBLICADO",
+        "CORPUS-PASS"
+      ]
+    },
+    {
+      "id": "E-AUTO",
+      "category": "api",
+      "mode": "automatic",
+      "surface": "hugr-lean/core: filterAutomatic",
+      "admission": "source native ou mcp com metadados válidos; perfil legado bash tem prioridade; recusa de perfil não abre fallback genérico indiscriminado.",
+      "nativeDelivery": "NÃO APLICÁVEL: função pura.",
+      "proofs": [
+        "PUBLICADO",
+        "AUTO-HOST",
+        "CASOS-INSTALADOS"
+      ]
+    },
+    {
+      "id": "E-STRUCT",
+      "category": "api",
+      "mode": "formato explícito",
+      "surface": "hugr-lean/core: filterStructured",
+      "admission": "Dez IDs publicados, schema/exatidão/escopo/completude explícitos.",
+      "nativeDelivery": "NÃO APLICÁVEL: função pura.",
+      "proofs": [
+        "PUBLICADO",
+        "ESTRUTURADO",
+        "CASOS-INSTALADOS"
+      ]
+    },
+    {
+      "id": "E-SUMMARY",
+      "category": "api",
+      "mode": "summarize / recoveryLine",
+      "surface": "hugr-lean/core: summarize, defaultSummarizeOptions, recoveryLine",
+      "admission": "Contrato separado de resumo; o chamador deve armazenar o original antes de expor uma vista destrutiva e seu receipt.",
+      "nativeDelivery": "NÃO APLICÁVEL: API pura, persistência/entrega são responsabilidade do chamador.",
+      "proofs": [
+        "PUBLICADO",
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ]
+    },
+    {
+      "id": "E-CLI-COMMAND",
+      "category": "cli",
+      "mode": "filter --command; --terminal-rendered separado",
+      "surface": "hugr-lean filter <captured stdin>",
+      "admission": "Com --command normal chama filterAutomatic como bash nativo; --terminal-rendered chama filter. --complete e --exit-code são fatos fornecidos pelo chamador.",
+      "nativeDelivery": "Não executa o produtor; stdout é a apresentação ou o original. Não presume host.",
+      "proofs": [
+        "PUBLICADO",
+        "CORPUS-PASS"
+      ]
+    },
+    {
+      "id": "E-CLI-FORMAT",
+      "category": "cli",
+      "mode": "filter --format",
+      "surface": "hugr-lean filter --format <ID> [--scope-ref]",
+      "admission": "Formato explícito; incompatível com --command e --terminal-rendered.",
+      "nativeDelivery": "Captura prévia do chamador; igualdade verificada nos dez casos estruturados.",
+      "proofs": [
+        "PUBLICADO",
+        "ESTRUTURADO",
+        "CASOS-INSTALADOS"
+      ]
+    },
+    {
+      "id": "E-OC-LOSSLESS",
+      "category": "adapter",
+      "mode": "lossless; raw=false padrão",
+      "surface": "root/hugr-lean/server → tool.execute.after",
+      "admission": "Bash legado→automático; glob/grep/read nativos com metadados completos; structuredTools tem prioridade. Configuração inválida/incompletude/falha de save mantém original.",
+      "nativeDelivery": "Provas históricas de OpenCode delimitadas; igualdade de hook direto no instalado não é uma nova execução de OpenCode.",
+      "proofs": [
+        "AUTO-HOST",
+        "ESTRUTURADO",
+        "CASOS-INSTALADOS"
+      ]
+    },
+    {
+      "id": "E-OC-SUMMARY",
+      "category": "adapter",
+      "mode": "summarize padrão; RawStore padrão",
+      "surface": "root/hugr-lean/server → after-hook + lean_recall",
+      "admission": "Pipeline conservador primeiro; summarize depois somente em bash/read/webfetch; structuredTools nunca sumarizado. raw=false impede resumo destrutivo.",
+      "nativeDelivery": "Histórico #163 inconclusivo/versão antiga. Novos casos exercitam o contrato via replay, sem provar sessão nativa atual.",
+      "proofs": [
+        "SUMMARY-163",
+        "CASOS-INSTALADOS"
+      ]
+    },
+    {
+      "id": "E-MCP",
+      "category": "adapter",
+      "mode": "pipeline automático em lossless e summarize",
+      "surface": "content[] textual MCP do hook OpenCode",
+      "admission": "1–64 blocos válidos, teto agregado, sem erro/truncamento; preserva structuredContent/anexos/anotações; cada bloco textual independente. Não há sumarização MCP genérica por cap.",
+      "nativeDelivery": "AUTO-HOST histórico, equivalência direta por caso; não qualifica todo servidor MCP.",
+      "proofs": [
+        "AUTO-HOST",
+        "CASOS-INSTALADOS"
+      ]
+    },
+    {
+      "id": "E-SHELL",
+      "category": "native",
+      "mode": "captura literal Bash/sh; Bash Linux qualificado para K8s/GH",
+      "surface": "on/off/status; SHELL configurado; launch; hugr-lean-shell; lookup bash/sh",
+      "admission": "Contrato de argv/ambiente/sinais/descritores, stdout/stderr separados, EOF e saída bem-sucedida. Não equivale ao shim direto de todo produtor.",
+      "nativeDelivery": "Provas por rota; K8s/GH publicado têm recibos próprios. Outros hosts/configurações exigem vínculo específico.",
+      "proofs": [
+        "PUBLICADO",
+        "NATIVO-CONTRATO",
+        "K8S-R2",
+        "GH-CAPTURA"
+      ]
+    },
+    {
+      "id": "E-FOREGROUND",
+      "category": "native",
+      "mode": "terminal foreground Bash/Zsh",
+      "surface": "on; shims globais; broker de terminal",
+      "admission": "Processo/session/terminal/descritores e contexto literal; Ruby quando exigido; restrições do produtor e configuração. Zsh não é um perfil nem um 18º globalProgram.",
+      "nativeDelivery": "Prova por combinação de programa, shell, produtor, configuração e pacote; não se transfere de replay puro.",
+      "proofs": [
+        "NATIVO-CONTRATO",
+        "DOCKER-PARCIAL",
+        "GH-PARCIAL"
+      ]
+    },
+    {
+      "id": "E-BUN-PIPES",
+      "category": "native",
+      "mode": "Bun com pipes separados",
+      "surface": "shim Bun instalado",
+      "admission": "Sem TTY, stdout/stderr separados, comando admitido e captura completa limitada; TTY direto, streams mesclados, arquivos e falhas ficam nativos.",
+      "nativeDelivery": "Qualificação histórica específica de processo; três replays de terminal novos não são esta topologia.",
+      "proofs": [
+        "NATIVO-CONTRATO"
+      ]
+    },
+    {
+      "id": "E-TERMINAL",
+      "category": "native",
+      "mode": "terminal gerenciado",
+      "surface": "on --terminal; hugr-lean terminal",
+      "admission": "Sessão login gerenciada, Bun real foreground observado externamente; aliases, funções, redirecionamento e jobs fora da sessão não entram.",
+      "nativeDelivery": "Nova campanha só invoca renderers de payloads capturados; não repete sinais/PID/sessão.",
+      "proofs": [
+        "NATIVO-CONTRATO",
+        "CASOS-INSTALADOS"
+      ]
+    },
+    {
+      "id": "E-RAW",
+      "category": "support",
+      "mode": "armazenamento e recuperação",
+      "surface": "hugr-lean/raw; raw list/get/purge; recall; lean_recall",
+      "admission": "Texto original exato, ID/linhas, TTL/capacidade/locks; unavailable explícito; perda de host não é recuperável pelo store.",
+      "nativeDelivery": "Recuperação instalada por caso, contrato de transporte do host separado.",
+      "proofs": [
+        "PUBLICADO",
+        "CASOS-INSTALADOS",
+        "GH-CAPTURA"
+      ]
+    },
+    {
+      "id": "E-RECOVER",
+      "category": "support",
+      "mode": "decoder v2 e compatibilidade v1",
+      "surface": "recover kubectl-pods-json-v2; recover kubectl-pods-json",
+      "admission": "V2 reconstrói o original autocontido; v1 é decoder retido, sem compactor nativo ativo.",
+      "nativeDelivery": "V2 conferido LF/CRLF em oito originais; v1 não recebe crédito de economia.",
+      "proofs": [
+        "K8S-R2"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "perfil-cargo-test",
+      "family": "cargo-test",
+      "mode": "perfil conservador",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/cargo-test"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "Suites, executáveis, skips/motivos, métricas e resumos permanecem no recorte admitido.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS",
+        "SUMMARY-163"
+      ],
+      "caseIds": [
+        "profile-cargo-test"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Um cenário positivo não cobre toda a gramática, todas as plataformas ou configurações. Custo/ativação do host é eixo separado.",
+        "A presença da ferramenta no #163 não identifica este perfil/representação nem fecha sua economia."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-cargo-build",
+      "family": "cargo-build",
+      "mode": "perfil conservador",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/cargo-build"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "Somente progresso inicial admitido é removido; diagnósticos posteriores exatos.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "profile-cargo-build"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Um cenário positivo não cobre toda a gramática, todas as plataformas ou configurações. Custo/ativação do host é eixo separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-cargo-check",
+      "family": "cargo-check",
+      "mode": "perfil conservador",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/cargo-check"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "Mesmo limite de progresso inicial, com comando check e gramática próprios.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "profile-cargo-check"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Um cenário positivo não cobre toda a gramática, todas as plataformas ou configurações. Custo/ativação do host é eixo separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-pytest",
+      "family": "pytest",
+      "mode": "perfil conservador",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/pytest"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "Progresso passing reconhecido; skips, avisos e resumo preservados.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS",
+        "SUMMARY-163"
+      ],
+      "caseIds": [
+        "profile-pytest"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Um cenário positivo não cobre toda a gramática, todas as plataformas ou configurações. Custo/ativação do host é eixo separado.",
+        "A presença da ferramenta no #163 não identifica este perfil/representação nem fecha sua economia."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-go-test-verbose",
+      "family": "go-test-verbose",
+      "mode": "perfil conservador",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/go-test-verbose"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "Texto Go: árvores de subtestes/paralelismo e evidência não silenciosa preservadas.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS",
+        "SUMMARY-163"
+      ],
+      "caseIds": [
+        "profile-go-test-verbose"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Um cenário positivo não cobre toda a gramática, todas as plataformas ou configurações. Custo/ativação do host é eixo separado.",
+        "A presença da ferramenta no #163 não identifica este perfil/representação nem fecha sua economia."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-jest",
+      "family": "jest",
+      "mode": "perfil conservador",
+      "category": "control",
+      "inventoryKeys": [
+        "profile/jest"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "Plaintext admitido é identidade; redução foi retirada.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Controle de identidade; não lançar A/B redundante para reivindicar economia. Normalização de apresentação quando explicitamente admitida é separada."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-vitest",
+      "family": "vitest",
+      "mode": "perfil conservador",
+      "category": "control",
+      "inventoryKeys": [
+        "profile/vitest"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "Plaintext admitido é identidade; renderer nativo foreground é outro modo.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Controle de identidade; não lançar A/B redundante para reivindicar economia. Normalização de apresentação quando explicitamente admitida é separada."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-git-status",
+      "family": "git-status",
+      "mode": "perfil conservador",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/git-status"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "Status humano longo em inglês, avisos enumerados; associações/conflitos preservados.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS",
+        "SUMMARY-163"
+      ],
+      "caseIds": [
+        "profile-git-status"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Um cenário positivo não cobre toda a gramática, todas as plataformas ou configurações. Custo/ativação do host é eixo separado.",
+        "A presença da ferramenta no #163 não identifica este perfil/representação nem fecha sua economia."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-rg",
+      "family": "rg",
+      "mode": "perfil conservador",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/rg"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "Matches numerados não ambíguos; agrupa somente caminho consecutivo, mantendo linhas/texto.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "profile-rg"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Um cenário positivo não cobre toda a gramática, todas as plataformas ou configurações. Custo/ativação do host é eixo separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-tsc",
+      "family": "tsc",
+      "mode": "perfil conservador",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/tsc"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "Build de referências verbose em texto; prefixos repetidos de timestamp, corpos/ações/diagnósticos preservados.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "profile-tsc"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Um cenário positivo não cobre toda a gramática, todas as plataformas ou configurações. Custo/ativação do host é eixo separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-node-test",
+      "family": "node-test",
+      "mode": "perfil conservador",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/node-test"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "Node/tsx TAP: folhas passing silenciosas; planos, skips/todo, comentários e métricas relevantes mantidos.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "profile-node-test"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Um cenário positivo não cobre toda a gramática, todas as plataformas ou configurações. Custo/ativação do host é eixo separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-go-test-json",
+      "family": "go-test-json",
+      "mode": "perfil conservador",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/go-test-json"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "Ciclo completo de eventos Go, todo Output e métricas não nulas; não equivale ao modo texto.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "profile-go-test-json"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Um cenário positivo não cobre toda a gramática, todas as plataformas ou configurações. Custo/ativação do host é eixo separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-pnpm-install",
+      "family": "pnpm-install",
+      "mode": "perfil conservador",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/pnpm-install"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "Install com ignore-scripts e ignore-pnpmfile: progresso validado; alertas/dependências/tempos mantidos.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "profile-pnpm-install"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Um cenário positivo não cobre toda a gramática, todas as plataformas ou configurações. Custo/ativação do host é eixo separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-cargo-clippy",
+      "family": "cargo-clippy",
+      "mode": "perfil conservador",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/cargo-clippy"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "Remove só progresso inicial; sufixo completo de aviso/contexto/help/resumo intacto.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "profile-cargo-clippy"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Um cenário positivo não cobre toda a gramática, todas as plataformas ou configurações. Custo/ativação do host é eixo separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-eslint",
+      "family": "eslint",
+      "mode": "perfil conservador",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/eslint"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "Stylish exit-zero: duas quebras LF externas; interior idêntico. Foreground tem outro tratamento.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "profile-eslint"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Um cenário positivo não cobre toda a gramática, todas as plataformas ou configurações. Custo/ativação do host é eixo separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-biome",
+      "family": "biome",
+      "mode": "perfil conservador",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/biome"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "Check/lint bem-sucedido: barras decorativas; mensagens/contexto/fixes mantidos.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "profile-biome"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Um cenário positivo não cobre toda a gramática, todas as plataformas ou configurações. Custo/ativação do host é eixo separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-ruff",
+      "family": "ruff",
+      "mode": "perfil conservador",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/ruff"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "JSON admitido com --exit-zero: espaços léxicos; sem reserializar números/dados.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "profile-ruff"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Um cenário positivo não cobre toda a gramática, todas as plataformas ou configurações. Custo/ativação do host é eixo separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-go-mod",
+      "family": "go-mod",
+      "mode": "perfil conservador",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/go-mod"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "Go get: download pareado com adição/upgrade único da mesma versão; sem descartar resolução útil.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "profile-go-mod"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Um cenário positivo não cobre toda a gramática, todas as plataformas ou configurações. Custo/ativação do host é eixo separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-pyright",
+      "family": "pyright",
+      "mode": "perfil conservador",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/pyright"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "Schema JSON versionado; todos os tokens e EOF preservados.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "profile-pyright"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Um cenário positivo não cobre toda a gramática, todas as plataformas ou configurações. Custo/ativação do host é eixo separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-pylint",
+      "family": "pylint",
+      "mode": "perfil conservador",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/pylint"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "JSON e JSON2 são schemas distintos; lexemas e whitespace final preservados.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "profile-pylint"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Um cenário positivo não cobre toda a gramática, todas as plataformas ou configurações. Custo/ativação do host é eixo separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-docker-ps",
+      "family": "docker-ps",
+      "mode": "perfil conservador",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/docker-ps",
+        "activation/docker"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL",
+        "E-FOREGROUND"
+      ],
+      "subroutes": [],
+      "contract": "ps/-a/--all literais: alinhamento vira tab, sete cabeçalhos/células/ordem/PORTS vazio mantidos.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS",
+        "DOCKER-PARCIAL"
+      ],
+      "caseIds": [
+        "profile-docker-ps",
+        "profile-docker-ps-running"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "PARCIAL_REAPROVEITADO",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Um cenário positivo não cobre toda a gramática, todas as plataformas ou configurações. Custo/ativação do host é eixo separado.",
+        "Aliases conferidos em replay; nova tarefa não é execução nativa de todos os três comandos. Startup/relay atual não é idêntico ao histórico #189."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "perfil-turbo",
+      "family": "turbo",
+      "mode": "core/CLI/captura com índice",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/turbo",
+        "activation/turbo"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS",
+        "E-SHELL"
+      ],
+      "subroutes": [],
+      "contract": "Core/CLI/captura usa renderer publicado com índice de avisos quando admitido; não é o reducer direto.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS",
+        "TURBO-LOCAL"
+      ],
+      "caseIds": [
+        "profile-turbo"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Falha, saída incompleta, gramática/flags desconhecidas: original conforme contrato e corpus."
+      ],
+      "limitations": [
+        "Um cenário positivo não cobre toda a gramática, todas as plataformas ou configurações. Custo/ativação do host é eixo separado.",
+        "Comparar separadamente profile-turbo-direct; não transferir o índice de avisos ao perfil direto. Interativo permanece nativo."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "turbo-direto",
+      "family": "turbo",
+      "mode": "reducer direto do registro",
+      "category": "api",
+      "inventoryKeys": [
+        "profile/turbo"
+      ],
+      "entryPoints": [
+        "E-CORE"
+      ],
+      "subroutes": [],
+      "contract": "Dobra prefixos de tarefa e inventário de artefatos validado; não acrescenta o índice do core.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "TURBO-LOCAL",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "profile-turbo-direct"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [],
+      "limitations": [
+        "O resultado só se transfere ao payload direto testado; não substituir a linha do core/captura."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "auto-cli",
+      "family": "auto-cli",
+      "mode": "automático native/mcp conforme subrota",
+      "category": "api",
+      "inventoryKeys": [
+        "automatic/auto-cli"
+      ],
+      "entryPoints": [
+        "E-AUTO",
+        "E-CLI-COMMAND",
+        "E-OC-LOSSLESS"
+      ],
+      "subroutes": [
+        {
+          "caseId": "auto-cli-ps",
+          "sourceMode": "native",
+          "tool": "bash"
+        },
+        {
+          "caseId": "auto-cli-ls",
+          "sourceMode": "native",
+          "tool": "bash"
+        },
+        {
+          "caseId": "auto-cli-ffmpeg",
+          "sourceMode": "native",
+          "tool": "bash"
+        }
+      ],
+      "contract": "ps, ls e ffmpeg em bash; gramáticas e limites próprios.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "AUTO-HOST",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "auto-cli-ps",
+        "auto-cli-ls",
+        "auto-cli-ffmpeg"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Metadados incompletos, truncamento, erro, limites, anexo/estrutura não admitidos recusam; 14 controles novos de truncamento retidos."
+      ],
+      "limitations": [
+        "ps Darwin capturado; suporte procps Linux não foi provado por esta observação.",
+        "ls pode diminuir bytes e aumentar tokens locais: seis casos históricos preservados.",
+        "ffmpeg conserva o bloco final e descarta progresso intermediário por contrato; não prova tarefas dependentes do histórico."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "auto-files",
+      "family": "auto-files",
+      "mode": "automático native/mcp conforme subrota",
+      "category": "api",
+      "inventoryKeys": [
+        "automatic/auto-files"
+      ],
+      "entryPoints": [
+        "E-AUTO",
+        "E-OC-LOSSLESS"
+      ],
+      "subroutes": [
+        {
+          "caseId": "auto-files-glob",
+          "sourceMode": "native",
+          "tool": "glob"
+        },
+        {
+          "caseId": "auto-files-directory",
+          "sourceMode": "native",
+          "tool": "read"
+        },
+        {
+          "caseId": "auto-files-grep",
+          "sourceMode": "native",
+          "tool": "grep"
+        }
+      ],
+      "contract": "Glob/grep/diretórios com metadados do host; read de conteúdo é outro modo.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "AUTO-HOST",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "auto-files-glob",
+        "auto-files-directory",
+        "auto-files-grep"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Metadados incompletos, truncamento, erro, limites, anexo/estrutura não admitidos recusam; 14 controles novos de truncamento retidos."
+      ],
+      "limitations": [
+        "Glob/diretório são contratos controlados; grep usa captura OpenCode retida.",
+        "O caso de diretório antigo do #236 não ativava o redutor; novo caso fornece filePath/display corretos."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "auto-snapshot",
+      "family": "auto-snapshot",
+      "mode": "automático native/mcp conforme subrota",
+      "category": "api",
+      "inventoryKeys": [
+        "automatic/auto-snapshot"
+      ],
+      "entryPoints": [
+        "E-AUTO",
+        "E-MCP"
+      ],
+      "subroutes": [
+        {
+          "caseId": "auto-snapshot-playwright-before",
+          "sourceMode": "mcp",
+          "tool": "browser_snapshot"
+        },
+        {
+          "caseId": "auto-snapshot-playwright-modal",
+          "sourceMode": "mcp",
+          "tool": "browser_snapshot"
+        },
+        {
+          "caseId": "auto-snapshot-devtools-before",
+          "sourceMode": "mcp",
+          "tool": "take_snapshot"
+        },
+        {
+          "caseId": "auto-snapshot-devtools-modal",
+          "sourceMode": "mcp",
+          "tool": "take_snapshot"
+        }
+      ],
+      "contract": "Snapshots MCP ref-leading; Playwright e DevTools separados.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "AUTO-HOST",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "auto-snapshot-playwright-before",
+        "auto-snapshot-playwright-modal",
+        "auto-snapshot-devtools-before",
+        "auto-snapshot-devtools-modal"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Metadados incompletos, truncamento, erro, limites, anexo/estrutura não admitidos recusam; 14 controles novos de truncamento retidos."
+      ],
+      "limitations": [
+        "Refs/hierarquia/modal das capturas específicas; sem qualificação de todos os sites, versões ou ações.",
+        "DevTools da captura é source-build 1.10.1; não atribuir a versão posterior de registry."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "auto-cdp",
+      "family": "auto-cdp",
+      "mode": "automático native/mcp conforme subrota",
+      "category": "api",
+      "inventoryKeys": [
+        "automatic/auto-cdp"
+      ],
+      "entryPoints": [
+        "E-AUTO",
+        "E-MCP"
+      ],
+      "subroutes": [
+        {
+          "caseId": "auto-cdp-modal",
+          "sourceMode": "mcp",
+          "tool": "browser_run_code_unsafe"
+        }
+      ],
+      "contract": "JSON AX nodes: valores ausentes/presentes, envelope e relações preservados.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "AUTO-HOST",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "auto-cdp-modal"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Metadados incompletos, truncamento, erro, limites, anexo/estrutura não admitidos recusam; 14 controles novos de truncamento retidos."
+      ],
+      "limitations": [
+        "Caso novo é MCP. Admissão bash existe na fonte, mas não há tarefa nova de produtor bash aqui.",
+        "Não cobre eventos contínuos, streams ou navegação autônoma."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "auto-json",
+      "family": "auto-json",
+      "mode": "automático native/mcp conforme subrota",
+      "category": "api",
+      "inventoryKeys": [
+        "automatic/auto-json"
+      ],
+      "entryPoints": [
+        "E-AUTO",
+        "E-MCP",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [
+        {
+          "caseId": "auto-json-playwright-dom",
+          "sourceMode": "mcp",
+          "tool": "browser_evaluate"
+        },
+        {
+          "caseId": "auto-json-mcp-json",
+          "sourceMode": "mcp",
+          "tool": "audit_records"
+        },
+        {
+          "caseId": "auto-json-mcp-ndjson",
+          "sourceMode": "mcp",
+          "tool": "audit_records"
+        }
+      ],
+      "contract": "JSON/NDJSON léxico, wrappers de browser admitidos e texto MCP.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "AUTO-HOST",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "auto-json-playwright-dom",
+        "auto-json-mcp-json",
+        "auto-json-mcp-ndjson"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Metadados incompletos, truncamento, erro, limites, anexo/estrutura não admitidos recusam; 14 controles novos de truncamento retidos."
+      ],
+      "limitations": [
+        "Novos casos são MCP/browser, incluindo dois contratos sintéticos.",
+        "Produtores bash permitidos requerem admissão própria; a CLI só alcança o recorte bash, não inventa envelopes MCP.",
+        "Não transferir estes resultados aos codecs curl ou Kubernetes, que têm outras representações."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "estruturado-json",
+      "family": "json",
+      "mode": "schema explícito",
+      "category": "api",
+      "inventoryKeys": [
+        "structured/json"
+      ],
+      "entryPoints": [
+        "E-STRUCT",
+        "E-CLI-FORMAT",
+        "E-OC-LOSSLESS"
+      ],
+      "subroutes": [],
+      "contract": "Whitespace léxico, inclusive números grandes/-0/exponentes sem reserialização.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "ESTRUTURADO",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "structured-json"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Controles novos de erro e truncamento recusam por ID; 20 no total dos dez schemas."
+      ],
+      "limitations": [
+        "Caso sintético pequeno com proveniência de teste; não é observação de GUI real.",
+        "API, CLI e binding lossless têm payload idêntico neste caso; consumo por host permanece separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "estruturado-table",
+      "family": "table",
+      "mode": "schema explícito",
+      "category": "api",
+      "inventoryKeys": [
+        "structured/table"
+      ],
+      "entryPoints": [
+        "E-STRUCT",
+        "E-CLI-FORMAT",
+        "E-OC-LOSSLESS"
+      ],
+      "subroutes": [],
+      "contract": "TSV de lexemas JSON; todas as linhas e células.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "ESTRUTURADO",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "structured-table"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Controles novos de erro e truncamento recusam por ID; 20 no total dos dez schemas."
+      ],
+      "limitations": [
+        "Caso sintético pequeno com proveniência de teste; não é observação de GUI real.",
+        "API, CLI e binding lossless têm payload idêntico neste caso; consumo por host permanece separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "estruturado-progress",
+      "family": "progress",
+      "mode": "schema explícito",
+      "category": "api",
+      "inventoryKeys": [
+        "structured/progress"
+      ],
+      "entryPoints": [
+        "E-STRUCT",
+        "E-CLI-FORMAT",
+        "E-OC-LOSSLESS"
+      ],
+      "subroutes": [],
+      "contract": "Último progresso concluído + todos os resultados/avisos/diagnósticos.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "ESTRUTURADO",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "structured-progress"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Controles novos de erro e truncamento recusam por ID; 20 no total dos dez schemas."
+      ],
+      "limitations": [
+        "Caso sintético pequeno com proveniência de teste; não é observação de GUI real.",
+        "API, CLI e binding lossless têm payload idêntico neste caso; consumo por host permanece separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "estruturado-processes",
+      "family": "processes",
+      "mode": "schema explícito",
+      "category": "api",
+      "inventoryKeys": [
+        "structured/processes"
+      ],
+      "entryPoints": [
+        "E-STRUCT",
+        "E-CLI-FORMAT",
+        "E-OC-LOSSLESS"
+      ],
+      "subroutes": [],
+      "contract": "Todas as linhas de processo; identidade/PPID/estado/comm.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "ESTRUTURADO",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "structured-processes"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Controles novos de erro e truncamento recusam por ID; 20 no total dos dez schemas."
+      ],
+      "limitations": [
+        "Caso sintético pequeno com proveniência de teste; não é observação de GUI real.",
+        "API, CLI e binding lossless têm payload idêntico neste caso; consumo por host permanece separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "estruturado-files",
+      "family": "files",
+      "mode": "schema explícito",
+      "category": "api",
+      "inventoryKeys": [
+        "structured/files"
+      ],
+      "entryPoints": [
+        "E-STRUCT",
+        "E-CLI-FORMAT",
+        "E-OC-LOSSLESS"
+      ],
+      "subroutes": [],
+      "contract": "Caminhos, metadados e destinos de symlink.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "ESTRUTURADO",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "structured-files"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Controles novos de erro e truncamento recusam por ID; 20 no total dos dez schemas."
+      ],
+      "limitations": [
+        "Caso sintético pequeno com proveniência de teste; não é observação de GUI real.",
+        "API, CLI e binding lossless têm payload idêntico neste caso; consumo por host permanece separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "estruturado-windows",
+      "family": "windows",
+      "mode": "schema explícito",
+      "category": "api",
+      "inventoryKeys": [
+        "structured/windows"
+      ],
+      "entryPoints": [
+        "E-STRUCT",
+        "E-CLI-FORMAT",
+        "E-OC-LOSSLESS"
+      ],
+      "subroutes": [],
+      "contract": "IDs, títulos, foco, estado e geometria.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "ESTRUTURADO",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "structured-windows"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Controles novos de erro e truncamento recusam por ID; 20 no total dos dez schemas."
+      ],
+      "limitations": [
+        "Caso sintético pequeno com proveniência de teste; não é observação de GUI real.",
+        "API, CLI e binding lossless têm payload idêntico neste caso; consumo por host permanece separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "estruturado-events",
+      "family": "events",
+      "mode": "schema explícito",
+      "category": "api",
+      "inventoryKeys": [
+        "structured/events"
+      ],
+      "entryPoints": [
+        "E-STRUCT",
+        "E-CLI-FORMAT",
+        "E-OC-LOSSLESS"
+      ],
+      "subroutes": [],
+      "contract": "Array concluído; ordem/multiplicidade, inclusive repetições.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "ESTRUTURADO",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "structured-events"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Controles novos de erro e truncamento recusam por ID; 20 no total dos dez schemas."
+      ],
+      "limitations": [
+        "Caso sintético pequeno com proveniência de teste; não é observação de GUI real.",
+        "API, CLI e binding lossless têm payload idêntico neste caso; consumo por host permanece separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "estruturado-accessibility",
+      "family": "accessibility",
+      "mode": "schema explícito",
+      "category": "api",
+      "inventoryKeys": [
+        "structured/accessibility"
+      ],
+      "entryPoints": [
+        "E-STRUCT",
+        "E-CLI-FORMAT",
+        "E-OC-LOSSLESS"
+      ],
+      "subroutes": [],
+      "contract": "Todos os nós e relações admitidos.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "ESTRUTURADO",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "structured-accessibility"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Controles novos de erro e truncamento recusam por ID; 20 no total dos dez schemas."
+      ],
+      "limitations": [
+        "Caso sintético pequeno com proveniência de teste; não é observação de GUI real.",
+        "API, CLI e binding lossless têm payload idêntico neste caso; consumo por host permanece separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "estruturado-accessibility-properties",
+      "family": "accessibility-properties",
+      "mode": "schema explícito",
+      "category": "api",
+      "inventoryKeys": [
+        "structured/accessibility-properties"
+      ],
+      "entryPoints": [
+        "E-STRUCT",
+        "E-CLI-FORMAT",
+        "E-OC-LOSSLESS"
+      ],
+      "subroutes": [],
+      "contract": "Somente propriedades opcionais vazias especificadas são omitidas.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "ESTRUTURADO",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "structured-accessibility-properties"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Controles novos de erro e truncamento recusam por ID; 20 no total dos dez schemas."
+      ],
+      "limitations": [
+        "Caso sintético pequeno com proveniência de teste; não é observação de GUI real.",
+        "API, CLI e binding lossless têm payload idêntico neste caso; consumo por host permanece separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "estruturado-accessibility-scope",
+      "family": "accessibility-scope",
+      "mode": "schema explícito",
+      "category": "api",
+      "inventoryKeys": [
+        "structured/accessibility-scope"
+      ],
+      "entryPoints": [
+        "E-STRUCT",
+        "E-CLI-FORMAT",
+        "E-OC-LOSSLESS"
+      ],
+      "subroutes": [],
+      "contract": "Seleção explícita, mantendo foco, modal, descendentes protegidos e ancestrais.",
+      "reusedProofIds": [
+        "CORPUS-PASS",
+        "ESTRUTURADO",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "structured-accessibility-scope"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Controles novos de erro e truncamento recusam por ID; 20 no total dos dez schemas."
+      ],
+      "limitations": [
+        "Caso sintético pequeno com proveniência de teste; não é observação de GUI real.",
+        "API, CLI e binding lossless têm payload idêntico neste caso; consumo por host permanece separado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "summarize-bash",
+      "family": "summarize",
+      "mode": "bash + original/recall",
+      "category": "api",
+      "inventoryKeys": [
+        "surface/summarize()",
+        "surface/Root / hugr-lean/server"
+      ],
+      "entryPoints": [
+        "E-SUMMARY",
+        "E-OC-SUMMARY",
+        "E-RAW"
+      ],
+      "subroutes": [],
+      "contract": "Resumo destrutivo exige armazenamento prévio do original e receipt; tarefa congelada pede fato fora da vista inicial.",
+      "reusedProofIds": [
+        "SUMMARY-163",
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "summarize-shell-recall"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "PARCIAL_HISTORICO_INCONCLUSIVO",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Save/recall indisponível mantém original ou retorna unavailable; limites/cap não são economia de tarefa por si."
+      ],
+      "limitations": [
+        "Recuperação é de bytes capturados pelo host, não de bytes já perdidos antes.",
+        "O novo harness chama recall instalado e conta a próxima entrada/saída e tentativas; não executa OpenCode/lean_recall nativo.",
+        "MCP não pertence a esta linha; structuredTools também não é sumarizado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "summarize-read",
+      "family": "summarize",
+      "mode": "read + original/recall",
+      "category": "api",
+      "inventoryKeys": [
+        "surface/summarize()",
+        "surface/Root / hugr-lean/server"
+      ],
+      "entryPoints": [
+        "E-SUMMARY",
+        "E-OC-SUMMARY",
+        "E-RAW"
+      ],
+      "subroutes": [],
+      "contract": "Resumo destrutivo exige armazenamento prévio do original e receipt; tarefa congelada pede fato fora da vista inicial.",
+      "reusedProofIds": [
+        "SUMMARY-163",
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "summarize-read-recall"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "PARCIAL_HISTORICO_INCONCLUSIVO",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Save/recall indisponível mantém original ou retorna unavailable; limites/cap não são economia de tarefa por si."
+      ],
+      "limitations": [
+        "Recuperação é de bytes capturados pelo host, não de bytes já perdidos antes.",
+        "O novo harness chama recall instalado e conta a próxima entrada/saída e tentativas; não executa OpenCode/lean_recall nativo.",
+        "MCP não pertence a esta linha; structuredTools também não é sumarizado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "summarize-webfetch",
+      "family": "summarize",
+      "mode": "webfetch + original/recall",
+      "category": "api",
+      "inventoryKeys": [
+        "surface/summarize()",
+        "surface/Root / hugr-lean/server"
+      ],
+      "entryPoints": [
+        "E-SUMMARY",
+        "E-OC-SUMMARY",
+        "E-RAW"
+      ],
+      "subroutes": [],
+      "contract": "Resumo destrutivo exige armazenamento prévio do original e receipt; tarefa congelada pede fato fora da vista inicial.",
+      "reusedProofIds": [
+        "SUMMARY-163",
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "summarize-webfetch-recall"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "PARCIAL_HISTORICO_INCONCLUSIVO",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Save/recall indisponível mantém original ou retorna unavailable; limites/cap não são economia de tarefa por si."
+      ],
+      "limitations": [
+        "Recuperação é de bytes capturados pelo host, não de bytes já perdidos antes.",
+        "O novo harness chama recall instalado e conta a próxima entrada/saída e tentativas; não executa OpenCode/lean_recall nativo.",
+        "MCP não pertence a esta linha; structuredTools também não é sumarizado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "nativo-bun-terminal",
+      "family": "bun",
+      "mode": "terminal gerenciado: install/build/test",
+      "category": "native",
+      "inventoryKeys": [
+        "activation/bun"
+      ],
+      "entryPoints": [
+        "E-TERMINAL"
+      ],
+      "subroutes": [],
+      "contract": "Renderer instalado aplicado a capturas de terminal Bun retidas; três produtores/comandos distintos.",
+      "reusedProofIds": [
+        "NATIVO-CONTRATO",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "native-bun-install",
+        "native-bun-build",
+        "native-bun-test"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [],
+      "limitations": [
+        "Sem novo Bun, sessão terminal, controle de job, signals, PID, descritores ou ativação.",
+        "Core nas mesmas observações retorna passthrough; não confundir com perfis identity-only do corpus."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "nativo-bun-pipes",
+      "family": "bun",
+      "mode": "pipes stdout/stderr separados",
+      "category": "native",
+      "inventoryKeys": [
+        "activation/bun"
+      ],
+      "entryPoints": [
+        "E-BUN-PIPES"
+      ],
+      "subroutes": [],
+      "contract": "Install/build/test completos nas duas streams; stderr de test e topologia próprios.",
+      "reusedProofIds": [
+        "NATIVO-CONTRATO",
+        "SUPLEMENTO-INSTALADO"
+      ],
+      "caseIds": [
+        "native-bun-pipes-test"
+      ],
+      "relatedCaseIdsNotTransferred": [
+        "native-bun-install",
+        "native-bun-build",
+        "native-bun-test"
+      ],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS_SUPLEMENTO",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS_SUPLEMENTO",
+      "controls": [
+        "TTY direto, merged streams, arquivos, falhas, logs extras e captura parada mantêm nativo."
+      ],
+      "limitations": [
+        "O suplemento usa somente bun test 1.4.5 com stdout/stderr separados; não inclui install/build nem outros produtores/versões.",
+        "Os rótulos STDOUT/STDERR são enquadramento fixo do harness semântico. Os bytes das streams são exatos, mas não há nova execução do processo, admissão de pipes ou payload nativo de host."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "nativo-compiladores",
+      "family": "tsc/tsgo",
+      "mode": "foreground verbose",
+      "category": "native",
+      "inventoryKeys": [
+        "activation/tsc",
+        "activation/tsgo"
+      ],
+      "entryPoints": [
+        "E-FOREGROUND"
+      ],
+      "subroutes": [],
+      "contract": "Build de referências completo, timestamps ANSI repetidos; tsc/tsgo mapeados por igualdade do renderer nesta gramática.",
+      "reusedProofIds": [
+        "NATIVO-CONTRATO",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "native-tsgo-warm"
+      ],
+      "relatedCaseIdsNotTransferred": [
+        "profile-tsc"
+      ],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [],
+      "limitations": [
+        "Caso novo: captura tsgo warm específica; não mede cold/force/watch/outros compiladores.",
+        "Perfil tsc plain e apresentação de terminal diferem."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "nativo-npm-run",
+      "family": "npm",
+      "mode": "foreground run script",
+      "category": "native",
+      "inventoryKeys": [
+        "activation/npm"
+      ],
+      "entryPoints": [
+        "E-FOREGROUND"
+      ],
+      "subroutes": [],
+      "contract": "Banner npm preservado; build Bun literal como corpo de script.",
+      "reusedProofIds": [
+        "NATIVO-CONTRATO",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "native-npm-run"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [],
+      "limitations": [
+        "Envelope/configuração controlados em fixture; gerenciador não executado.",
+        "Não cobre todos os filhos elegíveis: tsc/tsgo/Bun/Vite/Vitest/ESLint, configuração, hook, workspace e resolução local são dimensões separadas."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "nativo-pnpm-run",
+      "family": "pnpm",
+      "mode": "foreground run script",
+      "category": "native",
+      "inventoryKeys": [
+        "activation/pnpm"
+      ],
+      "entryPoints": [
+        "E-FOREGROUND"
+      ],
+      "subroutes": [],
+      "contract": "Banner plain preservado; build Bun literal como corpo de script.",
+      "reusedProofIds": [
+        "NATIVO-CONTRATO",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "native-pnpm-run"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [],
+      "limitations": [
+        "Envelope/configuração controlados em fixture; gerenciador não executado.",
+        "Não cobre todos os filhos elegíveis: tsc/tsgo/Bun/Vite/Vitest/ESLint, configuração, hook, workspace e resolução local são dimensões separadas."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "nativo-yarn-classic-run",
+      "family": "yarn-classic",
+      "mode": "foreground run script",
+      "category": "native",
+      "inventoryKeys": [
+        "activation/yarn"
+      ],
+      "entryPoints": [
+        "E-FOREGROUND"
+      ],
+      "subroutes": [],
+      "contract": "Banner Classic e footer Done preservados; build Bun literal.",
+      "reusedProofIds": [
+        "NATIVO-CONTRATO",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "native-yarn-run"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [],
+      "limitations": [
+        "Envelope/configuração controlados em fixture; gerenciador não executado.",
+        "Não cobre todos os filhos elegíveis: tsc/tsgo/Bun/Vite/Vitest/ESLint, configuração, hook, workspace e resolução local são dimensões separadas."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "nativo-bun-run",
+      "family": "bun",
+      "mode": "foreground run script",
+      "category": "native",
+      "inventoryKeys": [
+        "activation/bun"
+      ],
+      "entryPoints": [
+        "E-FOREGROUND"
+      ],
+      "subroutes": [],
+      "contract": "Frame plain do cenário build é byte-idêntico ao de native-pnpm-run, conforme receita instalada.",
+      "reusedProofIds": [
+        "NATIVO-CONTRATO",
+        "CASOS-INSTALADOS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "AGUARDA_RESULTADO_DO_PAYLOAD_IDENTICO",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "AGUARDA_RESULTADO_DO_PAYLOAD_IDENTICO",
+      "controls": [],
+      "limitations": [
+        "Vínculo semântico candidato apenas para o payload idêntico; execução/admissão Bun própria não foi medida."
+      ],
+      "newResult": null,
+      "finalDisposition": null,
+      "transferredCaseIds": [
+        "native-pnpm-run"
+      ]
+    },
+    {
+      "id": "nativo-yarn-modern",
+      "family": "yarn",
+      "mode": "foreground Yarn 4 sem frame",
+      "category": "native",
+      "inventoryKeys": [
+        "activation/yarn"
+      ],
+      "entryPoints": [
+        "E-FOREGROUND"
+      ],
+      "subroutes": [],
+      "contract": "Cenário build sem frame é byte-idêntico a native-bun-build, conforme receita instalada.",
+      "reusedProofIds": [
+        "NATIVO-CONTRATO",
+        "CASOS-INSTALADOS",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "AGUARDA_RESULTADO_DO_PAYLOAD_IDENTICO",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "AGUARDA_RESULTADO_DO_PAYLOAD_IDENTICO",
+      "controls": [],
+      "limitations": [
+        "Equivalência do texto só deste cenário; configurações Corepack/linker/resolução e demais filhos não são cobertos por tarefa nova."
+      ],
+      "newResult": null,
+      "finalDisposition": null,
+      "transferredCaseIds": [
+        "native-bun-build"
+      ]
+    },
+    {
+      "id": "nativo-vite",
+      "family": "vite",
+      "mode": "foreground direto; script exige envelope próprio",
+      "category": "native",
+      "inventoryKeys": [
+        "activation/vite"
+      ],
+      "entryPoints": [
+        "E-FOREGROUND"
+      ],
+      "subroutes": [],
+      "contract": "Renderer publicado preserva caminhos/tamanhos ou testes/counts/timings e frames de progresso.",
+      "reusedProofIds": [
+        "NATIVO-CONTRATO",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "native-vite-build"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Watch/dev, avisos/falhas, plugins/reporters/configurações não admitidos permanecem nativos."
+      ],
+      "limitations": [
+        "Fixture controlada, produtor real não atestado neste caso.",
+        "Configuração/projeto/binário, React, linkers, scripts e decisão de admissão não são executados."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "nativo-vitest",
+      "family": "vitest",
+      "mode": "foreground direto; script exige envelope próprio",
+      "category": "native",
+      "inventoryKeys": [
+        "activation/vitest"
+      ],
+      "entryPoints": [
+        "E-FOREGROUND"
+      ],
+      "subroutes": [],
+      "contract": "Renderer publicado preserva caminhos/tamanhos ou testes/counts/timings e frames de progresso.",
+      "reusedProofIds": [
+        "NATIVO-CONTRATO",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "native-vitest-run"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Watch/dev, avisos/falhas, plugins/reporters/configurações não admitidos permanecem nativos."
+      ],
+      "limitations": [
+        "Fixture controlada, produtor real não atestado neste caso.",
+        "Configuração/projeto/binário, React, linkers, scripts e decisão de admissão não são executados."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "nativo-eslint",
+      "family": "eslint",
+      "mode": "foreground direto e scripts",
+      "category": "native",
+      "inventoryKeys": [
+        "activation/eslint"
+      ],
+      "entryPoints": [
+        "E-FOREGROUND"
+      ],
+      "subroutes": [],
+      "contract": "ESLint 9.37.0 warning-only Stylish: remove somente a quebra final; configuração/binário resolvidos na entrada.",
+      "reusedProofIds": [
+        "NATIVO-CONTRATO",
+        "SUPLEMENTO-INSTALADO"
+      ],
+      "caseIds": [
+        "native-eslint-foreground"
+      ],
+      "relatedCaseIdsNotTransferred": [
+        "profile-eslint"
+      ],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS_SUPLEMENTO",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS_SUPLEMENTO",
+      "controls": [
+        "Falha, outros formatters, launcher/configuração ambíguos: nativo."
+      ],
+      "limitations": [
+        "O suplemento usa o renderer foreground no original não colorido de ESLint 9.37.0. Remove um LF final; o perfil remove dois bytes externos e tem caso separado.",
+        "Resolução do binário, TTY, configuração e envelopes específicos de gerenciadores não foram exercitados nesta tarefa."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "nativo-rg",
+      "family": "rg",
+      "mode": "foreground numerado restrito",
+      "category": "native",
+      "inventoryKeys": [
+        "activation/rg"
+      ],
+      "entryPoints": [
+        "E-FOREGROUND"
+      ],
+      "subroutes": [],
+      "contract": "Literal rg -n --no-heading --with-filename --color=never fn src/main.rs; depois da admissão foreground, runObserved/shell-relay chama core.filter. O original e a saída conferem byte a byte com profile-rg no publicado.",
+      "reusedProofIds": [
+        "NATIVO-CONTRATO",
+        "CORPUS-PASS",
+        "SUPLEMENTO-INSTALADO"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "AGUARDA_RESULTADO_DO_PAYLOAD_IDENTICO",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "AGUARDA_RESULTADO_DO_PAYLOAD_IDENTICO",
+      "controls": [],
+      "limitations": [
+        "Igualdade semântica somente do payload congelado depois das pré-condições de admissão; não houve nova execução em TTY, inspeção de sessão ou consumo por host.",
+        "O comando de origem do fixture é distinto do literal admitido usado na conferência; o teste compara a representação da mesma observação, sem atribuir ao fixture uma execução que não ocorreu."
+      ],
+      "newResult": null,
+      "finalDisposition": null,
+      "transferredCaseIds": [
+        "profile-rg"
+      ]
+    },
+    {
+      "id": "nativo-curl",
+      "family": "curl HTTPS JSON",
+      "mode": "foreground lexical",
+      "category": "native",
+      "inventoryKeys": [
+        "activation/curl"
+      ],
+      "entryPoints": [
+        "E-FOREGROUND"
+      ],
+      "subroutes": [],
+      "contract": "Comando literal curl -q -fsS URL HTTPS; definições/linhas mantêm lexemas e referências.",
+      "reusedProofIds": [
+        "CURL-LOCAL",
+        "NATIVO-CONTRATO",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "native-curl-json-lexemes"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "SEM_PROVA_SEMANTICA_REAPROVEITAVEL",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Pipes/arquivos, falhas, outros argumentos/formatos/protocolo continuam nativos."
+      ],
+      "limitations": [
+        "Novo corpo é sintético e não faz HTTP. Sem novo terminal/processo/produtor.",
+        "Sem footer RawStore nem decoder público curl específico; whitespace insignificante não é byte-reconstruível. Não inventar recall.",
+        "Core nas mesmas observações é passthrough; auto-json é outra representação."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "kubectl-pods-json-v2",
+      "family": "Kubernetes Pod JSON v2",
+      "mode": "Linux foreground / captura Bash qualificada",
+      "category": "native",
+      "inventoryKeys": [
+        "activation/kubectl",
+        "surface/recover kubectl-pods-json[-v2]"
+      ],
+      "entryPoints": [
+        "E-FOREGROUND",
+        "E-SHELL",
+        "E-RECOVER"
+      ],
+      "subroutes": [],
+      "contract": "get pod/pods/po com namespace explícito, equality selector e JSON; codec v2 autocontido e original exato.",
+      "reusedProofIds": [
+        "K8S-R2",
+        "K8S-R1",
+        "PUBLICADO"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "PASS_DELIMITADO_REAPROVEITADO",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "PASS_ENTREGA_PUBLICADA_DELIMITADA: recibo OpenCode/Bash determinístico + hashes R2 e replay publicado; eixo separado do modelo externo.",
+      "fullTaskCostStatus": "REAPROVEITADO_DELIMITADO",
+      "controls": [
+        "Dez abstenções Warning por campanha, fora do total A/B de readiness."
+      ],
+      "limitations": [
+        "Reutilizar cart/dispatch R2 sem repetir os mesmos dez pares.",
+        "Sem prova de custo de sessão nativa inteira, novo modelo, perguntas que exigem recall ou Linux/Zsh interagindo com modelo.",
+        "K3 de latência não passou; R1 falhas e crescimento de saída continuam no resultado."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "gh-log",
+      "family": "GitHub Actions logs",
+      "mode": "--log; foreground / captura Linux Bash",
+      "category": "native",
+      "inventoryKeys": [
+        "activation/gh",
+        "research/GitHub Actions matrix logs"
+      ],
+      "entryPoints": [
+        "E-FOREGROUND",
+        "E-SHELL",
+        "E-RAW"
+      ],
+      "subroutes": [],
+      "contract": "Vista evidence-first, ocorrência/ordem/linhas e UNKNOWN STEP; save/readback antes da substituição e recall exato.",
+      "reusedProofIds": [
+        "GH-PARCIAL",
+        "GH-CAPTURA",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "gh-log-named",
+        "gh-log-unknown"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "PARCIAL_REAPROVEITADO",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "GH-CAPTURA PASS publicado para contrato Linux Bash; GH-PARCIAL foreground histórico; hosts diretos restritos permanecem nativos.",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Codex unified_exec direto e OpenCode não-PTY comum: passthrough, não compactação.",
+        "Não-literal, pipeline, arquivos, stderr, merge de streams, fetch falho/incompleto e save inválido recusam."
+      ],
+      "limitations": [
+        "Novo replay usa log controlado e renderer instalado, não executa gh/OpenHands nem qualifica novos hosts.",
+        "Prova foreground histórica e prova genérica publicada são entradas distintas.",
+        "Custos de tentativas históricas sem usage permanecem desconhecidos."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "gh-log-failed",
+      "family": "GitHub Actions logs",
+      "mode": "--log-failed; foreground / captura Linux Bash",
+      "category": "native",
+      "inventoryKeys": [
+        "activation/gh",
+        "research/GitHub Actions matrix logs"
+      ],
+      "entryPoints": [
+        "E-FOREGROUND",
+        "E-SHELL",
+        "E-RAW"
+      ],
+      "subroutes": [],
+      "contract": "Vista evidence-first, ocorrência/ordem/linhas e UNKNOWN STEP; save/readback antes da substituição e recall exato.",
+      "reusedProofIds": [
+        "GH-PARCIAL",
+        "GH-CAPTURA",
+        "CASOS-INSTALADOS"
+      ],
+      "caseIds": [
+        "gh-log-failed-unknown"
+      ],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "PARCIAL_REAPROVEITADO",
+      "newSemanticStatus": "PENDENTE_RESULTADOS",
+      "nativeDeliveryStatus": "GH-CAPTURA PASS publicado para contrato Linux Bash; GH-PARCIAL foreground histórico; hosts diretos restritos permanecem nativos.",
+      "fullTaskCostStatus": "PENDENTE_RESULTADOS",
+      "controls": [
+        "Codex unified_exec direto e OpenCode não-PTY comum: passthrough, não compactação.",
+        "Não-literal, pipeline, arquivos, stderr, merge de streams, fetch falho/incompleto e save inválido recusam."
+      ],
+      "limitations": [
+        "Novo replay usa log controlado e renderer instalado, não executa gh/OpenHands nem qualifica novos hosts.",
+        "Prova foreground histórica e prova genérica publicada são entradas distintas.",
+        "Custos de tentativas históricas sem usage permanecem desconhecidos."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-bun-install",
+      "family": "bun-install",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/bun-install"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Bun/Vite podem ter outra rota nativa ativa; Playwright de testes não é snapshot MCP. Não estender esta identidade a outras rotas."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-bun-test",
+      "family": "bun-test",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/bun-test"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Bun/Vite podem ter outra rota nativa ativa; Playwright de testes não é snapshot MCP. Não estender esta identidade a outras rotas."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-cargo-bench",
+      "family": "cargo-bench",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/cargo-bench"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-cargo-doc",
+      "family": "cargo-doc",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/cargo-doc"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-cargo-fetch",
+      "family": "cargo-fetch",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/cargo-fetch"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-cargo-fmt",
+      "family": "cargo-fmt",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/cargo-fmt"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-cargo-nextest",
+      "family": "cargo-nextest",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/cargo-nextest"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-esbuild",
+      "family": "esbuild",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/esbuild"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-go-bench",
+      "family": "go-bench",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/go-bench"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-go-build",
+      "family": "go-build",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/go-build"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-golangci-lint",
+      "family": "golangci-lint",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/golangci-lint"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-markdownlint",
+      "family": "markdownlint",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/markdownlint"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-mypy",
+      "family": "mypy",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/mypy"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-next",
+      "family": "next",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/next"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-npm-install",
+      "family": "npm-install",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/npm-install"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-pip-install",
+      "family": "pip-install",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/pip-install"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-playwright",
+      "family": "playwright",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/playwright"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Bun/Vite podem ter outra rota nativa ativa; Playwright de testes não é snapshot MCP. Não estender esta identidade a outras rotas."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-prettier",
+      "family": "prettier",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/prettier"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-rollup",
+      "family": "rollup",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/rollup"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-shellcheck",
+      "family": "shellcheck",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/shellcheck"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-stylelint",
+      "family": "stylelint",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/stylelint"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-uv-install",
+      "family": "uv-install",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/uv-install"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-vite",
+      "family": "vite",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/vite"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Bun/Vite podem ter outra rota nativa ativa; Playwright de testes não é snapshot MCP. Não estender esta identidade a outras rotas."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-webpack",
+      "family": "webpack",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/webpack"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "identidade-yarn-install",
+      "family": "yarn-install",
+      "mode": "corpus conservador identity-only",
+      "category": "control",
+      "inventoryKeys": [
+        "corpus-identity/yarn-install"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-CLI-COMMAND"
+      ],
+      "subroutes": [],
+      "contract": "Original byte-exato nos casos finitos inscritos; não há redutor ativo nessa classificação.",
+      "reusedProofIds": [
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_CONTROLE_IDENTIDADE",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL: controle de saída original no corpus.",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não reivindica economia nem cobertura universal do produtor."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "apoio-core",
+      "family": "APIs de apoio",
+      "mode": "getProfiles / tokenizeCommand / listas e tipos",
+      "category": "support",
+      "inventoryKeys": [
+        "surface/hugr-lean/core"
+      ],
+      "entryPoints": [
+        "E-CORE",
+        "E-AUTO",
+        "E-STRUCT"
+      ],
+      "subroutes": [],
+      "contract": "Seleção, tokenização conservadora de comando e contratos públicos; não fazem uma tarefa de modelo.",
+      "reusedProofIds": [
+        "PUBLICADO"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_APOIO",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "APIs leaf propostas no #159 não pertencem ao pacote."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "apoio-raw",
+      "family": "armazenamento e recuperação",
+      "mode": "RawStore / raw list,get,purge / recall / lean_recall",
+      "category": "support",
+      "inventoryKeys": [
+        "surface/hugr-lean/raw",
+        "surface/raw list/get/purge, recall"
+      ],
+      "entryPoints": [
+        "E-RAW"
+      ],
+      "subroutes": [],
+      "contract": "Texto exato ou faixa de linhas; TTL/capacidade/lock; unavailable explícito.",
+      "reusedProofIds": [
+        "CASOS-INSTALADOS",
+        "GH-CAPTURA"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [
+        "summarize-shell-recall",
+        "summarize-read-recall",
+        "summarize-webfetch-recall",
+        "gh-log-named",
+        "gh-log-unknown",
+        "gh-log-failed-unknown"
+      ],
+      "historicalSemanticStatus": "NAO_APLICAVEL_APOIO",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Custo dos recalls pertence à tarefa que os chama; não somar contagens de tokenizer local como nova inferência.",
+        "Novo recall usa CLI e ferramentas do harness, não prova truncamento/limites do tool nativo OpenCode."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "apoio-doctor-version",
+      "family": "diagnóstico do pacote",
+      "mode": "doctor / version",
+      "category": "support",
+      "inventoryKeys": [
+        "surface/doctor, version"
+      ],
+      "entryPoints": [],
+      "subroutes": [],
+      "contract": "Identidade e fatos do ambiente instalado.",
+      "reusedProofIds": [
+        "PUBLICADO"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_APOIO",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não é teste de compatibilidade real do host ou ganho de tarefa."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "apoio-recuperacao-v1",
+      "family": "decoder Kubernetes v1",
+      "mode": "recover kubectl-pods-json",
+      "category": "support",
+      "inventoryKeys": [
+        "surface/recover kubectl-pods-json[-v2]"
+      ],
+      "entryPoints": [
+        "E-RECOVER"
+      ],
+      "subroutes": [],
+      "contract": "Decoder retido para compatibilidade/pesquisa; nenhum compactor nativo v1 ativo.",
+      "reusedProofIds": [
+        "PUBLICADO"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_APOIO",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "NÃO APLICÁVEL",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Sem crédito de compactação/economia do produto atual."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "entrada-cli-filter",
+      "family": "CLI filter",
+      "mode": "--command / --terminal-rendered / --format",
+      "category": "delivery",
+      "inventoryKeys": [
+        "surface/hugr-lean filter"
+      ],
+      "entryPoints": [
+        "E-CLI-COMMAND",
+        "E-CLI-FORMAT"
+      ],
+      "subroutes": [],
+      "contract": "Entrada de captura/stdin; mapeamento de modo descrito no catálogo de portas.",
+      "reusedProofIds": [
+        "PUBLICADO",
+        "ESTRUTURADO",
+        "CORPUS-PASS"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_EIXO_ENTREGA",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não é um perfil adicional nem executa produtor. Não transferir --format para descoberta automática."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "entrada-opencode",
+      "family": "adaptador OpenCode",
+      "mode": "lossless / summarize / MCP / structuredTools",
+      "category": "delivery",
+      "inventoryKeys": [
+        "surface/Root / hugr-lean/server"
+      ],
+      "entryPoints": [
+        "E-OC-LOSSLESS",
+        "E-OC-SUMMARY",
+        "E-MCP"
+      ],
+      "subroutes": [],
+      "contract": "Modos de armazenamento, admissão, prioridade e recuperação distintos.",
+      "reusedProofIds": [
+        "AUTO-HOST",
+        "ESTRUTURADO",
+        "SUMMARY-163"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "PARCIAL_HISTORICO_INCONCLUSIVO",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Novo A/B fixo não executa este host. Somente payloads comprovadamente iguais podem compartilhar prova semântica; custos de sessão continuam específicos."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    },
+    {
+      "id": "entrada-ativacao",
+      "family": "ativação e captura de shell",
+      "mode": "on/off/status / launch / terminal / hugr-lean-shell / bash / sh / Zsh",
+      "category": "delivery",
+      "inventoryKeys": [
+        "surface/on/off/status, launch, terminal, hugr-lean-shell",
+        "activation/bash",
+        "activation/sh"
+      ],
+      "entryPoints": [
+        "E-SHELL",
+        "E-FOREGROUND",
+        "E-TERMINAL",
+        "E-BUN-PIPES"
+      ],
+      "subroutes": [],
+      "contract": "Eixo de entrega e reversão da ativação; configurações e limites constam no catálogo de entradas.",
+      "reusedProofIds": [
+        "NATIVO-CONTRATO",
+        "GH-CAPTURA",
+        "K8S-R2"
+      ],
+      "caseIds": [],
+      "relatedCaseIdsNotTransferred": [],
+      "historicalSemanticStatus": "NAO_APLICAVEL_EIXO_ENTREGA",
+      "newSemanticStatus": "NAO_PLANEJADO_NESTA_CAMPANHA",
+      "nativeDeliveryStatus": "DELIMITAR_POR_ENTRADA; sem nova execução de host neste A/B",
+      "fullTaskCostStatus": "SEM_PROVA_SUFICIENTE_OU_NAO_APLICAVEL",
+      "controls": [],
+      "limitations": [
+        "Não conta como compressor independente nem multiplica funcionalidades por shell.",
+        "Sessão/task cost no host não é inferível por existência de shim ou por replay do renderer."
+      ],
+      "newResult": null,
+      "finalDisposition": null
+    }
+  ],
+  "caseToPrimaryRow": {
+    "structured-json": "estruturado-json",
+    "structured-table": "estruturado-table",
+    "structured-progress": "estruturado-progress",
+    "structured-processes": "estruturado-processes",
+    "structured-files": "estruturado-files",
+    "structured-windows": "estruturado-windows",
+    "structured-events": "estruturado-events",
+    "structured-accessibility": "estruturado-accessibility",
+    "structured-accessibility-properties": "estruturado-accessibility-properties",
+    "structured-accessibility-scope": "estruturado-accessibility-scope",
+    "auto-cli-ps": "auto-cli",
+    "auto-cli-ls": "auto-cli",
+    "auto-cli-ffmpeg": "auto-cli",
+    "auto-files-glob": "auto-files",
+    "auto-files-directory": "auto-files",
+    "auto-files-grep": "auto-files",
+    "auto-snapshot-playwright-before": "auto-snapshot",
+    "auto-snapshot-devtools-before": "auto-snapshot",
+    "auto-snapshot-playwright-modal": "auto-snapshot",
+    "auto-snapshot-devtools-modal": "auto-snapshot",
+    "auto-cdp-modal": "auto-cdp",
+    "auto-json-playwright-dom": "auto-json",
+    "auto-json-mcp-json": "auto-json",
+    "auto-json-mcp-ndjson": "auto-json",
+    "profile-cargo-test": "perfil-cargo-test",
+    "profile-cargo-build": "perfil-cargo-build",
+    "profile-cargo-check": "perfil-cargo-check",
+    "profile-pytest": "perfil-pytest",
+    "profile-go-test-verbose": "perfil-go-test-verbose",
+    "profile-git-status": "perfil-git-status",
+    "profile-rg": "perfil-rg",
+    "profile-node-test": "perfil-node-test",
+    "profile-biome": "perfil-biome",
+    "profile-cargo-clippy": "perfil-cargo-clippy",
+    "profile-docker-ps": "perfil-docker-ps",
+    "profile-eslint": "perfil-eslint",
+    "profile-go-mod": "perfil-go-mod",
+    "profile-go-test-json": "perfil-go-test-json",
+    "profile-pnpm-install": "perfil-pnpm-install",
+    "profile-pylint": "perfil-pylint",
+    "profile-pyright": "perfil-pyright",
+    "profile-ruff": "perfil-ruff",
+    "profile-tsc": "perfil-tsc",
+    "profile-turbo": "perfil-turbo",
+    "profile-docker-ps-running": "perfil-docker-ps",
+    "profile-turbo-direct": "turbo-direto",
+    "gh-log-named": "gh-log",
+    "gh-log-unknown": "gh-log",
+    "gh-log-failed-unknown": "gh-log-failed",
+    "summarize-shell-recall": "summarize-bash",
+    "summarize-read-recall": "summarize-read",
+    "summarize-webfetch-recall": "summarize-webfetch",
+    "native-curl-json-lexemes": "nativo-curl",
+    "native-bun-install": "nativo-bun-terminal",
+    "native-bun-build": "nativo-bun-terminal",
+    "native-bun-test": "nativo-bun-terminal",
+    "native-tsgo-warm": "nativo-compiladores",
+    "native-vite-build": "nativo-vite",
+    "native-vitest-run": "nativo-vitest",
+    "native-npm-run": "nativo-npm-run",
+    "native-pnpm-run": "nativo-pnpm-run",
+    "native-yarn-run": "nativo-yarn-classic-run",
+    "native-bun-pipes-test": "nativo-bun-pipes",
+    "native-eslint-foreground": "nativo-eslint"
+  },
+  "inventoryCoverage": {
+    "surface/hugr-lean/core": [
+      "apoio-core"
+    ],
+    "surface/summarize()": [
+      "summarize-bash",
+      "summarize-read",
+      "summarize-webfetch"
+    ],
+    "surface/Root / hugr-lean/server": [
+      "summarize-bash",
+      "summarize-read",
+      "summarize-webfetch",
+      "entrada-opencode"
+    ],
+    "surface/hugr-lean/raw": [
+      "apoio-raw"
+    ],
+    "surface/hugr-lean filter": [
+      "entrada-cli-filter"
+    ],
+    "surface/raw list/get/purge, recall": [
+      "apoio-raw"
+    ],
+    "surface/doctor, version": [
+      "apoio-doctor-version"
+    ],
+    "surface/on/off/status, launch, terminal, hugr-lean-shell": [
+      "entrada-ativacao"
+    ],
+    "surface/recover kubectl-pods-json[-v2]": [
+      "kubectl-pods-json-v2",
+      "apoio-recuperacao-v1"
+    ],
+    "profile/cargo-test": [
+      "perfil-cargo-test"
+    ],
+    "profile/cargo-build": [
+      "perfil-cargo-build"
+    ],
+    "profile/cargo-check": [
+      "perfil-cargo-check"
+    ],
+    "profile/pytest": [
+      "perfil-pytest"
+    ],
+    "profile/go-test-verbose": [
+      "perfil-go-test-verbose"
+    ],
+    "profile/jest": [
+      "perfil-jest"
+    ],
+    "profile/vitest": [
+      "perfil-vitest"
+    ],
+    "profile/git-status": [
+      "perfil-git-status"
+    ],
+    "profile/rg": [
+      "perfil-rg"
+    ],
+    "profile/tsc": [
+      "perfil-tsc"
+    ],
+    "profile/node-test": [
+      "perfil-node-test"
+    ],
+    "profile/go-test-json": [
+      "perfil-go-test-json"
+    ],
+    "profile/pnpm-install": [
+      "perfil-pnpm-install"
+    ],
+    "profile/cargo-clippy": [
+      "perfil-cargo-clippy"
+    ],
+    "profile/eslint": [
+      "perfil-eslint"
+    ],
+    "profile/biome": [
+      "perfil-biome"
+    ],
+    "profile/ruff": [
+      "perfil-ruff"
+    ],
+    "profile/go-mod": [
+      "perfil-go-mod"
+    ],
+    "profile/pyright": [
+      "perfil-pyright"
+    ],
+    "profile/pylint": [
+      "perfil-pylint"
+    ],
+    "profile/docker-ps": [
+      "perfil-docker-ps"
+    ],
+    "profile/turbo": [
+      "perfil-turbo",
+      "turbo-direto"
+    ],
+    "automatic/auto-cli": [
+      "auto-cli"
+    ],
+    "automatic/auto-files": [
+      "auto-files"
+    ],
+    "automatic/auto-snapshot": [
+      "auto-snapshot"
+    ],
+    "automatic/auto-cdp": [
+      "auto-cdp"
+    ],
+    "automatic/auto-json": [
+      "auto-json"
+    ],
+    "structured/json": [
+      "estruturado-json"
+    ],
+    "structured/table": [
+      "estruturado-table"
+    ],
+    "structured/progress": [
+      "estruturado-progress"
+    ],
+    "structured/processes": [
+      "estruturado-processes"
+    ],
+    "structured/files": [
+      "estruturado-files"
+    ],
+    "structured/windows": [
+      "estruturado-windows"
+    ],
+    "structured/events": [
+      "estruturado-events"
+    ],
+    "structured/accessibility": [
+      "estruturado-accessibility"
+    ],
+    "structured/accessibility-properties": [
+      "estruturado-accessibility-properties"
+    ],
+    "structured/accessibility-scope": [
+      "estruturado-accessibility-scope"
+    ],
+    "activation/bash": [
+      "entrada-ativacao"
+    ],
+    "activation/sh": [
+      "entrada-ativacao"
+    ],
+    "activation/rg": [
+      "nativo-rg"
+    ],
+    "activation/bun": [
+      "nativo-bun-terminal",
+      "nativo-bun-pipes",
+      "nativo-bun-run"
+    ],
+    "activation/tsc": [
+      "nativo-compiladores"
+    ],
+    "activation/tsgo": [
+      "nativo-compiladores"
+    ],
+    "activation/npm": [
+      "nativo-npm-run"
+    ],
+    "activation/pnpm": [
+      "nativo-pnpm-run"
+    ],
+    "activation/yarn": [
+      "nativo-yarn-classic-run",
+      "nativo-yarn-modern"
+    ],
+    "activation/vite": [
+      "nativo-vite"
+    ],
+    "activation/vitest": [
+      "nativo-vitest"
+    ],
+    "activation/eslint": [
+      "nativo-eslint"
+    ],
+    "activation/docker": [
+      "perfil-docker-ps"
+    ],
+    "activation/turbo": [
+      "perfil-turbo"
+    ],
+    "activation/curl": [
+      "nativo-curl"
+    ],
+    "activation/kubectl": [
+      "kubectl-pods-json-v2"
+    ],
+    "activation/gh": [
+      "gh-log",
+      "gh-log-failed"
+    ],
+    "corpus/biome": [
+      "perfil-biome"
+    ],
+    "corpus/cargo-build": [
+      "perfil-cargo-build"
+    ],
+    "corpus/cargo-clippy": [
+      "perfil-cargo-clippy"
+    ],
+    "corpus/cargo-test": [
+      "perfil-cargo-test"
+    ],
+    "corpus/docker-ps": [
+      "perfil-docker-ps"
+    ],
+    "corpus/eslint": [
+      "perfil-eslint"
+    ],
+    "corpus/go-mod": [
+      "perfil-go-mod"
+    ],
+    "corpus/go-test-json": [
+      "perfil-go-test-json"
+    ],
+    "corpus/go-test-text": [
+      "perfil-go-test-verbose"
+    ],
+    "corpus/jest": [
+      "perfil-jest"
+    ],
+    "corpus/pnpm-install": [
+      "perfil-pnpm-install"
+    ],
+    "corpus/pylint": [
+      "perfil-pylint"
+    ],
+    "corpus/pyright": [
+      "perfil-pyright"
+    ],
+    "corpus/pytest": [
+      "perfil-pytest"
+    ],
+    "corpus/ruff": [
+      "perfil-ruff"
+    ],
+    "corpus/tsc": [
+      "perfil-tsc"
+    ],
+    "corpus/turbo": [
+      "perfil-turbo"
+    ],
+    "corpus/vitest": [
+      "perfil-vitest"
+    ],
+    "corpus-identity/bun-install": [
+      "identidade-bun-install"
+    ],
+    "corpus-identity/bun-test": [
+      "identidade-bun-test"
+    ],
+    "corpus-identity/cargo-bench": [
+      "identidade-cargo-bench"
+    ],
+    "corpus-identity/cargo-doc": [
+      "identidade-cargo-doc"
+    ],
+    "corpus-identity/cargo-fetch": [
+      "identidade-cargo-fetch"
+    ],
+    "corpus-identity/cargo-fmt": [
+      "identidade-cargo-fmt"
+    ],
+    "corpus-identity/cargo-nextest": [
+      "identidade-cargo-nextest"
+    ],
+    "corpus-identity/esbuild": [
+      "identidade-esbuild"
+    ],
+    "corpus-identity/go-bench": [
+      "identidade-go-bench"
+    ],
+    "corpus-identity/go-build": [
+      "identidade-go-build"
+    ],
+    "corpus-identity/golangci-lint": [
+      "identidade-golangci-lint"
+    ],
+    "corpus-identity/markdownlint": [
+      "identidade-markdownlint"
+    ],
+    "corpus-identity/mypy": [
+      "identidade-mypy"
+    ],
+    "corpus-identity/next": [
+      "identidade-next"
+    ],
+    "corpus-identity/npm-install": [
+      "identidade-npm-install"
+    ],
+    "corpus-identity/pip-install": [
+      "identidade-pip-install"
+    ],
+    "corpus-identity/playwright": [
+      "identidade-playwright"
+    ],
+    "corpus-identity/prettier": [
+      "identidade-prettier"
+    ],
+    "corpus-identity/rollup": [
+      "identidade-rollup"
+    ],
+    "corpus-identity/shellcheck": [
+      "identidade-shellcheck"
+    ],
+    "corpus-identity/stylelint": [
+      "identidade-stylelint"
+    ],
+    "corpus-identity/uv-install": [
+      "identidade-uv-install"
+    ],
+    "corpus-identity/vite": [
+      "identidade-vite"
+    ],
+    "corpus-identity/webpack": [
+      "identidade-webpack"
+    ],
+    "corpus-identity/yarn-install": [
+      "identidade-yarn-install"
+    ],
+    "research/GitHub Actions matrix logs": [
+      "gh-log",
+      "gh-log-failed"
+    ],
+    "research/Kafka search and multi-hop copy": [
+      "FORA_DO_ESCOPO:kafka-hold"
+    ],
+    "research/Named-field and JSON packing": [
+      "FORA_DO_ESCOPO:request-packing"
+    ],
+    "research/Guarded request transport / Git context": [
+      "FORA_DO_ESCOPO:git-guardado"
+    ],
+    "research/CDP continuous events / WebSocket / SSE": [
+      "FORA_DO_ESCOPO:streams"
+    ],
+    "research/Kubernetes describe and v1 JSON": [
+      "FORA_DO_ESCOPO:k8s-alternativas"
+    ]
+  },
+  "excluded": [
+    {
+      "id": "docker-turbo-em-desenvolvimento",
+      "scope": "Encoders híbridos/contados e variantes de Docker/Turbo em PRs #237/#246/#247",
+      "reason": "Fora da base congelada; os perfis publicados simples permanecem no escopo.",
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/pull/237",
+        "https://github.com/gustavomhss/HuGR-Lean/pull/246",
+        "https://github.com/gustavomhss/HuGR-Lean/pull/247"
+      ]
+    },
+    {
+      "id": "git-guardado",
+      "scope": "Guarded Git/request transport #218",
+      "reason": "Pesquisa não ativada; seus ganhos não são métricas do produto 0.8.0.",
+      "inventoryKeys": [
+        "research/Guarded request transport / Git context"
+      ],
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/pull/218"
+      ]
+    },
+    {
+      "id": "kafka-hold",
+      "scope": "Kafka search, copy e multi-hop",
+      "reason": "HOLD, ausente do registro automático padrão.",
+      "inventoryKeys": [
+        "research/Kafka search and multi-hop copy"
+      ],
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/docs/RESEARCH.md"
+      ]
+    },
+    {
+      "id": "request-packing",
+      "scope": "Named-field / JSON / packing de requisição",
+      "reason": "Pesquisa inativa ou incompleta; negativos históricos preservados, sem crédito ao produto.",
+      "inventoryKeys": [
+        "research/Named-field and JSON packing"
+      ],
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/docs/RESEARCH.md"
+      ]
+    },
+    {
+      "id": "streams",
+      "scope": "CDP contínuo, WebSocket e SSE",
+      "reason": "Não qualificados/inativos; snapshot discreto é outra família.",
+      "inventoryKeys": [
+        "research/CDP continuous events / WebSocket / SSE"
+      ],
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/docs/RESEARCH.md"
+      ]
+    },
+    {
+      "id": "k8s-alternativas",
+      "scope": "kubectl describe e encoder JSON v1",
+      "reason": "Alternativas históricas; decoder v1 retido aparece em apoio, sem compactor nativo.",
+      "inventoryKeys": [
+        "research/Kubernetes describe and v1 JSON"
+      ],
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/624da70d48e601b9e602790db987ecf7e57284d3/docs/RESEARCH.md"
+      ]
+    },
+    {
+      "id": "api159",
+      "scope": "APIs leaf e filterAutomaticMcp propostas no #159",
+      "reason": "PR fechado/supersedido; ausentes da superfície publicada.",
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/pull/159"
+      ]
+    },
+    {
+      "id": "demais-prs-desenvolvimento",
+      "scope": "Demais mudanças não contidas em 624da70",
+      "reason": "Só recibos históricos transferíveis à rota publicada podem ser utilizados; implementação futura excluída.",
+      "links": [
+        "https://github.com/gustavomhss/HuGR-Lean/pull/248"
+      ]
+    }
+  ],
+  "remainingLimitations": [
+    "Novo A/B usa observações congeladas e renderer instalado; não é nova ativação/execução OpenCode, Codex, OpenHands ou terminal.",
+    "Custo completo da tarefa do harness inclui todas as chamadas, saídas, raciocínio reportado, entradas de recall e tentativas; não equivale ao custo de uma sessão arbitrária do host.",
+    "Uso desconhecido é desconhecido. Manter tentativa rejeitada/falha e não publicar known subtotal como total completo.",
+    "Cache/raciocínio são subcontagens de usage oficial quando assim reportados; não somar duas vezes.",
+    "Uma tarefa por representação e três pares, quando concluídos, não provam todas as cargas, plataformas, configurações, modelos, recuperação ou estados de falha.",
+    "Entrada menor com total maior deve ser mostrada por caso/par, incluindo tentativas. Bytes menores ou tokenizer local maior/menor não substituem prompt_tokens do provedor.",
+    "R2 K8s fecha somente o recorte declarado; R1/K3 e os negativos Docker/GH/#163 não desaparecem com novos sucessos.",
+    "Bun pipes e ESLint foreground têm suplemento próprio; repetir apenas se os recibos dessa apresentação ainda faltarem. rg, Bun run plain e Yarn moderno compartilham somente a semântica dos payloads cuja igualdade foi demonstrada. Admissão, host, configuração e outros envelopes continuam com limites explícitos."
+  ],
+  "originalPlannedUniqueCases": 62,
+  "supplementalPlannedUniqueCases": 2,
+  "campaignCaseFiles": [
+    {
+      "path": "docs/evidence/model-utility-080/cases.json",
+      "count": 62,
+      "sha256": "2b0e25a65fdb4e096a7a6a5735fcb4c7d05872870578f936f185c8f69ef67a67"
+    },
+    {
+      "path": "docs/evidence/model-utility-080/supplemental-cases.json",
+      "count": 2,
+      "sha256": "2703bdc52a326657b9d6006c63b93f96d6f1a70545e839a37675861da79d56ff"
+    }
+  ]
+}

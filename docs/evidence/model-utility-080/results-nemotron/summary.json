@@ -1,0 +1,161 @@
+{
+  "harness": "frozen-observation-080-v1",
+  "nativeActivationClaim": false,
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "provider": "Nvidia",
+  "inferenceConfigVersion": "nemotron-nvidia-disabled-reasoning-seeded-v1",
+  "proofLimits": "Controlled fixed-observation semantic replay; not native producer/host activation or full native session economy.",
+  "casesSha256": "2b0e25a65fdb4e096a7a6a5735fcb4c7d05872870578f936f185c8f69ef67a67",
+  "planSha256": null,
+  "executions": [
+    {
+      "directory": "/workspace/scratch/17f298731cc3/lean080-run1/execution",
+      "planSha256": "dd7e2f377b87669f87ffe5af07c490272d096bba50754d1234162167ccf648d1",
+      "executorSha256": "9f0d0736dc2b6c38f740f7143e97baabc64088491f8012f2bc6dafa16e31d1d6",
+      "requiredExecutorSha256s": [
+        "9f0d0736dc2b6c38f740f7143e97baabc64088491f8012f2bc6dafa16e31d1d6"
+      ],
+      "executionSummarySha256": "d6eb92e1494c1c690eacbd0d1846e939813b4aa0adb489b4941507f96a0253e1",
+      "counterCheckStatus": "matched",
+      "recordedStatus": "blocked",
+      "rawLocalCounters": {
+        "requestsAttempted": 23,
+        "knownUsage": {
+          "input": 7686,
+          "output": 1147,
+          "total": 8833
+        },
+        "knownTotalTokens": 8833,
+        "attemptsWithUnknownUsage": 1
+      }
+    },
+    {
+      "directory": "/workspace/scratch/17f298731cc3/lean080-run2/execution",
+      "planSha256": "9414daa9843274d72ffd652cf0bcb4a5b4085e62d93343028575bd2ef4e43473",
+      "executorSha256": "d39b2bc501beb53076f0a18729fae2408a8a98414d699d6ca41b6e36d8259fb4",
+      "requiredExecutorSha256s": [
+        "d39b2bc501beb53076f0a18729fae2408a8a98414d699d6ca41b6e36d8259fb4",
+        "9f0d0736dc2b6c38f740f7143e97baabc64088491f8012f2bc6dafa16e31d1d6"
+      ],
+      "executionSummarySha256": "36fed2e063e76d05b0be549b8d0784f412a6c7fbe4c10f3645a90e1fa4d4891d",
+      "counterCheckStatus": "not_present_or_not_finalized",
+      "recordedStatus": "running"
+    }
+  ],
+  "runnerHashChecked": true,
+  "errors": [],
+  "limitations": [
+    "Nonfinal execution overview; completed primary pairs remain usable: /workspace/scratch/17f298731cc3/lean080-run2/execution"
+  ],
+  "statusCounts": {
+    "BLOQUEADO/PARCIAL": 60,
+    "FAIL de qualidade": 2
+  },
+  "attemptedCalls": 241,
+  "uniqueGenerationIds": 238,
+  "knownUsage": {
+    "input": 254681,
+    "output": 21974,
+    "total": 276655
+  },
+  "knownSubcounts": {
+    "reasoning": 0,
+    "cachedInput": 17536
+  },
+  "unknownSubcountAttempts": {
+    "reasoning": 3,
+    "cachedInput": 3
+  },
+  "unknownUsageAttempts": 3,
+  "attemptsAccountingComplete": false,
+  "knownUsageFromFailedCalls": {
+    "input": 0,
+    "output": 0,
+    "total": 0
+  },
+  "knownUsageFromIncorrectAnswers": {
+    "input": 133794,
+    "output": 13179,
+    "total": 146973
+  },
+  "duplicateGenerationAttempts": 0,
+  "unexecutedTasks": 217,
+  "validPairs": 75,
+  "counterexamples": {
+    "firstInputDownTotalUp": [
+      {
+        "case": "structured-events",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "summarize-shell-recall",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "summarize-read-recall",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "summarize-webfetch-recall",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "native-curl-json-lexemes",
+        "repetition": 1,
+        "valid": true
+      }
+    ],
+    "cumulativeInputDownTotalUp": [],
+    "observationBytesDownTotalUp": [
+      {
+        "case": "structured-events",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-cli-ls",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "auto-cli-ls",
+        "repetition": 2,
+        "valid": true
+      },
+      {
+        "case": "profile-docker-ps",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "profile-docker-ps-running",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "summarize-shell-recall",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "summarize-read-recall",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "summarize-webfetch-recall",
+        "repetition": 1,
+        "valid": true
+      },
+      {
+        "case": "native-curl-json-lexemes",
+        "repetition": 1,
+        "valid": true
+      }
+    ]
+  }
+}

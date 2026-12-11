@@ -1,0 +1,824 @@
+[
+  {
+    "case": "structured-json",
+    "routes": [
+      "structured/json",
+      "core.filterStructured/json",
+      "cli.filter--format/json",
+      "opencode.explicit-binding.lossless/json"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -4.280155642023346,
+    "totalDeltaPercentMin": -4.280155642023346,
+    "totalDeltaPercentMax": -4.280155642023346,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-table",
+    "routes": [
+      "structured/table",
+      "core.filterStructured/table",
+      "cli.filter--format/table",
+      "opencode.explicit-binding.lossless/table"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -11.11111111111111,
+    "totalDeltaPercentMin": -11.11111111111111,
+    "totalDeltaPercentMax": -11.11111111111111,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-progress",
+    "routes": [
+      "structured/progress",
+      "core.filterStructured/progress",
+      "cli.filter--format/progress",
+      "opencode.explicit-binding.lossless/progress"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -18.15856777493606,
+    "totalDeltaPercentMin": -18.15856777493606,
+    "totalDeltaPercentMax": -18.15856777493606,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-processes",
+    "routes": [
+      "structured/processes",
+      "core.filterStructured/processes",
+      "cli.filter--format/processes",
+      "opencode.explicit-binding.lossless/processes"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -12.916666666666666,
+    "totalDeltaPercentMin": -12.916666666666666,
+    "totalDeltaPercentMax": -12.916666666666666,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-files",
+    "routes": [
+      "structured/files",
+      "core.filterStructured/files",
+      "cli.filter--format/files",
+      "opencode.explicit-binding.lossless/files"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -8.992805755395683,
+    "totalDeltaPercentMin": -8.992805755395683,
+    "totalDeltaPercentMax": -8.992805755395683,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-windows",
+    "routes": [
+      "structured/windows",
+      "core.filterStructured/windows",
+      "cli.filter--format/windows",
+      "opencode.explicit-binding.lossless/windows"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -7.553956834532374,
+    "totalDeltaPercentMin": -7.553956834532374,
+    "totalDeltaPercentMax": -7.553956834532374,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-events",
+    "routes": [
+      "structured/events",
+      "core.filterStructured/events",
+      "cli.filter--format/events",
+      "opencode.explicit-binding.lossless/events"
+    ],
+    "status": "FAIL de qualidade",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": 174.17582417582418,
+    "totalDeltaPercentMin": 174.17582417582418,
+    "totalDeltaPercentMax": 174.17582417582418,
+    "regressivePairs": [
+      1
+    ]
+  },
+  {
+    "case": "structured-accessibility",
+    "routes": [
+      "structured/accessibility",
+      "core.filterStructured/accessibility",
+      "cli.filter--format/accessibility",
+      "opencode.explicit-binding.lossless/accessibility"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 2,
+    "totalDeltaPercentMedian": -18.646616541353385,
+    "totalDeltaPercentMin": -18.646616541353385,
+    "totalDeltaPercentMax": -18.646616541353385,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-accessibility-properties",
+    "routes": [
+      "structured/accessibility-properties",
+      "core.filterStructured/accessibility-properties",
+      "cli.filter--format/accessibility-properties",
+      "opencode.explicit-binding.lossless/accessibility-properties"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 2,
+    "totalDeltaPercentMedian": -29.200652528548122,
+    "totalDeltaPercentMin": -29.200652528548122,
+    "totalDeltaPercentMax": -29.200652528548122,
+    "regressivePairs": []
+  },
+  {
+    "case": "structured-accessibility-scope",
+    "routes": [
+      "structured/accessibility-scope",
+      "core.filterStructured/accessibility-scope",
+      "cli.filter--format/accessibility-scope",
+      "opencode.explicit-binding.lossless/accessibility-scope"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 2,
+    "totalDeltaPercentMedian": -7.368421052631579,
+    "totalDeltaPercentMin": -7.368421052631579,
+    "totalDeltaPercentMax": -7.368421052631579,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-cli-ps",
+    "routes": [
+      "auto-cli",
+      "core.filterAutomatic/auto-cli-ps",
+      "opencode.lossless/auto-cli-ps"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-cli-ls",
+    "routes": [
+      "auto-cli",
+      "core.filterAutomatic/auto-cli-ls",
+      "opencode.lossless/auto-cli-ls"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 2,
+    "totalDeltaPercentMedian": 2.0833333333333335,
+    "totalDeltaPercentMin": 2.0833333333333335,
+    "totalDeltaPercentMax": 2.0833333333333335,
+    "regressivePairs": [
+      1,
+      2
+    ]
+  },
+  {
+    "case": "auto-cli-ffmpeg",
+    "routes": [
+      "auto-cli",
+      "core.filterAutomatic/auto-cli-ffmpeg",
+      "opencode.lossless/auto-cli-ffmpeg"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 2,
+    "totalDeltaPercentMedian": -24.623115577889447,
+    "totalDeltaPercentMin": -24.623115577889447,
+    "totalDeltaPercentMax": -24.623115577889447,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-files-glob",
+    "routes": [
+      "auto-files",
+      "core.filterAutomatic/auto-files-glob",
+      "opencode.lossless/auto-files-glob"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 2,
+    "totalDeltaPercentMedian": -9.328358208955224,
+    "totalDeltaPercentMin": -9.328358208955224,
+    "totalDeltaPercentMax": -9.328358208955224,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-files-directory",
+    "routes": [
+      "auto-files",
+      "core.filterAutomatic/auto-files-directory",
+      "opencode.lossless/auto-files-directory"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 2,
+    "totalDeltaPercentMedian": -2.6315789473684212,
+    "totalDeltaPercentMin": -2.6315789473684212,
+    "totalDeltaPercentMax": -2.6315789473684212,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-files-grep",
+    "routes": [
+      "auto-files",
+      "core.filterAutomatic/auto-files-grep",
+      "opencode.lossless/auto-files-grep"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 2,
+    "totalDeltaPercentMedian": -16.896551724137932,
+    "totalDeltaPercentMin": -16.896551724137932,
+    "totalDeltaPercentMax": -16.896551724137932,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-snapshot-playwright-before",
+    "routes": [
+      "auto-snapshot",
+      "core.filterAutomatic/auto-snapshot-playwright-before",
+      "opencode.lossless/auto-snapshot-playwright-before"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 2,
+    "totalDeltaPercentMedian": -6.419753086419753,
+    "totalDeltaPercentMin": -6.419753086419753,
+    "totalDeltaPercentMax": -6.419753086419753,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-snapshot-devtools-before",
+    "routes": [
+      "auto-snapshot",
+      "core.filterAutomatic/auto-snapshot-devtools-before",
+      "opencode.lossless/auto-snapshot-devtools-before"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 2,
+    "totalDeltaPercentMedian": -3.1496062992125986,
+    "totalDeltaPercentMin": -3.1496062992125986,
+    "totalDeltaPercentMax": -3.1496062992125986,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-snapshot-playwright-modal",
+    "routes": [
+      "auto-snapshot",
+      "core.filterAutomatic/auto-snapshot-playwright-modal",
+      "opencode.lossless/auto-snapshot-playwright-modal"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 2,
+    "totalDeltaPercentMedian": -8.167770419426049,
+    "totalDeltaPercentMin": -8.167770419426049,
+    "totalDeltaPercentMax": -8.167770419426049,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-snapshot-devtools-modal",
+    "routes": [
+      "auto-snapshot",
+      "core.filterAutomatic/auto-snapshot-devtools-modal",
+      "opencode.lossless/auto-snapshot-devtools-modal"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 2,
+    "totalDeltaPercentMedian": -2.2304832713754648,
+    "totalDeltaPercentMin": -2.2304832713754648,
+    "totalDeltaPercentMax": -2.2304832713754648,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-cdp-modal",
+    "routes": [
+      "auto-cdp",
+      "core.filterAutomatic/auto-cdp-modal",
+      "opencode.lossless/auto-cdp-modal"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 2,
+    "totalDeltaPercentMedian": -8.855725623582767,
+    "totalDeltaPercentMin": -9.183673469387756,
+    "totalDeltaPercentMax": -8.527777777777779,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-json-playwright-dom",
+    "routes": [
+      "auto-json",
+      "core.filterAutomatic/auto-json-playwright-dom",
+      "opencode.lossless/auto-json-playwright-dom"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 2,
+    "totalDeltaPercentMedian": -16.53944020356234,
+    "totalDeltaPercentMin": -16.53944020356234,
+    "totalDeltaPercentMax": -16.53944020356234,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-json-mcp-json",
+    "routes": [
+      "auto-json",
+      "core.filterAutomatic/auto-json-mcp-json",
+      "opencode.lossless/auto-json-mcp-json"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 2,
+    "totalDeltaPercentMedian": -13.49862258953168,
+    "totalDeltaPercentMin": -13.49862258953168,
+    "totalDeltaPercentMax": -13.49862258953168,
+    "regressivePairs": []
+  },
+  {
+    "case": "auto-json-mcp-ndjson",
+    "routes": [
+      "auto-json",
+      "core.filterAutomatic/auto-json-mcp-ndjson",
+      "opencode.lossless/auto-json-mcp-ndjson"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 0,
+    "totalDeltaPercentMedian": null,
+    "totalDeltaPercentMin": null,
+    "totalDeltaPercentMax": null,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-cargo-test",
+    "routes": [
+      "cargo-test"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -43.309580364212195,
+    "totalDeltaPercentMin": -43.309580364212195,
+    "totalDeltaPercentMax": -43.309580364212195,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-cargo-build",
+    "routes": [
+      "cargo-build"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -27.156549520766774,
+    "totalDeltaPercentMin": -27.156549520766774,
+    "totalDeltaPercentMax": -27.156549520766774,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-cargo-check",
+    "routes": [
+      "cargo-check"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -28.282828282828284,
+    "totalDeltaPercentMin": -28.282828282828284,
+    "totalDeltaPercentMax": -28.282828282828284,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-pytest",
+    "routes": [
+      "pytest"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -17.79497098646035,
+    "totalDeltaPercentMin": -17.79497098646035,
+    "totalDeltaPercentMax": -17.79497098646035,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-go-test-verbose",
+    "routes": [
+      "go-test-verbose"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -45.14492753623188,
+    "totalDeltaPercentMin": -45.14492753623188,
+    "totalDeltaPercentMax": -45.14492753623188,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-git-status",
+    "routes": [
+      "git-status"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -15.753424657534246,
+    "totalDeltaPercentMin": -15.753424657534246,
+    "totalDeltaPercentMax": -15.753424657534246,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-rg",
+    "routes": [
+      "rg"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -2.771362586605081,
+    "totalDeltaPercentMin": -2.771362586605081,
+    "totalDeltaPercentMax": -2.771362586605081,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-node-test",
+    "routes": [
+      "node-test"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -63.76889848812095,
+    "totalDeltaPercentMin": -63.76889848812095,
+    "totalDeltaPercentMax": -63.76889848812095,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-biome",
+    "routes": [
+      "biome"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -17.335766423357665,
+    "totalDeltaPercentMin": -17.335766423357665,
+    "totalDeltaPercentMax": -17.335766423357665,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-cargo-clippy",
+    "routes": [
+      "cargo-clippy"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -5.23156089193825,
+    "totalDeltaPercentMin": -5.23156089193825,
+    "totalDeltaPercentMax": -5.23156089193825,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-docker-ps",
+    "routes": [
+      "docker-ps"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": 0.25906735751295334,
+    "totalDeltaPercentMin": 0.25906735751295334,
+    "totalDeltaPercentMax": 0.25906735751295334,
+    "regressivePairs": [
+      1
+    ]
+  },
+  {
+    "case": "profile-eslint",
+    "routes": [
+      "eslint"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": 0.0,
+    "totalDeltaPercentMin": 0.0,
+    "totalDeltaPercentMax": 0.0,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-go-mod",
+    "routes": [
+      "go-mod"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -10.897435897435898,
+    "totalDeltaPercentMin": -10.897435897435898,
+    "totalDeltaPercentMax": -10.897435897435898,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-go-test-json",
+    "routes": [
+      "go-test-json"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -18.69590305828044,
+    "totalDeltaPercentMin": -18.69590305828044,
+    "totalDeltaPercentMax": -18.69590305828044,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-pnpm-install",
+    "routes": [
+      "pnpm-install"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -79.25696594427245,
+    "totalDeltaPercentMin": -79.25696594427245,
+    "totalDeltaPercentMax": -79.25696594427245,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-pylint",
+    "routes": [
+      "pylint"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -18.40277777777778,
+    "totalDeltaPercentMin": -18.40277777777778,
+    "totalDeltaPercentMax": -18.40277777777778,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-pyright",
+    "routes": [
+      "pyright"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -17.618110236220474,
+    "totalDeltaPercentMin": -17.618110236220474,
+    "totalDeltaPercentMax": -17.618110236220474,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-ruff",
+    "routes": [
+      "ruff"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -14.131736526946108,
+    "totalDeltaPercentMin": -14.131736526946108,
+    "totalDeltaPercentMax": -14.131736526946108,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-tsc",
+    "routes": [
+      "tsc"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -74.3010752688172,
+    "totalDeltaPercentMin": -74.3010752688172,
+    "totalDeltaPercentMax": -74.3010752688172,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-turbo",
+    "routes": [
+      "turbo"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -9.039010466222646,
+    "totalDeltaPercentMin": -9.039010466222646,
+    "totalDeltaPercentMax": -9.039010466222646,
+    "regressivePairs": []
+  },
+  {
+    "case": "profile-docker-ps-running",
+    "routes": [
+      "docker-ps"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": 0.1457725947521866,
+    "totalDeltaPercentMin": 0.1457725947521866,
+    "totalDeltaPercentMax": 0.1457725947521866,
+    "regressivePairs": [
+      1
+    ]
+  },
+  {
+    "case": "profile-turbo-direct",
+    "routes": [
+      "turbo"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -15.98477640342531,
+    "totalDeltaPercentMin": -15.98477640342531,
+    "totalDeltaPercentMax": -15.98477640342531,
+    "regressivePairs": []
+  },
+  {
+    "case": "gh-log-named",
+    "routes": [
+      "gh-log"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -54.92699095225298,
+    "totalDeltaPercentMin": -54.92699095225298,
+    "totalDeltaPercentMax": -54.92699095225298,
+    "regressivePairs": []
+  },
+  {
+    "case": "gh-log-unknown",
+    "routes": [
+      "gh-log"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -54.927344782034346,
+    "totalDeltaPercentMin": -54.927344782034346,
+    "totalDeltaPercentMax": -54.927344782034346,
+    "regressivePairs": []
+  },
+  {
+    "case": "gh-log-failed-unknown",
+    "routes": [
+      "gh-log-failed"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -49.59742351046699,
+    "totalDeltaPercentMin": -49.59742351046699,
+    "totalDeltaPercentMax": -49.59742351046699,
+    "regressivePairs": []
+  },
+  {
+    "case": "summarize-shell-recall",
+    "routes": [
+      "summarize-bash"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": 36.40785444064132,
+    "totalDeltaPercentMin": 36.40785444064132,
+    "totalDeltaPercentMax": 36.40785444064132,
+    "regressivePairs": [
+      1
+    ]
+  },
+  {
+    "case": "summarize-read-recall",
+    "routes": [
+      "summarize-read"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": 25.831157528285466,
+    "totalDeltaPercentMin": 25.831157528285466,
+    "totalDeltaPercentMax": 25.831157528285466,
+    "regressivePairs": [
+      1
+    ]
+  },
+  {
+    "case": "summarize-webfetch-recall",
+    "routes": [
+      "summarize-webfetch"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": 60.311284046692606,
+    "totalDeltaPercentMin": 60.311284046692606,
+    "totalDeltaPercentMax": 60.311284046692606,
+    "regressivePairs": [
+      1
+    ]
+  },
+  {
+    "case": "native-curl-json-lexemes",
+    "routes": [
+      "native.foreground/curl-json"
+    ],
+    "status": "FAIL de qualidade",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": 23.930846223839854,
+    "totalDeltaPercentMin": 23.930846223839854,
+    "totalDeltaPercentMax": 23.930846223839854,
+    "regressivePairs": [
+      1
+    ]
+  },
+  {
+    "case": "native-bun-install",
+    "routes": [
+      "native.terminal-session/bun-install"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -0.8869179600886918,
+    "totalDeltaPercentMin": -0.8869179600886918,
+    "totalDeltaPercentMax": -0.8869179600886918,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-bun-build",
+    "routes": [
+      "native.terminal-session/bun-build",
+      "native.foreground/yarn-run-modern (no frame; same-byte replay)"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -4.3478260869565215,
+    "totalDeltaPercentMin": -4.3478260869565215,
+    "totalDeltaPercentMax": -4.3478260869565215,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-bun-test",
+    "routes": [
+      "native.terminal-session/bun-test"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -4.016064257028113,
+    "totalDeltaPercentMin": -4.016064257028113,
+    "totalDeltaPercentMax": -4.016064257028113,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-tsgo-warm",
+    "routes": [
+      "native.foreground/tsgo",
+      "native.foreground/tsc (same captured grammar; same-byte replay)"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -18.025751072961373,
+    "totalDeltaPercentMin": -18.025751072961373,
+    "totalDeltaPercentMax": -18.025751072961373,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-vite-build",
+    "routes": [
+      "native.foreground/vite"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -0.22271714922049,
+    "totalDeltaPercentMin": -0.22271714922049,
+    "totalDeltaPercentMax": -0.22271714922049,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-vitest-run",
+    "routes": [
+      "native.foreground/vitest"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -0.44510385756676557,
+    "totalDeltaPercentMin": -0.44510385756676557,
+    "totalDeltaPercentMax": -0.44510385756676557,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-npm-run",
+    "routes": [
+      "native.foreground/npm-run"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -2.62582056892779,
+    "totalDeltaPercentMin": -2.62582056892779,
+    "totalDeltaPercentMax": -2.62582056892779,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-pnpm-run",
+    "routes": [
+      "native.foreground/pnpm-run",
+      "native.foreground/bun-run (same plain frame; same-byte replay)"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -2.745995423340961,
+    "totalDeltaPercentMin": -2.745995423340961,
+    "totalDeltaPercentMax": -2.745995423340961,
+    "regressivePairs": []
+  },
+  {
+    "case": "native-yarn-run",
+    "routes": [
+      "native.foreground/yarn-run"
+    ],
+    "status": "BLOQUEADO/PARCIAL",
+    "validPairs": 1,
+    "totalDeltaPercentMedian": -2.6030368763557483,
+    "totalDeltaPercentMin": -2.6030368763557483,
+    "totalDeltaPercentMax": -2.6030368763557483,
+    "regressivePairs": []
+  }
+]
