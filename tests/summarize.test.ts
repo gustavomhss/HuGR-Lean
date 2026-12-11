@@ -111,7 +111,7 @@ test("read line-number prefixes compact losslessly; large reads cap with an offs
   const capped = summarize({ tool: "read", output: big });
   assert.equal(capped.status, "summarized");
   if (capped.status !== "summarized") return;
-  assert.ok(bytes(capped.replacement) <= defaultSummarizeOptions.readCapBytes);
+  assert.ok(bytes(capped.replacement) <= defaultSummarizeOptions.readCapBytes / 2);
   const last = Number(/Showing lines 1-(\d+)\. Use offset=(\d+) to continue/.exec(capped.replacement)?.[1]);
   assert.ok(last > 50 && last < 600);
   assert.ok(capped.replacement.endsWith(`Use offset=${last + 1} to continue.)\n</content>`));
@@ -120,6 +120,20 @@ test("read line-number prefixes compact losslessly; large reads cap with an offs
   assert.ok(kept.status === "summarized" && kept.replacement.endsWith("</content>\n<system-reminder>\nkeep me\n</system-reminder>"));
   const odd = big.replace("\n300: ", "\n301: ");
   assert.equal(summarize({ tool: "read", output: odd }).status, "unchanged");
+});
+
+test("read views that fit the configured cap remain complete beyond the partial preview budget", () => {
+  const original = readOutput(10, 75, "(End of file - total 84 lines)");
+  const result = summarize({ tool: "read", output: original });
+  assert.equal(result.status, "rewritten");
+  if (result.status !== "rewritten") return;
+  assert.ok(result.outputBytes > defaultSummarizeOptions.readCapBytes / 2);
+  assert.ok(result.outputBytes <= defaultSummarizeOptions.readCapBytes);
+  assert.ok(result.replacement.includes('const v74 = '));
+  assert.match(result.replacement, /\(End of file - total 84 lines\)/);
+  assert.doesNotMatch(result.replacement, /PARTIAL|full output:/);
+  const exact = summarize({ tool: "read", output: original }, { readLineNumbers: true });
+  assert.equal(exact.status, "unchanged");
 });
 
 test("webfetch caps at 8 KB; grep and glob pass through existing automatic views", () => {

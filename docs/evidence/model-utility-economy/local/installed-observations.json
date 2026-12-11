@@ -1,0 +1,76 @@
+{
+  "status": "local-preparation-only",
+  "sourceBase": "172f2deac511aae6f9ddcef0c2c01fee7ae735af",
+  "casesSha256": "7d4da742c68af20633925f7ff4495e80d7dbb44f6f055a7df510fa4817bf7f64",
+  "tokenizer": "@dqbd/tiktoken@1.0.22 o200k_base",
+  "modelCalls": 0,
+  "completeTaskTokenClaim": false,
+  "candidateDistributionSha256": "a36828cf612ab359b19c4abcb472645e3ab3cc8dcb2e28c8f947bbb3db2478be",
+  "results": [
+    {
+      "case": "summarize-read-recall",
+      "nativeBytes": 22080,
+      "leanBytes": 4076,
+      "nativeTokens": 4417,
+      "leanTokens": 801,
+      "observationTokenReductionPercent": 81.86551958342767,
+      "past70": true,
+      "nativeSha256": "605da49742ad4aeba750b2114d6098378a2c7dcfa7ecc63683226750b461f2a6",
+      "leanSha256": "f88d94197c29a4a1d2b234cdeb6cbaa539aba15f595e48a1ab7185caef1f527a",
+      "lastVisibleSourceLine": 42,
+      "lexicalRoundTrip": null
+    },
+    {
+      "case": "read-prefix-visible",
+      "nativeBytes": 22100,
+      "leanBytes": 4086,
+      "nativeTokens": 4444,
+      "leanTokens": 814,
+      "observationTokenReductionPercent": 81.68316831683168,
+      "past70": true,
+      "nativeSha256": "df272213d09f1efdfdf37f5d0f4e30afde59c9dcf15d3684e9637f41448e1497",
+      "leanSha256": "16aa0d529f338174591d43a4a0e84ae1d1431622bb493995c65a63fd1e507797",
+      "lastVisibleSourceLine": 42,
+      "lexicalRoundTrip": null
+    },
+    {
+      "case": "read-prefix-omitted",
+      "nativeBytes": 22100,
+      "leanBytes": 4086,
+      "nativeTokens": 4444,
+      "leanTokens": 814,
+      "observationTokenReductionPercent": 81.68316831683168,
+      "past70": true,
+      "nativeSha256": "df272213d09f1efdfdf37f5d0f4e30afde59c9dcf15d3684e9637f41448e1497",
+      "leanSha256": "16aa0d529f338174591d43a4a0e84ae1d1431622bb493995c65a63fd1e507797",
+      "lastVisibleSourceLine": 42,
+      "lexicalRoundTrip": null
+    },
+    {
+      "case": "native-curl-json-no-collision",
+      "nativeBytes": 4791,
+      "leanBytes": 878,
+      "nativeTokens": 1664,
+      "leanTokens": 310,
+      "observationTokenReductionPercent": 81.3701923076923,
+      "past70": true,
+      "nativeSha256": "a5d293e372bec7e0713346a4ae660c1f53e2ec369cee97ba5b79e73c0e4f9f52",
+      "leanSha256": "a09412f80def8cd1fd8b61b79fa0dbd8a3dc28a3f39b5dda0217bb649ee6335b",
+      "lastVisibleSourceLine": null,
+      "lexicalRoundTrip": true
+    },
+    {
+      "case": "native-curl-json-lexemes",
+      "nativeBytes": 4779,
+      "leanBytes": 877,
+      "nativeTokens": 1664,
+      "leanTokens": 310,
+      "observationTokenReductionPercent": 81.3701923076923,
+      "past70": true,
+      "nativeSha256": "d6f2150894b94dbb4464f9f360874a8bce9097cc50000a78c745bf5a4b3f688e",
+      "leanSha256": "77ec69d5bcc863507aa1682fc4389e8240a11967908824c01f2e2e63a43af69d",
+      "lastVisibleSourceLine": null,
+      "lexicalRoundTrip": true
+    }
+  ]
+}

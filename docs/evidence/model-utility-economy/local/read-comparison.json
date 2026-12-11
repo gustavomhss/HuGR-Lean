@@ -1,0 +1,35 @@
+{
+  "sourceBase": "172f2deac511aae6f9ddcef0c2c01fee7ae735af",
+  "originalCase": "summarize-read-recall",
+  "originalBytes": 22080,
+  "originalSha256": "605da49742ad4aeba750b2114d6098378a2c7dcfa7ecc63683226750b461f2a6",
+  "sourceSha256": "28211f75955bbfafb7ebe4b899d89c9eb59f74f8a36180201ca41d79d7935d85",
+  "before": {
+    "bytes": 8171,
+    "sha256": "f24a25cf1ff1a8f171aaa214dc5c32aceface33f626411c2a323da7108694980",
+    "lastSourceLine": 87
+  },
+  "after": {
+    "bytes": 4076,
+    "sha256": "1a3f6111523f1577b073c91b2090cbf6ea1d0bc48e2c94c0c4be8b4f5e1cd882",
+    "lastSourceLine": 42
+  },
+  "byteReductionBefore": 0.6299365942028985,
+  "byteReductionAfter": 0.8153985507246377,
+  "targets": [
+    {
+      "sourceLine": 65,
+      "identifier": "placeholder_064",
+      "visibleBefore": true,
+      "visibleAfter": false
+    },
+    {
+      "sourceLine": 177,
+      "identifier": "auditPolicy",
+      "visibleBefore": false,
+      "visibleAfter": false
+    }
+  ],
+  "newInferencePerformed": false,
+  "tokenSavingsClaim": false
+}
