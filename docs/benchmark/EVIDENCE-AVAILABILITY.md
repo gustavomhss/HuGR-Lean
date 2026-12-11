@@ -6,6 +6,10 @@ Read this page with the [extension results](EXTENSION-RESULTS.md) and the
 7 December 2026. It is an inventory of accessible evidence, not a fresh
 benchmark, new model campaign, or verification of future release bytes.
 
+For the published 0.8.0 task-level model and token audit, see the
+[validation brief](LEAN-080-MODEL-UTILITY-BRIEF.md) and
+[evidence matrix](LEAN-080-MODEL-UTILITY-MATRIX.md).
+
 | Measurement | Evidence retained in Git | External evidence and replay boundary |
 | --- | --- | --- |
 | Docker default tables | [Raw and expected captures](../../fixtures/profiles/docker-ps) and native receipt with SHA-256 | Offline byte comparison is possible without live Docker. Fresh native testing exercises a different observation. |

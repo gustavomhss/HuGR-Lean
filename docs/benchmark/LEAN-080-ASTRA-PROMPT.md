@@ -1,0 +1,15 @@
+# Prompt para o Astra
+
+Copie o bloco abaixo.
+
+```text
+Astra, feche a validação de qualidade e economia real de tokens do HuGR-Lean que já está na main. Use o repositório gustavomhss/HuGR-Lean, branch de handoff codex/lean-v080-model-utility-handoff, e leia AGENTS.md, PLAN.md e src/types.ts primeiro. Depois leia docs/benchmark/LEAN-080-MODEL-UTILITY-BRIEF.md e LEAN-080-MODEL-UTILITY-MATRIX.md.
+
+A base a validar é delivery/github-ready no SHA 624da70d48e601b9e602790db987ecf7e57284d3, igual à tag v0.8.0. Use o pacote publicado hugr-lean@0.8.0, SHA-256 e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687, para provar o comportamento instalado. A branch de handoff tem o material de trabalho. PRs em desenvolvimento e pesquisa que não roda nessa base ficam fora da fila, inclusive a variante estrutural nova de Docker/Turbo. As rotas já publicadas de Docker/Turbo entram.
+
+Antes de marcar algo como pendente ou iniciar uma rodada nova, investigue a fundo se aquela prova já existe. Confira PRs e suas discussões, commits antigos e tags, releases, CI, jobs, artifacts, recibos brutos, scripts e resultados arquivados. Confira o #236 e investigue provas downstream quando houver identidade verificável de pacote/rota. Recalcule a qualidade e os totais a partir do recibo primário. Atribua cada prova ao SHA/pacote, caminho, ferramenta, workload, modelo/harness e condições exatas. Recibo de outro pacote pode ser reaproveitado no recorte cuja equivalência executável e de entrada você demonstrar. Valide onde ele realmente se aplica. Procure os casos negativos e as tentativas descartadas também. A matriz do handoff é um ponto de partida, e eu espero que você encontre provas que ficaram fora dessa primeira triagem.
+
+Feche primeiro uma matriz do que já passou, falhou, é parcial, ficou inconclusivo, falta ou é apenas passagem nativa. Reuse tudo que estiver comprovado. Faça novas provas só das lacunas identificadas, em ambiente isolado, por CI focada e com os caminhos/provedores e orçamentos permitidos. Se uma dependência for realmente indisponível, registre o bloqueio e continue as demais. O crivo é o agente resolver a mesma tarefa com a mesma qualidade gastando menos tokens no total. Use A/B real Lean desligado/ligado, mesmo cenário, modelo, harness, configuração e gabarito, sessões novas, ordem alternada e repetições. Some entrada e saída reportadas pelo provedor, incluindo raciocínio e cache sem duplicar subcontagens, e todas as chamadas, recalls, leituras extras e retries. Mostre quando o input cai mas o output ou o total sobe. Preservação, bytes, tokenizer local, smoke de host e resultados de pesquisa continuam válidos no escopo próprio.
+
+Trabalhe num worktree isolado. Entregue um PR draft de validação com matriz por funcionalidade e entrada, índice de evidência reaproveitada, provas novas com links, resultados por par, conclusão de go-live em português simples e os casos que ainda ficaram sem prova. Preserve os resultados negativos. Faça somente a validação do runtime entregue. Não faça merge, tag, publicação ou alteração de comportamento da main.
+```
