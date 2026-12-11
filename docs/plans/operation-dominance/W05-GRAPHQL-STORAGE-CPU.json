@@ -1,0 +1,50 @@
+{
+  "schema": "hugr-lean/dominance/w05-storage-cpu-study/2",
+  "candidate": "86d2dfe0b16241cd888b0671c2b4626fdea93518",
+  "disposition": "EXPLORATORY_CPU_VALIDATION_PASS",
+  "scope": "Three sequential in-memory passes over all 176 already-loaded actual raw-record byte buffers. Exact pinned RawStore UTF-8 decoding, JSON parsing and schema checking and projection to the same metadata fields that scan retains. No decoded text retained by timed outputs. Filesystem metadata/locking/IO/publication/cleanup/imports/input loading and independent result checks excluded.",
+  "interpretation": "Finite CPU-only observations, not an end-to-end lower-bound proof or packed-format performance prediction. Do not subtract these durations or quantiles from the primary reducer/list timings. All three passes, including the first, are reported; warmed inputs and runtime reuse remain explicit. Preloaded expected records remain in memory; this is not the production heap shape.",
+  "sourceSha256": "bd05f552413e611c520d7247fe2969b1707237bf3b4fd97074dac3247d027dde",
+  "rawSourceSha256": "fd91d1de941a69be23d563d4928a0a7b1e19c7375a3a6a87a1a2ee0573b8c7b4",
+  "actualValidationBodySha256": "ce2f9e1cca6e9cac9e4a74d3557459f6be1f36e131d39cddc559dda5ead5f0d6",
+  "compiledValidationBodySha256": "897154e4b66be74c47afb34f1a64361ae676b598cd316eacd4b7bc4f99b097ba",
+  "inputReportSha256": "607a312c409bf694de87ed2a32f8f393df032246198ddca49211393d6ac904e3",
+  "recordCount": 176,
+  "serializedBytes": 9074840,
+  "observations": [
+    {
+      "repeat": 0,
+      "records": 176,
+      "serializedBytes": 9074840,
+      "elapsedMs": 58.52398500000001,
+      "exactMetadataVerified": true
+    },
+    {
+      "repeat": 1,
+      "records": 176,
+      "serializedBytes": 9074840,
+      "elapsedMs": 44.47122800000005,
+      "exactMetadataVerified": true
+    },
+    {
+      "repeat": 2,
+      "records": 176,
+      "serializedBytes": 9074840,
+      "elapsedMs": 17.71692999999999,
+      "exactMetadataVerified": true
+    }
+  ],
+  "medianCpuMs": 44.47122800000005,
+  "maximumCpuMs": 58.52398500000001,
+  "node": "v24.24.0",
+  "platform": "linux",
+  "originalProductionSourceUnchanged": true,
+  "inputBuffersLoadedBeforeTiming": true,
+  "timedOutputsRetainText": false,
+  "untimedExactTextCheckAfterAllObservations": true,
+  "modelCalls": 0,
+  "producerCalls": 0,
+  "productionQualified": false,
+  "latencyTargetQualified": false,
+  "packedFormatImplemented": false
+}

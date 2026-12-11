@@ -1,0 +1,76 @@
+name: dominance W05 GraphQL numeric defaults
+on:
+  workflow_dispatch:
+  push:
+    branches: [dominance/w05-graphql-introspection]
+    paths:
+      - scripts/dominance/w05-graphql-numeric-*.mjs
+      - .github/workflows/dominance-w05-graphql-numeric.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Freeze runtime and all historical qualification sources
+        run: |
+          git diff --exit-code 86d2dfe0b16241cd888b0671c2b4626fdea93518 HEAD -- . ':(exclude)scripts/dominance/w05-graphql-numeric-*.mjs' ':(exclude).github/workflows/dominance-w05-graphql-numeric.yml' ':(exclude)docs/plans/operation-dominance/W05-GRAPHQL-NUMERIC*.md' ':(exclude)scripts/dominance/w05-graphql-description-*.mjs' ':(exclude)tests/w05-graphql-description-dictionary.test.mjs' ':(exclude)docs/plans/operation-dominance/W05-GRAPHQL-DESCRIPTION-DICTIONARY*' ':(exclude)scripts/dominance/w05-graphql-storage-read-study.mjs' ':(exclude)scripts/dominance/w05-graphql-storage-cpu-study.mjs' ':(exclude)scripts/dominance/w05-graphql-storage-cpu-retained-study.mjs' ':(exclude)docs/plans/operation-dominance/W05-GRAPHQL-STORAGE-READ-STUDY*' ':(exclude)docs/plans/operation-dominance/W05-GRAPHQL-STORAGE-CPU*'
+          for f in scripts/dominance/w05-graphql-numeric-*.mjs; do node --check "$f"; done
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          npm run structure
+          node scripts/check-architecture.mjs
+          node scripts/check-documentation.mjs
+          node --import tsx --test tests/architecture-ledger.test.ts tests/documentation-current.test.ts
+      - name: Build immutable runtime and independent pinned oracles
+        run: |
+          npm run build
+          git worktree add --detach "$RUNNER_TEMP/w05-numeric-control" 2a0d1b6648cd1f349827177f2febccacbfe6e104
+          git worktree add --detach "$RUNNER_TEMP/w05-numeric-package-base" ff7cb68c7c93f34333799517f0421d96b6913ece
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/w05-numeric-control/node_modules"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/w05-numeric-package-base/node_modules"
+          npm --prefix "$RUNNER_TEMP/w05-numeric-control" run build
+          npm --prefix "$RUNNER_TEMP/w05-numeric-package-base" run build
+          npm install --prefix "$RUNNER_TEMP/numeric-oracles" --save-exact --ignore-scripts --no-audit --no-fund graphql@16.11.0 @dqbd/tiktoken@1.0.22
+          test -x /usr/bin/curl && test -x /usr/bin/ruby && command -v python3 && command -v openssl
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-sized-1ebbb5aadb623570d3aee897a7d0600db1affe84
+          run-id: 48875948288
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/sized-evidence
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-validity-56390a0ce0006b10c8022e8ecb3f66239932d99d
+          run-id: 48693643035
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/validity-audit
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-composition-52aa44593298b2d81701e5f017c4f3db7c8dd28f
+          run-id: 48825275422
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/prior-composition
+      - name: Replay original semantics and qualify numeric defaults
+        run: node scripts/dominance/w05-graphql-numeric-study.mjs "$RUNNER_TEMP/sized-evidence" "$RUNNER_TEMP/validity-audit" "$RUNNER_TEMP/numeric-oracles" "$RUNNER_TEMP/numeric-results/semantic"
+      - name: Reject isolated noncanonical numeric admission mutation
+        run: node scripts/dominance/w05-graphql-numeric-mutation.mjs "$RUNNER_TEMP/numeric-results/mutation"
+      - name: Verify installed outputs, real recoveries and native boundaries
+        run: node --import tsx scripts/dominance/w05-graphql-numeric-native.mjs "$RUNNER_TEMP/numeric-results/semantic" "$RUNNER_TEMP/w05-numeric-package-base" "$RUNNER_TEMP/w05-numeric-control" "$RUNNER_TEMP/prior-composition" "$RUNNER_TEMP/numeric-oracles" "$RUNNER_TEMP/numeric-results/native"
+      - name: Recompute every complete output and recall from persisted bytes
+        run: node scripts/dominance/w05-graphql-numeric-audit.mjs "$RUNNER_TEMP/numeric-results" "$RUNNER_TEMP/numeric-oracles"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-graphql-numeric-${{ github.sha }}
+          path: ${{ runner.temp }}/numeric-results/
+          if-no-files-found: warn

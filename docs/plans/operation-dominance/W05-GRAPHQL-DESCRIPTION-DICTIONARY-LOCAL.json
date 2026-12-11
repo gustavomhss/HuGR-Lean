@@ -1,0 +1,1611 @@
+{
+  "schema": "hugr-lean/dominance/w05-description-dictionary-diagnostic/1",
+  "disposition": "DIAGNOSTIC_ONLY_NO_PROMOTION",
+  "sourceBaselineReportSha256": "d6f084f9f31b39da0fd7f6b99bff86667a663275abe8a186d25618ae2fa34671",
+  "sourceExperimentCommit": "1ebbb5aadb623570d3aee897a7d0600db1affe84",
+  "frozenControlCommit": "2a0d1b6648cd1f349827177f2febccacbfe6e104",
+  "studySourceSha256": "63c0a46cab25168ae0b95e6b6e646d3fb7be9921c8d2ca40e9c66fda40974a06",
+  "codecSourceSha256": "f9b0be586b54f6fe25fcca5ebf08b885fdd2aabe7a6abe36e372bcaa6de50fc7",
+  "tokenizer": {
+    "package": "js-tiktoken",
+    "version": "1.0.21",
+    "encoding": "o200k_base",
+    "allowedSpecial": [],
+    "disallowedSpecial": [],
+    "packageJsonSha256": "5040ae37366971233fd53ef33360bc8d94159fa55c0c541f5663980b53b6b3b3",
+    "moduleSha256": "e0f5359f32d5cf67c4b6d9ac20d4a27e2c7dc8d124b1f0599faf6fe620095943"
+  },
+  "nodeVersion": "v24.24.0",
+  "observations": 608,
+  "eligibleObservations": 384,
+  "transformedObservations": 352,
+  "unchangedRefusals": 256,
+  "uniqueAdmittedSources": 22,
+  "uniqueBodies": 11,
+  "cohortDecisions": 96,
+  "currentPassedCohorts": 64,
+  "hypotheticalPassedCohorts": 64,
+  "sources": [
+    {
+      "identity": "development/tiny-compact",
+      "sourceSha": "4e5402647187d0bfd38b93c5763e722bdf09b4d08981bae228febd338930d364",
+      "sourceBytes": 18693,
+      "recallPath": "growing-store/recalls/0-0.bin"
+    },
+    {
+      "identity": "development/tiny-pretty",
+      "sourceSha": "fbde1fe0e37a0bdcfea72c44c197254270e7da2c1987d4b14c81aaf14f4c8147",
+      "sourceBytes": 36484,
+      "recallPath": "growing-store/recalls/0-1.bin"
+    },
+    {
+      "identity": "development/commerce-compact",
+      "sourceSha": "5d54c22d878f71b0bb4564b2a3f874eb4a9f970be9c4ed4b5e8e52f982611f64",
+      "sourceBytes": 36180,
+      "recallPath": "growing-store/recalls/0-2.bin"
+    },
+    {
+      "identity": "development/commerce-pretty",
+      "sourceSha": "f70c9cfc26513066f47108bcaa51707a4339a5a4977fd1478c9cfadbbfc466ee",
+      "sourceBytes": 75915,
+      "recallPath": "growing-store/recalls/0-3.bin"
+    },
+    {
+      "identity": "development/workflow-compact",
+      "sourceSha": "6552980ee5bff70d2cdc53c4b951653cd429d10b3818624228e267e3e290099e",
+      "sourceBytes": 37896,
+      "recallPath": "growing-store/recalls/0-4.bin"
+    },
+    {
+      "identity": "development/workflow-pretty",
+      "sourceSha": "1f737fe1945e70dae3ff17956ed0a3eaa27a5150f931c48cc70825275051be1b",
+      "sourceBytes": 80355,
+      "recallPath": "growing-store/recalls/0-5.bin"
+    },
+    {
+      "identity": "development/logistics-compact",
+      "sourceSha": "b53e08e3822d07173ee7c4afc14de3465cde9aecc13aabf089ff02dd52903a2b",
+      "sourceBytes": 34134,
+      "recallPath": "growing-store/recalls/0-6.bin"
+    },
+    {
+      "identity": "development/logistics-pretty",
+      "sourceSha": "b2768a5e27e2454720ceba07939d904e3e45965f30c1afda71ac23a7c33bbab2",
+      "sourceBytes": 71027,
+      "recallPath": "growing-store/recalls/0-7.bin"
+    },
+    {
+      "identity": "holdout/library-compact",
+      "sourceSha": "0c8aeaab66cca82ef888bd97eb2aa61875b9d72c9a75f4c5b57c146634c0059d",
+      "sourceBytes": 33886,
+      "recallPath": "growing-store/recalls/0-14.bin"
+    },
+    {
+      "identity": "holdout/library-pretty",
+      "sourceSha": "f5f15404241b405ab051bd3b09d0afa18346ce6f5021b5cc492cfc166d7d55e9",
+      "sourceBytes": 70970,
+      "recallPath": "growing-store/recalls/0-15.bin"
+    },
+    {
+      "identity": "holdout/telemetry-compact",
+      "sourceSha": "cc2096df961d17ea23ea466603376ad8d181616c15fb492e7130296f5b7be381",
+      "sourceBytes": 31961,
+      "recallPath": "growing-store/recalls/0-16.bin"
+    },
+    {
+      "identity": "holdout/telemetry-pretty",
+      "sourceSha": "950e0273b23fd87ed4b8558cfef78508f5ffa784b50f7a885e6d9adcebb2db76",
+      "sourceBytes": 66309,
+      "recallPath": "growing-store/recalls/0-17.bin"
+    },
+    {
+      "identity": "holdout/finance-compact",
+      "sourceSha": "c087f06261a67e16d4b60b7324debc6b815b5fb7b55d346c48f1e6555c1e36a4",
+      "sourceBytes": 32999,
+      "recallPath": "growing-store/recalls/0-20.bin"
+    },
+    {
+      "identity": "holdout/finance-pretty",
+      "sourceSha": "ab5b17dad1670a7b00968f9f25fb90f27ab5b896c405f0fbde046238e8e57dcc",
+      "sourceBytes": 68900,
+      "recallPath": "growing-store/recalls/0-21.bin"
+    },
+    {
+      "identity": "v3/gallery-exhibits",
+      "sourceSha": "d7a1be41c2e8477e2ee0e6086db2226f63281a1453aeff2a6c1a85083289156f",
+      "sourceBytes": 26464,
+      "recallPath": "growing-store/recalls/0-30.bin"
+    },
+    {
+      "identity": "v3/gallery-room",
+      "sourceSha": "a7c4b7ef8e078bcc3f0a0bcb591481df2deae1fd57929dc13ab4705cb263f18c",
+      "sourceBytes": 53590,
+      "recallPath": "growing-store/recalls/0-31.bin"
+    },
+    {
+      "identity": "v3/orchard-harvest",
+      "sourceSha": "e12539a7753c6ea3fb10bd86ac4fb8d5cb697422c8df1ee64b8f63822a631dae",
+      "sourceBytes": 28638,
+      "recallPath": "growing-store/recalls/0-32.bin"
+    },
+    {
+      "identity": "v3/orchard-plot",
+      "sourceSha": "dd3fcf69e696f2f720468724a02b202b6ba9aac4b0b5ff50fe8ef78b268d233d",
+      "sourceBytes": 58691,
+      "recallPath": "growing-store/recalls/0-33.bin"
+    },
+    {
+      "identity": "v3/festival-program",
+      "sourceSha": "b086c66616de70865cc8ebbc7485ff6b24f90334ed0dabf8a413967057e5cbc4",
+      "sourceBytes": 51959,
+      "recallPath": "growing-store/recalls/0-34.bin"
+    },
+    {
+      "identity": "v3/festival-venue",
+      "sourceSha": "f116d4331ac8df9bd2ba34bd9289ee7aca60d2baae78d08d01272688e5229c5e",
+      "sourceBytes": 25740,
+      "recallPath": "growing-store/recalls/0-35.bin"
+    },
+    {
+      "identity": "v3/workshop-jobs",
+      "sourceSha": "a3b58e83c243cd579a25c0937de5afaec929a4311d159221e96305cd06f3b110",
+      "sourceBytes": 53094,
+      "recallPath": "growing-store/recalls/0-36.bin"
+    },
+    {
+      "identity": "v3/workshop-machine",
+      "sourceSha": "a6042a4c692602939ec32f446b12f17298907815c244e1719895c0ccf38c59a0",
+      "sourceBytes": 26132,
+      "recallPath": "growing-store/recalls/0-37.bin"
+    }
+  ],
+  "bodies": [
+    {
+      "rules": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5
+        },
+        {
+          "symbol": "δ",
+          "phrase": " GraphQL",
+          "uses": 10
+        },
+        {
+          "symbol": "ε",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " operations will be rooted at",
+          "uses": 3
+        },
+        {
+          "symbol": "η",
+          "phrase": " when the `if` argument is true",
+          "uses": 2
+        }
+      ],
+      "steps": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19,
+          "beforeTokens": 1437,
+          "afterTokens": 1430,
+          "considered": 96
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8,
+          "beforeTokens": 1430,
+          "afterTokens": 1404,
+          "considered": 96
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5,
+          "beforeTokens": 1404,
+          "afterTokens": 1393,
+          "considered": 96
+        },
+        {
+          "symbol": "δ",
+          "phrase": " GraphQL",
+          "uses": 10,
+          "beforeTokens": 1393,
+          "afterTokens": 1389,
+          "considered": 86
+        },
+        {
+          "symbol": "ε",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2,
+          "beforeTokens": 1389,
+          "afterTokens": 1386,
+          "considered": 81
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " operations will be rooted at",
+          "uses": 3,
+          "beforeTokens": 1386,
+          "afterTokens": 1383,
+          "considered": 53
+        },
+        {
+          "symbol": "η",
+          "phrase": " when the `if` argument is true",
+          "uses": 2,
+          "beforeTokens": 1383,
+          "afterTokens": 1381,
+          "considered": 34
+        }
+      ],
+      "originalTokens": 1437,
+      "encodedTokens": 1381,
+      "changed": true,
+      "scope": "Data-derived description phrases only; no learned or external dictionary; model utility unknown",
+      "originalBodySha256": "bb10de04733f4d06e46918f796c1ab1034024a4234c15cc8726db1c8f22a32b9",
+      "encodedBodySha256": "54db5be35ab56e84ffa740a42ebcf1a2ba1ad5539d5bae1d0bafb3c6ed6bacf7",
+      "descriptionCount": 53,
+      "identities": [
+        "development/tiny-compact",
+        "development/tiny-pretty"
+      ],
+      "optimizerMs": 1476.189958,
+      "originalBytes": 6797,
+      "encodedBytes": 6283
+    },
+    {
+      "rules": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5
+        },
+        {
+          "symbol": "δ",
+          "phrase": " GraphQL",
+          "uses": 10
+        },
+        {
+          "symbol": "ε",
+          "phrase": "` scalar type represents",
+          "uses": 4
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2
+        },
+        {
+          "symbol": "η",
+          "phrase": " operations will be rooted at",
+          "uses": 3
+        },
+        {
+          "symbol": "θ",
+          "phrase": " when the `if` argument is true",
+          "uses": 2
+        }
+      ],
+      "steps": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19,
+          "beforeTokens": 2003,
+          "afterTokens": 1996,
+          "considered": 96
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8,
+          "beforeTokens": 1996,
+          "afterTokens": 1970,
+          "considered": 96
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5,
+          "beforeTokens": 1970,
+          "afterTokens": 1959,
+          "considered": 96
+        },
+        {
+          "symbol": "δ",
+          "phrase": " GraphQL",
+          "uses": 10,
+          "beforeTokens": 1959,
+          "afterTokens": 1955,
+          "considered": 96
+        },
+        {
+          "symbol": "ε",
+          "phrase": "` scalar type represents",
+          "uses": 4,
+          "beforeTokens": 1955,
+          "afterTokens": 1951,
+          "considered": 96
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2,
+          "beforeTokens": 1951,
+          "afterTokens": 1948,
+          "considered": 89
+        },
+        {
+          "symbol": "η",
+          "phrase": " operations will be rooted at",
+          "uses": 3,
+          "beforeTokens": 1948,
+          "afterTokens": 1945,
+          "considered": 61
+        },
+        {
+          "symbol": "θ",
+          "phrase": " when the `if` argument is true",
+          "uses": 2,
+          "beforeTokens": 1945,
+          "afterTokens": 1943,
+          "considered": 40
+        }
+      ],
+      "originalTokens": 2003,
+      "encodedTokens": 1943,
+      "changed": true,
+      "scope": "Data-derived description phrases only; no learned or external dictionary; model utility unknown",
+      "originalBodySha256": "3b5d02ea8bcfb3794846b5e653ad1f241ea7aa8d01764985d0b0b771826ccf50",
+      "encodedBodySha256": "e9bc840e988bce3fd78df5ce01ae8396d59672791d16daf68d68af508c00a596",
+      "descriptionCount": 55,
+      "identities": [
+        "development/commerce-compact",
+        "development/commerce-pretty"
+      ],
+      "optimizerMs": 2470.10842,
+      "originalBytes": 9154,
+      "encodedBytes": 8584
+    },
+    {
+      "rules": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5
+        },
+        {
+          "symbol": "δ",
+          "phrase": " GraphQL",
+          "uses": 10
+        },
+        {
+          "symbol": "ε",
+          "phrase": "` scalar type represents",
+          "uses": 4
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2
+        },
+        {
+          "symbol": "η",
+          "phrase": " operations will be rooted at",
+          "uses": 3
+        },
+        {
+          "symbol": "θ",
+          "phrase": " when the `if` argument is true",
+          "uses": 2
+        }
+      ],
+      "steps": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19,
+          "beforeTokens": 2005,
+          "afterTokens": 1998,
+          "considered": 96
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8,
+          "beforeTokens": 1998,
+          "afterTokens": 1972,
+          "considered": 96
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5,
+          "beforeTokens": 1972,
+          "afterTokens": 1961,
+          "considered": 96
+        },
+        {
+          "symbol": "δ",
+          "phrase": " GraphQL",
+          "uses": 10,
+          "beforeTokens": 1961,
+          "afterTokens": 1957,
+          "considered": 96
+        },
+        {
+          "symbol": "ε",
+          "phrase": "` scalar type represents",
+          "uses": 4,
+          "beforeTokens": 1957,
+          "afterTokens": 1953,
+          "considered": 96
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2,
+          "beforeTokens": 1953,
+          "afterTokens": 1950,
+          "considered": 89
+        },
+        {
+          "symbol": "η",
+          "phrase": " operations will be rooted at",
+          "uses": 3,
+          "beforeTokens": 1950,
+          "afterTokens": 1947,
+          "considered": 61
+        },
+        {
+          "symbol": "θ",
+          "phrase": " when the `if` argument is true",
+          "uses": 2,
+          "beforeTokens": 1947,
+          "afterTokens": 1945,
+          "considered": 40
+        }
+      ],
+      "originalTokens": 2005,
+      "encodedTokens": 1945,
+      "changed": true,
+      "scope": "Data-derived description phrases only; no learned or external dictionary; model utility unknown",
+      "originalBodySha256": "5d83400729c63062a2850a9e825cac503b72794849c06af08db2ebefd32a1862",
+      "encodedBodySha256": "4230712e2a5a42ac71ebaff5d9058a8e6dd36de67be7c855843ff93f080aebd2",
+      "descriptionCount": 55,
+      "identities": [
+        "development/workflow-compact",
+        "development/workflow-pretty"
+      ],
+      "optimizerMs": 2446.3812550000002,
+      "originalBytes": 9089,
+      "encodedBytes": 8519
+    },
+    {
+      "rules": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5
+        },
+        {
+          "symbol": "δ",
+          "phrase": "` scalar type represents",
+          "uses": 5
+        },
+        {
+          "symbol": "ε",
+          "phrase": " GraphQL",
+          "uses": 10
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2
+        },
+        {
+          "symbol": "η",
+          "phrase": " operations will be rooted at",
+          "uses": 3
+        },
+        {
+          "symbol": "θ",
+          "phrase": " when the `if` argument is true",
+          "uses": 2
+        }
+      ],
+      "steps": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19,
+          "beforeTokens": 1956,
+          "afterTokens": 1949,
+          "considered": 96
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8,
+          "beforeTokens": 1949,
+          "afterTokens": 1923,
+          "considered": 96
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5,
+          "beforeTokens": 1923,
+          "afterTokens": 1912,
+          "considered": 96
+        },
+        {
+          "symbol": "δ",
+          "phrase": "` scalar type represents",
+          "uses": 5,
+          "beforeTokens": 1912,
+          "afterTokens": 1905,
+          "considered": 96
+        },
+        {
+          "symbol": "ε",
+          "phrase": " GraphQL",
+          "uses": 10,
+          "beforeTokens": 1905,
+          "afterTokens": 1901,
+          "considered": 94
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2,
+          "beforeTokens": 1901,
+          "afterTokens": 1898,
+          "considered": 89
+        },
+        {
+          "symbol": "η",
+          "phrase": " operations will be rooted at",
+          "uses": 3,
+          "beforeTokens": 1898,
+          "afterTokens": 1895,
+          "considered": 61
+        },
+        {
+          "symbol": "θ",
+          "phrase": " when the `if` argument is true",
+          "uses": 2,
+          "beforeTokens": 1895,
+          "afterTokens": 1893,
+          "considered": 40
+        }
+      ],
+      "originalTokens": 1956,
+      "encodedTokens": 1893,
+      "changed": true,
+      "scope": "Data-derived description phrases only; no learned or external dictionary; model utility unknown",
+      "originalBodySha256": "e495a894b6ed53f65416765e793131d402225babaa79a7df52328e7ba901c86c",
+      "encodedBodySha256": "3df7eacdc045a414d1dcf656c904367be856e5fede53ad771704164a1c4bc6cd",
+      "descriptionCount": 56,
+      "identities": [
+        "development/logistics-compact",
+        "development/logistics-pretty"
+      ],
+      "optimizerMs": 2305.489807000001,
+      "originalBytes": 8884,
+      "encodedBytes": 8292
+    },
+    {
+      "rules": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5
+        },
+        {
+          "symbol": "δ",
+          "phrase": " GraphQL",
+          "uses": 10
+        },
+        {
+          "symbol": "ε",
+          "phrase": "` scalar type represents",
+          "uses": 4
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2
+        },
+        {
+          "symbol": "η",
+          "phrase": " operations will be rooted at",
+          "uses": 3
+        },
+        {
+          "symbol": "θ",
+          "phrase": " when the `if` argument is true",
+          "uses": 2
+        }
+      ],
+      "steps": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19,
+          "beforeTokens": 1943,
+          "afterTokens": 1936,
+          "considered": 96
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8,
+          "beforeTokens": 1936,
+          "afterTokens": 1910,
+          "considered": 96
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5,
+          "beforeTokens": 1910,
+          "afterTokens": 1899,
+          "considered": 96
+        },
+        {
+          "symbol": "δ",
+          "phrase": " GraphQL",
+          "uses": 10,
+          "beforeTokens": 1899,
+          "afterTokens": 1895,
+          "considered": 96
+        },
+        {
+          "symbol": "ε",
+          "phrase": "` scalar type represents",
+          "uses": 4,
+          "beforeTokens": 1895,
+          "afterTokens": 1891,
+          "considered": 96
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2,
+          "beforeTokens": 1891,
+          "afterTokens": 1888,
+          "considered": 89
+        },
+        {
+          "symbol": "η",
+          "phrase": " operations will be rooted at",
+          "uses": 3,
+          "beforeTokens": 1888,
+          "afterTokens": 1885,
+          "considered": 61
+        },
+        {
+          "symbol": "θ",
+          "phrase": " when the `if` argument is true",
+          "uses": 2,
+          "beforeTokens": 1885,
+          "afterTokens": 1883,
+          "considered": 40
+        }
+      ],
+      "originalTokens": 1943,
+      "encodedTokens": 1883,
+      "changed": true,
+      "scope": "Data-derived description phrases only; no learned or external dictionary; model utility unknown",
+      "originalBodySha256": "42f0f1b59e779ae612f3113091248314b690782b18ce2f831ca47a9e5cac4a32",
+      "encodedBodySha256": "84decfadf23e32cf939ace74a1159ad85f5357e1edde225470ca1ce34e75df00",
+      "descriptionCount": 55,
+      "identities": [
+        "holdout/library-compact",
+        "holdout/library-pretty"
+      ],
+      "optimizerMs": 2436.8215790000013,
+      "originalBytes": 8866,
+      "encodedBytes": 8296
+    },
+    {
+      "rules": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5
+        },
+        {
+          "symbol": "δ",
+          "phrase": "` scalar type represents",
+          "uses": 5
+        },
+        {
+          "symbol": "ε",
+          "phrase": " GraphQL",
+          "uses": 10
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2
+        },
+        {
+          "symbol": "η",
+          "phrase": " operations will be rooted at",
+          "uses": 3
+        },
+        {
+          "symbol": "θ",
+          "phrase": " when the `if` argument is true",
+          "uses": 2
+        }
+      ],
+      "steps": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19,
+          "beforeTokens": 1909,
+          "afterTokens": 1902,
+          "considered": 96
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8,
+          "beforeTokens": 1902,
+          "afterTokens": 1876,
+          "considered": 96
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5,
+          "beforeTokens": 1876,
+          "afterTokens": 1865,
+          "considered": 96
+        },
+        {
+          "symbol": "δ",
+          "phrase": "` scalar type represents",
+          "uses": 5,
+          "beforeTokens": 1865,
+          "afterTokens": 1858,
+          "considered": 96
+        },
+        {
+          "symbol": "ε",
+          "phrase": " GraphQL",
+          "uses": 10,
+          "beforeTokens": 1858,
+          "afterTokens": 1854,
+          "considered": 94
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2,
+          "beforeTokens": 1854,
+          "afterTokens": 1851,
+          "considered": 89
+        },
+        {
+          "symbol": "η",
+          "phrase": " operations will be rooted at",
+          "uses": 3,
+          "beforeTokens": 1851,
+          "afterTokens": 1848,
+          "considered": 61
+        },
+        {
+          "symbol": "θ",
+          "phrase": " when the `if` argument is true",
+          "uses": 2,
+          "beforeTokens": 1848,
+          "afterTokens": 1846,
+          "considered": 40
+        }
+      ],
+      "originalTokens": 1909,
+      "encodedTokens": 1846,
+      "changed": true,
+      "scope": "Data-derived description phrases only; no learned or external dictionary; model utility unknown",
+      "originalBodySha256": "8c7e21f476b89dd124f6c357825a497b0b152b6d3baf1f30008e3590a8be6ee6",
+      "encodedBodySha256": "a1be8837efa976e4ab03af28a3d08e8f23189c3989ab65be3751c0717bc532ed",
+      "descriptionCount": 55,
+      "identities": [
+        "holdout/telemetry-compact",
+        "holdout/telemetry-pretty"
+      ],
+      "optimizerMs": 2455.272245,
+      "originalBytes": 8671,
+      "encodedBytes": 8079
+    },
+    {
+      "rules": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5
+        },
+        {
+          "symbol": "δ",
+          "phrase": " GraphQL",
+          "uses": 10
+        },
+        {
+          "symbol": "ε",
+          "phrase": "` scalar type represents",
+          "uses": 4
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2
+        },
+        {
+          "symbol": "η",
+          "phrase": " operations will be rooted at",
+          "uses": 3
+        },
+        {
+          "symbol": "θ",
+          "phrase": " when the `if` argument is true",
+          "uses": 2
+        }
+      ],
+      "steps": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19,
+          "beforeTokens": 1919,
+          "afterTokens": 1912,
+          "considered": 96
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8,
+          "beforeTokens": 1912,
+          "afterTokens": 1886,
+          "considered": 96
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5,
+          "beforeTokens": 1886,
+          "afterTokens": 1875,
+          "considered": 96
+        },
+        {
+          "symbol": "δ",
+          "phrase": " GraphQL",
+          "uses": 10,
+          "beforeTokens": 1875,
+          "afterTokens": 1871,
+          "considered": 96
+        },
+        {
+          "symbol": "ε",
+          "phrase": "` scalar type represents",
+          "uses": 4,
+          "beforeTokens": 1871,
+          "afterTokens": 1867,
+          "considered": 96
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2,
+          "beforeTokens": 1867,
+          "afterTokens": 1864,
+          "considered": 89
+        },
+        {
+          "symbol": "η",
+          "phrase": " operations will be rooted at",
+          "uses": 3,
+          "beforeTokens": 1864,
+          "afterTokens": 1861,
+          "considered": 61
+        },
+        {
+          "symbol": "θ",
+          "phrase": " when the `if` argument is true",
+          "uses": 2,
+          "beforeTokens": 1861,
+          "afterTokens": 1859,
+          "considered": 40
+        }
+      ],
+      "originalTokens": 1919,
+      "encodedTokens": 1859,
+      "changed": true,
+      "scope": "Data-derived description phrases only; no learned or external dictionary; model utility unknown",
+      "originalBodySha256": "b1220fd02c4f14da13a3315ba3a49ad40dac60e38343ffab755cfb6d08f65f6c",
+      "encodedBodySha256": "681fa007958e04968ab35f3b4757f5377d054eb9405426599a8ef3f9e329b636",
+      "descriptionCount": 54,
+      "identities": [
+        "holdout/finance-compact",
+        "holdout/finance-pretty"
+      ],
+      "optimizerMs": 2356.9228939999994,
+      "originalBytes": 8659,
+      "encodedBytes": 8089
+    },
+    {
+      "rules": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5
+        },
+        {
+          "symbol": "δ",
+          "phrase": "` scalar type represents",
+          "uses": 5
+        },
+        {
+          "symbol": "ε",
+          "phrase": " GraphQL",
+          "uses": 10
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2
+        },
+        {
+          "symbol": "η",
+          "phrase": " operations will be rooted at",
+          "uses": 3
+        },
+        {
+          "symbol": "θ",
+          "phrase": " when the `if` argument is true",
+          "uses": 2
+        }
+      ],
+      "steps": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19,
+          "beforeTokens": 1753,
+          "afterTokens": 1746,
+          "considered": 96
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8,
+          "beforeTokens": 1746,
+          "afterTokens": 1720,
+          "considered": 96
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5,
+          "beforeTokens": 1720,
+          "afterTokens": 1709,
+          "considered": 96
+        },
+        {
+          "symbol": "δ",
+          "phrase": "` scalar type represents",
+          "uses": 5,
+          "beforeTokens": 1709,
+          "afterTokens": 1702,
+          "considered": 96
+        },
+        {
+          "symbol": "ε",
+          "phrase": " GraphQL",
+          "uses": 10,
+          "beforeTokens": 1702,
+          "afterTokens": 1698,
+          "considered": 94
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2,
+          "beforeTokens": 1698,
+          "afterTokens": 1695,
+          "considered": 89
+        },
+        {
+          "symbol": "η",
+          "phrase": " operations will be rooted at",
+          "uses": 3,
+          "beforeTokens": 1695,
+          "afterTokens": 1692,
+          "considered": 61
+        },
+        {
+          "symbol": "θ",
+          "phrase": " when the `if` argument is true",
+          "uses": 2,
+          "beforeTokens": 1692,
+          "afterTokens": 1690,
+          "considered": 40
+        }
+      ],
+      "originalTokens": 1753,
+      "encodedTokens": 1690,
+      "changed": true,
+      "scope": "Data-derived description phrases only; no learned or external dictionary; model utility unknown",
+      "originalBodySha256": "18e94dc84e4c562db5525d167443dd815a02d3641fef0f6617c73b970587c32c",
+      "encodedBodySha256": "11f0cf0bf3ef9d19828a9c2b33a48446d2d48ee286830170c912911c9ebd66f2",
+      "descriptionCount": 56,
+      "identities": [
+        "v3/gallery-exhibits",
+        "v3/gallery-room"
+      ],
+      "optimizerMs": 2159.974352000001,
+      "originalBytes": 8059,
+      "encodedBytes": 7467
+    },
+    {
+      "rules": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5
+        },
+        {
+          "symbol": "δ",
+          "phrase": "` scalar type represents",
+          "uses": 5
+        },
+        {
+          "symbol": "ε",
+          "phrase": " GraphQL",
+          "uses": 10
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2
+        },
+        {
+          "symbol": "η",
+          "phrase": " operations will be rooted at",
+          "uses": 3
+        },
+        {
+          "symbol": "θ",
+          "phrase": " when the `if` argument is true",
+          "uses": 2
+        }
+      ],
+      "steps": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19,
+          "beforeTokens": 1792,
+          "afterTokens": 1785,
+          "considered": 96
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8,
+          "beforeTokens": 1785,
+          "afterTokens": 1759,
+          "considered": 96
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5,
+          "beforeTokens": 1759,
+          "afterTokens": 1748,
+          "considered": 96
+        },
+        {
+          "symbol": "δ",
+          "phrase": "` scalar type represents",
+          "uses": 5,
+          "beforeTokens": 1748,
+          "afterTokens": 1741,
+          "considered": 96
+        },
+        {
+          "symbol": "ε",
+          "phrase": " GraphQL",
+          "uses": 10,
+          "beforeTokens": 1741,
+          "afterTokens": 1737,
+          "considered": 94
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2,
+          "beforeTokens": 1737,
+          "afterTokens": 1734,
+          "considered": 89
+        },
+        {
+          "symbol": "η",
+          "phrase": " operations will be rooted at",
+          "uses": 3,
+          "beforeTokens": 1734,
+          "afterTokens": 1731,
+          "considered": 61
+        },
+        {
+          "symbol": "θ",
+          "phrase": " when the `if` argument is true",
+          "uses": 2,
+          "beforeTokens": 1731,
+          "afterTokens": 1729,
+          "considered": 40
+        }
+      ],
+      "originalTokens": 1792,
+      "encodedTokens": 1729,
+      "changed": true,
+      "scope": "Data-derived description phrases only; no learned or external dictionary; model utility unknown",
+      "originalBodySha256": "2c6419e7e3eff547b1e34d07fa030884c7d385dd4cb3bac8e96849cffafe57b7",
+      "encodedBodySha256": "0f642f3244907917be926265002164f32a03e9f8b3b83c9f967ab6882d06a32e",
+      "descriptionCount": 55,
+      "identities": [
+        "v3/orchard-harvest",
+        "v3/orchard-plot"
+      ],
+      "optimizerMs": 2065.8317700000007,
+      "originalBytes": 8148,
+      "encodedBytes": 7556
+    },
+    {
+      "rules": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5
+        },
+        {
+          "symbol": "δ",
+          "phrase": " GraphQL",
+          "uses": 10
+        },
+        {
+          "symbol": "ε",
+          "phrase": "` scalar type represents",
+          "uses": 4
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2
+        },
+        {
+          "symbol": "η",
+          "phrase": " operations will be rooted at",
+          "uses": 3
+        },
+        {
+          "symbol": "θ",
+          "phrase": " when the `if` argument is true",
+          "uses": 2
+        }
+      ],
+      "steps": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19,
+          "beforeTokens": 1712,
+          "afterTokens": 1705,
+          "considered": 96
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8,
+          "beforeTokens": 1705,
+          "afterTokens": 1679,
+          "considered": 96
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5,
+          "beforeTokens": 1679,
+          "afterTokens": 1668,
+          "considered": 96
+        },
+        {
+          "symbol": "δ",
+          "phrase": " GraphQL",
+          "uses": 10,
+          "beforeTokens": 1668,
+          "afterTokens": 1664,
+          "considered": 96
+        },
+        {
+          "symbol": "ε",
+          "phrase": "` scalar type represents",
+          "uses": 4,
+          "beforeTokens": 1664,
+          "afterTokens": 1660,
+          "considered": 96
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2,
+          "beforeTokens": 1660,
+          "afterTokens": 1657,
+          "considered": 89
+        },
+        {
+          "symbol": "η",
+          "phrase": " operations will be rooted at",
+          "uses": 3,
+          "beforeTokens": 1657,
+          "afterTokens": 1654,
+          "considered": 61
+        },
+        {
+          "symbol": "θ",
+          "phrase": " when the `if` argument is true",
+          "uses": 2,
+          "beforeTokens": 1654,
+          "afterTokens": 1652,
+          "considered": 40
+        }
+      ],
+      "originalTokens": 1712,
+      "encodedTokens": 1652,
+      "changed": true,
+      "scope": "Data-derived description phrases only; no learned or external dictionary; model utility unknown",
+      "originalBodySha256": "436371fa707c2c1f83b2a7955044e7a7048a484f07664bddd5b9b6a0e87f235c",
+      "encodedBodySha256": "f69eff66ae0be14d5a909b4dc2f6be9d7e10fb0715989f47e7ec5d2e1e4e0205",
+      "descriptionCount": 54,
+      "identities": [
+        "v3/festival-program",
+        "v3/festival-venue"
+      ],
+      "optimizerMs": 2014.7722319999993,
+      "originalBytes": 7837,
+      "encodedBytes": 7267
+    },
+    {
+      "rules": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5
+        },
+        {
+          "symbol": "δ",
+          "phrase": " GraphQL",
+          "uses": 10
+        },
+        {
+          "symbol": "ε",
+          "phrase": "` scalar type represents",
+          "uses": 4
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2
+        },
+        {
+          "symbol": "η",
+          "phrase": " operations will be rooted at",
+          "uses": 3
+        },
+        {
+          "symbol": "θ",
+          "phrase": " when the `if` argument is true",
+          "uses": 2
+        }
+      ],
+      "steps": [
+        {
+          "symbol": "α",
+          "phrase": "Location adjacent to a",
+          "uses": 19,
+          "beforeTokens": 1738,
+          "afterTokens": 1731,
+          "considered": 96
+        },
+        {
+          "symbol": "β",
+          "phrase": "Indicates this type is a",
+          "uses": 8,
+          "beforeTokens": 1731,
+          "afterTokens": 1705,
+          "considered": 96
+        },
+        {
+          "symbol": "γ",
+          "phrase": "` is a valid field",
+          "uses": 5,
+          "beforeTokens": 1705,
+          "afterTokens": 1694,
+          "considered": 96
+        },
+        {
+          "symbol": "δ",
+          "phrase": " GraphQL",
+          "uses": 10,
+          "beforeTokens": 1694,
+          "afterTokens": 1690,
+          "considered": 96
+        },
+        {
+          "symbol": "ε",
+          "phrase": "` scalar type represents",
+          "uses": 4,
+          "beforeTokens": 1690,
+          "afterTokens": 1686,
+          "considered": 96
+        },
+        {
+          "symbol": "ζ",
+          "phrase": " URL that specifies the behavior of this scalar.",
+          "uses": 2,
+          "beforeTokens": 1686,
+          "afterTokens": 1683,
+          "considered": 89
+        },
+        {
+          "symbol": "η",
+          "phrase": " operations will be rooted at",
+          "uses": 3,
+          "beforeTokens": 1683,
+          "afterTokens": 1680,
+          "considered": 61
+        },
+        {
+          "symbol": "θ",
+          "phrase": " when the `if` argument is true",
+          "uses": 2,
+          "beforeTokens": 1680,
+          "afterTokens": 1678,
+          "considered": 40
+        }
+      ],
+      "originalTokens": 1738,
+      "encodedTokens": 1678,
+      "changed": true,
+      "scope": "Data-derived description phrases only; no learned or external dictionary; model utility unknown",
+      "originalBodySha256": "e6f415b31be786672b424beb5fe0d3f9aa4a1d60dbf592870a269282cc798ff1",
+      "encodedBodySha256": "81d461a983b514e59af3afadfc0277e18d60b4ec65cb133176447048eb1a6d8b",
+      "descriptionCount": 54,
+      "identities": [
+        "v3/workshop-jobs",
+        "v3/workshop-machine"
+      ],
+      "optimizerMs": 1981.8955480000004,
+      "originalBytes": 7933,
+      "encodedBytes": 7363
+    }
+  ],
+  "cohorts": [
+    {
+      "corpus": "development",
+      "layout": "compact",
+      "before": 31854,
+      "decisions": 16,
+      "currentAfterMin": 7704,
+      "currentAfterMax": 7714,
+      "hypotheticalAfterMin": 7465,
+      "hypotheticalAfterMax": 7475,
+      "hypotheticalReductionMin": 76.53355936460099,
+      "hypotheticalReductionMax": 76.56495259622025,
+      "passed": 16
+    },
+    {
+      "corpus": "development",
+      "layout": "pretty",
+      "before": 51480,
+      "decisions": 16,
+      "currentAfterMin": 7696,
+      "currentAfterMax": 7713,
+      "hypotheticalAfterMin": 7457,
+      "hypotheticalAfterMax": 7474,
+      "hypotheticalReductionMin": 85.48174048174049,
+      "hypotheticalReductionMax": 85.51476301476302,
+      "passed": 16
+    },
+    {
+      "corpus": "holdout",
+      "layout": "compact",
+      "before": 33154,
+      "decisions": 16,
+      "currentAfterMin": 14262,
+      "currentAfterMax": 14274,
+      "hypotheticalAfterMin": 14079,
+      "hypotheticalAfterMax": 14091,
+      "hypotheticalReductionMin": 57.498341074983415,
+      "hypotheticalReductionMax": 57.534535802618095,
+      "passed": 0
+    },
+    {
+      "corpus": "holdout",
+      "layout": "pretty",
+      "before": 53548,
+      "decisions": 16,
+      "currentAfterMin": 19324,
+      "currentAfterMax": 19335,
+      "hypotheticalAfterMin": 19141,
+      "hypotheticalAfterMax": 19152,
+      "hypotheticalReductionMin": 64.23395831777097,
+      "hypotheticalReductionMax": 64.25450063494435,
+      "passed": 0
+    },
+    {
+      "corpus": "v3",
+      "layout": "compact",
+      "before": 26646,
+      "decisions": 16,
+      "currentAfterMin": 7295,
+      "currentAfterMax": 7305,
+      "hypotheticalAfterMin": 7049,
+      "hypotheticalAfterMax": 7059,
+      "hypotheticalReductionMin": 73.50821886962396,
+      "hypotheticalReductionMax": 73.54574795466486,
+      "passed": 16
+    },
+    {
+      "corpus": "v3",
+      "layout": "pretty",
+      "before": 42568,
+      "decisions": 16,
+      "currentAfterMin": 7289,
+      "currentAfterMax": 7311,
+      "hypotheticalAfterMin": 7043,
+      "hypotheticalAfterMax": 7065,
+      "hypotheticalReductionMin": 83.40302574704003,
+      "hypotheticalReductionMax": 83.45470776169893,
+      "passed": 16
+    }
+  ],
+  "inputHashesPreserved": true,
+  "primaryOutputsChanged": false,
+  "admissionChanged": false,
+  "qualificationGatesChanged": false,
+  "modelCalls": 0,
+  "producerCalls": 0,
+  "reducerCalls": 0,
+  "modelUtilityQualified": false,
+  "productionQualified": false,
+  "scope": "Generic per-body phrases extracted only from canonical description values. The full inline dictionary and legend count. Outside description spans, source body bytes stay unchanged; all actual recovery footers and native refusals are preserved. No cross-output dictionary or fixture-specific name rule.",
+  "limitations": "Greedy bounded search over lexical substrings up to24 lexical pieces and160characters, at most16definitions and96ranked candidates per step; not an optimal-grammar proof. Local optimizer timing is not native latency. Visible references require interpretation; model usability and utility remain unmeasured.",
+  "fullReport": {
+    "filename": "report.json",
+    "bytes": 595922,
+    "sha256": "617be030cfb7005cbaf2da7d94f92daa55f34ba363068d28b3737e4a24bffac5"
+  }
+}

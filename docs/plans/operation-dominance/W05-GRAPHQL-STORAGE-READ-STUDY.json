@@ -1,0 +1,918 @@
+{
+  "schema": "hugr-lean/dominance/w05-storage-read-study/1",
+  "candidate": "86d2dfe0b16241cd888b0671c2b4626fdea93518",
+  "disposition": "EXPLORATORY_READ_STUDY_PASS",
+  "scope": "Fresh child process and new RawStore for every list(). Copied actual prior CI records. Read-only full validation, lock setup/cleanup and listing included; process/import/setup/inventories excluded. Local exploratory timing, not installed reducer/native qualification.",
+  "synchronousLimit": "At most 256KiB per synchronous record and four such readers before setImmediate yields. Byte/count bounds do not bound filesystem syscall latency; native deadline/signal behavior is not qualified.",
+  "failureScope": "Actual malformed JSON/UTF8/schema, unsafe mode and large-record async fallback; callback/sync syscall fault injection and crash/native lifecycle proof remain pending.",
+  "inputsWarmFilesystem": true,
+  "node": "v24.24.0",
+  "platform": "linux",
+  "sourceSha256": "a1aa2a61c6b9801c57d58a709c7ede1a22974c2444b4b225fa31206e8a6d79f1",
+  "rawSourceSha256": "fd91d1de941a69be23d563d4928a0a7b1e19c7375a3a6a87a1a2ee0573b8c7b4",
+  "inputReportSha256": "607a312c409bf694de87ed2a32f8f393df032246198ddca49211393d6ac904e3",
+  "recordBytes": 9074840,
+  "syncThresholdBytes": 262144,
+  "rows": [
+    {
+      "count": 0,
+      "repeat": 0,
+      "firstLane": "control",
+      "lane": "control",
+      "pid": 27,
+      "node": "v24.24.0",
+      "elapsedMs": 4.4199509999999975,
+      "heartbeatTicks": 5,
+      "maxObservedHeartbeatGapMs": 1.140474999999995,
+      "counters": {
+        "readCalls": 0,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 0,
+      "repeat": 0,
+      "firstLane": "control",
+      "lane": "callback",
+      "pid": 39,
+      "node": "v24.24.0",
+      "elapsedMs": 4.652745999999993,
+      "heartbeatTicks": 5,
+      "maxObservedHeartbeatGapMs": 1.1171310000000005,
+      "counters": {
+        "readCalls": 0,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 0,
+      "repeat": 0,
+      "firstLane": "control",
+      "lane": "sync-bounded",
+      "pid": 51,
+      "node": "v24.24.0",
+      "elapsedMs": 5.219739000000004,
+      "heartbeatTicks": 5,
+      "maxObservedHeartbeatGapMs": 1.1951870000000042,
+      "counters": {
+        "readCalls": 0,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 0,
+      "repeat": 1,
+      "firstLane": "callback",
+      "lane": "callback",
+      "pid": 63,
+      "node": "v24.24.0",
+      "elapsedMs": 4.74716699999999,
+      "heartbeatTicks": 5,
+      "maxObservedHeartbeatGapMs": 1.1893679999999733,
+      "counters": {
+        "readCalls": 0,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 0,
+      "repeat": 1,
+      "firstLane": "callback",
+      "lane": "sync-bounded",
+      "pid": 75,
+      "node": "v24.24.0",
+      "elapsedMs": 3.9658350000000127,
+      "heartbeatTicks": 4,
+      "maxObservedHeartbeatGapMs": 1.0332249999999874,
+      "counters": {
+        "readCalls": 0,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 0,
+      "repeat": 1,
+      "firstLane": "callback",
+      "lane": "control",
+      "pid": 87,
+      "node": "v24.24.0",
+      "elapsedMs": 4.01359699999999,
+      "heartbeatTicks": 4,
+      "maxObservedHeartbeatGapMs": 1.098742999999999,
+      "counters": {
+        "readCalls": 0,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 0,
+      "repeat": 2,
+      "firstLane": "sync-bounded",
+      "lane": "sync-bounded",
+      "pid": 99,
+      "node": "v24.24.0",
+      "elapsedMs": 5.251897,
+      "heartbeatTicks": 5,
+      "maxObservedHeartbeatGapMs": 1.3782290000000046,
+      "counters": {
+        "readCalls": 0,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 0,
+      "repeat": 2,
+      "firstLane": "sync-bounded",
+      "lane": "control",
+      "pid": 111,
+      "node": "v24.24.0",
+      "elapsedMs": 4.654871,
+      "heartbeatTicks": 5,
+      "maxObservedHeartbeatGapMs": 1.0428509999999989,
+      "counters": {
+        "readCalls": 0,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 0,
+      "repeat": 2,
+      "firstLane": "sync-bounded",
+      "lane": "callback",
+      "pid": 123,
+      "node": "v24.24.0",
+      "elapsedMs": 4.152052999999995,
+      "heartbeatTicks": 4,
+      "maxObservedHeartbeatGapMs": 1.1117430000000041,
+      "counters": {
+        "readCalls": 0,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 88,
+      "repeat": 0,
+      "firstLane": "control",
+      "lane": "control",
+      "pid": 135,
+      "node": "v24.24.0",
+      "elapsedMs": 28.440970000000007,
+      "heartbeatTicks": 28,
+      "maxObservedHeartbeatGapMs": 1.969608000000008,
+      "counters": {
+        "readCalls": 88,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 88,
+      "repeat": 0,
+      "firstLane": "control",
+      "lane": "callback",
+      "pid": 147,
+      "node": "v24.24.0",
+      "elapsedMs": 25.629670000000004,
+      "heartbeatTicks": 25,
+      "maxObservedHeartbeatGapMs": 2.787924000000004,
+      "counters": {
+        "readCalls": 88,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 88,
+      "repeat": 0,
+      "firstLane": "control",
+      "lane": "sync-bounded",
+      "pid": 159,
+      "node": "v24.24.0",
+      "elapsedMs": 19.273348,
+      "heartbeatTicks": 17,
+      "maxObservedHeartbeatGapMs": 2.574067999999997,
+      "counters": {
+        "readCalls": 88,
+        "syncReads": 88,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 88,
+      "repeat": 1,
+      "firstLane": "callback",
+      "lane": "callback",
+      "pid": 171,
+      "node": "v24.24.0",
+      "elapsedMs": 29.260587,
+      "heartbeatTicks": 29,
+      "maxObservedHeartbeatGapMs": 2.0007250000000028,
+      "counters": {
+        "readCalls": 88,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 88,
+      "repeat": 1,
+      "firstLane": "callback",
+      "lane": "sync-bounded",
+      "pid": 183,
+      "node": "v24.24.0",
+      "elapsedMs": 27.993904999999984,
+      "heartbeatTicks": 21,
+      "maxObservedHeartbeatGapMs": 2.7632790000000114,
+      "counters": {
+        "readCalls": 88,
+        "syncReads": 88,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 88,
+      "repeat": 1,
+      "firstLane": "callback",
+      "lane": "control",
+      "pid": 195,
+      "node": "v24.24.0",
+      "elapsedMs": 22.862705000000005,
+      "heartbeatTicks": 23,
+      "maxObservedHeartbeatGapMs": 1.4123809999999963,
+      "counters": {
+        "readCalls": 88,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 88,
+      "repeat": 2,
+      "firstLane": "sync-bounded",
+      "lane": "sync-bounded",
+      "pid": 207,
+      "node": "v24.24.0",
+      "elapsedMs": 29.837575,
+      "heartbeatTicks": 23,
+      "maxObservedHeartbeatGapMs": 3.634863999999993,
+      "counters": {
+        "readCalls": 88,
+        "syncReads": 88,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 88,
+      "repeat": 2,
+      "firstLane": "sync-bounded",
+      "lane": "control",
+      "pid": 219,
+      "node": "v24.24.0",
+      "elapsedMs": 26.577067,
+      "heartbeatTicks": 27,
+      "maxObservedHeartbeatGapMs": 1.2843400000000003,
+      "counters": {
+        "readCalls": 88,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 88,
+      "repeat": 2,
+      "firstLane": "sync-bounded",
+      "lane": "callback",
+      "pid": 231,
+      "node": "v24.24.0",
+      "elapsedMs": 31.079823000000005,
+      "heartbeatTicks": 28,
+      "maxObservedHeartbeatGapMs": 2.679142999999982,
+      "counters": {
+        "readCalls": 88,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 176,
+      "repeat": 0,
+      "firstLane": "control",
+      "lane": "control",
+      "pid": 243,
+      "node": "v24.24.0",
+      "elapsedMs": 36.559219,
+      "heartbeatTicks": 37,
+      "maxObservedHeartbeatGapMs": 1.5912159999999886,
+      "counters": {
+        "readCalls": 176,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 176,
+      "repeat": 0,
+      "firstLane": "control",
+      "lane": "callback",
+      "pid": 255,
+      "node": "v24.24.0",
+      "elapsedMs": 61.02921899999998,
+      "heartbeatTicks": 54,
+      "maxObservedHeartbeatGapMs": 3.5817360000000065,
+      "counters": {
+        "readCalls": 176,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 176,
+      "repeat": 0,
+      "firstLane": "control",
+      "lane": "sync-bounded",
+      "pid": 267,
+      "node": "v24.24.0",
+      "elapsedMs": 45.05338999999999,
+      "heartbeatTicks": 40,
+      "maxObservedHeartbeatGapMs": 2.8375989999999973,
+      "counters": {
+        "readCalls": 176,
+        "syncReads": 176,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 176,
+      "repeat": 1,
+      "firstLane": "callback",
+      "lane": "callback",
+      "pid": 279,
+      "node": "v24.24.0",
+      "elapsedMs": 36.79905699999999,
+      "heartbeatTicks": 37,
+      "maxObservedHeartbeatGapMs": 1.7757900000000006,
+      "counters": {
+        "readCalls": 176,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 176,
+      "repeat": 1,
+      "firstLane": "callback",
+      "lane": "sync-bounded",
+      "pid": 291,
+      "node": "v24.24.0",
+      "elapsedMs": 27.88359100000001,
+      "heartbeatTicks": 29,
+      "maxObservedHeartbeatGapMs": 1.8254950000000036,
+      "counters": {
+        "readCalls": 176,
+        "syncReads": 176,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 176,
+      "repeat": 1,
+      "firstLane": "callback",
+      "lane": "control",
+      "pid": 303,
+      "node": "v24.24.0",
+      "elapsedMs": 35.505373000000006,
+      "heartbeatTicks": 36,
+      "maxObservedHeartbeatGapMs": 1.3901070000000004,
+      "counters": {
+        "readCalls": 176,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 176,
+      "repeat": 2,
+      "firstLane": "sync-bounded",
+      "lane": "sync-bounded",
+      "pid": 315,
+      "node": "v24.24.0",
+      "elapsedMs": 28.007185000000007,
+      "heartbeatTicks": 27,
+      "maxObservedHeartbeatGapMs": 2.1291259999999994,
+      "counters": {
+        "readCalls": 176,
+        "syncReads": 176,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 176,
+      "repeat": 2,
+      "firstLane": "sync-bounded",
+      "lane": "control",
+      "pid": 327,
+      "node": "v24.24.0",
+      "elapsedMs": 39.561009,
+      "heartbeatTicks": 39,
+      "maxObservedHeartbeatGapMs": 1.8288299999999964,
+      "counters": {
+        "readCalls": 176,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "count": 176,
+      "repeat": 2,
+      "firstLane": "sync-bounded",
+      "lane": "callback",
+      "pid": 339,
+      "node": "v24.24.0",
+      "elapsedMs": 35.338926,
+      "heartbeatTicks": 36,
+      "maxObservedHeartbeatGapMs": 1.3489260000000058,
+      "counters": {
+        "readCalls": 176,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "error": null,
+      "unchanged": true
+    }
+  ],
+  "summaries": [
+    {
+      "count": 0,
+      "lane": "control",
+      "calls": 3,
+      "medianListMs": 4.4199509999999975,
+      "maxObservedHeartbeatGapMs": 1.140474999999995,
+      "totalReadCalls": 0,
+      "totalAsyncFallbacks": 0
+    },
+    {
+      "count": 0,
+      "lane": "callback",
+      "calls": 3,
+      "medianListMs": 4.652745999999993,
+      "maxObservedHeartbeatGapMs": 1.1893679999999733,
+      "totalReadCalls": 0,
+      "totalAsyncFallbacks": 0
+    },
+    {
+      "count": 0,
+      "lane": "sync-bounded",
+      "calls": 3,
+      "medianListMs": 5.219739000000004,
+      "maxObservedHeartbeatGapMs": 1.3782290000000046,
+      "totalReadCalls": 0,
+      "totalAsyncFallbacks": 0
+    },
+    {
+      "count": 88,
+      "lane": "control",
+      "calls": 3,
+      "medianListMs": 26.577067,
+      "maxObservedHeartbeatGapMs": 1.969608000000008,
+      "totalReadCalls": 264,
+      "totalAsyncFallbacks": 0
+    },
+    {
+      "count": 88,
+      "lane": "callback",
+      "calls": 3,
+      "medianListMs": 29.260587,
+      "maxObservedHeartbeatGapMs": 2.787924000000004,
+      "totalReadCalls": 264,
+      "totalAsyncFallbacks": 0
+    },
+    {
+      "count": 88,
+      "lane": "sync-bounded",
+      "calls": 3,
+      "medianListMs": 27.993904999999984,
+      "maxObservedHeartbeatGapMs": 3.634863999999993,
+      "totalReadCalls": 264,
+      "totalAsyncFallbacks": 0
+    },
+    {
+      "count": 176,
+      "lane": "control",
+      "calls": 3,
+      "medianListMs": 36.559219,
+      "maxObservedHeartbeatGapMs": 1.8288299999999964,
+      "totalReadCalls": 528,
+      "totalAsyncFallbacks": 0
+    },
+    {
+      "count": 176,
+      "lane": "callback",
+      "calls": 3,
+      "medianListMs": 36.79905699999999,
+      "maxObservedHeartbeatGapMs": 3.5817360000000065,
+      "totalReadCalls": 528,
+      "totalAsyncFallbacks": 0
+    },
+    {
+      "count": 176,
+      "lane": "sync-bounded",
+      "calls": 3,
+      "medianListMs": 28.007185000000007,
+      "maxObservedHeartbeatGapMs": 2.8375989999999973,
+      "totalReadCalls": 528,
+      "totalAsyncFallbacks": 0
+    }
+  ],
+  "controls": [
+    {
+      "label": "bad-json",
+      "lane": "control",
+      "pid": 351,
+      "node": "v24.24.0",
+      "elapsedMs": 4.609673999999998,
+      "heartbeatTicks": 5,
+      "maxObservedHeartbeatGapMs": 1.1211470000000077,
+      "counters": {
+        "readCalls": 1,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "entries": null,
+      "error": {
+        "name": "SyntaxError",
+        "message": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+        "code": null
+      },
+      "unchanged": true
+    },
+    {
+      "label": "bad-json",
+      "lane": "callback",
+      "pid": 363,
+      "node": "v24.24.0",
+      "elapsedMs": 5.261043000000001,
+      "heartbeatTicks": 6,
+      "maxObservedHeartbeatGapMs": 1.0600770000000068,
+      "counters": {
+        "readCalls": 1,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "entries": null,
+      "error": {
+        "name": "SyntaxError",
+        "message": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+        "code": null
+      },
+      "unchanged": true
+    },
+    {
+      "label": "bad-json",
+      "lane": "sync-bounded",
+      "pid": 375,
+      "node": "v24.24.0",
+      "elapsedMs": 4.530816999999999,
+      "heartbeatTicks": 5,
+      "maxObservedHeartbeatGapMs": 1.0553989999999942,
+      "counters": {
+        "readCalls": 1,
+        "syncReads": 1,
+        "asyncFallbacks": 0
+      },
+      "entries": null,
+      "error": {
+        "name": "SyntaxError",
+        "message": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+        "code": null
+      },
+      "unchanged": true
+    },
+    {
+      "label": "bad-utf8",
+      "lane": "control",
+      "pid": 387,
+      "node": "v24.24.0",
+      "elapsedMs": 20.22497299999999,
+      "heartbeatTicks": 19,
+      "maxObservedHeartbeatGapMs": 2.313420000000008,
+      "counters": {
+        "readCalls": 1,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "entries": null,
+      "error": {
+        "name": "TypeError",
+        "message": "The encoded data was not valid for encoding utf-8",
+        "code": "ERR_ENCODING_INVALID_ENCODED_DATA"
+      },
+      "unchanged": true
+    },
+    {
+      "label": "bad-utf8",
+      "lane": "callback",
+      "pid": 399,
+      "node": "v24.24.0",
+      "elapsedMs": 8.133088,
+      "heartbeatTicks": 7,
+      "maxObservedHeartbeatGapMs": 3.1835280000000097,
+      "counters": {
+        "readCalls": 1,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "entries": null,
+      "error": {
+        "name": "TypeError",
+        "message": "The encoded data was not valid for encoding utf-8",
+        "code": "ERR_ENCODING_INVALID_ENCODED_DATA"
+      },
+      "unchanged": true
+    },
+    {
+      "label": "bad-utf8",
+      "lane": "sync-bounded",
+      "pid": 411,
+      "node": "v24.24.0",
+      "elapsedMs": 4.7876600000000025,
+      "heartbeatTicks": 5,
+      "maxObservedHeartbeatGapMs": 1.1800949999999943,
+      "counters": {
+        "readCalls": 1,
+        "syncReads": 1,
+        "asyncFallbacks": 0
+      },
+      "entries": null,
+      "error": {
+        "name": "TypeError",
+        "message": "The encoded data was not valid for encoding utf-8",
+        "code": "ERR_ENCODING_INVALID_ENCODED_DATA"
+      },
+      "unchanged": true
+    },
+    {
+      "label": "bad-schema",
+      "lane": "control",
+      "pid": 423,
+      "node": "v24.24.0",
+      "elapsedMs": 4.901157999999995,
+      "heartbeatTicks": 5,
+      "maxObservedHeartbeatGapMs": 1.0362810000000025,
+      "counters": {
+        "readCalls": 1,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "entries": null,
+      "error": {
+        "name": "Error",
+        "message": "Invalid raw record",
+        "code": null
+      },
+      "unchanged": true
+    },
+    {
+      "label": "bad-schema",
+      "lane": "callback",
+      "pid": 435,
+      "node": "v24.24.0",
+      "elapsedMs": 4.8645230000000055,
+      "heartbeatTicks": 5,
+      "maxObservedHeartbeatGapMs": 1.1432399999999916,
+      "counters": {
+        "readCalls": 1,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "entries": null,
+      "error": {
+        "name": "Error",
+        "message": "Invalid raw record",
+        "code": null
+      },
+      "unchanged": true
+    },
+    {
+      "label": "bad-schema",
+      "lane": "sync-bounded",
+      "pid": 447,
+      "node": "v24.24.0",
+      "elapsedMs": 4.200997000000001,
+      "heartbeatTicks": 4,
+      "maxObservedHeartbeatGapMs": 1.1009269999999987,
+      "counters": {
+        "readCalls": 1,
+        "syncReads": 1,
+        "asyncFallbacks": 0
+      },
+      "entries": null,
+      "error": {
+        "name": "Error",
+        "message": "Invalid raw record",
+        "code": null
+      },
+      "unchanged": true
+    },
+    {
+      "label": "unsafe-mode",
+      "lane": "control",
+      "pid": 459,
+      "node": "v24.24.0",
+      "elapsedMs": 4.487373000000005,
+      "heartbeatTicks": 5,
+      "maxObservedHeartbeatGapMs": 0.9984639999999985,
+      "counters": {
+        "readCalls": 1,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "entries": null,
+      "error": {
+        "name": "Error",
+        "message": "Raw record must be owned by the current user with mode 0600",
+        "code": null
+      },
+      "unchanged": true
+    },
+    {
+      "label": "unsafe-mode",
+      "lane": "callback",
+      "pid": 471,
+      "node": "v24.24.0",
+      "elapsedMs": 4.421585000000007,
+      "heartbeatTicks": 5,
+      "maxObservedHeartbeatGapMs": 1.0119949999999989,
+      "counters": {
+        "readCalls": 1,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "entries": null,
+      "error": {
+        "name": "Error",
+        "message": "Raw record must be owned by the current user with mode 0600",
+        "code": null
+      },
+      "unchanged": true
+    },
+    {
+      "label": "unsafe-mode",
+      "lane": "sync-bounded",
+      "pid": 483,
+      "node": "v24.24.0",
+      "elapsedMs": 4.520721999999992,
+      "heartbeatTicks": 5,
+      "maxObservedHeartbeatGapMs": 1.017614000000009,
+      "counters": {
+        "readCalls": 1,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "entries": null,
+      "error": {
+        "name": "Error",
+        "message": "Raw record must be owned by the current user with mode 0600",
+        "code": null
+      },
+      "unchanged": true
+    },
+    {
+      "label": "oversized-sync-fallback",
+      "lane": "control",
+      "pid": 495,
+      "node": "v24.24.0",
+      "elapsedMs": 5.769137999999998,
+      "heartbeatTicks": 7,
+      "maxObservedHeartbeatGapMs": 1.0538169999999951,
+      "counters": {
+        "readCalls": 1,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "entries": [
+        {
+          "id": "7899117783959dcd23a32963dd7e370a",
+          "createdAt": 1797023349806,
+          "bytes": 262374
+        }
+      ],
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "label": "oversized-sync-fallback",
+      "lane": "callback",
+      "pid": 507,
+      "node": "v24.24.0",
+      "elapsedMs": 5.255333999999991,
+      "heartbeatTicks": 5,
+      "maxObservedHeartbeatGapMs": 1.0906420000000026,
+      "counters": {
+        "readCalls": 1,
+        "syncReads": 0,
+        "asyncFallbacks": 0
+      },
+      "entries": [
+        {
+          "id": "7899117783959dcd23a32963dd7e370a",
+          "createdAt": 1797023349806,
+          "bytes": 262374
+        }
+      ],
+      "error": null,
+      "unchanged": true
+    },
+    {
+      "label": "oversized-sync-fallback",
+      "lane": "sync-bounded",
+      "pid": 519,
+      "node": "v24.24.0",
+      "elapsedMs": 6.572462000000002,
+      "heartbeatTicks": 7,
+      "maxObservedHeartbeatGapMs": 1.1954779999999943,
+      "counters": {
+        "readCalls": 1,
+        "syncReads": 0,
+        "asyncFallbacks": 1
+      },
+      "entries": [
+        {
+          "id": "7899117783959dcd23a32963dd7e370a",
+          "createdAt": 1797023349806,
+          "bytes": 262374
+        }
+      ],
+      "error": null,
+      "unchanged": true
+    }
+  ],
+  "errors": [],
+  "originalProductionSourceUnchanged": true,
+  "payloadValidationSkipped": false,
+  "persistentCacheAdded": false,
+  "modelCalls": 0,
+  "producerCalls": 0,
+  "productionQualified": false,
+  "latencyTargetQualified": false
+}
