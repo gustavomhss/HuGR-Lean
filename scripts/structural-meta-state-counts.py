@@ -1,4 +1,4 @@
-"""Qualified observations with immediate lookup for requested encoded rows."""
+"""Direct answers from complete tables and immediate lookup for encoded rows."""
 import hashlib
 import json
 import os
@@ -96,7 +96,7 @@ out.mkdir(mode=0o700)
     "archiveSHA256": digest(archive.read_bytes()), "planSHA256": digest(raw_plan),
     "preparation": provenance, "execution": execution,
     "initialSlots": 16, "maxCalls": 32, "maxLookupsPerSlot": 1,
-    "protocolVariant": "immediate-row-lookup",
+    "protocolVariant": "direct-table-or-immediate-row-lookup",
     "observations": "unchanged frozen native; counted headers and contiguous state blocks from installed admission",
     "displayVariant": "counted-headers-and-contiguous-state-blocks",
     "selection": "exact model-provided names only; no oracle or question parsing",
@@ -219,6 +219,8 @@ for slot in plan["slots"]:
         prompt = p["question"] + (
             '\n\nReturn the final answer as JSON; for an absent name use "missing": null. '
             'Use any printed state counts directly. '
+            'If the observation is a complete seven-column Docker table, '
+            'answer directly without requesting rows. '
             'If the question asks for complete rows whose fields are missing or encoded, '
             'request only those names immediately with {"read_rows":["exact-name"]}; '
             'do not decode those fields first. Use {"read_rows":[]} only when the entire '

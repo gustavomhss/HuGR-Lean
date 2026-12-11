@@ -1,4 +1,4 @@
-name: Muse Ember — immediate row lookup
+name: Muse Ember — direct tables and immediate row lookup
 on:
   push:
     branches: [research/structural-state-counts-20261211]
@@ -47,14 +47,14 @@ jobs:
           PYCODE
           npm install --prefix "$RUNNER_TEMP/consumer" --offline --ignore-scripts --no-fund --no-audit --package-lock=false "$RUNNER_TEMP/pack/hugr-lean-0.8.0.tgz"
           python3 -m py_compile scripts/structural-meta-state-counts.py
-      - name: Ask Muse to retrieve encoded rows immediately
+      - name: Ask Muse to answer complete tables directly
         env:
           LEAN_OPENROUTER_NATIVE_TEST_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
         run: python3 scripts/structural-meta-state-counts.py "$RUNNER_TEMP/observations.zip" "$RUNNER_TEMP/prepared-views" "$RUNNER_TEMP/model-evidence"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: muse-immediate-rows-evidence
+          name: muse-direct-table-evidence
           path: |
             ${{ runner.temp }}/pack/
             ${{ runner.temp }}/prepared-views/

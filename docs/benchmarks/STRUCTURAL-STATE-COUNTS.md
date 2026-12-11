@@ -10,9 +10,10 @@ correctly in each arm but used 60,229 compact versus 34,447 native tokens.
 Installed recovery and the per-view 70% floor passed. Counts visible in all
 six model snapshots did not establish lower inference usage.
 
-A follow-up changes only the prompt to request complete encoded rows
-immediately. It reuses the exact qualified package and views; its result is
-pending, and the completed negative result above remains unchanged.
+The immediate-lookup follow-up preserved 8/8 correct answers in both arms and
+reported 33.32% fewer compact tokens, but the native arm made a redundant
+lookup. This is not accepted as a clean-baseline saving. A single shared
+complete-table clarification is being checked with the same qualified inputs.
 
 The two preceding diagnostics below apply to the optional-prefix package.
 Its technical qualification also passed, while aggregate inference economy
@@ -232,7 +233,7 @@ explicit above.
 The counted-header campaign spent 41,515 tokens in its initial compact calls,
 before adding 18,714 in continuations. Its 96-row strict case spent 21,846 tokens
 before requesting three names already supplied explicitly by the question.
-The next diagnostic therefore changes the instruction about how to use the
+That diagnostic changed the instruction about how to use the
 observation, while preserving all data and the model's API defaults:
 
 ```text
@@ -256,9 +257,83 @@ commit and run are recorded separately as execution identity. The research
 lookup reads the previously verified recovered bytes. This is a benchmark
 replay, not fresh native qualification or a new claim of live store availability.
 
-All actual attempts and usage will be retained, including any changed lookup
-decisions. There are at most 32 calls, no automatic retry and no inference on a
-rerun of the workflow. The result is pending; no new savings are claimed.
+All actual attempts and usage are retained, including changed lookup decisions.
+There are at most 32 calls, no automatic retry and no inference on a rerun of
+the workflow. The completed outcome and the baseline limitation follow.
+
+### Immediate-lookup result and redundant native retrieval
+
+- Comparator: [`c122b1b23d24e716b9e121d0741ca1a4827bb247`](https://github.com/gustavomhss/HuGR-Lean/commit/c122b1b23d24e716b9e121d0741ca1a4827bb247).
+- [Run 48841642624](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48841642624), attempt 1, completed successfully.
+- [Artifact 16553783110](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48841642624/artifacts/16553783110): 85 files, ZIP SHA-256 `9b93d74a9b23ba022bb61d5f812782106bad930b96e8e1655c5e79e93d752dd1`.
+
+All 28 package/prepared files are byte-identical to artifact 16550873829.
+The qualification remains `8b477d7` / run 48834849118; only the comparator
+execution is new. All requests contain only model, messages and the unchanged
+free provider route. Every response reports the requested Muse model, Meta,
+a unique ID and zero cost. The 23 calls complete all 16 initial slots.
+
+| Measurement | Native | Compact |
+| --- | ---: | ---: |
+| Correct answers | 8/8 | 8/8 |
+| Calls | 9 | 14 |
+| Row lookups | 1 | 6 |
+| Prompt tokens | 16,306 | 9,663 |
+| Completion tokens | 36,719 | 25,692 |
+| Reasoning included in completion | 34,135 | 23,206 |
+| Total tokens | 53,025 | 35,355 |
+
+The compact arm used **35,355 tokens**, 24,874 fewer than the preceding
+compact execution (41.30% lower). Its initial calls used 18,069 tokens and
+its continuations 17,286. That is an observed change between single runs,
+not a causal estimate attributable solely to the prompt.
+
+| Pair | Native total | Compact first call | Compact continuation | Compact total | Compact change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| a14-details | 3,614 | 1,644 | 2,993 | 4,637 | +28.31% |
+| new-2-details | 2,875 | 1,396 | 2,352 | 3,748 | +30.37% |
+| holdout-2-details | 4,512 | 1,337 | 1,704 | 3,041 | -32.60% |
+| holdout-3-details | 8,281 | 1,633 | 3,332 | 4,965 | -40.04% |
+| holdout-4-details | 9,991 | 2,101 | 2,877 | 4,978 | -50.18% |
+| holdout-5-details | 19,047 | 3,379 | 4,028 | 7,407 | -61.11% |
+| holdout-2-visible | 2,376 | 2,548 | — | 2,548 | +7.24% |
+| holdout-3-visible | 2,329 | 4,031 | — | 4,031 | +73.08% |
+| **Total** | **53,025** | **18,069** | **17,286** | **35,355** | **-33.32% nominal** |
+
+**The nominal 33.32% reduction is not accepted as a clean-baseline economy
+result.** Native holdout-5-details requested `service-95`, `service-00` and
+`service-93`, although all three complete rows were already present literally
+in its initial seven-column table. The lookup returned the same original rows
+and added no information. Its first call used 11,222 tokens and the redundant
+continuation another 7,825, for a native case total of 19,047. The compact case
+used 3,379 before lookup and 4,028 afterward, for 7,407.
+
+The other native initial calls also varied in length; the redundant continuation
+does not explain the entire change in native usage. No native call is removed,
+no earlier native response is substituted and no hypothetical no-lookup total
+is treated as a measured answer. All eight pairs remain in the aggregate.
+
+### Follow-up clarification for complete tables
+
+To address the observed redundant native lookup, the same instruction is
+added for both arms before the missing/encoded-row condition:
+
+```text
+If the observation is a complete seven-column Docker table, answer directly
+without requesting rows.
+```
+
+This describes the available representation and does not depend on slot labels,
+case IDs or answer oracles. A complete literal table supplies the requested
+rows; compact projections/templates retain the immediate-lookup instruction
+when complete rows are requested. The conditions for the two visible-only
+questions remain unchanged.
+
+Only this shared sentence, the reporting label and workflow/artifact labels
+change. The same 28 frozen input/package files are reused. Both arms are run
+again with the new prompt; existing native responses will not be reused as a
+substitute. All actual calls, failures, lookup decisions and usage remain in
+the evidence. The clarified run is pending.
 
 ## First candidate: optional summary prefix
 
