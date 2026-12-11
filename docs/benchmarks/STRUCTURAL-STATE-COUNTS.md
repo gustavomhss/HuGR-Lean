@@ -10,7 +10,19 @@ Native answered directly in all eight cases; compact used six row lookups.
 Total usage was 32,346 native versus 34,131 compact tokens. The installed
 recovery proof and the per-view 70% output floor remain qualified.
 
-The latest [research-only roster-preference diagnostic](STRUCTURAL-ROSTER-POLICY.md)
+The latest [prompt-only follow-up on the exact roster views](STRUCTURAL-REQUIRED-FIELDS-PROMPT.md)
+generalizes immediate retrieval to any required missing or encoded field.
+Both arms answer **10/10 correctly**, with native answering directly throughout.
+All 28 calls total **41,792 native / 54,627 compact tokens (+30.71%)**. Original
+eight and discovery two both cost more in compact, by 30.34% and 31.81%.
+The 67 source files are reused byte-for-byte; the 81.21% display reduction and
+historical recovery proofs are unchanged. All eight compact lookups cover the
+necessary fields, and one direct visible-only answer is itself expensive.
+**The broader instruction does not establish aggregate economy in this run.**
+The product policy remains unchanged. Every pair, round and limitation is in
+the linked report and [run 48872837613](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48872837613).
+
+The preceding [research-only roster-preference diagnostic](STRUCTURAL-ROSTER-POLICY.md)
 keeps the installed grammars but displays fewer fields initially. Its actual
 six views reduce 8,610 → 1,618 tokens (81.21%), with exact recovery. Across all
 ten tasks, compact answers 10/10 correctly versus native 9/10 and uses
