@@ -1,5 +1,9 @@
 # W05 GraphQL — canonical numeric custom-scalar defaults
 
+## Execution receipt
+
+The first prospective run completed successfully at `18420f6eef7b05e0e2dcedb413d806ea015ff90e`: [Linux run 48889639767](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48889639767). All six original complete-output token gates pass. The [measured result and evidence identities](W05-GRAPHQL-NUMERIC-RESULT.md) close this coverage experiment; latency, current-display model utility, original POST and production integration remain open. The protocol below is preserved as evaluated at that commit.
+
 ## Prospective decision and scope
 
 This is a new, explicit support-subset candidate after the restored head `86d2dfe0b16241cd888b0671c2b4626fdea93518`. It leaves the existing admission guard, default validator, renderer, inverse, compact codec, pinned manifest, tracked runtime and previous measurements unchanged. It does not activate GraphQL in a release.
