@@ -35,6 +35,7 @@ jobs:
           python3 scripts/model-utility-080/test_runner.py
           python3 scripts/model-utility-080/test_continuation.py
           python3 scripts/model-utility-080/test_muse.py
+          python3 scripts/model-utility-080/test_muse_r2.py
           python3 scripts/model-utility-080/test_reconcile_new.py
           npm run structure
           npm run typecheck
@@ -67,15 +68,15 @@ jobs:
             --plan docs/evidence/model-utility-080/plan.json \
             --package "$RUNNER_TEMP/lean080-package/node_modules/hugr-lean" \
             --output "$RUNNER_TEMP/lean080-evidence/execution"
-      - name: Measure remaining gaps with user-selected Muse Ember
-        if: contains(github.event.head_commit.message, '[lean080-utility-muse]') && github.run_attempt == 1
+      - name: Measure remaining gaps with Muse required reasoning
+        if: contains(github.event.head_commit.message, '[lean080-utility-muse-r2]') && github.run_attempt == 1
         env:
           OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
-          python3 scripts/model-utility-080/run-muse.py \
+          python3 scripts/model-utility-080/run-muse-r2.py \
             --cases docs/evidence/model-utility-080/muse-cases.json \
-            --plan docs/evidence/model-utility-080/muse-plan.json \
+            --plan docs/evidence/model-utility-080/muse-r2-plan.json \
             --package "$RUNNER_TEMP/lean080-package/node_modules/hugr-lean" \
             --output "$RUNNER_TEMP/lean080-evidence/execution"
       - name: Continue only the declared unattempted slots
