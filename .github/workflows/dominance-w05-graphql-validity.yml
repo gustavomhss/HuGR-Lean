@@ -1,0 +1,58 @@
+name: dominance W05 GraphQL independent reference validity audit
+on:
+  push:
+    branches:
+      - dominance/w05-graphql-introspection
+    paths:
+      - .github/workflows/dominance-w05-graphql-validity.yml
+      - scripts/dominance/w05-graphql-validity-*
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Freeze all runtime and prior experiments
+        run: |
+          git diff --exit-code 080c811a0d71706a1769f8a6c995970c67cbf648 HEAD -- src tests package.json package-lock.json scripts/dominance/w05-graphql-direct-* scripts/dominance/w05-graphql-inverse* scripts/dominance/w05-graphql-introspection-* scripts/dominance/w05-graphql-holdout-* scripts/dominance/w05-graphql-utility-* scripts/dominance/w05-graphql-taskcycle-* scripts/dominance/w05-graphql-cycle-* scripts/dominance/w05-graphql-native-* scripts/dominance/w05-graphql-lifecycle-* scripts/dominance/w05-graphql-latency*
+          for f in scripts/dominance/w05-graphql-validity-*.mjs; do node --check "$f"; done
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          npm run build
+          npm install --prefix "$RUNNER_TEMP/validity-oracles" --save-exact --ignore-scripts --no-audit --no-fund graphql@16.11.0 @dqbd/tiktoken@1.0.22
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-introspection-4d36bb0ca85b0cc1b3478938c15a780f3b160de5
+          run-id: 48644884752
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/development
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-holdout-evidence-75aedb1eff6606aff9e9b6396d92ed5c40c29947
+          run-id: 48645641107
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/holdout
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-taskcycle-evidence-2a8211e164370660ceffe39e41b073684e22f094
+          run-id: 48673919235
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/v3
+      - name: Compare frozen proof with independently reconstructed and validated schema
+        run: node scripts/dominance/w05-graphql-validity-study.mjs "$RUNNER_TEMP/development" "$RUNNER_TEMP/holdout" "$RUNNER_TEMP/v3" "$RUNNER_TEMP/validity-oracles" "$RUNNER_TEMP/validity-results"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-graphql-validity-${{ github.sha }}
+          path: ${{ runner.temp }}/validity-results/
+          if-no-files-found: warn
