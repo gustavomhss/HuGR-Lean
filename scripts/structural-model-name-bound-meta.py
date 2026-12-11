@@ -25,6 +25,8 @@ claim_attempt, restore, invoke, grade, failure = v38.claim_attempt, v38.restore,
 PLAN_SHA, ENDPOINT = "c532607189391f450f4f593f105d48063cba2362ad2feac9c3c72116f27b3190", v38.ENDPOINT
 MODEL = "meta/muse-ember-1.1:free"
 ROUTE = "meta-only-free-no-fallback"
+CONTINUATION_POLICY = "tool-less-continuation-after-one-recovery"
+CATALOG_DIAGNOSTIC_ARTIFACT = "31a5da490988d17df4ad746e3455fdaae12bc688f70bedc4b658d6751ff57073"
 NVIDIA_STOP_ARTIFACT = "b638b6fc5a5b95159f59f1afba83c658f3e200f073ae2d65b976a9a27311af6f"
 PROVIDER = {"only":["meta"],"order":["meta"],"allow_fallbacks":False,
             "max_price":{"prompt":0,"completion":0,"request":0}}
@@ -77,10 +79,12 @@ def source_identity(package, dist, qualified):
         hashes[name]=sha(b)
     return {**identity,"qualifiedOfflineCommit":OFFLINE_COMMIT,"qualifiedOfflineArtifactSHA256":OFFLINE_ARTIFACT,
             "offlineResultSHA256":sha((qualified/"result.json").read_bytes()),"liveSources":hashes,
-            "metaPlanSHA256":PLAN_SHA,"priorNvidiaStopArtifactSHA256":NVIDIA_STOP_ARTIFACT}
+            "metaPlanSHA256":PLAN_SHA,"priorNvidiaStopArtifactSHA256":NVIDIA_STOP_ARTIFACT,
+            "continuationPolicy":CONTINUATION_POLICY,"catalogDiagnosticArtifactSHA256":CATALOG_DIAGNOSTIC_ARTIFACT}
 
 def receipt_for(identity):
-    return {"schema":"hugr-lean/name-bound-meta-owner-delegated-live/1","planSHA256":PLAN_SHA,
+    return {"schema":"hugr-lean/name-bound-meta-owner-delegated-live/2","planSHA256":PLAN_SHA,
+            "continuationPolicy":CONTINUATION_POLICY,"catalogDiagnosticArtifactSHA256":CATALOG_DIAGNOSTIC_ARTIFACT,
             "previousV38StopArtifactSHA256":v39.FAILED_ARTIFACT,"qualifiedOfflineArtifactSHA256":OFFLINE_ARTIFACT,
             "route":ROUTE,"model":MODEL,"priorV39NvidiaStopArtifactSHA256":NVIDIA_STOP_ARTIFACT,"maxExternalRequests":v38.MAX_ATTEMPTS,
             "ownerAuthorization":"APPROVED","ownerEvidence":OWNER_EVIDENCE,
@@ -106,8 +110,8 @@ def preflight():
     require(len(endpoints) == 1, "endpoint not unique")
     ep = endpoints[0]
     require(ep["model_id"] == MODEL and set(("reasoning", "temperature", "max_tokens", "tools", "tool_choice"))
-            <= set(ep["supported_parameters"]) and ep["supports_tool_choice"]["auto"] is True
-            and ep["supports_tool_choice"]["none"] is True, "unsupported request")
+            <= set(ep["supported_parameters"]) and ep["supports_tool_choice"]["auto"] is True,
+            "unsupported initial request")
     prices = ep["pricing"]
     for k in ("prompt", "completion", "request"):
         if k == "request" and k not in prices:
@@ -115,7 +119,9 @@ def preflight():
         require(type(prices[k]) in (int, float, str) and math.isfinite(float(prices[k]))
                 and float(prices[k]) == 0, "nonzero or unknown price")
     return {"model": MODEL, "provider": "Meta", "catalogSHA256": sha(raw), "price": "zero",
-            "tools": True, "toolChoiceAuto": True, "toolChoiceNone": True}
+            "tools": True, "toolChoiceAuto": True,
+            "toolChoiceNone": ep["supports_tool_choice"].get("none") is True,
+            "continuationPolicy": CONTINUATION_POLICY}
 
 
 def validate_response(raw, status, seen, continuation):
@@ -279,7 +285,13 @@ def run(mode, root, qualified, cli, dest, admission, package):
                             b = strict_json(payload)
                             b["messages"] += [parsed["assistant"], {"role": "tool", "tool_call_id": parsed["tool"]["id"],
                                               "content": encode(reply).decode()}]
-                            b["tool_choice"] = "none"; payload = encode(b)
+                            # Meta advertises auto tool choice, not none. Preserve the
+                            # actual assistant/tool messages, but make no tools available
+                            # for the continuation. The response validator still refuses
+                            # a second tool call; no retries or fallback are permitted.
+                            require(b.pop("tool_choice") == "auto" and b.pop("tools") == v39.TOOLS,
+                                    "unexpected initial tool configuration")
+                            payload = encode(b)
                             if live:
                                 require(key.encode() not in payload, "credential in continuation")
                             (dest / (s["id"] + ".continuation.json")).write_bytes(payload)
