@@ -1,13 +1,5 @@
 name: dominance W05 GraphQL bounded raw scan comparison
 on:
-  push:
-    branches:
-      - dominance/w05-graphql-introspection
-    paths:
-      - .github/workflows/dominance-w05-graphql-scan.yml
-      - scripts/dominance/w05-graphql-scan-*
-      - src/raw/index.ts
-      - tests/raw-scan.test.ts
   workflow_dispatch:
 permissions:
   contents: read
