@@ -15,8 +15,9 @@ One MIT TypeScript package: root default plugin only, library `hugr-lean/core`, 
 
 ## Activation and integration routes
 
-[Published v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) and unreleased delivery source are different artifacts.
-The [extension guide](EXTENSIONS.md) and [results index](benchmark/EXTENSION-RESULTS.md) describe the integrated additions at 1604bab6.
+The routes below are available in [v0.8.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.8.0)
+within their documented boundaries. See the [extension guide](EXTENSIONS.md) for examples
+and the [results index](benchmark/EXTENSION-RESULTS.md) for the measured cases.
 A registered profile, direct foreground shim, captured shell collector, automatic host view and explicit structured API are distinct admission points.
 
 | Route | Admitted command/tool families | Scope |
@@ -35,7 +36,7 @@ A registered profile, direct foreground shim, captured shell collector, automati
 
 ## Profile coverage
 
-The integrated, unreleased [GitHub Actions matrix-log route](GH-ACTIONS-LOGS-ACCEPTANCE.md)
+The published [GitHub Actions matrix-log route](GH-ACTIONS-LOGS-ACCEPTANCE.md)
 uses a separate foreground terminal route with verified raw recovery; #233
 integrates an additional qualified Linux Bash generic captured-shell entry. It is
 not a conservative profile-registry entry: its bounded excerpts can omit original bytes

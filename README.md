@@ -16,27 +16,74 @@ keeps the original bytes. See the [native process contract](https://github.com/g
 
 ## Install
 
-This README describes the 0.8.0 delivery source. The unversioned npm install command below
-selects the latest published registry version, which may differ from this source before publication.
-Check `hugr-lean --version` and the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
-for the exact artifact and its qualification status.
+This guide covers [HuGR-Lean 0.8.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.8.0).
+Use Bash or Zsh on macOS or Linux, with Node.js 22.15 or newer and `rg` on your
+PATH for the example.
 
-On macOS or Linux with Node.js 22.15 or newer, put the direct tools you want filtered on PATH,
-then install and enable Lean for your Bash or Zsh user:
+### 1. Install and enable
 
 ```sh
-npm install -g hugr-lean
+npm install -g hugr-lean@0.8.0
+hugr-lean --version
 hugr-lean on
 ```
 
-Open a new terminal after first-time setup so it loads the activation. Run your regular commands in
-any project. Try `rg -n --no-heading --with-filename --color=never Lean README.md` in this checkout.
-Use `hugr-lean status` to check the shared setting and `hugr-lean off` to disable it.
+The version command prints `0.8.0`. Activation adds marked entries to your shell
+startup files. Open a new normal terminal to load them.
 
-For direct interactive Bun commands, use `hugr-lean on --terminal` to activate Lean and open a
-managed shell. System Ruby is required. Run Bun normally inside that shell. The
-[CLI manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#global-activation) covers direct commands, progress, failure
-passthrough, and complete setup and removal instructions.
+### 2. Check that filtering works
+
+In the new terminal, run the search directly:
+
+```sh
+hugr-lean status
+lean_demo_dir=$(mktemp -d /tmp/hugr-lean-demo.XXXXXX)
+printf '%s\n' 'lean-demo alpha' 'lean-demo beta' > "$lean_demo_dir/example.txt"
+rg -n --no-heading --with-filename --color=never 'lean-demo' "$lean_demo_dir/example.txt"
+```
+
+Status prints `on`. Lean shows the file path once and keeps both numbered matches:
+
+```text
+…/example.txt:
+1:lean-demo alpha
+2:lean-demo beta
+```
+
+If the path repeats on each line, check that the terminal loaded the
+[activation](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#global-activation)
+and that both output streams go to the terminal. An exported `RIPGREP_CONFIG_PATH`
+keeps ripgrep native. If you installed `rg` after enabling Lean, run `hugr-lean on`
+again to register it.
+
+### 3. Turn it off
+
+In the same terminal:
+
+```sh
+hugr-lean off
+hugr-lean status
+rg -n --no-heading --with-filename --color=never 'lean-demo' "$lean_demo_dir/example.txt"
+```
+
+Status prints `off`. The search prints the path on each match again. Use
+`hugr-lean on` to re-enable filtering. To remove the shell setup and npm package, follow the
+[uninstall steps](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#uninstall).
+
+## Where it works
+
+| Setup | Supported route |
+| --- | --- |
+| macOS or Linux with Bash or Zsh | Native activation with Node.js 22.15+. Coverage depends on the command and capture route. Managed interactive Bun uses `hugr-lean on --terminal` and system Ruby. |
+| Kubernetes Pod JSON (native `kubectl`) | Linux only. During `hugr-lean on`, the system C compiler at `/usr/bin/cc` must build the static launchers. If the compiler is missing or the build fails, `kubectl` keeps its original output. |
+| Standalone CLI or library on Linux, macOS or Windows | Use Node.js 22+ with `hugr-lean filter` or `hugr-lean/core` on captured output. Native shell activation is available on macOS and Linux. |
+| Coding agent on macOS or Linux | A compatible shell integration can filter supported output. Check the shell, command and output streams for that route. For example, ordinary non-interactive GitHub CLI calls directly from Codex or OpenCode keep their original output. |
+| OpenCode compatibility adapter | Explicit installation for the documented tool and MCP routes. Its summarize and lossless modes have separate behavior and storage settings. |
+
+See the [exact command and platform coverage](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/COVERAGE.md)
+and the [extension guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/EXTENSIONS.md).
+Recovery-enabled routes may save tool output locally in plaintext. The
+[storage guide](SECURITY.md#local-recovery-store) explains the defaults and controls.
 
 ## Use Lean with a coding agent
 
@@ -57,6 +104,7 @@ captured failed or unknown results and stores originals for material lossy summa
 It is distinct from conservative native/CLI filtering. Select lossless mode for the
 conservative contract; see the
 [OpenCode setup and recovery guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/opencode/MANUAL.md).
+To disable the adapter, remove its entry from `opencode.json` and restart OpenCode.
 
 For agent-specific usage and recovery instructions, see the
 [operational skill](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/skills/hugr-lean/SKILL.md).
@@ -109,7 +157,7 @@ host, workload or savings claim.
 | Docker | Default `docker ps`, `-a`, `--all` tables | 26–29% fewer stdout bytes in three fixed captures |
 | Turborepo | Captured successful build/lint reports; warnings by package | 40.27% fewer bytes in one 32-task replay |
 | HTTP JSON | Literal `curl -q -fsS` HTTPS foreground requests | 75.65% fewer local tokens across six fixed payloads |
-| Kubernetes | Explicit namespace, equality selector and Pod JSON | 67–76% fewer first-view tokens in four fixed cases; exact original-byte recovery |
+| Kubernetes | Linux with a C compiler at activation. Explicit namespace, equality selector and Pod JSON | 67–76% fewer first-view tokens in four fixed cases; exact original-byte recovery |
 | GitHub Actions | Foreground Bash/Zsh matrix logs; qualified Linux Bash generic captured shell (#233) | 5,079,389 → 8,703 bytes in the qualified OpenHands case; 2,034,193 → 3,290 local output tokens (99.84%) in the pinned global managed-shell case; exact recovery |
 
 These measurements use different workloads, units and capture boundaries; they

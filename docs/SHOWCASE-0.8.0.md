@@ -1,10 +1,7 @@
 # HuGR-Lean 0.8.0 showcase claim sheet
 
-**Status:** release-candidate communication contract. It is not a release receipt and does not
-authorize a tag, npm publication or GitHub Release. Every recording must use the exact retained
-candidate archive and preserve the stated unit, workload, route and negative controls.
-The [immutable rehearsal record](DISTRIBUTION.md#qualified-080-candidate--immutable-rehearsal-evidence)
-identifies the successfully tested #232 archive; later package changes require independent qualification.
+Use the [published 0.8.0 package](DISTRIBUTION.md#published-080--artifact-identity) for
+recordings and preserve the stated unit, workload, route and negative controls.
 
 ## Narrative
 
@@ -25,7 +22,7 @@ producer, grammar, completion, destination, storage or recovery contract is unce
 
 ## Recording rules
 
-1. Record the candidate source SHA, package version, tarball SHA-256, installed CLI version,
+1. Record the tagged source SHA, package version, tarball SHA-256, installed CLI version,
    platform, shell, producer version, command, input hash and output hash.
 2. Show native and Lean views from the same fixed observation. Never substitute a shortened mock
    or transfer a percentage to another capture, tokenizer or route.

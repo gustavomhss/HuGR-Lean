@@ -9,7 +9,7 @@ and associate each status with its named container. Shared configuration require
 literal equality across every observed group member. Events are unavailable.
 The self-contained view factors repeated JSON values and an exactly reversible
 layout; the decoder checks complete original bytes, SHA-256 and the regenerated
-display. The integrated, unreleased CLI exposes `hugr-lean recover kubectl-pods-json` for this
+display. The 0.8.0 CLI exposes `hugr-lean recover kubectl-pods-json` for this
 format, but the comparison is not a `Profile`, public package export, automatic
 reducer or `hugr-lean on` route. The [first JSON measurements](../../docs/benchmark/kubectl-pods-json-results-2026-12-06.md)
 missed the 40% token threshold in both cases and both client versions. No model
@@ -22,8 +22,8 @@ the already exposed workload designs are feasibility/regression evidence, not
 fresh K3 qualification. The completed r2 campaign recorded 30/30 correct
 responses; its original timing criterion remained negative. The user subsequently
 accepted the observed 67–76% complete-view token reduction and authorized native
-qualification of this unchanged representation. The integrated, unreleased source's
-[CLI route](../cli/MANUAL.md#candidate-pod-json-integration) owns activation,
+qualification of this unchanged representation. The published
+[CLI route](../cli/MANUAL.md#kubernetes-pod-json-activation) owns activation,
 command grammar, identity and process checks. These modules remain pure, outside
 the profile and automatic registries; v1 and describe routes stay unactivated.
 

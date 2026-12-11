@@ -1,36 +1,24 @@
 # Extension guide
 
-**0.8.0 release-candidate snapshot: 8 December 2026.** [Published v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) remains the latest public artifact until 0.8.0 is explicitly tagged and published. The extensions marked **Integrated** are in the 0.8.0 delivery source; the merged #232 qualification and exact archive are recorded in the distribution ledger. Publication is a separate gate. See [delivery status](DELIVERY.md), [full coverage](COVERAGE.md), [measured results](benchmark/EXTENSION-RESULTS.md), [research ledger](RESEARCH.md), and [feature ledger](FEATURES.md). See also [evidence availability](benchmark/EVIDENCE-AVAILABILITY.md) for replay and retention limits.
+These routes ship in [HuGR-Lean 0.8.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.8.0).
+Check the [published artifact](DISTRIBUTION.md#published-080--artifact-identity),
+[full coverage](COVERAGE.md), [measured results](benchmark/EXTENSION-RESULTS.md)
+and [evidence availability](benchmark/EVIDENCE-AVAILABILITY.md) for exact conditions.
 
 ## Start here
 
-For coding agents, the [operational skill](../skills/hugr-lean/SKILL.md) provides
-route selection, safe activation, evidence interpretation and recovery instructions.
-It is repository documentation, not an automatically installed host plugin.
-Native extensions use one process-level wrapper as defined by the [native process contract](NATIVE-PROCESS-CONTRACT.md).
-Unqualified output stays native; no host-specific hook or command rewrite is an activation prerequisite.
+Follow the [installation, test and disable steps](../README.md#install) on Linux or macOS
+with Node.js 22.15+ and a compatible Bash or Zsh. Use `hugr-lean --version` to verify
+the installed release and `hugr-lean status` to check activation.
 
-On Linux or macOS with Node.js 22.15+ and a compatible Bash or Zsh, install the latest published registry version and check its identity. This command does not install unreleased delivery-source features:
-
-```sh
-npm install -g hugr-lean
-hugr-lean --version
-hugr-lean on
-# Open a new terminal.
-hugr-lean status
-```
-
-To use the exact 0.8.0 registry version, run `npm install -g hugr-lean@0.8.0` only after its publication.
-Before publication, to evaluate the qualified candidate, use a fresh disposable Linux VM,
-container with a compatible interactive shell, or dedicated test account. Do not mount or reuse
-your normal home, shell configuration, Lean activation or npm global prefix. Checkout the exact
-candidate SHA named in [the immutable rehearsal record](DISTRIBUTION.md#qualified-080-candidate--immutable-rehearsal-evidence) and install the retained `hugr-lean-0.8.0.tgz` after verifying its recorded digest. Rebuilding source produces a separate archive that must be independently qualified. A candidate tarball is not
-a published artifact; record the full source SHA and archive SHA-256 and never reuse v0.7.0
-provenance or registry evidence.
+For coding agents, the [operational skill](../skills/hugr-lean/SKILL.md) describes
+route selection and recovery. Load it through your host's skill mechanism.
+The [native process contract](NATIVE-PROCESS-CONTRACT.md) defines which process
+and stream boundaries can use the wrapper.
 
 Lean does not require a command prefix or extra LLM call for the native routes below. Its optional [OpenCode adapter](../src/opencode/MANUAL.md) and [pure core API](../src/core/MANUAL.md) have separate contracts. The command, producer and capture boundary matter: support in one route does not imply support in another.
 
-## Integrated extensions
+## Extensions in 0.8.0
 
 | Extension | Normal invocation | Qualified entry | What changes |
 | --- | --- | --- | --- |
@@ -145,7 +133,7 @@ hugr-lean recover kubectl-pods-json-v2 < view.txt > original.json
 
 The decoder verifies the index and original SHA before emitting bytes. Invalid or incomplete views emit no partial original. The separate v1 decoder remains available for older research views only. An ordinary redirect of the original kubectl command is native, not a way to save the compact view.
 
-Linux foreground Bash/Zsh and kubectl 1.32.2 / 1.37.0 are exercised. The optional system C compiler is needed for the preserving entry; unavailable compilation leaves kubectl native. Noninteractive qualification is limited to the actual OpenCode 1.18.17 binary with Bash and distinct captured streams. Ordinary pipes, ambiguous parent/shell context, unknown layouts, malformed/partial responses, one or zero pods, names, mixed kinds, all namespaces, `describe`, watch and mutation commands remain native. No new cluster request, implicit Event lookup or generic core/plugin reducer. [CLI manual](../src/cli/MANUAL.md#candidate-pod-json-integration) · [contract](KUBECTL-PODS-BRIEF.md) · [final integrated evidence](benchmark/EXTENSION-RESULTS.md#kubernetes-pod-json).
+Linux foreground Bash/Zsh and kubectl 1.32.2 / 1.37.0 are exercised. The optional system C compiler is needed for the preserving entry; unavailable compilation leaves kubectl native. Noninteractive qualification is limited to the actual OpenCode 1.18.17 binary with Bash and distinct captured streams. Ordinary pipes, ambiguous parent/shell context, unknown layouts, malformed/partial responses, one or zero pods, names, mixed kinds, all namespaces, `describe`, watch and mutation commands remain native. No new cluster request, implicit Event lookup or generic core/plugin reducer. [CLI manual](../src/cli/MANUAL.md#kubernetes-pod-json-activation) · [contract](KUBECTL-PODS-BRIEF.md) · [final integrated evidence](benchmark/EXTENSION-RESULTS.md#kubernetes-pod-json).
 
 ## Other published and baseline capabilities
 
@@ -153,9 +141,9 @@ The [complete profile and automatic-reducer inventory](COVERAGE.md) lists indivi
 
 ### GitHub Actions matrix logs
 
-Delivery #217 and #233 integrate the qualified foreground terminal and the separately
-qualified existing generic Linux Bash captured-shell entry, selected for 0.8.0.
-Neither is present in the published v0.7.0 artifact. Keep the same commands:
+Version 0.8.0 includes the qualified foreground terminal route (#217) and
+the separately qualified generic Linux Bash captured-shell route (#233). Use the
+same commands in a supported environment:
 
 ```sh
 gh run view 47482515888 --log -R cli/cli

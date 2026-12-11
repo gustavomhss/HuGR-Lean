@@ -1,6 +1,6 @@
 # GitHub Actions matrix-log acceptance
 
-This document preserves the qualification campaign begun in [draft PR #193](https://github.com/gustavomhss/HuGR-Lean/pull/193) and integrated through successor [#217](https://github.com/gustavomhss/HuGR-Lean/pull/217) after v0.7.0. The current supported surface is defined in [GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md): foreground Bash/Zsh terminal compaction with exact local recovery, plus the separately qualified [merged #233 generic Linux Bash captured-shell route](plans/GH-GENERIC-CAPTURE-CANDIDATE.md). Ordinary non-TTY Codex/OpenCode and other unqualified hosts stay native. The source is integrated but unreleased; this record authorizes no version, tag or publication.
+This document preserves the qualification campaign begun in [draft PR #193](https://github.com/gustavomhss/HuGR-Lean/pull/193) and integrated through successor [#217](https://github.com/gustavomhss/HuGR-Lean/pull/217) after v0.7.0. The current supported surface is defined in [GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md): foreground Bash/Zsh terminal compaction with exact local recovery, plus the separately qualified [merged #233 generic Linux Bash captured-shell route](plans/GH-GENERIC-CAPTURE-CANDIDATE.md). Ordinary non-TTY Codex/OpenCode and other unqualified hosts stay native. These routes ship in [v0.8.0](DISTRIBUTION.md#published-080--artifact-identity). The receipts below retain their original candidate identities.
 
 The work started from handoff `7a8ece164d370befee6d12c0e4ed74e6fd440185` on `codex/lean-ci-matrix-logs`; the first compiling candidate was `54c9ea5ea2176ddf0c493c83b9cc4d5c8509fee8`. Historical candidate and failure statements below remain scoped to their named commits and runs.
 
@@ -532,7 +532,7 @@ node scripts/gh-actions-mutation-probe.mjs
 
 See [fixture/source provenance](../fixtures/gh-actions/SOURCES.md), the unchanged
 [research benchmark](benchmark/gh-actions-matrix-logs.md), the
-[CLI contract](../src/cli/MANUAL.md#github-actions-matrix-logs-unreleased-candidate)
+[CLI contract](../src/cli/MANUAL.md#github-actions-matrix-logs)
 and the per-SHA CI links in PR #217. The recorded scratch host lacked system
 Ruby and ptrace permission; local passthrough and pure tests do not substitute for
 the hosted native terminal evidence.

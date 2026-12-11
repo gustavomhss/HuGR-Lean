@@ -1,12 +1,19 @@
 # Delivery status
 
-## 0.8.0 delivery and qualification — 2026-12-08
+## 0.8.0 published — 2026-12-08
 
-- **Published:** [v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) remains the latest public npm/GitHub artifact.
-- **Integrated and qualified:** [PR #232](https://github.com/gustavomhss/HuGR-Lean/pull/232) merged at [`a056a3d78e617010d49b20ff663d07929a23f13d`](https://github.com/gustavomhss/HuGR-Lean/commit/a056a3d78e617010d49b20ff663d07929a23f13d) after all 15 rehearsal jobs and the documentation/skill gate passed. The merge tree exactly matched the qualified candidate `d3dfee8d759b3e6a6245184bf8577ed6783a3f38`. The source declares `0.8.0`; this merge did not publish it. The [distribution ledger](DISTRIBUTION.md) records the immutable archive, receipts and exact-SHA boundary.
-- **Included product routes:** Docker (#189), Turborepo (#190), HTTP JSON (#191), native Kubernetes Pod JSON v2 (#195), foreground-terminal GitHub Actions matrix logs (#217), the qualified Linux Bash generic captured shell (#233), release hardening (#226), and the native process-boundary contract (#231). The [#233 merge](https://github.com/gustavomhss/HuGR-Lean/commit/cc42120a70ebc10bef18dc338c14f87ce8aa5b0a) matched its qualified tree; #232 independently qualified that release archive, including the new generic-shell lane. Ordinary non-TTY direct/ambiguous GH routes remain byte-exact native passthrough.
-- **Research/HOLD:** Kafka, JSON packing, guarded Git-context, structural encoders, request-level compression and event streams are not activated by this candidate.
-- **Release boundary:** the owner authorized merge of #232, not publication. At this dated closeout, no v0.8.0 tag or publication had been authorized. A subsequent tree, including editorial changes to shipped documentation, requires its own exact-artifact qualification; the final tagged workflow must still verify registry readback before creating a GitHub Release.
+- **Published.** [HuGR-Lean v0.8.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.8.0)
+  and `hugr-lean@0.8.0` point to the package recorded in the [distribution ledger](DISTRIBUTION.md#published-080--artifact-identity).
+  Tag source is `624da70d48e601b9e602790db987ecf7e57284d3`.
+- **Qualified.** The final [#235 rehearsal](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48141524155)
+  passed 15/15 jobs and checked the installed archive against 856 fixtures. The
+  [registry readback](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48164875898) confirmed the published bytes.
+- **Included product routes.** Docker default tables, captured Turborepo reports, foreground HTTP JSON,
+  native Linux Kubernetes Pod JSON v2, foreground-terminal GitHub Actions matrix logs and the qualified
+  Linux Bash generic captured-shell route. Ordinary non-TTY direct GitHub CLI calls stay native.
+  See the [extension guide](EXTENSIONS.md) and [coverage inventory](COVERAGE.md) for exact command and platform requirements.
+- **Research/HOLD.** Kafka, JSON packing, guarded Git context, structural encoders, request-level
+  compression and event streams remain research. [Research index](RESEARCH.md)
 
 The following sections are preserved historical audit records for v0.4.0 and
 v0.4.1. Their historical references to the current checkout do not describe the
