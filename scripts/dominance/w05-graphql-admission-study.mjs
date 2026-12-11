@@ -242,6 +242,7 @@ try{
  changed("nullable scalar null default accepted",s=>input(s,"Settings","level").defaultValue="null",true);
  changed("valid one-of default accepted",s=>arg(s,"AuditRoot","match","selector").defaultValue='{id: "abc"}',true);
  changed("reserved introspection type reference refused",s=>field(s,"Note","text").type={kind:"OBJECT",name:"__Schema",ofType:null},false,"RESERVED_TYPE_REFERENCE");
+ changed("reserved introspection union member outside subset",s=>type(s,"Match").possibleTypes.push({kind:"OBJECT",name:"__Schema",ofType:null}),false,"RESERVED_TYPE_REFERENCE");
  changed("unreferenced specified scalar refused",s=>{if(s.types.some(t=>t.name==="Float")){for(const t of s.types){for(const f of t.inputFields??[]){if(t.name==="Settings"&&f.name==="weights"){f.type={kind:"SCALAR",name:"String",ofType:null};f.defaultValue=null;}}}const a=arg(s,"AuditRoot","match","settings");a.defaultValue="{level: LOW, limit: 7}";}},false,"UNREFERENCED_STANDARD_SCALAR");
  // Independently reviewed regression: JSON spellings of these controls
  // passed the old proof but are not GraphQL canonical defaults.
@@ -262,7 +263,7 @@ try{
   for(const [label,value] of [["newline","\n"],["tab","\t"],["NUL","\u0000"],["NBSP","\u00a0"]])
    changed("reviewed "+scalar+" canonical "+label,s=>setTextDefault(s,scalar,JSON.stringify(value)),true);
  }
- assert.equal(controls.length,104);
+ assert.equal(controls.length,105);
  // Repeated guarded proof timings on every V3 eligible case; refused
  // cases remain included, not silently dropped from a latency denominator.
  const v3Inputs=sources.filter(r=>r.corpus==="v3");assert.equal(v3Inputs.length,8);

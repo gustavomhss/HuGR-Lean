@@ -67,6 +67,9 @@ function checkSchema(s,manifest){
  const interfaces=[],inputs=[];
  for(const t of types.values()){
   const app=!stdTypes.has(t.name);
+  // Abstract membership is also an application reference. The frozen
+  // grammar already validates kind/existence; reserve introspection names.
+  if(app)for(const r of t.possibleTypes??[])need(!r.name.startsWith("__"),"RESERVED_TYPE_REFERENCE");
   for(const f of t.fields??[]){
    if(app)named(f.name);
    checkRef(f.type,outputKinds,app);
