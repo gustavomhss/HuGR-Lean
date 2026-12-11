@@ -1,0 +1,31 @@
+name: Muse Ember — plain prompt comparison
+on:
+  push:
+    branches: [ci/structural-meta-plain-20261210]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    if: github.event.created == true && github.event.deleted == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Download existing V39 observations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16470968527/zip" > "$RUNNER_TEMP/observations.zip"
+      - name: Ask the model directly — no tools, reasoning, temperature or response format settings
+        env:
+          LEAN_OPENROUTER_NATIVE_TEST_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 scripts/structural-meta-plain.py "$RUNNER_TEMP/observations.zip" "$RUNNER_TEMP/plain-evidence"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: meta-plain-prompt-evidence
+          path: ${{ runner.temp }}/plain-evidence/
+          if-no-files-found: warn
+          retention-days: 90
