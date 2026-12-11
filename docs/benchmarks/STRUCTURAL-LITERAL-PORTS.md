@@ -1,11 +1,17 @@
 # Literal ports across all ten existing tasks
 
-**Offline feasibility complete; the one prospective model comparison is pending.**
-A research-only `Name|State|Ports` view preserves literal PORTS and fits the
-70% full-view reduction floor on H4 and H5. The same candidate fails the floor
-on the other four snapshots, whose previous selections remain byte-identical.
-The installed product reader rejects every new three-column candidate. This
-experiment does not change product code, reader admission or native selection.
+**Answer quality and evidence coverage PASS; aggregate economy FAIL.** Both
+arms answered **10/10 correctly**. All 28 calls used **45,277 native / 61,394
+selected-ports tokens**, a **16,117-token increase (+35.60%)**. Compact still
+used eight lookups. H4 discovery had complete literal PORTS evidence initially,
+but requested its nine matching rows and cost 18,315 tokens versus 4,685 native.
+All calls, losses and the exact lookup behavior are retained in the
+[completed outcome](#outcome).
+
+The research-only `Name|State|Ports` view passes the 70% full-view reduction
+floor on H4/H5; four previous selections remain byte-identical. All six new
+three-column candidates remain rejected by the installed product reader.
+Neither an economy claim nor a product promotion follows from this experiment.
 
 The preceding [full ten-task explicit-state campaign](STRUCTURAL-EXPLICIT-FULL.md)
 answered 10/10 correctly in both arms but used 42,281 native / 49,111 compact
@@ -202,4 +208,167 @@ all eighteen feasibility candidates and every unchanged or losing case remain.
 
 ## Outcome
 
-Pending the single prospective execution and independent raw-evidence audit.
+The single prospective run completed on 2026-12-11, workflow attempt 1:
+
+- [Comparator f3d2b3e](https://github.com/gustavomhss/HuGR-Lean/commit/f3d2b3e9a9bcb2605d0840b5b092376eb58f1031).
+- [Run 48891815835](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48891815835), job `150360039478`, success.
+- [Artifact 16578977898](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48891815835/artifacts/16578977898), `muse-literal-ports-evidence`.
+- ZIP: **2,332,431 bytes**, SHA-256 `7f2deb26325d00eb7064e7af0f2390b8cc7aee63b05efd23abeb7cb8e71d9aa0`.
+- **187 files:** 67 frozen, 25 prior explicit-display, 25 new ports-display and 70 model-evidence files.
+- Actual ports manifest: `a7d0d6a6a324644ea8ce8697e24596a01ac8672639f30e7b7beba387cdde54b5`.
+- Renderer: `7144779afb64d6bd87c33d0554af7f17244ad6db69d0959fb261a3189447524c`.
+
+All 92 retained inputs are byte-identical. All 25 generated files match the
+prospective outputs, allowing only the installed directory's environment path
+in the manifest. All six product-reader rejections and the two research
+selections are preserved. The installed modules and package are unchanged.
+
+Independent baseline and semantic audits both pass. They verify all initial
+requests and actual continuations, recompute usage from response JSON, rebuild
+the truths from original tables and verify evidence coverage. All **28 response
+IDs are distinct and new against 326 retained historical IDs**. Every response
+is HTTP 200, uses the exact Muse Ember model and Meta provider, has known usage,
+reports zero monetary cost and ends with `stop`. There is no retry, replacement,
+unknown-usage attempt, omitted task, orphan request or full-original lookup.
+The run's semantic acceptance is true; its economy result is negative.
+
+### Aggregate and disjoint groups
+
+| Measurement | Native | Selected ports |
+| --- | ---: | ---: |
+| Correct final answers | 10/10 | 10/10 |
+| Actual calls | 10 | 18 |
+| Row lookups | 0 | 8 |
+| Returned original rows | 0 | 41 |
+| Prompt tokens | 18,498 | 14,770 |
+| Completion tokens, including reasoning | 26,779 | 46,624 |
+| **Total tokens** | **45,277** | **61,394** |
+| Reported reasoning, already within completion | 24,364 | 43,575 |
+
+Compact saves 3,728 prompt tokens but adds 19,845 completion tokens. Its
+reported reasoning increases by 19,211, already included in completion. The
+net change is **+16,117 tokens (+35.60%)**. Both arms together use **106,671**
+tokens: 33,268 prompt and 73,403 completion, including 67,939 reported reasoning.
+
+| Predeclared group | Native total | Compact total | Compact minus native |
+| --- | ---: | ---: | ---: |
+| Six details tasks | 29,076 | 30,994 | +1,918 (+6.60%) |
+| Two visible tasks | 4,204 | 4,773 | +569 (+13.53%) |
+| Two discovery tasks | 11,997 | 25,627 | +13,630 (+113.61%) |
+| **All ten** | **45,277** | **61,394** | **+16,117 (+35.60%)** |
+| Original eight, overlapping subtotal | 33,280 | 35,767 | +2,487 (+7.47%) |
+
+All three disjoint groups cost more in compact. Compact wins three pairs,
+loses six and ties one. The ten compact first calls use **40,137** tokens
+(6,538 prompt + 33,599 completion, including 32,375 reasoning); eight
+continuations add **21,257** (8,232 + 13,025, including 11,200 reasoning).
+Neither first calls nor returned rows are treated as free.
+
+### Every pair
+
+| Pair | Native total | Compact first | Compact continuation | Compact total | Delta |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| a14-details | 3,210 | 2,818 | 3,017 | 5,835 | +2,625 |
+| new-2-details | 2,397 | 1,955 | 2,554 | 4,509 | +2,112 |
+| holdout-2-details | 2,817 | 2,069 | 2,254 | 4,323 | +1,506 |
+| holdout-3-details | 3,744 | 1,750 | 2,259 | 4,009 | +265 |
+| holdout-4-details | 9,340 | 4,431 | 2,907 | 7,338 | -2,002 |
+| holdout-5-details | 7,568 | 2,121 | 2,859 | 4,980 | -2,588 |
+| holdout-2-visible | 2,021 | 1,908 | 0 | 1,908 | -113 |
+| holdout-3-visible | 2,183 | 2,865 | 0 | 2,865 | +682 |
+| holdout-4-discover-ports | 4,685 | 15,535 | 2,780 | 18,315 | +13,630 |
+| holdout-5-discover-image-created | 7,312 | 4,685 | 2,627 | 7,312 | +0 |
+
+### Retrieval coverage and the expensive H4 request
+
+The six details queries each receive the exact three requested complete rows,
+for eighteen returned rows. H5 discovery requests all fourteen Created names
+and the separate absent name. Its lookup returns all fourteen original rows,
+covering the seven matching and seven nonmatching IMAGE values, and confirms
+the absent name. Its complete compact total **ties native at 7,312 tokens**.
+
+H4 discovery has sufficient initial evidence: all 53 literal PORTS cells,
+including nine nonempty and 44 empty values, match the original snapshot.
+The complete initial namespace also establishes absence. The model's first
+response nevertheless requests exactly these nine matching names:
+
+`web-stable`, `search-stable`, `worker-canary`, `web-green`, `search-green`,
+`worker-blue`, `web-west`, `search-west`, `worker-east`.
+
+The lookup returns those nine complete original rows. The 44 nonmatches are
+covered by the literal initial empty cells, not inferred from the nine returned
+rows. Thus factual coverage passes, while the lookup is unnecessary for the
+fields asked by this task. The total returned rows are **18 + 9 + 14 = 41**.
+The previous explicit campaign returned 85 because H4 retrieved all 53; that
+historical difference is descriptive, not a causal treatment estimate.
+
+| H4 discovery component | Prompt | Completion | Total | Reasoning within completion |
+| --- | ---: | ---: | ---: | ---: |
+| Compact initial request | 723 | 14,812 | **15,535** | 14,573 |
+| Compact continuation | 1,293 | 1,487 | 2,780 | 1,443 |
+| **Compact total** | **2,016** | **16,299** | **18,315** | **16,016** |
+| Native direct answer | 2,275 | 2,410 | **4,685** | 2,313 |
+
+H4 contributes **13,630 of the aggregate 16,117 extra tokens**. Its first
+compact call already costs more than the complete native answer. Retaining
+PORTS does not avoid retrieval or establish cheaper inference in this run.
+The usage counters locate the expense; they do not establish a hidden cognitive
+cause for the model's behavior. The costly call stays in every aggregate.
+
+### Every provider round and cache exposure
+
+| Attempt | Pair | Arm | Round | Prompt | Completion | Total | Reasoning (within completion) | Cached (within prompt) |
+| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | a14-details | native | 0 | 1,222 | 1,988 | 3,210 | 1,618 | 0 |
+| 2 | a14-details | compact | 0 | 590 | 2,228 | 2,818 | 2,115 | 0 |
+| 3 | a14-details | compact | 1 | 877 | 2,140 | 3,017 | 1,773 | 500 |
+| 4 | new-2-details | compact | 0 | 358 | 1,597 | 1,955 | 1,578 | 0 |
+| 5 | new-2-details | compact | 1 | 574 | 1,980 | 2,554 | 1,697 | 244 |
+| 6 | new-2-details | native | 0 | 574 | 1,823 | 2,397 | 1,548 | 244 |
+| 7 | holdout-2-details | native | 0 | 712 | 2,105 | 2,817 | 1,832 | 0 |
+| 8 | holdout-2-details | compact | 0 | 396 | 1,673 | 2,069 | 1,598 | 244 |
+| 9 | holdout-2-details | compact | 1 | 618 | 1,636 | 2,254 | 1,377 | 372 |
+| 10 | holdout-3-details | compact | 0 | 515 | 1,235 | 1,750 | 1,170 | 0 |
+| 11 | holdout-3-details | compact | 1 | 721 | 1,538 | 2,259 | 1,277 | 500 |
+| 12 | holdout-3-details | native | 0 | 1,269 | 2,475 | 3,744 | 2,209 | 244 |
+| 13 | holdout-4-details | native | 0 | 2,354 | 6,986 | 9,340 | 6,619 | 0 |
+| 14 | holdout-4-details | compact | 0 | 802 | 3,629 | 4,431 | 3,518 | 0 |
+| 15 | holdout-4-details | compact | 1 | 1,016 | 1,891 | 2,907 | 1,607 | 0 |
+| 16 | holdout-5-details | compact | 0 | 1,203 | 918 | 2,121 | 852 | 0 |
+| 17 | holdout-5-details | compact | 1 | 1,396 | 1,463 | 2,859 | 1,201 | 1,140 |
+| 18 | holdout-5-details | native | 0 | 4,137 | 3,431 | 7,568 | 3,136 | 244 |
+| 19 | holdout-2-visible | native | 0 | 668 | 1,353 | 2,021 | 1,217 | 0 |
+| 20 | holdout-2-visible | compact | 0 | 352 | 1,556 | 1,908 | 1,421 | 116 |
+| 21 | holdout-3-visible | compact | 0 | 466 | 2,399 | 2,865 | 2,173 | 116 |
+| 22 | holdout-3-visible | native | 0 | 1,220 | 963 | 2,183 | 750 | 116 |
+| 23 | holdout-4-discover-ports | native | 0 | 2,275 | 2,410 | 4,685 | 2,313 | 0 |
+| 24 | holdout-4-discover-ports | compact | 0 | 723 | 14,812 | 15,535 | 14,573 | 0 |
+| 25 | holdout-4-discover-ports | compact | 1 | 1,293 | 1,487 | 2,780 | 1,443 | 0 |
+| 26 | holdout-5-discover-image-created | compact | 0 | 1,133 | 3,552 | 4,685 | 3,377 | 0 |
+| 27 | holdout-5-discover-image-created | compact | 1 | 1,737 | 890 | 2,627 | 825 | 0 |
+| 28 | holdout-5-discover-image-created | native | 0 | 4,067 | 3,245 | 7,312 | 3,122 | 116 |
+
+The provider reports **964 cached prompt tokens in five native responses** and
+**3,232 in eight compact responses**, or 4,196 in thirteen of twenty-eight.
+All cache counters are known and none is deducted from prompt or total tokens.
+The arms therefore have unequal observed cache exposure. Usage here is the
+provider's reported consumption; the separate 74.10% output reduction uses the
+distributed local tokenizer and is not substituted for model token accounting.
+
+### Decision and limits
+
+**Do not promote this research grammar or claim aggregate economy.** The
+literal cells and 70% display floor pass, but the installed reader rejects the
+new syntax and the complete ten-task comparison consumes 35.60% more tokens
+at equal factual quality. The missing PORTS field was not the only practical
+obstacle: this execution still performs an unnecessary H4 lookup after all
+required data is visible, with a costly first response.
+
+This is one reused-corpus execution with provider defaults, unequal cache
+exposure and a candidate selected after earlier results. The prior +16.15%
+full-ten campaign is retained separately; the difference between its aggregate
+and this one is not a causal estimate of the ports change. The earlier +30.71%
+result and favorable repeated visible subset also remain intact. Every negative
+feasibility candidate, unchanged input, costly call and losing pair is retained.
+The qualified native product and its own +5.52% comparison remain unchanged.
+No source, reader, native selection policy, release or frozen base PR is changed.

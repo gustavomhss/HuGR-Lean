@@ -10,7 +10,24 @@ Native answered directly in all eight cases; compact used six row lookups.
 Total usage was 32,346 native versus 34,131 compact tokens. The installed
 recovery proof and the per-view 70% output floor remain qualified.
 
-The newest [full ten-task explicit-state comparison](STRUCTURAL-EXPLICIT-FULL.md)
+The newest [full ten-task literal-ports research comparison](STRUCTURAL-LITERAL-PORTS.md)
+passes answer quality and evidence coverage but **fails aggregate economy**.
+Both arms answer **10/10 correctly**, with **45,277 native / 61,394 compact
+tokens (+35.60%)** across all 28 calls. H4/H5 receive literal PORTS, while four
+selected views remain byte-identical. The six-view set still reduces display
+size by 74.10%, but the installed reader rejects the new three-column syntax.
+H4 discovery sees all 53 PORTS values initially, yet requests its nine matching
+rows; its first call costs 15,535 tokens and its full compact total is 18,315
+versus 4,685 native. Compact uses eight lookups, returning 41 rows and no full
+original. H5 discovery ties native at 7,312. All three disjoint task groups
+cost more in compact. Independent audits pass, the 92 source files remain
+unchanged, and all eighteen offline feasibility candidates remain available.
+**Neither product admission nor economy is claimed for this prototype.**
+The prior +16.15% result remains separate; no cross-run causal comparison is
+made. Every pair and provider round is in the report and
+[run 48891815835](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48891815835).
+
+The preceding [full ten-task explicit-state comparison](STRUCTURAL-EXPLICIT-FULL.md)
 passes answer quality and retrieval coverage but **fails aggregate economy**.
 Both arms answer **10/10 correctly**, with **42,281 native / 49,111 compact
 tokens (+16.15%)** across all 28 calls. The six details tasks add 447
