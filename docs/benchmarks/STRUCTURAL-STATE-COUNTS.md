@@ -4,12 +4,15 @@ Implementation candidate based on frozen native-hybrid commit
 `61c9aff1a2d5b361f7930fe179283941f92dde14` (#246). This separate
 qualification branch preserves the frozen heads of #237 and #246.
 
-**The latest candidate implements counted headers and contiguous state blocks;
-fresh Linux and model qualification are pending.** Installed local replay
-recovers all six snapshots exactly and passes the 70% floor in each. The two
-completed diagnostics below apply to the preceding optional-prefix package,
-whose technical qualification passed but aggregate inference economy failed.
-The initial literal-first comparison used 37,173
+**Latest Linux qualification PASS; aggregate total-token economy FAIL
+(+74.85%).** The counted-header/contiguous-block candidate answered 8/8
+correctly in each arm but used 60,229 compact versus 34,447 native tokens.
+Installed recovery and the per-view 70% floor passed. Counts visible in all
+six model snapshots did not establish lower inference usage.
+
+The two preceding diagnostics below apply to the optional-prefix package.
+Its technical qualification also passed, while aggregate inference economy
+failed. The initial literal-first comparison used 37,173
 compact versus 32,541 native tokens (+14.23%). The prompt-only follow-up used
 51,865 versus 32,818 (+58.04%). Both campaigns answered 8/8 correctly in each arm.
 
@@ -53,15 +56,172 @@ Local replay of a newly packed and installed candidate produced:
 
 All six retained stores recover the original bytes. This is installed-function
 replay, not a native process observation or an inference result. Real locators
-may produce different counts in CI; each run measures its own full display.
+produce different counts in CI; each run measures its own full display.
 The a14 result is one token below failure, so the fallback remains necessary.
 
-The current workflow performs fresh regression, installed native qualification,
+The current workflow completed fresh regression, installed native qualification,
 same-invocation Docker observation, independent token counting, recovery, and
 model comparison. The model prompt is unchanged from the missing-fields-only
 campaign below. Model, free provider route, default parameters, questions,
 grading, lookup option, attempt limits and usage accounting are unchanged.
 New output syntax does not by itself establish lower total model usage.
+
+Local validation used Node 24.24.0: typecheck, structure and the separate build
+passed, and the focused contracts passed 21/21. The full local check finished
+with 3,035 tests: 3,023 passed, one failed and 11 skipped. Its only failure was
+the configured-Zsh fixture's expected-empty stderr: Zsh 5.9 printed
+`file descriptor 10 used by shell, not closed` when the fixture tried to close
+shell-owned descriptors. The same warning was reproduced with a minimal Zsh
+invocation without Lean or Node; stdout and status remained correct. The test
+fixture and shell activation source blobs are unchanged from frozen #246.
+The fixture was not weakened or changed. This local check is not reported as
+green. The Node 22.17.1 Linux CI skipped that Zsh test; its green result does
+not validate the failing local Zsh scenario. Its own totals are recorded below.
+
+## Counted-header campaign: completed qualification
+
+- Candidate: [`8b477d76130a5133f2d2ac4048c51c448c237747`](https://github.com/gustavomhss/HuGR-Lean/commit/8b477d76130a5133f2d2ac4048c51c448c237747); source tree `387984bf62c7870f59fefbe50de0bc9d7d391e12`.
+- [Linux run 48834849118](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48834849118), attempt 1, completed successfully on 2026-12-11.
+- [Artifact 16550873829](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48834849118/artifacts/16550873829): 136 files, ZIP SHA-256 `c20cd6d9119cc7ab8c3d10bc43d6018531d8e646c82a3854843187db74e0c68c`.
+- Package SHA-256 `4339ed7324e764c9711e638fe16d0de723cb38deb77187643faa6c400c5d1201`; V39 plan SHA-256 `062eb2906ce387befc42f80f51f91483ad8d012c2ccff967f02e78075c4b46be`.
+
+### Technical results
+
+General Linux regression: **3,027 passed, zero failed, seven skipped** (3,034
+tests). Typecheck, structure and build passed. The dedicated contract invocation
+passed **21/21**; these overlap the general suite. The installed controlled
+proof passed **12/12 admissions** across filter and captured-shell routes,
+one producer execution per observation, exact runtime recovery and all seven
+process, ordering, fallback, tokenizer and cancellation controls.
+
+The real Docker observations passed the full-view floor and runtime recovery:
+
+| Real workload | Native tokens | Complete view tokens | Reduction | Counted header |
+| --- | ---: | ---: | ---: | --- |
+| Mixed 16 | 896 | 232 | 74.11% | No |
+| Replicas 32 | 1,584 | 319 | 79.86% | Yes |
+| Replicas 64 | 3,158 | 576 | 81.76% | Yes |
+| Running 8 | 433 | 125 | 71.13% | No |
+| Mixed 64 | 3,182 | 593 | 81.36% | Yes |
+| **Five admitted workloads** | **9,253** | **1,845** | **80.06%** | **3/5** |
+
+All five views are strict. Mixed 16 and Running 8 retained the qualified legacy
+form because the extra header did not fit: 281 tokens versus a 268-token ceiling
+for Mixed 16, and 135 versus 129 for Running 8. The pipe and compound controls
+remained native at 3,182 tokens each. Including these two intentional native
+controls, all seven observations total 15,617 to 8,209 tokens (47.44% reduction).
+The 70% floor applies to each admitted substitution, not to bypass controls.
+Actual native contents differ from the
+earlier Docker execution, so these live reductions are not paired format-only
+estimates across runs.
+
+The model corpus was regenerated by the installed candidate with new actual
+locators. It retains native, displayed and recovered files plus the six stores:
+
+| Snapshot | Tier | Presentation | Native tokens | Complete view tokens | Reduction |
+| --- | --- | --- | ---: | ---: | ---: |
+| a14 | strict | header | 904 | 271 | 70.02% |
+| new-2 | roster | blocks | 303 | 85 | 71.95% |
+| holdout-2 | roster | blocks | 442 | 87 | 80.32% |
+| holdout-3 | operations | header | 993 | 200 | 79.86% |
+| holdout-4 | operations | header | 2,096 | 529 | 74.76% |
+| holdout-5 | strict | header | 3,872 | 1,091 | 71.82% |
+| **Six distinct snapshots** | | **6/6** | **8,610** | **2,263** | **73.72%** |
+
+All six recoveries are exact. Strict views bind once each; each partial case
+publishes one actual locator. The 2,263-token CI result and 2,259-token local
+replay differ because their locators differ; neither run searches for a cheaper
+identifier. The complete view is measured separately in each execution.
+
+### Matched Muse outcome
+
+The prompt, API settings, model and free Meta-only route remain unchanged from
+run 48826334220. All eight native initial request bodies are byte-identical to
+that campaign. Compact initial requests differ only in the generated observation.
+The campaign retains every call and continuation, with no retry or case removal.
+
+| Measurement | Native | Compact |
+| --- | ---: | ---: |
+| Strictly correct answers | 8/8 | 8/8 |
+| Actual calls | 8 | 14 |
+| Row lookups | 0 | 6 |
+| Prompt tokens | 11,876 | 9,453 |
+| Completion tokens | 22,571 | 50,776 |
+| Reported reasoning, included in completion | 20,438 | 48,059 |
+| **Total tokens** | 34,447 | 60,229 |
+| Reported cost | US$0 | US$0 |
+
+Compact saves **2,423 prompt tokens (20.40%)** but adds **28,205 completion
+tokens**, for **25,782 more total tokens (+74.85%)**. Reasoning is included
+in completion and is not added a second time. The same six three-name lookups
+as in the preceding campaign returned the same 18 exact native rows in the
+same order. No native request needed a lookup and none requested the full original.
+
+| Pair | Native total | Compact first call | Compact continuation | Compact total | Compact change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| a14-details | 3,802 | 3,853 | 3,873 | 7,726 | +103.21% |
+| new-2-details | 2,691 | 1,230 | 2,909 | 4,139 | +53.81% |
+| holdout-2-details | 3,076 | 890 | 2,431 | 3,321 | +7.96% |
+| holdout-3-details | 3,809 | 1,783 | 3,040 | 4,823 | +26.62% |
+| holdout-4-details | 5,002 | 3,587 | 3,043 | 6,630 | +32.55% |
+| holdout-5-details | 10,659 | 21,846 | 3,418 | 25,264 | +137.02% |
+| holdout-2-visible | 2,054 | 6,186 | — | 6,186 | +201.17% |
+| holdout-3-visible | 3,354 | 2,140 | — | 2,140 | -36.20% |
+| **Total** | **34,447** | **41,515** | **18,714** | **60,229** | **+74.85%** |
+
+Only holdout-3-visible saved total tokens. Both strict complete cases still
+requested rows. The largest case, holdout-5-details, used **21,846 tokens**
+in its first call, including **20,274 reported reasoning tokens**, before
+requesting three rows. Its continuation used another 3,418 tokens. The literal
+holdout-2 roster also used 6,186 tokens on its visible-only question, including
+5,811 reported reasoning tokens, without any lookup. That case demonstrates
+that retrieval overhead is not the only source of excess usage in this sample.
+
+These are one response per arm and question on a reused development corpus.
+Identical native inputs produce different completion lengths across campaigns;
+cross-run differences do not isolate a causal effect of the new headers. The
+matched result nevertheless fails the aggregate economy criterion. All eight
+pairs remain in the result. Output compression and total inference usage are
+reported separately, and no aggregate inference saving is claimed.
+
+### Disposition
+
+Keep the implementation and complete evidence in draft PR #247 for review.
+The new formats satisfy exact recovery and the full-view output floor, but
+are **not qualified as an aggregate model-token saving**. No merge or release
+was performed; frozen #237 and #246 retain their original heads.
+
+Independent agent auditing confirmed the package SHA-256, npm integrity and
+443-file inventory; all 313 distributed code files match the local build of
+the qualified source tree. The manifest, nine module hashes and tokenizer
+match the package. The seven Docker executions were reconstructed from the
+retained trace, including argv, PIDs/threads, exit status, stdout/stderr,
+closure hashes and checkpoints. The visible transcripts match after the
+declared prompt/echo extraction and CRLF-to-LF normalization. All five strict
+views independently reconstruct their originals.
+
+The six prepared stores were copied for independent recovery with the archived
+package. ZIP extraction produced directories/files with modes 0755/0644; the
+store correctly refused those copies until private modes 0700/0600 were restored.
+Only copies were changed. Contents, IDs and record timestamps were preserved,
+and all 136 original extracted artifact files remained byte-identical afterward.
+The two bound views and four raw locators then recovered all six originals.
+
+The model audit independently checked all native oracles, strict JSON types,
+missing-null answers, counted headers, blocks, selected rows and every usage
+sum. All 22 response IDs are unique and new; each reports the requested model,
+Meta provider, normal `stop` completion and zero cost. The prior native requests
+and current lookup bytes also match exactly. This is agent verification of the
+evidence, not a formal GitHub or human approval.
+
+The controlled/live stores are temporary and removed by their qualification
+scripts; those storage recoveries are runtime assertions rather than retained
+stores available for another readback. The prepared stores are retained.
+The observer binary and external `@dqbd/tiktoken` installation are not archived;
+their versions and declared identities are recorded by the workflow/receipts.
+Trace reconstruction and recomputation from retained bytes do not imply a new
+execution of those absent binaries. The local Zsh failure and CI skip remain
+explicit above.
 
 ## First candidate: optional summary prefix
 
@@ -95,7 +255,7 @@ Wrong totals/counts, duplicate or reordered categories, altered qualifiers and
 misplaced/repeated summary lines are rejected. Native LF and CRLF recover
 byte for byte.
 
-## Qualified installed corpus
+### Installed corpus
 
 The Linux-installed package produced these exact model observations from the
 six frozen snapshots:
@@ -122,7 +282,7 @@ Typecheck, build and structure checks passed. The local focused suite passed
 tests cover real-tokenizer floor boundaries, malformed summaries, all partial
 formats, both native EOL conventions and exact storage identity.
 
-## Qualification protocol
+### Qualification protocol
 
 The initial Linux qualification at `87a26ca` ran general regression, focused
 contracts, installed native routes and actual recovery, cancellation, and
@@ -149,7 +309,7 @@ reused corpus, not an unseen holdout or a claim of general superiority.
 The completed Linux and live-model results follow.
 
 
-## Retained execution identity
+### Execution identity
 
 - Candidate: [`87a26ca742135917db757207405a8c707fbef6ee`](https://github.com/gustavomhss/HuGR-Lean/commit/87a26ca742135917db757207405a8c707fbef6ee).
 - Review: [PR #247](https://github.com/gustavomhss/HuGR-Lean/pull/247), stacked on #246; draft, no merge or release.
@@ -162,7 +322,7 @@ The artifact retains the tarball, general and focused logs, controlled native
 receipts, real Docker observations/traces, prepared views and recovery stores,
 and all raw model requests/responses, lookups and usage ledgers.
 
-## Technical qualification
+### Technical qualification
 
 General Linux regression: **3,022 passed, 0 failed, 7 skipped** (3,029 tests).
 The dedicated focused invocation also passed **16/16**; these are repeated
@@ -196,7 +356,7 @@ retain separate recovered stdout files or the temporary stores for those live
 invocations. The six prepared corpus cases separately retain native, compact,
 recovered bytes and their stores, allowing independent recovery verification.
 
-## Matched Muse result
+### Matched Muse result
 
 The model was `meta/muse-ember-1.1:free`, provider Meta. All 22 responses had
 unique IDs and reported zero cost. The eight native initial requests were byte
@@ -245,7 +405,7 @@ The prior campaign's +54.45% overhead and this campaign's +14.23% are separately
 observed outcomes, not a causal estimate of the prefix's benefit. In particular,
 identical native requests produced different completion counts across runs.
 
-## Review conclusion
+### Review conclusion
 
 Independent agent auditing confirmed all 313 distributed code files against
 the build of the same source tree and verified the package, tokenizer, module
@@ -393,4 +553,4 @@ and operations projections still omit fields and require lookup for questions
 that need those fields. Supporting new grammar requires independent readers,
 exact binding/recovery and fresh native qualification. It is a distinct product
 change, not an accomplished economic fix in this replay. The implementation
-and pending fresh qualification are described at the start of this report.
+and completed fresh qualification are described at the start of this report.
