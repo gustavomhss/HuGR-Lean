@@ -389,14 +389,35 @@ in sessions that have the PATH entry. Its entry points keep delegating to native
 
 ### Uninstall
 
-To uninstall, run `hugr-lean off` and remove the marked `hugr-lean PATH`,
-`hugr-lean SHELL`, `hugr-lean Docker context` and `hugr-lean terminal session` blocks from the startup files. Restore any harness or terminal
-profile configured to launch through Lean and remove its `HUGR_LEAN_REAL_SHELL` setting. Open a new terminal and run
-`npm uninstall -g hugr-lean`.
+Run `hugr-lean off` and confirm that `hugr-lean status` prints `off`.
+If you also want to delete stored originals, review the [recovery store controls](../../SECURITY.md#local-recovery-store)
+before uninstalling. Removing the npm package leaves those records in place.
 
-Apps that start with a separate environment or hardcode absolute shell and command
-paths use their original paths. An application that honors the exported `SHELL`
-inherits the managed selection after normal shell startup.
+Check both [startup files](#global-activation) for each shell you activated.
+For Bash, check `~/.bashrc` and the login file Lean updated (`~/.bash_profile`,
+`~/.bash_login` or `~/.profile`). For Zsh, check `.zshrc` and `.zlogin` in
+the exported `ZDOTDIR` or your home directory.
+
+Remove each of these blocks where present, from its opening `# >>>` line through
+its matching `# <<<` line, inclusive. Keep the surrounding shell configuration intact.
+
+- `hugr-lean PATH`
+- `hugr-lean SHELL`
+- `hugr-lean terminal session`
+- `hugr-lean Docker context`
+- `hugr-lean Kubernetes context` (also installed on macOS)
+- `hugr-lean preserving SHELL` (Linux only)
+
+Restore any harness or terminal profile configured to launch through Lean and remove
+its `HUGR_LEAN_REAL_SHELL` setting. If you enabled the separate OpenCode adapter,
+remove its entry from `opencode.json` and restart OpenCode.
+
+Open a fresh terminal and run `npm uninstall -g hugr-lean`. Check that `command -v rg`
+points to your original ripgrep installation if you used the quickstart. After
+closing sessions that use Lean, you can remove the generated launchers and shell
+record by deleting only the dedicated `hugr-lean/global` directory under the
+absolute `XDG_CONFIG_HOME` used at activation (default `~/.config`).
+
 If setup was interrupted and left an `install.lock` directory under the global configuration
 path, remove the empty directory after verifying that the installer has exited.
 

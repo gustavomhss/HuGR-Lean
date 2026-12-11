@@ -67,7 +67,7 @@ rg -n --no-heading --with-filename --color=never 'lean-demo' "$lean_demo_dir/exa
 ```
 
 Status prints `off`. The search prints the path on each match again. Use
-`hugr-lean on` to re-enable filtering. For full removal, follow the
+`hugr-lean on` to re-enable filtering. To remove the shell setup and npm package, follow the
 [uninstall steps](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#uninstall).
 
 ## Where it works
@@ -75,6 +75,7 @@ Status prints `off`. The search prints the path on each match again. Use
 | Setup | Supported route |
 | --- | --- |
 | macOS or Linux with Bash or Zsh | Native activation with Node.js 22.15+. Coverage depends on the command and capture route. Managed interactive Bun uses `hugr-lean on --terminal` and system Ruby. |
+| Kubernetes Pod JSON (native `kubectl`) | Linux only. During `hugr-lean on`, the system C compiler at `/usr/bin/cc` must build the static launchers. If the compiler is missing or the build fails, `kubectl` keeps its original output. |
 | Standalone CLI or library on Linux, macOS or Windows | Use Node.js 22+ with `hugr-lean filter` or `hugr-lean/core` on captured output. Native shell activation is available on macOS and Linux. |
 | Coding agent on macOS or Linux | A compatible shell integration can filter supported output. Check the shell, command and output streams for that route. For example, ordinary non-interactive GitHub CLI calls directly from Codex or OpenCode keep their original output. |
 | OpenCode compatibility adapter | Explicit installation for the documented tool and MCP routes. Its summarize and lossless modes have separate behavior and storage settings. |
@@ -156,7 +157,7 @@ host, workload or savings claim.
 | Docker | Default `docker ps`, `-a`, `--all` tables | 26–29% fewer stdout bytes in three fixed captures |
 | Turborepo | Captured successful build/lint reports; warnings by package | 40.27% fewer bytes in one 32-task replay |
 | HTTP JSON | Literal `curl -q -fsS` HTTPS foreground requests | 75.65% fewer local tokens across six fixed payloads |
-| Kubernetes | Explicit namespace, equality selector and Pod JSON | 67–76% fewer first-view tokens in four fixed cases; exact original-byte recovery |
+| Kubernetes | Linux with a C compiler at activation. Explicit namespace, equality selector and Pod JSON | 67–76% fewer first-view tokens in four fixed cases; exact original-byte recovery |
 | GitHub Actions | Foreground Bash/Zsh matrix logs; qualified Linux Bash generic captured shell (#233) | 5,079,389 → 8,703 bytes in the qualified OpenHands case; 2,034,193 → 3,290 local output tokens (99.84%) in the pinned global managed-shell case; exact recovery |
 
 These measurements use different workloads, units and capture boundaries; they

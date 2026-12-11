@@ -147,3 +147,25 @@ test("published v0.8.0 documentation pins installation and shows how to verify a
   assert.ok(distribution.includes("da2c5843f932389f8a3471f74352449671371ec0142c97859e6ac9c8cee8f456"));
   assert.ok(distribution.includes("Later source or documentation changes do not inherit"));
 });
+
+test("README support table states the native Kubernetes prerequisites and fallback", () => {
+  const readme = readFileSync(join(root, "README.md"), "utf8");
+  const support = readme.split("## Where it works\n")[1]?.split("\n## ")[0];
+  const row = support?.split("\n").find(line => line.startsWith("| Kubernetes "));
+  assert.ok(row, "missing Kubernetes entry in the support table");
+  assert.match(row, /Linux only/i);
+  assert.match(row, /C compiler.*\/usr\/bin\/cc/i);
+  assert.match(row, /original output/i);
+});
+
+test("uninstall instructions cover every startup block recognized by global activation", () => {
+  const manual = readFileSync(join(root, "src/cli/MANUAL.md"), "utf8");
+  const uninstall = manual.split("### Uninstall\n")[1]?.split("\n### ")[0];
+  assert.ok(uninstall);
+  const activation = readFileSync(join(root, "src/cli/global.ts"), "utf8");
+  const markers = [...activation.matchAll(/# >>> (hugr-lean [^>\n]+) >>>/gu)].map(match => match[1]);
+  assert.ok(markers.length > 0);
+  const documented = [...uninstall.matchAll(/^- `(hugr-lean [^`\n]+)`/gmu)].map(match => match[1]);
+  assert.deepEqual(documented.sort(), markers.sort());
+  assert.match(uninstall, /`hugr-lean preserving SHELL`.*Linux only/u);
+});
