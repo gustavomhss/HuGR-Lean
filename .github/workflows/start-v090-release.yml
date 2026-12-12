@@ -1,0 +1,69 @@
+name: Create approved v0.9.0 tag
+
+# One-off release plumbing. The product candidate and its existing release gates
+# remain unchanged. This workflow creates one fixed tag; it cannot move a tag.
+# GITHUB_TOKEN-created tags do not trigger release.yml. Dispatch release.yml on
+# refs/tags/v0.9.0 afterward through the normal GitHub Actions interface.
+on:
+  push:
+    branches: [automation/lean-v090-tag-20261212]
+    paths: [.github/workflows/start-v090-release.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: create-approved-lean-v090-tag
+  cancel-in-progress: false
+
+jobs:
+  create-tag:
+    if: github.repository == 'gustavomhss/HuGR-Lean' && github.ref == 'refs/heads/automation/lean-v090-tag-20261212'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CANDIDATE: 493d56c78123c182305ed09e36a02ac6ed3a61e5
+      EXPECTED_TREE: d5dd66d6f43e16c9b5860387eff87737dd79d79c
+      EXPECTED_PARENT: 0a6865678e1b5d314089933b9a00f47ab4391d2f
+      RELEASE_TAG: v0.9.0
+    steps:
+      - name: Verify the approved immutable candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = gustavomhss/HuGR-Lean
+          gh api "repos/$GITHUB_REPOSITORY/git/commits/$CANDIDATE" > "$RUNNER_TEMP/candidate.json"
+          jq -e --arg candidate "$CANDIDATE" --arg tree "$EXPECTED_TREE" --arg parent "$EXPECTED_PARENT" '
+            .sha == $candidate and .tree.sha == $tree and
+            (.parents | length) == 1 and .parents[0].sha == $parent
+          ' "$RUNNER_TEMP/candidate.json"
+      - name: Create the tag only if absent
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$RELEASE_TAG" > "$RUNNER_TEMP/tag-refs.json"
+          jq -e 'type == "array"' "$RUNNER_TEMP/tag-refs.json"
+          count=$(jq --arg ref "refs/tags/$RELEASE_TAG" '[.[] | select(.ref == $ref)] | length' "$RUNNER_TEMP/tag-refs.json")
+          if [ "$count" = 0 ]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+              -f ref="refs/tags/$RELEASE_TAG" -f sha="$CANDIDATE"
+          elif [ "$count" = 1 ]; then
+            jq -e --arg ref "refs/tags/$RELEASE_TAG" --arg candidate "$CANDIDATE" '
+              [.[] | select(.ref == $ref)] | .[0].object.type == "commit" and .[0].object.sha == $candidate
+            ' "$RUNNER_TEMP/tag-refs.json"
+          else
+            echo 'Unexpected tag state; no mutation performed.' >&2
+            exit 1
+          fi
+      - name: Read back the exact tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" > "$RUNNER_TEMP/tag.json"
+          jq -e --arg ref "refs/tags/$RELEASE_TAG" --arg candidate "$CANDIDATE" '
+            .ref == $ref and .object.type == "commit" and .object.sha == $candidate
+          ' "$RUNNER_TEMP/tag.json"
+          printf 'Created or verified %s at %s. Run release.yml with this tag as its ref and tag input.\n' "$RELEASE_TAG" "$CANDIDATE" >> "$GITHUB_STEP_SUMMARY"
