@@ -69,6 +69,8 @@ def ask(row, messages):
     rd["httpStatus"] = status
     rd["status"] = "RECEIVED"
     body = json.loads(raw)
+    usage = body.get("usage")
+    rd["usage"] = usage
     if status != 200 or body.get("error"):
         rd["status"] = "HTTP_ERROR"
         checkpoint()
@@ -77,8 +79,6 @@ def ask(row, messages):
         rd["status"] = "WRONG_ROUTE"
         checkpoint()
         raise RuntimeError("unexpected provider/model")
-    usage = body.get("usage")
-    rd["usage"] = usage
     if isinstance(usage, dict) and isinstance(usage.get("cost"), (int, float)) and usage["cost"] != 0:
         checkpoint()
         raise RuntimeError("nonzero reported cost")
@@ -116,7 +116,8 @@ def totals(rows):
         for rd in rounds):
         return None
     result = {k: sum(rd["usage"][k] for rd in rounds) for k in fields}
-    reasoning = [rd["usage"].get("completion_tokens_details", {}) or {} for rd in rounds]
+    reasoning = [value if isinstance(value, dict) else {} for value in
+                 (rd["usage"].get("completion_tokens_details") for rd in rounds)]
     result["reasoning_tokens_reported"] = sum(x.get("reasoning_tokens") or 0 for x in reasoning) if all(
         type(x.get("reasoning_tokens")) is int for x in reasoning) else None
     result["cost"] = sum(rd["usage"]["cost"] for rd in rounds) if all(

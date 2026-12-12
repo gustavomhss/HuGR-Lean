@@ -28,8 +28,35 @@ access. It gives neither format a rule to answer or retrieve, permits use of
 encoded information, and counts every request and continuation. The original
 snapshot is the common recovery path; range retrieval is outside this limited
 comparison. The reused fixtures and chosen 7/2 mix are not production workload
-measurements. The new comparison is pending; earlier numbers are not borrowed
-as its native control.
+measurements. Earlier responses are not borrowed as its native control.
+
+**The corrected run is complete: both arms answer 9/9 correctly with sufficient
+delivered evidence, but compact uses 46,114 versus 32,970 native tokens
+(+13,144; +39.87%).** All 21 calls are counted. The seven local questions cost
+16,784 native / 39,279 compact; the two global controls cost 16,186 / 6,835.
+Compact wins three pairs and loses six. It retrieves the original only for the
+two genuinely omitted fields and answers the other seven from available data.
+Native makes one redundant full-original request; that expense is retained.
+
+Two independent factual reviews agreed before cost disclosure. Subsequent
+delivered-evidence and extra-claim checks also pass. All 28 source files and
+the prospective plan match, all usages are known, all 21 response IDs are new,
+and the reported monetary cost is zero. Prompt usage falls by 13,828 tokens,
+while completion usage rises by 26,972. Several expensive compact local answers
+use encoded fields without any recovery. This motivates investigating the
+cost of interpreting those representations; it does not prove a hidden model
+cause or general production performance. The six actual qualified displays
+retain their separate 73.72% output reduction.
+
+The [full report](STRUCTURAL-OPERATIONAL-TASKS.md),
+[derived answer and usage evidence](STRUCTURAL-OPERATIONAL-EVIDENCE.json), and
+[run 48901089751](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48901089751)
+retain every pair, call, support check and limitation. Comparator
+`6b2f22b597ad70d11d8edf0c3b4fc314446951f3` ran the frozen 5a107da6 collector;
+the later 9ad36c40 accounting fix was not executed in that run. The follow-up
+also makes model execution require an explicit `[run muse] ` commit prefix,
+so documentation/accounting updates do not repeat inference. No new product
+format is promoted and no merge or release is performed.
 
 The previous controlled-table experiment of the qualified candidate itself
 returned 32,346 native / 34,131 compact tokens (+5.52%), with 8/8 correct in both

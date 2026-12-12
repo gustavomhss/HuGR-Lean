@@ -1,9 +1,18 @@
 # Operational tasks with optional original access
 
-**Prospective comparison pending.** This campaign corrects the model protocol
-and task selection after the user challenged the earlier benchmark. It uses
-the existing qualified candidate and nine fixed operational questions. It does
-not tune a new compact presentation or change product code.
+**All nine tasks are correct and supported in both arms; aggregate token
+economy fails in this execution.** The corrected comparison uses **32,970
+native / 46,114 compact tokens (+13,144; +39.87%)**, including every one of the
+21 provider calls. Seven local tasks cost 16,784 / 39,279; two global controls
+cost 16,186 / 6,835. Compact wins three pairs and loses six. The 7/2 mix is not
+a measured production workload.
+
+This campaign corrects the model protocol and task selection after the user
+challenged the earlier benchmark. It uses the existing qualified candidate and
+nine questions fixed before execution. It does not tune a new compact
+presentation or change product code. The result is from
+[run 48901089751](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48901089751),
+comparator [6b2f22b5](https://github.com/gustavomhss/HuGR-Lean/commit/6b2f22b597ad70d11d8edf0c3b4fc314446951f3).
 
 ## What the previous protocol could and could not establish
 
@@ -79,7 +88,9 @@ Its prospective `plan.json` is
 Offline checks reconstructed all eighteen request bodies, retained all nine
 original questions and verified repeated requests, the global cap and an error
 without retry. They used synthetic replies in memory and no credentials or
-provider requests. Existing transport and usage helpers remain byte-identical.
+provider requests. The executed runner kept the preceding transport and usage
+helpers byte-identical. A later, unexecuted accounting correction is
+distinguished below.
 
 Every conversation contains the following text, with the same question in both
 arms. The only initial message difference within a pair is the observation.
@@ -207,4 +218,195 @@ from an earlier percentage is not a causal estimate of the correction.
 
 ## Outcome
 
-Pending the one prospective execution and independent review of actual answers.
+**Factual quality, delivered evidence and accounting pass. Aggregate token
+economy fails for this execution.** All eighteen slots finished. Two independent
+factual readers fixed their assessments before the accounting results were
+disclosed: both judged all eighteen free answers correct and complete, with no
+disagreement. This was a cost-excluded reading, not full blinding: prior corpus
+knowledge remained and two answers explicitly described the encoding.
+
+The later support review checked actual request histories, including the exact
+originals delivered before each continuation. All required facts are grounded.
+The five answers flagged for extra claims also pass: task-17's extra container
+ID, job-4's modulo explanation, creation-run positions and ages, per-code batch
+counts, and individual job allocations all match delivered evidence. The extra
+running total of 35 is also correct. A final independent support check agrees;
+that closeout check inherited the disclosed costs and claims no blinding.
+
+The permanent [derived evidence record](STRUCTURAL-OPERATIONAL-EVIDENCE.json)
+contains all eighteen final answers and hashes, both factual verdicts, support
+bases, additional-claim checks, all three delivered-original records and all
+twenty-one raw usage records. It identifies the original review receipts by
+hash and explicitly distinguishes the review stages. It is a closeout record,
+not another model run. SHA-256:
+`6ef667607aad6e1df9fdf6791f02840c5cf48d58b6e353740aa1919c2385e0cc`.
+
+### Complete accounting
+
+| Measure | Native | Compact |
+| --- | ---: | ---: |
+| Correct and supported final answers | 9/9 | 9/9 |
+| Actual provider calls | 10 | 11 |
+| Original requests / delivered continuations | 1 / 1 | 2 / 2 |
+| Prompt tokens | 20,232 | 6,404 |
+| Completion tokens, including reasoning | 12,738 | 39,710 |
+| **Total tokens** | **32,970** | **46,114** |
+| Reported reasoning, already inside completion | 11,994 | 38,250 |
+| Reported cached prompt tokens, not deducted | 2,036 | 0 |
+| Reported monetary cost | 0 | 0 |
+
+Compact saves 13,828 prompt tokens but adds 26,972 completion tokens. The net
+increase is **13,144 tokens (+39.8665%)**. The 73.72% reduction of the six input
+displays is a separate output-size measure; it does not imply lower total model
+consumption. Reported reasoning is not added a second time. The native cache
+exposure is one response; none of its 2,036 cached prompt tokens is subtracted.
+All 21 usages are known and all responses ended with `stop`. There was no
+transport error, retry, replacement, missing final answer or excluded call.
+
+| Scope | Native tokens | Compact tokens | Compact minus native |
+| --- | ---: | ---: | ---: |
+| Seven local tasks | 16,784 | 39,279 | +22,495 (+134.03%) |
+| Two global controls | 16,186 | 6,835 | -9,351 (-57.77%) |
+| **All nine tasks** | **32,970** | **46,114** | **+13,144 (+39.87%)** |
+| Initial calls, nine per arm | 27,527 | 43,440 | +15,913 |
+| Continuation calls | 5,443 | 2,674 | -2,769 |
+
+Local and global are the two disjoint task groups. Initial and continuation are
+another partition of the same calls; they are not additional tasks or costs.
+Every pair and dispatched call is listed below.
+
+### Every task pair
+
+| Task | Native calls | Native total | Compact calls | Compact initial | Compact continuations | Compact total | Compact − native | Delta |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| job-exit-diagnosis | 1 | 1,450 | 1 | 10,415 | 0 | 10,415 | +8,965 | +618.2759% |
+| published-api-cache-endpoints | 1 | 1,115 | 2 | 667 | 848 | 1,515 | +400 | +35.8744% |
+| queue-db-triage | 1 | 1,332 | 1 | 950 | 0 | 950 | -382 | -28.6787% |
+| task-launch-check | 1 | 1,696 | 2 | 3,405 | 1,826 | 5,231 | +3,535 | +208.4316% |
+| api-runtime-comparison | 1 | 2,745 | 1 | 7,376 | 0 | 7,376 | +4,631 | +168.7067% |
+| service-configuration-check | 1 | 4,137 | 1 | 8,193 | 0 | 8,193 | +4,056 | +98.0421% |
+| launch-recency-comparison | 1 | 4,309 | 1 | 5,599 | 0 | 5,599 | +1,290 | +29.9373% |
+| batch-outcome-summary | 1 | 2,546 | 1 | 1,545 | 0 | 1,545 | -1,001 | -39.3166% |
+| running-image-inventory | 2 | 13,640 | 1 | 5,290 | 0 | 5,290 | -8,350 | -61.2170% |
+
+Compact wins three pairs, loses six and ties none. Both answers in every pair
+are complete, factually correct and supported by delivered evidence.
+
+### Every dispatched call
+
+| Attempt | Task | Arm | Round | Prompt | Completion | Total | Reasoning included | Cached prompt | Finish |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---|
+| 1 | job-exit-diagnosis | native | 0 | 975 | 475 | 1,450 | 432 | 0 | stop |
+| 2 | job-exit-diagnosis | compact | 0 | 343 | 10,072 | 10,415 | 9,793 | 0 | stop |
+| 3 | published-api-cache-endpoints | compact | 0 | 145 | 522 | 667 | 483 | 0 | stop |
+| 4 | published-api-cache-endpoints | native | 0 | 361 | 754 | 1,115 | 676 | 0 | stop |
+| 5 | queue-db-triage | native | 0 | 502 | 830 | 1,332 | 787 | 0 | stop |
+| 6 | queue-db-triage | compact | 0 | 151 | 799 | 950 | 735 | 0 | stop |
+| 7 | task-launch-check | compact | 0 | 249 | 3,156 | 3,405 | 3,060 | 0 | stop |
+| 8 | task-launch-check | native | 0 | 1,045 | 651 | 1,696 | 573 | 0 | stop |
+| 9 | api-runtime-comparison | native | 0 | 2,144 | 601 | 2,745 | 555 | 0 | stop |
+| 10 | api-runtime-comparison | compact | 0 | 573 | 6,803 | 7,376 | 6,601 | 0 | stop |
+| 11 | service-configuration-check | compact | 0 | 1,143 | 7,050 | 8,193 | 6,869 | 0 | stop |
+| 12 | service-configuration-check | native | 0 | 3,913 | 224 | 4,137 | 186 | 0 | stop |
+| 13 | launch-recency-comparison | native | 0 | 3,927 | 382 | 4,309 | 326 | 0 | stop |
+| 14 | launch-recency-comparison | compact | 0 | 1,157 | 4,442 | 5,599 | 4,220 | 0 | stop |
+| 15 | batch-outcome-summary | compact | 0 | 343 | 1,202 | 1,545 | 1,092 | 0 | stop |
+| 16 | batch-outcome-summary | native | 0 | 975 | 1,571 | 2,546 | 1,407 | 0 | stop |
+| 17 | running-image-inventory | native | 0 | 2,146 | 6,051 | 8,197 | 5,900 | 0 | stop |
+| 18 | running-image-inventory | compact | 0 | 575 | 4,715 | 5,290 | 4,555 | 0 | stop |
+| 19 | published-api-cache-endpoints | compact | 1 | 466 | 382 | 848 | 329 | 0 | stop |
+| 20 | task-launch-check | compact | 1 | 1,259 | 567 | 1,826 | 513 | 0 | stop |
+| 21 | running-image-inventory | native | 1 | 4,244 | 1,199 | 5,443 | 1,152 | 2,036 | stop |
+
+### Actual recovery and interpretation
+
+Compact requests the original only for the two tasks whose required field is
+missing initially. For api/cache, the new-2 roster omits PORTS: the continuation
+receives the exact seven-row, 971-byte original. For task-17, the H3 operations
+view omits COMMAND: the continuation receives the exact 23-row, 3,334-byte
+original. Both replies are present in the dispatched request histories, and
+both final answers are supported. These are full-snapshot replies; no hidden
+row selector or answer-specific hint participates.
+
+The other seven compact conversations answer from their initial observation,
+including encoded fields. No original access is required by the evaluator.
+The native running-image inventory nevertheless requests its already visible
+53-row, 7,700-byte original. Its 8,197-token first call and 5,443-token
+continuation both remain counted, totaling 13,640. This redundant native
+recovery is part of the observed result; it is not removed or prevented with a
+special instruction.
+
+Large compact costs also occur without recovery: job-exit diagnosis uses
+10,415 versus 1,450 native tokens; api-runtime comparison 7,376 versus 2,745;
+service configuration 8,193 versus 4,137; creation-age comparison 5,599 versus
+4,309. Those tasks require interpreting encoded forms. Literal db/queue
+conditions and the aggregate batch summary instead cost less in compact.
+These observations motivate investigating whether more directly readable
+representations reduce interpretation cost. The usage counters locate the
+expense; they do not prove the model's internal cause or establish that a
+particular representation change will improve it.
+
+### Execution identity and verification
+
+| Evidence | Identity |
+| --- | --- |
+| Executed comparator | `6b2f22b597ad70d11d8edf0c3b4fc314446951f3` |
+| Run / job / attempt | `48901089751` / `150392018075` / `1` |
+| Evidence artifact | [16584522634](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48901089751/artifacts/16584522634), `muse-operational-task-evidence` |
+| ZIP size / contents | 2,062,416 bytes; 96 files = 28 frozen inputs + 68 model-evidence files |
+| ZIP SHA-256 | `68f3cff2f534f5c5d101a0808c51897ab09378b477627cc6102c14f689691ab4` |
+| Factual agreement before cost disclosure | `5218c9c7a42e640235453fc2bdc4bef4e6cd94ce891033ea964cb369116b4b43` |
+| Independent protocol/accounting audit | `7aeee13622f6783db2df72e7c444fee8a360c0702e05e64a5df4d31237ea7bc5` |
+| Semantic and delivered-field audit | `cae7e30f1abf8920cc7a622c2821a05c4ed3eeaa936e6ff4d6bf00c82f9f3a4d` |
+| Additional-claim audit | `6c5e670b6c13ff2c5544970c7b880527dfb74e45026e1e5732004f708a85b527` |
+
+Both audits confirm all 28 retained inputs are unchanged, the prospective plan
+matches, and every initial request, full conversation chain and saved answer
+matches the actual responses. All 21 response IDs are distinct and new against
+354 retained historical IDs. All calls report the exact Muse model and Meta
+provider with zero price. The artifact remains unchanged during the audits.
+The closeout independently re-summed raw provider usage and reproduced the arm,
+group and pair totals. No product renderer, recovery implementation or native
+producer was rerun or requalified by this model replay.
+
+### Post-run collector correction and launch control
+
+The measured run executed the **5a107da6** runner identified above. A later
+collector correction has SHA-256
+`9ad36c40d812100676c3769b203ebf99469457416fc8bd2ddb1223f32be6dffd`.
+It records known usage before rejecting an HTTP error or wrong route and
+tolerates non-object optional completion details. Four offline mock checks
+cover those failure cases. An independent source comparison confirms that only
+the two accounting helpers changed; tasks, prompts, route, plan, queue and
+provider defaults remain identical. **This patch was not used in the reported
+model execution.** Neither failure path occurred in that run; raw usage and the
+original collector totals agree without retrospective repair.
+
+The research workflow now requires a head commit message beginning with
+`[run muse] `, alongside its existing branch/path filters and attempt-one rule.
+An ordinary documentation or accounting commit therefore skips external model
+execution. This is an Actions launch control, not a new instruction to the
+model or product configuration. The closeout does not launch another campaign.
+
+### Decision and limits
+
+The methodological correction is complete, with one fresh contemporaneous
+native/compact comparison and all outcomes retained. The previous prompt's
+asymmetry is no longer a basis for judging ordinary use. This corrected run
+still does not establish aggregate token savings: it shows correct answers
+with higher total usage for this selected nine-task mix.
+
+The next product hypothesis is the cost of interpreting compact fields, while
+preserving the supported facts, recovery and output-floor contract. No new
+display is promoted by this result. The current technical qualification and
+frozen #237/#246 heads remain separate and unchanged; this PR stays draft, with
+no merge or release.
+
+This is one pass on six previously inspected synthetic snapshots, with one
+request sequence per task and provider defaults. The 7/2 mix, repeated corpus,
+request order, unequal cache exposure and model/provider variability limit
+generalization. The two global wins and the redundant native recovery are
+retained as fully as the local losses. A future candidate must be compared on
+the same complete tasks and accounted calls; changing or removing questions to
+improve the percentage would answer a different question. No difference from
+the older experiments is treated as the causal effect of fixing the prompt.
