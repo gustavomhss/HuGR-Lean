@@ -77,6 +77,9 @@ GH_RECALL = (b'  const ghId = ghActionsRecallId(id);\n'
 RECALL_FIND_ENTRY_BLOB = "885e0c1d7a9bb0c87a4b1f33764cbc53654d2736"
 RAW_ENTRY = "src/raw/index.ts"
 RAW_RECALL_ENTRY_BLOB = "2e81ff88ba1ad74b87fb613ff60dc22f9d0542a4"
+# Reviewed #255 integration: exact GraphQL raw entry from 81995cf plus the
+# two-line recall-find re-export. Neither identity is derived from the checkout.
+RAW_GRAPHQL_RECALL_ENTRY_BLOB = "cb99a43f7a73fc5d2fc8ada0a3858b4d7682dc74"
 RECALL_FIND_HELPER = "src/raw/recall-find.ts"
 RECALL_FIND_HELPER_BLOB = "9129d03260bbe6fdf8b16b3c3d52036a1a04da78"
 RECALL_FIND_HUNKS = (
@@ -134,9 +137,15 @@ def compare_cli(historical, current, recovery_helper, raw_entry=None, find_helpe
         else:
             assert current == expected_recall_find_cli(historical), "unreviewed frozen CLI delta"
             assert git_blob(current) == RECALL_FIND_ENTRY_BLOB, "reviewed recall-find CLI blob differs"
-            assert raw_entry is not None and git_blob(raw_entry) == RAW_RECALL_ENTRY_BLOB, "reviewed raw recall export differs"
+            raw_blob = git_blob(raw_entry) if raw_entry is not None else None
+            if raw_blob == RAW_RECALL_ENTRY_BLOB:
+                raw_mode = "recall-find-only"
+            else:
+                assert raw_blob == RAW_GRAPHQL_RECALL_ENTRY_BLOB, "reviewed raw recall export differs"
+                raw_mode = "graphql-verified-publication-and-recall-find"
             assert find_helper is not None and git_blob(find_helper) == RECALL_FIND_HELPER_BLOB, "reviewed recall-find helper differs"
             mode = "gh-actions-recall-and-find-only"
+            receipt["rawEntryMode"] = raw_mode
             receipt["rawEntrySha256"] = digest(raw_entry)
             receipt["recallFindHelperSha256"] = digest(find_helper)
         assert recovery_helper is not None and git_blob(recovery_helper) == GH_RECALL_HELPER_BLOB, "reviewed GH recall helper differs"

@@ -113,48 +113,66 @@ export class RawStore {
 
   async put(text: string): Promise<string> {
     if (typeof text !== "string") throw new TypeError("raw text must be a string");
-    return this.locked(async (root, id) => {
-      const createdAt = Date.now();
-      if (!Number.isSafeInteger(createdAt) || createdAt < 0) throw new Error("Invalid raw creation time");
-      const expiresAt = createdAt + this.ttlMs;
-      if (!Number.isSafeInteger(expiresAt)) throw new RangeError("Raw expiry time overflow");
-      // JSON escapes lone surrogates, preserving the exact JavaScript string on recovery.
-      const record = JSON.stringify({ format: FORMAT, id, createdAt, expiresAt, text });
-      const bytes = Buffer.byteLength(record, "utf8");
-      if (bytes > this.maxBytes) throw new RangeError("Raw record exceeds maxBytes");
-      const scanned = await this.scan(root);
-      const kept = await this.clean(root, scanned.entries, createdAt);
-      let count = scanned.count - (scanned.entries.length - kept.length);
-      let total = kept.reduce((sum, entry) => sum + entry.bytes, 0);
-      if (!Number.isSafeInteger(total)) throw new Error("Raw byte accounting overflow");
-      // Keep one physical publication slot so even an interrupted eviction remains scannable.
-      if (count >= this.scanLimit) throw new Error("Raw record capacity is full");
-      const evicted: StoredEntry[] = [];
-      // Plan eviction without deleting recovery evidence before publication can succeed.
-      while (this.evict && kept.length && (count + 2 > this.scanLimit || total > this.maxBytes - bytes)) {
-        const oldest = kept.shift()!;
-        evicted.push(oldest);
-        count--; total -= oldest.bytes;
-      }
-      // Reserve the new record and a recovery claim while .lock is present; unknown names count too.
-      if (count + 2 > this.scanLimit) throw new Error("Raw record capacity is full");
-      if (total > this.maxBytes - bytes) throw new RangeError("Raw store is full");
-      const temporary = join(root, ".lock", `${id}.tmp`);
-      const handle = await open(temporary, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | NOFOLLOW, 0o600);
+    return this.locked((root, id) => this.publish(root, id, text, false));
+  }
+
+  /** Publish and verify exact readback before eviction; failures can retain the new record. */
+  async putVerified(text: string): Promise<string> {
+    if (typeof text !== "string") throw new TypeError("raw text must be a string");
+    return this.locked((root, id) => this.publish(root, id, text, true));
+  }
+
+  private async publish(root: string, id: string, text: string, verified: boolean): Promise<string> {
+    const createdAt = Date.now();
+    if (!Number.isSafeInteger(createdAt) || createdAt < 0) throw new Error("Invalid raw creation time");
+    const expiresAt = createdAt + this.ttlMs;
+    if (!Number.isSafeInteger(expiresAt)) throw new RangeError("Raw expiry time overflow");
+    // JSON escapes lone surrogates, preserving the exact JavaScript string on recovery.
+    const record = JSON.stringify({ format: FORMAT, id, createdAt, expiresAt, text });
+    const bytes = Buffer.byteLength(record, "utf8");
+    if (bytes > this.maxBytes) throw new RangeError("Raw record exceeds maxBytes");
+    const scanned = await this.scan(root);
+    const kept = await this.clean(root, scanned.entries, createdAt);
+    let count = scanned.count - (scanned.entries.length - kept.length);
+    let total = kept.reduce((sum, entry) => sum + entry.bytes, 0);
+    if (!Number.isSafeInteger(total)) throw new Error("Raw byte accounting overflow");
+    // Keep one physical publication slot so even an interrupted eviction remains scannable.
+    if (count >= this.scanLimit) throw new Error("Raw record capacity is full");
+    const evicted: StoredEntry[] = [];
+    // Plan eviction without deleting recovery evidence before publication can succeed.
+    while (this.evict && kept.length && (count + 2 > this.scanLimit || total > this.maxBytes - bytes)) {
+      const oldest = kept.shift()!;
+      evicted.push(oldest);
+      count--; total -= oldest.bytes;
+    }
+    // Reserve the new record and a recovery claim while .lock is present; unknown names count too.
+    if (count + 2 > this.scanLimit) throw new Error("Raw record capacity is full");
+    if (total > this.maxBytes - bytes) throw new RangeError("Raw store is full");
+    const temporary = join(root, ".lock", `${id}.tmp`);
+    const handle = await open(temporary, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | NOFOLLOW, 0o600);
+    await withCleanup(async () => {
       await withCleanup(async () => {
-        await withCleanup(async () => {
-          if (POSIX) await handle.chmod(0o600);
-          await handle.writeFile(record, "utf8");
-          await handle.sync();
-        }, () => handle.close(), "Raw write and close failed");
-        // link() publishes a complete file atomically and never replaces an existing path.
-        await fs.link(temporary, join(root, `${id}.json`));
-      }, () => unlink(temporary), "Raw publication and temporary cleanup failed");
-      // A crash or deletion failure can retain an extra complete record, never lose old
-      // evidence because its replacement could not be written. All steps hold the lock.
-      for (const entry of evicted) await this.remove(root, entry);
-      return id;
-    });
+        if (POSIX) await handle.chmod(0o600);
+        await handle.writeFile(record, "utf8");
+        await handle.sync();
+      }, () => handle.close(), "Raw write and close failed");
+      // link() publishes a complete file atomically and never replaces an existing path.
+      await fs.link(temporary, join(root, `${id}.json`));
+    }, () => unlink(temporary), "Raw publication and temporary cleanup failed");
+    if (verified) {
+      // Read the published file before deleting any planned unexpired victim.
+      const record = await this.read(root, id);
+      if (!record) throw new Error("Raw verification record is unavailable");
+      if (Date.now() >= Math.min(record.expiresAt, record.createdAt + this.ttlMs)) {
+        await this.remove(root, record);
+        throw new Error("Raw verification record is expired");
+      }
+      if (record.text !== text) throw new Error("Raw verification mismatch");
+    }
+    // A crash or deletion failure can retain an extra complete record, never lose old
+    // evidence because its replacement could not be written. All steps hold the lock.
+    for (const entry of evicted) await this.remove(root, entry);
+    return id;
   }
 
   async get(id: string): Promise<string | undefined> {

@@ -8,8 +8,11 @@ produced, and keep the original available for ordinary investigation. A model ma
 need a source excerpt or the whole log immediately. Recovery is normal use, and
 70–90% reduction is a goal only when enough routine noise exists.
 
-This is a finite product integration directly over `delivery/github-ready` at
-`624da70d48e601b9e602790db987ecf7e57284d3`. The previous corrective work lived in
+This finite product integration initially used `delivery/github-ready` at
+`624da70d48e601b9e602790db987ecf7e57284d3`. It now reconciles the delivery update at
+`81995cfec5d834f6c752f3d977c7949ccc12aa83`, which already integrated GraphQL and
+verified original storage. Both sets of behavior are retained; the corrected
+recall CLI itself is unchanged by that base update. The previous corrective work lived in
 stacked drafts that also contained separate experiments. The changes below are
 extracted by their reviewed corrective hunks. The historical branches, raw
 records, model outcomes and unpromoted experiments remain intact.
@@ -31,6 +34,12 @@ conservative profiles' successful-exit admission, native process activation,
 command matching, executable/argv, descriptors, permissions or exit semantics.
 Raw-store schema and persistence mechanics remain unchanged; the search helper
 operates on text already obtained through the existing store.
+
+The base reconciliation preserves GraphQL's `putVerified()` path alongside the
+existing `put()` API used by summaries. Its codecs, admission and recovery remain
+the delivery implementation; the candidate adds only the reviewed recall export
+to that store file. Source continuity and a former green run do not qualify the
+combined tree: the final integrated package has its own Linux gate.
 
 Read preview budgets/navigation, additional JSON factoring/selectors and model
 executors are outside this integration. No dictionary or decoding recipe is
@@ -63,6 +72,12 @@ non-entry files remain exact, and the previous manifest and GH-recall modes stay
 supported. Negative controls reject changes outside the reviewed delta. This
 admission still requires fresh installed process and recovery proofs for the
 candidate; it does not transfer historical model qualification.
+
+The GraphQL reconciliation admits exactly two reviewed raw entry identities:
+the original recall-search entry and the delivery GraphQL entry with that same
+recall export. The receipt identifies which composition was checked. It does
+not accept arbitrary raw-store edits; both helper pins, the complete CLI
+comparison and all 14 other frozen sources remain mandatory.
 
 ## Existing evidence
 

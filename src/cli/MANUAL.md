@@ -257,7 +257,8 @@ native output.
 ### HTTP JSON terminal view
 
 In integrated but unreleased source, after normal activation, a compatible
-foreground terminal admits exactly one native invocation:
+foreground terminal admits the generic JSON invocation below. The candidate
+GraphQL route described afterward adds its separately qualified literal POST:
 
 ```sh
 curl -q -fsS 'https://api.github.com/orgs/denoland/repos?per_page=20'
@@ -279,6 +280,21 @@ time. The display itself is not a byte-exact whitespace archive, and there is no
 installed curl-specific recovery command. Re-running a request is not recovery
 of its earlier observation. See [guide](../../docs/EXTENSIONS.md#http-json-compact-repeated-values-and-row-structure)
 and [same-payload evidence](../../docs/benchmark/EXTENSION-RESULTS.md#http-json).
+
+### GraphQL introspection terminal view
+
+The candidate after v0.8.0 composes a GraphQL report into this same foreground
+curl boundary. It recognizes the exact frozen full-introspection query in a
+canonical GET URL or a canonical literal JSON POST body. Read the [supported
+arguments and scope](../../docs/GRAPHQL.md) before relying on the view.
+
+Complete admitted responses use the qualified compact schema presentation with
+a SHA-256, original byte count and `hugr-lean recall <id>` footer. Exact original
+storage and readback finish before the view is shown. GraphQL errors, partial
+responses and unsupported schemas in that recognized route remain original;
+storage failure also preserves the original. Pipes, redirected files, stdin
+POST and other unsupported routes continue through their existing paths.
+Generic GET JSON presentation and its recovery limitations above are unchanged.
 
 ### Managed terminal session
 

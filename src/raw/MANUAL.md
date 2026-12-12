@@ -13,6 +13,7 @@ const entries = await store.list();
 - `RawOptions`: optional nonempty `directory`, positive-safe-integer `maxBytes`/`ttlMs`, boolean `evict`; invalid configuration throws synchronously. Construction does no I/O.
 - Defaults: `defaultRawDirectory()` is `~/.cache/hugr-lean/raw`; `maxBytes = 64 * 1024 * 1024`; `ttlMs = 7 * 24 * 60 * 60 * 1000`.
 - `put(text): Promise<string>` returns a random 32-character lowercase hexadecimal ID; text must be a string, including empty strings or lone surrogates.
+- `putVerified(text): Promise<string>` additionally verifies the published string from disk under the same lock before planned unexpired eviction; its failure behavior is described below.
 - `get(id): Promise<string | undefined>` validates the ID before I/O; missing/expired records return `undefined`. `raw/2` persists writer `expiresAt`; the earlier writer deadline or reader TTL wins, so CLI defaults cannot extend retention.
 - `list(): Promise<RawEntry[]>` cleans expired records and sorts by creation time then ID; entries contain `id`, `createdAt`, and serialized record `bytes`.
 - `purge(): Promise<void>` removes all validated store records, including unexpired ones; unrelated names/directories remain untouched. Corrupt store-shaped files cause rejection.
@@ -29,6 +30,16 @@ const entries = await store.list();
   get/recall with exit 2; see [CLI manual](../cli/MANUAL.md). A rejected `put` is not proof that
   nothing was published: a later cleanup/deletion error can occur after publication.
 - Behavior witnesses: [raw tests](../../tests/raw.test.ts); limits/guarantees are local cooperative-storage guarantees, not a filesystem sandbox.
+
+## Verified publication
+
+`putVerified(text)` performs one cooperative lock lifecycle around the existing serial scan, expired-record cleanup, capacity plan, write/sync/close and atomic publication. It then reads the published file through the same validated disk reader used by `get`, checks the earlier writer-expiry or reader-TTL deadline, and compares the recovered JavaScript string with the original. Empty strings, Unicode and lone surrogates retain the same exact-string contract.
+
+Verification happens after publication and temporary unlink, before any planned unexpired eviction. Missing, corrupt, unreadable or mismatched readback rejects and preserves the old unexpired eviction victims. The newly published record can remain after rejection. If the verified record is already expired, the existing identity-checked removal is attempted and the operation rejects; a removal failure propagates. Ordinary expired-record cleanup that occurred before publication is not rolled back.
+
+After successful readback, planned eviction proceeds normally. Eviction or outer lock-cleanup failure still rejects, even though verification succeeded. A successful ID becomes observable only after the enclosing lock cleanup completes. Rejection is not proof of no filesystem effects; failure after some victim deletions can retain a new record plus only the remaining old records. Read/close/cleanup errors retain their original or nested aggregate causes.
+
+The operation retains the existing raw/2 format, permissions and schema checks. It still scans existing records, uses actual disk readback and follows the existing TTL/eviction contract. It makes no latency or future-availability guarantee. See the [verified publication tests](../../tests/raw-verified.test.ts).
 
 ## Publication, eviction and failure recovery
 

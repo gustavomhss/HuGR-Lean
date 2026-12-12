@@ -96,6 +96,9 @@ class CLIAdmission(unittest.TestCase):
         cls.find_qualified = subprocess.check_output(["git","show","885e0c1d7a9bb0c87a4b1f33764cbc53654d2736"],cwd=ROOT)
         cls.raw_entry = subprocess.check_output(["git","show","2e81ff88ba1ad74b87fb613ff60dc22f9d0542a4"],cwd=ROOT)
         cls.find_helper = subprocess.check_output(["git","show","9129d03260bbe6fdf8b16b3c3d52036a1a04da78"],cwd=ROOT)
+        # Reviewed GraphQL composition, independently pinned from the checkout.
+        cls.graphql_raw_entry = subprocess.check_output(["git","show","cb99a43f7a73fc5d2fc8ada0a3858b4d7682dc74"],cwd=ROOT)
+        cls.graphql_raw_base = subprocess.check_output(["git","show","81995cfec5d834f6c752f3d977c7949ccc12aa83:src/raw/index.ts"],cwd=ROOT)
 
     def compare_find(self,current=None,**changes):
         dependencies = {"recovery_helper":self.helper,"raw_entry":self.raw_entry,"find_helper":self.find_helper}
@@ -113,13 +116,42 @@ class CLIAdmission(unittest.TestCase):
         self.assertEqual(m.expected_recall_find_cli(self.historical),self.find_qualified)
         receipt = self.compare_find()
         self.assertEqual(receipt["mode"],"gh-actions-recall-and-find-only")
+        self.assertEqual(receipt["rawEntryMode"],"recall-find-only")
         self.assertEqual(receipt["candidateSha256"],"8e2934c52e63e46c883ca64a7014588dd3fb08513874881b1f5ea2f74f9ab4b3")
         self.assertEqual(receipt["rawEntrySha256"],"cb5401429907750d480908aac0b6d5c3257fa5eb3a93636596c1504902853649")
         self.assertEqual(receipt["recallFindHelperSha256"],"00119f0dd51b3917e6d8088eba48d6c91e27009a8fc3e6ec45eb8dd7a50f50ec")
 
     def test_current_candidate_cli(self):
         freeze = json.loads((ROOT/"docs/benchmark/kubectl-pods-json-v2-k3-freeze.json").read_text())
-        self.assertEqual(m.verify_release_cli(ROOT,freeze)["mode"],"gh-actions-recall-and-find-only")
+        receipt = m.verify_release_cli(ROOT,freeze)
+        self.assertEqual(receipt["mode"],"gh-actions-recall-and-find-only")
+        self.assertEqual(receipt["rawEntryMode"],"graphql-verified-publication-and-recall-find")
+
+    def test_only_reviewed_graphql_recall_entry(self):
+        export = b'export { recallFind, type RecallFindRange, type RecallFindResult } from "./recall-find.js";\n\n'
+        self.assertEqual(self.graphql_raw_entry.count(export),1)
+        self.assertEqual(self.graphql_raw_entry.replace(export,b""),self.graphql_raw_base)
+        self.assertEqual(m.git_blob(self.graphql_raw_entry),m.RAW_GRAPHQL_RECALL_ENTRY_BLOB)
+        receipt = self.compare_find(raw_entry=self.graphql_raw_entry)
+        self.assertEqual(receipt["mode"],"gh-actions-recall-and-find-only")
+        self.assertEqual(receipt["rawEntryMode"],"graphql-verified-publication-and-recall-find")
+        self.assertEqual(receipt["rawEntrySha256"],m.digest(self.graphql_raw_entry))
+        self.assertIn("no historical model evidence transfer",receipt["scope"])
+
+    def test_graphql_recall_entry_rejects_unreviewed_bytes(self):
+        for before,after in (
+            (b'this.publish(root, id, text, true)',b'this.publish(root, id, text, false)'),
+            (b'if (record.text !== text)',b'if (false)'),
+            (b'from "./recall-find.js"',b'from "./other-recall-find.js"'),
+        ):
+            with self.subTest(change=before):
+                self.assertEqual(self.graphql_raw_entry.count(before),1)
+                with self.assertRaisesRegex(AssertionError,"reviewed raw recall export differs"):
+                    self.compare_find(raw_entry=self.graphql_raw_entry.replace(before,after))
+        for raw_entry in (self.graphql_raw_base,self.graphql_raw_entry+b"\n",
+                          self.graphql_raw_entry.replace(b"\n",b"\r\n")):
+            with self.assertRaisesRegex(AssertionError,"reviewed raw recall export differs"):
+                self.compare_find(raw_entry=raw_entry)
 
     def test_recall_find_requires_the_complete_reviewed_delta(self):
         for before,after in (
@@ -206,6 +238,7 @@ class FrozenSourceAdmission(unittest.TestCase):
             lean = package/"dist/cli/index.js"
             receipt = proof.frozen_sources(lean,True)
             self.assertEqual(receipt["releaseCLIComparison"]["mode"],"gh-actions-recall-and-find-only")
+            self.assertEqual(receipt["releaseCLIComparison"]["rawEntryMode"],"graphql-verified-publication-and-recall-find")
             self.assertTrue(receipt["allFrozenNonManifestAndNonEntrySourceHashesMatch"])
             with self.assertRaisesRegex(AssertionError,"historical frozen source differs: src/cli/index.ts"):
                 proof.frozen_sources(lean,False)

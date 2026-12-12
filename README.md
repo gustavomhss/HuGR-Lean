@@ -136,6 +136,13 @@ Structural encoder work remains research-only and is not shipped in 0.8.0. See t
 [complete feature ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/FEATURES.md)
 and [architecture map](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/ARCHITECTURE.md).
 
+### GraphQL candidate after 0.8.0
+
+The development candidate adds compact GraphQL introspection to the normal
+foreground curl route, with verified storage and exact recall of the original.
+It supports the frozen canonical GET and literal POST forms. This addition is
+unreleased; see [supported arguments, limits and existing evidence](docs/GRAPHQL.md).
+
 ## Standalone use
 
 The [GitHub Actions matrix-log route](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md)

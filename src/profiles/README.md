@@ -35,6 +35,11 @@ applies only to its recorded inputs, not to the new JSON representation.
 
 The foreground HTTP JSON view uses the pure [json-references.ts](json-references.ts) implementation and row/string layout. Its separate native curl route is described in the [extension guide](../../docs/EXTENSIONS.md#http-json-compact-repeated-values-and-row-structure). It is not an automatic JSON reducer or installed byte-exact whitespace recovery API.
 
+The [GraphQL candidate](../../docs/GRAPHQL.md) uses the pure `graphql/` modules for
+query identity, complete introspection admission, compact presentation and exact
+fact reconstruction. The CLI owns selection and original storage; this is not
+an additional core or automatic registry entry. See [provenance](../../docs/GRAPHQL-PROVENANCE.md).
+
 ## Scope
 - [runners.ts](runners.ts) is a compatibility collection; defaults delegate existing Cargo/Go behavior through [cargo-test.ts](cargo-test.ts), [cargo-build.ts](cargo-build.ts) and [go-test-text.ts](go-test-text.ts), and reuse [pytest.ts](pytest.ts) plus [node-test.ts](node-test.ts) TAP.
 - [formats.ts](formats.ts): `jest`, `vitest`, `git-status`, `rg`; its compatibility `tsc` stub is excluded from defaults. [tsc.ts](tsc.ts) supplies actual T01 timestamp-only reduction.
