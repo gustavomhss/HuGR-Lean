@@ -16,10 +16,9 @@ keeps the original bytes. See the [native process contract](https://github.com/g
 
 ## Install
 
-This README covers the published 0.9.0 release and the explicitly marked,
-unpublished 0.10.1 candidate. The unversioned npm install command below selects the
-latest published registry version; this development checkout can contain
-additional features.
+This README covers the published 0.10.1 release. The unversioned npm install
+command below selects the latest published registry version; later development
+checkouts may contain additional features.
 Check `hugr-lean --version` and the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
 for the exact artifact and its qualification status.
 
@@ -34,7 +33,7 @@ hugr-lean --version
 hugr-lean on
 ```
 
-To select the current release explicitly, use `npm install -g hugr-lean@0.9.0`.
+To select the current release explicitly, use `npm install -g hugr-lean@0.10.1`.
 Activation adds marked entries to your shell startup files. Open a new normal
 terminal to load them.
 
@@ -142,7 +141,7 @@ src/search/index.ts:
 ```
 
 The model gets one path and every matching line with its line number. Overall token savings depend
-on the workload, tokenizer, and follow-up tool calls. See the [measured extension results](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/EXTENSION-RESULTS.md) and [historical benchmark notes](docs/BENCHMARK_REAL.md).
+on the workload, tokenizer, and follow-up tool calls. See the [measured extension results](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/EXTENSION-RESULTS.md) and [historical benchmark notes](https://github.com/gustavomhss/HuGR-Lean/blob/v0.10.1/docs/BENCHMARK_REAL.md).
 
 ## What Lean covers
 
@@ -210,13 +209,16 @@ range or by literal search; looking up the original is normal use. Required stor
 failure or an unhelpful final size keeps the original presentation. See the
 [summary and recovery contract](https://github.com/gustavomhss/HuGR-Lean/blob/0a6865678e1b5d314089933b9a00f47ab4391d2f/src/core/MANUAL.md).
 
-### Version 0.10.1 candidate — not yet published
+### Version 0.10.1
 
-The next candidate adds five bounded report families on the existing explicitly
-selected Linux Bash captured-shell route. These additions are absent from the
-published 0.9.0 archive; final integrated CI, installed byte results and release
-qualification remain pending in the
-[finite closeout ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/plans/operation-dominance/CLOSEOUT-2026-12.md).
+[v0.10.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.1) adds five bounded report families on the existing explicitly
+selected Linux Bash captured-shell route, with verified original recall.
+The views originated in PR #261 at merge `23329b9890beb21ecde10a4a35831fb016bfa965`.
+PR #263 repairs the release probe for 0.10.1; the published release
+binds its own source `9783beef56602a31e0baa075327457d492039c28`. The
+[distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md#published-0101--artifact-identity)
+records the closed archive, release gates and npm/GitHub readback separately
+from the [ordinary installed proof](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/plans/operation-dominance/CLOSEOUT-2026-12.md).
 
 | Report | Readable view and retained evidence |
 | --- | --- |

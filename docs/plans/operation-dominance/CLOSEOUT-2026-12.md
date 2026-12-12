@@ -12,8 +12,8 @@ disposition, integrated qualification and publication.
 Integration started from `fc5f8ef87497d207f5458a29c9f3e93afc1b9744`, including
 the concurrent #260 setup/uninstall documentation hygiene. GraphQL #254 is
 published in the frozen v0.9.0 archive. Deployment #257, ReplicaSet #258 and
-Node #259 are integrated additions after that cut; they need the new archive's
-publication qualification, not another feature-research campaign.
+Node #259 were integrated after that cut and are included in the separately
+qualified and published 0.10.1 archive.
 
 This file is the finite delivery ledger. The [original roadmap](https://github.com/gustavomhss/HuGR-Lean/blob/b7449dba8f26777b57cdf47983413cfa7627a1e4/docs/plans/OPERATION-DOMINANCE.md)
 and [foundation evidence](https://github.com/gustavomhss/HuGR-Lean/blob/32bbcc5776e3f3764d12ee0beeea7a09b2cb5d7c/docs/plans/operation-dominance/W00-FOUNDATION.md)
@@ -28,7 +28,7 @@ those broad waves has been implemented.
 | Readable completed IaC plan events | Integrated by #261 from #242 retained captures | Finite Terraform/OpenTofu event grammar, address/action/reason/order evidence, installed capture and exact raw recovery passed |
 | SQL research #243 | Archived unmerged on 12 December 2026 | Unchanged head `fa77d868ca8c44add9fc87fe32abb28e778ecea1`, historical HOLD decision and receipts preserved; no SQL runtime route promoted |
 | Integrated delivery | Completed in merge `23329b9890beb21ecde10a4a35831fb016bfa965` | Focused Linux CI and documentation CI passed; installed replay, native refusal, recovery and mutation controls passed; merged tree `b342287116203644ac8082e36d9df9e182bf7f02` |
-| Publication | Pending final versioned archive | Release gates on the frozen source, one archive identity, npm byte readback and GitHub Release receipt |
+| Publication | Completed — v0.10.1 | Canonical release gates, one closed archive, exact npm byte readback and GitHub Release receipt below |
 
 [PR #261](https://github.com/gustavomhss/HuGR-Lean/pull/261) completed integration.
 [Linux CI 49031304707, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49031304707/attempts/1)
@@ -42,8 +42,8 @@ has SHA-256 `c9bbda079835f4cb027732341c08d212aa47b30453229e607937e5f992e9cc91`.
 The ordinary installed-proof tarball has SHA-256
 `96cacc4c1424e8e20e5d66d5632ca0edd7820ec38ea7506b754b4a22a5e30428`.
 This is the normal pack/install proof archive, **not the closed release archive**.
-Integration evidence does not establish npm/GitHub publication; the 0.10.1
-versioned release and its own archive receipts remain pending.
+Integration and publication have separate artifact identities. The completed
+0.10.1 release and byte-readback receipt is recorded below.
 
 The profile workers use separate worktrees and own separate source/CLI/test and
 fixture paths. The lead owns selector composition, package proof, this ledger,
@@ -107,6 +107,29 @@ gates for the two completed finite operations. No claims transfer from other
 campaigns' research results into this release.
 
 The delivery PR records candidate, CI, artifact and merge identities;
-the release ledger will record the final archive and publication readback. A merged
+the release ledger records the final archive and publication readback. A merged
 source is complete integration evidence, while the release receipt establishes
 what users can actually install from the published version.
+
+## Published 0.10.1
+
+The [canonical release run 49035463340](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49035463340)
+qualified and published source `9783beef56602a31e0baa075327457d492039c28`. The closed
+`hugr-lean-0.10.1.tgz` contains 421 files and 436,454 bytes, SHA-256
+`93aec43106665125cec1ed14ae2070276c44957ebbb06a278033da056c5d2f5a`. The supplied-archive proof
+reconciled 44 retained captures, 111 invocations and 28 exact recalls on these
+bytes. The initial registry readback returned E404 and GitHub Release creation
+was skipped in that run. The [readback-only recovery 49037465929](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49037465929)
+verified identical npm bytes and created [GitHub Release](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.1)
+without republishing, rebuilding or moving the tag.
+[Complete archive identity](../../DISTRIBUTION.md#published-0101--artifact-identity).
+
+[PR #263](https://github.com/gustavomhss/HuGR-Lean/pull/263) corrected only the
+developer preservation probe's file target and prepared 0.10.1. The production
+report code from #261 is unchanged. Its [documentation CI 49035215432](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49035215432)
+passed before integration. The failed, unpublished 0.10.0 tag and archive remain
+in the [historical record](../../DISTRIBUTION.md#unpublished-0100--blocked-before-publication);
+no tag was moved and no failed gate was counted as successful.
+
+This closes the bounded December work ledger. The future expansion listed above
+remains separate; archived research is preserved rather than counted as delivered.

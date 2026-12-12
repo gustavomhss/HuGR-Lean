@@ -1,8 +1,8 @@
 # W04 readable IaC plan-event delivery — 12 December 2026
 
 Status: integration completed by [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261)
-in the **0.10.0** source. The unchanged view is carried into the unpublished
-**0.10.1** candidate; its own archive qualification remains pending. Installed original-byte recovery, focused
+in the **0.10.0** source. The unchanged view is now published in **0.10.1**,
+with separate archive qualification and verified registry readback. Installed original-byte recovery, focused
 Linux CI and documentation CI passed. The common
 [December closeout](CLOSEOUT-2026-12.md) records the merge and evidence identities.
 The published 0.9.0 archive does not contain this addition.
@@ -130,7 +130,7 @@ removed `rendered.push(event.raw + "\n")`; the literal-diagnostic preservation
 test failed at its independent original-event assertion. The source was then
 restored and the same test passed. These are local source checks, not final CI.
 
-## Completed integration and pending publication
+## Completed integration and publication
 
 The combined installed proof used one ordinary pack/install, retained its
 inventory, and labeled archived replay explicitly. Both engines and all 32
@@ -149,6 +149,6 @@ Merge `23329b9890beb21ecde10a4a35831fb016bfa965` records tree
 
 The [closeout receipt](CLOSEOUT-2026-12.md#finite-work-ledger) pins artifact
 16641321089 and the normal installed-proof tarball. That tarball is not the
-closed release archive. Publication and the versioned archive's own
-qualification/readback remain pending; historical scores do not substitute
-for either installed recovery or publication evidence.
+closed release archive. The [published archive and byte readback](../../DISTRIBUTION.md#published-0101--artifact-identity)
+complete versioned qualification and publication. Historical scores remain
+separate from installed recovery and publication evidence.

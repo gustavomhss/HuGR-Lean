@@ -1,7 +1,8 @@
 # Changelog
 
-The next version is 0.10.1, not yet published. Final integrated CI and versioned
-archive qualification remain pending; dated sections below describe version scope.
+Version [v0.10.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.1) is published. Its source, closed archive and verified
+publication receipts are recorded in the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md#published-0101--artifact-identity).
+Dated sections below retain each version's scope.
 
 ## 0.10.1 — 2026-12-12
 
