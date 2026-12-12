@@ -21,7 +21,8 @@ const cases=[
     "test('skipped case',{skip:'waiting for fixture'},()=>{});\n"+
     "test('todo case',{todo:'not implemented'},()=>{});\n",exit:0,passes:101,fails:0,omit:null},
   {name:"nested",source:common+"test('parent',async t=>{await t.test('child',()=>{});});\n",exit:0,omit:0},
-  {name:"stderr",source:fixture(100)+"process.emitWarning('keep this warning');\n",exit:0,omit:0},
+  {name:"warning-comment",source:fixture(100)+"process.emitWarning('keep this warning');\n",exit:0,omit:null},
+  {name:"stderr",source:fixture(100),preload:"process.stderr.write('parent stderr diagnostic\\n');\n",exit:0,omit:0},
   {name:"tiny",source:fixture(1),exit:0,omit:null},
 ];
 const report={node:process.version,scope:"Fresh synthetic suites executed by native Node TAP reporter. Research projection only. No runtime changes; bytes, not model token usage.",cases:[],controls:[]};
@@ -30,19 +31,23 @@ let mixed;
 for(const c of cases){
   const file=join(out,c.name+".test.mjs");
   await writeFile(file,c.source);
-  const args=["--test","--test-reporter=tap",file];
+  const preload=join(out,c.name+".preload.cjs");
+  if(c.preload) await writeFile(preload,c.preload);
+  const args=[...(c.preload?["--require",preload]:[]),"--test","--test-reporter=tap",file];
   const env={...process.env,NODE_OPTIONS:"",NODE_NO_WARNINGS:"0",FORCE_COLOR:"0"};
   const p=spawnSync(process.execPath,args,{env,encoding:"buffer",timeout:60000,maxBuffer:16*1024*1024});
+  // Retain actual producer outputs even if the expected exit or capture check fails.
+  if(p.stdout) await writeFile(join(out,c.name+".original.txt"),p.stdout);
+  if(p.stderr) await writeFile(join(out,c.name+".stderr.txt"),p.stderr);
+  await writeFile(join(out,c.name+".capture.json"),JSON.stringify({argv:args,status:p.status,signal:p.signal,error:p.error?.message??null},null,2)+"\n");
   assert.ifError(p.error);assert.equal(p.signal,null);assert.equal(p.status,c.exit,c.name);
   const stdout=new TextDecoder("utf8",{fatal:true}).decode(p.stdout),stderr=new TextDecoder("utf8",{fatal:true}).decode(p.stderr);
   const meta={exitCode:p.status,complete:true,stderr};
-  const command="node --test --test-reporter=tap "+c.name+".test.mjs";
+  const command="node "+(c.preload?"--require "+c.name+".preload.cjs ":"")+"--test --test-reporter=tap "+c.name+".test.mjs";
   const baseline=filter({source:"shell",command,output:stdout,termination:{kind:"exited",code:p.status},completeness:"complete",presentation:"unknown"});
   const baselineText="replacement" in baseline?baseline.replacement:stdout;
   if(c.exit!==0) assert.equal(baselineText,stdout);
   const view=await summarizeTap(stdout,meta,store,recoveryLine);
-  await writeFile(join(out,c.name+".original.txt"),p.stdout);
-  await writeFile(join(out,c.name+".stderr.txt"),p.stderr);
   await writeFile(join(out,c.name+".baseline.txt"),baselineText);
   await writeFile(join(out,c.name+".candidate.txt"),view.text);
   if(c.omit!==null) assert.equal(view.omitted,c.omit,c.name);
@@ -75,7 +80,12 @@ for(const c of cases){
   if(c.name==="diagnostic-and-skip"){
     for(const marker of ["keep this diagnostic café 雪","waiting for fixture","not implemented"])assert(view.text.includes(marker));
   }
-  if(c.name==="stderr")assert(stderr.includes("keep this warning"));
+  if(c.name==="warning-comment") {
+    assert(stdout.includes("keep this warning"),"Node reports child warnings inside TAP");
+    assert(view.text.includes("keep this warning"));
+    assert(view.omitted>0);
+  }
+  if(c.name==="stderr")assert(stderr.includes("parent stderr diagnostic"));
   const row={name:c.name,argv:args,exit:p.status,originalBytes:p.stdout.length,stderrBytes:p.stderr.length,
     baselineBytes:Buffer.byteLength(baselineText),baselineStatus:baseline.status,baselineReason:baseline.reason,
     candidateBytes:Buffer.byteLength(view.text),omitted:view.omitted,reason:view.reason,
