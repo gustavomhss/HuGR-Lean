@@ -1,0 +1,48 @@
+{
+  "scope": "Independent assistant product reviews before model collection; no economic result implied",
+  "candidateCommit": "bcf4b1f55cac321d2fc1f5cb48f9eea242947b3b",
+  "read": {
+    "reviewer": "heldout_review",
+    "reviewedCommit": "8a142d5cd67ca85fac86115e50c91c93510ab4fe",
+    "decision": "PASS",
+    "findings": [
+      "Physical recovery and source-file coordinates are separately correct, including non-one source starts.",
+      "Navigation states that matching lines are literal, partial and not inferred declaration bodies.",
+      "Caps, Unicode, suffix and storage-failure fallback preserved.",
+      "The new source file used in the supplemental CLI task also appeared in general local development checks; its task was selected independently."
+    ],
+    "additionalReviewerProbes": 48
+  },
+  "json": {
+    "reviewer": "read_reduction",
+    "reviewedCommits": [
+      "a77bc0f0291406d446f76f949773ac846710584d",
+      "217a28376c34b757bc230e96191cc5a73d04a17d"
+    ],
+    "decision": "PASS",
+    "findings": [
+      "Numeric ID anchors use exact original lexemes without numeric conversion.",
+      "Date-shaped strings are factored lexically, without a calendar-validity claim.",
+      "Copied columns require source and destination strings in every row and use retained acyclic anchors.",
+      "Malformed, duplicate-key, emitted-reference-collision and recognized protocol-error cases retain fallback."
+    ],
+    "additionalReviewerProbes": 27,
+    "exactLexemeRoundTrips": 22,
+    "declinedNegativeControls": 5
+  },
+  "harness": {
+    "reviewer": "heldout_review",
+    "decision": "PASS",
+    "catalogSha256": "6e1e763bacf57c4550b41aeafaab4aff7130958ac438d558a463c57f69494285",
+    "findings": [
+      "Original five cases, four supplemental objects and shared instructions match the frozen selection.",
+      "Transport, first-final stopping, recovery, raw recount and blinded-packet functions keep their prior logic.",
+      "Product source, built tarball, installed distribution and plan are linked before first inference."
+    ]
+  },
+  "limitations": [
+    "These are assistant reviews, not a human lead approval.",
+    "Additional reviewer probes are review attestations; the repository focused tests and CI log are the reproducible automated gate.",
+    "No reviewer inspected new provider answers or costs at this stage."
+  ]
+}

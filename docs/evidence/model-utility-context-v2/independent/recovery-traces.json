@@ -1,0 +1,831 @@
+{
+  "source": "raw provider responses and actual retained CLI receipts",
+  "reviewSeal": "db1b693a615cbc67e3f885b89ad5e725afda20b46915ac2411921bf0b1c7c825",
+  "traces": [
+    {
+      "case": "read-cli-completeness",
+      "arm": "lean",
+      "repetition": 1,
+      "status": "answered",
+      "requestedRecalls": 1,
+      "recalls": 1,
+      "calls": [
+        {
+          "number": 1,
+          "input": 1519,
+          "output": 557,
+          "reasoning": 421,
+          "total": 2076,
+          "finish": "tool_calls",
+          "answerCharacters": 121,
+          "tools": [
+            {
+              "name": "recall",
+              "arguments": {
+                "lines": "33-170"
+              },
+              "stdoutBytes": 9430,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "input": 4458,
+          "output": 1067,
+          "reasoning": 763,
+          "total": 5525,
+          "finish": "stop",
+          "answerCharacters": 1131,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "case": "read-cli-completeness",
+      "arm": "lean",
+      "repetition": 2,
+      "status": "answered",
+      "requestedRecalls": 1,
+      "recalls": 1,
+      "calls": [
+        {
+          "number": 1,
+          "input": 1519,
+          "output": 553,
+          "reasoning": 421,
+          "total": 2072,
+          "finish": "tool_calls",
+          "answerCharacters": 121,
+          "tools": [
+            {
+              "name": "recall",
+              "arguments": {
+                "lines": "33-170"
+              },
+              "stdoutBytes": 9430,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "input": 4458,
+          "output": 1068,
+          "reasoning": 763,
+          "total": 5526,
+          "finish": "stop",
+          "answerCharacters": 1131,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "case": "read-cli-completeness",
+      "arm": "lean",
+      "repetition": 3,
+      "status": "answered",
+      "requestedRecalls": 1,
+      "recalls": 1,
+      "calls": [
+        {
+          "number": 1,
+          "input": 1519,
+          "output": 555,
+          "reasoning": 421,
+          "total": 2074,
+          "finish": "tool_calls",
+          "answerCharacters": 121,
+          "tools": [
+            {
+              "name": "recall",
+              "arguments": {
+                "lines": "33-170"
+              },
+              "stdoutBytes": 9430,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "input": 4458,
+          "output": 1071,
+          "reasoning": 763,
+          "total": 5529,
+          "finish": "stop",
+          "answerCharacters": 1131,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "case": "read-retention",
+      "arm": "lean",
+      "repetition": 1,
+      "status": "answered",
+      "requestedRecalls": 3,
+      "recalls": 3,
+      "calls": [
+        {
+          "number": 1,
+          "input": 1832,
+          "output": 888,
+          "reasoning": 585,
+          "total": 2720,
+          "finish": "tool_calls",
+          "answerCharacters": 149,
+          "tools": [
+            {
+              "name": "recall",
+              "arguments": {
+                "find": "ttlMs"
+              },
+              "stdoutBytes": 2338,
+              "exitCode": 0,
+              "findResult": {
+                "status": "complete",
+                "totalLines": 471,
+                "matchedLines": 6,
+                "returnedMatchedLines": 6,
+                "contextLines": 2,
+                "truncated": false,
+                "limit": "none"
+              },
+              "returnedRanges": [
+                {
+                  "startLine": 17,
+                  "endLine": 21
+                },
+                {
+                  "startLine": 97,
+                  "endLine": 101
+                },
+                {
+                  "startLine": 110,
+                  "endLine": 114
+                },
+                {
+                  "startLine": 120,
+                  "endLine": 124
+                },
+                {
+                  "startLine": 167,
+                  "endLine": 171
+                },
+                {
+                  "startLine": 442,
+                  "endLine": 446
+                }
+              ]
+            },
+            {
+              "name": "recall",
+              "arguments": {
+                "lines": "90-180"
+              },
+              "stdoutBytes": 5783,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            },
+            {
+              "name": "recall",
+              "arguments": {
+                "lines": "380-460"
+              },
+              "stdoutBytes": 4124,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "input": 5871,
+          "output": 1577,
+          "reasoning": 1237,
+          "total": 7448,
+          "finish": "stop",
+          "answerCharacters": 1358,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "case": "read-retention",
+      "arm": "lean",
+      "repetition": 2,
+      "status": "answered",
+      "requestedRecalls": 3,
+      "recalls": 3,
+      "calls": [
+        {
+          "number": 1,
+          "input": 1832,
+          "output": 883,
+          "reasoning": 585,
+          "total": 2715,
+          "finish": "tool_calls",
+          "answerCharacters": 149,
+          "tools": [
+            {
+              "name": "recall",
+              "arguments": {
+                "find": "ttlMs"
+              },
+              "stdoutBytes": 2338,
+              "exitCode": 0,
+              "findResult": {
+                "status": "complete",
+                "totalLines": 471,
+                "matchedLines": 6,
+                "returnedMatchedLines": 6,
+                "contextLines": 2,
+                "truncated": false,
+                "limit": "none"
+              },
+              "returnedRanges": [
+                {
+                  "startLine": 17,
+                  "endLine": 21
+                },
+                {
+                  "startLine": 97,
+                  "endLine": 101
+                },
+                {
+                  "startLine": 110,
+                  "endLine": 114
+                },
+                {
+                  "startLine": 120,
+                  "endLine": 124
+                },
+                {
+                  "startLine": 167,
+                  "endLine": 171
+                },
+                {
+                  "startLine": 442,
+                  "endLine": 446
+                }
+              ]
+            },
+            {
+              "name": "recall",
+              "arguments": {
+                "lines": "90-180"
+              },
+              "stdoutBytes": 5783,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            },
+            {
+              "name": "recall",
+              "arguments": {
+                "lines": "380-460"
+              },
+              "stdoutBytes": 4124,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "input": 5871,
+          "output": 1579,
+          "reasoning": 1237,
+          "total": 7450,
+          "finish": "stop",
+          "answerCharacters": 1358,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "case": "read-retention",
+      "arm": "lean",
+      "repetition": 3,
+      "status": "answered",
+      "requestedRecalls": 3,
+      "recalls": 3,
+      "calls": [
+        {
+          "number": 1,
+          "input": 1832,
+          "output": 887,
+          "reasoning": 585,
+          "total": 2719,
+          "finish": "tool_calls",
+          "answerCharacters": 149,
+          "tools": [
+            {
+              "name": "recall",
+              "arguments": {
+                "find": "ttlMs"
+              },
+              "stdoutBytes": 2338,
+              "exitCode": 0,
+              "findResult": {
+                "status": "complete",
+                "totalLines": 471,
+                "matchedLines": 6,
+                "returnedMatchedLines": 6,
+                "contextLines": 2,
+                "truncated": false,
+                "limit": "none"
+              },
+              "returnedRanges": [
+                {
+                  "startLine": 17,
+                  "endLine": 21
+                },
+                {
+                  "startLine": 97,
+                  "endLine": 101
+                },
+                {
+                  "startLine": 110,
+                  "endLine": 114
+                },
+                {
+                  "startLine": 120,
+                  "endLine": 124
+                },
+                {
+                  "startLine": 167,
+                  "endLine": 171
+                },
+                {
+                  "startLine": 442,
+                  "endLine": 446
+                }
+              ]
+            },
+            {
+              "name": "recall",
+              "arguments": {
+                "lines": "90-180"
+              },
+              "stdoutBytes": 5783,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            },
+            {
+              "name": "recall",
+              "arguments": {
+                "lines": "380-460"
+              },
+              "stdoutBytes": 4124,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "input": 5871,
+          "output": 1581,
+          "reasoning": 1237,
+          "total": 7452,
+          "finish": "stop",
+          "answerCharacters": 1358,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "case": "read-turbo-warning-index",
+      "arm": "lean",
+      "repetition": 1,
+      "status": "answered",
+      "requestedRecalls": 2,
+      "recalls": 2,
+      "calls": [
+        {
+          "number": 1,
+          "input": 1830,
+          "output": 435,
+          "reasoning": 317,
+          "total": 2265,
+          "finish": "tool_calls",
+          "answerCharacters": 152,
+          "tools": [
+            {
+              "name": "recall",
+              "arguments": {
+                "lines": "125-230"
+              },
+              "stdoutBytes": 5487,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "input": 3757,
+          "output": 92,
+          "reasoning": 13,
+          "total": 3849,
+          "finish": "tool_calls",
+          "answerCharacters": 0,
+          "tools": [
+            {
+              "name": "recall",
+              "arguments": {
+                "lines": "25-124"
+              },
+              "stdoutBytes": 5314,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "input": 5439,
+          "output": 1828,
+          "reasoning": 1356,
+          "total": 7267,
+          "finish": "stop",
+          "answerCharacters": 1820,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "case": "read-turbo-warning-index",
+      "arm": "lean",
+      "repetition": 2,
+      "status": "answered",
+      "requestedRecalls": 2,
+      "recalls": 2,
+      "calls": [
+        {
+          "number": 1,
+          "input": 1830,
+          "output": 435,
+          "reasoning": 317,
+          "total": 2265,
+          "finish": "tool_calls",
+          "answerCharacters": 152,
+          "tools": [
+            {
+              "name": "recall",
+              "arguments": {
+                "lines": "125-230"
+              },
+              "stdoutBytes": 5487,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "input": 3757,
+          "output": 92,
+          "reasoning": 13,
+          "total": 3849,
+          "finish": "tool_calls",
+          "answerCharacters": 0,
+          "tools": [
+            {
+              "name": "recall",
+              "arguments": {
+                "lines": "25-124"
+              },
+              "stdoutBytes": 5314,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "input": 5439,
+          "output": 1754,
+          "reasoning": 1356,
+          "total": 7193,
+          "finish": "stop",
+          "answerCharacters": 1820,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "case": "read-turbo-warning-index",
+      "arm": "lean",
+      "repetition": 3,
+      "status": "answered",
+      "requestedRecalls": 2,
+      "recalls": 2,
+      "calls": [
+        {
+          "number": 1,
+          "input": 1830,
+          "output": 435,
+          "reasoning": 317,
+          "total": 2265,
+          "finish": "tool_calls",
+          "answerCharacters": 152,
+          "tools": [
+            {
+              "name": "recall",
+              "arguments": {
+                "lines": "125-230"
+              },
+              "stdoutBytes": 5487,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "input": 3757,
+          "output": 92,
+          "reasoning": 13,
+          "total": 3849,
+          "finish": "tool_calls",
+          "answerCharacters": 0,
+          "tools": [
+            {
+              "name": "recall",
+              "arguments": {
+                "lines": "25-124"
+              },
+              "stdoutBytes": 5314,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "input": 5439,
+          "output": 1822,
+          "reasoning": 1356,
+          "total": 7261,
+          "finish": "stop",
+          "answerCharacters": 1820,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "case": "shell-resume",
+      "arm": "lean",
+      "repetition": 1,
+      "status": "answer_truncated",
+      "requestedRecalls": 1,
+      "recalls": 1,
+      "calls": [
+        {
+          "number": 1,
+          "input": 3109,
+          "output": 308,
+          "reasoning": 196,
+          "total": 3417,
+          "finish": "tool_calls",
+          "answerCharacters": 229,
+          "tools": [
+            {
+              "name": "recall",
+              "arguments": {},
+              "stdoutBytes": 7074,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "input": 5994,
+          "output": 4202,
+          "reasoning": 3735,
+          "total": 10196,
+          "finish": "length",
+          "answerCharacters": 1716,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "case": "shell-resume",
+      "arm": "native",
+      "repetition": 1,
+      "status": "answered",
+      "requestedRecalls": 1,
+      "recalls": 1,
+      "calls": [
+        {
+          "number": 1,
+          "input": 3396,
+          "output": 883,
+          "reasoning": 740,
+          "total": 4279,
+          "finish": "tool_calls",
+          "answerCharacters": 191,
+          "tools": [
+            {
+              "name": "recall",
+              "arguments": {},
+              "stdoutBytes": 7074,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "input": 6817,
+          "output": 3823,
+          "reasoning": 3277,
+          "total": 10640,
+          "finish": "stop",
+          "answerCharacters": 2067,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "case": "shell-resume",
+      "arm": "lean",
+      "repetition": 2,
+      "status": "answer_truncated",
+      "requestedRecalls": 1,
+      "recalls": 1,
+      "calls": [
+        {
+          "number": 1,
+          "input": 3109,
+          "output": 308,
+          "reasoning": 196,
+          "total": 3417,
+          "finish": "tool_calls",
+          "answerCharacters": 229,
+          "tools": [
+            {
+              "name": "recall",
+              "arguments": {},
+              "stdoutBytes": 7074,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "input": 5994,
+          "output": 4201,
+          "reasoning": 3735,
+          "total": 10195,
+          "finish": "length",
+          "answerCharacters": 1716,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "case": "shell-resume",
+      "arm": "native",
+      "repetition": 2,
+      "status": "answered",
+      "requestedRecalls": 1,
+      "recalls": 1,
+      "calls": [
+        {
+          "number": 1,
+          "input": 3396,
+          "output": 882,
+          "reasoning": 740,
+          "total": 4278,
+          "finish": "tool_calls",
+          "answerCharacters": 191,
+          "tools": [
+            {
+              "name": "recall",
+              "arguments": {},
+              "stdoutBytes": 7074,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "input": 6817,
+          "output": 3809,
+          "reasoning": 3277,
+          "total": 10626,
+          "finish": "stop",
+          "answerCharacters": 2067,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "case": "shell-resume",
+      "arm": "lean",
+      "repetition": 3,
+      "status": "answer_truncated",
+      "requestedRecalls": 1,
+      "recalls": 1,
+      "calls": [
+        {
+          "number": 1,
+          "input": 3109,
+          "output": 308,
+          "reasoning": 196,
+          "total": 3417,
+          "finish": "tool_calls",
+          "answerCharacters": 229,
+          "tools": [
+            {
+              "name": "recall",
+              "arguments": {},
+              "stdoutBytes": 7074,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "input": 5994,
+          "output": 4201,
+          "reasoning": 3735,
+          "total": 10195,
+          "finish": "length",
+          "answerCharacters": 1716,
+          "tools": []
+        }
+      ]
+    },
+    {
+      "case": "shell-resume",
+      "arm": "native",
+      "repetition": 3,
+      "status": "answered",
+      "requestedRecalls": 1,
+      "recalls": 1,
+      "calls": [
+        {
+          "number": 1,
+          "input": 3396,
+          "output": 885,
+          "reasoning": 740,
+          "total": 4281,
+          "finish": "tool_calls",
+          "answerCharacters": 191,
+          "tools": [
+            {
+              "name": "recall",
+              "arguments": {},
+              "stdoutBytes": 7074,
+              "exitCode": 0,
+              "findResult": null,
+              "returnedRanges": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "input": 6817,
+          "output": 3718,
+          "reasoning": 3277,
+          "total": 10535,
+          "finish": "stop",
+          "answerCharacters": 2088,
+          "tools": []
+        }
+      ]
+    }
+  ]
+}

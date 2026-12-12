@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "case": "json-qualification",
+      "sourceSha256": "45397eb4d7f9a149405f1729a410b8b38ff1d5ddba60ebc8c0cb2b4820157a18",
+      "exactLexemes": true
+    },
+    {
+      "case": "json-artifact",
+      "sourceSha256": "828bd165f1f3be0a2002cd70e7b5da847ad2d88e45194ed8f68c8e2841a44b53",
+      "exactLexemes": true
+    },
+    {
+      "case": "json-browser-dialog",
+      "sourceSha256": "6b085598fc29f2e525492a37f8d3a68614c5c711837cb3cb3370e2afb2077fb1",
+      "exactLexemes": true
+    },
+    {
+      "case": "json-next-compatibility",
+      "sourceSha256": "cc5203276d6c141d63caaca4f3a36ed26a2cecbbd39233cd499398ef8092963c",
+      "exactLexemes": true
+    }
+  ],
+  "scope": "combined installed candidate; frozen tasks, no inference or task-aware selection"
+}

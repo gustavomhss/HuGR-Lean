@@ -1,0 +1,52 @@
+[
+  {
+    "name": "prefix-suffix-offset",
+    "exitCode": 1,
+    "killed": true,
+    "failureLines": [
+      "\u2716 timestamp prefixes preserve seconds, fractional spelling and timezone without date conversion (9.733747ms)",
+      "\u2716 escaped dates, invalid suffixes, nulls and absent members remain exact (1.413833ms)",
+      "\u2716 numeric URL rules refuse exponent, signed zero and out-of-bound anchors without losing their data (1.073417ms)",
+      "\u2716 complete retained CI metadata benefits without removing job, step or artifact evidence (5.610294ms)",
+      "\u2139 fail 4",
+      "\u2716 failing tests:",
+      "\u2716 timestamp prefixes preserve seconds, fractional spelling and timezone without date conversion (9.733747ms)",
+      "\u2716 escaped dates, invalid suffixes, nulls and absent members remain exact (1.413833ms)",
+      "\u2716 numeric URL rules refuse exponent, signed zero and out-of-bound anchors without losing their data (1.073417ms)",
+      "\u2716 complete retained CI metadata benefits without removing job, step or artifact evidence (5.610294ms)"
+    ]
+  },
+  {
+    "name": "integer-rounded-through-Number",
+    "exitCode": 1,
+    "killed": true,
+    "failureLines": [
+      "\u2716 numeric URL anchors use original integer lexemes beyond the safe Number range (4.493743ms)",
+      "\u2139 fail 1",
+      "\u2716 failing tests:",
+      "\u2716 numeric URL anchors use original integer lexemes beyond the safe Number range (4.493743ms)"
+    ]
+  },
+  {
+    "name": "copy-ignores-last-row",
+    "exitCode": 1,
+    "killed": true,
+    "failureLines": [
+      "\u2716 equal string columns copy a retained earlier field without chains or normalized escapes (3.996444ms)",
+      "\u2139 fail 1",
+      "\u2716 failing tests:",
+      "\u2716 equal string columns copy a retained earlier field without chains or normalized escapes (3.996444ms)"
+    ]
+  },
+  {
+    "name": "copy-omits-all-row-type-validation",
+    "exitCode": 1,
+    "killed": true,
+    "failureLines": [
+      "\u2716 string copies refuse a later mixed-type cell even when both source lexemes match (1.384189ms)",
+      "\u2139 fail 1",
+      "\u2716 failing tests:",
+      "\u2716 string copies refuse a later mixed-type cell even when both source lexemes match (1.384189ms)"
+    ]
+  }
+]

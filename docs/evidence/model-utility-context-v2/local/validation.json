@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "scope": "local preflight of combined source; CI tarball identity still authoritative for measured round",
+  "candidateCommit": "bcf4b1f55cac321d2fc1f5cb48f9eea242947b3b",
+  "sourceTree": "af75afac725a87e50d213c60249c90e2f383d541",
+  "productTests": {
+    "tests": 173,
+    "pass": 172,
+    "fail": 0,
+    "skip": 1,
+    "skipReason": "local /usr/bin/ruby unavailable; Linux CI installs it"
+  },
+  "harnessTests": {
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "providerCalls": 0
+  },
+  "typecheck": "PASS",
+  "structure": "PASS",
+  "build": "PASS",
+  "installedPublicAPI": "PASS",
+  "tarball": {
+    "bytes": 425074,
+    "sha256": "3af5c0677d4c466de85799831cd61cc9efbb24bcff538bea6dda82e5de834974"
+  },
+  "distributionSha256": "fb1a2b43e19d6745a6565b1a430a32ca91ef9a7c7436cd932d01ca0be0784920",
+  "distributionFiles": 270
+}

@@ -1,0 +1,163 @@
+{
+  "encoding": "o200k_base",
+  "tokenizer": "@dqbd/tiktoken@1.0.22",
+  "recallId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "cases": [
+    {
+      "path": "src/raw/index.ts",
+      "nativeBytes": 25443,
+      "nativeTokens": 6604,
+      "before": {
+        "status": "summarized",
+        "bytes": 4153,
+        "tokens": 1064,
+        "index": null
+      },
+      "after": {
+        "status": "summarized",
+        "bytes": 3665,
+        "tokens": 964,
+        "index": [
+          30,
+          30
+        ]
+      },
+      "reductionPct": 85.40278619018777
+    },
+    {
+      "path": "src/profiles/auto-json.ts",
+      "nativeBytes": 15359,
+      "nativeTokens": 4003,
+      "before": {
+        "status": "summarized",
+        "bytes": 4146,
+        "tokens": 1065,
+        "index": null
+      },
+      "after": {
+        "status": "summarized",
+        "bytes": 3656,
+        "tokens": 892,
+        "index": [
+          22,
+          22
+        ]
+      },
+      "reductionPct": 77.71671246565076
+    },
+    {
+      "path": "src/cli/index.ts",
+      "nativeBytes": 11155,
+      "nativeTokens": 2854,
+      "before": {
+        "status": "summarized",
+        "bytes": 4121,
+        "tokens": 974,
+        "index": null
+      },
+      "after": {
+        "status": "summarized",
+        "bytes": 2710,
+        "tokens": 661,
+        "index": [
+          8,
+          8
+        ]
+      },
+      "reductionPct": 76.83952347582341
+    },
+    {
+      "path": "src/opencode/index.ts",
+      "nativeBytes": 10591,
+      "nativeTokens": 2588,
+      "before": {
+        "status": "summarized",
+        "bytes": 4089,
+        "tokens": 929,
+        "index": null
+      },
+      "after": {
+        "status": "summarized",
+        "bytes": 2820,
+        "tokens": 654,
+        "index": [
+          6,
+          6
+        ]
+      },
+      "reductionPct": 74.72952086553323
+    },
+    {
+      "path": "src/core/engine.ts",
+      "nativeBytes": 8090,
+      "nativeTokens": 2104,
+      "before": {
+        "status": "rewritten",
+        "bytes": 7478,
+        "tokens": 1806,
+        "index": null
+      },
+      "after": {
+        "status": "rewritten",
+        "bytes": 7478,
+        "tokens": 1806,
+        "index": null
+      },
+      "reductionPct": 14.163498098859318
+    },
+    {
+      "path": "src/profiles/json-references.ts",
+      "nativeBytes": 7277,
+      "nativeTokens": 1860,
+      "before": {
+        "status": "rewritten",
+        "bytes": 6790,
+        "tokens": 1610,
+        "index": null
+      },
+      "after": {
+        "status": "rewritten",
+        "bytes": 6790,
+        "tokens": 1610,
+        "index": null
+      },
+      "reductionPct": 13.440860215053762
+    },
+    {
+      "path": "src/cli/session.ts",
+      "nativeBytes": 3984,
+      "nativeTokens": 1130,
+      "before": {
+        "status": "rewritten",
+        "bytes": 3750,
+        "tokens": 995,
+        "index": null
+      },
+      "after": {
+        "status": "rewritten",
+        "bytes": 3750,
+        "tokens": 995,
+        "index": null
+      },
+      "reductionPct": 11.946902654867253
+    },
+    {
+      "path": "src/raw/recall-find.ts",
+      "nativeBytes": 3622,
+      "nativeTokens": 1020,
+      "before": {
+        "status": "rewritten",
+        "bytes": 3456,
+        "tokens": 921,
+        "index": null
+      },
+      "after": {
+        "status": "rewritten",
+        "bytes": 3456,
+        "tokens": 921,
+        "index": null
+      },
+      "reductionPct": 9.705882352941176
+    }
+  ]
+}

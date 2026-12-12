@@ -1,0 +1,579 @@
+{
+  "knownUsage": {
+    "input": 273618,
+    "output": 111557,
+    "total": 385175,
+    "reasoning": 91699,
+    "cachedInput": 191640,
+    "cost": 0
+  },
+  "cases": [
+    {
+      "case": "read-retention",
+      "usage": {
+        "native": {
+          "input": 22470,
+          "output": 8365,
+          "total": 30835,
+          "reasoning": 6909,
+          "cachedInput": 14824,
+          "cost": 0
+        },
+        "lean": {
+          "input": 23109,
+          "output": 7395,
+          "total": 30504,
+          "reasoning": 5466,
+          "cachedInput": 13392,
+          "cost": 0
+        }
+      },
+      "changePercent": -1.073455488892494,
+      "medianPairChangePercent": -1.0801868431296269,
+      "pairs": [
+        {
+          "repetition": 1,
+          "native": 10283,
+          "lean": 10168,
+          "changePercent": -1.1183506758728035,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 3
+        },
+        {
+          "repetition": 2,
+          "native": 10276,
+          "lean": 10165,
+          "changePercent": -1.0801868431296269,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 3
+        },
+        {
+          "repetition": 3,
+          "native": 10276,
+          "lean": 10171,
+          "changePercent": -1.021798365122617,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 3
+        }
+      ]
+    },
+    {
+      "case": "read-curl-admission",
+      "usage": {
+        "native": {
+          "input": 1347,
+          "output": 3744,
+          "total": 5091,
+          "reasoning": 3225,
+          "cachedInput": 744,
+          "cost": 0
+        },
+        "lean": {
+          "input": 1347,
+          "output": 3741,
+          "total": 5088,
+          "reasoning": 3225,
+          "cachedInput": 372,
+          "cost": 0
+        }
+      },
+      "changePercent": -0.058927519151441565,
+      "medianPairChangePercent": 0.11827321111768097,
+      "pairs": [
+        {
+          "repetition": 1,
+          "native": 1700,
+          "lean": 1691,
+          "changePercent": -0.5294117647058783,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 0
+        },
+        {
+          "repetition": 2,
+          "native": 1700,
+          "lean": 1704,
+          "changePercent": 0.23529411764706687,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 0
+        },
+        {
+          "repetition": 3,
+          "native": 1691,
+          "lean": 1693,
+          "changePercent": 0.11827321111768097,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 0
+        }
+      ]
+    },
+    {
+      "case": "shell-resume",
+      "usage": {
+        "native": {
+          "input": 30639,
+          "output": 14000,
+          "total": 44639,
+          "reasoning": 12051,
+          "cachedInput": 23608,
+          "cost": 0
+        },
+        "lean": {
+          "input": 27309,
+          "output": 13528,
+          "total": 40837,
+          "reasoning": 11793,
+          "cachedInput": 21048,
+          "cost": 0
+        }
+      },
+      "changePercent": -8.517215887452679,
+      "medianPairChangePercent": -8.668813741277514,
+      "pairs": [
+        {
+          "repetition": 1,
+          "native": 14919,
+          "lean": 13613,
+          "changePercent": -8.753937931496747,
+          "nativeStatus": "answered",
+          "leanStatus": "answer_truncated",
+          "nativeRecalls": 1,
+          "leanRecalls": 1
+        },
+        {
+          "repetition": 2,
+          "native": 14904,
+          "lean": 13612,
+          "changePercent": -8.668813741277514,
+          "nativeStatus": "answered",
+          "leanStatus": "answer_truncated",
+          "nativeRecalls": 1,
+          "leanRecalls": 1
+        },
+        {
+          "repetition": 3,
+          "native": 14816,
+          "lean": 13612,
+          "changePercent": -8.126349892008644,
+          "nativeStatus": "answered",
+          "leanStatus": "answer_truncated",
+          "nativeRecalls": 1,
+          "leanRecalls": 1
+        }
+      ]
+    },
+    {
+      "case": "json-qualification",
+      "usage": {
+        "native": {
+          "input": 12675,
+          "output": 4048,
+          "total": 16723,
+          "reasoning": 3274,
+          "cachedInput": 12636,
+          "cost": 0
+        },
+        "lean": {
+          "input": 6294,
+          "output": 5246,
+          "total": 11540,
+          "reasoning": 4491,
+          "cachedInput": 4072,
+          "cost": 0
+        }
+      },
+      "changePercent": -30.993242839203493,
+      "medianPairChangePercent": -30.476535604276133,
+      "pairs": [
+        {
+          "repetition": 1,
+          "native": 5677,
+          "lean": 3860,
+          "changePercent": -32.00634137748811,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 0
+        },
+        {
+          "repetition": 2,
+          "native": 5527,
+          "lean": 3843,
+          "changePercent": -30.468608648453042,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 0
+        },
+        {
+          "repetition": 3,
+          "native": 5519,
+          "lean": 3837,
+          "changePercent": -30.476535604276133,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 0
+        }
+      ]
+    },
+    {
+      "case": "json-artifact",
+      "usage": {
+        "native": {
+          "input": 20355,
+          "output": 4312,
+          "total": 24667,
+          "reasoning": 3402,
+          "cachedInput": 20316,
+          "cost": 0
+        },
+        "lean": {
+          "input": 9228,
+          "output": 6163,
+          "total": 15391,
+          "reasoning": 5247,
+          "cachedInput": 6236,
+          "cost": 0
+        }
+      },
+      "changePercent": -37.60489723111849,
+      "medianPairChangePercent": -37.750516215231386,
+      "pairs": [
+        {
+          "repetition": 1,
+          "native": 8233,
+          "lean": 5125,
+          "changePercent": -37.750516215231386,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 0
+        },
+        {
+          "repetition": 2,
+          "native": 8241,
+          "lean": 5123,
+          "changePercent": -37.83521417303726,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 0
+        },
+        {
+          "repetition": 3,
+          "native": 8193,
+          "lean": 5143,
+          "changePercent": -37.22690101305993,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 0
+        }
+      ]
+    },
+    {
+      "case": "read-cli-completeness",
+      "usage": {
+        "native": {
+          "input": 11067,
+          "output": 3897,
+          "total": 14964,
+          "reasoning": 3132,
+          "cachedInput": 7900,
+          "cost": 0
+        },
+        "lean": {
+          "input": 17931,
+          "output": 4871,
+          "total": 22802,
+          "reasoning": 3552,
+          "cachedInput": 10820,
+          "cost": 0
+        }
+      },
+      "changePercent": 52.37904303662122,
+      "medianPairChangePercent": 52.38572574178026,
+      "pairs": [
+        {
+          "repetition": 1,
+          "native": 4988,
+          "lean": 7601,
+          "changePercent": 52.38572574178026,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 1
+        },
+        {
+          "repetition": 2,
+          "native": 4983,
+          "lean": 7598,
+          "changePercent": 52.478426650612086,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 1
+        },
+        {
+          "repetition": 3,
+          "native": 4993,
+          "lean": 7603,
+          "changePercent": 52.27318245543762,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 1
+        }
+      ]
+    },
+    {
+      "case": "read-turbo-warning-index",
+      "usage": {
+        "native": {
+          "input": 13146,
+          "output": 7285,
+          "total": 20431,
+          "reasoning": 6222,
+          "cachedInput": 9308,
+          "cost": 0
+        },
+        "lean": {
+          "input": 33078,
+          "output": 6985,
+          "total": 40063,
+          "reasoning": 5058,
+          "cachedInput": 17812,
+          "cost": 0
+        }
+      },
+      "changePercent": 96.08927610004405,
+      "medianPairChangePercent": 96.37351343415064,
+      "pairs": [
+        {
+          "repetition": 1,
+          "native": 6810,
+          "lean": 13381,
+          "changePercent": 96.49045521292217,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 2
+        },
+        {
+          "repetition": 2,
+          "native": 6810,
+          "lean": 13307,
+          "changePercent": 95.40381791483112,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 2
+        },
+        {
+          "repetition": 3,
+          "native": 6811,
+          "lean": 13375,
+          "changePercent": 96.37351343415064,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 2
+        }
+      ]
+    },
+    {
+      "case": "json-browser-dialog",
+      "usage": {
+        "native": {
+          "input": 12717,
+          "output": 3814,
+          "total": 16531,
+          "reasoning": 3201,
+          "cachedInput": 8424,
+          "cost": 0
+        },
+        "lean": {
+          "input": 7995,
+          "output": 4106,
+          "total": 12101,
+          "reasoning": 3387,
+          "cachedInput": 5096,
+          "cost": 0
+        }
+      },
+      "changePercent": -26.798136833827357,
+      "medianPairChangePercent": -26.95998551511859,
+      "pairs": [
+        {
+          "repetition": 1,
+          "native": 5523,
+          "lean": 4031,
+          "changePercent": -27.014303820387475,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 0
+        },
+        {
+          "repetition": 2,
+          "native": 5485,
+          "lean": 4036,
+          "changePercent": -26.41750227894257,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 0
+        },
+        {
+          "repetition": 3,
+          "native": 5523,
+          "lean": 4034,
+          "changePercent": -26.95998551511859,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 0
+        }
+      ]
+    },
+    {
+      "case": "json-next-compatibility",
+      "usage": {
+        "native": {
+          "input": 11478,
+          "output": 4794,
+          "total": 16272,
+          "reasoning": 3873,
+          "cachedInput": 7516,
+          "cost": 0
+        },
+        "lean": {
+          "input": 11433,
+          "output": 5263,
+          "total": 16696,
+          "reasoning": 4191,
+          "cachedInput": 7516,
+          "cost": 0
+        }
+      },
+      "changePercent": 2.6057030481809296,
+      "medianPairChangePercent": 2.6548672566371723,
+      "pairs": [
+        {
+          "repetition": 1,
+          "native": 5424,
+          "lean": 5568,
+          "changePercent": 2.6548672566371723,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 0
+        },
+        {
+          "repetition": 2,
+          "native": 5426,
+          "lean": 5559,
+          "changePercent": 2.451161076299302,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 0
+        },
+        {
+          "repetition": 3,
+          "native": 5422,
+          "lean": 5569,
+          "changePercent": 2.7111766875691723,
+          "nativeStatus": "answered",
+          "leanStatus": "answered",
+          "nativeRecalls": 0,
+          "leanRecalls": 0
+        }
+      ]
+    }
+  ],
+  "baskets": [
+    {
+      "basket": "original-five",
+      "native": 121955,
+      "lean": 103360,
+      "changePercent": -15.247427329752783
+    },
+    {
+      "basket": "supplemental-four",
+      "native": 68198,
+      "lean": 91662,
+      "changePercent": 34.405701046951535
+    },
+    {
+      "basket": "all-nine",
+      "native": 190153,
+      "lean": 195022,
+      "changePercent": 2.5605696465477834
+    }
+  ],
+  "historicalKnownTokens": 620379,
+  "combinedKnownTokens": 1005554,
+  "reviewSeal": "db1b693a615cbc67e3f885b89ad5e725afda20b46915ac2411921bf0b1c7c825",
+  "interpretation": "All task costs retained, including three truncated first finals. Semantic grades remain separate.",
+  "historicalRounds": [
+    {
+      "run": "48881161840",
+      "generations": 7,
+      "knownTokens": 14230
+    },
+    {
+      "run": "48885173954",
+      "generations": 75,
+      "knownTokens": 232140
+    },
+    {
+      "run": "48893293253",
+      "generations": 39,
+      "knownTokens": 126986
+    },
+    {
+      "run": "48902250965",
+      "generations": 42,
+      "knownTokens": 247023
+    }
+  ],
+  "providerReportedOutputAboveRequestedLimit": [
+    {
+      "case": "shell-resume",
+      "arm": "lean",
+      "repetition": 1,
+      "number": 2,
+      "output": 4202
+    },
+    {
+      "case": "shell-resume",
+      "arm": "lean",
+      "repetition": 2,
+      "number": 2,
+      "output": 4201
+    },
+    {
+      "case": "shell-resume",
+      "arm": "lean",
+      "repetition": 3,
+      "number": 2,
+      "output": 4201
+    }
+  ],
+  "outputLimitInterpretation": "Each request set max_tokens=4096. Raw provider completion_tokens for the three length-finished shell Lean finals were4202,4201,4201; all reported tokens remain counted. No claim that the request limit was a strict metered-token ceiling.",
+  "recalls": 24,
+  "reviewSealAttribution": "Root reported both blind reviews sealed before authorizing cost disclosure."
+}

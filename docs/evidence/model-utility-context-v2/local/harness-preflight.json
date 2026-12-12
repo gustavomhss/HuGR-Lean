@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "providerCalls": 0,
+  "localPreparationOnly": true,
+  "checks": [
+    {
+      "mutation": "changed package hash",
+      "rejected": true,
+      "reason": "frozen product identity differs"
+    },
+    {
+      "mutation": "different product/executor",
+      "rejected": true,
+      "reason": "product and executor source differ"
+    },
+    {
+      "mutation": "changed case schedule",
+      "rejected": true,
+      "reason": "case schedule differs"
+    },
+    {
+      "mutation": "changed installed distribution bytes",
+      "rejected": true,
+      "reason": "installed distribution differs"
+    }
+  ],
+  "restoredBaselinePass": true,
+  "executorSha256": "deafd3152c6bd880c3d5b528c3aef8dd9a1fbe76f1c012a75742728316c1f040"
+}

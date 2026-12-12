@@ -26,6 +26,9 @@ nor registers recovery tools; integrations own those steps.
 - Current delivery source preserves recognized failure continuations across boundaries and
   requires recovery for CR overwrite collapse. Read replacement caps include the host wrapper,
   not recall; an unfit whole row leaves the original unchanged. Direct inputs remain caller-bounded.
+- The unreleased partial JS/TS read view can add [literal navigation](read-navigation.ts)
+  within that cap. It distinguishes source lines from physical original-output recall lines
+  and explicitly counts any sampled index; it does not claim complete declarations or bodies.
 - `SummarizeObservation.automatic: false` disables automatic fallback, not summarization.
 - Failure recognition is pattern-based. Published 0.4.0 has known cleanup, continuation and cap
   defects; see [delivery limitations](../../docs/DELIVERY.md). Do not infer semantic completeness

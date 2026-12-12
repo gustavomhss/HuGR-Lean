@@ -7,6 +7,9 @@
 - Preserve the complete ESLint foreground transcript instead of removing its final newline.
 - Add bounded literal search to standalone recall and the existing explicit recall tool, while preserving full and line-range recovery.
 - Revalidate the affected observations and controls with Muse Ember under a [frozen focused protocol](https://github.com/gustavomhss/HuGR-Lean/blob/codex/lean-v080-utility-fixes/docs/benchmark/MODEL-UTILITY-FIXES-PROTOCOL.md). Results belong to the candidate; the [published 0.8.0 audit](https://github.com/gustavomhss/HuGR-Lean/pull/248) remains unchanged.
+- Add bounded literal navigation to partial JavaScript/TypeScript read views. Each entry separates original-output recall coordinates from source-file coordinates; a sampled index declares its coverage. Original retention and storage-failure fallback remain mandatory.
+- Extend exact JSON row factoring with bounded compound constants, timestamp prefixes, original integer lexemes in string recipes, and identical retained string fields. Mixed-type rows decline string-copy factoring; no date or numeric conversion is performed.
+- Evaluate these candidates using contextual developer decisions, preserving the earlier negative results, all recovery costs and first final answers. The [contextual product follow-up](https://github.com/gustavomhss/HuGR-Lean/pull/252) is unreleased; neither smaller first views nor a green integrity check establishes general token savings.
 
 ## 0.8.0 — 2026-12-08
 
