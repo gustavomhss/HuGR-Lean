@@ -1,0 +1,697 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-00"
+                },
+                "name": "workload-00",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "571",
+                "uid": "ecf20c59-fe1e-4830-acd0-fe29277d6809"
+            },
+            "spec": {
+                "clusterIP": "10.96.224.136",
+                "clusterIPs": [
+                    "10.96.224.136"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 80,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    }
+                ],
+                "selector": {
+                    "instance": "workload-00"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-01"
+                },
+                "name": "workload-01",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "584",
+                "uid": "d6622b7f-1e5f-4775-bbe2-d9868f4f2c16"
+            },
+            "spec": {
+                "clusterIP": "10.96.23.207",
+                "clusterIPs": [
+                    "10.96.23.207"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 80,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    }
+                ],
+                "selector": {
+                    "instance": "workload-01"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-02"
+                },
+                "name": "workload-02",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "602",
+                "uid": "ed560c3a-0f22-452f-bfc8-93a6847a1609"
+            },
+            "spec": {
+                "clusterIP": "10.96.117.201",
+                "clusterIPs": [
+                    "10.96.117.201"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 80,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    }
+                ],
+                "selector": {
+                    "instance": "workload-02"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-03"
+                },
+                "name": "workload-03",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "615",
+                "uid": "91fb6a34-2205-4683-8640-9261538b67f7"
+            },
+            "spec": {
+                "clusterIP": "10.96.217.215",
+                "clusterIPs": [
+                    "10.96.217.215"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 80,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    }
+                ],
+                "selector": {
+                    "instance": "workload-03"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-04"
+                },
+                "name": "workload-04",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "623",
+                "uid": "e60564de-08e6-4b61-8205-9b6deca00d4a"
+            },
+            "spec": {
+                "clusterIP": "10.96.115.86",
+                "clusterIPs": [
+                    "10.96.115.86"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 80,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    }
+                ],
+                "selector": {
+                    "instance": "workload-04"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-05"
+                },
+                "name": "workload-05",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "633",
+                "uid": "4ce7dfbc-399f-454d-ba7d-edf77aeda8dc"
+            },
+            "spec": {
+                "clusterIP": "10.96.73.181",
+                "clusterIPs": [
+                    "10.96.73.181"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 80,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    }
+                ],
+                "selector": {
+                    "instance": "workload-05"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-06"
+                },
+                "name": "workload-06",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "641",
+                "uid": "1f554b33-a788-4028-817a-16ebe7951ea9"
+            },
+            "spec": {
+                "clusterIP": "10.96.154.166",
+                "clusterIPs": [
+                    "10.96.154.166"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 80,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    }
+                ],
+                "selector": {
+                    "instance": "workload-06"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-07"
+                },
+                "name": "workload-07",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "648",
+                "uid": "9458b692-9d94-4c64-a6ad-a6aaf4548fcd"
+            },
+            "spec": {
+                "clusterIP": "10.96.189.113",
+                "clusterIPs": [
+                    "10.96.189.113"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 80,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    }
+                ],
+                "selector": {
+                    "instance": "workload-07"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-08"
+                },
+                "name": "workload-08",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "653",
+                "uid": "65a2276f-fa52-4cf3-9c90-5545429b0fea"
+            },
+            "spec": {
+                "clusterIP": "10.96.166.21",
+                "clusterIPs": [
+                    "10.96.166.21"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 80,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    }
+                ],
+                "selector": {
+                    "instance": "workload-08"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-09"
+                },
+                "name": "workload-09",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "658",
+                "uid": "1f3c0018-33c0-46e2-a97d-385958c8847f"
+            },
+            "spec": {
+                "clusterIP": "10.96.13.103",
+                "clusterIPs": [
+                    "10.96.13.103"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 80,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    }
+                ],
+                "selector": {
+                    "instance": "workload-09"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-10"
+                },
+                "name": "workload-10",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "663",
+                "uid": "8e0059ab-e2bd-4e0d-a2bf-549ab309841b"
+            },
+            "spec": {
+                "clusterIP": "10.96.194.194",
+                "clusterIPs": [
+                    "10.96.194.194"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 80,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    }
+                ],
+                "selector": {
+                    "instance": "workload-10"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-11"
+                },
+                "name": "workload-11",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "668",
+                "uid": "c03ea9a7-9181-4bf6-932f-f8c2d0dfc003"
+            },
+            "spec": {
+                "clusterIP": "10.96.175.36",
+                "clusterIPs": [
+                    "10.96.175.36"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 80,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    }
+                ],
+                "selector": {
+                    "instance": "workload-11"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-12"
+                },
+                "name": "workload-12",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "673",
+                "uid": "3b2b4040-598e-4947-8748-d86429bee1d5"
+            },
+            "spec": {
+                "clusterIP": "10.96.194.73",
+                "clusterIPs": [
+                    "10.96.194.73"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 80,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    }
+                ],
+                "selector": {
+                    "instance": "workload-12"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-13"
+                },
+                "name": "workload-13",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "678",
+                "uid": "643ccb06-c281-48ed-9d88-1bcac1bde380"
+            },
+            "spec": {
+                "clusterIP": "10.96.175.193",
+                "clusterIPs": [
+                    "10.96.175.193"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 80,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    }
+                ],
+                "selector": {
+                    "instance": "workload-13"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-14"
+                },
+                "name": "workload-14",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "683",
+                "uid": "e892997e-5233-48ae-85b8-2f86159323d0"
+            },
+            "spec": {
+                "clusterIP": "10.96.226.103",
+                "clusterIPs": [
+                    "10.96.226.103"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 80,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    }
+                ],
+                "selector": {
+                    "instance": "workload-14"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-15"
+                },
+                "name": "workload-15",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "688",
+                "uid": "69b0f0e0-0c58-460c-abb3-925a4690a7cf"
+            },
+            "spec": {
+                "clusterIP": "10.96.164.184",
+                "clusterIPs": [
+                    "10.96.164.184"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 80,
+                        "protocol": "TCP",
+                        "targetPort": 8080
+                    }
+                ],
+                "selector": {
+                    "instance": "workload-15"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

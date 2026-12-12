@@ -1,0 +1,1839 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/desired-replicas": "1",
+                    "deployment.kubernetes.io/max-replicas": "2",
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-00",
+                    "pod-template-hash": "7d554f77b6"
+                },
+                "name": "workload-00-7d554f77b6",
+                "namespace": "lean-dom-similar",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Deployment",
+                        "name": "workload-00",
+                        "uid": "1a97dbdc-1770-438b-863f-d0a8dade059e"
+                    }
+                ],
+                "resourceVersion": "830",
+                "uid": "15600b40-536d-4284-959c-06b531fe4d6d"
+            },
+            "spec": {
+                "replicas": 1,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-00",
+                        "pod-template-hash": "7d554f77b6"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-00",
+                            "pod-template-hash": "7d554f77b6"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "availableReplicas": 1,
+                "fullyLabeledReplicas": 1,
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/desired-replicas": "1",
+                    "deployment.kubernetes.io/max-replicas": "2",
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-01",
+                    "pod-template-hash": "65795cdfd7"
+                },
+                "name": "workload-01-65795cdfd7",
+                "namespace": "lean-dom-similar",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Deployment",
+                        "name": "workload-01",
+                        "uid": "457f86b3-dd9f-44d4-a6e3-4f803cc0c068"
+                    }
+                ],
+                "resourceVersion": "870",
+                "uid": "6949015e-8efc-461d-bf5d-333212c82996"
+            },
+            "spec": {
+                "replicas": 1,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-01",
+                        "pod-template-hash": "65795cdfd7"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-01",
+                            "pod-template-hash": "65795cdfd7"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "availableReplicas": 1,
+                "fullyLabeledReplicas": 1,
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/desired-replicas": "0",
+                    "deployment.kubernetes.io/max-replicas": "1",
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-02",
+                    "pod-template-hash": "5dfd8d7868"
+                },
+                "name": "workload-02-5dfd8d7868",
+                "namespace": "lean-dom-similar",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Deployment",
+                        "name": "workload-02",
+                        "uid": "e40cc72b-2ce9-4a1c-a053-542e0723f79f"
+                    }
+                ],
+                "resourceVersion": "606",
+                "uid": "63fc47eb-f45b-4edf-a372-3635fb5fa82b"
+            },
+            "spec": {
+                "replicas": 0,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-02",
+                        "pod-template-hash": "5dfd8d7868"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-02",
+                            "pod-template-hash": "5dfd8d7868"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "observedGeneration": 1,
+                "replicas": 0
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/desired-replicas": "0",
+                    "deployment.kubernetes.io/max-replicas": "1",
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-03",
+                    "pod-template-hash": "66c9f54969"
+                },
+                "name": "workload-03-66c9f54969",
+                "namespace": "lean-dom-similar",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Deployment",
+                        "name": "workload-03",
+                        "uid": "9289433d-8c2e-4a73-af62-f67b8c21ed35"
+                    }
+                ],
+                "resourceVersion": "613",
+                "uid": "7fe247b2-5830-414d-8d19-3f9cbe3b003e"
+            },
+            "spec": {
+                "replicas": 0,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-03",
+                        "pod-template-hash": "66c9f54969"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-03",
+                            "pod-template-hash": "66c9f54969"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "observedGeneration": 1,
+                "replicas": 0
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/desired-replicas": "0",
+                    "deployment.kubernetes.io/max-replicas": "1",
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-04",
+                    "pod-template-hash": "6fcc5fd7d6"
+                },
+                "name": "workload-04-6fcc5fd7d6",
+                "namespace": "lean-dom-similar",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Deployment",
+                        "name": "workload-04",
+                        "uid": "24670b12-df3d-4047-a670-f49e297e2918"
+                    }
+                ],
+                "resourceVersion": "624",
+                "uid": "ce0864c4-dcba-4de3-9ecb-0a3afcbeff76"
+            },
+            "spec": {
+                "replicas": 0,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-04",
+                        "pod-template-hash": "6fcc5fd7d6"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-04",
+                            "pod-template-hash": "6fcc5fd7d6"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "observedGeneration": 1,
+                "replicas": 0
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/desired-replicas": "0",
+                    "deployment.kubernetes.io/max-replicas": "1",
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-05",
+                    "pod-template-hash": "858cc77b5f"
+                },
+                "name": "workload-05-858cc77b5f",
+                "namespace": "lean-dom-similar",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Deployment",
+                        "name": "workload-05",
+                        "uid": "f3867054-7730-4059-a103-2d586b027ffc"
+                    }
+                ],
+                "resourceVersion": "634",
+                "uid": "5633c16d-cc1c-4de5-bf14-1999f7eef8ca"
+            },
+            "spec": {
+                "replicas": 0,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-05",
+                        "pod-template-hash": "858cc77b5f"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-05",
+                            "pod-template-hash": "858cc77b5f"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "observedGeneration": 1,
+                "replicas": 0
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/desired-replicas": "0",
+                    "deployment.kubernetes.io/max-replicas": "1",
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-06",
+                    "pod-template-hash": "647cbcb968"
+                },
+                "name": "workload-06-647cbcb968",
+                "namespace": "lean-dom-similar",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Deployment",
+                        "name": "workload-06",
+                        "uid": "a82be84f-ad64-4a6a-a7af-a23ef4b7a00a"
+                    }
+                ],
+                "resourceVersion": "646",
+                "uid": "a847c650-b8de-4332-87fa-568940cafca4"
+            },
+            "spec": {
+                "replicas": 0,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-06",
+                        "pod-template-hash": "647cbcb968"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-06",
+                            "pod-template-hash": "647cbcb968"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "observedGeneration": 1,
+                "replicas": 0
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/desired-replicas": "0",
+                    "deployment.kubernetes.io/max-replicas": "1",
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-07",
+                    "pod-template-hash": "5f9b587ff7"
+                },
+                "name": "workload-07-5f9b587ff7",
+                "namespace": "lean-dom-similar",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Deployment",
+                        "name": "workload-07",
+                        "uid": "aa2b0dd4-25f4-4a8d-8b3c-2b2ca86c746a"
+                    }
+                ],
+                "resourceVersion": "692",
+                "uid": "506d4315-5194-426b-aab4-6a2da9e25c3c"
+            },
+            "spec": {
+                "replicas": 0,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-07",
+                        "pod-template-hash": "5f9b587ff7"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-07",
+                            "pod-template-hash": "5f9b587ff7"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "observedGeneration": 1,
+                "replicas": 0
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/desired-replicas": "0",
+                    "deployment.kubernetes.io/max-replicas": "1",
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-08",
+                    "pod-template-hash": "5b7d9d6bd6"
+                },
+                "name": "workload-08-5b7d9d6bd6",
+                "namespace": "lean-dom-similar",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Deployment",
+                        "name": "workload-08",
+                        "uid": "fd529a73-cbf9-436d-818b-ba2423039013"
+                    }
+                ],
+                "resourceVersion": "697",
+                "uid": "1017e5f5-c1ba-4ee8-b920-826381b0c533"
+            },
+            "spec": {
+                "replicas": 0,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-08",
+                        "pod-template-hash": "5b7d9d6bd6"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-08",
+                            "pod-template-hash": "5b7d9d6bd6"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "observedGeneration": 1,
+                "replicas": 0
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/desired-replicas": "0",
+                    "deployment.kubernetes.io/max-replicas": "1",
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-09",
+                    "pod-template-hash": "7d5bfb6795"
+                },
+                "name": "workload-09-7d5bfb6795",
+                "namespace": "lean-dom-similar",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Deployment",
+                        "name": "workload-09",
+                        "uid": "856841cf-57e9-4382-92d6-ee830db24bca"
+                    }
+                ],
+                "resourceVersion": "703",
+                "uid": "1b7be349-4117-444b-b0fc-b56125204cbb"
+            },
+            "spec": {
+                "replicas": 0,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-09",
+                        "pod-template-hash": "7d5bfb6795"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-09",
+                            "pod-template-hash": "7d5bfb6795"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "observedGeneration": 1,
+                "replicas": 0
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/desired-replicas": "0",
+                    "deployment.kubernetes.io/max-replicas": "1",
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-10",
+                    "pod-template-hash": "7b74d69c7"
+                },
+                "name": "workload-10-7b74d69c7",
+                "namespace": "lean-dom-similar",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Deployment",
+                        "name": "workload-10",
+                        "uid": "dc5cc3bd-540a-48ac-b281-8ccb29789f74"
+                    }
+                ],
+                "resourceVersion": "746",
+                "uid": "4024f9f4-4ded-4264-9864-74e48ea2701a"
+            },
+            "spec": {
+                "replicas": 0,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-10",
+                        "pod-template-hash": "7b74d69c7"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-10",
+                            "pod-template-hash": "7b74d69c7"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "observedGeneration": 1,
+                "replicas": 0
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/desired-replicas": "0",
+                    "deployment.kubernetes.io/max-replicas": "1",
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:49Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-11",
+                    "pod-template-hash": "6c8f9584d"
+                },
+                "name": "workload-11-6c8f9584d",
+                "namespace": "lean-dom-similar",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Deployment",
+                        "name": "workload-11",
+                        "uid": "b8c2a2b7-a03a-4333-87a1-c67d3329a797"
+                    }
+                ],
+                "resourceVersion": "771",
+                "uid": "9984edfb-822c-4cf1-ab9c-62240f8738ee"
+            },
+            "spec": {
+                "replicas": 0,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-11",
+                        "pod-template-hash": "6c8f9584d"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-11",
+                            "pod-template-hash": "6c8f9584d"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "observedGeneration": 1,
+                "replicas": 0
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/desired-replicas": "0",
+                    "deployment.kubernetes.io/max-replicas": "1",
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:49Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-12",
+                    "pod-template-hash": "77c4678995"
+                },
+                "name": "workload-12-77c4678995",
+                "namespace": "lean-dom-similar",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Deployment",
+                        "name": "workload-12",
+                        "uid": "e6e78181-0f00-414a-bfdf-13e3e610595d"
+                    }
+                ],
+                "resourceVersion": "774",
+                "uid": "39d84501-5ce8-4437-8a92-cd358eeee928"
+            },
+            "spec": {
+                "replicas": 0,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-12",
+                        "pod-template-hash": "77c4678995"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-12",
+                            "pod-template-hash": "77c4678995"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "observedGeneration": 1,
+                "replicas": 0
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/desired-replicas": "0",
+                    "deployment.kubernetes.io/max-replicas": "1",
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:49Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-13",
+                    "pod-template-hash": "85d446878"
+                },
+                "name": "workload-13-85d446878",
+                "namespace": "lean-dom-similar",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Deployment",
+                        "name": "workload-13",
+                        "uid": "f6d2ac0d-0384-4a29-8090-0307bf62682e"
+                    }
+                ],
+                "resourceVersion": "776",
+                "uid": "4f499904-9156-462b-8b62-a29ac06dbd51"
+            },
+            "spec": {
+                "replicas": 0,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-13",
+                        "pod-template-hash": "85d446878"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-13",
+                            "pod-template-hash": "85d446878"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "observedGeneration": 1,
+                "replicas": 0
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/desired-replicas": "0",
+                    "deployment.kubernetes.io/max-replicas": "1",
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:49Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-14",
+                    "pod-template-hash": "6d4685f77c"
+                },
+                "name": "workload-14-6d4685f77c",
+                "namespace": "lean-dom-similar",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Deployment",
+                        "name": "workload-14",
+                        "uid": "5a948a3a-44cc-4d8f-ad8c-22e77e42c9a0"
+                    }
+                ],
+                "resourceVersion": "778",
+                "uid": "670c1bb0-aec1-494e-91a3-72dd776e37fe"
+            },
+            "spec": {
+                "replicas": 0,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-14",
+                        "pod-template-hash": "6d4685f77c"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-14",
+                            "pod-template-hash": "6d4685f77c"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "observedGeneration": 1,
+                "replicas": 0
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/desired-replicas": "0",
+                    "deployment.kubernetes.io/max-replicas": "1",
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:49Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-15",
+                    "pod-template-hash": "ddd778c5b"
+                },
+                "name": "workload-15-ddd778c5b",
+                "namespace": "lean-dom-similar",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Deployment",
+                        "name": "workload-15",
+                        "uid": "58d6e708-f1d0-4812-bfdd-3e4b83109303"
+                    }
+                ],
+                "resourceVersion": "780",
+                "uid": "6c9893c5-2da2-48e2-91a4-bbf9b2185302"
+            },
+            "spec": {
+                "replicas": 0,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-15",
+                        "pod-template-hash": "ddd778c5b"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-15",
+                            "pod-template-hash": "ddd778c5b"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "observedGeneration": 1,
+                "replicas": 0
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

@@ -1,5 +1,13 @@
 # Profile manual
 
+`kubectl-deployments.ts` supports the unreleased
+[Deployment capture route](../../docs/KUBECTL-DEPLOYMENTS.md). It validates a
+complete bounded inventory, emits every identity in source order and copies
+each complete status object from its original source span. Desired replicas,
+generation and deletion timestamps distinguish missing values from explicit
+values. Other metadata/spec are omitted only behind CLI-verified raw recovery;
+this helper is outside the default profile and automatic registries.
+
 The pure `graphql/` modules support the [qualified introspection route](../../docs/GRAPHQL.md)
 after v0.8.0. They validate the frozen query, bounded schema and complete source
 facts, then produce the archived compact schema view. Unsupported input returns

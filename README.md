@@ -143,6 +143,14 @@ foreground curl route, with verified storage and exact recall of the original.
 It supports the frozen canonical GET and literal POST forms. This addition is
 unreleased; see [supported arguments, limits and existing evidence](docs/GRAPHQL.md).
 
+### Deployment inventories after 0.8.0
+
+The development candidate adds readable Deployment lists on the existing Linux
+captured-shell route. Every resource retains its identity and complete original
+status, including condition messages; the full JSON is available through verified
+recall. This addition is unreleased and supports one literal command form; see
+[Deployment scope and preservation](docs/KUBECTL-DEPLOYMENTS.md).
+
 ## Standalone use
 
 The [GitHub Actions matrix-log route](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md)

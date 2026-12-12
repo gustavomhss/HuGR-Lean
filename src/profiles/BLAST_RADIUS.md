@@ -6,6 +6,11 @@
 
 ## Change impact
 
+- `kubectl-deployments.ts` affects only the explicit Deployment document route.
+  A status-span edit can lose original diagnostics; a source-shape edit can
+  admit partial lists. Check the pinned corpus, exact-status and pagination
+  tests and installed default recall. It does not register other resource kinds.
+
 - `graphql/` affects only the foreground curl GraphQL candidate. Query binding,
   semantic guards, compact view and inverse must retain archived byte equality
   and refusals. Its pure equality/hash helpers do no filesystem/network work;

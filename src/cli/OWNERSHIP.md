@@ -8,6 +8,10 @@ Accountable owner and review contact: `gustavomhss`; the lead assigns an indepen
 - Native pod JSON admission is CLI-owned in `kubectl-native.ts`, `kubectl-context.ts`, `kubectl-shell.ts` and `kubectl-bootstrap.ts`, with global dispatch and the existing terminal/pipe brokers. The optional native entry preserves inherited state before Node; the pure v2 view remains outside the profile and automatic reducer registries. Changes require identity, pipeline, recovery and installed-host evidence under the [pod contract](../../docs/KUBECTL-PODS-BRIEF.md).
 - GH matrix-log capture admission, relay lifetime and exact receipt publication are CLI-owned in `gh-actions.ts`, `runner.ts`, `shell-relay.ts`, `shell.ts` and `global-run.ts`; the pure profile and raw persistence retain their own layers. Require [installed generic and foreground evidence](../../docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) and an independent review.
 - Responsibilities: strict filter/raw flags, supplied-byte I/O, raw list/get/purge access, doctor/version reporting, and error/exit semantics 0/1/2.
+- Deployment capture admission/publication belongs to `kubectl-deployments.ts`;
+  `captured-shell.ts` retains the GH transport guard, while `captured-document.ts`
+  is the shared report-selection seam in runner/relay. Changes need the installed
+  Deployment proof, GH regression, namespace binding and exact raw/status checks.
 - Command mode maps supplied facts into the core automatic pipeline; reducer scope is owned by [core](../core/OWNERSHIP.md) and [profiles](../profiles/OWNERSHIP.md).
 - Coordinate observation defaults/results with [core](../core/OWNERSHIP.md), local storage guarantees with [raw](../raw/OWNERSHIP.md), and host diagnostics with [OpenCode](../opencode/OWNERSHIP.md).
 - Review must use actual built/installed entry points and byte-exact failure/unknown-output controls; mocked argument calls alone do not prove packaging.

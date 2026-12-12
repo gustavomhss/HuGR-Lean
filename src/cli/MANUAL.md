@@ -52,6 +52,15 @@ hugr-lean --version
 
 ## Native shell selection
 
+### Readable Deployment inventories
+
+The unreleased [Deployment summary](../../docs/KUBECTL-DEPLOYMENTS.md) accepts
+one literal `kubectl get deployments -n <namespace> --chunk-size=0 -o json`
+command through the existing explicitly selected Linux Bash capture. It shows
+every Deployment and its complete original status, then a normal default-store
+recall receipt. Failed/unsupported commands and pipe/file destinations retain
+native behavior. This is separate from the Pod route below and adds no decoder.
+
 ### Candidate pod JSON recovery
 
 The integrated, unreleased v2 format uses `hugr-lean recover kubectl-pods-json-v2 < view.txt`.

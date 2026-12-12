@@ -7,7 +7,10 @@ import { tokenizeCommand } from "../core/command.js";
 import { getProfiles } from "../core/profile-selection.js";
 import { matchTurboCommand } from "../profiles/turbo.js";
 import { restoreIgnoredSignal } from "./launch.js";
-import { admittedGhActionsShellCommand, ghActionsShellReport } from "./gh-actions.js";
+import { admittedGhActionsShellCommand } from "./gh-actions.js";
+import { admittedCapturedShellCommand } from "./captured-shell.js";
+import { capturedDocumentReport } from "./captured-document.js";
+import { kubectlDeploymentsShellReport } from "./kubectl-deployments.js";
 import { admitKubectlPodsJson } from "./kubectl-native.js";
 import { admittedKubectlShellCommand, type KubectlShellEntry } from "./kubectl-shell.js";
 
@@ -25,6 +28,7 @@ export function admittedShellCommand(args: readonly string[], entry?: KubectlShe
   const argv = tokenizeCommand(command);
   if (!argv) return;
   if (argv[0] === "gh") return admittedGhActionsShellCommand(args, capturedShell);
+  if (kubectlDeploymentsShellReport(command)) return admittedCapturedShellCommand(args, capturedShell);
   if (admitKubectlPodsJson(argv)) return admittedKubectlShellCommand(args, entry);
   const profile = getProfiles().find((candidate) => candidate.match(argv));
   if (!profile) return;
@@ -92,7 +96,7 @@ export async function runObserved(executable: string, args: string[], options: {
   let interrupted: Signal | undefined, lateSignal: Signal | undefined;
   let nativeExited = false;
   const { command, argv0, env, mergeOutput } = options;
-  const document = command === undefined ? undefined : ghActionsShellReport(command);
+  const document = command === undefined ? undefined : capturedDocumentReport(command);
   let capture: Awaited<ReturnType<typeof startRelay>>;
   const signals: readonly Signal[] = document ? [...forwardedSignals, "SIGQUIT"] : forwardedSignals;
   const forward = (signal: Signal) => {
