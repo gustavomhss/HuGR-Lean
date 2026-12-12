@@ -10,6 +10,17 @@ establish performance for a representative production workload.
 
 ## Correction to the model benchmark
 
+The next [literal-field comparison](STRUCTURAL-READABLE-FIELDS.md) is prepared
+but has no inference result yet. It keeps the corrected nine tasks and adds a
+fresh readable arm alongside fresh native/current controls. One uniform policy
+passes the full-view floor on a14/H5 and retains the other four current views
+exactly. The six selected displays use 2,217 versus 2,263 current tokens
+(74.25% reduction from 8,610 native). An independent research reader verifies
+all candidate fields and rejects 24 corruptions. This new grammar remains
+research-only; product reader/route admission is not claimed. The fixed
+three-arm comparison will count every call and report the four changed tasks
+separately from the five with identical current/readable observations.
+
 The earlier model wrapper instructed a complete seven-column table to answer
 directly, but required recovery rather than interpretation whenever a needed
 field was encoded. The task mix largely asked for global inventories or exact

@@ -1,4 +1,4 @@
-"""Neutral operational tasks on retained qualified views; free final answers, no factual auto-grading."""
+"""Three fresh presentations on fixed operational tasks; free answers, no factual auto-grading."""
 from collections import deque
 import hashlib
 import json
@@ -11,6 +11,13 @@ import urllib.error
 import urllib.request
 
 MODEL = "meta/muse-ember-1.1:free"
+ARMS = ("native", "current", "readable")
+MAX_CALLS = 48
+ARM_ORDERS = (("native", "current", "readable"), ("current", "readable", "native"),
+              ("readable", "native", "current"), ("native", "readable", "current"),
+              ("readable", "current", "native"), ("current", "native", "readable"),
+              ("native", "current", "readable"), ("current", "readable", "native"),
+              ("readable", "native", "current"))
 ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
 ROUTE = {"only": ["meta"], "allow_fallbacks": False,
          "max_price": {"prompt": 0, "completion": 0, "request": 0}}
@@ -30,6 +37,11 @@ TASKS = json.loads(r'''[
 PROPOSAL_SHA256 = "7556890e4d8f05af5103adba746322e1eecab625eb8312630e40ade788cc6515"
 GRADING_RUBRIC_SHA256 = "6ff8b372581d9ecc5014d9c37828730be356ac47c8c6473b2d8adb049a65932b"
 INPUT_SET_SHA256 = 'cb06156ca71e78deef761775ed0216256cbd6ccd72ac325a0f9714318316e2e2'
+READABLE_MANIFEST_SHA256 = "8a2f58378f05b56a40943b4c2f4f841147674ecbc9234ef5ae560222db6971ed"
+RETAINED_RAW = {
+    "a14": ("6f46d6f6d84672c40dc763bc14efdcf3", "f5485d060c315a5ef01bc4799241908ab2ac78954e120ccdd9017ec17d5ed4b6"),
+    "holdout-5": ("d666a47048f5b324ab778f1ad56637d7", "c74855b887f419e84cf78109ad94bc96eb6e656008e9f07540adfd5efdb96275"),
+}
 
 def save(name, value):
     path = out / name
@@ -44,8 +56,8 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def ask(row, messages):
     global attempts, last
-    if attempts >= 32:
-        raise RuntimeError("32-request campaign limit reached")
+    if attempts >= MAX_CALLS:
+        raise RuntimeError(str(MAX_CALLS) + "-request campaign limit reached")
     payload = {"model": MODEL, "messages": messages, "provider": ROUTE}
     data = json.dumps(payload, ensure_ascii=False).encode()
     assert key.encode() not in data
@@ -142,7 +154,7 @@ def input_hashes():
 def collect():
     queue = deque(ledger)
     failure = None
-    while queue and attempts < 32:
+    while queue and attempts < MAX_CALLS:
         row = queue.popleft()
         try:
             row["status"] = "ACTIVE"
@@ -199,10 +211,10 @@ def group(rows):
             "originalContinuationCalls": sum(max(0, len(row["rounds"]) - 1) for row in rows),
             **usage(rows)}
 
-assert len(sys.argv) == 3, "Usage: structural-meta-state-counts.py prepared-dir new-out-dir"
-prepared, out = (Path(value).resolve() for value in sys.argv[1:])
+assert len(sys.argv) == 4, "Usage: structural-meta-state-counts.py prepared-dir readable-dir new-out-dir"
+prepared, readable, out = (Path(value).resolve() for value in sys.argv[1:])
 assert not out.exists()
-for protected in (prepared, prepared.parent / "pack"):
+for protected in (prepared, prepared.parent / "pack", readable):
     assert out != protected and protected not in out.parents
 source_hashes = input_hashes()
 assert len(source_hashes) == 28
@@ -237,30 +249,73 @@ for snapshot, record in prep["records"].items():
     assert native == recovered and digest(native) == record["nativeHash"] == record["recoveredHash"]
     assert compact == record["view"].encode() and digest(compact) == record["viewHash"]
     assert record["selectedTokens"] * 10 <= record["originalTokens"] * 3 and len(compact) < len(native)
-    cases[snapshot] = {"native": native.decode(), "compact": compact.decode(), "recovered": recovered.decode()}
+    cases[snapshot] = {"native": native.decode(), "current": compact.decode(), "recovered": recovered.decode()}
 assert sum(record["originalTokens"] for record in prep["records"].values()) == 8610
 assert sum(record["selectedTokens"] for record in prep["records"].values()) == 2263
+retained_raw_hashes = {}
+for snapshot, (raw_id, expected_hash) in RETAINED_RAW.items():
+    name = "research-display/stores/" + snapshot + "/raw/" + raw_id + ".json"
+    raw_bytes = (prepared.parent / name).read_bytes()
+    assert digest(raw_bytes) == expected_hash
+    raw = json.loads(raw_bytes)
+    assert raw["format"] == "hugr-lean/raw/2" and raw["id"] == raw_id and raw["text"] == cases[snapshot]["native"]
+    retained_raw_hashes[name] = expected_hash
 assert len(TASKS) == len({task["id"] for task in TASKS}) == 9
 assert {task["snapshot"] for task in TASKS} == set(cases) and len(cases) == 6
 assert [task["scope"] for task in TASKS].count("local") == 7 and [task["scope"] for task in TASKS].count("global") == 2
+readable_bytes = (readable / "views.json").read_bytes()
+assert isinstance(READABLE_MANIFEST_SHA256, str) and re.fullmatch("[a-f0-9]{64}", READABLE_MANIFEST_SHA256), "readable manifest is not frozen"
+assert digest(readable_bytes) == READABLE_MANIFEST_SHA256
+readable_prep = json.loads(readable_bytes)
+assert readable_prep["complete"] is True and set(readable_prep["records"]) == set(cases)
+for filename, field in (("structural-readable-display.mjs", "preparerSHA256"), ("structural-readable-read.mjs", "independentReaderSHA256")):
+    assert digest((Path(__file__).parent / filename).read_bytes()) == readable_prep[field]
+readable_hashes = {"views.json": digest(readable_bytes)}
+for snapshot, record in readable_prep["records"].items():
+    directory = readable / "cases" / snapshot
+    for name, expected in (("native.stdout", cases[snapshot]["native"]), ("recovered.stdout", cases[snapshot]["recovered"]), ("compact.stdout", record["view"])):
+        value = (directory / name).read_bytes()
+        assert value == expected.encode()
+        readable_hashes["cases/" + snapshot + "/" + name] = digest(value)
+    assert record["nativeHash"] == record["recoveredHash"] == prep["records"][snapshot]["nativeHash"]
+    assert record["viewHash"] == readable_hashes["cases/" + snapshot + "/compact.stdout"]
+    assert record["originalTokens"] == prep["records"][snapshot]["originalTokens"]
+    assert record["selectedTokens"] * 10 <= record["originalTokens"] * 3
+    assert len(record["view"].encode()) < len(cases[snapshot]["native"].encode())
+    assert record["candidate"]["independentReaderVerified"] is True and record["productAdmission"] is False
+    assert set(record["fieldAvailability"]) == {"NAMES", "IMAGE", "COMMAND", "CREATED", "STATUS_state", "STATUS_elapsed", "PORTS", "CONTAINER_ID"}
+    assert set(record["fieldAvailability"].values()) <= {"literal", "encoded", "missing"}
+    cases[snapshot]["readable"] = record["view"]
+changed_snapshots = sorted(snapshot for snapshot, views in cases.items() if views["readable"] != views["current"])
+changed_tasks = [task["id"] for task in TASKS if task["snapshot"] in changed_snapshots]
+unchanged_tasks = [task["id"] for task in TASKS if task["snapshot"] not in changed_snapshots]
+assert len(ARM_ORDERS) == len(TASKS) and all(set(order) == set(ARMS) for order in ARM_ORDERS)
+assert all(sum(order[position] == arm for order in ARM_ORDERS) == 3 for arm in ARMS for position in range(3))
 slots, messages = [], {}
 for number, task in enumerate(TASKS):
-    arms = ("native", "compact") if number % 2 == 0 else ("compact", "native")
-    for arm in arms:
+    for arm in ARM_ORDERS[number]:
         sid = task["id"] + "-" + arm
         message = [{"role": "user", "content": prompt(task["question"], cases[task["snapshot"]][arm])}]
         request = {"model": MODEL, "messages": message, "provider": ROUTE}
         slots.append({"id": sid, "task": task["id"], "snapshot": task["snapshot"], "scope": task["scope"], "arm": arm,
+                      "presentationChanged": task["snapshot"] in changed_snapshots,
                       "initialRequestSHA256": digest(json.dumps(request, ensure_ascii=False).encode())})
         messages[sid] = message
-plan = {"scope": "Nine operational tasks on retained qualified views; contemporaneous native/compact comparison with free final answers",
+plan = {"scope": "Nine operational tasks with fresh native/current/readable presentations and free final answers",
         "sourceProposalSHA256": PROPOSAL_SHA256, "gradingRubricSHA256": GRADING_RUBRIC_SHA256,
-        "tasks": TASKS, "slots": slots, "initialSlots": len(slots), "maxCalls": 32,
+        "tasks": TASKS, "slots": slots, "initialSlots": len(slots), "maxCalls": MAX_CALLS, "armOrders": ARM_ORDERS,
+        "comparisons": ["readable versus current presentation policy", "readable versus native total usage"],
+        "changedSnapshots": changed_snapshots, "changedTaskIds": changed_tasks, "unchangedTaskIds": unchanged_tasks,
         "scheduler": "round-robin; all initial slots precede continuations; each original request rejoins the queue",
         "perSlotLookupLimit": None, "originalRequest": {"read_original": True},
         "originalReplyPrefix": "Complete original snapshot:\n", "finalAnswerFormat": "free text; factual review is separate",
         "promptTemplate": prompt("{question}", "{view}"), "model": MODEL, "provider": ROUTE,
         "sourceInputSetSHA256": INPUT_SET_SHA256, "preparedManifestSHA256": digest(prep_bytes),
+        "readableManifestSHA256": READABLE_MANIFEST_SHA256, "readableInputSHA256": readable_hashes,
+        "retainedRawInputSHA256": retained_raw_hashes,
+        "readableFieldAvailability": {snapshot: record["fieldAvailability"] for snapshot, record in readable_prep["records"].items()},
+        "readablePolicy": readable_prep["policy"],
+        "presentationLimit": "A change in visible fields measures presentation and availability together, not legibility alone; no task is removed or reweighted",
         "selectionLimit": "Tasks selected from native outputs on a reused synthetic corpus; prior conversation knowledge prevents a blinding or unseen-validation claim"}
 plan_bytes = (json.dumps(plan, ensure_ascii=False, indent=2) + "\n").encode()
 execution = {"commit": os.environ.get("GITHUB_SHA"), "run": os.environ.get("GITHUB_RUN_ID"), "runAttempt": os.environ.get("GITHUB_RUN_ATTEMPT")}
@@ -269,12 +324,15 @@ source = {"inputSHA256": source_hashes, "inputSetSHA256": INPUT_SET_SHA256,
                               "zipSHA256": "7f2deb26325d00eb7064e7af0f2390b8cc7aee63b05efd23abeb7cb8e71d9aa0"},
           "qualifiedArtifact": 16550873829, "preparation": {k: v for k, v in prep.items() if k != "records"},
           "preparedManifestSHA256": digest(prep_bytes), "planSHA256": digest(plan_bytes), "execution": execution,
-          "observations": "Exact qualified prepared views and their native counterparts; no research display or renderer",
-          "recovery": "Same optional full-original resource for both arms, replaying retained byte-exact recovery evidence; no new CLI recovery execution",
+          "readableManifestSHA256": READABLE_MANIFEST_SHA256, "readableInputSHA256": readable_hashes,
+          "retainedRawInputSHA256": retained_raw_hashes,
+          "observations": "Exact native and current qualified views plus the frozen reviewed readable candidate; no historical model response is reused",
+          "recovery": "Same optional full-original resource for all three arms, replaying retained byte-exact recovery evidence; no new CLI recovery execution",
           "settings": "provider defaults; no retries; every attempted model call is retained"}
 out.mkdir(mode=0o700)
 (out / "plan.json").write_bytes(plan_bytes)
 (out / "prepared-views.json").write_bytes(prep_bytes)
+(out / "readable-views.json").write_bytes(readable_bytes)
 save("source.json", source)
 key = os.environ["LEAN_OPENROUTER_NATIVE_TEST_KEY"]
 assert digest(key.encode()) == "f210970228157b54b4c900a37eda4d305f1c9715e57ece9cbbe850d707171936"
@@ -291,17 +349,21 @@ all_calls = sorted([{"slot": row["id"], "task": row["task"], "arm": row["arm"], 
 result = {"model": MODEL, "planSHA256": digest(plan_bytes), "execution": execution,
           "protocolComplete": protocol_complete, "semanticEvaluation": "Not performed by this collector; independent free-answer factual rubric is frozen in the plan",
           "attempts": attempts, "recordedCalls": len(all_calls), "plannedInitialSlots": len(slots), "failure": failure,
-          "requestCapReached": attempts >= 32, "queuedSlots": queued,
+          "requestCapReached": attempts >= MAX_CALLS, "queuedSlots": queued,
           "unfinishedSlots": [row["id"] for row in ledger if row["status"] != "FINAL"],
           "notDispatchedSlots": [row["id"] for row in ledger if not row["rounds"]],
           "usageAccountingComplete": all_usage["tokenUsageCompleteForRecordedCalls"] and len(all_calls) == attempts,
-          "allUsage": all_usage, "byArm": {arm: group([row for row in ledger if row["arm"] == arm]) for arm in ("native", "compact")},
+          "allUsage": all_usage, "byArm": {arm: group([row for row in ledger if row["arm"] == arm]) for arm in ARMS},
           "byScope": {scope: {arm: group([row for row in ledger if row["scope"] == scope and row["arm"] == arm])
-                              for arm in ("native", "compact")} for scope in ("local", "global")},
+                              for arm in ARMS} for scope in ("local", "global")},
           "byTask": {task["id"]: {arm: group([row for row in ledger if row["task"] == task["id"] and row["arm"] == arm])
-                                  for arm in ("native", "compact")} for task in TASKS},
+                                  for arm in ARMS} for task in TASKS},
+          "byPresentationChange": {label: {arm: group([row for row in ledger if row["presentationChanged"] == changed and row["arm"] == arm])
+                                            for arm in ARMS} for label, changed in (("changed", True), ("unchanged", False))},
           "slots": ledger, "calls": all_calls, "sourceInputFilesUnchanged": input_hashes() == source_hashes,
-          "scope": "Neutral task/resource collection on frozen qualified outputs. Protocol completion is not factual acceptance or a product qualification."}
+          "readableInputFilesUnchanged": all(digest((readable / name).read_bytes()) == sha for name, sha in readable_hashes.items()),
+          "retainedRawInputFilesUnchanged": all(digest((prepared.parent / name).read_bytes()) == sha for name, sha in retained_raw_hashes.items()),
+          "scope": "Neutral task/resource collection on fixed native/current/readable presentations. Protocol completion is not factual acceptance or product qualification."}
 save("result.json", result)
 print(json.dumps({"protocolComplete": protocol_complete, "attempts": attempts, "byArm": result["byArm"], "failure": failure}), flush=True)
 raise SystemExit(0 if protocol_complete else 1)

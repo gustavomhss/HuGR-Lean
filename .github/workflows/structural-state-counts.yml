@@ -1,9 +1,11 @@
-name: Muse Ember — operational tasks with optional recovery
+name: Muse Ember — native, current and readable operational tasks
 on:
   push:
     branches: [research/structural-state-counts-20261211]
     paths:
       - scripts/structural-meta-state-counts.py
+      - scripts/structural-readable-display.mjs
+      - scripts/structural-readable-read.mjs
       - .github/workflows/structural-state-counts.yml
 permissions:
   contents: read
@@ -32,18 +34,22 @@ jobs:
           sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
           assert sha(root/"source.zip")=="7f2deb26325d00eb7064e7af0f2390b8cc7aee63b05efd23abeb7cb8e71d9aa0"
           kept=("frozen/pack","frozen/prepared-views")
+          retained_raw={"frozen/research-display/stores/a14/raw/6f46d6f6d84672c40dc763bc14efdcf3.json",
+                        "frozen/research-display/stores/holdout-5/raw/d666a47048f5b324ab778f1ad56637d7.json"}
           assert not (root/"frozen").exists()
-          copied={name:0 for name in kept}
+          copied={name:0 for name in kept};copied_raw=set()
           with zipfile.ZipFile(root/"source.zip") as z:
               assert len(z.namelist())==len(set(z.namelist()))
               for entry in z.infolist():
                   p=pathlib.PurePosixPath(entry.filename)
                   assert not p.is_absolute() and ".." not in p.parts and "\\" not in entry.filename and not stat.S_ISLNK(entry.external_attr>>16)
                   group="/".join(p.parts[:2])
-                  if entry.is_dir() or group not in kept:continue
+                  if entry.is_dir() or (group not in kept and entry.filename not in retained_raw):continue
                   dest=root/entry.filename;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(z.read(entry))
-                  copied[group]+=1
+                  if group in kept:copied[group]+=1
+                  else:copied_raw.add(entry.filename)
           assert copied=={"frozen/pack":3,"frozen/prepared-views":25}
+          assert copied_raw==retained_raw
           prep=json.loads((root/"frozen/prepared-views/views.json").read_bytes())
           assert pathlib.Path(prep["installedDist"])==root/"consumer/node_modules/hugr-lean/dist"
           assert sha(root/"frozen/pack/hugr-lean-0.8.0.tgz")==prep["reportedPackageSHA256"]=="4339ed7324e764c9711e638fe16d0de723cb38deb77187643faa6c400c5d1201"
@@ -51,16 +57,19 @@ jobs:
           PYCODE
           npm install --prefix "$RUNNER_TEMP/consumer" --offline --ignore-scripts --no-fund --no-audit --package-lock=false "$RUNNER_TEMP/frozen/pack/hugr-lean-0.8.0.tgz"
           python3 -m py_compile scripts/structural-meta-state-counts.py
-      - name: Compare operational tasks with optional original access
+      - name: Prepare reviewed readable presentations offline
+        run: node scripts/structural-readable-display.mjs "$RUNNER_TEMP/frozen/prepared-views" "$RUNNER_TEMP/consumer/node_modules/hugr-lean/dist" "$RUNNER_TEMP/readable-views"
+      - name: Compare three presentations with optional original access
         env:
           LEAN_OPENROUTER_NATIVE_TEST_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
-        run: python3 scripts/structural-meta-state-counts.py "$RUNNER_TEMP/frozen/prepared-views" "$RUNNER_TEMP/model-evidence"
+        run: python3 scripts/structural-meta-state-counts.py "$RUNNER_TEMP/frozen/prepared-views" "$RUNNER_TEMP/readable-views" "$RUNNER_TEMP/model-evidence"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: muse-operational-task-evidence
+          name: muse-readable-operational-evidence
           path: |
             ${{ runner.temp }}/frozen/
             ${{ runner.temp }}/model-evidence/
+            ${{ runner.temp }}/readable-views/
           if-no-files-found: warn
           retention-days: 90
