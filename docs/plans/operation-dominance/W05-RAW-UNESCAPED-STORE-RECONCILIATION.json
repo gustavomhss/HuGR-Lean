@@ -1,0 +1,697 @@
+{
+  "schema": "W05_RAW_UNESCAPED_STORE_INDEPENDENT_ARTIFACT_AUDIT_V1",
+  "auditor": "/root/locate_xamantra",
+  "result": "PASS_RECONCILIATION_EXPERIMENT_HOLD",
+  "scope": "Read-only source, archive, byte, receipt and arithmetic reconciliation. No loader/study/test execution, timing, native capture or model call.",
+  "source": "2a31ae0e833d7ae6621840a97ed53eb2eb33fc78",
+  "parent": "a9bde71c7e11b0b807e32d64cc2cd48c7f204a31",
+  "tree": "00633a700cc5957bea5850bb7e936c386532da56",
+  "runId": 48925378620,
+  "jobId": 150474493329,
+  "workflowId": 450666000,
+  "attempt": 1,
+  "artifactId": 16595096642,
+  "liveGithubRead": {
+    "event": "push",
+    "headSha": "2a31ae0e833d7ae6621840a97ed53eb2eb33fc78",
+    "runAttempt": 1,
+    "conclusion": "failure",
+    "artifactBytes": 13110014,
+    "artifactSha256": "32f7ca476f45df57c59c7aa64dafbda62d6daf67fd5a6318c399fc1d63a1998f",
+    "artifactExpired": false,
+    "stepConclusions": {
+      "sourceAdmission": "success",
+      "compileAndFocusedControls": "success",
+      "inputVerification": "success",
+      "fullListExperiment": "failure",
+      "artifactUpload": "success"
+    },
+    "classification": "Expected numerical-gate failure, not an infrastructure or correctness failure."
+  },
+  "errors": [],
+  "outerArchive": {
+    "sha256": "32f7ca476f45df57c59c7aa64dafbda62d6daf67fd5a6318c399fc1d63a1998f",
+    "bytes": 13110014,
+    "files": 93,
+    "expandedBytes": 24512864,
+    "allExtractedBytesExact": true
+  },
+  "sourceBindings": {
+    "reportSha256": "9404e9430421ed466e4d60d85d6fa45e1ea35a8f56da9e5524588da693d2f2bc",
+    "sources": {
+      ".github/workflows/dominance-w05-raw-unescaped-store-once.yml": {
+        "sha256": "80e93b7b57134b8098b9a01f175387d850bd5f3b7a673f6cfcb888053a9e905b",
+        "bytes": 12018
+      },
+      "docs/plans/operation-dominance/W05-RAW-UNESCAPED-RECONCILIATION.json": {
+        "sha256": "12d85da148315d8060bd5b1f4eea7c2dbbae021e3acde0d864fd18ec9403b7a2",
+        "bytes": 13868
+      },
+      "docs/plans/operation-dominance/W05-RAW-UNESCAPED-RESULT.md": {
+        "sha256": "13e4146104407c8f6a1424fb7e5444e78aac6966a9767c8afa6d66ee4446b057",
+        "bytes": 7050
+      },
+      "docs/plans/operation-dominance/W05-RAW-UNESCAPED-STORE.md": {
+        "sha256": "9569203db4baf2ae8bee1b1c7007f40b00d08a43cd7d22de87533a9daa847447",
+        "bytes": 9960
+      },
+      "scripts/dominance/w05-raw-unescaped-store-study.mjs": {
+        "sha256": "0c7b10181eafc505bd91a21b9acc6d85d6d1eb9c0266a8ac921c41842a9096a6",
+        "bytes": 25636
+      },
+      "scripts/dominance/w05-raw-unescaped-store.mjs": {
+        "sha256": "46225d352e9d566d5f5ff4eb0f205b9315e408bc63ae99d7bafdb1b9dea048c3",
+        "bytes": 5410
+      },
+      "tests/w05-raw-unescaped-store.test.mjs": {
+        "sha256": "0ac008865ed9aaddf3a4c5beb394da524165aff8874dd844810aefb6f19249a0",
+        "bytes": 18834
+      },
+      "src/raw/index.ts": {
+        "sha256": "fd91d1de941a69be23d563d4928a0a7b1e19c7375a3a6a87a1a2ee0573b8c7b4",
+        "bytes": 24632
+      },
+      "scripts/dominance/w05-raw-unescaped-codec.mjs": {
+        "sha256": "d081ac10472d900ea233a50f7b4200c46878841a2eca489d1f56a72e7de9c0c7",
+        "bytes": 5202
+      }
+    },
+    "onlySevenAdditions": true,
+    "productionAndFrozenCodecUnchanged": true,
+    "generatedModules": {
+      "baselineSha256": "dc9a7ee348ac96c7d7e8b748a5b622f5f507568840e55df082c5599659299b5b",
+      "baselineBytes": 26084,
+      "candidateSha256": "b724420a1fad2097edb8b2b9da5c9a5d1a42c5ee5e0173e6bc7f3b16279d2d5d",
+      "candidateBytes": 32523,
+      "embeddedCodecSha256": "d081ac10472d900ea233a50f7b4200c46878841a2eca489d1f56a72e7de9c0c7",
+      "exactFourSubstitutionReconstruction": true,
+      "exactReverseNormalization": true,
+      "executedByAuditor": false
+    }
+  },
+  "inputBindings": {
+    "cpuZipSha256": "dbf56787a2534f6ab06ea8ffb01dd94649b3a4c20a344003e5be25c6871214d2",
+    "cpuZipBytes": 11696507,
+    "cpuReportSha256": "b906548d04bde30a64ccd0c0fce1ee0fcd0a1a1b3b55d107262c666b535266ce",
+    "nestedSizedZipSha256": "560e5271a8761903f93773c394596107388c0267477a7d36d24160d354527e8b",
+    "nestedSizedZipBytes": 10227346,
+    "workerReportSha256": "607a312c409bf694de87ed2a32f8f393df032246198ddca49211393d6ac904e3",
+    "originalRecords": 176,
+    "raw3FramesIndependentlyDecoded": 176,
+    "retainedCliRecallsBound": 176,
+    "allCurrentInputWitnessesExact": true,
+    "consumedFiles": 531,
+    "initialExpiryAdmission": {
+      "checkedAt": 1797046203760,
+      "requiredMarginMs": 1800000,
+      "minimumRemainingMs": 581946046
+    },
+    "earlierNegativeRunConclusionRetained": "failure"
+  },
+  "filesystemAndReadbackReceipts": {
+    "observations": 30,
+    "rootSnapshots": 90,
+    "completeListingRows": 3696,
+    "fileSnapshotRows": 11088,
+    "preListPostListPostGetReceiptsIdentical": true,
+    "expectedFilesOnlyNoLockResidue": true,
+    "regularPrivateSingleLinkRecords": true,
+    "runnerUid": 1001,
+    "temporaryRemovalRecordedForAll30": true,
+    "actualGets": 72,
+    "getFormatCounts": {
+      "hugr-lean/raw/3": 21,
+      "hugr-lean/raw/2": 51
+    },
+    "getCountsByScenario": {
+      "empty": {
+        "baseline": 0,
+        "candidate": 0
+      },
+      "new88": {
+        "baseline": 9,
+        "candidate": 9
+      },
+      "new176": {
+        "baseline": 9,
+        "candidate": 9
+      },
+      "mixed176": {
+        "baseline": 9,
+        "candidate": 9
+      },
+      "legacy176": {
+        "baseline": 9,
+        "candidate": 9
+      }
+    },
+    "allSavedGetBytesExact": true,
+    "savedGetBytesTotal": 2604780,
+    "orderedGetBindingsSha256": "6ae20a5a3a73c74f38edc7e91468f046a1042a38d750bd02c512f9bd476ceb62",
+    "limitation": "Temporary directories were intentionally removed; filesystem facts are reconciled from source-bound before/after receipts, immutable input bytes and saved actual get outputs, not a new filesystem replay."
+  },
+  "timingRecalculation": {
+    "observations": [
+      {
+        "repeat": 0,
+        "scenario": "empty",
+        "lane": "baseline",
+        "firstArm": "baseline",
+        "elapsedMs": 4.987188000000003,
+        "records": 0,
+        "physicalBytes": 0,
+        "gets": 0
+      },
+      {
+        "repeat": 0,
+        "scenario": "empty",
+        "lane": "candidate",
+        "firstArm": "baseline",
+        "elapsedMs": 2.0881339999999966,
+        "records": 0,
+        "physicalBytes": 0,
+        "gets": 0
+      },
+      {
+        "repeat": 0,
+        "scenario": "new88",
+        "lane": "candidate",
+        "firstArm": "candidate",
+        "elapsedMs": 8.437621999999976,
+        "records": 88,
+        "physicalBytes": 4094236,
+        "gets": 3
+      },
+      {
+        "repeat": 0,
+        "scenario": "new88",
+        "lane": "baseline",
+        "firstArm": "candidate",
+        "elapsedMs": 16.530565999999965,
+        "records": 88,
+        "physicalBytes": 4537420,
+        "gets": 3
+      },
+      {
+        "repeat": 0,
+        "scenario": "new176",
+        "lane": "baseline",
+        "firstArm": "baseline",
+        "elapsedMs": 24.071807999999976,
+        "records": 176,
+        "physicalBytes": 9074840,
+        "gets": 3
+      },
+      {
+        "repeat": 0,
+        "scenario": "new176",
+        "lane": "candidate",
+        "firstArm": "baseline",
+        "elapsedMs": 12.767955000000029,
+        "records": 176,
+        "physicalBytes": 8188472,
+        "gets": 3
+      },
+      {
+        "repeat": 0,
+        "scenario": "mixed176",
+        "lane": "candidate",
+        "firstArm": "candidate",
+        "elapsedMs": 20.20984599999997,
+        "records": 176,
+        "physicalBytes": 8616020,
+        "gets": 3
+      },
+      {
+        "repeat": 0,
+        "scenario": "mixed176",
+        "lane": "baseline",
+        "firstArm": "candidate",
+        "elapsedMs": 25.13765199999989,
+        "records": 176,
+        "physicalBytes": 9074840,
+        "gets": 3
+      },
+      {
+        "repeat": 0,
+        "scenario": "legacy176",
+        "lane": "baseline",
+        "firstArm": "baseline",
+        "elapsedMs": 24.48834799999986,
+        "records": 176,
+        "physicalBytes": 9074840,
+        "gets": 3
+      },
+      {
+        "repeat": 0,
+        "scenario": "legacy176",
+        "lane": "candidate",
+        "firstArm": "baseline",
+        "elapsedMs": 23.868922999999995,
+        "records": 176,
+        "physicalBytes": 9074840,
+        "gets": 3
+      },
+      {
+        "repeat": 1,
+        "scenario": "empty",
+        "lane": "candidate",
+        "firstArm": "candidate",
+        "elapsedMs": 1.8071469999999863,
+        "records": 0,
+        "physicalBytes": 0,
+        "gets": 0
+      },
+      {
+        "repeat": 1,
+        "scenario": "empty",
+        "lane": "baseline",
+        "firstArm": "candidate",
+        "elapsedMs": 1.509764000000132,
+        "records": 0,
+        "physicalBytes": 0,
+        "gets": 0
+      },
+      {
+        "repeat": 1,
+        "scenario": "new88",
+        "lane": "baseline",
+        "firstArm": "baseline",
+        "elapsedMs": 13.798585999999887,
+        "records": 88,
+        "physicalBytes": 4537420,
+        "gets": 3
+      },
+      {
+        "repeat": 1,
+        "scenario": "new88",
+        "lane": "candidate",
+        "firstArm": "baseline",
+        "elapsedMs": 6.06761100000017,
+        "records": 88,
+        "physicalBytes": 4094236,
+        "gets": 3
+      },
+      {
+        "repeat": 1,
+        "scenario": "new176",
+        "lane": "candidate",
+        "firstArm": "candidate",
+        "elapsedMs": 10.964534999999842,
+        "records": 176,
+        "physicalBytes": 8188472,
+        "gets": 3
+      },
+      {
+        "repeat": 1,
+        "scenario": "new176",
+        "lane": "baseline",
+        "firstArm": "candidate",
+        "elapsedMs": 24.656703000000107,
+        "records": 176,
+        "physicalBytes": 9074840,
+        "gets": 3
+      },
+      {
+        "repeat": 1,
+        "scenario": "mixed176",
+        "lane": "baseline",
+        "firstArm": "baseline",
+        "elapsedMs": 24.354299999999967,
+        "records": 176,
+        "physicalBytes": 9074840,
+        "gets": 3
+      },
+      {
+        "repeat": 1,
+        "scenario": "mixed176",
+        "lane": "candidate",
+        "firstArm": "baseline",
+        "elapsedMs": 20.180382999999892,
+        "records": 176,
+        "physicalBytes": 8616020,
+        "gets": 3
+      },
+      {
+        "repeat": 1,
+        "scenario": "legacy176",
+        "lane": "candidate",
+        "firstArm": "candidate",
+        "elapsedMs": 24.51696899999979,
+        "records": 176,
+        "physicalBytes": 9074840,
+        "gets": 3
+      },
+      {
+        "repeat": 1,
+        "scenario": "legacy176",
+        "lane": "baseline",
+        "firstArm": "candidate",
+        "elapsedMs": 24.043854999999894,
+        "records": 176,
+        "physicalBytes": 9074840,
+        "gets": 3
+      },
+      {
+        "repeat": 2,
+        "scenario": "empty",
+        "lane": "baseline",
+        "firstArm": "baseline",
+        "elapsedMs": 1.5926110000000335,
+        "records": 0,
+        "physicalBytes": 0,
+        "gets": 0
+      },
+      {
+        "repeat": 2,
+        "scenario": "empty",
+        "lane": "candidate",
+        "firstArm": "baseline",
+        "elapsedMs": 1.529751000000033,
+        "records": 0,
+        "physicalBytes": 0,
+        "gets": 0
+      },
+      {
+        "repeat": 2,
+        "scenario": "new88",
+        "lane": "candidate",
+        "firstArm": "candidate",
+        "elapsedMs": 6.729976000000079,
+        "records": 88,
+        "physicalBytes": 4094236,
+        "gets": 3
+      },
+      {
+        "repeat": 2,
+        "scenario": "new88",
+        "lane": "baseline",
+        "firstArm": "candidate",
+        "elapsedMs": 13.416073000000324,
+        "records": 88,
+        "physicalBytes": 4537420,
+        "gets": 3
+      },
+      {
+        "repeat": 2,
+        "scenario": "new176",
+        "lane": "baseline",
+        "firstArm": "baseline",
+        "elapsedMs": 25.744448999999804,
+        "records": 176,
+        "physicalBytes": 9074840,
+        "gets": 3
+      },
+      {
+        "repeat": 2,
+        "scenario": "new176",
+        "lane": "candidate",
+        "firstArm": "baseline",
+        "elapsedMs": 16.642487000000074,
+        "records": 176,
+        "physicalBytes": 8188472,
+        "gets": 3
+      },
+      {
+        "repeat": 2,
+        "scenario": "mixed176",
+        "lane": "candidate",
+        "firstArm": "candidate",
+        "elapsedMs": 17.297215999999935,
+        "records": 176,
+        "physicalBytes": 8616020,
+        "gets": 3
+      },
+      {
+        "repeat": 2,
+        "scenario": "mixed176",
+        "lane": "baseline",
+        "firstArm": "candidate",
+        "elapsedMs": 34.82013400000051,
+        "records": 176,
+        "physicalBytes": 9074840,
+        "gets": 3
+      },
+      {
+        "repeat": 2,
+        "scenario": "legacy176",
+        "lane": "baseline",
+        "firstArm": "baseline",
+        "elapsedMs": 32.92119900000034,
+        "records": 176,
+        "physicalBytes": 9074840,
+        "gets": 3
+      },
+      {
+        "repeat": 2,
+        "scenario": "legacy176",
+        "lane": "candidate",
+        "firstArm": "baseline",
+        "elapsedMs": 32.42007900000044,
+        "records": 176,
+        "physicalBytes": 9074840,
+        "gets": 3
+      }
+    ],
+    "cohorts": {
+      "empty": {
+        "pairs": [
+          {
+            "repeat": 0,
+            "baselineMs": 4.987188000000003,
+            "candidateMs": 2.0881339999999966,
+            "differenceMs": -2.8990540000000067,
+            "ratio": 0.4186996760499093,
+            "candidateFaster": true
+          },
+          {
+            "repeat": 1,
+            "baselineMs": 1.509764000000132,
+            "candidateMs": 1.8071469999999863,
+            "differenceMs": 0.2973829999998543,
+            "ratio": 1.1969731693164152,
+            "candidateFaster": false
+          },
+          {
+            "repeat": 2,
+            "baselineMs": 1.5926110000000335,
+            "candidateMs": 1.529751000000033,
+            "differenceMs": -0.06286000000000058,
+            "ratio": 0.9605302236390435,
+            "candidateFaster": true
+          }
+        ],
+        "baselineMedianMs": 1.5926110000000335,
+        "candidateMedianMs": 1.8071469999999863,
+        "ratioOfMedians": 1.134707094199367,
+        "wins": 2,
+        "candidateAllBelow10Ms": true,
+        "medianReductionFraction": -0.1347070941993671
+      },
+      "new88": {
+        "pairs": [
+          {
+            "repeat": 0,
+            "baselineMs": 16.530565999999965,
+            "candidateMs": 8.437621999999976,
+            "differenceMs": -8.092943999999989,
+            "ratio": 0.5104254748445997,
+            "candidateFaster": true
+          },
+          {
+            "repeat": 1,
+            "baselineMs": 13.798585999999887,
+            "candidateMs": 6.06761100000017,
+            "differenceMs": -7.730974999999717,
+            "ratio": 0.4397270126084093,
+            "candidateFaster": true
+          },
+          {
+            "repeat": 2,
+            "baselineMs": 13.416073000000324,
+            "candidateMs": 6.729976000000079,
+            "differenceMs": -6.686097000000245,
+            "ratio": 0.5016353145961502,
+            "candidateFaster": true
+          }
+        ],
+        "baselineMedianMs": 13.798585999999887,
+        "candidateMedianMs": 6.729976000000079,
+        "ratioOfMedians": 0.48772939488148526,
+        "wins": 3,
+        "candidateAllBelow10Ms": true,
+        "medianReductionFraction": 0.5122706051185147
+      },
+      "new176": {
+        "pairs": [
+          {
+            "repeat": 0,
+            "baselineMs": 24.071807999999976,
+            "candidateMs": 12.767955000000029,
+            "differenceMs": -11.303852999999947,
+            "ratio": 0.5304111348844275,
+            "candidateFaster": true
+          },
+          {
+            "repeat": 1,
+            "baselineMs": 24.656703000000107,
+            "candidateMs": 10.964534999999842,
+            "differenceMs": -13.692168000000265,
+            "ratio": 0.4446877995001925,
+            "candidateFaster": true
+          },
+          {
+            "repeat": 2,
+            "baselineMs": 25.744448999999804,
+            "candidateMs": 16.642487000000074,
+            "differenceMs": -9.10196199999973,
+            "ratio": 0.6464495317029392,
+            "candidateFaster": true
+          }
+        ],
+        "baselineMedianMs": 24.656703000000107,
+        "candidateMedianMs": 12.767955000000029,
+        "ratioOfMedians": 0.5178289652107978,
+        "wins": 3,
+        "candidateAllBelow10Ms": false,
+        "medianReductionFraction": 0.4821710347892022
+      },
+      "mixed176": {
+        "pairs": [
+          {
+            "repeat": 0,
+            "baselineMs": 25.13765199999989,
+            "candidateMs": 20.20984599999997,
+            "differenceMs": -4.927805999999919,
+            "ratio": 0.8039671326502594,
+            "candidateFaster": true
+          },
+          {
+            "repeat": 1,
+            "baselineMs": 24.354299999999967,
+            "candidateMs": 20.180382999999892,
+            "differenceMs": -4.173917000000074,
+            "ratio": 0.8286168356306657,
+            "candidateFaster": true
+          },
+          {
+            "repeat": 2,
+            "baselineMs": 34.82013400000051,
+            "candidateMs": 17.297215999999935,
+            "differenceMs": -17.522918000000573,
+            "ratio": 0.49675903027827756,
+            "candidateFaster": true
+          }
+        ],
+        "baselineMedianMs": 25.13765199999989,
+        "candidateMedianMs": 20.180382999999892,
+        "ratioOfMedians": 0.802795066142215,
+        "wins": 3,
+        "candidateAllBelow10Ms": false,
+        "medianReductionFraction": 0.19720493385778504
+      },
+      "legacy176": {
+        "pairs": [
+          {
+            "repeat": 0,
+            "baselineMs": 24.48834799999986,
+            "candidateMs": 23.868922999999995,
+            "differenceMs": -0.6194249999998647,
+            "ratio": 0.9747053169940305,
+            "candidateFaster": true
+          },
+          {
+            "repeat": 1,
+            "baselineMs": 24.043854999999894,
+            "candidateMs": 24.51696899999979,
+            "differenceMs": 0.4731139999998959,
+            "ratio": 1.019677127482257,
+            "candidateFaster": false
+          },
+          {
+            "repeat": 2,
+            "baselineMs": 32.92119900000034,
+            "candidateMs": 32.42007900000044,
+            "differenceMs": -0.5011199999999008,
+            "ratio": 0.9847781971731985,
+            "candidateFaster": true
+          }
+        ],
+        "baselineMedianMs": 24.48834799999986,
+        "candidateMedianMs": 24.51696899999979,
+        "ratioOfMedians": 1.0011687599343138,
+        "wins": 2,
+        "candidateAllBelow10Ms": false,
+        "medianReductionFraction": -0.0011687599343137567
+      }
+    },
+    "gates": {
+      "new176EveryObservationBelow10Ms": false,
+      "new176AllPairedWins": true,
+      "mixedMedianNoHigher": true,
+      "legacyMedianWithin15Percent": true
+    },
+    "pairs": 15,
+    "pairedWins": 13,
+    "firstArmPairs": {
+      "baseline": 8,
+      "candidate": 7
+    },
+    "all30ObservationsRetained": true,
+    "continueToInstalledFeasibility": false,
+    "experimentDisposition": "HOLD_FULL_LIST_FEASIBILITY",
+    "failureReason": "Every new176 candidate observation exceeds10ms despite winning its own pair.",
+    "emptyAnd88DescriptiveOnly": true,
+    "notP95": true
+  },
+  "correctnessEvidence": {
+    "storeTapSha256": "1d5822b7a418ce742426105e92700efcea364edf2b0a514994595e6fb74236a9",
+    "storeTapCounts": {
+      "tests": 20,
+      "pass": 20,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "testSourceSha256": "0ac008865ed9aaddf3a4c5beb394da524165aff8874dd844810aefb6f19249a0",
+    "testNames": [
+      "loader preserves exact compiled baseline and reversibly limits the candidate changes",
+      "both original constructors and invalid calls perform no storage I/O",
+      "mixed raw/2, raw/3, BOM, NUL, Unicode and lone surrogates recover exactly through fresh stores",
+      "each fresh instance actually reads every stored file again",
+      "full scan rejects late payload corruption before expiry cleanup, purge or eviction",
+      "verified mismatch preserves old eviction victim: \"original 🔥\"",
+      "verified mismatch preserves old eviction victim: \"original\\\\ud800\"",
+      "successful verified replacement reads the new file before deleting the old record",
+      "get preserves original read/close error identities and every file",
+      "list preserves original read/close error identities and every file",
+      "putVerified preserves original read/close error identities and every file",
+      "codec failure and close failure both survive the real metadata-only scan",
+      "mixed record expiry honors writer deadlines and a shorter reader TTL",
+      "quota counts physical raw/2 and framed bytes, including all envelope overhead",
+      "legacy acceptance and rejection messages match the original class on actual files",
+      "metadata-only reads retain descriptor stat.size when an injected read returns other complete bytes",
+      "unsafe framed-file permissions reject before any payload read",
+      "unknown names still count toward capacity and remain untouched",
+      "ambiguous lock owner is preserved by both classes",
+      "all storage controls leave source and compiled production bytes unchanged"
+    ],
+    "sameSingleTapCopiedIntoStudy": true,
+    "architectureDocumentationTests": 14,
+    "studyErrors": [],
+    "localCorrectnessNotIncludedInMeasuredResults": true,
+    "testExecutionByAuditor": false
+  },
+  "experimentDisposition": "HOLD_FULL_LIST_FEASIBILITY",
+  "limitations": [
+    "Three observations per arm/scenario, one fixed Linux CI runner; these are not p95 estimates.",
+    "Stores and filesystem caches were warmed by construction and complete prechecks; no cold-cache or fresh-process claim.",
+    "Only awaited list work is timed. Encoding/writer, publication/readback, imports, snapshots and actual gets are excluded.",
+    "Temporary-store filesystem properties are archived receipts, not independently rerun checks. All72 saved get byte streams were independently compared with immutable sources.",
+    "No promotion or installed/native timing qualification follows; failed new176 absolute threshold remains decisive.",
+    "The empty median regression13.470709% and legacy median regression0.116876% are retained; descriptive new88 is not a substituted primary denominator.",
+    "Earlier CPU pass and historical negative experiments keep their original identities; none is reused as this run's control."
+  ],
+  "assertions": 96532
+}
