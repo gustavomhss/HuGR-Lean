@@ -1,6 +1,7 @@
 // Independent reader for the frozen candidate grammar. Never imports
 // its encoder or any research pilot. Verify complete syntax and bounds.
 import { byteSize, MAX_BYTES, requireShape as check } from "./work.js";
+import { takeDockerCountHeader, takeDockerStateSummary, verifyDockerCountHeader, verifyDockerStateSummary } from "./docker-state-summary-read.js";
 
 type Result = { raw: string; tsv: string };
 const HEAD=["CONTAINER ID","IMAGE","COMMAND","CREATED","STATUS","PORTS","NAMES"];
@@ -193,15 +194,20 @@ function scoped(lines:string[],eol:string):Result{
 export function decodeBoundDocker(view:string):Result|undefined{
   try{
     check(typeof view==="string"&&view.endsWith("\n")&&byteSize(view)<=MAX_BYTES&&!view.includes("\r"));
-    const lines=view.slice(0,-1).split("\n");check(pop(lines)===RECOVER);
+    const lines=view.slice(0,-1).split("\n"),summary=takeDockerStateSummary(lines),countHeader=takeDockerCountHeader(lines);
+    check(summary===undefined||countHeader===undefined);check(pop(lines)===RECOVER);
     let eol="\n";check(lines.length>0);
     if(lines[0]!.startsWith("CRLF ")){eol="\r\n";lines[0]=lines[0]!.slice(5);}
+    let result:Result;
     if(lines[0]!.startsWith("Docker9G ")||lines[0]!.startsWith("Docker9R ")){
       const kind=lines[0]!.slice(0,8);lines[0]=lines[0]!.slice(9);
       if(lines[0]!.startsWith("CRLF ")){eol="\r\n";lines[0]=lines[0]!.slice(5);}
-      return kind==="Docker9G"?grouped(lines,eol):ordered(lines,eol);
+      result=kind==="Docker9G"?grouped(lines,eol):ordered(lines,eol);
+    }else result=lines[0]==="Docker scoped (ID order)"?scoped(lines,eol):running(lines,eol);
+    if(summary!==undefined||countHeader!==undefined){
+      const statuses=result.tsv.slice(0,-eol.length).split(eol).slice(1).map(row=>row.split("\t")[4]!);
+      verifyDockerStateSummary(summary,statuses);verifyDockerCountHeader(countHeader,statuses);
     }
-    if(lines[0]==="Docker scoped (ID order)")return scoped(lines,eol);
-    return running(lines,eol);
+    return result;
   }catch{return undefined;}
 }

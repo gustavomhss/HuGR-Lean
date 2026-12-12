@@ -52,17 +52,47 @@ export async function prepareHybridDocker(o:Observation,count:(s:string)=>number
     const stored=await (persistence?persistence.raw():persistRawDocker(raw));
     if(stored.status!=="stored")return native(stored.status==="readback"?"raw-readback":"raw-storage");
     const id=stored.id;
-    // Prefer the richer tier; within a tier choose the least expensive
-    // verified complete view using the same already-persisted locator.
+    // Preserve information-tier preference. Within a tier, prefer counted
+    // headers or literal state blocks when the actual complete view qualifies.
     for(const tier of ["operations","roster"] as const){
-      let best:{view:string;tokens:number}|undefined;
+      let best:{view:string;tokens:number;summary?:string}|undefined;
+      let readable:{view:string;tokens:number}|undefined;
       for(const b of potential.filter(b=>b.tier===tier)){
         const view=attachDockerRecall(b.body,id);
         if(!verifyDockerOperationalView(view,o,id))return native("visible-field-verification");
         const n=measured(view);
-        if(eligible(n)&&(!best||n<best.tokens||(n===best.tokens&&byteSize(view)<byteSize(best.view))))best={view,tokens:n};
+        if(eligible(n)){
+          if(b.readable){
+            if(!readable||n<readable.tokens||(n===readable.tokens&&byteSize(view)<byteSize(readable.view)))
+              readable={view,tokens:n};
+          }else if(!best||n<best.tokens||(n===best.tokens&&byteSize(view)<byteSize(best.view)))
+            best={view,tokens:n,...(b.summary===undefined?{}:{summary:b.summary})};
+        }
+        if(b.counted!==undefined){
+          const counted=attachDockerRecall(b.counted,id);
+          if(byteSize(counted)<byteSize(raw)&&byteSize(counted)<=MAX_BYTES){
+            check(verifyDockerOperationalView(counted,o,id),"state header verification");
+            const tokens=measured(counted);
+            if(eligible(tokens)&&(!readable||tokens<readable.tokens||
+              (tokens===readable.tokens&&byteSize(counted)<byteSize(readable.view))))
+              readable={view:counted,tokens};
+          }
+        }
       }
-      if(best)return {admitted:true,kind:tier,selected:best.view,reason:"qualified-hybrid-candidate",originalTokens,selectedTokens:best.tokens};
+      if(readable)return {admitted:true,kind:tier,selected:readable.view,reason:"qualified-hybrid-candidate",
+        originalTokens,selectedTokens:readable.tokens};
+      if(best){
+        let selected=best.view,selectedTokens=best.tokens;
+        if(best.summary!==undefined){
+          const augmented=best.summary+selected;
+          if(byteSize(augmented)<byteSize(raw)&&byteSize(augmented)<=MAX_BYTES){
+            check(verifyDockerOperationalView(augmented,o,id),"state summary verification");
+            const n=measured(augmented);
+            if(eligible(n)){selected=augmented;selectedTokens=n;}
+          }
+        }
+        return {admitted:true,kind:tier,selected,reason:"qualified-hybrid-candidate",originalTokens,selectedTokens};
+      }
     }
     // Do not retry publication with a different locator to pass the floor.
     // An unreferenced record, if created, expires through existing TTL.

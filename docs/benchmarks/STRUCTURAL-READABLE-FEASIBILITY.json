@@ -1,0 +1,397 @@
+{
+  "scope": "Offline readability feasibility only, before any provider inference. Research grammar has an independent verifier but is not admitted by installed product readers. Every final candidate and each earlier rejected draft remains recorded.",
+  "finalPolicy": "For every snapshot, group each of State(no elapsed), Image, Command, Created and Ports by exact literal value and list names directly. Factor only a shared name prefix and contiguous inclusive numeric suffix ranges. Select the candidate only if independently verified, smaller in bytes and at least70percent smaller in full-view tokens; otherwise retain the qualified current view.",
+  "manifestSHA256": "8a2f58378f05b56a40943b4c2f4f841147674ecbc9234ef5ae560222db6971ed",
+  "preparerSHA256": "06ca8d59ea8df0073d688cbb4ac58bb492c8f90ee36f59938e86648e17b074ef",
+  "independentReaderSHA256": "72efb3c6e713259626d556a352341cb6d144093c31bf253b887fcf27e879864e",
+  "determinism": {
+    "completeRuns": 2,
+    "identicalGeneratedFiles": 25,
+    "outDirExcludedFromManifest": true,
+    "localInstalledPathExcludedFromManifest": true
+  },
+  "inputs": {
+    "preparedManifestSHA256": "b146874edaf786ea3c6916efaf694e0b31eb4d2f45ca9aa28fe70d6e1a260481",
+    "inputFiles": 28,
+    "inputFilesUnchanged": true,
+    "historicalAdditionalRawFiles": 2,
+    "historicalStrictRawRecords": {
+      "a14": {
+        "id": "6f46d6f6d84672c40dc763bc14efdcf3",
+        "sha256": "f5485d060c315a5ef01bc4799241908ab2ac78954e120ccdd9017ec17d5ed4b6"
+      },
+      "holdout-5": {
+        "id": "d666a47048f5b324ab778f1ad56637d7",
+        "sha256": "c74855b887f419e84cf78109ad94bc96eb6e656008e9f07540adfd5efdb96275"
+      }
+    }
+  },
+  "currentVersusSelected": {
+    "nativeTokens": 8610,
+    "currentTokens": 2263,
+    "selectedTokens": 2217,
+    "selectedReductionPercent": 74.25087108013938,
+    "changedSnapshots": [
+      "a14",
+      "holdout-5"
+    ],
+    "fallbackSnapshots": [
+      "new-2",
+      "holdout-2",
+      "holdout-3",
+      "holdout-4"
+    ],
+    "policyUsedTaskQuestions": false,
+    "nativeRowsSelectedByQuestion": false
+  },
+  "prototypes": [
+    {
+      "id": "full-tuple-groups",
+      "disposition": "rejected: every complete view exceeds the integer70percent floor",
+      "description": "One group per exact State/Image/Command/Created/Ports tuple. Shared global fields extracted; long shared name prefix factored. Per-view whole-string costs include retained historical raw IDs. No independent grammar acceptance claimed for this discarded draft."
+    },
+    {
+      "id": "field-groups-verbose-draft",
+      "disposition": "revised globally before inference",
+      "description": "Independent literal-value groups per field, direct names or suffixes and contiguous ranges. More verbose header/prefix text, State label did not yet explicitly say no elapsed. Same field policy applied to all six snapshots."
+    },
+    {
+      "id": "literal-field-groups-v1",
+      "disposition": "final prospective candidate policy",
+      "description": "Concise partial-fields header, explicit State(no elapsed), named prefix/suffix relationship, complete groups for all five retained fields. Six independent verifications pass; admit only two by output floor, retain current views for four."
+    }
+  ],
+  "cases": [
+    {
+      "key": "a14",
+      "nativeTokens": 904,
+      "currentTokens": 271,
+      "ceiling": 271,
+      "fullTupleConfirmed": {
+        "tokens": 310,
+        "viewSHA256": "e2374fc71bd24f4acff97f9340926f9ca6087e9f06e691f698132df18a8431e7"
+      },
+      "verboseFieldConfirmed": {
+        "tokens": 273,
+        "viewSHA256": "8efcbe0bb6c2002a7a539ea9c4549eee85dbd335382ef935aff5a0bee6effb8e"
+      },
+      "finalCandidate": {
+        "viewHash": "8789d2acbf3a09839b6a78ea603d6ee60da258ac6346a8ce2ff0541ed5dc8cf4",
+        "tokens": 267,
+        "bytes": 569,
+        "floorPass": true,
+        "smallerBytes": true,
+        "selected": true,
+        "independentReaderVerified": true,
+        "installedReaderAccepted": false
+      },
+      "selectedTokens": 267,
+      "selection": "literal-field-groups",
+      "selectedViewSHA256": "8789d2acbf3a09839b6a78ea603d6ee60da258ac6346a8ce2ff0541ed5dc8cf4",
+      "fieldAvailability": {
+        "NAMES": "encoded",
+        "IMAGE": "literal",
+        "COMMAND": "literal",
+        "CREATED": "literal",
+        "STATUS_state": "literal",
+        "STATUS_elapsed": "missing",
+        "PORTS": "literal",
+        "CONTAINER_ID": "missing"
+      },
+      "visibleFields": [
+        "Names",
+        "State(no elapsed)",
+        "Image",
+        "Command",
+        "Created",
+        "Ports"
+      ],
+      "omittedFields": [
+        "CONTAINER ID",
+        "STATUS elapsed"
+      ],
+      "sourceRawSHA256": "f5485d060c315a5ef01bc4799241908ab2ac78954e120ccdd9017ec17d5ed4b6"
+    },
+    {
+      "key": "new-2",
+      "nativeTokens": 303,
+      "currentTokens": 85,
+      "ceiling": 90,
+      "fullTupleConfirmed": {
+        "tokens": 232,
+        "viewSHA256": "8b220c937d248cb6009a5d731edb3456ea1557ba8eee8a3ee2fcc29b8cef2c09"
+      },
+      "verboseFieldConfirmed": {
+        "tokens": 207,
+        "viewSHA256": "4a0d3aafaa05bd7b89cbad38ab9d8805d612af5d012d019d6aa290715b45eb7c"
+      },
+      "finalCandidate": {
+        "viewHash": "30405cdc50e092fd6711fee0336ecfa26497a4cec183deedf893efa82e31d264",
+        "tokens": 204,
+        "bytes": 527,
+        "floorPass": false,
+        "smallerBytes": true,
+        "selected": false,
+        "independentReaderVerified": true,
+        "installedReaderAccepted": false
+      },
+      "selectedTokens": 85,
+      "selection": "unchanged-qualified-current",
+      "selectedViewSHA256": "801ef9541650d61b8c738fde26505086e3df46a746d108ce0004df0865c3437c",
+      "fieldAvailability": {
+        "NAMES": "literal",
+        "IMAGE": "missing",
+        "COMMAND": "missing",
+        "CREATED": "missing",
+        "STATUS_state": "literal",
+        "STATUS_elapsed": "missing",
+        "PORTS": "missing",
+        "CONTAINER_ID": "missing"
+      },
+      "visibleFields": [
+        "Names",
+        "State(no times)"
+      ],
+      "omittedFields": [
+        "CONTAINER ID",
+        "IMAGE",
+        "COMMAND",
+        "CREATED",
+        "PORTS",
+        "STATUS elapsed"
+      ],
+      "sourceRawSHA256": "56120aa4e0581dfb1dc15489d60282ec9e955e34cbb500fa93c53481a61511d3"
+    },
+    {
+      "key": "holdout-2",
+      "nativeTokens": 442,
+      "currentTokens": 87,
+      "ceiling": 132,
+      "fullTupleConfirmed": {
+        "tokens": 338,
+        "viewSHA256": "5eeaaf08ff2a83dbd513e83cda146938f38cf7e44e83a4549ff17a5ab2d52665"
+      },
+      "verboseFieldConfirmed": {
+        "tokens": 282,
+        "viewSHA256": "fa49a847868d199a6ff8c4daa8da3c50161278c72001bf8438efc8d4ac443433"
+      },
+      "finalCandidate": {
+        "viewHash": "b40b6734bdc16fc7cf92a50f7b67ae42cbf3f94f37a7500897f145ab702d8718",
+        "tokens": 279,
+        "bytes": 762,
+        "floorPass": false,
+        "smallerBytes": true,
+        "selected": false,
+        "independentReaderVerified": true,
+        "installedReaderAccepted": false
+      },
+      "selectedTokens": 87,
+      "selection": "unchanged-qualified-current",
+      "selectedViewSHA256": "41cf15af0696bc7a85f050a27e8580be0a64e020b79a50740f15874c5c08cc06",
+      "fieldAvailability": {
+        "NAMES": "literal",
+        "IMAGE": "missing",
+        "COMMAND": "missing",
+        "CREATED": "missing",
+        "STATUS_state": "literal",
+        "STATUS_elapsed": "missing",
+        "PORTS": "missing",
+        "CONTAINER_ID": "missing"
+      },
+      "visibleFields": [
+        "Names",
+        "State(no times)"
+      ],
+      "omittedFields": [
+        "CONTAINER ID",
+        "IMAGE",
+        "COMMAND",
+        "CREATED",
+        "PORTS",
+        "STATUS elapsed"
+      ],
+      "sourceRawSHA256": "af113a4457a6df483e4eb382e0b0992bbf18b7527cda80c7142afa6cbc5bd740"
+    },
+    {
+      "key": "holdout-3",
+      "nativeTokens": 993,
+      "currentTokens": 200,
+      "ceiling": 297,
+      "fullTupleConfirmed": {
+        "tokens": 524,
+        "viewSHA256": "d44cc5a451376435029cc6d4346170756ccb9fdb588d5cd908afeb4f533aa7ca"
+      },
+      "verboseFieldConfirmed": {
+        "tokens": 390,
+        "viewSHA256": "e403769217e2e17b8f53115a2ddf925fc933ba3a81568f4ac8b14f5509b8a948"
+      },
+      "finalCandidate": {
+        "viewHash": "0cfdfa8cb1e44c4db8862453f97e9eb7edfd1518d5c648ae695cb5c9247916b9",
+        "tokens": 384,
+        "bytes": 734,
+        "floorPass": false,
+        "smallerBytes": true,
+        "selected": false,
+        "independentReaderVerified": true,
+        "installedReaderAccepted": false
+      },
+      "selectedTokens": 200,
+      "selection": "unchanged-qualified-current",
+      "selectedViewSHA256": "8367e06e27de88b8656db3eb7370ad8e712e76cc5c92278cea2466bc5d460aec",
+      "fieldAvailability": {
+        "NAMES": "encoded",
+        "IMAGE": "encoded",
+        "COMMAND": "missing",
+        "CREATED": "missing",
+        "STATUS_state": "encoded",
+        "STATUS_elapsed": "missing",
+        "PORTS": "encoded",
+        "CONTAINER_ID": "missing"
+      },
+      "visibleFields": [
+        "Names",
+        "State(no times)",
+        "Image",
+        "Ports"
+      ],
+      "omittedFields": [
+        "CONTAINER ID",
+        "COMMAND",
+        "CREATED",
+        "STATUS elapsed"
+      ],
+      "sourceRawSHA256": "e63468cb36fd240acaa6315c3ad075c87a9e0e0451ef59d4213fdb34a59c01b5"
+    },
+    {
+      "key": "holdout-4",
+      "nativeTokens": 2096,
+      "currentTokens": 529,
+      "ceiling": 628,
+      "fullTupleConfirmed": {
+        "tokens": 988,
+        "viewSHA256": "fefa8ae53d27bb41950f690005442e191f00bd5d0c644c28116359c9f1e70d5c"
+      },
+      "verboseFieldConfirmed": {
+        "tokens": 1200,
+        "viewSHA256": "95569fcb3152d794db785ea6810d0ba6587fa0ff41d61b7ce7b3c6fada5c3a1f"
+      },
+      "finalCandidate": {
+        "viewHash": "90dd24bd351ecfd68e001ebb2743f101c484a922e0b204ae57983d735f5c167b",
+        "tokens": 1197,
+        "bytes": 3782,
+        "floorPass": false,
+        "smallerBytes": true,
+        "selected": false,
+        "independentReaderVerified": true,
+        "installedReaderAccepted": false
+      },
+      "selectedTokens": 529,
+      "selection": "unchanged-qualified-current",
+      "selectedViewSHA256": "5568ea2c87007ef5a194dcfa2128ec257365d4afa284c2d3dfc3c9add5c74ebf",
+      "fieldAvailability": {
+        "NAMES": "encoded",
+        "IMAGE": "encoded",
+        "COMMAND": "missing",
+        "CREATED": "missing",
+        "STATUS_state": "encoded",
+        "STATUS_elapsed": "missing",
+        "PORTS": "encoded",
+        "CONTAINER_ID": "missing"
+      },
+      "visibleFields": [
+        "Names",
+        "State(no times)",
+        "Image",
+        "Ports"
+      ],
+      "omittedFields": [
+        "CONTAINER ID",
+        "COMMAND",
+        "CREATED",
+        "STATUS elapsed"
+      ],
+      "sourceRawSHA256": "2eb28bd373692b68e18634c00151310404090bf5b6bb350d32ed821764ef3b41"
+    },
+    {
+      "key": "holdout-5",
+      "nativeTokens": 3872,
+      "currentTokens": 1091,
+      "ceiling": 1161,
+      "fullTupleConfirmed": {
+        "tokens": 2143,
+        "viewSHA256": "81e935929eb464185ecfbee6089bbe3de24b87e337bd16191463cd2eca1a74b0"
+      },
+      "verboseFieldConfirmed": {
+        "tokens": 1047,
+        "viewSHA256": "a1003366535b0dfd8559ffd55d9183f9805010a84179832fed2d2b2d47538567"
+      },
+      "finalCandidate": {
+        "viewHash": "030c8270a43b55adaa2c4d322c7e40aa12186e43794db7fc9574cc101a8394cf",
+        "tokens": 1049,
+        "bytes": 1809,
+        "floorPass": true,
+        "smallerBytes": true,
+        "selected": true,
+        "independentReaderVerified": true,
+        "installedReaderAccepted": false
+      },
+      "selectedTokens": 1049,
+      "selection": "literal-field-groups",
+      "selectedViewSHA256": "030c8270a43b55adaa2c4d322c7e40aa12186e43794db7fc9574cc101a8394cf",
+      "fieldAvailability": {
+        "NAMES": "encoded",
+        "IMAGE": "literal",
+        "COMMAND": "literal",
+        "CREATED": "literal",
+        "STATUS_state": "literal",
+        "STATUS_elapsed": "missing",
+        "PORTS": "literal",
+        "CONTAINER_ID": "missing"
+      },
+      "visibleFields": [
+        "Names",
+        "State(no elapsed)",
+        "Image",
+        "Command",
+        "Created",
+        "Ports"
+      ],
+      "omittedFields": [
+        "CONTAINER ID",
+        "STATUS elapsed"
+      ],
+      "sourceRawSHA256": "c74855b887f419e84cf78109ad94bc96eb6e656008e9f07540adfd5efdb96275"
+    }
+  ],
+  "initialEstimateDisclosure": {
+    "description": "The first exploratory size probes used a clearly temporary32hex locator placeholder only for a14/H5, before historical raw IDs were supplied. They were not valid recovery artifacts, selected views or model inputs. The earlier estimates are preserved below; confirmed real-ID costs above supersede these estimates only as offline measurements, not as inference outcomes.",
+    "fullTupleEstimatedTokens": {
+      "a14": 311,
+      "new-2": 232,
+      "holdout-2": 338,
+      "holdout-3": 524,
+      "holdout-4": 988,
+      "holdout-5": 2147
+    },
+    "verboseFieldEstimatedTokens": {
+      "a14": 274,
+      "new-2": 207,
+      "holdout-2": 282,
+      "holdout-3": 390,
+      "holdout-4": 1200,
+      "holdout-5": 1051
+    }
+  },
+  "limits": [
+    "All six snapshots were already inspected; there is no holdout or blinding claim.",
+    "Final selection is by independent field verification, smaller bytes and fixed per-view integer70percent floor; no question-specific names, rows or fields were selected.",
+    "The two changed views are partial: original container IDs and status elapsed time are no longer initially present, and exact original text remains available through the common recovery replay. Therefore any downstream effect is a presentation-plus-availability comparison, not isolated typography or guaranteed causal improvement.",
+    "Existing raw IDs and raw text are checked byte-for-byte; no new storage publication, current TTL availability or recovery invocation is claimed."
+  ],
+  "counts": {
+    "modelCalls": 0,
+    "newRawPublications": 0,
+    "producerExecutions": 0,
+    "recoveryFunctionsInvoked": 0
+  }
+}
