@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "kind": "bash",
+  "command": "node --import tsx --test --test-reporter=tap tests/noise-editor-collision.test.ts",
+  "check": "acceptance",
+  "receiptPath": "/home/runner/work/_temp/utility-work/evidence/preflight-workspaces/initial/receipts/acceptance-671b1323a92b42d8bdee7fef7e0e43b2/receipt.json",
+  "stdoutPath": "/home/runner/work/_temp/utility-work/evidence/preflight-workspaces/initial/receipts/acceptance-671b1323a92b42d8bdee7fef7e0e43b2/stdout.bin",
+  "stderrPath": "/home/runner/work/_temp/utility-work/evidence/preflight-workspaces/initial/receipts/acceptance-671b1323a92b42d8bdee7fef7e0e43b2/stderr.bin",
+  "exitCode": 1,
+  "signal": null,
+  "complete": true,
+  "durationMs": 3407.2914690000007,
+  "limit": null,
+  "cleanupComplete": true,
+  "infrastructure": false,
+  "stdoutSha256": "745d5cbf180a560103e0cbaa0483832a464f28d97ebe2a4572e1252fe392b67e",
+  "stdout": "TAP version 13\n# node:internal/modules/package_json_reader:256\n#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);\n#         ^\n# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'esbuild' imported from /deps/tsx/dist/loader.mjs\n#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)\n#     at packageResolve (node:internal/modules/esm/resolve:768:81)\n#     at moduleResolve (node:internal/modules/esm/resolve:854:18)\n#     at defaultResolve (node:internal/modules/esm/resolve:984:11)\n#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)\n#     at \\#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)\n#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)\n#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)\n#     at ModuleJob._link (node:internal/modules/esm/module_job:175:49) {\n#   code: 'ERR_MODULE_NOT_FOUND'\n# }\n# Node.js v22.17.1\n# Subtest: tests/noise-editor-collision.test.ts\nnot ok 1 - tests/noise-editor-collision.test.ts\n  ---\n  duration_ms: 30.701454\n  type: 'test'\n  location: '/workspace/tests/noise-editor-collision.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 36.029975\n",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr": ""
+}

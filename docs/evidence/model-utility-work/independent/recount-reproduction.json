@@ -1,0 +1,30 @@
+{
+  "schema": "hugr-lean/work-offline-recount-reproduction/v1",
+  "sourceCommit": "ef9ce87b873aaaa90c654058a7d6acea681fd675",
+  "transportCommit": "fc19ab2459ccaf0d40ac6f663a9174f25298563b",
+  "artifactSha256": "011155d8934fd787c47076a00a454b95dfc911b8a16097f2a844369c483aea15",
+  "newModelCalls": 0,
+  "checks": {
+    "calls.json": {
+      "ciSha256": "0534583c048e9002671905e245ef945120b53dfd32f978f7a7f96bb59c929803",
+      "independentRerunSha256": "0534583c048e9002671905e245ef945120b53dfd32f978f7a7f96bb59c929803",
+      "byteIdentical": true
+    },
+    "tasks.json": {
+      "ciSha256": "47f35864daa917fc2b8d8d02ef56c43a5200ae8db3dc9bdf81892dbfc37ff382",
+      "independentRerunSha256": "47f35864daa917fc2b8d8d02ef56c43a5200ae8db3dc9bdf81892dbfc37ff382",
+      "byteIdentical": true
+    },
+    "summary.json": {
+      "ciSha256": "99d960ccffba4bddcbeeafed9264b5e8717c67798613bec2733e6d18839fdabb",
+      "independentRerunSha256": "df3150d85e1bc99f10a87126ecbdefaf44aae40c27d50f7b09b8c5b971ecc2e2",
+      "byteIdentical": false,
+      "equalAfterExcludingFreshBlindIdentifiers": true,
+      "excludedKeys": [
+        "blindPacketSha256",
+        "blindMappingSha256"
+      ]
+    }
+  },
+  "note": "The frozen auditor was run again locally. This reproduces its behavior; the separate accounting audit does not import it."
+}

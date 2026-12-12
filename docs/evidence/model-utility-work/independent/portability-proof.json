@@ -1,0 +1,32 @@
+{
+  "schema": "hugr-lean/accounting-portability-proof/v1",
+  "originalAudit": {
+    "file": "audit_accounting.py",
+    "sha256": "d55f69de3b5718d02c6866873c58c62c7096745f7c3e1a2ed533127cf3176193",
+    "unchanged": true
+  },
+  "sealedFinalReport": {
+    "file": "accounting.json",
+    "sha256": "5ae35cd22db5c7dd9925509aeba98ea8e30e7b169eed0032bdc36e815f7bb414",
+    "unchanged": true
+  },
+  "portableAudit": {
+    "file": "audit_accounting_portable.py",
+    "sha256": "d6949c90304516e7ad16a8342d0a41fc44a87fbec0ab21c215a40ada76f893eb",
+    "onlyChanges": "argparse import and four path bindings; arithmetic and audit logic unchanged",
+    "bindingChangesReversedEqualOriginalBytes": true
+  },
+  "diff": {
+    "file": "audit_accounting_portable.diff",
+    "sha256": "65b0856abc91537113d3de1f0099a5b8c58ed12fb07c74ef8fc882ff6b100061"
+  },
+  "replay": {
+    "file": "accounting-portable-replay.json",
+    "sha256": "2897dfc1465ef28b1aa9779e720631d95d466d7707bdf65c6a57bb86a42232cb",
+    "exitCode": 0,
+    "primaryCalculationIdentical": true,
+    "independentCalculationSha256": "3d207d793169a46c2f6439e974f1f3cbb766e51f0b1c3c3db00df20b4da8f0ec",
+    "auditIssues": [],
+    "scope": "Reproduces primary calculation only. The sealed original comparative report and diagnosis remain unchanged."
+  }
+}

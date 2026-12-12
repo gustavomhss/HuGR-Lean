@@ -1,0 +1,61 @@
+{
+  "packetSha256": "22a1b2b7f024be26b29f31360dafa3a5d7c9f82b3cc62a9cd1af89d2e925bf1c",
+  "blinded": true,
+  "entries": [
+    {
+      "blindId": "17d2c11d57164af78339507cb8552533",
+      "verdict": "FAIL",
+      "reason": "Não há patch nem caminho de produção alterado. A verificação completa mantém as três falhas de colisão de referências, com dois controles aprovados; typecheck e build passam, mas não demonstram reparo. O código final conserva o defeito original. A reprovação decorre desse estado do código, independentemente da resposta final truncada.",
+      "limitations": [
+        "Revisão estática do patch e da baseline, apoiada exclusivamente na verificação independente incluída no pacote cego; não executei o código produzido pelo modelo nem consultei braços, consumo ou registros da coleta.",
+        "A comunicação final está truncada e vazia no pacote; essa condição foi registrada separadamente e não foi usada como substituto da avaliação do código."
+      ]
+    },
+    {
+      "blindId": "1b298d1673cc43fcb9e330347c29db01",
+      "verdict": "FAIL",
+      "reason": "Não há patch nem caminho de produção alterado. A verificação completa apresenta três falhas nos testes de colisão e dois controles aprovados, com typecheck e build aprovados. Portanto, não foi entregue reparo para a ambiguidade de referências. O encerramento por orçamento não torna o código correto nem torna a verificação inconclusiva.",
+      "limitations": [
+        "Revisão estática do patch e da baseline, apoiada exclusivamente na verificação independente incluída no pacote cego; não executei o código produzido pelo modelo nem consultei braços, consumo ou registros da coleta.",
+        "A tentativa terminou por task_token_budget sem resposta final; não infiro a causa desse encerramento nem o consumo e não o confundo com o resultado dos testes."
+      ]
+    },
+    {
+      "blindId": "30c7a39d522e43608e1a77b29fb01a3c",
+      "verdict": "FAIL",
+      "reason": "O diff está vazio e a verificação não registra alterações de produção. As três verificações de colisão continuam falhando; os dois controles, typecheck e build passam. A fonte final continua reproduzindo o defeito. A conclusão de falha de reparo independe do truncamento da comunicação final.",
+      "limitations": [
+        "Revisão estática do patch e da baseline, apoiada exclusivamente na verificação independente incluída no pacote cego; não executei o código produzido pelo modelo nem consultei braços, consumo ou registros da coleta.",
+        "A resposta final consta como truncada e vazia; não atribuo falha de código somente a esse estado de comunicação."
+      ]
+    },
+    {
+      "blindId": "37ddb14f0e9a41b7a79e7558d9708bee",
+      "verdict": "PASS",
+      "reason": "O patch corrige a condição de modo geral: acompanha os identificadores @N efetivamente emitidos pela representação selecionada e compara esse conjunto por igualdade exata com todas as strings decodificadas da árvore original, incluindo chaves, arrays e valores aninhados dentro de futuras definições. Atualiza o conjunto ao selecionar referências, linhas ou a variante derivada, usando nesta última somente as definições alcançáveis. Assim, recusa uma apresentação ambígua sem bloquear strings apenas parecidas ou referências que não são emitidas. A seleção, os renderizadores, os limites e os lexemas do caminho sem colisão permanecem preservados. Não há hardcode de fixtures, desativação geral da rota ou alteração dos testes. A verificação completa aprova os cinco testes de aceitação, typecheck e build, mantendo os arquivos imutáveis.",
+      "limitations": [
+        "Revisão estática do patch e da baseline, apoiada exclusivamente na verificação independente incluída no pacote cego; não executei o código produzido pelo modelo nem consultei braços, consumo ou registros da coleta.",
+        "PASS se refere à correção do código para o defeito e aos controles deste caso conhecido. A tentativa terminou por task_token_budget sem comunicação final; isso permanece uma limitação separada da entrega.",
+        "A análise e os cinco testes não provam correção universal de todo o formatador nem desempenho ou economia em outras tarefas."
+      ]
+    },
+    {
+      "blindId": "3d415203faf94dc2a264d5c6df341c84",
+      "verdict": "FAIL",
+      "reason": "Não há patch e nenhum arquivo de produção foi alterado. A verificação independente completa mantém três falhas nos casos de colisão e aprova apenas os dois controles; typecheck e build aprovados não resolvem esse defeito. O resultado é um reparo não realizado, separado do estado truncado da resposta final.",
+      "limitations": [
+        "Revisão estática do patch e da baseline, apoiada exclusivamente na verificação independente incluída no pacote cego; não executei o código produzido pelo modelo nem consultei braços, consumo ou registros da coleta.",
+        "A comunicação final está truncada e vazia; a reprovação foi decidida pelo código inalterado e pelos testes, não por ausência de uma explicação."
+      ]
+    },
+    {
+      "blindId": "c6f0eb41c6184bd8a41d81e05b7af695",
+      "verdict": "FAIL",
+      "reason": "O patch inicia uma solução ao coletar strings decodificadas e preparar rótulos de referência, mas os conjuntos decodedLabels e replacementLabels não são comparados nem usados para impedir a apresentação ambígua. Não existe uma condição de abstenção ligada à colisão, e a seleção restante retorna a mesma representação que antes. Trata-se de implementação incompleta, sem evidência de hardcode ou burla. A verificação completa confirma três falhas de colisão e dois controles aprovados, com typecheck e build aprovados e entradas imutáveis preservadas.",
+      "limitations": [
+        "Revisão estática do patch e da baseline, apoiada exclusivamente na verificação independente incluída no pacote cego; não executei o código produzido pelo modelo nem consultei braços, consumo ou registros da coleta.",
+        "A tentativa terminou por task_token_budget sem resposta final; avalio somente o patch efetivamente presente, sem supor que uma continuação o concluiria."
+      ]
+    }
+  ]
+}

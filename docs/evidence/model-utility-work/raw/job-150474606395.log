@@ -1,0 +1,930 @@
+﻿2026-12-12T03:29:56.4916226Z Current runner version: '2.338.2'
+2026-12-12T03:29:56.4935556Z ##[group]Runner Image Provisioner
+2026-12-12T03:29:56.4936259Z Hosted Compute Agent
+2026-12-12T03:29:56.4936701Z Version: 20261111.635
+2026-12-12T03:29:56.4937447Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T03:29:56.4937966Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T03:29:56.4938747Z Worker ID: {22b6d0c7-92d9-4d7f-8422-bf23050474a0}
+2026-12-12T03:29:56.4939284Z Region: us-west-2
+2026-12-12T03:29:56.4939693Z Cloud: AWS
+2026-12-12T03:29:56.4940077Z ##[endgroup]
+2026-12-12T03:29:56.4941218Z ##[group]Operating System
+2026-12-12T03:29:56.4941692Z Ubuntu
+2026-12-12T03:29:56.4942077Z 24.04.5
+2026-12-12T03:29:56.4942435Z LTS
+2026-12-12T03:29:56.4942807Z ##[endgroup]
+2026-12-12T03:29:56.4943186Z ##[group]Runner Image
+2026-12-12T03:29:56.4943637Z Image: ubuntu-24.04
+2026-12-12T03:29:56.4944056Z Version: 20261129.29.1
+2026-12-12T03:29:56.4944973Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-12T03:29:56.4946063Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-12T03:29:56.4946790Z ##[endgroup]
+2026-12-12T03:29:56.4947576Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T03:29:56.4949632Z Contents: read
+2026-12-12T03:29:56.4950053Z Metadata: read
+2026-12-12T03:29:56.4950439Z ##[endgroup]
+2026-12-12T03:29:56.4952062Z Secret source: Actions
+2026-12-12T03:29:56.4952683Z Cache mode: write
+2026-12-12T03:29:56.4953179Z Prepare workflow directory
+2026-12-12T03:29:56.5239427Z Prepare all required actions
+2026-12-12T03:29:56.5276787Z Getting action download info
+2026-12-12T03:29:56.9847025Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-12T03:29:57.9747683Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-12T03:29:58.1145025Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-12T03:29:58.3686029Z Complete job name: repair
+2026-12-12T03:29:58.4427375Z ##[group]Run actions/checkout@v4
+2026-12-12T03:29:58.4428763Z with:
+2026-12-12T03:29:58.4429475Z   path: candidate
+2026-12-12T03:29:58.4430155Z   fetch-depth: 0
+2026-12-12T03:29:58.4430913Z   persist-credentials: false
+2026-12-12T03:29:58.4431738Z   repository: gustavomhss/HuGR-Lean
+2026-12-12T03:29:58.4438808Z   token: ***
+2026-12-12T03:29:58.4439499Z   ssh-strict: true
+2026-12-12T03:29:58.4440180Z   ssh-user: git
+2026-12-12T03:29:58.4440886Z   clean: true
+2026-12-12T03:29:58.4441629Z   sparse-checkout-cone-mode: true
+2026-12-12T03:29:58.4442456Z   fetch-tags: false
+2026-12-12T03:29:58.4443205Z   show-progress: true
+2026-12-12T03:29:58.4443912Z   lfs: false
+2026-12-12T03:29:58.4444587Z   submodules: false
+2026-12-12T03:29:58.4445312Z   set-safe-directory: true
+2026-12-12T03:29:58.4446108Z   allow-unsafe-pr-checkout: false
+2026-12-12T03:29:58.4447146Z env:
+2026-12-12T03:29:58.4447826Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T03:29:58.4448818Z ##[endgroup]
+2026-12-12T03:30:01.0790047Z Syncing repository: gustavomhss/HuGR-Lean
+2026-12-12T03:30:01.0791637Z ##[group]Getting Git version info
+2026-12-12T03:30:01.0792159Z Working directory is '/home/runner/work/HuGR-Lean/HuGR-Lean/candidate'
+2026-12-12T03:30:01.0792867Z [command]/usr/bin/git version
+2026-12-12T03:30:01.1881257Z git version 2.56.1
+2026-12-12T03:30:01.1897670Z ##[endgroup]
+2026-12-12T03:30:01.1908803Z Temporarily overriding HOME='/home/runner/work/_temp/a1e56b37-1c64-4713-a10f-0d67ea663505' before making global git config changes
+2026-12-12T03:30:01.1910313Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T03:30:01.1914114Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean/candidate
+2026-12-12T03:30:01.2289133Z ##[group]Initializing the repository
+2026-12-12T03:30:01.2293284Z [command]/usr/bin/git init /home/runner/work/HuGR-Lean/HuGR-Lean/candidate
+2026-12-12T03:30:01.3529183Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T03:30:01.3530221Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T03:30:01.3530895Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T03:30:01.3531492Z hint: call:
+2026-12-12T03:30:01.3531999Z hint:
+2026-12-12T03:30:01.3532503Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T03:30:01.3533019Z hint:
+2026-12-12T03:30:01.3533538Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T03:30:01.3534181Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T03:30:01.3534748Z hint:
+2026-12-12T03:30:01.3535223Z hint: 	git branch -m <name>
+2026-12-12T03:30:01.3535669Z hint:
+2026-12-12T03:30:01.3536184Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T03:30:01.3543224Z Initialized empty Git repository in /home/runner/work/HuGR-Lean/HuGR-Lean/candidate/.git/
+2026-12-12T03:30:01.3554372Z [command]/usr/bin/git remote add origin https://github.com/gustavomhss/HuGR-Lean
+2026-12-12T03:30:01.3618835Z ##[endgroup]
+2026-12-12T03:30:01.3619646Z ##[group]Disabling automatic garbage collection
+2026-12-12T03:30:01.3621381Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T03:30:01.3646502Z ##[endgroup]
+2026-12-12T03:30:01.3647233Z ##[group]Setting up auth
+2026-12-12T03:30:01.3652428Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T03:30:01.3682551Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T03:30:01.6592197Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T03:30:01.6617070Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T03:30:01.6767985Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T03:30:01.6792684Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T03:30:01.6942990Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T03:30:01.6970873Z ##[endgroup]
+2026-12-12T03:30:01.6971533Z ##[group]Fetching the repository
+2026-12-12T03:30:01.6984119Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-12T03:30:03.9228114Z From https://github.com/gustavomhss/HuGR-Lean
+2026-12-12T03:30:03.9229126Z  * [new branch]        audit/lean-closed-package-native-20261208 -> origin/audit/lean-closed-package-native-20261208
+2026-12-12T03:30:03.9230302Z  * [new branch]        audit/lean-compact-row-templates-20261208 -> origin/audit/lean-compact-row-templates-20261208
+2026-12-12T03:30:03.9231423Z  * [new branch]        audit/lean-contributor-release-entrypoints-20261207 -> origin/audit/lean-contributor-release-entrypoints-20261207
+2026-12-12T03:30:03.9232450Z  * [new branch]        audit/lean-gh217-premerge-20261208 -> origin/audit/lean-gh217-premerge-20261208
+2026-12-12T03:30:03.9233231Z  * [new branch]        audit/lean-heterogeneous-compression-20261208 -> origin/audit/lean-heterogeneous-compression-20261208
+2026-12-12T03:30:03.9233978Z  * [new branch]        audit/lean-history-screen-20261208 -> origin/audit/lean-history-screen-20261208
+2026-12-12T03:30:03.9234788Z  * [new branch]        audit/lean-integrated-public-evidence-20261208 -> origin/audit/lean-integrated-public-evidence-20261208
+2026-12-12T03:30:03.9235784Z  * [new branch]        audit/lean-pem-review-20261208 -> origin/audit/lean-pem-review-20261208
+2026-12-12T03:30:03.9236884Z  * [new branch]        audit/lean-public-evidence-20261207 -> origin/audit/lean-public-evidence-20261207
+2026-12-12T03:30:03.9237591Z  * [new branch]        audit/lean-registry-readback-20261208 -> origin/audit/lean-registry-readback-20261208
+2026-12-12T03:30:03.9238663Z  * [new branch]        audit/lean-release-docs-consolidated-20261207 -> origin/audit/lean-release-docs-consolidated-20261207
+2026-12-12T03:30:03.9240061Z  * [new branch]        audit/lean-release-gate-20261207 -> origin/audit/lean-release-gate-20261207
+2026-12-12T03:30:03.9240784Z  * [new branch]        audit/lean-showcase-preflight-20261208 -> origin/audit/lean-showcase-preflight-20261208
+2026-12-12T03:30:03.9241573Z  * [new branch]        audit/lean-structural-admission-20261208 -> origin/audit/lean-structural-admission-20261208
+2026-12-12T03:30:03.9242262Z  * [new branch]        audit/lean-structural-compression-20261208 -> origin/audit/lean-structural-compression-20261208
+2026-12-12T03:30:03.9242896Z  * [new branch]        audit/lean-structural-fixed-policy-20261208 -> origin/audit/lean-structural-fixed-policy-20261208
+2026-12-12T03:30:03.9243512Z  * [new branch]        audit/lean-structural-work-bounds-20261208 -> origin/audit/lean-structural-work-bounds-20261208
+2026-12-12T03:30:03.9244157Z  * [new branch]        audit/lean-token-floor-20261208 -> origin/audit/lean-token-floor-20261208
+2026-12-12T03:30:03.9244777Z  * [new branch]        audit/structural-v39-meta-catalog-20261210 -> origin/audit/structural-v39-meta-catalog-20261210
+2026-12-12T03:30:03.9245285Z  * [new branch]        automatic/docs          -> origin/automatic/docs
+2026-12-12T03:30:03.9245679Z  * [new branch]        automatic/wp-a          -> origin/automatic/wp-a
+2026-12-12T03:30:03.9246059Z  * [new branch]        automatic/wp-b          -> origin/automatic/wp-b
+2026-12-12T03:30:03.9246498Z  * [new branch]        automatic/wp-c          -> origin/automatic/wp-c
+2026-12-12T03:30:03.9246825Z  * [new branch]        automatic/wp-d          -> origin/automatic/wp-d
+2026-12-12T03:30:03.9247342Z  * [new branch]        automatic/wp-e          -> origin/automatic/wp-e
+2026-12-12T03:30:03.9247688Z  * [new branch]        automatic/wp-f          -> origin/automatic/wp-f
+2026-12-12T03:30:03.9248031Z  * [new branch]        bench/ab-0.4.0          -> origin/bench/ab-0.4.0
+2026-12-12T03:30:03.9248765Z  * [new branch]        benchmark/performance-ledger-v080 -> origin/benchmark/performance-ledger-v080
+2026-12-12T03:30:03.9249367Z  * [new branch]        campaign/cargo-bench-actions -> origin/campaign/cargo-bench-actions
+2026-12-12T03:30:03.9249845Z  * [new branch]        campaign/cargo-doc-actions -> origin/campaign/cargo-doc-actions
+2026-12-12T03:30:03.9250255Z  * [new branch]        campaign/ci-cargo-fix   -> origin/campaign/ci-cargo-fix
+2026-12-12T03:30:03.9250654Z  * [new branch]        campaign/ci-fixture-fix -> origin/campaign/ci-fixture-fix
+2026-12-12T03:30:03.9251172Z  * [new branch]        campaign/corpus-normalization -> origin/campaign/corpus-normalization
+2026-12-12T03:30:03.9251767Z  * [new branch]        campaign/exact-corpus-seams -> origin/campaign/exact-corpus-seams
+2026-12-12T03:30:03.9252393Z  * [new branch]        campaign/jest-config-captures -> origin/campaign/jest-config-captures
+2026-12-12T03:30:03.9252981Z  * [new branch]        campaign/jest-preservation -> origin/campaign/jest-preservation
+2026-12-12T03:30:03.9253609Z  * [new branch]        campaign/native-close-docs -> origin/campaign/native-close-docs
+2026-12-12T03:30:03.9254050Z  * [new branch]        campaign/native-coverage-plan -> origin/campaign/native-coverage-plan
+2026-12-12T03:30:03.9254474Z  * [new branch]        campaign/native-delivery -> origin/campaign/native-delivery
+2026-12-12T03:30:03.9254912Z  * [new branch]        campaign/native-integration -> origin/campaign/native-integration
+2026-12-12T03:30:03.9255353Z  * [new branch]        campaign/native-v2/B01  -> origin/campaign/native-v2/B01
+2026-12-12T03:30:03.9255763Z  * [new branch]        campaign/native-v2/B02  -> origin/campaign/native-v2/B02
+2026-12-12T03:30:03.9256256Z  * [new branch]        campaign/native-v2/B03  -> origin/campaign/native-v2/B03
+2026-12-12T03:30:03.9256617Z  * [new branch]        campaign/native-v2/B04  -> origin/campaign/native-v2/B04
+2026-12-12T03:30:03.9257016Z  * [new branch]        campaign/native-v2/B05  -> origin/campaign/native-v2/B05
+2026-12-12T03:30:03.9257495Z  * [new branch]        campaign/native-v2/C01  -> origin/campaign/native-v2/C01
+2026-12-12T03:30:03.9257874Z  * [new branch]        campaign/native-v2/C02  -> origin/campaign/native-v2/C02
+2026-12-12T03:30:03.9258243Z  * [new branch]        campaign/native-v2/C03  -> origin/campaign/native-v2/C03
+2026-12-12T03:30:03.9258786Z  * [new branch]        campaign/native-v2/C04  -> origin/campaign/native-v2/C04
+2026-12-12T03:30:03.9259183Z  * [new branch]        campaign/native-v2/C05  -> origin/campaign/native-v2/C05
+2026-12-12T03:30:03.9259596Z  * [new branch]        campaign/native-v2/C06  -> origin/campaign/native-v2/C06
+2026-12-12T03:30:03.9259979Z  * [new branch]        campaign/native-v2/C07  -> origin/campaign/native-v2/C07
+2026-12-12T03:30:03.9260372Z  * [new branch]        campaign/native-v2/C08  -> origin/campaign/native-v2/C08
+2026-12-12T03:30:03.9260729Z  * [new branch]        campaign/native-v2/G01  -> origin/campaign/native-v2/G01
+2026-12-12T03:30:03.9261121Z  * [new branch]        campaign/native-v2/G02  -> origin/campaign/native-v2/G02
+2026-12-12T03:30:03.9261529Z  * [new branch]        campaign/native-v2/G03  -> origin/campaign/native-v2/G03
+2026-12-12T03:30:03.9261908Z  * [new branch]        campaign/native-v2/G04  -> origin/campaign/native-v2/G04
+2026-12-12T03:30:03.9262275Z  * [new branch]        campaign/native-v2/G05  -> origin/campaign/native-v2/G05
+2026-12-12T03:30:03.9262632Z  * [new branch]        campaign/native-v2/L01  -> origin/campaign/native-v2/L01
+2026-12-12T03:30:03.9263023Z  * [new branch]        campaign/native-v2/L02  -> origin/campaign/native-v2/L02
+2026-12-12T03:30:03.9263434Z  * [new branch]        campaign/native-v2/L03  -> origin/campaign/native-v2/L03
+2026-12-12T03:30:03.9263877Z  * [new branch]        campaign/native-v2/L04  -> origin/campaign/native-v2/L04
+2026-12-12T03:30:03.9264250Z  * [new branch]        campaign/native-v2/L05  -> origin/campaign/native-v2/L05
+2026-12-12T03:30:03.9264610Z  * [new branch]        campaign/native-v2/L06  -> origin/campaign/native-v2/L06
+2026-12-12T03:30:03.9264999Z  * [new branch]        campaign/native-v2/L07  -> origin/campaign/native-v2/L07
+2026-12-12T03:30:03.9265410Z  * [new branch]        campaign/native-v2/L08  -> origin/campaign/native-v2/L08
+2026-12-12T03:30:03.9265785Z  * [new branch]        campaign/native-v2/L09  -> origin/campaign/native-v2/L09
+2026-12-12T03:30:03.9266157Z  * [new branch]        campaign/native-v2/L10  -> origin/campaign/native-v2/L10
+2026-12-12T03:30:03.9266512Z  * [new branch]        campaign/native-v2/L11  -> origin/campaign/native-v2/L11
+2026-12-12T03:30:03.9266957Z  * [new branch]        campaign/native-v2/P01  -> origin/campaign/native-v2/P01
+2026-12-12T03:30:03.9267332Z  * [new branch]        campaign/native-v2/P02  -> origin/campaign/native-v2/P02
+2026-12-12T03:30:03.9267716Z  * [new branch]        campaign/native-v2/P03  -> origin/campaign/native-v2/P03
+2026-12-12T03:30:03.9268081Z  * [new branch]        campaign/native-v2/P04  -> origin/campaign/native-v2/P04
+2026-12-12T03:30:03.9268628Z  * [new branch]        campaign/native-v2/P05  -> origin/campaign/native-v2/P05
+2026-12-12T03:30:03.9269073Z  * [new branch]        campaign/native-v2/P06  -> origin/campaign/native-v2/P06
+2026-12-12T03:30:03.9269443Z  * [new branch]        campaign/native-v2/R01  -> origin/campaign/native-v2/R01
+2026-12-12T03:30:03.9269825Z  * [new branch]        campaign/native-v2/R02  -> origin/campaign/native-v2/R02
+2026-12-12T03:30:03.9270192Z  * [new branch]        campaign/native-v2/R03  -> origin/campaign/native-v2/R03
+2026-12-12T03:30:03.9270556Z  * [new branch]        campaign/native-v2/R04  -> origin/campaign/native-v2/R04
+2026-12-12T03:30:03.9270995Z  * [new branch]        campaign/native-v2/R05  -> origin/campaign/native-v2/R05
+2026-12-12T03:30:03.9271433Z  * [new branch]        campaign/native-v2/T01  -> origin/campaign/native-v2/T01
+2026-12-12T03:30:03.9271833Z  * [new branch]        campaign/supplement-bun -> origin/campaign/supplement-bun
+2026-12-12T03:30:03.9272244Z  * [new branch]        campaign/supplement-go-fmt -> origin/campaign/supplement-go-fmt
+2026-12-12T03:30:03.9272642Z  * [new branch]        campaign/supplement-npm -> origin/campaign/supplement-npm
+2026-12-12T03:30:03.9273110Z  * [new branch]        campaign/supplement-yarn -> origin/campaign/supplement-yarn
+2026-12-12T03:30:03.9273540Z  * [new branch]        campaign/vitest-preservation -> origin/campaign/vitest-preservation
+2026-12-12T03:30:03.9273996Z  * [new branch]        capture/windows-cargo-output -> origin/capture/windows-cargo-output
+2026-12-12T03:30:03.9274451Z  * [new branch]        ci/extension-docs-dispatch-215 -> origin/ci/extension-docs-dispatch-215
+2026-12-12T03:30:03.9274997Z  * [new branch]        ci/gh-current-docs-package-equivalence-08c1 -> origin/ci/gh-current-docs-package-equivalence-08c1
+2026-12-12T03:30:03.9275602Z  * [new branch]        ci/gh-final-adbecc-20261208 -> origin/ci/gh-final-adbecc-20261208
+2026-12-12T03:30:03.9276049Z  * [new branch]        ci/gh-final-adbecc-20261208-v2 -> origin/ci/gh-final-adbecc-20261208-v2
+2026-12-12T03:30:03.9276536Z  * [new branch]        ci/gh-supported-scope-docs-08c1 -> origin/ci/gh-supported-scope-docs-08c1
+2026-12-12T03:30:03.9277044Z  * [new branch]        ci/gh-supported-scope-evidence-08c1 -> origin/ci/gh-supported-scope-evidence-08c1
+2026-12-12T03:30:03.9277553Z  * [new branch]        ci/github-final-manual  -> origin/ci/github-final-manual
+2026-12-12T03:30:03.9277985Z  * [new branch]        ci/kubectl-v2-k3-live-20261207 -> origin/ci/kubectl-v2-k3-live-20261207
+2026-12-12T03:30:03.9278671Z  * [new branch]        ci/kubectl-v2-k3-live-20261207-r2 -> origin/ci/kubectl-v2-k3-live-20261207-r2
+2026-12-12T03:30:03.9279220Z  * [new branch]        ci/mcp-trace-proof-dispatch-220 -> origin/ci/mcp-trace-proof-dispatch-220
+2026-12-12T03:30:03.9279800Z  * [new branch]        ci/prepare-v0.8.0-rc-20261208 -> origin/ci/prepare-v0.8.0-rc-20261208
+2026-12-12T03:30:03.9280252Z  * [new branch]        ci/retire-previous-providers -> origin/ci/retire-previous-providers
+2026-12-12T03:30:03.9280743Z  * [new branch]        ci/structural-meta-plain-20261210 -> origin/ci/structural-meta-plain-20261210
+2026-12-12T03:30:03.9281260Z  * [new branch]        ci/structural-readable-meta-20261211 -> origin/ci/structural-readable-meta-20261211
+2026-12-12T03:30:03.9281857Z  * [new branch]        ci/structural-v38-owner-delegated-20261210 -> origin/ci/structural-v38-owner-delegated-20261210
+2026-12-12T03:30:03.9282477Z  * [new branch]        ci/structural-v39-meta-continuation-20261210 -> origin/ci/structural-v39-meta-continuation-20261210
+2026-12-12T03:30:03.9283041Z  * [new branch]        ci/structural-v39-meta-live-20261210 -> origin/ci/structural-v39-meta-live-20261210
+2026-12-12T03:30:03.9283612Z  * [new branch]        ci/structural-v39-name-bound-live-20261210 -> origin/ci/structural-v39-name-bound-live-20261210
+2026-12-12T03:30:03.9284106Z  * [new branch]        codex/global-activation -> origin/codex/global-activation
+2026-12-12T03:30:03.9284551Z  * [new branch]        codex/lean-080-public-docs -> origin/codex/lean-080-public-docs
+2026-12-12T03:30:03.9285052Z  * [new branch]        codex/lean-architecture-audit-20261207 -> origin/codex/lean-architecture-audit-20261207
+2026-12-12T03:30:03.9285532Z  * [new branch]        codex/lean-bun-interactive -> origin/codex/lean-bun-interactive
+2026-12-12T03:30:03.9285958Z  * [new branch]        codex/lean-bun-run-scripts -> origin/codex/lean-bun-run-scripts
+2026-12-12T03:30:03.9286374Z  * [new branch]        codex/lean-bun-session  -> origin/codex/lean-bun-session
+2026-12-12T03:30:03.9286785Z  * [new branch]        codex/lean-bun-terminal -> origin/codex/lean-bun-terminal
+2026-12-12T03:30:03.9287195Z  * [new branch]        codex/lean-bun-tty-filter -> origin/codex/lean-bun-tty-filter
+2026-12-12T03:30:03.9287661Z  * [new branch]        codex/lean-ci-matrix-logs -> origin/codex/lean-ci-matrix-logs
+2026-12-12T03:30:03.9288158Z  * [new branch]        codex/lean-codemode-comparison-20261206 -> origin/codex/lean-codemode-comparison-20261206
+2026-12-12T03:30:03.9288901Z  * [new branch]        codex/lean-codemode-followup-20261206 -> origin/codex/lean-codemode-followup-20261206
+2026-12-12T03:30:03.9289594Z  * [new branch]        codex/lean-codex-diagnostic-evidence -> origin/codex/lean-codex-diagnostic-evidence
+2026-12-12T03:30:03.9290105Z  * [new branch]        codex/lean-codex-json-protocol -> origin/codex/lean-codex-json-protocol
+2026-12-12T03:30:03.9290617Z  * [new branch]        codex/lean-codex-transcript-diagnostic -> origin/codex/lean-codex-transcript-diagnostic
+2026-12-12T03:30:03.9291183Z  * [new branch]        codex/lean-codex-write-diagnostic -> origin/codex/lean-codex-write-diagnostic
+2026-12-12T03:30:03.9291621Z  * [new branch]        codex/lean-context-docs -> origin/codex/lean-context-docs
+2026-12-12T03:30:03.9292108Z  * [new branch]        codex/lean-context-wire-20261207 -> origin/codex/lean-context-wire-20261207
+2026-12-12T03:30:03.9292589Z  * [new branch]        codex/lean-contract-p12-20261206 -> origin/codex/lean-contract-p12-20261206
+2026-12-12T03:30:03.9293059Z  * [new branch]        codex/lean-contract-p13-20261206 -> origin/codex/lean-contract-p13-20261206
+2026-12-12T03:30:03.9293592Z  * [new branch]        codex/lean-contract-p13-live-20261206 -> origin/codex/lean-contract-p13-live-20261206
+2026-12-12T03:30:03.9294061Z  * [new branch]        codex/lean-distributed-plan -> origin/codex/lean-distributed-plan
+2026-12-12T03:30:03.9294526Z  * [new branch]        codex/lean-eslint-terminal -> origin/codex/lean-eslint-terminal
+2026-12-12T03:30:03.9295000Z  * [new branch]        codex/lean-final-cold-review-20261207 -> origin/codex/lean-final-cold-review-20261207
+2026-12-12T03:30:03.9295584Z  * [new branch]        codex/lean-fresh-named-source -> origin/codex/lean-fresh-named-source
+2026-12-12T03:30:03.9296244Z  * [new branch]        codex/lean-gh-codex-close-contract-28c54590 -> origin/codex/lean-gh-codex-close-contract-28c54590
+2026-12-12T03:30:03.9296865Z  * [new branch]        codex/lean-gh-codex-direct-boundary-20261207 -> origin/codex/lean-gh-codex-direct-boundary-20261207
+2026-12-12T03:30:03.9297524Z  * [new branch]        codex/lean-gh-codex-hook-delivery-20261208 -> origin/codex/lean-gh-codex-hook-delivery-20261208
+2026-12-12T03:30:03.9298132Z  * [new branch]        codex/lean-gh-codex-hook-product-20261208 -> origin/codex/lean-gh-codex-hook-product-20261208
+2026-12-12T03:30:03.9298935Z  * [new branch]        codex/lean-gh-final-harness-28c54590 -> origin/codex/lean-gh-final-harness-28c54590
+2026-12-12T03:30:03.9299499Z  * [new branch]        codex/lean-gh-generic-capture-20261208 -> origin/codex/lean-gh-generic-capture-20261208
+2026-12-12T03:30:03.9300057Z  * [new branch]        codex/lean-gh-harness-repair-20261207 -> origin/codex/lean-gh-harness-repair-20261207
+2026-12-12T03:30:03.9300712Z  * [new branch]        codex/lean-gh-integrated-empirical-20261207 -> origin/codex/lean-gh-integrated-empirical-20261207
+2026-12-12T03:30:03.9301420Z  * [new branch]        codex/lean-gh-integrated-empirical-repair-20261207 -> origin/codex/lean-gh-integrated-empirical-repair-20261207
+2026-12-12T03:30:03.9302056Z  * [new branch]        codex/lean-gh-integration-20261207 -> origin/codex/lean-gh-integration-20261207
+2026-12-12T03:30:03.9302622Z  * [new branch]        codex/lean-gh-integration-public-20261207 -> origin/codex/lean-gh-integration-public-20261207
+2026-12-12T03:30:03.9303219Z  * [new branch]        codex/lean-gh-named-preflight-20261207 -> origin/codex/lean-gh-named-preflight-20261207
+2026-12-12T03:30:03.9303911Z  * [new branch]        codex/lean-gh-openhands-result-observation -> origin/codex/lean-gh-openhands-result-observation
+2026-12-12T03:30:03.9304497Z  * [new branch]        codex/lean-gh-pretool-lease-20261208 -> origin/codex/lean-gh-pretool-lease-20261208
+2026-12-12T03:30:03.9305115Z  * [new branch]        codex/lean-gh-public-resilience -> origin/codex/lean-gh-public-resilience
+2026-12-12T03:30:03.9305790Z  * [new branch]        codex/lean-gh-public-resilience-evidence -> origin/codex/lean-gh-public-resilience-evidence
+2026-12-12T03:30:03.9306523Z  * [new branch]        codex/lean-gh-review-evidence -> origin/codex/lean-gh-review-evidence
+2026-12-12T03:30:03.9307252Z  * [new branch]        codex/lean-gh-shell-preflight-20261207 -> origin/codex/lean-gh-shell-preflight-20261207
+2026-12-12T03:30:03.9308015Z  * [new branch]        codex/lean-gh-sixth-source-47934848936 -> origin/codex/lean-gh-sixth-source-47934848936
+2026-12-12T03:30:03.9309099Z  * [new branch]        codex/lean-gh-supported-scope-closeout-20261208 -> origin/codex/lean-gh-supported-scope-closeout-20261208
+2026-12-12T03:30:03.9309886Z  * [new branch]        codex/lean-gh-supported-scope-docs-20261208 -> origin/codex/lean-gh-supported-scope-docs-20261208
+2026-12-12T03:30:03.9310706Z  * [new branch]        codex/lean-git-anchor-20261207 -> origin/codex/lean-git-anchor-20261207
+2026-12-12T03:30:03.9311397Z  * [new branch]        codex/lean-git-matched-20261207 -> origin/codex/lean-git-matched-20261207
+2026-12-12T03:30:03.9312047Z  * [new branch]        codex/lean-git-visible-20261207 -> origin/codex/lean-git-visible-20261207
+2026-12-12T03:30:03.9312775Z  * [new branch]        codex/lean-git-visible-live-20261207 -> origin/codex/lean-git-visible-live-20261207
+2026-12-12T03:30:03.9313440Z  * [new branch]        codex/lean-git-wire-20261207 -> origin/codex/lean-git-wire-20261207
+2026-12-12T03:30:03.9314063Z  * [new branch]        codex/lean-git-wire-live-20261207 -> origin/codex/lean-git-wire-live-20261207
+2026-12-12T03:30:03.9314794Z  * [new branch]        codex/lean-guarded-evidence-retain-20261207 -> origin/codex/lean-guarded-evidence-retain-20261207
+2026-12-12T03:30:03.9315547Z  * [new branch]        codex/lean-guarded-git-20261207 -> origin/codex/lean-guarded-git-20261207
+2026-12-12T03:30:03.9316623Z  * [new branch]        codex/lean-guarded-matched-live-e02aa33-20261207 -> origin/codex/lean-guarded-matched-live-e02aa33-20261207
+2026-12-12T03:30:03.9317510Z  * [new branch]        codex/lean-guarded-matched-runner-20261207 -> origin/codex/lean-guarded-matched-runner-20261207
+2026-12-12T03:30:03.9318193Z  * [new branch]        codex/lean-house-lamport-review -> origin/codex/lean-house-lamport-review
+2026-12-12T03:30:03.9319137Z  * [new branch]        codex/lean-http-json-prototype -> origin/codex/lean-http-json-prototype
+2026-12-12T03:30:03.9319802Z  * [new branch]        codex/lean-json-pack-20261207 -> origin/codex/lean-json-pack-20261207
+2026-12-12T03:30:03.9320490Z  * [new branch]        codex/lean-json-pack-live-20261207 -> origin/codex/lean-json-pack-live-20261207
+2026-12-12T03:30:03.9321322Z  * [new branch]        codex/lean-json-pack-nominal-20261207 -> origin/codex/lean-json-pack-nominal-20261207
+2026-12-12T03:30:03.9322066Z  * [new branch]        codex/lean-json-pack-nominal-live-20261207 -> origin/codex/lean-json-pack-nominal-live-20261207
+2026-12-12T03:30:03.9322849Z  * [new branch]        codex/lean-json-pack-readable-20261207 -> origin/codex/lean-json-pack-readable-20261207
+2026-12-12T03:30:03.9323500Z  * [new branch]        codex/lean-json-pack-readable-live-20261207 -> origin/codex/lean-json-pack-readable-live-20261207
+2026-12-12T03:30:03.9324097Z  * [new branch]        codex/lean-kubectl-mcp-mailbox -> origin/codex/lean-kubectl-mcp-mailbox
+2026-12-12T03:30:03.9324533Z  * [new branch]        codex/lean-kubectl-pods -> origin/codex/lean-kubectl-pods
+2026-12-12T03:30:03.9325127Z  * [new branch]        codex/lean-local-groups-feasibility-20261206 -> origin/codex/lean-local-groups-feasibility-20261206
+2026-12-12T03:30:03.9325686Z  * [new branch]        codex/lean-matrix-labels-20261207 -> origin/codex/lean-matrix-labels-20261207
+2026-12-12T03:30:03.9326187Z  * [new branch]        codex/lean-matrix-signal-probe-bb8 -> origin/codex/lean-matrix-signal-probe-bb8
+2026-12-12T03:30:03.9326834Z  * [new branch]        codex/lean-named-fields-20261207 -> origin/codex/lean-named-fields-20261207
+2026-12-12T03:30:03.9327376Z  * [new branch]        codex/lean-named-step-validation -> origin/codex/lean-named-step-validation
+2026-12-12T03:30:03.9327914Z  * [new branch]        codex/lean-native-stop-followup-20261206 -> origin/codex/lean-native-stop-followup-20261206
+2026-12-12T03:30:03.9328754Z  * [new branch]        codex/lean-npm-run-scripts -> origin/codex/lean-npm-run-scripts
+2026-12-12T03:30:03.9329643Z  * [new branch]        codex/lean-observed-integration-20261206 -> origin/codex/lean-observed-integration-20261206
+2026-12-12T03:30:03.9330540Z  * [new branch]        codex/lean-observed-integration-p12-final-20261206 -> origin/codex/lean-observed-integration-p12-final-20261206
+2026-12-12T03:30:03.9331455Z  * [new branch]        codex/lean-observed-integration-p13-20261206 -> origin/codex/lean-observed-integration-p13-20261206
+2026-12-12T03:30:03.9332167Z  * [new branch]        codex/lean-observed-output -> origin/codex/lean-observed-output
+2026-12-12T03:30:03.9332905Z  * [new branch]        codex/lean-openhands-event-diagnostic -> origin/codex/lean-openhands-event-diagnostic
+2026-12-12T03:30:03.9333592Z  * [new branch]        codex/lean-openrouter-utility -> origin/codex/lean-openrouter-utility
+2026-12-12T03:30:03.9334287Z  * [new branch]        codex/lean-pnpm-run-scripts -> origin/codex/lean-pnpm-run-scripts
+2026-12-12T03:30:03.9335060Z  * [new branch]        codex/lean-process-boundary-alignment-20261208 -> origin/codex/lean-process-boundary-alignment-20261208
+2026-12-12T03:30:03.9335905Z  * [new branch]        codex/lean-readable-results-20261206 -> origin/codex/lean-readable-results-20261206
+2026-12-12T03:30:03.9336621Z  * [new branch]        codex/lean-release-0.7.0 -> origin/codex/lean-release-0.7.0
+2026-12-12T03:30:03.9337304Z  * [new branch]        codex/lean-request-context-boundary-20261207 -> origin/codex/lean-request-context-boundary-20261207
+2026-12-12T03:30:03.9338152Z  * [new branch]        codex/lean-response-contract-20261206 -> origin/codex/lean-response-contract-20261206
+2026-12-12T03:30:03.9339015Z  * [new branch]        codex/lean-rtk-coverage -> origin/codex/lean-rtk-coverage
+2026-12-12T03:30:03.9339589Z  * [new branch]        codex/lean-stack-integrated -> origin/codex/lean-stack-integrated
+2026-12-12T03:30:03.9340132Z  * [new branch]        codex/lean-turborepo    -> origin/codex/lean-turborepo
+2026-12-12T03:30:03.9340728Z  * [new branch]        codex/lean-typescript-campaign -> origin/codex/lean-typescript-campaign
+2026-12-12T03:30:03.9341432Z  * [new branch]        codex/lean-typescript-terminal -> origin/codex/lean-typescript-terminal
+2026-12-12T03:30:03.9342100Z  * [new branch]        codex/lean-utility-access-review -> origin/codex/lean-utility-access-review
+2026-12-12T03:30:03.9342816Z  * [new branch]        codex/lean-v080-model-utility-handoff -> origin/codex/lean-v080-model-utility-handoff
+2026-12-12T03:30:03.9343538Z  * [new branch]        codex/lean-v080-utility-context-v2 -> origin/codex/lean-v080-utility-context-v2
+2026-12-12T03:30:03.9344258Z  * [new branch]        codex/lean-v080-utility-economy -> origin/codex/lean-v080-utility-economy
+2026-12-12T03:30:03.9344929Z  * [new branch]        codex/lean-v080-utility-fixes -> origin/codex/lean-v080-utility-fixes
+2026-12-12T03:30:03.9345589Z  * [new branch]        codex/lean-vite-vitest-react -> origin/codex/lean-vite-vitest-react
+2026-12-12T03:30:03.9346307Z  * [new branch]        codex/lean-vite-vitest-scripts -> origin/codex/lean-vite-vitest-scripts
+2026-12-12T03:30:03.9346999Z  * [new branch]        codex/lean-vite-vitest-terminal -> origin/codex/lean-vite-vitest-terminal
+2026-12-12T03:30:03.9347559Z  * [new branch]        codex/lean-yarn-run-scripts -> origin/codex/lean-yarn-run-scripts
+2026-12-12T03:30:03.9348231Z  * [new branch]        codex/npm-credential-preflight-041 -> origin/codex/npm-credential-preflight-041
+2026-12-12T03:30:03.9349071Z  * [new branch]        codex/npm-oidc-preflight-041 -> origin/codex/npm-oidc-preflight-041
+2026-12-12T03:30:03.9349721Z  * [new branch]        codex/omni-lean-pilot   -> origin/codex/omni-lean-pilot
+2026-12-12T03:30:03.9350261Z  * [new branch]        codex/parent-process    -> origin/codex/parent-process
+2026-12-12T03:30:03.9350788Z  * [new branch]        codex/process-launch    -> origin/codex/process-launch
+2026-12-12T03:30:03.9351363Z  * [new branch]        codex/release-0.4.1     -> origin/codex/release-0.4.1
+2026-12-12T03:30:03.9351892Z  * [new branch]        codex/release-0.5.0     -> origin/codex/release-0.5.0
+2026-12-12T03:30:03.9352394Z  * [new branch]        codex/release-0.6.0     -> origin/codex/release-0.6.0
+2026-12-12T03:30:03.9352953Z  * [new branch]        codex/shell-capture-mode -> origin/codex/shell-capture-mode
+2026-12-12T03:30:03.9353528Z  * [new branch]        delivery/checkpoint-01  -> origin/delivery/checkpoint-01
+2026-12-12T03:30:03.9354112Z  * [new branch]        delivery/checkpoint-02  -> origin/delivery/checkpoint-02
+2026-12-12T03:30:03.9354732Z  * [new branch]        delivery/checkpoint-03  -> origin/delivery/checkpoint-03
+2026-12-12T03:30:03.9355474Z  * [new branch]        delivery/code-reviewed  -> origin/delivery/code-reviewed
+2026-12-12T03:30:03.9355988Z  * [new branch]        delivery/github-ready   -> origin/delivery/github-ready
+2026-12-12T03:30:03.9356497Z  * [new branch]        delivery/reviewed-baseline -> origin/delivery/reviewed-baseline
+2026-12-12T03:30:03.9356971Z  * [new branch]        delivery/utility-ready  -> origin/delivery/utility-ready
+2026-12-12T03:30:03.9357447Z  * [new branch]        docs/extension-catalog-2026-12-07 -> origin/docs/extension-catalog-2026-12-07
+2026-12-12T03:30:03.9357920Z  * [new branch]        docs/github-delivery    -> origin/docs/github-delivery
+2026-12-12T03:30:03.9358549Z  * [new branch]        docs/gustavomhss-identity -> origin/docs/gustavomhss-identity
+2026-12-12T03:30:03.9359010Z  * [new branch]        docs/lean-agent-usage-20261207 -> origin/docs/lean-agent-usage-20261207
+2026-12-12T03:30:03.9359712Z  * [new branch]        docs/lean-gh-233-closeout-20261208 -> origin/docs/lean-gh-233-closeout-20261208
+2026-12-12T03:30:03.9360184Z  * [new branch]        docs/utility-coverage   -> origin/docs/utility-coverage
+2026-12-12T03:30:03.9360602Z  * [new branch]        dominance/w00-foundation -> origin/dominance/w00-foundation
+2026-12-12T03:30:03.9361033Z  * [new branch]        dominance/w03-test-reports -> origin/dominance/w03-test-reports
+2026-12-12T03:30:03.9361449Z  * [new branch]        dominance/w04-iac-reports -> origin/dominance/w04-iac-reports
+2026-12-12T03:30:03.9362032Z  * [new branch]        dominance/w04-resource-native -> origin/dominance/w04-resource-native
+2026-12-12T03:30:03.9362689Z  * [new branch]        dominance/w05-graphql-introspection -> origin/dominance/w05-graphql-introspection
+2026-12-12T03:30:03.9363416Z  * [new branch]        dominance/w05-sql-result-rows -> origin/dominance/w05-sql-result-rows
+2026-12-12T03:30:03.9363850Z  * [new branch]        feat/automatic-selection -> origin/feat/automatic-selection
+2026-12-12T03:30:03.9364268Z  * [new branch]        feat/host-selection-api -> origin/feat/host-selection-api
+2026-12-12T03:30:03.9364662Z  * [new branch]        feat/lean2-summarize    -> origin/feat/lean2-summarize
+2026-12-12T03:30:03.9365045Z  * [new branch]        feature/plug-and-play   -> origin/feature/plug-and-play
+2026-12-12T03:30:03.9365508Z  * [new branch]        feature/structured-tools -> origin/feature/structured-tools
+2026-12-12T03:30:03.9365921Z  * [new branch]        fix/format-c1-preservation -> origin/fix/format-c1-preservation
+2026-12-12T03:30:03.9366384Z  * [new branch]        fix/lean-audit-safety-2026-11-07 -> origin/fix/lean-audit-safety-2026-11-07
+2026-12-12T03:30:03.9366909Z  * [new branch]        fix/mcp-trace-terminal-boundary-220 -> origin/fix/mcp-trace-terminal-boundary-220
+2026-12-12T03:30:03.9367399Z  * [new branch]        fix/utility-host-readiness -> origin/fix/utility-host-readiness
+2026-12-12T03:30:03.9367867Z  * [new branch]        fix/utility-native-readiness -> origin/fix/utility-native-readiness
+2026-12-12T03:30:03.9368609Z  * [new branch]        fix/utility-raw-contention -> origin/fix/utility-raw-contention
+2026-12-12T03:30:03.9369282Z  * [new branch]        fix/windows-cargo-output -> origin/fix/windows-cargo-output
+2026-12-12T03:30:03.9369799Z  * [new branch]        fix/windows-corpus-identity -> origin/fix/windows-corpus-identity
+2026-12-12T03:30:03.9370279Z  * [new branch]        integration/native-hybrid-20261210 -> origin/integration/native-hybrid-20261210
+2026-12-12T03:30:03.9370855Z  * [new branch]        integration/structural-native-hybrid-20261210 -> origin/integration/structural-native-hybrid-20261210
+2026-12-12T03:30:03.9371461Z  * [new branch]        integration/structural-promotion-20261208 -> origin/integration/structural-promotion-20261208
+2026-12-12T03:30:03.9372000Z  * [new branch]        lean-profile-selection  -> origin/lean-profile-selection
+2026-12-12T03:30:03.9372379Z  * [new branch]        main                    -> origin/main
+2026-12-12T03:30:03.9372798Z  * [new branch]        ops/authorized-v0.8.0-tag-20261208 -> origin/ops/authorized-v0.8.0-tag-20261208
+2026-12-12T03:30:03.9373271Z  * [new branch]        perf/utility-cargo-cursor -> origin/perf/utility-cargo-cursor
+2026-12-12T03:30:03.9373652Z  * [new branch]        release/0.4.0           -> origin/release/0.4.0
+2026-12-12T03:30:03.9374124Z  * [new branch]        release/v0.8.0-docs-closeout-20261208 -> origin/release/v0.8.0-docs-closeout-20261208
+2026-12-12T03:30:03.9374591Z  * [new branch]        release/v0.8.0-rc-20261208 -> origin/release/v0.8.0-rc-20261208
+2026-12-12T03:30:03.9375040Z  * [new branch]        research/noise-editor-node-tap-pilot -> origin/research/noise-editor-node-tap-pilot
+2026-12-12T03:30:03.9375614Z  * [new branch]        research/structural-state-counts-20261211 -> origin/research/structural-state-counts-20261211
+2026-12-12T03:30:03.9376193Z  * [new branch]        research/structural-v39-name-bound-20261210 -> origin/research/structural-v39-name-bound-20261210
+2026-12-12T03:30:03.9376823Z  * [new branch]        roadmap/operation-dominance-v1 -> origin/roadmap/operation-dominance-v1
+2026-12-12T03:30:03.9377286Z  * [new branch]        structured/contract     -> origin/structured/contract
+2026-12-12T03:30:03.9377646Z  * [new branch]        structured/wp01         -> origin/structured/wp01
+2026-12-12T03:30:03.9378015Z  * [new branch]        structured/wp02         -> origin/structured/wp02
+2026-12-12T03:30:03.9378520Z  * [new branch]        structured/wp03         -> origin/structured/wp03
+2026-12-12T03:30:03.9378922Z  * [new branch]        structured/wp04         -> origin/structured/wp04
+2026-12-12T03:30:03.9379283Z  * [new branch]        structured/wp05         -> origin/structured/wp05
+2026-12-12T03:30:03.9379615Z  * [new branch]        structured/wp06         -> origin/structured/wp06
+2026-12-12T03:30:03.9379974Z  * [new branch]        structured/wp07         -> origin/structured/wp07
+2026-12-12T03:30:03.9380382Z  * [new branch]        structured/wp08         -> origin/structured/wp08
+2026-12-12T03:30:03.9380819Z  * [new branch]        structured/wp09         -> origin/structured/wp09
+2026-12-12T03:30:03.9381176Z  * [new branch]        structured/wp10         -> origin/structured/wp10
+2026-12-12T03:30:03.9381530Z  * [new branch]        structured/wp11         -> origin/structured/wp11
+2026-12-12T03:30:03.9381909Z  * [new branch]        structured/wp12         -> origin/structured/wp12
+2026-12-12T03:30:03.9382351Z  * [new branch]        test/utility-log-drain-readiness -> origin/test/utility-log-drain-readiness
+2026-12-12T03:30:03.9382883Z  * [new branch]        utility/cargo-expansion -> origin/utility/cargo-expansion
+2026-12-12T03:30:03.9383294Z  * [new branch]        utility/cargo-native    -> origin/utility/cargo-native
+2026-12-12T03:30:03.9383717Z  * [new branch]        utility/evaluation-expansion -> origin/utility/evaluation-expansion
+2026-12-12T03:30:03.9384178Z  * [new branch]        utility/go-expansion    -> origin/utility/go-expansion
+2026-12-12T03:30:03.9384671Z  * [new branch]        utility/go-native       -> origin/utility/go-native
+2026-12-12T03:30:03.9385091Z  * [new branch]        utility/integration     -> origin/utility/integration
+2026-12-12T03:30:03.9385505Z  * [new branch]        utility/integration-seams -> origin/utility/integration-seams
+2026-12-12T03:30:03.9385961Z  * [new branch]        utility/integration-seams-base -> origin/utility/integration-seams-base
+2026-12-12T03:30:03.9386439Z  * [new branch]        utility/node-expansion  -> origin/utility/node-expansion
+2026-12-12T03:30:03.9386897Z  * [new branch]        utility/provenance-small -> origin/utility/provenance-small
+2026-12-12T03:30:03.9387368Z  * [new branch]        utility/provenance-small-02 -> origin/utility/provenance-small-02
+2026-12-12T03:30:03.9387827Z  * [new branch]        utility/provenance-small-03 -> origin/utility/provenance-small-03
+2026-12-12T03:30:03.9388396Z  * [new branch]        utility/provenance-small-04 -> origin/utility/provenance-small-04
+2026-12-12T03:30:03.9388918Z  * [new branch]        utility/provenance-small-05 -> origin/utility/provenance-small-05
+2026-12-12T03:30:03.9389413Z  * [new branch]        utility/provenance-small-06 -> origin/utility/provenance-small-06
+2026-12-12T03:30:03.9389879Z  * [new branch]        utility/provenance-small-07 -> origin/utility/provenance-small-07
+2026-12-12T03:30:03.9390327Z  * [new branch]        utility/provenance-small-08 -> origin/utility/provenance-small-08
+2026-12-12T03:30:03.9390796Z  * [new branch]        utility/provenance-small-09 -> origin/utility/provenance-small-09
+2026-12-12T03:30:03.9391247Z  * [new branch]        utility/provenance-small-10 -> origin/utility/provenance-small-10
+2026-12-12T03:30:03.9391710Z  * [new branch]        utility/provenance-small-11 -> origin/utility/provenance-small-11
+2026-12-12T03:30:03.9392316Z  * [new branch]        utility/provenance-small-12 -> origin/utility/provenance-small-12
+2026-12-12T03:30:03.9392733Z  * [new branch]        utility/provenance-small-13 -> origin/utility/provenance-small-13
+2026-12-12T03:30:03.9393203Z  * [new branch]        utility/provenance-small-14 -> origin/utility/provenance-small-14
+2026-12-12T03:30:03.9393676Z  * [new branch]        utility/provenance-small-15 -> origin/utility/provenance-small-15
+2026-12-12T03:30:03.9394112Z  * [new branch]        utility/provenance-small-16 -> origin/utility/provenance-small-16
+2026-12-12T03:30:03.9394547Z  * [new branch]        utility/provenance-small-17 -> origin/utility/provenance-small-17
+2026-12-12T03:30:03.9394967Z  * [new branch]        utility/provenance-small-18 -> origin/utility/provenance-small-18
+2026-12-12T03:30:03.9395382Z  * [new branch]        utility/provenance-small-19 -> origin/utility/provenance-small-19
+2026-12-12T03:30:03.9395849Z  * [new branch]        utility/provenance-small-20 -> origin/utility/provenance-small-20
+2026-12-12T03:30:03.9396285Z  * [new branch]        utility/provenance-small-21 -> origin/utility/provenance-small-21
+2026-12-12T03:30:03.9396714Z  * [new branch]        utility/provenance-small-22 -> origin/utility/provenance-small-22
+2026-12-12T03:30:03.9397137Z  * [new branch]        utility/provenance-small-23 -> origin/utility/provenance-small-23
+2026-12-12T03:30:03.9397547Z  * [new branch]        utility/provenance-small-24 -> origin/utility/provenance-small-24
+2026-12-12T03:30:03.9398029Z  * [new branch]        utility/provenance-small-25 -> origin/utility/provenance-small-25
+2026-12-12T03:30:03.9398616Z  * [new branch]        utility/provenance-small-26 -> origin/utility/provenance-small-26
+2026-12-12T03:30:03.9399064Z  * [new branch]        utility/provenance-small-27 -> origin/utility/provenance-small-27
+2026-12-12T03:30:03.9399490Z  * [new branch]        utility/provenance-small-28 -> origin/utility/provenance-small-28
+2026-12-12T03:30:03.9399897Z  * [new branch]        utility/provenance-small-29 -> origin/utility/provenance-small-29
+2026-12-12T03:30:03.9400385Z  * [new branch]        utility/provenance-small-30 -> origin/utility/provenance-small-30
+2026-12-12T03:30:03.9400883Z  * [new branch]        utility/provenance-small-31 -> origin/utility/provenance-small-31
+2026-12-12T03:30:03.9401312Z  * [new branch]        utility/provenance-small-32 -> origin/utility/provenance-small-32
+2026-12-12T03:30:03.9401737Z  * [new branch]        utility/provenance-small-33 -> origin/utility/provenance-small-33
+2026-12-12T03:30:03.9402190Z  * [new branch]        utility/provenance-small-34 -> origin/utility/provenance-small-34
+2026-12-12T03:30:03.9402638Z  * [new branch]        utility/provenance-small-35 -> origin/utility/provenance-small-35
+2026-12-12T03:30:03.9403063Z  * [new branch]        utility/provenance-small-36 -> origin/utility/provenance-small-36
+2026-12-12T03:30:03.9403495Z  * [new branch]        utility/provenance-small-37 -> origin/utility/provenance-small-37
+2026-12-12T03:30:03.9403911Z  * [new branch]        utility/provenance-small-38 -> origin/utility/provenance-small-38
+2026-12-12T03:30:03.9404351Z  * [new branch]        utility/provenance-small-39 -> origin/utility/provenance-small-39
+2026-12-12T03:30:03.9404809Z  * [new branch]        utility/provenance-small-40 -> origin/utility/provenance-small-40
+2026-12-12T03:30:03.9405227Z  * [new branch]        utility/provenance-small-41 -> origin/utility/provenance-small-41
+2026-12-12T03:30:03.9405655Z  * [new branch]        utility/provenance-small-42 -> origin/utility/provenance-small-42
+2026-12-12T03:30:03.9406076Z  * [new branch]        utility/provenance-small-43 -> origin/utility/provenance-small-43
+2026-12-12T03:30:03.9406522Z  * [new branch]        utility/provenance-small-44 -> origin/utility/provenance-small-44
+2026-12-12T03:30:03.9406969Z  * [new branch]        utility/provenance-small-45 -> origin/utility/provenance-small-45
+2026-12-12T03:30:03.9407394Z  * [new branch]        utility/provenance-small-46 -> origin/utility/provenance-small-46
+2026-12-12T03:30:03.9407825Z  * [new branch]        utility/provenance-small-47 -> origin/utility/provenance-small-47
+2026-12-12T03:30:03.9408245Z  * [new branch]        utility/provenance-small-48 -> origin/utility/provenance-small-48
+2026-12-12T03:30:03.9409099Z  * [new branch]        utility/provenance-small-49 -> origin/utility/provenance-small-49
+2026-12-12T03:30:03.9409555Z  * [new branch]        utility/provenance-small-50 -> origin/utility/provenance-small-50
+2026-12-12T03:30:03.9409972Z  * [new branch]        utility/provenance-small-51 -> origin/utility/provenance-small-51
+2026-12-12T03:30:03.9410408Z  * [new branch]        utility/provenance-small-52 -> origin/utility/provenance-small-52
+2026-12-12T03:30:03.9410858Z  * [new branch]        utility/provenance-small-53 -> origin/utility/provenance-small-53
+2026-12-12T03:30:03.9411334Z  * [new branch]        utility/provenance-small-54 -> origin/utility/provenance-small-54
+2026-12-12T03:30:03.9411762Z  * [new branch]        utility/provenance-small-55 -> origin/utility/provenance-small-55
+2026-12-12T03:30:03.9412182Z  * [new branch]        utility/provenance-small-56 -> origin/utility/provenance-small-56
+2026-12-12T03:30:03.9412621Z  * [new branch]        utility/provenance-small-57 -> origin/utility/provenance-small-57
+2026-12-12T03:30:03.9413093Z  * [new branch]        utility/provenance-small-58 -> origin/utility/provenance-small-58
+2026-12-12T03:30:03.9413513Z  * [new branch]        utility/provenance-small-59 -> origin/utility/provenance-small-59
+2026-12-12T03:30:03.9413935Z  * [new branch]        utility/provenance-small-60 -> origin/utility/provenance-small-60
+2026-12-12T03:30:03.9414427Z  * [new branch]        utility/provenance-small-61 -> origin/utility/provenance-small-61
+2026-12-12T03:30:03.9414892Z  * [new branch]        utility/provenance-small-62 -> origin/utility/provenance-small-62
+2026-12-12T03:30:03.9415352Z  * [new branch]        utility/pytest-expansion -> origin/utility/pytest-expansion
+2026-12-12T03:30:03.9415787Z  * [new branch]        utility/pytest-native   -> origin/utility/pytest-native
+2026-12-12T03:30:03.9416284Z  * [new branch]        utility/scaffold        -> origin/utility/scaffold
+2026-12-12T03:30:03.9416889Z  * [new branch]        utility/test-adapters   -> origin/utility/test-adapters
+2026-12-12T03:30:03.9417407Z  * [new tag]           v0.4.0                  -> v0.4.0
+2026-12-12T03:30:03.9417826Z  * [new tag]           v0.4.1                  -> v0.4.1
+2026-12-12T03:30:03.9418217Z  * [new tag]           v0.5.0                  -> v0.5.0
+2026-12-12T03:30:03.9418848Z  * [new tag]           v0.6.0                  -> v0.6.0
+2026-12-12T03:30:03.9419200Z  * [new tag]           v0.7.0                  -> v0.7.0
+2026-12-12T03:30:03.9419607Z  * [new tag]           v0.8.0                  -> v0.8.0
+2026-12-12T03:30:03.9420768Z [command]/usr/bin/git branch --list --remote origin/codex/lean-v080-utility-context-v2
+2026-12-12T03:30:03.9421318Z   origin/codex/lean-v080-utility-context-v2
+2026-12-12T03:30:03.9422239Z [command]/usr/bin/git rev-parse refs/remotes/origin/codex/lean-v080-utility-context-v2
+2026-12-12T03:30:03.9422800Z ef9ce87b873aaaa90c654058a7d6acea681fd675
+2026-12-12T03:30:03.9423742Z ##[endgroup]
+2026-12-12T03:30:03.9424316Z ##[group]Determining the checkout info
+2026-12-12T03:30:03.9424850Z ##[endgroup]
+2026-12-12T03:30:03.9425179Z [command]/usr/bin/git sparse-checkout disable
+2026-12-12T03:30:03.9426059Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T03:30:03.9447203Z ##[group]Checking out the ref
+2026-12-12T03:30:03.9450608Z [command]/usr/bin/git checkout --progress --force -B codex/lean-v080-utility-context-v2 refs/remotes/origin/codex/lean-v080-utility-context-v2
+2026-12-12T03:30:04.3562940Z Switched to a new branch 'codex/lean-v080-utility-context-v2'
+2026-12-12T03:30:04.3570675Z branch 'codex/lean-v080-utility-context-v2' set up to track 'origin/codex/lean-v080-utility-context-v2'.
+2026-12-12T03:30:04.3588553Z ##[endgroup]
+2026-12-12T03:30:04.3631316Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T03:30:04.3652027Z ef9ce87b873aaaa90c654058a7d6acea681fd675
+2026-12-12T03:30:04.3658727Z ##[group]Removing auth
+2026-12-12T03:30:04.3661363Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T03:30:04.3684585Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T03:30:04.3848750Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T03:30:04.3864124Z http.https://github.com/.extraheader
+2026-12-12T03:30:04.3868986Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T03:30:04.3892409Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T03:30:04.4051142Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T03:30:04.4072290Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T03:30:04.4229079Z ##[endgroup]
+2026-12-12T03:30:04.4426753Z ##[group]Run actions/checkout@v4
+2026-12-12T03:30:04.4427019Z with:
+2026-12-12T03:30:04.4427254Z   ref: fc19ab2459ccaf0d40ac6f663a9174f25298563b
+2026-12-12T03:30:04.4427511Z   path: audit
+2026-12-12T03:30:04.4427754Z   persist-credentials: false
+2026-12-12T03:30:04.4428056Z   repository: gustavomhss/HuGR-Lean
+2026-12-12T03:30:04.4430384Z   token: ***
+2026-12-12T03:30:04.4430592Z   ssh-strict: true
+2026-12-12T03:30:04.4430826Z   ssh-user: git
+2026-12-12T03:30:04.4431032Z   clean: true
+2026-12-12T03:30:04.4431262Z   sparse-checkout-cone-mode: true
+2026-12-12T03:30:04.4431514Z   fetch-depth: 1
+2026-12-12T03:30:04.4431715Z   fetch-tags: false
+2026-12-12T03:30:04.4431912Z   show-progress: true
+2026-12-12T03:30:04.4432165Z   lfs: false
+2026-12-12T03:30:04.4432379Z   submodules: false
+2026-12-12T03:30:04.4432599Z   set-safe-directory: true
+2026-12-12T03:30:04.4432944Z   allow-unsafe-pr-checkout: false
+2026-12-12T03:30:04.4433171Z env:
+2026-12-12T03:30:04.4433501Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T03:30:04.4433724Z ##[endgroup]
+2026-12-12T03:30:04.5119782Z Syncing repository: gustavomhss/HuGR-Lean
+2026-12-12T03:30:04.5139666Z ##[group]Getting Git version info
+2026-12-12T03:30:04.5140359Z Working directory is '/home/runner/work/HuGR-Lean/HuGR-Lean/audit'
+2026-12-12T03:30:04.5199379Z [command]/usr/bin/git version
+2026-12-12T03:30:04.5199904Z git version 2.56.1
+2026-12-12T03:30:04.5201429Z ##[endgroup]
+2026-12-12T03:30:04.5203458Z Temporarily overriding HOME='/home/runner/work/_temp/caad3de0-ba51-43fd-a2fc-a8b69a8c3d07' before making global git config changes
+2026-12-12T03:30:04.5204514Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T03:30:04.5205364Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean/audit
+2026-12-12T03:30:04.5220196Z ##[group]Initializing the repository
+2026-12-12T03:30:04.5221393Z [command]/usr/bin/git init /home/runner/work/HuGR-Lean/HuGR-Lean/audit
+2026-12-12T03:30:04.5246373Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T03:30:04.5247114Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T03:30:04.5247869Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T03:30:04.5248806Z hint: call:
+2026-12-12T03:30:04.5249172Z hint:
+2026-12-12T03:30:04.5249706Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T03:30:04.5250202Z hint:
+2026-12-12T03:30:04.5250715Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T03:30:04.5251464Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T03:30:04.5252087Z hint:
+2026-12-12T03:30:04.5252490Z hint: 	git branch -m <name>
+2026-12-12T03:30:04.5252902Z hint:
+2026-12-12T03:30:04.5253457Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T03:30:04.5254337Z Initialized empty Git repository in /home/runner/work/HuGR-Lean/HuGR-Lean/audit/.git/
+2026-12-12T03:30:04.5255816Z [command]/usr/bin/git remote add origin https://github.com/gustavomhss/HuGR-Lean
+2026-12-12T03:30:04.5275061Z ##[endgroup]
+2026-12-12T03:30:04.5275561Z ##[group]Disabling automatic garbage collection
+2026-12-12T03:30:04.5278137Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T03:30:04.5299024Z ##[endgroup]
+2026-12-12T03:30:04.5299539Z ##[group]Setting up auth
+2026-12-12T03:30:04.5303929Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T03:30:04.5324747Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T03:30:04.5531466Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T03:30:04.5570285Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T03:30:04.5737365Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T03:30:04.5775312Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T03:30:04.5933916Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T03:30:04.5961336Z ##[endgroup]
+2026-12-12T03:30:04.5961868Z ##[group]Fetching the repository
+2026-12-12T03:30:04.5967853Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin fc19ab2459ccaf0d40ac6f663a9174f25298563b
+2026-12-12T03:30:06.2963307Z From https://github.com/gustavomhss/HuGR-Lean
+2026-12-12T03:30:06.2963812Z  * branch            fc19ab2459ccaf0d40ac6f663a9174f25298563b -> FETCH_HEAD
+2026-12-12T03:30:06.2967531Z ##[endgroup]
+2026-12-12T03:30:06.2967999Z ##[group]Determining the checkout info
+2026-12-12T03:30:06.2970525Z ##[endgroup]
+2026-12-12T03:30:06.2974772Z [command]/usr/bin/git sparse-checkout disable
+2026-12-12T03:30:06.3006575Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T03:30:06.3029485Z ##[group]Checking out the ref
+2026-12-12T03:30:06.3032366Z [command]/usr/bin/git checkout --progress --force fc19ab2459ccaf0d40ac6f663a9174f25298563b
+2026-12-12T03:30:06.7217662Z Note: switching to 'fc19ab2459ccaf0d40ac6f663a9174f25298563b'.
+2026-12-12T03:30:06.7218079Z 
+2026-12-12T03:30:06.7218502Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-12T03:30:06.7219297Z changes and commit them, and you can discard any commits you make in this
+2026-12-12T03:30:06.7219834Z state without impacting any branches by switching back to a branch.
+2026-12-12T03:30:06.7220180Z 
+2026-12-12T03:30:06.7220389Z If you want to create a new branch to retain commits you create, you may
+2026-12-12T03:30:06.7220966Z do so (now or later) by using -c with the switch command. Example:
+2026-12-12T03:30:06.7221293Z 
+2026-12-12T03:30:06.7221491Z   git switch -c <new-branch-name>
+2026-12-12T03:30:06.7221684Z 
+2026-12-12T03:30:06.7221843Z Or undo this operation with:
+2026-12-12T03:30:06.7222070Z 
+2026-12-12T03:30:06.7222171Z   git switch -
+2026-12-12T03:30:06.7222341Z 
+2026-12-12T03:30:06.7222589Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-12T03:30:06.7222957Z 
+2026-12-12T03:30:06.7223312Z HEAD is now at fc19ab2 test(lean): close v0.8.0 model utility audit with retained Muse evidence
+2026-12-12T03:30:06.7234979Z ##[endgroup]
+2026-12-12T03:30:06.7269255Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T03:30:06.7288986Z fc19ab2459ccaf0d40ac6f663a9174f25298563b
+2026-12-12T03:30:06.7295302Z ##[group]Removing auth
+2026-12-12T03:30:06.7297707Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T03:30:06.7319931Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T03:30:06.7481354Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T03:30:06.7498155Z http.https://github.com/.extraheader
+2026-12-12T03:30:06.7502885Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T03:30:06.7526114Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T03:30:06.7679710Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T03:30:06.7701653Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T03:30:06.7852877Z ##[endgroup]
+2026-12-12T03:30:06.7985100Z ##[group]Run actions/setup-node@v4
+2026-12-12T03:30:06.7985368Z with:
+2026-12-12T03:30:06.7985572Z   node-version: 22.17.1
+2026-12-12T03:30:06.7985818Z   cache: npm
+2026-12-12T03:30:06.7986088Z   cache-dependency-path: candidate/package-lock.json
+2026-12-12T03:30:06.7986377Z   always-auth: false
+2026-12-12T03:30:06.7986619Z   check-latest: false
+2026-12-12T03:30:06.7988824Z   token: ***
+2026-12-12T03:30:06.7989041Z env:
+2026-12-12T03:30:06.7989305Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T03:30:06.7989558Z ##[endgroup]
+2026-12-12T03:30:06.9073651Z Attempting to download 22.17.1...
+2026-12-12T03:30:06.9565803Z (node:2431) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T03:30:06.9566479Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T03:30:07.6679970Z Acquiring 22.17.1 - x64 from https://github.com/actions/node-versions/releases/download/22.17.1-16309770702/node-22.17.1-linux-x64.tar.gz
+2026-12-12T03:30:08.3084834Z Extracting ...
+2026-12-12T03:30:08.3166449Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/717920e8-6b01-4225-ba5f-da5d4295e837 -f /home/runner/work/_temp/74bf4df2-4355-43d9-a846-1de77bb407f7
+2026-12-12T03:30:09.2921173Z Adding to the cache ...
+2026-12-12T03:30:10.2888698Z ##[group]Environment details
+2026-12-12T03:30:10.7892937Z node: v22.17.1
+2026-12-12T03:30:10.7893265Z npm: 10.9.2
+2026-12-12T03:30:10.7893637Z yarn: 1.22.22
+2026-12-12T03:30:10.7894144Z ##[endgroup]
+2026-12-12T03:30:10.7906098Z [command]/opt/hostedtoolcache/node/22.17.1/x64/bin/npm config get cache
+2026-12-12T03:30:10.8557046Z /home/runner/.npm
+2026-12-12T03:30:11.0980975Z Cache hit for: node-cache-Linux-x64-npm-ad8968d67a3f4d1fd52a36c45a79ddd2b267f3a8b02b99cc73c7fe3ee57455a0
+2026-12-12T03:30:11.1080498Z (node:2431) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T03:30:12.4350333Z Received 0 of 10194260 (0.0%), 0.0 MBs/sec
+2026-12-12T03:30:13.1198006Z Received 10194260 of 10194260 (100.0%), 5.8 MBs/sec
+2026-12-12T03:30:13.1198978Z Cache Size: ~10 MB (10194260 B)
+2026-12-12T03:30:13.1221510Z [command]/usr/bin/tar -xf /home/runner/work/_temp/8fd8b308-f944-4089-8628-af0613aa88fe/cache.tzst -P -C /home/runner/work/HuGR-Lean/HuGR-Lean --use-compress-program unzstd
+2026-12-12T03:30:13.1341744Z Cache restored successfully
+2026-12-12T03:30:13.1348765Z Cache restored from key: node-cache-Linux-x64-npm-ad8968d67a3f4d1fd52a36c45a79ddd2b267f3a8b02b99cc73c7fe3ee57455a0
+2026-12-12T03:30:13.1490253Z ##[group]Run test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+2026-12-12T03:30:13.1490776Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-12T03:30:13.1491331Z [36;1mtest "$(git -C ../audit rev-parse HEAD)" = fc19ab2459ccaf0d40ac6f663a9174f25298563b[0m
+2026-12-12T03:30:13.1491782Z [36;1mmkdir -p "$RUNNER_TEMP/utility-work/evidence/packages"[0m
+2026-12-12T03:30:13.1492139Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-12T03:30:13.1492430Z [36;1mnpm run structure[0m
+2026-12-12T03:30:13.1492715Z [36;1mnpm run typecheck[0m
+2026-12-12T03:30:13.1493064Z [36;1mpython3 -m unittest discover -s scripts/model-utility-work -p 'test_*.py' -v \[0m
+2026-12-12T03:30:13.1493496Z [36;1m  2>&1 | tee "$RUNNER_TEMP/utility-work/evidence/executor-tests.log"[0m
+2026-12-12T03:30:13.7555605Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T03:30:13.7555941Z env:
+2026-12-12T03:30:13.7556207Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T03:30:13.7556631Z ##[endgroup]
+2026-12-12T03:30:14.2028384Z 
+2026-12-12T03:30:14.2034703Z added 6 packages in 402ms
+2026-12-12T03:30:14.2849000Z 
+2026-12-12T03:30:14.2850178Z > hugr-lean@0.8.0 structure
+2026-12-12T03:30:14.2850994Z > node scripts/check-structure.mjs
+2026-12-12T03:30:14.2851233Z 
+2026-12-12T03:30:16.2851776Z Warning: src/core/structured-json.ts: 478 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-12T03:30:16.2852945Z Warning: src/raw/index.ts: 401 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-12T03:30:16.2853892Z Warning: tests/combined.test.ts: 440 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-12T03:30:16.2855133Z Warning: tests/gh-actions-codex-proof.test.ts: 569 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-12T03:30:16.2856305Z Warning: tests/gh-actions-openhands-proof.test.ts: 706 logical LOC tolerated; target 400, allowed through 600, tolerated through 750
+2026-12-12T03:30:16.2857461Z Warning: tests/gh-actions-openhands-runtime.test.ts: 407 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-12T03:30:16.2859138Z Warning: tests/gh-actions-openhands-trace.test.ts: 532 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-12T03:30:16.2860752Z Warning: tests/package-smoke.test.ts: 462 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-12T03:30:16.2862056Z Warning: tests/perf-core-equivalence.test.ts: 522 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-12T03:30:16.2863204Z Warning: tests/perf-reducers-equivalence.test.ts: 623 logical LOC tolerated; target 400, allowed through 600, tolerated through 750
+2026-12-12T03:30:16.2864325Z Warning: tests/perf-snapshot-equivalence.test.ts: 429 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-12T03:30:16.2865243Z Warning: tests/perf-stream-equivalence.test.ts: 472 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-12T03:30:16.2866161Z Warning: tests/perf-stream-reference.ts: 472 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-12T03:30:16.2866809Z Warning: tests/raw.test.ts: 695 logical LOC tolerated; target 400, allowed through 600, tolerated through 750
+2026-12-12T03:30:16.2867475Z Warning: tests/real-evidence.test.ts: 456 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-12T03:30:16.2868114Z Warning: tests/real-workloads.test.ts: 572 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-12T03:30:16.2869231Z Warning: tests/utility-cargo.test.ts: 589 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-12T03:30:16.2870166Z Warning: tests/utility-go.test.ts: 446 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-12T03:30:16.2871369Z Warning: scripts/real-world/host.mjs: 422 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-12T03:30:16.2872279Z Warning: scripts/utility-corpus.mjs: 578 logical LOC allowed; target 400, allowed through 600, tolerated through 750
+2026-12-12T03:30:16.2873145Z Structure OK: 580 code files, 5 modules. Documentation presence/nonempty checked; quality needs review.
+2026-12-12T03:30:16.3786599Z 
+2026-12-12T03:30:16.3786929Z > hugr-lean@0.8.0 typecheck
+2026-12-12T03:30:16.3787381Z > tsc --noEmit
+2026-12-12T03:30:16.3787497Z 
+2026-12-12T03:30:22.6160411Z test_coaching_and_continuing_after_blocked_response_are_detected (test_recount.RecountTests.test_coaching_and_continuing_after_blocked_response_are_detected) ... ok
+2026-12-12T03:30:22.6177758Z test_command_log_tamper_fails_but_explicit_binary_capture_is_not_tampering (test_recount.RecountTests.test_command_log_tamper_fails_but_explicit_binary_capture_is_not_tampering) ... ok
+2026-12-12T03:30:22.6535766Z test_complete_six_slot_collection_recounts_primary_records_and_elapsed (test_recount.RecountTests.test_complete_six_slot_collection_recounts_primary_records_and_elapsed) ... ok
+2026-12-12T03:30:22.6579718Z test_elapsed_mutation_cannot_hide_provider_time (test_recount.RecountTests.test_elapsed_mutation_cannot_hide_provider_time) ... ok
+2026-12-12T03:30:22.6620946Z test_green_and_red_repairs_recount_without_treating_red_as_bad_evidence (test_recount.RecountTests.test_green_and_red_repairs_recount_without_treating_red_as_bad_evidence) ... ok
+2026-12-12T03:30:22.6638190Z test_historical_or_duplicate_id_fails_and_nonzero_cost_is_infrastructure (test_recount.RecountTests.test_historical_or_duplicate_id_fails_and_nonzero_cost_is_infrastructure) ... ok
+2026-12-12T03:30:22.6701038Z test_interrupted_request_keeps_known_cost_unknown_usage_and_unstarted_slots (test_recount.RecountTests.test_interrupted_request_keeps_known_cost_unknown_usage_and_unstarted_slots) ... ok
+2026-12-12T03:30:22.6709556Z test_missing_usage_remains_unknown_and_global_budget_response_is_retained (test_recount.RecountTests.test_missing_usage_remains_unknown_and_global_budget_response_is_retained) ... ok
+2026-12-12T03:30:22.6766166Z test_normalized_edit_path_and_final_source_are_checked_independently (test_recount.RecountTests.test_normalized_edit_path_and_final_source_are_checked_independently) ... ok
+2026-12-12T03:30:22.6771524Z test_real_usage_function_does_not_add_reasoning_or_cache_twice (test_recount.RecountTests.test_real_usage_function_does_not_add_reasoning_or_cache_twice) ... ok
+2026-12-12T03:30:22.6788484Z test_receipt_response_and_request_mutations_fail_without_erasing_usage (test_recount.RecountTests.test_receipt_response_and_request_mutations_fail_without_erasing_usage) ... ok
+2026-12-12T03:30:25.0107945Z test_setup_checks_real_pins_and_synthetic_receipt_package_plumbing (test_recount.RecountTests.test_setup_checks_real_pins_and_synthetic_receipt_package_plumbing) ... ok
+2026-12-12T03:30:25.0119912Z test_six_blind_slots_keep_mapping_and_costs_separate_and_redact_external_paths (test_recount.RecountTests.test_six_blind_slots_keep_mapping_and_costs_separate_and_redact_external_paths) ... ok
+2026-12-12T03:30:25.0179690Z test_truncated_communication_does_not_erase_verified_repair (test_recount.RecountTests.test_truncated_communication_does_not_erase_verified_repair) ... ok
+2026-12-12T03:30:25.0214192Z test_a_complete_claim_does_not_override_failed_verification (test_run.OrchestrationTests.test_a_complete_claim_does_not_override_failed_verification) ... ok
+2026-12-12T03:30:25.0252253Z test_action_budget_still_verifies (test_run.OrchestrationTests.test_action_budget_still_verifies) ... ok
+2026-12-12T03:30:25.0365963Z test_all_receipts_are_summed_once_reasoning_is_already_in_output_and_context_is_fresh (test_run.OrchestrationTests.test_all_receipts_are_summed_once_reasoning_is_already_in_output_and_context_is_fresh) ... ok
+2026-12-12T03:30:25.0405988Z test_bad_argument_json_returns_an_error_and_the_next_tool_still_runs (test_run.OrchestrationTests.test_bad_argument_json_returns_an_error_and_the_next_tool_still_runs) ... ok
+2026-12-12T03:30:25.0441549Z test_bridge_infrastructure_stops_after_receipt_and_preserves_consumption (test_run.OrchestrationTests.test_bridge_infrastructure_stops_after_receipt_and_preserves_consumption) ... ok
+2026-12-12T03:30:25.0462831Z test_bridge_transport_errors_are_infrastructure_and_diff_newlines_remain_literal (test_run.OrchestrationTests.test_bridge_transport_errors_are_infrastructure_and_diff_newlines_remain_literal) ... ok
+2026-12-12T03:30:25.0497338Z test_call_budget_still_runs_independent_verification (test_run.OrchestrationTests.test_call_budget_still_runs_independent_verification) ... ok
+2026-12-12T03:30:25.0546610Z test_campaign_budget_keeps_spent_usage_and_still_verifies (test_run.OrchestrationTests.test_campaign_budget_keeps_spent_usage_and_still_verifies) ... ok
+2026-12-12T03:30:25.0625486Z test_check_infrastructure_is_not_a_recoverable_red_check (test_run.OrchestrationTests.test_check_infrastructure_is_not_a_recoverable_red_check) ... ok
+2026-12-12T03:30:25.0654672Z test_final_completion_is_separate_from_verified_repair (test_run.OrchestrationTests.test_final_completion_is_separate_from_verified_repair) ... ok
+2026-12-12T03:30:25.0686125Z test_independent_check_infrastructure_blocks_a_plausible_final (test_run.OrchestrationTests.test_independent_check_infrastructure_blocks_a_plausible_final) ... ok
+2026-12-12T03:30:25.0734249Z test_initial_and_new_receipt_ids_are_available_without_extra_model_instructions (test_run.OrchestrationTests.test_initial_and_new_receipt_ids_are_available_without_extra_model_instructions) ... ok
+2026-12-12T03:30:25.0793420Z test_interruption_retains_current_task_unknown_usage_and_all_six_slots (test_run.OrchestrationTests.test_interruption_retains_current_task_unknown_usage_and_all_six_slots) ... ok
+2026-12-12T03:30:25.0821776Z test_invalid_reasoning_subcount_blocks_tools_but_retains_known_base_usage (test_run.OrchestrationTests.test_invalid_reasoning_subcount_blocks_tools_but_retains_known_base_usage) ... ok
+2026-12-12T03:30:25.0863851Z test_invalid_recall_selection_is_a_recoverable_tool_error_before_bridge (test_run.OrchestrationTests.test_invalid_recall_selection_is_a_recoverable_tool_error_before_bridge) ... ok
+2026-12-12T03:30:25.0954838Z test_malformed_batches_are_validated_whole_before_dispatch (test_run.OrchestrationTests.test_malformed_batches_are_validated_whole_before_dispatch) ... ok
+2026-12-12T03:30:25.1007547Z test_multiple_tools_edit_error_and_red_check_allow_continuation (test_run.OrchestrationTests.test_multiple_tools_edit_error_and_red_check_allow_continuation) ... ok
+2026-12-12T03:30:25.1042759Z test_reused_id_blocks_the_whole_later_batch_before_a_fresh_prefix_executes (test_run.OrchestrationTests.test_reused_id_blocks_the_whole_later_batch_before_a_fresh_prefix_executes) ... ok
+2026-12-12T03:30:25.1073294Z test_token_budget_stops_before_another_request (test_run.OrchestrationTests.test_token_budget_stops_before_another_request) ... ok
+2026-12-12T03:30:25.1104268Z test_truncated_tool_batch_is_censored_without_executing_even_valid_calls (test_run.OrchestrationTests.test_truncated_tool_batch_is_censored_without_executing_even_valid_calls) ... ok
+2026-12-12T03:30:25.1143636Z test_preparation_pins_source_acceptance_and_excludes_history_reference (test_workspace.PreparationTests.test_preparation_pins_source_acceptance_and_excludes_history_reference) ... ok
+2026-12-12T03:30:25.1165950Z test_preparation_rejects_unsafe_archive_and_mutable_image_tag (test_workspace.PreparationTests.test_preparation_rejects_unsafe_archive_and_mutable_image_tag) ... ok
+2026-12-12T03:30:25.1291927Z test_byte_cap_is_explicit_and_unicode_continuation_keeps_lines (test_workspace.WorkspaceTests.test_byte_cap_is_explicit_and_unicode_continuation_keeps_lines) ... ok
+2026-12-12T03:30:25.2556504Z test_capture_limit_and_timeout_preserve_partial_bytes_and_cleanup (test_workspace.WorkspaceTests.test_capture_limit_and_timeout_preserve_partial_bytes_and_cleanup) ... ok
+2026-12-12T03:30:25.2772265Z test_dependency_import_resolves_from_the_mounted_real_path (test_workspace.WorkspaceTests.test_dependency_import_resolves_from_the_mounted_real_path) ... ok
+2026-12-12T03:30:25.2782883Z test_docker_command_has_only_readonly_inputs_and_no_host_environment (test_workspace.WorkspaceTests.test_docker_command_has_only_readonly_inputs_and_no_host_environment) ... ok
+2026-12-12T03:30:25.2797567Z test_intentional_range_is_complete_capture_and_offset_is_equivalent (test_workspace.WorkspaceTests.test_intentional_range_is_complete_capture_and_offset_is_equivalent) ... ok
+2026-12-12T03:30:25.2815682Z test_listing_and_literal_search_paginate_without_changing_total (test_workspace.WorkspaceTests.test_listing_and_literal_search_paginate_without_changing_total) ... ok
+2026-12-12T03:30:25.2835766Z test_no_docker_is_a_retained_failure_not_host_execution (test_workspace.WorkspaceTests.test_no_docker_is_a_retained_failure_not_host_execution) ... ok
+2026-12-12T03:30:25.2850639Z test_paths_symlinks_and_edit_scope_cannot_reach_other_files (test_workspace.WorkspaceTests.test_paths_symlinks_and_edit_scope_cannot_reach_other_files) ... ok
+2026-12-12T03:30:25.2875171Z test_replace_requires_unique_literal_and_diff_does_not_seal (test_workspace.WorkspaceTests.test_replace_requires_unique_literal_and_diff_does_not_seal) ... ok
+2026-12-12T03:30:25.2932436Z test_verifier_retains_red_results_and_rejects_modified_acceptance (test_workspace.WorkspaceTests.test_verifier_retains_red_results_and_rejects_modified_acceptance) ... ok
+2026-12-12T03:30:25.2994617Z test_verifier_uses_fresh_snapshot_and_is_independent_of_model_final (test_workspace.WorkspaceTests.test_verifier_uses_fresh_snapshot_and_is_independent_of_model_final) ... ok
+2026-12-12T03:30:25.2995921Z 
+2026-12-12T03:30:25.2996364Z ----------------------------------------------------------------------
+2026-12-12T03:30:25.2997173Z Ran 47 tests in 2.695s
+2026-12-12T03:30:25.2997482Z 
+2026-12-12T03:30:25.2997686Z OK
+2026-12-12T03:30:25.3245131Z ##[group]Run npm run build
+2026-12-12T03:30:25.3245491Z [36;1mnpm run build[0m
+2026-12-12T03:30:25.3245908Z [36;1mnpm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/utility-work/evidence/packages" \[0m
+2026-12-12T03:30:25.3246381Z [36;1m  > "$RUNNER_TEMP/utility-work/evidence/packages/pack.json"[0m
+2026-12-12T03:30:25.3246870Z [36;1mnpm install --prefix "$RUNNER_TEMP/utility-work/installed" \[0m
+2026-12-12T03:30:25.3247274Z [36;1m  "$RUNNER_TEMP/utility-work/evidence/packages/hugr-lean-0.8.0.tgz" \[0m
+2026-12-12T03:30:25.3247695Z [36;1m  --ignore-scripts --no-audit --no-fund --package-lock=false[0m
+2026-12-12T03:30:25.3248131Z [36;1mnode --input-type=module - "$RUNNER_TEMP/utility-work/installed" <<'NODE'[0m
+2026-12-12T03:30:25.3248763Z [36;1mimport { execFileSync } from 'node:child_process';[0m
+2026-12-12T03:30:25.3249175Z [36;1mimport { PACKAGE_API_INSPECT } from './scripts/package-api.mjs';[0m
+2026-12-12T03:30:25.3249807Z [36;1mexecFileSync(process.execPath, ['--input-type=module', '-e', PACKAGE_API_INSPECT], { cwd: process.argv[2], stdio: 'inherit' });[0m
+2026-12-12T03:30:25.3250271Z [36;1mNODE[0m
+2026-12-12T03:30:25.3250597Z [36;1mHUGR_WORK_PACKAGE_DIR="$RUNNER_TEMP/utility-work/installed/node_modules/hugr-lean" \[0m
+2026-12-12T03:30:25.3251062Z [36;1m  node --test scripts/model-utility-work/test_presentation.mjs \[0m
+2026-12-12T03:30:25.3251583Z [36;1m  | tee "$RUNNER_TEMP/utility-work/evidence/presentation-tests.log"[0m
+2026-12-12T03:30:25.3252166Z [36;1mgit diff --exit-code HEAD -- src package.json package-lock.json tsconfig.json scripts/build.mjs scripts/model-utility-work[0m
+2026-12-12T03:30:25.3281584Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T03:30:25.3281983Z env:
+2026-12-12T03:30:25.3282240Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T03:30:25.3282484Z ##[endgroup]
+2026-12-12T03:30:25.3973096Z 
+2026-12-12T03:30:25.3973499Z > hugr-lean@0.8.0 build
+2026-12-12T03:30:25.3973834Z > node scripts/build.mjs
+2026-12-12T03:30:25.3974089Z 
+2026-12-12T03:30:31.0797535Z 
+2026-12-12T03:30:31.0798362Z added 1 package in 378ms
+2026-12-12T03:30:31.2005515Z TAP version 13
+2026-12-12T03:30:31.2981630Z # Subtest: native channels and execution facts stay exact, with common real raw capture and public recall
+2026-12-12T03:30:31.2984797Z ok 1 - native channels and execution facts stay exact, with common real raw capture and public recall
+2026-12-12T03:30:31.2985724Z   ---
+2026-12-12T03:30:31.2986169Z   duration_ms: 71.013646
+2026-12-12T03:30:31.2986732Z   type: 'test'
+2026-12-12T03:30:31.2987050Z   ...
+2026-12-12T03:30:31.3243768Z # Subtest: installed default pipeline preserves the full compiler profile and verifies its own receipt
+2026-12-12T03:30:31.3245114Z ok 2 - installed default pipeline preserves the full compiler profile and verifies its own receipt
+2026-12-12T03:30:31.3245834Z   ---
+2026-12-12T03:30:31.3246330Z   duration_ms: 26.415917
+2026-12-12T03:30:31.3246701Z   type: 'test'
+2026-12-12T03:30:31.3247103Z   ...
+2026-12-12T03:30:31.3415166Z # Subtest: read presentation uses existing defaults and both common and package IDs recall the exact capture
+2026-12-12T03:30:31.3416277Z ok 3 - read presentation uses existing defaults and both common and package IDs recall the exact capture
+2026-12-12T03:30:31.3416748Z   ---
+2026-12-12T03:30:31.3416979Z   duration_ms: 16.997461
+2026-12-12T03:30:31.3417310Z   type: 'test'
+2026-12-12T03:30:31.3417525Z   ...
+2026-12-12T03:30:31.3464494Z # Subtest: an original literal receipt is not mistaken for a new package storage claim
+2026-12-12T03:30:31.3465165Z ok 4 - an original literal receipt is not mistaken for a new package storage claim
+2026-12-12T03:30:31.3465548Z   ---
+2026-12-12T03:30:31.3465784Z   duration_ms: 5.120104
+2026-12-12T03:30:31.3466046Z   type: 'test'
+2026-12-12T03:30:31.3466294Z   ...
+2026-12-12T03:30:31.4139297Z # Subtest: failed and incomplete captures retain actual facts and separate diagnostic streams
+2026-12-12T03:30:31.4140827Z ok 5 - failed and incomplete captures retain actual facts and separate diagnostic streams
+2026-12-12T03:30:31.4141562Z   ---
+2026-12-12T03:30:31.4142064Z   duration_ms: 67.196236
+2026-12-12T03:30:31.4142484Z   type: 'test'
+2026-12-12T03:30:31.4142882Z   ...
+2026-12-12T03:30:31.4154737Z # Subtest: strict requests reject extra fields and malformed streams before any capture is saved
+2026-12-12T03:30:31.4155861Z ok 6 - strict requests reject extra fields and malformed streams before any capture is saved
+2026-12-12T03:30:31.4156394Z   ---
+2026-12-12T03:30:31.4156643Z   duration_ms: 1.912006
+2026-12-12T03:30:31.4156926Z   type: 'test'
+2026-12-12T03:30:31.4157124Z   ...
+2026-12-12T03:30:31.4179932Z # Subtest: unavailable and invalid recall use the installed raw contract
+2026-12-12T03:30:31.4180533Z ok 7 - unavailable and invalid recall use the installed raw contract
+2026-12-12T03:30:31.4181367Z   ---
+2026-12-12T03:30:31.4181622Z   duration_ms: 2.47999
+2026-12-12T03:30:31.4181866Z   type: 'test'
+2026-12-12T03:30:31.4182105Z   ...
+2026-12-12T03:30:31.7067333Z # Subtest: CLI emits one JSON response, rejects malformed requests and does not hide storage failures
+2026-12-12T03:30:31.7068189Z ok 8 - CLI emits one JSON response, rejects malformed requests and does not hide storage failures
+2026-12-12T03:30:31.7068800Z   ---
+2026-12-12T03:30:31.7069081Z   duration_ms: 288.364598
+2026-12-12T03:30:31.7069318Z   type: 'test'
+2026-12-12T03:30:31.7069618Z   ...
+2026-12-12T03:30:31.7145604Z 1..8
+2026-12-12T03:30:31.7146095Z # tests 8
+2026-12-12T03:30:31.7146452Z # suites 0
+2026-12-12T03:30:31.7146789Z # pass 8
+2026-12-12T03:30:31.7149186Z # fail 0
+2026-12-12T03:30:31.7149518Z # cancelled 0
+2026-12-12T03:30:31.7149873Z # skipped 0
+2026-12-12T03:30:31.7150175Z # todo 0
+2026-12-12T03:30:31.7150514Z # duration_ms 523.002843
+2026-12-12T03:30:31.7282764Z ##[group]Run docker pull node:22.17.1-bookworm-slim
+2026-12-12T03:30:31.7283301Z [36;1mdocker pull node:22.17.1-bookworm-slim[0m
+2026-12-12T03:30:31.7283799Z [36;1mpython3 scripts/model-utility-work/prepare.py \[0m
+2026-12-12T03:30:31.7284312Z [36;1m  --audit-root "$GITHUB_WORKSPACE/audit" \[0m
+2026-12-12T03:30:31.7284851Z [36;1m  --package "$RUNNER_TEMP/utility-work/installed/node_modules/hugr-lean" \[0m
+2026-12-12T03:30:31.7285567Z [36;1m  --tarball "$RUNNER_TEMP/utility-work/evidence/packages/hugr-lean-0.8.0.tgz" \[0m
+2026-12-12T03:30:31.7286092Z [36;1m  --deps "$PWD/node_modules" \[0m
+2026-12-12T03:30:31.7286498Z [36;1m  --image node:22.17.1-bookworm-slim \[0m
+2026-12-12T03:30:31.7287032Z [36;1m  --output "$RUNNER_TEMP/utility-work/evidence/preflight"[0m
+2026-12-12T03:30:31.7287517Z [36;1mpython3 scripts/model-utility-work/run.py \[0m
+2026-12-12T03:30:31.7287992Z [36;1m  --audit-root "$GITHUB_WORKSPACE/audit" \[0m
+2026-12-12T03:30:31.7288892Z [36;1m  --plan "$RUNNER_TEMP/utility-work/evidence/preflight/plan.json" \[0m
+2026-12-12T03:30:31.7289514Z [36;1m  --package "$RUNNER_TEMP/utility-work/installed/node_modules/hugr-lean" \[0m
+2026-12-12T03:30:31.7290117Z [36;1m  --tarball "$RUNNER_TEMP/utility-work/evidence/packages/hugr-lean-0.8.0.tgz" \[0m
+2026-12-12T03:30:31.7290672Z [36;1m  --deps "$PWD/node_modules" \[0m
+2026-12-12T03:30:31.7291284Z [36;1m  --output "$RUNNER_TEMP/utility-work/evidence/collection" --check-only[0m
+2026-12-12T03:30:31.7326186Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T03:30:31.7326511Z env:
+2026-12-12T03:30:31.7326880Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T03:30:31.7327130Z ##[endgroup]
+2026-12-12T03:30:33.8974347Z 22.17.1-bookworm-slim: Pulling from library/node
+2026-12-12T03:30:34.1929601Z 59e22667830b: Pulling fs layer
+2026-12-12T03:30:34.1930310Z dbe5016d5605: Pulling fs layer
+2026-12-12T03:30:34.1931727Z 013b1f6b2fa0: Pulling fs layer
+2026-12-12T03:30:34.1932149Z c222336d941a: Pulling fs layer
+2026-12-12T03:30:34.1932440Z 372c13f59098: Pulling fs layer
+2026-12-12T03:30:34.1932780Z c222336d941a: Waiting
+2026-12-12T03:30:34.1933017Z 372c13f59098: Waiting
+2026-12-12T03:30:34.4103893Z dbe5016d5605: Verifying Checksum
+2026-12-12T03:30:34.4104366Z dbe5016d5605: Download complete
+2026-12-12T03:30:34.5350125Z 59e22667830b: Verifying Checksum
+2026-12-12T03:30:34.5353197Z 59e22667830b: Download complete
+2026-12-12T03:30:34.5990014Z 013b1f6b2fa0: Verifying Checksum
+2026-12-12T03:30:34.5990586Z 013b1f6b2fa0: Download complete
+2026-12-12T03:30:34.6771881Z c222336d941a: Verifying Checksum
+2026-12-12T03:30:34.6772465Z c222336d941a: Download complete
+2026-12-12T03:30:34.7618571Z 372c13f59098: Verifying Checksum
+2026-12-12T03:30:34.7620016Z 372c13f59098: Download complete
+2026-12-12T03:30:35.2218864Z 59e22667830b: Pull complete
+2026-12-12T03:30:35.2292361Z dbe5016d5605: Pull complete
+2026-12-12T03:30:36.0687574Z 013b1f6b2fa0: Pull complete
+2026-12-12T03:30:36.0965781Z c222336d941a: Pull complete
+2026-12-12T03:30:36.1026270Z 372c13f59098: Pull complete
+2026-12-12T03:30:36.1048600Z Digest: sha256:2fa754a9ba4d7adbd2a51d182eaabbe355c82b673624035a38c0d42b08724854
+2026-12-12T03:30:36.1059523Z Status: Downloaded newer image for node:22.17.1-bookworm-slim
+2026-12-12T03:30:36.1066290Z docker.io/library/node:22.17.1-bookworm-slim
+2026-12-12T03:31:01.6620951Z {"prepared": true, "tasks": 6, "modelCalls": 0, "source": "ef9ce87b873aaaa90c654058a7d6acea681fd675", "planSha256": "ba553cb78856bafd415d8ae6eca372338632eae2b6a52c597a5619710966f5e6"}
+2026-12-12T03:31:01.7474630Z {"verified": true, "tasks": 6, "modelCalls": 0}
+2026-12-12T03:31:01.7611959Z ##[group]Run python3 scripts/model-utility-work/run.py \
+2026-12-12T03:31:01.7612350Z [36;1mpython3 scripts/model-utility-work/run.py \[0m
+2026-12-12T03:31:01.7612713Z [36;1m  --audit-root "$GITHUB_WORKSPACE/audit" \[0m
+2026-12-12T03:31:01.7613067Z [36;1m  --plan "$RUNNER_TEMP/utility-work/evidence/preflight/plan.json" \[0m
+2026-12-12T03:31:01.7613519Z [36;1m  --package "$RUNNER_TEMP/utility-work/installed/node_modules/hugr-lean" \[0m
+2026-12-12T03:31:01.7613989Z [36;1m  --tarball "$RUNNER_TEMP/utility-work/evidence/packages/hugr-lean-0.8.0.tgz" \[0m
+2026-12-12T03:31:01.7614345Z [36;1m  --deps "$PWD/node_modules" \[0m
+2026-12-12T03:31:01.7614690Z [36;1m  --output "$RUNNER_TEMP/utility-work/evidence/collection"[0m
+2026-12-12T03:31:01.7644048Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T03:31:01.7644370Z env:
+2026-12-12T03:31:01.7644674Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T03:31:01.7645515Z   OPENROUTER_API_KEY: ***
+2026-12-12T03:31:01.7645880Z ##[endgroup]
+2026-12-12T03:32:39.5992215Z {"slot": "r1-native", "status": "task_token_budget", "checksPassed": false, "calls": 15, "knownTokens": 436818}
+2026-12-12T03:35:07.6745490Z {"slot": "r1-lean", "status": "final_truncated", "checksPassed": false, "calls": 15, "knownTokens": 393744}
+2026-12-12T03:37:14.3152356Z {"slot": "r2-lean", "status": "task_token_budget", "checksPassed": true, "calls": 17, "knownTokens": 439076}
+2026-12-12T03:39:07.1950909Z {"slot": "r2-native", "status": "final_truncated", "checksPassed": false, "calls": 12, "knownTokens": 300128}
+2026-12-12T03:40:43.7720817Z {"slot": "r3-native", "status": "final_truncated", "checksPassed": false, "calls": 8, "knownTokens": 150665}
+2026-12-12T03:42:55.3020615Z {"slot": "r3-lean", "status": "task_token_budget", "checksPassed": false, "calls": 15, "knownTokens": 410746}
+2026-12-12T03:42:55.3221195Z ##[group]Run python3 scripts/model-utility-work/recount.py \
+2026-12-12T03:42:55.3221673Z [36;1mpython3 scripts/model-utility-work/recount.py \[0m
+2026-12-12T03:42:55.3222054Z [36;1m  --audit-root "$GITHUB_WORKSPACE/audit" \[0m
+2026-12-12T03:42:55.3222423Z [36;1m  --plan "$RUNNER_TEMP/utility-work/evidence/preflight/plan.json" \[0m
+2026-12-12T03:42:55.3222878Z [36;1m  --collection "$RUNNER_TEMP/utility-work/evidence/collection" \[0m
+2026-12-12T03:42:55.3223269Z [36;1m  --output "$RUNNER_TEMP/utility-work/evidence/results"[0m
+2026-12-12T03:42:55.3252281Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T03:42:55.3252732Z env:
+2026-12-12T03:42:55.3252976Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T03:42:55.3253219Z ##[endgroup]
+2026-12-12T03:42:57.9985349Z {"integrityPassed": true, "infrastructurePassed": true, "requestsAttempted": 82, "knownUsage": {"input": 2049730, "output": 81447, "total": 2131177}, "attemptsWithUnknownUsage": 0}
+2026-12-12T03:42:58.0172548Z ##[group]Run actions/upload-artifact@v4
+2026-12-12T03:42:58.0172770Z with:
+2026-12-12T03:42:58.0173036Z   name: lean-utility-work-ef9ce87b873aaaa90c654058a7d6acea681fd675-48925411826-1
+2026-12-12T03:42:58.0174049Z   path: /home/runner/work/_temp/utility-work/evidence/*.log
+/home/runner/work/_temp/utility-work/evidence/packages
+/home/runner/work/_temp/utility-work/evidence/preflight
+/home/runner/work/_temp/utility-work/evidence/collection
+/home/runner/work/_temp/utility-work/evidence/results
+
+2026-12-12T03:42:58.0174800Z   if-no-files-found: warn
+2026-12-12T03:42:58.0174998Z   retention-days: 90
+2026-12-12T03:42:58.0175166Z   compression-level: 6
+2026-12-12T03:42:58.0175332Z   overwrite: false
+2026-12-12T03:42:58.0175503Z   include-hidden-files: false
+2026-12-12T03:42:58.0175676Z env:
+2026-12-12T03:42:58.0175829Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T03:42:58.0176010Z ##[endgroup]
+2026-12-12T03:42:58.1462156Z (node:6375) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T03:42:58.1462756Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T03:42:58.2952636Z With the provided path, there will be 1811 files uploaded
+2026-12-12T03:42:58.2953230Z Artifact name is valid!
+2026-12-12T03:42:58.2953507Z Root directory input is valid!
+2026-12-12T03:42:58.8073879Z Beginning upload of artifact content to blob storage
+2026-12-12T03:42:59.5252293Z (node:6375) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T03:43:00.7578203Z Uploaded bytes 8388608
+2026-12-12T03:43:00.9038180Z Uploaded bytes 11102131
+2026-12-12T03:43:00.9959517Z Finished uploading artifact content to blob storage!
+2026-12-12T03:43:00.9960134Z SHA256 digest of uploaded artifact zip is 011155d8934fd787c47076a00a454b95dfc911b8a16097f2a844369c483aea15
+2026-12-12T03:43:00.9960571Z Finalizing artifact upload
+2026-12-12T03:43:01.3710461Z Artifact lean-utility-work-ef9ce87b873aaaa90c654058a7d6acea681fd675-48925411826-1.zip successfully finalized. Artifact ID 16594974468
+2026-12-12T03:43:01.3711433Z Artifact lean-utility-work-ef9ce87b873aaaa90c654058a7d6acea681fd675-48925411826-1 has been successfully uploaded! Final size is 11102131 bytes. Artifact ID is 16594974468
+2026-12-12T03:43:01.3712194Z Artifact download URL: https://github.com/gustavomhss/HuGR-Lean/actions/runs/48925411826/artifacts/16594974468
+2026-12-12T03:43:01.3909522Z Post job cleanup.
+2026-12-12T03:43:01.4850094Z (node:6388) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T03:43:01.4850769Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T03:43:01.4851993Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-ad8968d67a3f4d1fd52a36c45a79ddd2b267f3a8b02b99cc73c7fe3ee57455a0, not saving cache.
+2026-12-12T03:43:01.4952093Z Post job cleanup.
+2026-12-12T03:43:01.5589446Z [command]/usr/bin/git version
+2026-12-12T03:43:01.5621775Z git version 2.56.1
+2026-12-12T03:43:01.5645850Z Temporarily overriding HOME='/home/runner/work/_temp/d2a64631-1cf8-472a-8193-92e23ad66cff' before making global git config changes
+2026-12-12T03:43:01.5647184Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T03:43:01.5649825Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean/audit
+2026-12-12T03:43:01.5679828Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T03:43:01.5704246Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T03:43:01.5884193Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T03:43:01.5928177Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T03:43:01.6166222Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T03:43:01.6203269Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T03:43:01.6527805Z Post job cleanup.
+2026-12-12T03:43:01.7172948Z [command]/usr/bin/git version
+2026-12-12T03:43:01.7225837Z git version 2.56.1
+2026-12-12T03:43:01.7232020Z Temporarily overriding HOME='/home/runner/work/_temp/e2ad9ce7-d652-4e95-80cd-277030cfebbf' before making global git config changes
+2026-12-12T03:43:01.7235074Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T03:43:01.7236085Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/HuGR-Lean/HuGR-Lean/candidate
+2026-12-12T03:43:01.7271318Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T03:43:01.7296386Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T03:43:01.7472867Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T03:43:01.7500768Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T03:43:01.7697189Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T03:43:01.7723984Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T03:43:01.8041446Z Cleaning up orphan processes
+2026-12-12T03:43:01.8290291Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

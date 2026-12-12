@@ -232,8 +232,41 @@ class RecountTests(unittest.TestCase):
         result = self.audit.task_result(self.root, slot)
         self.assertFalse(self.audit.errors or self.audit.infrastructure, (self.audit.errors, self.audit.infrastructure))
         self.assertTrue(result["verification"]["passed"])
+        self.assertTrue(result["modelCompletion"]["finalTextPresent"])
         self.assertFalse(result["modelCompletion"]["complete"])
         self.assertEqual(result["status"], "final_truncated")
+
+    def test_reasoning_only_length_keeps_repair_and_usage_without_final_text(self):
+        area, slot = self.full_task()
+        response = r.read(area / "call-2/response.json")
+        response["choices"][0].update(finish_reason="length", native_finish_reason="max_output_tokens")
+        response["choices"][0]["message"]["content"] = None
+        response["usage"].update(completion_tokens=8192, total_tokens=8292)
+        response["usage"]["completion_tokens_details"]["reasoning_tokens"] = 8192
+        r.save(area / "call-2/response.json", response)
+        receipt = r.read(area / "call-2/receipt.json")
+        receipt.update(responseSha256=r.sha((area / "call-2/response.json").read_bytes()),
+                       providerUsage=self.provider.usage_of(response))
+        r.save(area / "call-2/receipt.json", receipt)
+        conversation = r.read(area / "conversation.json")
+        conversation[-1] = response["choices"][0]["message"]
+        r.save(area / "conversation.json", conversation)
+        (area / "final-answer.txt").write_text("")
+        task = r.read(area / "task.json")
+        task.update(status="final_truncated", finishReason="length", finalAnswerSha256=r.sha(""),
+                    calls=[task["calls"][0], receipt], knownUsage={"input": 200, "output": 8232, "total": 8432})
+        r.save(area / "task.json", task)
+        self.execution("interrupted")
+        for path in (area / "call-1", area / "call-2"):
+            self.audit.call(path, "r1-native")
+        result = self.audit.task_result(self.root, slot)
+        self.assertFalse(self.audit.errors or self.audit.infrastructure, (self.audit.errors, self.audit.infrastructure))
+        self.assertTrue(result["verification"]["passed"])
+        self.assertEqual(result["status"], "final_truncated")
+        self.assertEqual(result["finalAnswer"], "")
+        self.assertEqual(result["modelCompletion"], {"finalTextPresent": False, "complete": False, "finishReason": "length"})
+        self.assertEqual(result["knownUsage"], {"input": 200, "output": 8232, "total": 8432})
+        self.assertEqual(self.audit.calls[-1]["usage"]["reasoning"], 8192)
 
     def test_elapsed_mutation_cannot_hide_provider_time(self):
         area, slot = self.full_task()

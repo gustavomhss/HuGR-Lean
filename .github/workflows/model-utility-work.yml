@@ -86,10 +86,11 @@ jobs:
             --tarball "$RUNNER_TEMP/utility-work/evidence/packages/hugr-lean-0.8.0.tgz" \
             --deps "$PWD/node_modules" \
             --output "$RUNNER_TEMP/utility-work/evidence/collection" --check-only
-      - name: Execute six independent real repairs with Muse Ember
+      - name: Historical real repair pilot (closed)
         id: inference
-        # Re-runs and evidence-only commits cannot repeat provider consumption.
-        if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[lean-work-pilot-muse]')
+        # The frozen six-slot collection completed in run 48925411826.
+        # Keep preparation and offline tests active; a new protocol owns new inference.
+        if: ${{ false }}
         env:
           OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
         run: |

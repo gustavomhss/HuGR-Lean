@@ -1,0 +1,23 @@
+{
+  "schema": "hugr-lean/blind-review-order-attestation/v1",
+  "writtenAfterUnblinding": true,
+  "nature": "Root attestation of the completed review order, not a pre-unblinding timestamped file.",
+  "sequence": [
+    "Both reviewers independently received the same blind packet plus pinned baseline and acceptance files.",
+    "Both reviewers returned their sealed JSON files without arm/cost mapping or access to the other verdict.",
+    "Only after both files were received, root opened the retained mapping and cost results.",
+    "The independent accountant and method reviewer subsequently used unblinded records."
+  ],
+  "packetSha256": "22a1b2b7f024be26b29f31360dafa3a5d7c9f82b3cc62a9cd1af89d2e925bf1c",
+  "reviews": [
+    {
+      "path": "review-1.json",
+      "sha256": "9e010adebe799dc1acdd6933acfb67b353fe18a5cda91d8b33dbb067f039a2f1"
+    },
+    {
+      "path": "review-2.json",
+      "sha256": "375ce9e184b3daabab7c15ad70ac91cd7b9d751cd6d4fbce91ef6fd62a9ed765"
+    }
+  ],
+  "accountingAuditBlinded": false
+}

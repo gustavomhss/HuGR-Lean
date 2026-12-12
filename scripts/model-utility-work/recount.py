@@ -440,7 +440,7 @@ class Audit:
             status, answer, reason = final
             self.check(task["status"] in (status, "infrastructure_blocked") and task.get("finishReason") == reason, label + ": final status")
             self.check((area / "final-answer.txt").read_bytes() == answer.encode() and task.get("finalAnswerSha256") == sha(answer), label + ": final answer")
-            result.update(finalAnswer=answer, modelCompletion={"finalTextPresent": True, "complete": reason == "stop", "finishReason": reason})
+            result.update(finalAnswer=answer, modelCompletion={"finalTextPresent": bool(answer), "complete": reason == "stop", "finishReason": reason})
         else:
             self.check(not (area / "final-answer.txt").exists() and task["status"] not in ("final", "final_truncated"), label + ": ungrounded final answer")
         receipts = [self.documents[str(path)][2] for path in sorted(call_areas)]

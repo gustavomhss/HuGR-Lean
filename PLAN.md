@@ -15,6 +15,13 @@ repair with fresh source workspaces, editing, actual checks and independent fina
 verification. Its six attempts measure execution feasibility and total consumption;
 they do not establish broad savings or change historical criteria.
 
+That [six-attempt collection is complete](docs/benchmark/MODEL-UTILITY-WORK-RESULTS.md):
+one independently verified source repair, no complete final responses, and
+40.10% higher observed consumption with Lean under the frozen limits. The model
+settings are not qualified for a broad economic comparison. Preserve the raw
+records and close inference for this pilot; future work first qualifies the
+settings and tools on a real operational task with the original output.
+
 ## Scope of this plan
 The frozen profile and exact-evidence rules below describe the conservative filtering pipeline.
 Default summarize mode has a separate lossy/recovery contract in the [core manual](src/core/MANUAL.md)

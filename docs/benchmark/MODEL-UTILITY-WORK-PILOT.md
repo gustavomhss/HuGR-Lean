@@ -1,5 +1,10 @@
 # Real repair pilot: frozen protocol
 
+**Collection closed:** [results and limitations](MODEL-UTILITY-WORK-RESULTS.md).
+Run `48925411826` executed this protocol at
+`ef9ce87b873aaaa90c654058a7d6acea681fd675`. The sections below retain the original
+criteria. Inference in this workflow is now disabled; offline checks remain active.
+
 This is the first execution pilot under [the owner's noise-editor direction](../plans/LEAN-NOISE-EDITOR.md). It measures an agent doing a repair with tools. It does not establish general performance, native host activation, or a universal reduction target.
 
 ## Work and scope

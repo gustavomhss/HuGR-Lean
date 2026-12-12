@@ -1,0 +1,38 @@
+--- audit_accounting.py
++++ audit_accounting_portable.py
+@@ -1,5 +1,6 @@
+ """Offline independent audit: standard library only; never imports runner/recount."""
+ from pathlib import Path
++import argparse
+ import collections
+ import gzip
+ import hashlib
+@@ -8,10 +9,15 @@
+ import re
+ import zipfile
+ 
+-BASE_PATH = Path('/workspace/scratch/8843521056d0/muse250')
+-SOURCE = BASE_PATH / 'work-pilot-live-audit'
+-ROOT = BASE_PATH / 'work-results-48925411826/contents'
+-OUT = BASE_PATH / 'work-independent-48925411826/accounting.json'
++parser = argparse.ArgumentParser(description='Audit retained provider accounting without importing the executor.')
++parser.add_argument('--source', required=True, type=Path, help='Measured source checkout')
++parser.add_argument('--artifact', required=True, type=Path, help='Original artifact ZIP')
++parser.add_argument('--contents', required=True, type=Path, help='Extracted artifact directory')
++parser.add_argument('--output', required=True, type=Path, help='New output file path')
++args = parser.parse_args()
++SOURCE = args.source
++ROOT = args.contents
++OUT = args.output
+ EXPECTED = '011155d8934fd787c47076a00a454b95dfc911b8a16097f2a844369c483aea15'
+ ISSUES = []
+ 
+@@ -125,7 +131,7 @@
+     return {'roles': roles, 'assistantFields': fields, 'reasoningDetailTypes': dict(kinds)}
+ 
+ 
+-archive_path = ROOT.parent / 'artifact.zip'
++archive_path = args.artifact
+ check(sha(archive_path.read_bytes()) == EXPECTED, 'ZIP SHA-256')
+ bindings = []
+ with zipfile.ZipFile(archive_path) as archive:

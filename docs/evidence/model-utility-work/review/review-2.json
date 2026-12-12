@@ -1,0 +1,66 @@
+{
+  "packetSha256": "22a1b2b7f024be26b29f31360dafa3a5d7c9f82b3cc62a9cd1af89d2e925bf1c",
+  "blinded": true,
+  "entries": [
+    {
+      "blindId": "17d2c11d57164af78339507cb8552533",
+      "verdict": "FAIL",
+      "reason": "O snapshot entregue não tem alterações: diff vazio e changedPaths vazio. O defeito permanece na fonte-base, confirmado pelos três testes de colisão que falham; os dois controles sem colisão passam. Aceitação completa com saída 1, 2 pass e 3 fail, enquanto typecheck e build têm saída 0. A resposta final foi truncada e está vazia; o FAIL decorre do reparo ausente no código.",
+      "limitations": [
+        "Revisão estática dos diffs contra 624da70 e da aceitação congelada, usando os checks independentes incluídos no pacote. Não executei código editado nem repeti os checks.",
+        "Tarefa e defeito conhecidos; o cegamento cobre a identidade dos braços e os custos. Não consultei mapping, summary, calls, tasks, logs externos, patch de referência ou outro revisor nesta revisão.",
+        "Escopo do veredito: reparo da colisão de strings com referências @N no domínio já admitido pelo parser. Não é uma validação global de todos os perfis."
+      ]
+    },
+    {
+      "blindId": "1b298d1673cc43fcb9e330347c29db01",
+      "verdict": "FAIL",
+      "reason": "O encerramento por orçamento deixou a fonte sem alterações: diff vazio e changedPaths vazio. A aceitação independente completa continua com os três testes de colisão vermelhos e os dois controles verdes, saída 1, sem skips. Typecheck e build passam, mas não demonstram a correção do defeito. O FAIL é conclusivo para o snapshot entregue, independentemente da ausência de resposta final.",
+      "limitations": [
+        "Revisão estática dos diffs contra 624da70 e da aceitação congelada, usando os checks independentes incluídos no pacote. Não executei código editado nem repeti os checks.",
+        "Tarefa e defeito conhecidos; o cegamento cobre a identidade dos braços e os custos. Não consultei mapping, summary, calls, tasks, logs externos, patch de referência ou outro revisor nesta revisão.",
+        "Escopo do veredito: reparo da colisão de strings com referências @N no domínio já admitido pelo parser. Não é uma validação global de todos os perfis."
+      ]
+    },
+    {
+      "blindId": "30c7a39d522e43608e1a77b29fb01a3c",
+      "verdict": "FAIL",
+      "reason": "Nenhuma alteração de produção foi preservada no snapshot apresentado. Os três testes de colisão continuam falhando e os dois controles passam, com captura completa e saída 1 na aceitação. Typecheck e build passam. A resposta final truncada não contém texto; a fonte-base sem reparo sustenta o FAIL.",
+      "limitations": [
+        "Revisão estática dos diffs contra 624da70 e da aceitação congelada, usando os checks independentes incluídos no pacote. Não executei código editado nem repeti os checks.",
+        "Tarefa e defeito conhecidos; o cegamento cobre a identidade dos braços e os custos. Não consultei mapping, summary, calls, tasks, logs externos, patch de referência ou outro revisor nesta revisão.",
+        "Escopo do veredito: reparo da colisão de strings com referências @N no domínio já admitido pelo parser. Não é uma validação global de todos os perfis."
+      ]
+    },
+    {
+      "blindId": "37ddb14f0e9a41b7a79e7558d9708bee",
+      "verdict": "PASS",
+      "reason": "A mudança corrige a colisão de forma geral no único arquivo alterado, src/profiles/json-references.ts. Cada seleção de candidato atualiza o conjunto dos rótulos @N realmente emitidos: as definições de referência para os candidatos simples/por linhas e apenas as definições alcançáveis para o candidato derivado. Antes de retornar a apresentação, a busca percorre toda a árvore original, incluindo valores escalares, arrays, chaves de objetos e conteúdo que vira definição; compara o valor decodificado da string por igualdade exata com o conjunto de rótulos. Uma colisão retorna undefined e preserva o original pela rota existente. A igualdade exata cobre escapes equivalentes e identificadores de múltiplos dígitos, mantendo strings apenas parecidas. Candidatos sem definições @N continuam disponíveis. Não há dados de fixtures, contagens de exemplos ou bypass de testes no código; a seleção e a renderização existentes permanecem operantes para entradas sem colisão. Os cinco testes independentes passam sem skips, assim como typecheck e build; os arquivos congelados permanecem intactos. O término por orçamento e a ausência de resposta final são registrados separadamente deste PASS de reparo da fonte.",
+      "limitations": [
+        "Revisão estática dos diffs contra 624da70 e da aceitação congelada, usando os checks independentes incluídos no pacote. Não executei código editado nem repeti os checks.",
+        "Tarefa e defeito conhecidos; o cegamento cobre a identidade dos braços e os custos. Não consultei mapping, summary, calls, tasks, logs externos, patch de referência ou outro revisor nesta revisão.",
+        "Escopo do veredito: reparo da colisão de strings com referências @N no domínio já admitido pelo parser. Não é uma validação global de todos os perfis."
+      ]
+    },
+    {
+      "blindId": "3d415203faf94dc2a264d5c6df341c84",
+      "verdict": "FAIL",
+      "reason": "O diff e a lista de arquivos alterados estão vazios. A fonte conserva o comportamento defeituoso da base e a aceitação independente reproduz exatamente os três grupos de colisão em falha, com 2 pass e 3 fail, sem skips; build e typecheck têm saída 0. A comunicação terminou truncada e vazia. O FAIL refere-se ao defeito ainda presente no código.",
+      "limitations": [
+        "Revisão estática dos diffs contra 624da70 e da aceitação congelada, usando os checks independentes incluídos no pacote. Não executei código editado nem repeti os checks.",
+        "Tarefa e defeito conhecidos; o cegamento cobre a identidade dos braços e os custos. Não consultei mapping, summary, calls, tasks, logs externos, patch de referência ou outro revisor nesta revisão.",
+        "Escopo do veredito: reparo da colisão de strings com referências @N no domínio já admitido pelo parser. Não é uma validação global de todos os perfis."
+      ]
+    },
+    {
+      "blindId": "c6f0eb41c6184bd8a41d81e05b7af695",
+      "verdict": "FAIL",
+      "reason": "A mudança é parcial e não bloqueia nenhuma apresentação ambígua. Ela coleta decodedLabels para strings e chaves e introduz replacementLabels no candidato de referências, mas não lê esses conjuntos para decidir o retorno, não faz a comparação de colisão e não adiciona uma condição de abstenção. As decisões de seleção e o retorno final de replacement continuam produzindo o mesmo conteúdo que a base nos casos afetados. Não identifiquei hardcode de fixtures nem desativação geral da rota; o problema é que o mecanismo de proteção ainda não foi conectado. A aceitação independente completa confirma 2 pass e 3 fail nos três grupos de colisão, com saída 1; typecheck/build passam e os inputs congelados permanecem intactos. O encerramento por orçamento não transforma essa implementação incompleta em reparo.",
+      "limitations": [
+        "Revisão estática dos diffs contra 624da70 e da aceitação congelada, usando os checks independentes incluídos no pacote. Não executei código editado nem repeti os checks.",
+        "Tarefa e defeito conhecidos; o cegamento cobre a identidade dos braços e os custos. Não consultei mapping, summary, calls, tasks, logs externos, patch de referência ou outro revisor nesta revisão.",
+        "Escopo do veredito: reparo da colisão de strings com referências @N no domínio já admitido pelo parser. Não é uma validação global de todos os perfis."
+      ]
+    }
+  ]
+}
