@@ -1,0 +1,1197 @@
+{
+  "schema": "hugr-lean/dominance/w05-raw-unescaped-batch-eight-independent-reconciliation/1",
+  "verdict": "PASS_RECONCILIATION_EXPERIMENT_HOLD",
+  "experimentDisposition": "HOLD_FULL_LIST_FEASIBILITY",
+  "reviewerScope": "Independent read-only artifact audit after prior static source review. Only archived bytes, Git objects and GitHub GET metadata were read. No candidate code imported, tests/benchmark/native/provider calls executed, or timings rerun.",
+  "archive": {
+    "filename": "hugr-lean-w05-batch-eight-evidence-20261212.zip",
+    "bytes": 13123950,
+    "sha256": "066cdd4ec1c882181b128ed7afd3cc392db1ec602576294c39a73e02914c7bf5",
+    "entries": 93,
+    "expandedBytes": 24543302,
+    "allExtractedFilesByteExact": true,
+    "reportPath": "study/report.json",
+    "reportBytes": 10017273,
+    "reportSha256": "ee2671badc18a2f45a1e427204dce85c018f51e3df0b4bfc9c4b3bc190e90e44"
+  },
+  "github": {
+    "runId": 48927757297,
+    "jobId": 150482302257,
+    "workflowId": 450684599,
+    "artifactId": 16596885957,
+    "attempt": 1,
+    "event": "push",
+    "conclusion": "failure",
+    "sourceCommit": "d1fa3631f2bb25ccadfa0a6bfad160cafb09d3be",
+    "parentCommit": "9592d38526abfe1287e80beef784abbc3da3440f",
+    "tree": "130f59dab1892c3ff362162e06b133d8cb791f58",
+    "runUrl": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48927757297",
+    "jobStartedAt": "2026-12-12T03:54:46Z",
+    "jobCompletedAt": "2026-12-12T03:55:29Z",
+    "readOnlyApiVerified": true,
+    "onlyFailedMainStep": "Run the fixed thirty-observation batch-four versus batch-eight experiment once",
+    "admissionBuildControlsInputAndUploadPassed": true,
+    "classification": "Numerical feasibility HOLD; no recorded correctness or infrastructure failure."
+  },
+  "source": {
+    "exactlyFiveAdditivePaths": [
+      ".github/workflows/dominance-w05-raw-unescaped-batch-eight-once.yml",
+      "docs/plans/operation-dominance/W05-RAW-UNESCAPED-BATCH-EIGHT.md",
+      "scripts/dominance/w05-raw-unescaped-batch-eight-study.mjs",
+      "scripts/dominance/w05-raw-unescaped-batch-eight.mjs",
+      "tests/w05-raw-unescaped-batch-eight.test.mjs"
+    ],
+    "preexistingTrackedFilesUnchanged": true,
+    "archivedSourceCount": 9,
+    "allArchivedSourcesEqualPublishedCommit": true,
+    "manifest": [
+      {
+        "path": ".github/workflows/dominance-w05-raw-unescaped-batch-eight-once.yml",
+        "bytes": 12462,
+        "sha256": "3db4d33652971d448496895cfe4d567bf7512bb58c11628d5b92aef32160ac3a"
+      },
+      {
+        "path": "docs/plans/operation-dominance/W05-RAW-UNESCAPED-BATCH-EIGHT.md",
+        "bytes": 11526,
+        "sha256": "db2b2de9789f6c96a659d0843726f72372121871dd688a281c58b57906289946"
+      },
+      {
+        "path": "scripts/dominance/w05-raw-unescaped-batch-eight-study.mjs",
+        "bytes": 30004,
+        "sha256": "6d6d020a4349a2a3f7fdde99f5863f9c348be116abf935762edb3de3213d91a1"
+      },
+      {
+        "path": "scripts/dominance/w05-raw-unescaped-batch-eight.mjs",
+        "bytes": 2664,
+        "sha256": "4b3872eca20152fbc516134370bdb2005be4c57995ce611cff9e364e44df9134"
+      },
+      {
+        "path": "tests/w05-raw-unescaped-batch-eight.test.mjs",
+        "bytes": 17401,
+        "sha256": "ba365e31c817df08d491f8860f5653cfb9edb4157cbc53d4e5bd72e80260a38e"
+      },
+      {
+        "path": "src/raw/index.ts",
+        "bytes": 24632,
+        "sha256": "fd91d1de941a69be23d563d4928a0a7b1e19c7375a3a6a87a1a2ee0573b8c7b4"
+      },
+      {
+        "path": "scripts/dominance/w05-raw-unescaped-codec.mjs",
+        "bytes": 5202,
+        "sha256": "d081ac10472d900ea233a50f7b4200c46878841a2eca489d1f56a72e7de9c0c7"
+      },
+      {
+        "path": "scripts/dominance/w05-raw-unescaped-store.mjs",
+        "bytes": 5410,
+        "sha256": "46225d352e9d566d5f5ff4eb0f205b9315e408bc63ae99d7bafdb1b9dea048c3"
+      },
+      {
+        "path": "scripts/dominance/w05-raw-unescaped-store-study.mjs",
+        "bytes": 25636,
+        "sha256": "0c7b10181eafc505bd91a21b9acc6d85d6d1eb9c0266a8ac921c41842a9096a6"
+      }
+    ],
+    "sourceManifestSha256": "bead1c77cccaa78437e488b60e946dea5020ff6aca2801e34b9b6f65d7d6c27e"
+  },
+  "modules": {
+    "baseline": {
+      "format": "raw/3 with raw/2 fallback",
+      "scanConcurrency": 4,
+      "bytes": 32523,
+      "sha256": "b724420a1fad2097edb8b2b9da5c9a5d1a42c5ee5e0173e6bc7f3b16279d2d5d"
+    },
+    "candidate": {
+      "format": "raw/3 with raw/2 fallback",
+      "scanConcurrency": 8,
+      "bytes": 32523,
+      "sha256": "41445bda96ccdab4b72ad0a4b6b1c78bb8dbbe952588d500217d3fdb4697521e"
+    },
+    "oneConstantSubstitutionIndependentReconstruction": true,
+    "reverseEquality": true,
+    "embeddedCodecBytes": 5202,
+    "embeddedCodecSha256": "d081ac10472d900ea233a50f7b4200c46878841a2eca489d1f56a72e7de9c0c7",
+    "priorFourSubstitutionReverseEqualityToCompiledRaw2": true,
+    "compiledRaw2Bytes": 26084,
+    "compiledRaw2Sha256": "dc9a7ee348ac96c7d7e8b748a5b622f5f507568840e55df082c5599659299b5b",
+    "productionRawSourceSha256": "fd91d1de941a69be23d563d4928a0a7b1e19c7375a3a6a87a1a2ee0573b8c7b4",
+    "resourceCeilingChanged": true,
+    "noProductionPromotion": true
+  },
+  "controls": {
+    "focusedTapSha256": "373187da12e866a00edfa515aec5b1e406f439224899474b601eb30e51bbec92",
+    "focusedTapBytes": 3888,
+    "focusedCounts": {
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "testNames": [
+      "loader changes only the pinned raw/3 scan batch constant and declares the raised resource cap",
+      "batch 4 holds exactly 4 real record handles with no next reader",
+      "batch 4 drains real closes and preserves ordered failure at input 2",
+      "batch 4 drains real closes and preserves ordered failure at input 5",
+      "batch 4 publishes cache only after every later batch succeeds",
+      "batch 8 holds exactly 8 real record handles with no next reader",
+      "batch 8 drains real closes and preserves ordered failure at input 2",
+      "batch 8 drains real closes and preserves ordered failure at input 5",
+      "batch 8 publishes cache only after every later batch succeeds",
+      "list rejects complete-frame corruption before cleanup or eviction in both arms",
+      "purge rejects complete-frame corruption before cleanup or eviction in both arms",
+      "putVerified rejects complete-frame corruption before cleanup or eviction in both arms",
+      "both arms read every mixed/legacy/Unicode record on fresh instances with identical exact recovery",
+      "both arms enforce identical physical quotas and chronological verified eviction",
+      "both arms honor mixed writer deadlines and shortened reader TTL identically",
+      "the same eight-reader witness rejects an isolated in-memory ninth-reader mutation",
+      "all controls and the in-memory mutant preserve every frozen source and compiled module"
+    ],
+    "batchNineMutationIncludedWithin17": true,
+    "intendedMutationAssertion": "BATCH_LIMIT_REACHED_EXCESS_READER; actual 9, expected 8",
+    "validationLogSha256": "d39f97bf31fa48837a5c1f5e83798d66662691a67dc55a85f3e535a06109081a",
+    "architectureDocumentationCounts": {
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "studyLogSha256": "097212d9af0b497c58e98b052cf6abbf3e88ecf07b396a411c0c7f230c23a942",
+    "newExecutionByAuditor": false
+  },
+  "immutableInputs": {
+    "cpuZipSha256": "dbf56787a2534f6ab06ea8ffb01dd94649b3a4c20a344003e5be25c6871214d2",
+    "cpuZipBytes": 11696507,
+    "cpuEntries": 544,
+    "cpuExpandedBytes": 36711960,
+    "sizedZipSha256": "560e5271a8761903f93773c394596107388c0267477a7d36d24160d354527e8b",
+    "sizedZipBytes": 10227346,
+    "sizedEntries": 2692,
+    "sizedExpandedBytes": 94635207,
+    "bothNestedArchiveCrcChecksPassed": true,
+    "cpuReportSha256": "b906548d04bde30a64ccd0c0fce1ee0fcd0a1a1b3b55d107262c666b535266ce",
+    "workerReportSha256": "607a312c409bf694de87ed2a32f8f393df032246198ddca49211393d6ac904e3",
+    "consumedFiles": 531,
+    "consumedInputManifestSha256": "a1cffd83550f1eb4edf661abd93f5e58b950e82b91f2ca956040cfecba8f9c54",
+    "originalRaw2Records": 176,
+    "existingRaw3Encodings": 176,
+    "historicalActualCliRecallFiles": 176,
+    "all176IndependentUtf8FramesMatchOriginalMetadataAndExactRecallBytes": true,
+    "originalIdsUnique": true,
+    "originalOrderAndTimestampsPreserved": true,
+    "inputBindingSha256": "0a25ae00f3a44e763ead592dd8a3cc0f95f9ab7a2c458662ac1c90b31ee1187c",
+    "raw2Bytes": 9074840,
+    "raw3Bytes": 8188472,
+    "textBytes": 8160136,
+    "earliestExpiry": 1797628149806,
+    "initialExpiryAdmission": {
+      "checkedAt": 1797047717568,
+      "requiredMarginMs": 1800000,
+      "minimumRemainingMs": 580432238
+    },
+    "recordedFinalInputRehashCount": 531,
+    "negativeHistoricalSizedReaderResultPreserved": true,
+    "historicalTimingUsedInCurrentComparison": false
+  },
+  "environment": {
+    "node": "v22.17.1",
+    "platform": "linux",
+    "arch": "x64",
+    "kernel": "7.0.0-1018-aws",
+    "cpuModel": "Intel(R) Xeon(R) 6975P-C",
+    "logicalCpuCount": 4,
+    "memoryBytes": 16464277504,
+    "githubRunId": "48927757297",
+    "githubRunAttempt": "1",
+    "uvThreadpoolSize": null,
+    "execArgv": []
+  },
+  "populations": [
+    {
+      "scenario": "empty",
+      "records": 0,
+      "physicalBytes": 0,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 0
+      }
+    },
+    {
+      "scenario": "new88",
+      "records": 88,
+      "physicalBytes": 4094236,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 88
+      }
+    },
+    {
+      "scenario": "new176",
+      "records": 176,
+      "physicalBytes": 8188472,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 176
+      }
+    },
+    {
+      "scenario": "mixed176",
+      "records": 176,
+      "physicalBytes": 8616020,
+      "formats": {
+        "hugr-lean/raw/2": 88,
+        "hugr-lean/raw/3": 88
+      }
+    },
+    {
+      "scenario": "legacy176",
+      "records": 176,
+      "physicalBytes": 9074840,
+      "formats": {
+        "hugr-lean/raw/2": 176,
+        "hugr-lean/raw/3": 0
+      }
+    }
+  ],
+  "counts": {
+    "observations": 30,
+    "pairs": 15,
+    "nonemptyObservations": 24,
+    "emptyObservations": 6,
+    "listingRows": 3696,
+    "rootSnapshots": 90,
+    "fileSnapshotReceipts": 11088,
+    "actualGetReadbackFiles": 72,
+    "actualGetBytes": 2604780,
+    "getFormats": {
+      "hugr-lean/raw/3": 42,
+      "hugr-lean/raw/2": 30
+    },
+    "firstArmCounts": {
+      "baseline": 8,
+      "candidate": 7
+    },
+    "correctnessErrors": 0,
+    "benchmarkReruns": 0
+  },
+  "byteAndReadbackProof": {
+    "allListingRowsIndependentlyReconstructed": true,
+    "allSnapshotFileHashesAndDecodedValuesBoundToFrozenInputs": true,
+    "allWithinObservationSnapshotsIdentical": true,
+    "all15PairsHaveIdenticalCompleteInputInventories": true,
+    "all72GetBytesEqualOriginalCliRecallBytes": true,
+    "readbackBindingsSha256": "77a154b1462308a64d4070c566f4d47efbb924db7620467df4a5b701d70f02e4",
+    "pairedInventories": [
+      {
+        "repeat": 0,
+        "scenario": "empty",
+        "records": 0,
+        "physicalBytes": 0,
+        "formats": {
+          "hugr-lean/raw/2": 0,
+          "hugr-lean/raw/3": 0
+        },
+        "completeCurrentBytesMatchedSameInput": true,
+        "completeListingMatched": true,
+        "inventorySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "repeat": 0,
+        "scenario": "new88",
+        "records": 88,
+        "physicalBytes": 4094236,
+        "formats": {
+          "hugr-lean/raw/2": 0,
+          "hugr-lean/raw/3": 88
+        },
+        "completeCurrentBytesMatchedSameInput": true,
+        "completeListingMatched": true,
+        "inventorySha256": "75358028ddc99261b4e4617a3e77e390e5be85de956e797027ca6b7adfffedf1"
+      },
+      {
+        "repeat": 0,
+        "scenario": "new176",
+        "records": 176,
+        "physicalBytes": 8188472,
+        "formats": {
+          "hugr-lean/raw/2": 0,
+          "hugr-lean/raw/3": 176
+        },
+        "completeCurrentBytesMatchedSameInput": true,
+        "completeListingMatched": true,
+        "inventorySha256": "430494793c6839eba38b0ca0914ebc909e305948252700c9a2040ba19067bfca"
+      },
+      {
+        "repeat": 0,
+        "scenario": "mixed176",
+        "records": 176,
+        "physicalBytes": 8616020,
+        "formats": {
+          "hugr-lean/raw/2": 88,
+          "hugr-lean/raw/3": 88
+        },
+        "completeCurrentBytesMatchedSameInput": true,
+        "completeListingMatched": true,
+        "inventorySha256": "4ecfd92de1ce072d0ca22b9ac0a5335b07a785fcc6c89685724ef04c310dd2a8"
+      },
+      {
+        "repeat": 0,
+        "scenario": "legacy176",
+        "records": 176,
+        "physicalBytes": 9074840,
+        "formats": {
+          "hugr-lean/raw/2": 176,
+          "hugr-lean/raw/3": 0
+        },
+        "completeCurrentBytesMatchedSameInput": true,
+        "completeListingMatched": true,
+        "inventorySha256": "441b703f49f81bf39f5c4460925adbd7a9346b2851f814dfb5c45c98137f5ea6"
+      },
+      {
+        "repeat": 1,
+        "scenario": "empty",
+        "records": 0,
+        "physicalBytes": 0,
+        "formats": {
+          "hugr-lean/raw/2": 0,
+          "hugr-lean/raw/3": 0
+        },
+        "completeCurrentBytesMatchedSameInput": true,
+        "completeListingMatched": true,
+        "inventorySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "repeat": 1,
+        "scenario": "new88",
+        "records": 88,
+        "physicalBytes": 4094236,
+        "formats": {
+          "hugr-lean/raw/2": 0,
+          "hugr-lean/raw/3": 88
+        },
+        "completeCurrentBytesMatchedSameInput": true,
+        "completeListingMatched": true,
+        "inventorySha256": "75358028ddc99261b4e4617a3e77e390e5be85de956e797027ca6b7adfffedf1"
+      },
+      {
+        "repeat": 1,
+        "scenario": "new176",
+        "records": 176,
+        "physicalBytes": 8188472,
+        "formats": {
+          "hugr-lean/raw/2": 0,
+          "hugr-lean/raw/3": 176
+        },
+        "completeCurrentBytesMatchedSameInput": true,
+        "completeListingMatched": true,
+        "inventorySha256": "430494793c6839eba38b0ca0914ebc909e305948252700c9a2040ba19067bfca"
+      },
+      {
+        "repeat": 1,
+        "scenario": "mixed176",
+        "records": 176,
+        "physicalBytes": 8616020,
+        "formats": {
+          "hugr-lean/raw/2": 88,
+          "hugr-lean/raw/3": 88
+        },
+        "completeCurrentBytesMatchedSameInput": true,
+        "completeListingMatched": true,
+        "inventorySha256": "4ecfd92de1ce072d0ca22b9ac0a5335b07a785fcc6c89685724ef04c310dd2a8"
+      },
+      {
+        "repeat": 1,
+        "scenario": "legacy176",
+        "records": 176,
+        "physicalBytes": 9074840,
+        "formats": {
+          "hugr-lean/raw/2": 176,
+          "hugr-lean/raw/3": 0
+        },
+        "completeCurrentBytesMatchedSameInput": true,
+        "completeListingMatched": true,
+        "inventorySha256": "441b703f49f81bf39f5c4460925adbd7a9346b2851f814dfb5c45c98137f5ea6"
+      },
+      {
+        "repeat": 2,
+        "scenario": "empty",
+        "records": 0,
+        "physicalBytes": 0,
+        "formats": {
+          "hugr-lean/raw/2": 0,
+          "hugr-lean/raw/3": 0
+        },
+        "completeCurrentBytesMatchedSameInput": true,
+        "completeListingMatched": true,
+        "inventorySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "repeat": 2,
+        "scenario": "new88",
+        "records": 88,
+        "physicalBytes": 4094236,
+        "formats": {
+          "hugr-lean/raw/2": 0,
+          "hugr-lean/raw/3": 88
+        },
+        "completeCurrentBytesMatchedSameInput": true,
+        "completeListingMatched": true,
+        "inventorySha256": "75358028ddc99261b4e4617a3e77e390e5be85de956e797027ca6b7adfffedf1"
+      },
+      {
+        "repeat": 2,
+        "scenario": "new176",
+        "records": 176,
+        "physicalBytes": 8188472,
+        "formats": {
+          "hugr-lean/raw/2": 0,
+          "hugr-lean/raw/3": 176
+        },
+        "completeCurrentBytesMatchedSameInput": true,
+        "completeListingMatched": true,
+        "inventorySha256": "430494793c6839eba38b0ca0914ebc909e305948252700c9a2040ba19067bfca"
+      },
+      {
+        "repeat": 2,
+        "scenario": "mixed176",
+        "records": 176,
+        "physicalBytes": 8616020,
+        "formats": {
+          "hugr-lean/raw/2": 88,
+          "hugr-lean/raw/3": 88
+        },
+        "completeCurrentBytesMatchedSameInput": true,
+        "completeListingMatched": true,
+        "inventorySha256": "4ecfd92de1ce072d0ca22b9ac0a5335b07a785fcc6c89685724ef04c310dd2a8"
+      },
+      {
+        "repeat": 2,
+        "scenario": "legacy176",
+        "records": 176,
+        "physicalBytes": 9074840,
+        "formats": {
+          "hugr-lean/raw/2": 176,
+          "hugr-lean/raw/3": 0
+        },
+        "completeCurrentBytesMatchedSameInput": true,
+        "completeListingMatched": true,
+        "inventorySha256": "441b703f49f81bf39f5c4460925adbd7a9346b2851f814dfb5c45c98137f5ea6"
+      }
+    ]
+  },
+  "observations": [
+    {
+      "orderIndex": 0,
+      "repeat": 0,
+      "scenario": "empty",
+      "firstArm": "baseline",
+      "lane": "baseline",
+      "scanConcurrency": 4,
+      "elapsedMs": 4.099505999999991,
+      "records": 0,
+      "physicalBytes": 0,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 0
+      },
+      "readbacks": 0,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 1,
+      "repeat": 0,
+      "scenario": "empty",
+      "firstArm": "baseline",
+      "lane": "candidate",
+      "scanConcurrency": 8,
+      "elapsedMs": 2.1592740000000106,
+      "records": 0,
+      "physicalBytes": 0,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 0
+      },
+      "readbacks": 0,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 2,
+      "repeat": 0,
+      "scenario": "new88",
+      "firstArm": "candidate",
+      "lane": "candidate",
+      "scanConcurrency": 8,
+      "elapsedMs": 10.417693999999983,
+      "records": 88,
+      "physicalBytes": 4094236,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 88
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 3,
+      "repeat": 0,
+      "scenario": "new88",
+      "firstArm": "candidate",
+      "lane": "baseline",
+      "scanConcurrency": 4,
+      "elapsedMs": 7.640480000000025,
+      "records": 88,
+      "physicalBytes": 4094236,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 88
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 4,
+      "repeat": 0,
+      "scenario": "new176",
+      "firstArm": "baseline",
+      "lane": "baseline",
+      "scanConcurrency": 4,
+      "elapsedMs": 13.917753000000005,
+      "records": 176,
+      "physicalBytes": 8188472,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 176
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 5,
+      "repeat": 0,
+      "scenario": "new176",
+      "firstArm": "baseline",
+      "lane": "candidate",
+      "scanConcurrency": 8,
+      "elapsedMs": 10.460059999999999,
+      "records": 176,
+      "physicalBytes": 8188472,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 176
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 6,
+      "repeat": 0,
+      "scenario": "mixed176",
+      "firstArm": "candidate",
+      "lane": "candidate",
+      "scanConcurrency": 8,
+      "elapsedMs": 18.487539000000083,
+      "records": 176,
+      "physicalBytes": 8616020,
+      "formats": {
+        "hugr-lean/raw/2": 88,
+        "hugr-lean/raw/3": 88
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 7,
+      "repeat": 0,
+      "scenario": "mixed176",
+      "firstArm": "candidate",
+      "lane": "baseline",
+      "scanConcurrency": 4,
+      "elapsedMs": 19.459651000000008,
+      "records": 176,
+      "physicalBytes": 8616020,
+      "formats": {
+        "hugr-lean/raw/2": 88,
+        "hugr-lean/raw/3": 88
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 8,
+      "repeat": 0,
+      "scenario": "legacy176",
+      "firstArm": "baseline",
+      "lane": "baseline",
+      "scanConcurrency": 4,
+      "elapsedMs": 26.298473000000058,
+      "records": 176,
+      "physicalBytes": 9074840,
+      "formats": {
+        "hugr-lean/raw/2": 176,
+        "hugr-lean/raw/3": 0
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 9,
+      "repeat": 0,
+      "scenario": "legacy176",
+      "firstArm": "baseline",
+      "lane": "candidate",
+      "scanConcurrency": 8,
+      "elapsedMs": 25.936889000000065,
+      "records": 176,
+      "physicalBytes": 9074840,
+      "formats": {
+        "hugr-lean/raw/2": 176,
+        "hugr-lean/raw/3": 0
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 10,
+      "repeat": 1,
+      "scenario": "empty",
+      "firstArm": "candidate",
+      "lane": "candidate",
+      "scanConcurrency": 8,
+      "elapsedMs": 2.244948000000022,
+      "records": 0,
+      "physicalBytes": 0,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 0
+      },
+      "readbacks": 0,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 11,
+      "repeat": 1,
+      "scenario": "empty",
+      "firstArm": "candidate",
+      "lane": "baseline",
+      "scanConcurrency": 4,
+      "elapsedMs": 1.5053329999998368,
+      "records": 0,
+      "physicalBytes": 0,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 0
+      },
+      "readbacks": 0,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 12,
+      "repeat": 1,
+      "scenario": "new88",
+      "firstArm": "baseline",
+      "lane": "baseline",
+      "scanConcurrency": 4,
+      "elapsedMs": 6.353849000000082,
+      "records": 88,
+      "physicalBytes": 4094236,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 88
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 13,
+      "repeat": 1,
+      "scenario": "new88",
+      "firstArm": "baseline",
+      "lane": "candidate",
+      "scanConcurrency": 8,
+      "elapsedMs": 6.72678800000017,
+      "records": 88,
+      "physicalBytes": 4094236,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 88
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 14,
+      "repeat": 1,
+      "scenario": "new176",
+      "firstArm": "candidate",
+      "lane": "candidate",
+      "scanConcurrency": 8,
+      "elapsedMs": 11.117328999999927,
+      "records": 176,
+      "physicalBytes": 8188472,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 176
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 15,
+      "repeat": 1,
+      "scenario": "new176",
+      "firstArm": "candidate",
+      "lane": "baseline",
+      "scanConcurrency": 4,
+      "elapsedMs": 11.873606999999993,
+      "records": 176,
+      "physicalBytes": 8188472,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 176
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 16,
+      "repeat": 1,
+      "scenario": "mixed176",
+      "firstArm": "baseline",
+      "lane": "baseline",
+      "scanConcurrency": 4,
+      "elapsedMs": 19.002574000000095,
+      "records": 176,
+      "physicalBytes": 8616020,
+      "formats": {
+        "hugr-lean/raw/2": 88,
+        "hugr-lean/raw/3": 88
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 17,
+      "repeat": 1,
+      "scenario": "mixed176",
+      "firstArm": "baseline",
+      "lane": "candidate",
+      "scanConcurrency": 8,
+      "elapsedMs": 19.398561999999856,
+      "records": 176,
+      "physicalBytes": 8616020,
+      "formats": {
+        "hugr-lean/raw/2": 88,
+        "hugr-lean/raw/3": 88
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 18,
+      "repeat": 1,
+      "scenario": "legacy176",
+      "firstArm": "candidate",
+      "lane": "candidate",
+      "scanConcurrency": 8,
+      "elapsedMs": 26.447532999999567,
+      "records": 176,
+      "physicalBytes": 9074840,
+      "formats": {
+        "hugr-lean/raw/2": 176,
+        "hugr-lean/raw/3": 0
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 19,
+      "repeat": 1,
+      "scenario": "legacy176",
+      "firstArm": "candidate",
+      "lane": "baseline",
+      "scanConcurrency": 4,
+      "elapsedMs": 26.318806000000222,
+      "records": 176,
+      "physicalBytes": 9074840,
+      "formats": {
+        "hugr-lean/raw/2": 176,
+        "hugr-lean/raw/3": 0
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 20,
+      "repeat": 2,
+      "scenario": "empty",
+      "firstArm": "baseline",
+      "lane": "baseline",
+      "scanConcurrency": 4,
+      "elapsedMs": 1.4657860000002074,
+      "records": 0,
+      "physicalBytes": 0,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 0
+      },
+      "readbacks": 0,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 21,
+      "repeat": 2,
+      "scenario": "empty",
+      "firstArm": "baseline",
+      "lane": "candidate",
+      "scanConcurrency": 8,
+      "elapsedMs": 1.7160570000000916,
+      "records": 0,
+      "physicalBytes": 0,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 0
+      },
+      "readbacks": 0,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 22,
+      "repeat": 2,
+      "scenario": "new88",
+      "firstArm": "candidate",
+      "lane": "candidate",
+      "scanConcurrency": 8,
+      "elapsedMs": 6.62324899999976,
+      "records": 88,
+      "physicalBytes": 4094236,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 88
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 23,
+      "repeat": 2,
+      "scenario": "new88",
+      "firstArm": "candidate",
+      "lane": "baseline",
+      "scanConcurrency": 4,
+      "elapsedMs": 7.57897099999991,
+      "records": 88,
+      "physicalBytes": 4094236,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 88
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 24,
+      "repeat": 2,
+      "scenario": "new176",
+      "firstArm": "baseline",
+      "lane": "baseline",
+      "scanConcurrency": 4,
+      "elapsedMs": 11.669580000000678,
+      "records": 176,
+      "physicalBytes": 8188472,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 176
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 25,
+      "repeat": 2,
+      "scenario": "new176",
+      "firstArm": "baseline",
+      "lane": "candidate",
+      "scanConcurrency": 8,
+      "elapsedMs": 17.1912140000004,
+      "records": 176,
+      "physicalBytes": 8188472,
+      "formats": {
+        "hugr-lean/raw/2": 0,
+        "hugr-lean/raw/3": 176
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 26,
+      "repeat": 2,
+      "scenario": "mixed176",
+      "firstArm": "candidate",
+      "lane": "candidate",
+      "scanConcurrency": 8,
+      "elapsedMs": 17.304501000000528,
+      "records": 176,
+      "physicalBytes": 8616020,
+      "formats": {
+        "hugr-lean/raw/2": 88,
+        "hugr-lean/raw/3": 88
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 27,
+      "repeat": 2,
+      "scenario": "mixed176",
+      "firstArm": "candidate",
+      "lane": "baseline",
+      "scanConcurrency": 4,
+      "elapsedMs": 24.487879000000248,
+      "records": 176,
+      "physicalBytes": 8616020,
+      "formats": {
+        "hugr-lean/raw/2": 88,
+        "hugr-lean/raw/3": 88
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 28,
+      "repeat": 2,
+      "scenario": "legacy176",
+      "firstArm": "baseline",
+      "lane": "baseline",
+      "scanConcurrency": 4,
+      "elapsedMs": 25.166363000000274,
+      "records": 176,
+      "physicalBytes": 9074840,
+      "formats": {
+        "hugr-lean/raw/2": 176,
+        "hugr-lean/raw/3": 0
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    },
+    {
+      "orderIndex": 29,
+      "repeat": 2,
+      "scenario": "legacy176",
+      "firstArm": "baseline",
+      "lane": "candidate",
+      "scanConcurrency": 8,
+      "elapsedMs": 25.30438199999935,
+      "records": 176,
+      "physicalBytes": 9074840,
+      "formats": {
+        "hugr-lean/raw/2": 176,
+        "hugr-lean/raw/3": 0
+      },
+      "readbacks": 3,
+      "state": "PASS"
+    }
+  ],
+  "recomputedSummary": {
+    "empty": {
+      "pairs": [
+        {
+          "repeat": 0,
+          "baselineMs": 4.099505999999991,
+          "candidateMs": 2.1592740000000106,
+          "differenceMs": -1.9402319999999804,
+          "ratio": 0.5267156579353744,
+          "candidateFaster": true
+        },
+        {
+          "repeat": 1,
+          "baselineMs": 1.5053329999998368,
+          "candidateMs": 2.244948000000022,
+          "differenceMs": 0.7396150000001853,
+          "ratio": 1.4913298253610765,
+          "candidateFaster": false
+        },
+        {
+          "repeat": 2,
+          "baselineMs": 1.4657860000002074,
+          "candidateMs": 1.7160570000000916,
+          "differenceMs": 0.2502709999998842,
+          "ratio": 1.1707418408961805,
+          "candidateFaster": false
+        }
+      ],
+      "baselineMedianMs": 1.5053329999998368,
+      "candidateMedianMs": 2.1592740000000106,
+      "ratioOfMedians": 1.4344161723686684,
+      "wins": 1,
+      "candidateAllBelow10Ms": true,
+      "medianReductionPercent": -43.44161723686683,
+      "candidateBelow10Count": 3
+    },
+    "new88": {
+      "pairs": [
+        {
+          "repeat": 0,
+          "baselineMs": 7.640480000000025,
+          "candidateMs": 10.417693999999983,
+          "differenceMs": 2.777213999999958,
+          "ratio": 1.363486848993774,
+          "candidateFaster": false
+        },
+        {
+          "repeat": 1,
+          "baselineMs": 6.353849000000082,
+          "candidateMs": 6.72678800000017,
+          "differenceMs": 0.3729390000000876,
+          "ratio": 1.0586949737080757,
+          "candidateFaster": false
+        },
+        {
+          "repeat": 2,
+          "baselineMs": 7.57897099999991,
+          "candidateMs": 6.62324899999976,
+          "differenceMs": -0.9557220000001507,
+          "ratio": 0.8738981848591105,
+          "candidateFaster": true
+        }
+      ],
+      "baselineMedianMs": 7.57897099999991,
+      "candidateMedianMs": 6.72678800000017,
+      "ratioOfMedians": 0.8875595380956398,
+      "wins": 1,
+      "candidateAllBelow10Ms": false,
+      "medianReductionPercent": 11.24404619043602,
+      "candidateBelow10Count": 2
+    },
+    "new176": {
+      "pairs": [
+        {
+          "repeat": 0,
+          "baselineMs": 13.917753000000005,
+          "candidateMs": 10.460059999999999,
+          "differenceMs": -3.457693000000006,
+          "ratio": 0.751562410972518,
+          "candidateFaster": true
+        },
+        {
+          "repeat": 1,
+          "baselineMs": 11.873606999999993,
+          "candidateMs": 11.117328999999927,
+          "differenceMs": -0.7562780000000657,
+          "ratio": 0.9363059599328101,
+          "candidateFaster": true
+        },
+        {
+          "repeat": 2,
+          "baselineMs": 11.669580000000678,
+          "candidateMs": 17.1912140000004,
+          "differenceMs": 5.521633999999722,
+          "ratio": 1.4731647582860223,
+          "candidateFaster": false
+        }
+      ],
+      "baselineMedianMs": 11.873606999999993,
+      "candidateMedianMs": 11.117328999999927,
+      "ratioOfMedians": 0.9363059599328101,
+      "wins": 2,
+      "candidateAllBelow10Ms": false,
+      "medianReductionPercent": 6.369404006718993,
+      "candidateBelow10Count": 0
+    },
+    "mixed176": {
+      "pairs": [
+        {
+          "repeat": 0,
+          "baselineMs": 19.459651000000008,
+          "candidateMs": 18.487539000000083,
+          "differenceMs": -0.9721119999999246,
+          "ratio": 0.9500447361568857,
+          "candidateFaster": true
+        },
+        {
+          "repeat": 1,
+          "baselineMs": 19.002574000000095,
+          "candidateMs": 19.398561999999856,
+          "differenceMs": 0.3959879999997611,
+          "ratio": 1.0208386505954277,
+          "candidateFaster": false
+        },
+        {
+          "repeat": 2,
+          "baselineMs": 24.487879000000248,
+          "candidateMs": 17.304501000000528,
+          "differenceMs": -7.1833779999997205,
+          "ratio": 0.706655770391562,
+          "candidateFaster": true
+        }
+      ],
+      "baselineMedianMs": 19.459651000000008,
+      "candidateMedianMs": 18.487539000000083,
+      "ratioOfMedians": 0.9500447361568857,
+      "wins": 2,
+      "candidateAllBelow10Ms": false,
+      "medianReductionPercent": 4.995526384311432,
+      "candidateBelow10Count": 0
+    },
+    "legacy176": {
+      "pairs": [
+        {
+          "repeat": 0,
+          "baselineMs": 26.298473000000058,
+          "candidateMs": 25.936889000000065,
+          "differenceMs": -0.36158399999999347,
+          "ratio": 0.9862507606430232,
+          "candidateFaster": true
+        },
+        {
+          "repeat": 1,
+          "baselineMs": 26.318806000000222,
+          "candidateMs": 26.447532999999567,
+          "differenceMs": 0.12872699999934412,
+          "ratio": 1.0048910653469365,
+          "candidateFaster": false
+        },
+        {
+          "repeat": 2,
+          "baselineMs": 25.166363000000274,
+          "candidateMs": 25.30438199999935,
+          "differenceMs": 0.1380189999990762,
+          "ratio": 1.0054842648498346,
+          "candidateFaster": false
+        }
+      ],
+      "baselineMedianMs": 26.298473000000058,
+      "candidateMedianMs": 25.936889000000065,
+      "ratioOfMedians": 0.9862507606430232,
+      "wins": 1,
+      "candidateAllBelow10Ms": false,
+      "medianReductionPercent": 1.3749239356976806,
+      "candidateBelow10Count": 0
+    }
+  },
+  "gates": {
+    "new176EveryObservationBelow10Ms": false,
+    "new176AllPairedWins": false,
+    "mixedMedianNoHigher": true,
+    "legacyMedianWithin15Percent": true
+  },
+  "decision": {
+    "continueToInstalledFeasibility": false,
+    "new176CandidateBelow10Count": 0,
+    "new176PairedWins": 2,
+    "new176MedianReductionPercent": 6.369404006718993,
+    "emptyAnd88DescriptiveOnly": true,
+    "failurePreservedWithoutRerun": true,
+    "adoptionOrFurtherInstalledMeasurementQualified": false
+  },
+  "limitations": [
+    "This reconciles the single frozen run, not an independent timing replication.",
+    "Three observations per scenario do not establish p95, tail stability, a hard memory bound, eight effective filesystem operations, or the complete installed/native reducer budget.",
+    "Copying and full prechecks warm the filesystem; no cold-cache or fresh-process claim.",
+    "Temporary stores were deleted by the frozen study. Filesystem metadata and live-call provenance are archived receipts bound to source; audit independently checks those receipts against immutable bytes and all archived get outputs, without recreating the stores.",
+    "Both current arms use raw/3 for new populations. Earlier raw2-versus-raw3 and CPU values retain separate identities and are not comparison samples.",
+    "Batch eight deliberately raises the operational resource ceiling and is not promoted. Original raw2 readers cannot decode raw3 frames; migration remains unqualified."
+  ],
+  "errors": []
+}
