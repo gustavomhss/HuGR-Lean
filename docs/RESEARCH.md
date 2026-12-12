@@ -28,6 +28,26 @@ named candidates; they are not reclassified as measurements of these new views.
 Broader W00–W09 operations remain future expansion. The original 8 December
 records below retain their scope and outcomes.
 
+## Model utility closeout — 12 December 2026
+
+The frozen presentation census at
+[`fc5f8ef8`](https://github.com/gustavomhss/HuGR-Lean/commit/fc5f8ef87497d207f5458a29c9f3e93afc1b9744)
+now has **55/55 transforming presentations with linked model evaluation**:
+49 previously linked presentations plus the six residual Bun, Kubernetes and
+failed-flat-TAP presentations. Two identity controls remain outside that
+denominator. Earlier mixed, negative and incomplete results keep their original
+scope; this is completion of evidence linkage, not a universal approval rate.
+The new test-report and IaC views introduced by #261 are outside this census.
+
+The single bounded [#262 collection](https://github.com/gustavomhss/HuGR-Lean/pull/262)
+produced **18/18 correct final answers per arm**, over three paired repetitions
+per presentation. Complete observed tokens fell from 150,407 to 125,976
+(16.24% overall), while the TAP case used 48.60% more tokens and aggregate Lean
+task time was 9.55% higher. The [dated closeout](evidence/MODEL-UTILITY-CLOSEOUT-20261212.md)
+indexes the immutable research evidence, all six case totals, normal optional
+raw access and the static source bridge through `9783beef`. Research executors
+remain on their research branch; no collection is enabled by this index.
+
 ## GitHub Actions matrix logs
 
 Version 0.8.0 ships the foreground Bash/Zsh terminal route from [#217](https://github.com/gustavomhss/HuGR-Lean/pull/217) and the separately qualified generic Linux Bash captured-shell entry from #233 ([qualification](plans/GH-GENERIC-CAPTURE-CANDIDATE.md)); ordinary non-TTY direct Codex, OpenCode and other unqualified routes remain native. Supported use after global activation:
