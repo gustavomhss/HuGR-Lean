@@ -41,6 +41,33 @@ including Node-all and retaining the original single-Node selector as native.
 Keep explicit assertion diagnostics and save partial TAP before subprocess
 error checks so failed preservation probes remain observable under Node 22.
 
+For the unreleased readable reports, use `tests/test-report-summary*.test.ts`,
+`tests/iac-event-summary*.test.ts` and the affected captured-shell checks.
+Keep literal argv selection separate from process admission: both runner and
+relay must use `captured-document.ts`, and the runner must apply
+`captured-shell.ts` to the selected command. No producer flag or reporter
+configuration may be rewritten to make a source eligible. Retain the original
+stdout/stderr/status and distinguish the new manifest disposition from each
+historical research receipt's eligibility flag.
+
+The integrated proof entry is `node scripts/readable-reports-package.mjs
+<absolute-evidence-dir>`. Its independent `readable-reports-source-oracle.mjs` checks
+original diagnostic/spec/event fragments and their source association instead
+of constructing expectations with production parsers. Require normal tarball
+installation, one replay invocation per case, exact native/refusal streams and
+statuses, verified full/partial recall, and cancellation during pending raw
+publication. This is a qualification procedure, not a receipt of publication
+or CI success.
+
+Run `scripts/readable-reports-mutation.mjs <evidence-dir>` with `CANDIDATE_SHA`
+set to the exact candidate when qualifying code changes. Its three test-report
+probes protect prior failures, source lexemes and Playwright output; the IaC
+probe protects literal events. Require the named assertion diagnostic, retain
+partial TAP even on timeout/error, restore exact source bytes in `finally`,
+and verify restored tests before packaging. Keep shared capture/deadline and
+descriptor regressions in scope when changing runner/relay behavior; changing
+only a pure source grammar does not authorize a broader transport.
+
 Keep the activation compiler's `node:util` import inside `buildPreservingEntry`.
 In Node 22.17.1, loading it initializes stderr and can change a shared pipe's
 `O_NONBLOCK` flag before native fallback. Descriptor controls must cover separate

@@ -27,7 +27,7 @@ export function admittedShellCommand(args: readonly string[], entry?: KubectlShe
   const argv = tokenizeCommand(command);
   if (!argv) return;
   if (argv[0] === "gh") return admittedGhActionsShellCommand(args, capturedShell);
-  if (argv[0] === "kubectl" && capturedDocumentReport(command)) return admittedCapturedShellCommand(args, capturedShell);
+  if (capturedDocumentReport(command)) return admittedCapturedShellCommand(args, capturedShell);
   if (admitKubectlPodsJson(argv)) return admittedKubectlShellCommand(args, entry);
   const profile = getProfiles().find((candidate) => candidate.match(argv));
   if (!profile) return;

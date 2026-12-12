@@ -1,5 +1,50 @@
 # Profile manual
 
+## Separate captured-document summaries
+
+The following pure helpers have separate CLI selection and original-output
+recovery. Their presence does not add a `Profile` or an automatic reducer to
+the default registries. The CLI owns native capture authority and accepts the
+complete view, including its verified raw footer, only when it is smaller.
+
+`test-report-summary.ts` supports the unreleased
+[Vitest/Playwright JSON route](../cli/MANUAL.md#readable-test-reports). It admits
+bounded complete report objects, reconciles test counts and abbreviates only
+known passed records without populated diagnostic fields. Skips, todo records,
+prior failure messages, flaky results, logs, annotations, attachments and
+unknown record fields retain the whole original assertion/spec span with its
+suite/test pointer. Report and suite fields use their original quoted keys
+and complete value spans. Vitest does not expose every possible retry history;
+an abbreviated pass does not assert a single attempt. Its suite counters
+remain reporter-owned and are not replaced with the number of result files.
+
+The test-report bounds are 1 MiB of UTF-8, the existing duplicate-key-rejecting
+JSON parser's depth/node limits, at most 256 suites and 4,096 reported tests.
+Here the suite bound counts Vitest file-result objects or Playwright suite
+objects, not Vitest's reported nested-suite total. Playwright traversal
+additionally limits suite depth and tests per spec.
+Unknown envelopes, inconsistent totals and unsafe text refuse the summary;
+unknown material in retained records stays literal. The
+[source manifest](../../fixtures/test-reports/SOURCES.md) records the observed
+Vitest 3.2.4/Playwright 1.56.1 captures and the native Jest controls.
+
+`iac-event-summary.ts` supports the unreleased
+[Terraform/OpenTofu plan-event route](../cli/MANUAL.md#readable-iac-plan-events).
+It requires complete LF-delimited JSON events, at most 1 MiB and 4,096 records,
+the pinned Terraform 1.11.4/OpenTofu 1.9.1 UI 1.2 version envelope, and one
+consistent plan summary. At least two recognized `planned_change` records
+must precede that summary. Each supported create/delete/update/replace row
+keeps original timestamp, resource address, action, reason and provider
+lexemes, and its original line ordinal. Missing reason remains visibly absent.
+The full address, redundant resource fields and plan totals must agree.
+
+Every other event, including version, diagnostics, unknown event types,
+summary and output tail, remains byte-exact in source order. Extra or ambiguous
+planned-change fields refuse the whole summary. These
+[retained sources](../../fixtures/iac-events/SOURCES.md) do not admit apply,
+destroy, import, `show -json` or a different command/version envelope. Both
+new helpers keep I/O, raw storage and process completion in the CLI layer.
+
 `kubectl-nodes.ts` supports the separate unreleased
 [Node capture route](../../docs/KUBECTL-NODES.md). It preserves complete original
 labels/spec and every non-image status value, using original quoted keys and
@@ -46,6 +91,8 @@ command is unsupported. Unverified headers retain their evidence. Native nested
 TAP failures keep their original indentation, assertion body and exact diagnostic
 continuation range instead of showing only the later parent-suite failure.
 
+## Registered profiles
+
 `profiles`, `runnerProfiles`, and `formatProfiles` are internal readonly arrays, not package subpath exports. Consumers use `filter` from `hugr-lean/core`.
 Each entry implements `match(argv): boolean` and `reduce(output, observation): Reduction | undefined`; core resolves identity and validates/renders the result. Docker and Turbo were published in 0.8.0; see the [extension guide](../../docs/EXTENSIONS.md).
 
@@ -73,7 +120,7 @@ Each entry implements `match(argv): boolean` and `reduce(output, observation): R
 | `pyright` | Direct/absolute --outputjson followed by ASCII literal paths; schema version exactly 1.1.408, no error diagnostics | Canonical layout only; all warning/info/version/time/count/metric tokens and native two-LF EOF retained |
 | `pylint` | Direct/absolute or python/python3 -m pylint; explicit --output-format=json/json2, flags before ASCII .py operands; 4.0.4 captures | Separate diagnostic-array vs messages/statistics schema; canonical layout only; every token and whole terminal whitespace retained; clean JSON2 score 10.0 refused |
 
-Launchers are per-row, never inferred from npm scripts or rewritten Node commands. Explicit Jest/Vitest reporter flags decline; config-only reporters cannot be authenticated from argv/grammar, so whole-row retention protects admitted shapes. Core-owned safe presentation normalization remains distinct from plaintext reduction.
+Launchers are per-row, never inferred from npm scripts or rewritten Node commands. In this registered profile table, explicit Jest/Vitest reporter flags decline; config-only reporters cannot be authenticated from argv/grammar, so whole-row retention protects admitted shapes. The separate captured-document JSON selector above does not change those profiles. Core-owned safe presentation normalization remains distinct from plaintext reduction.
 All reductions require complete shell exit 0. Controls, unknown rows, inconsistent summaries and unsupported layouts refuse; supported warnings/logs survive. [Core](../core/MANUAL.md) owns conditional SGR handling. T01/pnpm/ESLint/Biome/Go JSON/Pyright/Pylint require unknown presentation; layout bounds differ, so LF/CRLF support is not universal.
 Closed limits include Cargo-test <=64 argv, <=8 packages/excludes/skips, <=16 features/1024 characters, <=128-character target; Go text count <=100, parallel <=256, name depth <=128; T01 <=128 unique projects, final root binding and exact EOF. pnpm <=1,048,576 UTF-16 units/10,000 rows, counters <=1,000,000 and package count <=10,000. These local caps supplement core UTF-8 input limits; source spans remain UTF-16.
 Ruff/Pyright/Pylint share [json-layout.ts](json-layout.ts): parse/schema first, compact only outside-string whitespace, require canonical token round-trip. Duplicate keys/alternate escapes/noncanonical numbers refuse; no JSON reserialization. Pyright requires exactly native two-LF ending; Pylint requires LF-ending full terminal whitespace. Optional Pylint flags: --persistent=no, --jobs=1, --exit-zero, --reports=yes, --rcfile=PATH, each once. Actual exit 0 is always required, even without --exit-zero.

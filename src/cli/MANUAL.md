@@ -56,6 +56,66 @@ hugr-lean --version
 
 ## Native shell selection
 
+### Readable test reports
+
+The unreleased `test-report-summary.ts` route selects these literal commands
+through `captured-document.ts`:
+
+```text
+vitest run --reporter=json --config vitest.config.mjs
+playwright test --reporter=json --config playwright.config.cjs
+```
+
+The existing configured Linux Bash capture requires one non-login `-c`
+command, `/dev/null` stdin and distinct stdout/stderr sockets. `runner.ts`
+asks `captured-shell.ts` to authorize that boundary; a report selection alone
+does not authorize capture. The relay requires complete exit-0 stdout and
+empty stderr, with a 1 MiB input limit and 2-second idle/reply budgets for
+these reports. Unknown commands, failed or incomplete output, unsupported
+destinations and interrupted recovery keep native output and status.
+
+The JSON view abbreviates known passed records without reported diagnostics.
+Skips, todo records, earlier failures, flaky results, logs, annotations,
+attachments and unknown record fields retain the complete original test
+object and its suite/test source pointer. Report and suite fields retain
+their original quoted keys and value spans. Vitest's final `passed` status
+does not establish that there was only one attempt; populated
+`failureMessages` always prevent abbreviation. The
+[retained sources](../../fixtures/test-reports/SOURCES.md) record Vitest
+3.2.4 and Playwright 1.56.1; the archived Jest commands remain native.
+
+The CLI publishes a view only after `RawStore.putVerified` saves and reads
+back the complete original and the view including its normal `hugr-lean
+recall ID` footer is smaller. Full, line-range and literal-search recall
+use the existing default raw store. The separate legacy plain Jest/Vitest
+profiles and `filter` command retain their existing contracts.
+
+### Readable IaC plan events
+
+The unreleased `iac-event-summary.ts` route selects only these existing
+literal command spellings, without adding or rewriting any producer argument:
+
+```text
+terraform plan -input=false -refresh=false -lock=false -json -out=change.plan
+tofu plan -input=false -refresh=false -lock=false -json -out=change.plan
+```
+
+It uses the same successful complete captured-document boundary, limits and
+verified default raw publication as the test-report route. The
+[retained sources](../../fixtures/iac-events/SOURCES.md) pin Terraform
+1.11.4 or OpenTofu 1.9.1 with UI 1.2. Recognized `planned_change` records
+become readable lines containing their original timestamp, address, action,
+reason and provider lexemes. Version, summary, diagnostics, unknown events
+and output tails remain literal and in source order. The profile validates
+the declared plan totals against every recognized change.
+
+Apply/destroy, `show -json`, alternate argv, other version envelopes,
+nonzero outcomes, stderr, incomplete events and ambiguous planned changes
+remain native. The summary describes the observed plan; it does not execute
+or approve an infrastructure change. These selectors are outside the core
+profile and automatic reducer registries. Current publication and integrated
+qualification status remain in [delivery status](../../docs/DELIVERY.md).
+
 ### Readable Node inventories
 
 The unreleased [Node summary](../../docs/KUBECTL-NODES.md) accepts only

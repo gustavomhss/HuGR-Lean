@@ -22,6 +22,47 @@ env:
   PACKAGE_VERSION: ${{ inputs.version }}
   ARCHIVE_SHA256: ${{ inputs.archive_sha256 }}
 jobs:
+  readable-reports:
+    name: Retained reports / exact archive / bash
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.archive_name }}
+          path: ${{ runner.temp }}/exact-release
+      - name: Verify immutable source and supplied publication archive
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/readable-reports-evidence"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$GITHUB_SHA" = "$CANDIDATE_SHA"
+          python3 scripts/verify-release-archive.py "$RUNNER_TEMP/exact-release" "$CANDIDATE_SHA" "$PACKAGE_VERSION" "$ARCHIVE_SHA256"
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby python3 gcc
+      - name: Verify retained sources, native outcomes and exact recall without repacking
+        run: node scripts/readable-reports-package.mjs "$RUNNER_TEMP/readable-reports-evidence" "$RUNNER_TEMP/exact-release/hugr-lean-$PACKAGE_VERSION.tgz"
+      - name: Verify the closed archive and source remained unchanged
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 scripts/verify-release-archive.py "$RUNNER_TEMP/exact-release" "$CANDIDATE_SHA" "$PACKAGE_VERSION" "$ARCHIVE_SHA256"
+          git diff --exit-code
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-closed-readable-reports-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/readable-reports-evidence/
+          if-no-files-found: error
+          retention-days: 30
   native:
     runs-on: ubuntu-24.04
     timeout-minutes: 25

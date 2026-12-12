@@ -4,13 +4,21 @@
 
 The latest versioned publication is [v0.9.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.9.0), confirmed in GitHub and the npm registry on 12 December 2026. Its frozen source [`493d56c7`](https://github.com/gustavomhss/HuGR-Lean/commit/493d56c78123c182305ed09e36a02ac6ed3a61e5) includes the integrated GraphQL and readable-output corrections. The [original release run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49009085268) qualified the closed archive and completed npm publication. A separate recovery subsequently verified the registry bytes and created the GitHub Release; both execution receipts are recorded below. See [delivery status](DELIVERY.md), [release gate](RELEASE.md), [extension guide](EXTENSIONS.md) and the historical [0.8.0 showcase claim sheet](SHOWCASE-0.8.0.md).
 
-Later delivery source also includes the unreleased Deployment inventory summary
-from [PR #257](https://github.com/gustavomhss/HuGR-Lean/pull/257) and ReplicaSet
-ownership/status summary from [PR #258](https://github.com/gustavomhss/HuGR-Lean/pull/258).
-The subsequent [Node inventory summary](KUBECTL-NODES.md) is also unreleased.
-All three implementations are outside the published 0.9.0 release, even when the
-development manifest says 0.9.0; their source and future archives do not inherit
-the frozen release's identity.
+The next development candidate is **0.10.0, not yet published**. It includes the
+[Deployment](KUBECTL-DEPLOYMENTS.md) #257, [ReplicaSet](KUBECTL-REPLICASETS.md) #258
+and [Node](KUBECTL-NODES.md) #259 inventories, readable
+[Vitest/Playwright reports](TEST-REPORTS.md) and completed
+[Terraform/OpenTofu plan events](IAC-PLAN-EVENTS.md). All five additions are outside
+the frozen 0.9.0 archive. The [finite closeout](plans/operation-dominance/CLOSEOUT-2026-12.md)
+tracks final integrated CI, installed byte/recovery evidence and publication;
+those results remain pending, with no 0.10.0 archive digest or registry receipt
+claimed here.
+
+The prospective release uses the unchanged canonical general checks on Linux,
+macOS and Windows and seven native Linux lanes over the same checked archive:
+the six existing lanes plus `readable-reports`. The new lane must consume the
+exact archive from the release pack job; a separate local pack or the published
+0.9.0 digest cannot substitute for that identity. See the [release gate](RELEASE.md).
 
 ## Published 0.9.0 — artifact identity
 

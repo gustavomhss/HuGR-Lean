@@ -17,12 +17,26 @@
 
 ## Change impact
 
-- `captured-shell.ts` is shared by the GH, Deployment, ReplicaSet and Node capture selectors;
+- `captured-shell.ts` is shared by the GH, Deployment, ReplicaSet, Node,
+  test-report and IaC event capture selectors;
   weakening it can affect native pipes, startup behavior or output destinations.
   `captured-document.ts` must be used by both runner and relay so asynchronous
   recovery retains the existing cancellation/deadline behavior. Check all three
   resource routes plus GH, original owner/status/spec evidence, native failures
   and exact default recall. Node catalog omission must not hide unknown fields.
+- `test-report-summary.ts` and `iac-event-summary.ts` affect only their literal
+  complete-document commands. Changing their grammar or verified-raw footer can
+  omit test diagnostics or IaC events, expose a record under the wrong source
+  pointer, or publish without recoverable original bytes. Recheck archived
+  streams, independent source associations, nonzero/stderr refusals and full
+  recall with the readable-report package proof. Legacy plain runner profiles,
+  explicit `filter` and default automatic registries retain their scope.
+- `runner.ts` must route selected reports through the existing capture guard
+  before replacing descriptors. A new selector match must not admit an ordinary
+  pipe, merged destination, login shell or startup-capable environment. Its
+  document decision also controls cancellation and post-exit delivery, so keep
+  runner/relay selection aligned and verify native fallback while raw save or
+  readback is pending. Report-specific limits must not alter unrelated routes.
 - GitHub Actions log routing uses `gh-actions.ts`, the pure `profiles/gh-actions*` view and RawStore. Changes to asynchronous receipt handling affect the shared document broker also used by curl: run the installed GH PTY/SIGKILL proof and the existing curl SIGKILL regression. Keep budgets scoped to the report and publish only after exact readback; a timed-out reduction may be abandoned only after the broker completes original delivery. The #233 generic shell route also affects `runner.ts`, `shell-relay.ts`, `shell.ts` and `global-run.ts`: preserve unrelated profile limits and signal/status behavior; run the installed generic CI, including global on/off, actual GH source, outer FIFO refusal, extra descriptors, late writers, wrapper death and interrupted recovery.
 - Native-exit acknowledgement affects both document and line collectors. Keep it separate from final delivery/handoff authority; verify handled SIGINT/SIGTERM returning zero, default fatal signals, and post-exit readback interruption. Run `tests/foreground-handled-signals.test.ts` and the installed handled-signal smoke on Linux with Ruby; a skipped local native test is not coverage.
 - Flags/defaults/result rendering affect supplied-output identity, completeness, presentation, exact bytes/newlines, stdout/stderr, and exit statuses 0/1/2; run `tests/cli.test.ts` and [core tests](../../tests/core.test.ts).

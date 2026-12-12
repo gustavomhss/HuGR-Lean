@@ -1,0 +1,301 @@
+{
+  "config": {
+    "configFile": "/home/runner/work/_temp/w03-third-runners/third/playwright-failure/playwright.config.cjs",
+    "rootDir": "/home/runner/work/_temp/w03-third-runners/third/playwright-failure",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHref": "https://github.com/gustavomhss/HuGR-Lean/commit/cc15cd65dddce92e35d68240273332b06010d893",
+        "commitHash": "cc15cd65dddce92e35d68240273332b06010d893",
+        "buildHref": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48213436840"
+      },
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/_temp/w03-third-runners/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/gustavomhss/HuGR-Lean/commit/cc15cd65dddce92e35d68240273332b06010d893",
+            "commitHash": "cc15cd65dddce92e35d68240273332b06010d893",
+            "buildHref": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48213436840"
+          },
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/runner/work/_temp/w03-third-runners/third/playwright-failure",
+        "testIgnore": [],
+        "testMatch": [
+          "*.test.cjs"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "inventory-0.test.cjs",
+      "file": "inventory-0.test.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Inventory / port records",
+          "file": "inventory-0.test.cjs",
+          "line": 3,
+          "column": 6,
+          "specs": [],
+          "suites": [
+            {
+              "title": "receipt validation",
+              "file": "inventory-0.test.cjs",
+              "line": 4,
+              "column": 6,
+              "specs": [
+                {
+                  "title": "repeated receipt — port records [2774b2eef5]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "",
+                      "projectName": "",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 7,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-09T02:29:44.831Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "dbfd472869286a773e01-450c2c7f2a21efa470bb",
+                  "file": "inventory-0.test.cjs",
+                  "line": 5,
+                  "column": 1
+                },
+                {
+                  "title": "Unicode identity — port records [6dd8169c3e]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "",
+                      "projectName": "",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 3,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-09T02:29:44.869Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "dbfd472869286a773e01-ded7f002e66b3fe6f7aa",
+                  "file": "inventory-0.test.cjs",
+                  "line": 6,
+                  "column": 1
+                },
+                {
+                  "title": "missing receipt — port records [e5ca7eaa4e]",
+                  "ok": false,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "",
+                      "projectName": "",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "failed",
+                          "duration": 7,
+                          "error": {
+                            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -2,7 +2,7 @@\u001b[39m\n\u001b[2m    \"ids\": Array [\u001b[22m\n\u001b[2m      \"rótulo-2\",\u001b[22m\n\u001b[2m      \"north-0-2\",\u001b[22m\n\u001b[2m    ],\u001b[22m\n\u001b[2m    \"rejected\": Array [],\u001b[22m\n\u001b[32m-   \"total\": 17,\u001b[39m\n\u001b[31m+   \"total\": 16,\u001b[39m\n\u001b[2m  }\u001b[22m",
+                            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -2,7 +2,7 @@\u001b[39m\n\u001b[2m    \"ids\": Array [\u001b[22m\n\u001b[2m      \"rótulo-2\",\u001b[22m\n\u001b[2m      \"north-0-2\",\u001b[22m\n\u001b[2m    ],\u001b[22m\n\u001b[2m    \"rejected\": Array [],\u001b[22m\n\u001b[32m-   \"total\": 17,\u001b[39m\n\u001b[31m+   \"total\": 16,\u001b[39m\n\u001b[2m  }\u001b[22m\n    at /home/runner/work/_temp/w03-third-runners/third/playwright-failure/inventory-0.test.cjs:7:142",
+                            "location": {
+                              "file": "/home/runner/work/_temp/w03-third-runners/third/playwright-failure/inventory-0.test.cjs",
+                              "column": 142,
+                              "line": 7
+                            },
+                            "snippet": "   5 | test(\"repeated receipt — port records [2774b2eef5]\",()=>{expect(reconcile([{\"id\":\"café-0-0\",\"quantity\":11},{\"id\":\"café-0-0\",\"quantity\":999},{\"id\":\"pallet-0\",\"quantity\":2}])).toEqual({\"ids\":[\"café-0-0\",\"pallet-0\"],\"total\":13,\"rejected\":[]});});\n   6 | test(\"Unicode identity — port records [6dd8169c3e]\",()=>{expect(reconcile([{\"id\":\"東京-0-1\",\"quantity\":-1},{\"id\":\"sku-1\",\"quantity\":12},{\"id\":\"東京-0-1\",\"quantity\":3}])).toEqual({\"ids\":[\"sku-1\",\"東京-0-1\"],\"total\":15,\"rejected\":[\"東京-0-1\"]});});\n>  7 | test(\"missing receipt — port records [e5ca7eaa4e]\",()=>{expect(reconcile([{\"id\":\"rótulo-2\",\"quantity\":3},{\"id\":\"north-0-2\",\"quantity\":13}])).toEqual({\"ids\":[\"rótulo-2\",\"north-0-2\"],\"total\":17,\"rejected\":[]});});\n     |                                                                                                                                              ^\n   8 | });\n   9 | test.describe(\"stock reconciliation\",()=>{\n  10 | test(\"zero balance — port records [c5b756e7fe]\",()=>{expect(reconcile([{\"id\":\"Δ-0-3\",\"quantity\":0},{\"id\":\"石-3\",\"quantity\":0}])).toEqual({\"ids\":[\"Δ-0-3\",\"石-3\"],\"total\":0,\"rejected\":[]});});"
+                          },
+                          "errors": [
+                            {
+                              "location": {
+                                "file": "/home/runner/work/_temp/w03-third-runners/third/playwright-failure/inventory-0.test.cjs",
+                                "column": 142,
+                                "line": 7
+                              },
+                              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -2,7 +2,7 @@\u001b[39m\n\u001b[2m    \"ids\": Array [\u001b[22m\n\u001b[2m      \"rótulo-2\",\u001b[22m\n\u001b[2m      \"north-0-2\",\u001b[22m\n\u001b[2m    ],\u001b[22m\n\u001b[2m    \"rejected\": Array [],\u001b[22m\n\u001b[32m-   \"total\": 17,\u001b[39m\n\u001b[31m+   \"total\": 16,\u001b[39m\n\u001b[2m  }\u001b[22m\n\n   5 | test(\"repeated receipt — port records [2774b2eef5]\",()=>{expect(reconcile([{\"id\":\"café-0-0\",\"quantity\":11},{\"id\":\"café-0-0\",\"quantity\":999},{\"id\":\"pallet-0\",\"quantity\":2}])).toEqual({\"ids\":[\"café-0-0\",\"pallet-0\"],\"total\":13,\"rejected\":[]});});\n   6 | test(\"Unicode identity — port records [6dd8169c3e]\",()=>{expect(reconcile([{\"id\":\"東京-0-1\",\"quantity\":-1},{\"id\":\"sku-1\",\"quantity\":12},{\"id\":\"東京-0-1\",\"quantity\":3}])).toEqual({\"ids\":[\"sku-1\",\"東京-0-1\"],\"total\":15,\"rejected\":[\"東京-0-1\"]});});\n>  7 | test(\"missing receipt — port records [e5ca7eaa4e]\",()=>{expect(reconcile([{\"id\":\"rótulo-2\",\"quantity\":3},{\"id\":\"north-0-2\",\"quantity\":13}])).toEqual({\"ids\":[\"rótulo-2\",\"north-0-2\"],\"total\":17,\"rejected\":[]});});\n     |                                                                                                                                              ^\n   8 | });\n   9 | test.describe(\"stock reconciliation\",()=>{\n  10 | test(\"zero balance — port records [c5b756e7fe]\",()=>{expect(reconcile([{\"id\":\"Δ-0-3\",\"quantity\":0},{\"id\":\"石-3\",\"quantity\":0}])).toEqual({\"ids\":[\"Δ-0-3\",\"石-3\"],\"total\":0,\"rejected\":[]});});\n    at /home/runner/work/_temp/w03-third-runners/third/playwright-failure/inventory-0.test.cjs:7:142"
+                            }
+                          ],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-09T02:29:44.885Z",
+                          "annotations": [],
+                          "attachments": [],
+                          "errorLocation": {
+                            "file": "/home/runner/work/_temp/w03-third-runners/third/playwright-failure/inventory-0.test.cjs",
+                            "column": 142,
+                            "line": 7
+                          }
+                        }
+                      ],
+                      "status": "unexpected"
+                    }
+                  ],
+                  "id": "dbfd472869286a773e01-bde5623a6e389cb6e638",
+                  "file": "inventory-0.test.cjs",
+                  "line": 7,
+                  "column": 1
+                }
+              ]
+            },
+            {
+              "title": "stock reconciliation",
+              "file": "inventory-0.test.cjs",
+              "line": 9,
+              "column": 6,
+              "specs": [
+                {
+                  "title": "zero balance — port records [c5b756e7fe]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "",
+                      "projectName": "",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 8,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-09T02:29:45.536Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "dbfd472869286a773e01-3ca0c8be6d225cf419c5",
+                  "file": "inventory-0.test.cjs",
+                  "line": 10,
+                  "column": 1
+                },
+                {
+                  "title": "distinct order — port records [3dfc8f03df]",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "",
+                      "projectName": "",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 3,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-09T02:29:45.573Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "dbfd472869286a773e01-1afa2294549f06da9529",
+                  "file": "inventory-0.test.cjs",
+                  "line": 11,
+                  "column": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T02:29:44.110Z",
+    "duration": 1497.5749999999998,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -1,6 +1,18 @@
 # Profiles
 
-Internal, pure full-stream parsers for narrow native success grammars and explicit structured interchange formats; the core owns final size acceptance.
+Internal, pure full-stream parsers for narrow native success grammars and explicit structured interchange formats. Core owns final size acceptance for registered reductions; separate captured-document helpers return a candidate body, and CLI owns verified raw publication and the full view's size decision.
+
+The unreleased [test-report-summary.ts](test-report-summary.ts) and
+[iac-event-summary.ts](iac-event-summary.ts) helpers provide readable
+[test reports](../cli/MANUAL.md#readable-test-reports) and
+[IaC plan events](../cli/MANUAL.md#readable-iac-plan-events) through the existing
+CLI captured-document selector. The first abbreviates recognized passed
+records while keeping complete critical/unknown test objects and source
+associations. The second renders recognized planned changes and keeps every
+other event literal, including diagnostics and output tails. Both keep original
+lexemes and require CLI-verified full recovery; neither joins the default
+profile or automatic registry. Their retained sources and maintenance oracles
+are separate from the historical W03/W04 research codecs.
 
 The v1 `kubectl-pods-json.ts` and its view/codec files are a **pure, unregistered prototype** for the
 explicit native `kubectl get pods ... -o json` command. They validate a complete
@@ -43,7 +55,7 @@ an additional core or automatic registry entry. See [provenance](../../docs/GRAP
 ## Scope
 - [runners.ts](runners.ts) is a compatibility collection; defaults delegate existing Cargo/Go behavior through [cargo-test.ts](cargo-test.ts), [cargo-build.ts](cargo-build.ts) and [go-test-text.ts](go-test-text.ts), and reuse [pytest.ts](pytest.ts) plus [node-test.ts](node-test.ts) TAP.
 - [formats.ts](formats.ts): `jest`, `vitest`, `git-status`, `rg`; its compatibility `tsc` stub is excluded from defaults. [tsc.ts](tsc.ts) supplies actual T01 timestamp-only reduction.
-- Jest and Vitest validate existing grammars but retain every source row, including PASS/check markers and timings: config-only reporters can emit the whole stream as user evidence. Plain streams return `passthrough/not_smaller`; legacy plain Jest/Vitest reduction support is withdrawn. Safe presentation normalization remains core-owned.
+- Legacy plain Jest and Vitest profiles validate existing grammars but retain every source row, including PASS/check markers and timings: config-only reporters can emit the whole stream as user evidence. Plain streams return `passthrough/not_smaller`; legacy plain Jest/Vitest reduction support is withdrawn. Safe presentation normalization remains core-owned; the separate captured JSON route does not widen these profiles.
 - [index.ts](index.ts) registers 22 IDs, including cargo-check, Go JSON/mod, pnpm, Clippy, ESLint, Biome, Ruff, Pyright and Pylint. [Manual](MANUAL.md) and [coverage](../../docs/COVERAGE.md) map every ID to source, native pins and witnesses; registration does not imply all variants.
 - Reducers return source-backed `Reduction` or `undefined`; unknown lines, unsupported diagnostics, inconsistent totals, or incomplete/failed observations decline. Admitted diagnostics remain required evidence.
 - No generic deduplication, synthetic runner totals, command execution, or I/O belongs here.

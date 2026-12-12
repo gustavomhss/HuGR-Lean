@@ -16,8 +16,8 @@ keeps the original bytes. See the [native process contract](https://github.com/g
 
 ## Install
 
-This README covers the published 0.9.0 release and explicitly marked unreleased
-development additions. The unversioned npm install command below selects the
+This README covers the published 0.9.0 release and the explicitly marked,
+unpublished 0.10.0 candidate. The unversioned npm install command below selects the
 latest published registry version; this development checkout can contain
 additional features.
 Check `hugr-lean --version` and the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
@@ -210,24 +210,29 @@ range or by literal search; looking up the original is normal use. Required stor
 failure or an unhelpful final size keeps the original presentation. See the
 [summary and recovery contract](https://github.com/gustavomhss/HuGR-Lean/blob/0a6865678e1b5d314089933b9a00f47ab4391d2f/src/core/MANUAL.md).
 
-### Unreleased Kubernetes inventories after the 0.9.0 cut
+### Version 0.10.0 candidate — not yet published
 
-The development source adds readable Deployment lists on the existing Linux
-captured-shell route. Every resource retains its identity and complete original
-status, including condition messages; the full JSON is available through verified
-recall. This addition is outside the published 0.9.0 release and supports one literal
-command form; see [Deployment scope and preservation](https://github.com/gustavomhss/HuGR-Lean/blob/a80fc575d3286c14e422f37db10cb0eaf62c5552/docs/KUBECTL-DEPLOYMENTS.md).
+The next candidate adds five bounded report families on the existing explicitly
+selected Linux Bash captured-shell route. These additions are absent from the
+published 0.9.0 archive; final integrated CI, installed byte results and release
+qualification remain pending in the
+[finite closeout ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/plans/operation-dominance/CLOSEOUT-2026-12.md).
 
-ReplicaSets have a separate unreleased summary on that same captured-shell
-route. It shows the declared Deployment controller reference and keeps the
-complete original `ownerReferences` and `status` visible, with verified full
-JSON recall. It is also absent from 0.9.0. See [ReplicaSet scope and preservation](https://github.com/gustavomhss/HuGR-Lean/blob/8d4f80129ba6be1d44e7324b3e1c647941661149/docs/KUBECTL-REPLICASETS.md).
+| Report | Readable view and retained evidence |
+| --- | --- |
+| [Vitest and Playwright JSON](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/TEST-REPORTS.md) | Abbreviate known passes without reported diagnostics; keep complete retry, flaky, skip, failure-message and unknown records with their source association. Missing attempt history is not inferred. Jest remains native in this addition. |
+| [Terraform and OpenTofu plan events](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/IAC-PLAN-EVENTS.md) | Keep each change's original timestamp, address, action, reason and provider; preserve all other event lines literally and reconcile native plan counts. This is completed plan output, not live streaming or apply/state support. |
+| [Deployments](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/KUBECTL-DEPLOYMENTS.md) | Retain each resource's identity and complete original status, including condition messages. |
+| [ReplicaSets](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/KUBECTL-REPLICASETS.md) | Show the declared Deployment controller reference and keep complete original owner-reference and status blocks. |
+| [Nodes](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/KUBECTL-NODES.md) | Preserve labels/spec and every non-image status value; count known image-catalog entries with full details in raw. Make no health or scheduling inference. |
 
-The separate [Node summary](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/KUBECTL-NODES.md) retains original labels,
-spec and every non-image status value, including diagnostic messages and resource
-quantities. Image catalogs become entry counts with details in the verified
-full JSON. This route is also absent from the published 0.9.0 archive. It admits
-one literal cluster-wide command and does not infer health or schedulability.
+Each family has literal commands and bounded source grammar in its scope guide.
+Only complete exit-zero stdout with empty process stderr can be summarized, and
+the full original is saved and verified before the smaller view appears. Ordinary
+recall retrieves it in full, by line range or by literal search. Direct native
+commands, ordinary pipes/files, unsupported inputs and storage failures retain
+their original behavior. These are captured-document selectors, not new global
+activation programs or default registry entries.
 
 ## Standalone use
 

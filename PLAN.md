@@ -14,6 +14,12 @@ experiments remain on their own branches. Completion is a reviewed product diff,
 focused and installed recovery checks, and Linux CI on this candidate; no further
 model collection is part of this step. Publication remains a separate action.
 
+The subsequent [bounded December closeout](docs/plans/operation-dominance/CLOSEOUT-2026-12.md)
+sets the remaining delivery boundary: readable structured test reports, a finite
+completed IaC event operation, archived SQL research, integrated qualification
+and publication. It separates that delivery from later W00–W09 expansion and
+does not reopen completed GraphQL or Kubernetes research.
+
 ## Scope of this plan
 The frozen profile and exact-evidence rules below describe the conservative filtering pipeline.
 Default summarize mode has a separate lossy/recovery contract in the [core manual](src/core/MANUAL.md)

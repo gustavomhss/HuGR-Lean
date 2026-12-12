@@ -1,0 +1,146 @@
+# W04 readable IaC plan-event delivery — 12 December 2026
+
+Status: integrated source for the next **0.10.0 candidate**, not yet published.
+The final installed-package byte/recovery result, integrated Linux CI and
+release identity remain pending in the common
+[December closeout](CLOSEOUT-2026-12.md). The published 0.9.0 archive does not
+contain this addition.
+
+## Approved finite scope
+
+The owner approved completing the remaining campaign lanes with readable
+summaries, original diagnostic details and ordinary full/partial raw access.
+The [IaC view](../../IAC-PLAN-EVENTS.md) handles only completed plan-event output
+for the two exact commands below:
+
+```sh
+terraform plan -input=false -refresh=false -lock=false -json -out=change.plan
+tofu plan -input=false -refresh=false -lock=false -json -out=change.plan
+```
+
+The pinned event versions are Terraform 1.11.4 / `terraform.ui` and OpenTofu
+1.9.1 / `tofu.ui`, each with UI 1.2. The selector never rewrites another command
+into these forms. Environment, cwd, argument order, native `change.plan` file
+effects, status and signals remain the producer's. State, saved-plan and apply
+routes, generic `plan -json`, altered flags and `-detailed-exitcode` remain
+outside this addition. No new producer execution, cloud call, model trial,
+tokenizer, codec dependency or true-streaming implementation belongs here.
+
+The [native capture boundary](../../NATIVE-PROCESS-CONTRACT.md) remains the
+existing explicitly selected Linux Bash `-c` route with `/dev/null` stdin,
+distinct output sockets, complete successful stdout and empty stderr. Direct
+producer/native-shell invocation, ordinary pipes/files, merged descriptors,
+stdin pipes and unsupported startup environments retain their native behavior.
+The common 1 MiB document and 2-second idle/reduction limits stay unchanged.
+They bound presentation rather than imposing a new plan-execution timeout.
+
+## Preserved records and truthful accounting
+
+Each admitted `planned_change` keeps the original quoted timestamp, resource
+address, action, optional reason and implied provider, together with its
+one-based source line. Address/module/type/name/key and native message must
+agree before duplicated representation is omitted. Absent reason stays
+explicitly absent. The four classified actions are create, delete, update and
+replace; unknown actions or added change fields refuse the whole source.
+
+All other NDJSON records remain literal original lines including their LF and
+source order: version, native count summary, outputs, `noop`, sensitivity flags,
+diagnostics, unknown event types and tail events. A replacement is one original
+resource event contributing to both native add/remove counts. All observed
+actions must reconcile with the original plan counts and native summary message;
+import must be zero. No unclassified action is dropped from totals, no missing
+output event is invented, and no plan event becomes an apply-success claim.
+
+Admission requires a single initial matching version, one plan count summary,
+at least two recognized changes before it, complete duplicate-key-free
+LF-delimited JSON, at most 4,096 records, and the byte bound. Unknown planned
+changes, malformed or partial text, unsupported versions, inconsistent counts,
+nonzero/stderr process outcomes and missed deadlines remain native.
+
+The original stdout is saved and read back through the existing default raw
+store before a replacement is exposed. Its footer includes bytes, SHA-256 and
+`hugr-lean recall <id>`. Full, line-range and literal-search recall use the
+existing [raw lifecycle](../../../src/raw/MANUAL.md), without rerunning the plan.
+Publication requires a smaller complete view including its receipt; no
+percentage floor applies. Failed storage or pending-store cancellation retains
+the original process result through the existing independent relay.
+
+## Source lineage and current disposition
+
+The [fixture provenance](../../../fixtures/iac-events/SOURCES.md) and
+[manifest](../../../fixtures/iac-events/manifest.json) retain the exact bytes,
+original receipts, producer argv/version/binary hashes, run/artifact identities
+and ZIP hashes for all selected observations. Only historical `events` and
+`diagnostic` operations were copied; saved-plan/state captures remain historical
+oracle artifacts.
+
+| Dataset | Historical run | Artifact | Sources | New summaries | Native |
+| --- | --- | --- | ---: | ---: | ---: |
+| initial | [48217228615](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48217228615) | 16243473369 | 6 | 4 | 2 |
+| second | [48218570952](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48218570952) | 16244846549 | 6 | 4 | 2 |
+| third | [48222147950](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48222147950) | 16245686728 | 6 | 4 | 2 |
+| lifecycle | [48223436705](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48223436705) | 16245254856 | 6 | 2 | 4 |
+| independent | [48225032490](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48225032490) | 16248275109 | 8 | 4 | 4 |
+| Total | | | 32 | 18 | 14 |
+
+All 223,198 stdout bytes and empty stderr streams retain their original hashes.
+Each observation has one original producer invocation. The 14 native controls
+are six no-change/output-only captures and eight failed diagnostic requests.
+The latter omit `-out=change.plan` and have original exit 1; both their command
+and outcome remain native. Replay executable names/arguments are declared in
+the manifest and do not imply a new infrastructure run.
+
+The historical producers used disposable Linux amd64 local state, local modules
+and built-in `terraform_data`, with no external provider/backend/credentials.
+Only historical baseline setup applied local data; changed plans were never
+applied. This establishes a controlled source corpus, not cloud/customer
+coverage. The earlier failed lifecycle-oracle run remains documented in its
+historical record and is not silently substituted into the 32 selected sources.
+
+## Implementation, reuse and independent checks
+
+The pure [`iac-event-summary.ts`](../../../src/profiles/iac-event-summary.ts)
+and [`CLI selector`](../../../src/cli/iac-event-summary.ts) provide readable
+projection, two literal command bindings and deferred verified publication.
+Shared selection wires the existing runner/relay; process and raw-store
+implementations are unchanged. The original implementation commit is
+`967d689e8ca6e29da4341c12f0bf1b7ad1ca51ea`.
+
+Identity/address/message checks were adapted from this MIT repository's
+`src/profiles/iac-plan-events.ts` at
+`d98b191790772d858ed0b6a5b6249aa7496663ce`. The pinned
+[event candidate](https://github.com/gustavomhss/HuGR-Lean/blob/d98b191790772d858ed0b6a5b6249aa7496663ce/docs/plans/operation-dominance/W04-IAC-EVENT-CANDIDATE.md),
+[lifecycle qualification](https://github.com/gustavomhss/HuGR-Lean/blob/d98b191790772d858ed0b6a5b6249aa7496663ce/docs/plans/operation-dominance/W04-IAC-E2-HOLDOUT.md)
+and [independent holdout](https://github.com/gustavomhss/HuGR-Lean/blob/d98b191790772d858ed0b6a5b6249aa7496663ce/docs/plans/operation-dominance/W04-IAC-E3-HOLDOUT.md)
+remain research provenance. Their E1/E2/E3 encodings, inverse routines, tokenizer
+and historical scores are not the new readable view. The existing production
+JSON parser supplies bounded source spans and duplicate-key rejection.
+
+An independently generated fixture oracle binds all 424 planned changes to
+their original line, semantic identity and quoted lexemes. The focused tests
+use platform JSON parsing and an independent literal recognizer to verify that
+oracle and all unchanged event lines. They cover replacement counts,
+diagnostic/unknown/output tails, escapes, absence versus null, malformed input,
+strict command spelling, engine binding and verified-storage failures.
+
+At the implementation commit, typecheck, 10 focused tests, structure and six
+architecture/ledger tests passed locally. The required temporary mutation
+removed `rendered.push(event.raw + "\n")`; the literal-diagnostic preservation
+test failed at its independent original-event assertion. The source was then
+restored and the same test passed. These are local source checks, not final CI.
+
+## Pending integrated completion
+
+The combined installed proof must use one ordinary pack/install, retain its
+inventory, and label archived replay honestly. It must check both engines and
+all 32 source dispositions, full raw recall by bytes/SHA-256, independent
+event-field association, literal diagnostic/tail preservation, unchanged argv
+and single invocation, native failure/stderr, malformed/unknown sources,
+unsupported transport, unavailable storage and cancellation while raw recovery
+is pending. Global configured-shell activation, direct native execution and
+existing feature regressions remain in the finite integrated proof.
+
+Actual installed byte results and exact-candidate Linux CI are pending. The
+common closeout must record those receipts and the final archive identity before
+publication. No historical numerical score or newly written summary text is a
+substitute for installed original-byte recovery.
