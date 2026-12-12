@@ -1,0 +1,88 @@
+name: Six current presentation utility residuals
+'on':
+  push:
+    branches: [research/musember-residual-six-20261212]
+    paths:
+      - '.github/workflows/model-utility-residual.yml'
+      - 'scripts/model-utility-residual/**'
+      - 'docs/evidence/model-utility-residual/**'
+permissions:
+  contents: read
+concurrency:
+  group: lean-current-six-residuals-20261212
+  cancel-in-progress: false
+jobs:
+  paired-observations:
+    if: github.event.created == true && github.run_attempt == 1 && contains(github.event.head_commit.message, '[lean-residual-model]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+        working-directory: executor
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      LEAN_EVIDENCE: ${{ runner.temp }}/lean-residual-six
+      LEAN_PACKAGE: ${{ runner.temp }}/lean-residual-package
+      LEAN_PRODUCT: ${{ github.workspace }}/product
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: executor
+      - uses: actions/checkout@v4
+        with:
+          ref: fc5f8ef87497d207f5458a29c9f3e93afc1b9744
+          persist-credentials: false
+          path: product
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.17.1'
+      - name: Build the frozen product source without a model credential
+        working-directory: product
+        run: |
+          test "$(git rev-parse HEAD)" = fc5f8ef87497d207f5458a29c9f3e93afc1b9744
+          test -z "$(git status --porcelain)"
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          mkdir -p "$LEAN_PACKAGE" "$LEAN_EVIDENCE"
+          npm pack --ignore-scripts --json --pack-destination "$LEAN_PACKAGE" > "$LEAN_EVIDENCE/pack.json"
+          npm install --prefix "$LEAN_PACKAGE/installed" "$LEAN_PACKAGE/hugr-lean-0.9.0.tgz" --ignore-scripts --no-audit --no-fund --package-lock=false
+          cp "$LEAN_PACKAGE/hugr-lean-0.9.0.tgz" "$LEAN_EVIDENCE/product-package.tgz"
+      - name: Verify the six reviewed observations and real optional recovery
+        run: |
+          node scripts/model-utility-residual/prepare.mjs \
+            --root "$LEAN_PRODUCT" \
+            --package "$LEAN_PACKAGE/installed/node_modules/hugr-lean" \
+            --output "$LEAN_EVIDENCE/prepared" \
+            --reference docs/evidence/model-utility-residual/reviewed-cases.json
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib
+          archive=pathlib.Path(os.environ['LEAN_PACKAGE'])/'hugr-lean-0.9.0.tgz'
+          record={'productSource':'fc5f8ef87497d207f5458a29c9f3e93afc1b9744',
+                  'publishedNpmArtifactClaim':False,'executorSource':os.environ['GITHUB_SHA'],
+                  'workflowSource':os.environ.get('GITHUB_WORKFLOW_SHA'),
+                  'run':os.environ['GITHUB_RUN_ID'],'attempt':os.environ['GITHUB_RUN_ATTEMPT'],
+                  'archiveBytes':archive.stat().st_size,'archiveSha256':hashlib.sha256(archive.read_bytes()).hexdigest()}
+          (pathlib.Path(os.environ['LEAN_EVIDENCE'])/'package.json').write_text(json.dumps(record,indent=2)+'\n')
+          PY
+      - name: Execute the bounded Muse paired tasks once
+        timeout-minutes: 32
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: |
+          python3 scripts/model-utility-residual/run.py \
+            --cases "$LEAN_EVIDENCE/prepared/cases.json" \
+            --plan "$LEAN_EVIDENCE/prepared/plan.json" \
+            --package "$LEAN_PACKAGE/installed/node_modules/hugr-lean" \
+            --output "$LEAN_EVIDENCE/execution" \
+            --transport scripts/model-utility-residual/transport-248.py
+      - name: Retain all requests, responses, usage and recovery receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-current-residual-six-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/lean-residual-six
+          if-no-files-found: warn
+          retention-days: 90

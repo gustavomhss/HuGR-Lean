@@ -1,0 +1,111 @@
+{
+  "productSource": "fc5f8ef87497d207f5458a29c9f3e93afc1b9744",
+  "executionKind": "local-preflight-only",
+  "node": "v24.24.0",
+  "targetCI": "ubuntu-24.04 / Node22.17.1",
+  "modelCalls": 0,
+  "productRuntimeChanged": false,
+  "caseCount": 6,
+  "scheduledTasks": 36,
+  "genuineOriginalRecallsVerified": 4,
+  "checks": {
+    "sourceAndCapturePins": "PASS",
+    "installedPresentationReplay": "PASS",
+    "normalizedReviewedTemplate": "PASS",
+    "runnerCheckOnly": "PASS",
+    "structure": "PASS",
+    "typecheck": "PASS",
+    "architectureLedgerTests": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "workflowYamlParse": "PASS",
+    "independentExecutorReview": "PASS",
+    "whitespace": {
+      "result": "PASS with one pinned-source exception",
+      "exception": "The unchanged #248 transport retains its historical trailing blank line; all other newly staged lines pass.",
+      "sourceSha256": "c6abda864245a5de1dc1ca76cfd32a92a140d1fc07d50ff6ad2f6691aa1507b5"
+    }
+  },
+  "reviewedCasesSha256": "be925d675ea993f9207c99f6dfb4ebb01dd4dfde213e687c306860368455c9cd",
+  "localArchive": {
+    "publishedNpmArtifactClaim": false,
+    "bytes": 462939,
+    "sha256": "b46238c5f2fee220ec49a130334ff3b30c00463768a6b64bbbe33bb89bfcccb8"
+  },
+  "distributionSha256": "5b3437472946dba1de6b7b9d1d4fd92a244299884ba4eec340f89e0c6e0ec7bb",
+  "transportSha256": "c6abda864245a5de1dc1ca76cfd32a92a140d1fc07d50ff6ad2f6691aa1507b5",
+  "observations": [
+    {
+      "id": "native-bun-pipes-install",
+      "surface": "native/bun-pipes-install",
+      "nativeBytes": 176,
+      "leanBytes": 174,
+      "nativeSha256": "da0a4d105bdc16a89fa7de3990880f7d8af545750f87c2c124d4a9662232d9ce",
+      "leanSha256": "30f4ad910b4ab2ade407733fa2c373e588598abf51363935202bc2d2ad52440c",
+      "questionSha256": "44377b568949a127df4ed9be3b7a68349a241df93bf7a6c0601fbb5e240e5f9c",
+      "rubricSha256": "0f6a3be5853bf0991b505007955e68b4aa96177d815547eb911f825e9755f269",
+      "recoveryVerified": false
+    },
+    {
+      "id": "native-bun-pipes-build",
+      "surface": "native/bun-pipes-build",
+      "nativeBytes": 206,
+      "leanBytes": 195,
+      "nativeSha256": "6f68dca73842349c933b364b1f0edd3afcf3c3d3c3e3e185992768c37a6c1307",
+      "leanSha256": "9276be01d3c5bfb4b8801cf19682b1573793fcf18daa55b09808faa7bbad5767",
+      "questionSha256": "0b433c5fc2aca7c70faada5498d09f5ac09b11e67fe107b54e20da4297b36a5c",
+      "rubricSha256": "4a953e991db945c4b7d18bb89ba2b2448fb4a6b479ed0e9543b23f541fe369be",
+      "recoveryVerified": false
+    },
+    {
+      "id": "native-kubectl-deployments",
+      "surface": "native/kubectl-deployments",
+      "nativeBytes": 67815,
+      "leanBytes": 14532,
+      "nativeSha256": "f1a0db71bf087b60d6945f2a961e1bd66e548b8fdf652266897f0d0912c49e1f",
+      "leanSha256": "f1da6290a6fb4f039243fce1452c3458499b72fe0a9208bd82b021c93603635a",
+      "questionSha256": "ca855deb18c2f03c4150023631445ca9dbf6a7d64b624a84792557f4e5e37d2a",
+      "rubricSha256": "ab30dbaf2fef0188a80584c4fa335664dfde2f646b87ea07d53d1a13cdcc1d1d",
+      "recoveryVerified": true
+    },
+    {
+      "id": "native-kubectl-replicasets",
+      "surface": "native/kubectl-replicasets",
+      "nativeBytes": 62828,
+      "leanBytes": 10947,
+      "nativeSha256": "8eaea289e814a6f58e963edd6ffd708ec4ff8512872c97d04c3258a24bbe3479",
+      "leanSha256": "a27b866c10ac7f95c67e28007054c3390a41b25ed7005a6d9080147b38fa2b58",
+      "questionSha256": "0b888e621a94ec7e68952270314265d6ab1de09500e3b91611421877f0a0d4bd",
+      "rubricSha256": "f2cd27c703e7eda5cad388984601deb5c853e509c1a6513d746ac10099be5e49",
+      "recoveryVerified": true
+    },
+    {
+      "id": "native-kubectl-nodes",
+      "surface": "native/kubectl-nodes",
+      "nativeBytes": 24867,
+      "leanBytes": 16925,
+      "nativeSha256": "88f8e269197a1020e9ff3c9a1869bd561ea4eb3612e3857f82201976f5ce66a3",
+      "leanSha256": "f9eb879a790b0e2253dab0ede664907999064eab334de1271fc5bcc439c368c2",
+      "questionSha256": "74bf4cde6058ff8c2f3e083b0b5a90ad493a7ccfdbf0e88be76d022ea5ce1076",
+      "rubricSha256": "86433a7f7d65caf264bbc84f63dcfd5cccaa4742d658cab44f3677c4e5770ab5",
+      "recoveryVerified": true
+    },
+    {
+      "id": "tap-mixed-triage",
+      "surface": "summarize/bash-failed-flat-tap",
+      "nativeBytes": 10895,
+      "leanBytes": 10615,
+      "nativeSha256": "4c590a20881ca871fc798547801eec593c79a50acb97d726da6faf33ed9f254b",
+      "leanSha256": "2807b68eae9fcb1ecd1e5c728b20b942255e6fd70ac77c32d38445c282c1bbd2",
+      "questionSha256": "8e9a0816d21d837564bec1c5be3bcce306759b2aafaab1ed52a2c990969bdf4b",
+      "rubricSha256": "ffbdf889c8e64771b3659c98027a673660f02a7ccb99f672b459b73c683ee199",
+      "recoveryVerified": true
+    }
+  ],
+  "limits": [
+    "This local replay is not a new producer capture or native model session.",
+    "Final CI and provider results are not claimed by this preflight."
+  ]
+}
