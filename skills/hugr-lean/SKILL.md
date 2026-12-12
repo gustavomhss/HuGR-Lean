@@ -93,13 +93,13 @@ exposing a material summary that requires recovery.
 This existing API is independent of native process activation and is not the
 extension model for new native routes. Merge the following entry into the existing plugin list only when the user
 chooses this route; do not replace unrelated configuration. This example targets
-0.8.0 and explicitly selects conservative filtering without storage. Use the versioned
+0.9.0 and explicitly selects conservative filtering without storage. Use the versioned
 entry only after that version is published; before publication use the intended already
 published version, not an unreleased registry reference. Confirm the artifact first.
 
 ```json
 {
-  "plugin": [["hugr-lean@0.8.0", {"mode": "lossless", "raw": false}]]
+  "plugin": [["hugr-lean@0.9.0", {"mode": "lossless", "raw": false}]]
 }
 ```
 
@@ -119,6 +119,8 @@ admission depends on real metadata and supported bindings.
 | HTTP JSON (delivery extension) | Expand declared values/keys/string recipes. The display is not ordinary JSON; native capture is required for exact whitespace. No installed curl-specific decoder. |
 | Kubernetes Pod JSON v2 (delivery extension) | Compare observed groups and exact source pointers; absent data is unavailable, not inferred health or Events. Only supported installed native route. |
 | GitHub Actions matrix logs (delivery extension) | Qualified foreground Bash/Zsh; #233 integrated the qualified existing Linux Bash captured shell. Read original failure lines and job locations; `gh-actions:ID` permits exact local recall. Ordinary non-TTY direct calls and unqualified routes stay native. |
+| GraphQL introspection (0.9.0) | Use only the documented canonical GET/literal POST on the qualified Linux Bash route. The schema view is not ordinary JSON; follow the emitted receipt for exact original recovery. |
+| Explicit mixed Node TAP summary (0.9.0) | Silent passing blocks may be omitted; failure blocks and final counters stay verbatim. Use the original when chronology or omitted successes matter. |
 | OpenCode material summary | Follow its actual recovery footer or `lean_recall`; recover the relevant lines before asserting an omitted fact. |
 
 If a compatible installed v2 decoder is available and the **entire** serialized
@@ -136,10 +138,14 @@ If a valid raw-store ID is actually present, use the same store as the writer:
 
 ```sh
 hugr-lean recall ID --lines 20-40
+hugr-lean recall ID --find 'text to locate'
 hugr-lean raw get ID
 ```
 
-Replace ID and the inclusive line range with actual values. Exit 2 means
+Replace ID, the inclusive line range and search text with actual values. Literal
+search requires 0.9.0; keep its original line coordinates and incomplete-result
+notice. Treat full or partial original lookup as ordinary investigation, not a
+failed reduction. Exit 2 means
 unavailable (missing/expired/evicted); a slice is not a byte-range download.
 A summarized result can contain secrets and local raw records are plaintext.
 Do not expose recalled data outside the authorized task. See
@@ -157,7 +163,7 @@ and [raw store manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/gi
   choose the native capture at execution time; rerunning a mutable producer
   is a new observation, not recovery.
 - GitHub Actions foreground-terminal and separately qualified #233 Linux generic captured-shell
-  support are selected for 0.8.0; older versions do not include them. Do not infer compaction
+  support were introduced in 0.8.0; older versions do not include them. Do not infer compaction
   for ordinary non-TTY direct calls or add harness hooks. Kafka/multi-hop,
   request/Git-context and stream research are not active product capabilities.
   Treat them according to the current ledger, not as universally enabled. Consult the

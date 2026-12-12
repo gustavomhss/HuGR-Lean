@@ -1,23 +1,33 @@
 # Feature ledger
 
-**Candidate addition, 12 December 2026:** the normal build now includes the
-[qualified GraphQL foreground view](GRAPHQL.md), after the published v0.8.0
-baseline. This addition is unreleased. The dated v0.8.0 closeout below records
-its historical publication state, not a new release receipt.
+**Published 0.9.0, 12 December 2026:** the frozen
+[release source `493d56c7`](https://github.com/gustavomhss/HuGR-Lean/commit/493d56c78123c182305ed09e36a02ac6ed3a61e5)
+includes the [qualified GraphQL foreground view](GRAPHQL.md) and the
+[readable-output and original-recovery corrections](plans/LEAN-NOISE-EDITOR-DELIVERY.md).
+The published baseline is [v0.9.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.9.0),
+with archive qualification and registry readback recorded in the
+[distribution ledger](DISTRIBUTION.md#published-090--artifact-identity). The tables
+describe current delivery source, with later unreleased additions marked separately.
 
-The same unreleased development source adds a [readable Deployment inventory](KUBECTL-DEPLOYMENTS.md)
-on one existing generic Linux Bash capture route. Complete original status
-blocks and verified full-output recall are retained. This does not add an
-automatic registry entry or qualify arbitrary Kubernetes commands.
+**Unreleased delivery addition after the 0.9.0 cut:** the source adds a
+[readable Deployment inventory](KUBECTL-DEPLOYMENTS.md) on one existing generic
+Linux Bash capture route. Complete original status blocks and verified full-output
+recall are retained. This does not add an automatic registry entry or qualify
+arbitrary Kubernetes commands. This implementation is absent from the published
+0.9.0 release.
 
 The subsequent [ReplicaSet summary](KUBECTL-REPLICASETS.md) uses that same explicit
 capture with its own command/source grammar. It preserves the complete original
 owner-reference array and status, displays only a declared Deployment controller
-reference and provides verified default raw recall. It is also unreleased.
+reference and provides verified default raw recall. It is also unreleased and
+absent from the published 0.9.0 archive.
 
-**Delivery-source inventory, 8 December 2026.** This is the canonical map of registered
-features, execution routes, evidence-only families and research dispositions.
-Delivery manifest: **v0.8.0**; [#232 merged after exact-artifact qualification](DISTRIBUTION.md#qualified-080-candidate--immutable-rehearsal-evidence). At this dated closeout, the latest public artifact remained **v0.7.0**. Publication requires the separate authorized tag workflow and registry readback. This ledger describes source registration, not automatic availability in earlier installed versions.
+**Historical delivery closeout, 8 December 2026.** The delivery manifest was
+**v0.8.0**; [#232 merged after exact-artifact qualification](DISTRIBUTION.md#qualified-080-candidate--immutable-rehearsal-evidence).
+At that dated closeout, the latest public artifact remained **v0.7.0**. This
+historical qualification is not the release receipt for the later 0.9.0 candidate.
+Publication requires its own tag workflow and registry readback. This ledger
+describes source registration, not automatic availability in earlier installed versions.
 See [delivery](DELIVERY.md), [release preparation](RELEASE.md), [coverage contracts](COVERAGE.md),
 [extension examples](EXTENSIONS.md), [benchmark evidence](benchmark/EXTENSION-RESULTS.md)
 and [research history](RESEARCH.md).
@@ -33,7 +43,7 @@ fixture directory or decoder is not an assertion of universal compaction.
 | Surface | Owner | Admission / preservation |
 | --- | --- | --- |
 | `hugr-lean/core` | [core](../src/core/MANUAL.md) | Pure filter, automatic and structured APIs; no command execution or persistence. Source-backed evidence and strict smaller-byte acceptance. |
-| `summarize()` | [core](../src/core/MANUAL.md) | Separate lossy/recovery contract for bounded eligible text; callers must save before exposing material summaries. The unreleased correction omits silent successes from complete flat mixed Node TAP while retaining failed blocks verbatim; unsupported or uncertain failed TAP remains exact. Not the conservative API. |
+| `summarize()` | [core](../src/core/MANUAL.md) | Separate lossy/recovery contract for bounded eligible text; callers must save before exposing material summaries. Version 0.9.0 omits silent successes from complete flat mixed Node TAP while retaining failed blocks verbatim; unsupported or uncertain failed TAP remains exact. Not the conservative API. |
 | Root / `hugr-lean/server` | [OpenCode adapter](../src/opencode/MANUAL.md) | Native after-hook and bounded MCP text blocks; host owns execution and metadata; default summarize mode, configurable lossless mode and recall. Accepted profile presentations remain whole, with original recovery wherever the previous second summary required it. |
 | `hugr-lean/raw` | [raw](../src/raw/MANUAL.md) | Local exact-string store, capacity/TTL/lock bounds, optional eviction and caller-managed access control. |
 | `hugr-lean filter` | [CLI](../src/cli/MANUAL.md) | Captured stdin, actual exit/completeness, explicit command or structured format; exact passthrough on refusal; never executes the command. |
@@ -130,12 +140,12 @@ is the executable/argv/configuration contract, not this inventory.
 | `yarn` | Admitted local run scripts; configuration restrictions. |
 | `vite` | Narrow producer-aware foreground reports; fixture exact-only status is separate. |
 | `vitest` | Narrow foreground report route, not plain profile reduction. |
-| `eslint` | Admitted foreground diagnostic reports. |
-| `docker` | Integrated, unreleased: literal default ps tables, prompt/descriptor guards. |
-| `turbo` | Integrated, unreleased: complete captured stdout; direct interactive stays native. |
-| `curl` | Literal foreground HTTPS JSON; candidate after v0.8.0 adds [canonical GraphQL GET and literal POST](GRAPHQL.md) with verified original recall. Ordinary pipes/files and unsupported POST stay native. |
-| `kubectl` | Bounded Linux Pod JSON v2 with self-contained recovery; unreleased [Deployment](KUBECTL-DEPLOYMENTS.md) and [ReplicaSet](KUBECTL-REPLICASETS.md) summaries on the explicit generic Bash capture with original status/owner evidence and default raw recall. |
-| `gh` | Integrated, unreleased after v0.7.0: bounded foreground-terminal matrix-log view, verified local receipt and exact recovery. #233 integrated the additional qualified Linux Bash captured-shell entry (including global activation). Ordinary non-TTY producer shim and unqualified hosts stay native; see the [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). |
+| `eslint` | Version 0.9.0 preserves the complete foreground transcript; the explicit profile remains separate. |
+| `docker` | Published in v0.8.0: literal default ps tables, prompt/descriptor guards. |
+| `turbo` | Published in v0.8.0: complete captured stdout; direct interactive stays native. |
+| `curl` | Literal foreground HTTPS JSON in v0.8.0; v0.9.0 adds [canonical GraphQL GET and literal POST](GRAPHQL.md) with verified original recall. Ordinary pipes/files and unsupported POST stay native. |
+| `kubectl` | Published in v0.8.0: bounded Linux Pod JSON v2 and exact self-contained recovery. Unreleased after the 0.9.0 cut: [Deployment](KUBECTL-DEPLOYMENTS.md) and [ReplicaSet](KUBECTL-REPLICASETS.md) summaries on the explicit generic Bash capture with original status/owner evidence and default raw recall. |
+| `gh` | Published in v0.8.0: bounded foreground-terminal matrix-log view, verified local receipt and exact recovery. #233 integrated the additional qualified Linux Bash captured-shell entry (including global activation). Ordinary non-TTY producer shim and unqualified hosts stay native; see the [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). |
 
 Configured Zsh shell selection and managed terminal are separate entry paths, not extra
 `globalPrograms` IDs. Installed native proof is route-specific; do not extrapolate hosts.
@@ -209,7 +219,7 @@ Corpus classification is not the same as separately qualified native Bun/Vite/et
 
 | Capability | Current disposition | Evidence |
 | --- | --- | --- |
-| GitHub Actions matrix logs | Delivery #217: foreground terminal compaction/recovery. #233: integrated qualified Linux Bash generic captured shell with exact recall, one activation, real-source measurement. Ordinary direct Codex and other unqualified routes remain native. Not in published v0.7.0. | [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) · [generic proof](plans/GH-GENERIC-CAPTURE-CANDIDATE.md) |
+| GitHub Actions matrix logs | Published in v0.8.0: delivery #217 foreground terminal compaction/recovery and #233 qualified Linux Bash generic captured shell with exact recall, one activation and real-source measurement. Ordinary direct Codex and other unqualified routes remain native. | [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md) · [generic proof](plans/GH-GENERIC-CAPTURE-CANDIDATE.md) |
 | Kafka search and multi-hop copy | HOLD, absent from default automatic registry | [research](RESEARCH.md#kafka-and-multi-hop) |
 | Named-field and JSON packing | HOLD / incomplete; historical negative utility evidence preserved | [research](RESEARCH.md#kafka-and-multi-hop) |
 | Guarded request transport / Git context | Research PASS: #218, 18 real receipts, 71.89% complete tokens, all 288 facts and nine answer pairs exact; not enabled | [terminal report](plans/observed-output/GIT-GUARDED-MATCHED-RESULTS.md) |

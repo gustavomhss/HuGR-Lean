@@ -1,6 +1,25 @@
 # Extension results and evidence index
 
-Snapshot: 2026-12-07, delivery baseline [1604bab6](https://github.com/gustavomhss/HuGR-Lean/commit/1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4). This index reconciles existing evidence; it does not repeat captures, model calls, tests or publish a release. Original reports remain immutable historical records.
+Historical measurement snapshot: 2026-12-07, delivery baseline [1604bab6](https://github.com/gustavomhss/HuGR-Lean/commit/1604bab6e47cb1b3db82fb2ecfdba9a33024cdb4). This index reconciles existing evidence; it does not repeat captures, model calls, tests or publish a release. Original reports remain immutable historical records.
+
+**Publication update, 12 December 2026:** the
+[original release run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49009085268)
+qualified the closed archive and published it to npm from frozen source
+`493d56c78123c182305ed09e36a02ac6ed3a61e5`. A separate recovery verified identical
+registry bytes and created the [v0.9.0 GitHub Release](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.9.0).
+The [artifact identity and both execution receipts](../DISTRIBUTION.md#published-090--artifact-identity)
+remain separate from the product integration proofs and historical measurements
+below. The following preparation paragraph retains its then-current publication
+status; no model campaign or measurement was repeated by this publication.
+
+**Release preparation, 12 December 2026:** the published baseline is v0.8.0; the
+unpublished 0.9.0 candidate adds [GraphQL](../GRAPHQL.md) and the
+[summary/original-recovery corrections](../plans/LEAN-NOISE-EDITOR-DELIVERY.md).
+Their merged source passed the [Linux integration gate](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48997861263)
+and [GraphQL package gate](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48998009117)
+at `e27719dc352e56bd78217698eecbbbf113b13c65`. These are product integration proofs,
+not new model-cost measurements or qualification of a later 0.9.0 release archive.
+The measurements below retain their original inputs, units, source identities and limits.
 
 See [evidence availability and reproduction boundaries](EVIDENCE-AVAILABILITY.md) before treating a historical measurement as an independently replayable capture.
 

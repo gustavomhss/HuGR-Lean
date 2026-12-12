@@ -28,6 +28,8 @@
 - Reuse the existing GH capture guard and document lifecycle through shared
   CLI selectors. No new activation, foreground route, raw namespace or decoder.
 
+## 0.9.0 — 2026-12-12
+
 ### Readable output and original recovery
 
 - Summarize silent passing blocks in complete flat Node TAP reports with failures;
@@ -45,14 +47,15 @@
   reference, and retain the exact ESLint foreground transcript including its
   closing newline.
 
-These changes do not alter native process activation or publish a new version.
-See the [integration scope](docs/plans/LEAN-NOISE-EDITOR-DELIVERY.md).
+The mixed TAP change belongs to the explicit summary API and does not broaden
+native process activation. See the [integration scope](https://github.com/gustavomhss/HuGR-Lean/blob/0a6865678e1b5d314089933b9a00f47ab4391d2f/docs/plans/LEAN-NOISE-EDITOR-DELIVERY.md).
+
 ### GraphQL and verified original storage
 
 - Integrate the qualified GraphQL introspection view into the normal package's
   foreground curl route: canonical GET and literal JSON POST, complete-schema
   checks, compact readable output and exact original recovery. Other POST forms
-  and unsupported process boundaries remain native; see [scope](docs/GRAPHQL.md).
+  and unsupported process boundaries remain native; see [scope](https://github.com/gustavomhss/HuGR-Lean/blob/0a6865678e1b5d314089933b9a00f47ab4391d2f/docs/GRAPHQL.md).
 - Add `RawStore.putVerified()` to verify the published original under the same
   lock before returning its ID or evicting an older record. Existing `put()`,
   raw/2 format, serial scanning, capacity and TTL behavior remain unchanged.

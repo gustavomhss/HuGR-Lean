@@ -1,9 +1,10 @@
 # GraphQL introspection in the normal package
 
-**Candidate integration after v0.8.0, 12 December 2026.** This change puts the
-previously qualified GraphQL presentation in the normal TypeScript build and npm
-package. It is not a new published release. The baseline is
-[`delivery/github-ready` at 624da70](https://github.com/gustavomhss/HuGR-Lean/commit/624da70d48e601b9e602790db987ecf7e57284d3).
+**Published in 0.9.0, 12 December 2026.** The qualified GraphQL presentation is
+included in the normal TypeScript build and npm package. The published release
+uses frozen [source `493d56c7`](https://github.com/gustavomhss/HuGR-Lean/commit/493d56c78123c182305ed09e36a02ac6ed3a61e5);
+its archive qualification and registry readback are recorded in the
+[distribution ledger](DISTRIBUTION.md#published-090--artifact-identity).
 
 ## What the user receives
 
@@ -29,7 +30,7 @@ See the [raw contract](../src/raw/MANUAL.md).
 
 ## Supported invocation
 
-Use normal Lean activation and a supported foreground terminal. This candidate
+Use normal Lean activation and a supported foreground terminal. Version 0.9.0
 qualifies Linux Bash with the existing native process wrapper and document
 broker. There is no additional GraphQL installation step.
 
@@ -81,7 +82,15 @@ The standard schema policy and the complete fact reconstruction checks remain
 the same as in the archived candidate. Support is bounded; unknown custom-scalar
 coercion or other GraphQL versions are not inferred from similar-looking JSON.
 
-## Evidence reused and the remaining integration gate
+## Evidence reused and release qualification
+
+The integration gate is complete for the merged source. The
+[original 0.9.0 release run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49009085268)
+separately qualified the closed release archive and completed npm publication.
+The [recovery receipt](DISTRIBUTION.md#published-090--artifact-identity) records the
+subsequent exact-byte registry verification and GitHub Release creation. The
+integration results below retain their original source and artifact scope;
+they do not become new model measurements or wider host-compatibility claims.
 
 | Evidence | What it establishes |
 | --- | --- |
@@ -90,12 +99,14 @@ coercion or other GraphQL versions are not inferred from similar-looking JSON.
 | [Muse result](https://github.com/gustavomhss/HuGR-Lean/blob/b58276435c2cea31c995ab2c44bc7bffbac0afb3/docs/plans/operation-dominance/W05-GRAPHQL-MUSE-V4-RESULT.md) | Eight paired tasks, 8/8 first-answer correctness in both arms, 16 calls and 70.33% lower pooled total tokens on that finite workload |
 | [Source and fixture provenance](GRAPHQL-PROVENANCE.md) | Pinned original modules, exact archived sources/views and the TypeScript relocation |
 | [Package integration workflow](../.github/workflows/graphql-delivery.yml) | Typecheck, architecture, focused preservation, mutation control, ordinary npm pack/install, 38-case parity and actual local HTTPS calls with CLI recall |
+| [Final integrated package run 48998009117](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48998009117) | Commit `e27719dc352e56bd78217698eecbbbf113b13c65`: 214 checks passed, 38 installed cases, 13 local HTTPS curl requests and three exact recalls; merged through [#255](https://github.com/gustavomhss/HuGR-Lean/pull/255) without changing the tested tree |
 
-Historical overlay installations did not qualify a normal release tarball. The
-new package integration workflow closes that specific gap; it does not repeat
+Historical overlay installations did not qualify a normal package tarball. The
+package integration workflow closes that specific gap; it does not repeat
 the model trial or claim universal token savings. Its package, installed-file
 inventory, complete outputs and recalls are retained together in the CI artifact.
-Lead review and release authorization remain separate from this candidate check.
+The merged product integration and its retained package are recorded in [#255](https://github.com/gustavomhss/HuGR-Lean/pull/255).
+The closed release archive and registry readback remain separate from this integration check.
 
 ## Decision to stop the storage experiments
 
