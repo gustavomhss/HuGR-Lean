@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### Deployment inventory summaries
+
+- Add one bounded `kubectl get deployments -n <namespace> --chunk-size=0 -o json`
+  summary on the existing explicitly selected Linux Bash capture route.
+- Retain each resource's identity, requested replicas, generation, deletion
+  timestamp and complete original status object; preserve all condition
+  messages and unknown status details without reserialization.
+- Publish only after verified default RawStore recovery. Failed commands,
+  stderr, incomplete/unsupported sources, pagination, cancellation, unavailable
+  storage and nonprofitable views retain their original output.
+- Reuse the existing GH capture guard and document lifecycle through shared
+  CLI selectors. No new activation, foreground route, raw namespace or decoder.
+
 ### Readable output and original recovery
 
 - Summarize silent passing blocks in complete flat Node TAP reports with failures;

@@ -21,6 +21,13 @@ npm run typecheck && npm run build
    not be loaded before native fallback. The canonical JSON mutation probe is
    `node scripts/graphql-preservation-mutation.mjs <evidence-dir>`.
 
+For Deployment summaries, run `tests/captured-shell.test.ts` and
+`tests/kubectl-deployments*.test.ts`, then the normal installed package proof
+`node scripts/kubectl-deployments-package.mjs <evidence-dir>`. The shared capture
+guard must retain GH admission/refusals. Mutation probes in
+`scripts/kubectl-deployments-mutation.mjs` check namespace and exact-status
+preservation; restore every mutated byte before packaging.
+
 Keep the activation compiler's `node:util` import inside `buildPreservingEntry`.
 In Node 22.17.1, loading it initializes stderr and can change a shared pipe's
 `O_NONBLOCK` flag before native fallback. Descriptor controls must cover separate

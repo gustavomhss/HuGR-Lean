@@ -1,0 +1,240 @@
+{
+  "sourceCommit": "bb36bf0f37fa837025014a09f21a01978e568b03",
+  "sourceRun": 48201784881,
+  "sourceArtifact": 16236247234,
+  "archiveSha256": "013192a8946b1535dd59d42bdb9d8a56827c95740f63eb3080a38cacb65c07b9",
+  "cases": [
+    {
+      "id": "Deployment-similar",
+      "kind": "Deployment",
+      "namespace": "lean-dom-similar",
+      "count": 16,
+      "stdout": "Deployment-similar.json",
+      "receipt": {
+        "argv": [
+          "/home/runner/work/_temp/w04-bin/kubectl",
+          "get",
+          "deployments",
+          "-n",
+          "lean-dom-similar",
+          "--chunk-size=0",
+          "-o",
+          "json"
+        ],
+        "elapsedMs": 44.89222,
+        "exitCode": 0,
+        "stderrBytes": 0,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutBytes": 87113,
+        "stdoutSha256": "bb1435fd9816c11884a3c436aa171fcb5f2b8655e370bfc79a40e7ffd296b732"
+      },
+      "expected": "summary"
+    },
+    {
+      "id": "ReplicaSet-similar",
+      "kind": "ReplicaSet",
+      "namespace": "lean-dom-similar",
+      "count": 16,
+      "stdout": "ReplicaSet-similar.json",
+      "receipt": {
+        "argv": [
+          "/home/runner/work/_temp/w04-bin/kubectl",
+          "get",
+          "replicasets",
+          "-n",
+          "lean-dom-similar",
+          "--chunk-size=0",
+          "-o",
+          "json"
+        ],
+        "elapsedMs": 44.083526,
+        "exitCode": 0,
+        "stderrBytes": 0,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutBytes": 79769,
+        "stdoutSha256": "c132da3e10040813199fd8f563739bd396145b75dba9b7a57290e700acfe706d"
+      },
+      "expected": "native"
+    },
+    {
+      "id": "Service-similar",
+      "kind": "Service",
+      "namespace": "lean-dom-similar",
+      "count": 16,
+      "stdout": "Service-similar.json",
+      "receipt": {
+        "argv": [
+          "/home/runner/work/_temp/w04-bin/kubectl",
+          "get",
+          "services",
+          "-n",
+          "lean-dom-similar",
+          "--chunk-size=0",
+          "-o",
+          "json"
+        ],
+        "elapsedMs": 39.680737,
+        "exitCode": 0,
+        "stderrBytes": 0,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutBytes": 22829,
+        "stdoutSha256": "851d51a692182aa588d31f34b240c028fdc0a27b4179746dd808ea8ea471ba4d"
+      },
+      "expected": "native"
+    },
+    {
+      "id": "Deployment-varied",
+      "kind": "Deployment",
+      "namespace": "lean-dom-varied",
+      "count": 12,
+      "stdout": "Deployment-varied.json",
+      "receipt": {
+        "argv": [
+          "/home/runner/work/_temp/w04-bin/kubectl",
+          "get",
+          "deployments",
+          "-n",
+          "lean-dom-varied",
+          "--chunk-size=0",
+          "-o",
+          "json"
+        ],
+        "elapsedMs": 42.319717,
+        "exitCode": 0,
+        "stderrBytes": 0,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutBytes": 67815,
+        "stdoutSha256": "f1a0db71bf087b60d6945f2a961e1bd66e548b8fdf652266897f0d0912c49e1f"
+      },
+      "expected": "summary"
+    },
+    {
+      "id": "ReplicaSet-varied",
+      "kind": "ReplicaSet",
+      "namespace": "lean-dom-varied",
+      "count": 12,
+      "stdout": "ReplicaSet-varied.json",
+      "receipt": {
+        "argv": [
+          "/home/runner/work/_temp/w04-bin/kubectl",
+          "get",
+          "replicasets",
+          "-n",
+          "lean-dom-varied",
+          "--chunk-size=0",
+          "-o",
+          "json"
+        ],
+        "elapsedMs": 41.589843,
+        "exitCode": 0,
+        "stderrBytes": 0,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutBytes": 62828,
+        "stdoutSha256": "8eaea289e814a6f58e963edd6ffd708ec4ff8512872c97d04c3258a24bbe3479"
+      },
+      "expected": "native"
+    },
+    {
+      "id": "Service-varied",
+      "kind": "Service",
+      "namespace": "lean-dom-varied",
+      "count": 12,
+      "stdout": "Service-varied.json",
+      "receipt": {
+        "argv": [
+          "/home/runner/work/_temp/w04-bin/kubectl",
+          "get",
+          "services",
+          "-n",
+          "lean-dom-varied",
+          "--chunk-size=0",
+          "-o",
+          "json"
+        ],
+        "elapsedMs": 39.074473,
+        "exitCode": 0,
+        "stderrBytes": 0,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutBytes": 17940,
+        "stdoutSha256": "2c02037586fc8119aabbf659e7fbe08ab87daaec87337d1e20b56f12d63645d2"
+      },
+      "expected": "native"
+    },
+    {
+      "id": "Node-all",
+      "kind": "Node",
+      "namespace": null,
+      "count": 3,
+      "stdout": "Node-all.json",
+      "receipt": {
+        "argv": [
+          "/home/runner/work/_temp/w04-bin/kubectl",
+          "get",
+          "nodes",
+          "--chunk-size=0",
+          "-o",
+          "json"
+        ],
+        "elapsedMs": 38.563086,
+        "exitCode": 0,
+        "stderrBytes": 0,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutBytes": 24867,
+        "stdoutSha256": "88f8e269197a1020e9ff3c9a1869bd561ea4eb3612e3857f82201976f5ce66a3"
+      },
+      "expected": "native"
+    },
+    {
+      "id": "Node-single",
+      "kind": "Node",
+      "namespace": null,
+      "count": 1,
+      "stdout": "Node-single.json",
+      "receipt": {
+        "argv": [
+          "/home/runner/work/_temp/w04-bin/kubectl",
+          "get",
+          "nodes",
+          "-l",
+          "kubernetes.io/hostname=lean-dom-ec3df3b371-control-plane",
+          "--chunk-size=0",
+          "-o",
+          "json"
+        ],
+        "elapsedMs": 37.297934,
+        "exitCode": 0,
+        "stderrBytes": 0,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutBytes": 8627,
+        "stdoutSha256": "f9e897db0de828b64844a3ccca1a68bcd68ad8e9e6d1086cb5542a174cf72d75"
+      },
+      "expected": "native"
+    },
+    {
+      "id": "Deployment-empty",
+      "kind": "Deployment",
+      "namespace": "lean-dom-empty",
+      "count": 0,
+      "stdout": "Deployment-empty.json",
+      "receipt": {
+        "argv": [
+          "/home/runner/work/_temp/w04-bin/kubectl",
+          "get",
+          "deployments",
+          "-n",
+          "lean-dom-empty",
+          "--chunk-size=0",
+          "-o",
+          "json"
+        ],
+        "elapsedMs": 35.11784,
+        "exitCode": 0,
+        "stderrBytes": 0,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdoutBytes": 119,
+        "stdoutSha256": "7a779468a2dde976a9b896541df1e4ef805e813093bd5edb40ef1a6eea588edf"
+      },
+      "expected": "native"
+    }
+  ]
+}

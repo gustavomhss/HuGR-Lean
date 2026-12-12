@@ -6,7 +6,7 @@ import { tokenizeCommand } from "../core/command.js";
 import { filterBunSession, knownBunSessionLine, matchBunSession } from "../profiles/bun-session.js";
 import { matchTurboCommand, turboLineGate, turboMaxLineLength } from "../profiles/turbo.js";
 import { admitKubectlPodsJson, kubectlPodsJsonTerminalReport } from "./kubectl-native.js";
-import { ghActionsShellReport } from "./gh-actions.js";
+import { capturedDocumentReport } from "./captured-document.js";
 
 const limit = 4 * 1024 * 1024;
 
@@ -56,7 +56,7 @@ async function relay(command: string) {
   const argv = tokenizeCommand(command);
   const turbo = argv && matchTurboCommand(argv);
   const kubectl = argv && admitKubectlPodsJson(argv);
-  const document = ghActionsShellReport(command);
+  const document = capturedDocumentReport(command);
   const captureLimit = document?.document?.maxBytes ?? limit;
   const cancelMarker = Symbol("document cancelled"), deadlineMarker = Symbol("document deadline");
   let cancelled = false, abandoned = false;

@@ -5,6 +5,11 @@
 baseline. This addition is unreleased. The dated v0.8.0 closeout below records
 its historical publication state, not a new release receipt.
 
+The same unreleased development source adds a [readable Deployment inventory](KUBECTL-DEPLOYMENTS.md)
+on one existing generic Linux Bash capture route. Complete original status
+blocks and verified full-output recall are retained. This does not add an
+automatic registry entry or qualify arbitrary Kubernetes commands.
+
 **Delivery-source inventory, 8 December 2026.** This is the canonical map of registered
 features, execution routes, evidence-only families and research dispositions.
 Delivery manifest: **v0.8.0**; [#232 merged after exact-artifact qualification](DISTRIBUTION.md#qualified-080-candidate--immutable-rehearsal-evidence). At this dated closeout, the latest public artifact remained **v0.7.0**. Publication requires the separate authorized tag workflow and registry readback. This ledger describes source registration, not automatic availability in earlier installed versions.
@@ -124,7 +129,7 @@ is the executable/argv/configuration contract, not this inventory.
 | `docker` | Integrated, unreleased: literal default ps tables, prompt/descriptor guards. |
 | `turbo` | Integrated, unreleased: complete captured stdout; direct interactive stays native. |
 | `curl` | Literal foreground HTTPS JSON; candidate after v0.8.0 adds [canonical GraphQL GET and literal POST](GRAPHQL.md) with verified original recall. Ordinary pipes/files and unsupported POST stay native. |
-| `kubectl` | Integrated, unreleased: bounded Linux Pod JSON v2 and exact self-contained recovery. |
+| `kubectl` | Bounded Linux Pod JSON v2 with self-contained recovery; unreleased [Deployment summary](KUBECTL-DEPLOYMENTS.md) on the explicit generic Bash capture with original status and default raw recall. |
 | `gh` | Integrated, unreleased after v0.7.0: bounded foreground-terminal matrix-log view, verified local receipt and exact recovery. #233 integrated the additional qualified Linux Bash captured-shell entry (including global activation). Ordinary non-TTY producer shim and unqualified hosts stay native; see the [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). |
 
 Configured Zsh shell selection and managed terminal are separate entry paths, not extra
