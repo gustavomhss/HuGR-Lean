@@ -18,10 +18,16 @@ these bytes; it does not claim to create a new live cluster.
   exit/stderr facts and stdout byte/hash receipts in `manifest.json`; added
   this new integration's `expected` disposition separately.
 
-Only the two Deployment lists are eligible. The empty Deployment list, the
-single Node, the other Node list, two ReplicaSet lists and two Service lists
-remain native in this packet. Their original research results remain recorded
-on the W04 branch; those results are not measurements of the new summary.
+For the original Deployment-only packet, only the two Deployment lists were
+eligible. The manifest's `expected` field still describes that pure profile;
+the other seven observations remain its refusal controls.
+
+The subsequent ReplicaSet packet reuses both unchanged ReplicaSet files and
+checks their references against the retained Deployments by namespace/name/UID.
+Its pure profile has its own two-summary/seven-refusal expectation. The combined
+installed CLI proof intentionally expects four summary cohorts (two of each
+kind) and five native controls. No old measurements are relabeled as results
+of the expanded route. Historical W04 codec results remain on their source branch.
 
 Source-code donors are separately pinned in
 [the delivery packet](../../docs/plans/operation-dominance/W04-DEPLOYMENTS-DELIVERY.md).

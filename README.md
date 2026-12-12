@@ -151,6 +151,11 @@ status, including condition messages; the full JSON is available through verifie
 recall. This addition is unreleased and supports one literal command form; see
 [Deployment scope and preservation](docs/KUBECTL-DEPLOYMENTS.md).
 
+ReplicaSets have a separate unreleased summary on that same captured-shell
+route. It shows the declared Deployment controller reference and keeps the
+complete original `ownerReferences` and `status` visible, with verified full
+JSON recall. See [ReplicaSet scope and preservation](docs/KUBECTL-REPLICASETS.md).
+
 ## Standalone use
 
 The [GitHub Actions matrix-log route](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md)

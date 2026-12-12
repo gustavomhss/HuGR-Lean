@@ -62,12 +62,20 @@ No status object or diagnostic message is truncated to meet a size target.
 ReplicaSets, Nodes, Services and single/empty inventories are outside this
 addition's scope.
 
+ReplicaSets now have their own separately admitted
+[summary and original-reference contract](KUBECTL-REPLICASETS.md). A ReplicaSet
+response still refuses the Deployment report; the actual command selects the
+appropriate report.
+
 ## Evidence and interpretation
 
 The [corpus manifest](../fixtures/kubectl-deployments/manifest.json) pins all nine
-archived real-cluster observations. Two Deployment lists exercise the summary;
-seven observations exercise unchanged output. Pure tests inspect complete
-original status substrings and lexical edge cases. The installed proof packs
+archived real-cluster observations. Two Deployment lists exercise this pure
+summary; seven sources exercise its refusal. The original #257 installed proof
+also preserved those seven other commands. The current combined installed
+proof additionally summarizes the two ReplicaSet cohorts through their own
+report and preserves the five remaining native controls. Pure tests inspect
+complete original status substrings and lexical edge cases. The installed proof packs
 and installs the ordinary package, then exercises the shell boundary, exact
 recall, activation, cancellation and native fallback using local producer
 replay. It also checks the existing GH document route after the shared selector

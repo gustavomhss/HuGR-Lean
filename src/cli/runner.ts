@@ -10,7 +10,6 @@ import { restoreIgnoredSignal } from "./launch.js";
 import { admittedGhActionsShellCommand } from "./gh-actions.js";
 import { admittedCapturedShellCommand } from "./captured-shell.js";
 import { capturedDocumentReport } from "./captured-document.js";
-import { kubectlDeploymentsShellReport } from "./kubectl-deployments.js";
 import { admitKubectlPodsJson } from "./kubectl-native.js";
 import { admittedKubectlShellCommand, type KubectlShellEntry } from "./kubectl-shell.js";
 
@@ -28,7 +27,7 @@ export function admittedShellCommand(args: readonly string[], entry?: KubectlShe
   const argv = tokenizeCommand(command);
   if (!argv) return;
   if (argv[0] === "gh") return admittedGhActionsShellCommand(args, capturedShell);
-  if (kubectlDeploymentsShellReport(command)) return admittedCapturedShellCommand(args, capturedShell);
+  if (argv[0] === "kubectl" && capturedDocumentReport(command)) return admittedCapturedShellCommand(args, capturedShell);
   if (admitKubectlPodsJson(argv)) return admittedKubectlShellCommand(args, entry);
   const profile = getProfiles().find((candidate) => candidate.match(argv));
   if (!profile) return;

@@ -28,6 +28,12 @@ guard must retain GH admission/refusals. Mutation probes in
 `scripts/kubectl-deployments-mutation.mjs` check namespace and exact-status
 preservation; restore every mutated byte before packaging.
 
+For ReplicaSets, also run `tests/kubectl-replicasets*.test.ts` and the namespace,
+original-owner and original-status probes in `scripts/kubectl-replicasets-mutation.mjs`.
+The existing package script now exercises both resource routes with one normal
+tarball/install. Keep the source manifest's historical Deployment-only expectation
+separate from the combined route's four-summary/five-native disposition.
+
 Keep the activation compiler's `node:util` import inside `buildPreservingEntry`.
 In Node 22.17.1, loading it initializes stderr and can change a shared pipe's
 `O_NONBLOCK` flag before native fallback. Descriptor controls must cover separate

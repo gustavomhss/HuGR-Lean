@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### ReplicaSet inventory summaries
+
+- Add one bounded `kubectl get replicasets -n <namespace> --chunk-size=0 -o json`
+  summary on the existing explicitly selected Linux Bash capture route.
+- Show only an explicitly declared Deployment controller reference and preserve
+  the complete original owner-reference array and status object for every
+  resource. Missing, empty and false controller fields remain distinct.
+- Reuse verified default raw recall and existing document cancellation/fallback.
+  Ambiguous controllers, unsupported ownership, namespace mismatches and failed
+  native commands retain original output.
+- Extend the normal installed proof to exercise both Deployment and ReplicaSet
+  routes from one tarball and installation; retain original source measurements.
+
 ### Deployment inventory summaries
 
 - Add one bounded `kubectl get deployments -n <namespace> --chunk-size=0 -o json`

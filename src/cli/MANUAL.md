@@ -52,6 +52,15 @@ hugr-lean --version
 
 ## Native shell selection
 
+### Readable ReplicaSet inventories
+
+The unreleased [ReplicaSet summary](../../docs/KUBECTL-REPLICASETS.md) accepts
+one literal `kubectl get replicasets -n <namespace> --chunk-size=0 -o json`
+command through the existing explicitly selected Linux Bash capture. It shows
+every ReplicaSet, its declared Deployment controller reference and the complete
+original owner-reference array and status. The normal default raw receipt
+recovers the exact full JSON. No health or live-controller lookup is inferred.
+
 ### Readable Deployment inventories
 
 The unreleased [Deployment summary](../../docs/KUBECTL-DEPLOYMENTS.md) accepts
