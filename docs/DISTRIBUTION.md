@@ -2,7 +2,42 @@
 
 ## Current version and delivery source
 
-The latest versioned publication is [v0.8.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.8.0), confirmed in GitHub and the npm registry on 12 December 2026. The delivery source now prepares 0.9.0 from the integrated GraphQL and readable-output corrections. Version changes and shipped documentation produce a new archive; the product proofs from #255 do not identify that future published tarball. See [delivery status](DELIVERY.md), [release gate](RELEASE.md), [extension guide](EXTENSIONS.md) and the historical [0.8.0 showcase claim sheet](SHOWCASE-0.8.0.md).
+The latest versioned publication is [v0.9.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.9.0), confirmed in GitHub and the npm registry on 12 December 2026. Its frozen source [`493d56c7`](https://github.com/gustavomhss/HuGR-Lean/commit/493d56c78123c182305ed09e36a02ac6ed3a61e5) includes the integrated GraphQL and readable-output corrections. The [original release run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49009085268) qualified the closed archive and completed npm publication. A separate recovery subsequently verified the registry bytes and created the GitHub Release; both execution receipts are recorded below. See [delivery status](DELIVERY.md), [release gate](RELEASE.md), [extension guide](EXTENSIONS.md) and the historical [0.8.0 showcase claim sheet](SHOWCASE-0.8.0.md).
+
+Later delivery source also includes the unreleased Deployment inventory summary
+from [PR #257](https://github.com/gustavomhss/HuGR-Lean/pull/257) and ReplicaSet
+ownership/status summary from [PR #258](https://github.com/gustavomhss/HuGR-Lean/pull/258).
+Both implementations are outside the published 0.9.0 release, even when the
+development manifest says 0.9.0; their source and future archives do not inherit
+the frozen release's identity.
+
+## Published 0.9.0 — artifact identity
+
+- Tag and source: [`v0.9.0` at `493d56c78123c182305ed09e36a02ac6ed3a61e5`](https://github.com/gustavomhss/HuGR-Lean/commit/493d56c78123c182305ed09e36a02ac6ed3a61e5).
+- Original qualification and npm publication: [release run 49009085268](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49009085268).
+- Final registry readback and GitHub Release: [separate recovery run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49012807508).
+- Exact closed archive: `hugr-lean-0.9.0.tgz`, **413,413 bytes / 394 files**, SHA-256 `7194902435b5117f57eb81b93f1ad19589bc3d1539b3f4ae3bd8b0e030e74cb2`.
+- npm version: [`hugr-lean@0.9.0`](https://www.npmjs.com/package/hugr-lean/v/0.9.0); registry SHA-1 `3f00a62e7c3b5595a2a1c797b5520c1711f027c2`, integrity `sha512-4IEAVThiHnoMqY7yylQTCMT8CXsLxSF5Owiz3hPDMdOJ1MG6v6cGmZtalEMyX7oOnwbrTPUVkSTL1H3JKdCkxg==`.
+- GitHub release and archive/checksum assets: [v0.9.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.9.0), created after successful registry readback.
+
+The original run's 12 qualification gates succeeded, including general Linux,
+macOS and Windows checks, retained checks and the six native Linux lanes. Its
+npm Trusted Publishing step succeeded. The immediate registry readback then
+returned E404, and the GitHub Release step was skipped. Delayed registry propagation
+was considered as a possible explanation; the response does not establish a cause.
+The original workflow therefore did not complete successfully as a whole.
+
+The separate recovery reused the same qualified archive, verified the registry
+tarball byte for byte and then created the GitHub Release. It did not repeat npm
+publication, rebuild the archive or move the tag. The qualification and publication
+receipt belongs to the original run; the final readback and GitHub Release receipt
+belongs to the recovery run. General checks on three operating systems do not widen
+the documented native-route support.
+
+The tag and archive retain their reviewed pre-publication documentation. This
+current ledger records the final outcome; later documentation edits do not replace
+the published bytes. Local preflight archives and the #255 product evidence remain
+separate observations, with no transfer of their archive identities to this release.
 
 ## Published 0.8.0 — artifact identity
 

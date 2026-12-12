@@ -1,0 +1,2017 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-00"
+                },
+                "name": "workload-00",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "895",
+                "uid": "1a97dbdc-1770-438b-863f-d0a8dade059e"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 1,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-00"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 1,
+                        "maxUnavailable": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-00"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "availableReplicas": 1,
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:52Z",
+                        "lastUpdateTime": "2026-12-09T01:06:52Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:48Z",
+                        "lastUpdateTime": "2026-12-09T01:06:52Z",
+                        "message": "ReplicaSet \"workload-00-7d554f77b6\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "updatedReplicas": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-01"
+                },
+                "name": "workload-01",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "901",
+                "uid": "457f86b3-dd9f-44d4-a6e3-4f803cc0c068"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 1,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-01"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 1,
+                        "maxUnavailable": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-01"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "availableReplicas": 1,
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:52Z",
+                        "lastUpdateTime": "2026-12-09T01:06:52Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:48Z",
+                        "lastUpdateTime": "2026-12-09T01:06:52Z",
+                        "message": "ReplicaSet \"workload-01-65795cdfd7\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "updatedReplicas": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-02"
+                },
+                "name": "workload-02",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "612",
+                "uid": "e40cc72b-2ce9-4a1c-a053-542e0723f79f"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 0,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-02"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 1,
+                        "maxUnavailable": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-02"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:48Z",
+                        "lastUpdateTime": "2026-12-09T01:06:48Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:48Z",
+                        "lastUpdateTime": "2026-12-09T01:06:48Z",
+                        "message": "ReplicaSet \"workload-02-5dfd8d7868\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-03"
+                },
+                "name": "workload-03",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "622",
+                "uid": "9289433d-8c2e-4a73-af62-f67b8c21ed35"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 0,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-03"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 1,
+                        "maxUnavailable": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-03"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:48Z",
+                        "lastUpdateTime": "2026-12-09T01:06:48Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:48Z",
+                        "lastUpdateTime": "2026-12-09T01:06:48Z",
+                        "message": "ReplicaSet \"workload-03-66c9f54969\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-04"
+                },
+                "name": "workload-04",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "631",
+                "uid": "24670b12-df3d-4047-a670-f49e297e2918"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 0,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-04"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 1,
+                        "maxUnavailable": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-04"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:48Z",
+                        "lastUpdateTime": "2026-12-09T01:06:48Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:48Z",
+                        "lastUpdateTime": "2026-12-09T01:06:48Z",
+                        "message": "ReplicaSet \"workload-04-6fcc5fd7d6\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-05"
+                },
+                "name": "workload-05",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "640",
+                "uid": "f3867054-7730-4059-a103-2d586b027ffc"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 0,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-05"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 1,
+                        "maxUnavailable": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-05"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:48Z",
+                        "lastUpdateTime": "2026-12-09T01:06:48Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:48Z",
+                        "lastUpdateTime": "2026-12-09T01:06:48Z",
+                        "message": "ReplicaSet \"workload-05-858cc77b5f\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-06"
+                },
+                "name": "workload-06",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "759",
+                "uid": "a82be84f-ad64-4a6a-a7af-a23ef4b7a00a"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 0,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-06"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 1,
+                        "maxUnavailable": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-06"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:48Z",
+                        "lastUpdateTime": "2026-12-09T01:06:48Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:48Z",
+                        "lastUpdateTime": "2026-12-09T01:06:48Z",
+                        "message": "ReplicaSet \"workload-06-647cbcb968\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-07"
+                },
+                "name": "workload-07",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "883",
+                "uid": "aa2b0dd4-25f4-4a8d-8b3c-2b2ca86c746a"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 0,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-07"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 1,
+                        "maxUnavailable": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-07"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:51Z",
+                        "lastUpdateTime": "2026-12-09T01:06:51Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:48Z",
+                        "lastUpdateTime": "2026-12-09T01:06:51Z",
+                        "message": "ReplicaSet \"workload-07-5f9b587ff7\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-08"
+                },
+                "name": "workload-08",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "884",
+                "uid": "fd529a73-cbf9-436d-818b-ba2423039013"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 0,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-08"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 1,
+                        "maxUnavailable": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-08"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:51Z",
+                        "lastUpdateTime": "2026-12-09T01:06:51Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:48Z",
+                        "lastUpdateTime": "2026-12-09T01:06:51Z",
+                        "message": "ReplicaSet \"workload-08-5b7d9d6bd6\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-09"
+                },
+                "name": "workload-09",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "885",
+                "uid": "856841cf-57e9-4382-92d6-ee830db24bca"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 0,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-09"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 1,
+                        "maxUnavailable": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-09"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:51Z",
+                        "lastUpdateTime": "2026-12-09T01:06:51Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:48Z",
+                        "lastUpdateTime": "2026-12-09T01:06:51Z",
+                        "message": "ReplicaSet \"workload-09-7d5bfb6795\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-10"
+                },
+                "name": "workload-10",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "888",
+                "uid": "dc5cc3bd-540a-48ac-b281-8ccb29789f74"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 0,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-10"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 1,
+                        "maxUnavailable": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-10"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:51Z",
+                        "lastUpdateTime": "2026-12-09T01:06:51Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:48Z",
+                        "lastUpdateTime": "2026-12-09T01:06:51Z",
+                        "message": "ReplicaSet \"workload-10-7b74d69c7\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-11"
+                },
+                "name": "workload-11",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "889",
+                "uid": "b8c2a2b7-a03a-4333-87a1-c67d3329a797"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 0,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-11"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 1,
+                        "maxUnavailable": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-11"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:51Z",
+                        "lastUpdateTime": "2026-12-09T01:06:51Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:49Z",
+                        "lastUpdateTime": "2026-12-09T01:06:51Z",
+                        "message": "ReplicaSet \"workload-11-6c8f9584d\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-12"
+                },
+                "name": "workload-12",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "890",
+                "uid": "e6e78181-0f00-414a-bfdf-13e3e610595d"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 0,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-12"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 1,
+                        "maxUnavailable": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-12"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:51Z",
+                        "lastUpdateTime": "2026-12-09T01:06:51Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:49Z",
+                        "lastUpdateTime": "2026-12-09T01:06:51Z",
+                        "message": "ReplicaSet \"workload-12-77c4678995\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-13"
+                },
+                "name": "workload-13",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "891",
+                "uid": "f6d2ac0d-0384-4a29-8090-0307bf62682e"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 0,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-13"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 1,
+                        "maxUnavailable": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-13"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:51Z",
+                        "lastUpdateTime": "2026-12-09T01:06:51Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:49Z",
+                        "lastUpdateTime": "2026-12-09T01:06:51Z",
+                        "message": "ReplicaSet \"workload-13-85d446878\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-14"
+                },
+                "name": "workload-14",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "892",
+                "uid": "5a948a3a-44cc-4d8f-ad8c-22e77e42c9a0"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 0,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-14"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 1,
+                        "maxUnavailable": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-14"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:52Z",
+                        "lastUpdateTime": "2026-12-09T01:06:52Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:49Z",
+                        "lastUpdateTime": "2026-12-09T01:06:52Z",
+                        "message": "ReplicaSet \"workload-14-6d4685f77c\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1"
+                },
+                "creationTimestamp": "2026-12-09T01:06:48Z",
+                "generation": 1,
+                "labels": {
+                    "component": "web",
+                    "dominance-fixture": "lean-dom-similar",
+                    "instance": "workload-15"
+                },
+                "name": "workload-15",
+                "namespace": "lean-dom-similar",
+                "resourceVersion": "893",
+                "uid": "58d6e708-f1d0-4812-bfdd-3e4b83109303"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 0,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "instance": "workload-15"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 1,
+                        "maxUnavailable": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "component": "web",
+                            "dominance-fixture": "lean-dom-similar",
+                            "instance": "workload-15"
+                        }
+                    },
+                    "spec": {
+                        "containers": [
+                            {
+                                "command": [
+                                    "sleep",
+                                    "3600"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "COMPONENT",
+                                        "value": "web"
+                                    },
+                                    {
+                                        "name": "MODE",
+                                        "value": "controlled-ci"
+                                    }
+                                ],
+                                "image": "busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "app",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "true"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "memory": "32Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "8Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 1
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:52Z",
+                        "lastUpdateTime": "2026-12-09T01:06:52Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-09T01:06:49Z",
+                        "lastUpdateTime": "2026-12-09T01:06:52Z",
+                        "message": "ReplicaSet \"workload-15-ddd778c5b\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

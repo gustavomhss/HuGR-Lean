@@ -1,5 +1,33 @@
 # Changelog
 
+## Unreleased
+
+### ReplicaSet inventory summaries
+
+- Add one bounded `kubectl get replicasets -n <namespace> --chunk-size=0 -o json`
+  summary on the existing explicitly selected Linux Bash capture route.
+- Show only an explicitly declared Deployment controller reference and preserve
+  the complete original owner-reference array and status object for every
+  resource. Missing, empty and false controller fields remain distinct.
+- Reuse verified default raw recall and existing document cancellation/fallback.
+  Ambiguous controllers, unsupported ownership, namespace mismatches and failed
+  native commands retain original output.
+- Extend the normal installed proof to exercise both Deployment and ReplicaSet
+  routes from one tarball and installation; retain original source measurements.
+
+### Deployment inventory summaries
+
+- Add one bounded `kubectl get deployments -n <namespace> --chunk-size=0 -o json`
+  summary on the existing explicitly selected Linux Bash capture route.
+- Retain each resource's identity, requested replicas, generation, deletion
+  timestamp and complete original status object; preserve all condition
+  messages and unknown status details without reserialization.
+- Publish only after verified default RawStore recovery. Failed commands,
+  stderr, incomplete/unsupported sources, pagination, cancellation, unavailable
+  storage and nonprofitable views retain their original output.
+- Reuse the existing GH capture guard and document lifecycle through shared
+  CLI selectors. No new activation, foreground route, raw namespace or decoder.
+
 ## 0.9.0 — 2026-12-12
 
 ### Readable output and original recovery

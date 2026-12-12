@@ -16,8 +16,10 @@ keeps the original bytes. See the [native process contract](https://github.com/g
 
 ## Install
 
-This README describes the 0.9.0 delivery source. The unversioned npm install command below
-selects the latest published registry version, which may differ from this source before publication.
+This README covers the published 0.9.0 release and explicitly marked unreleased
+development additions. The unversioned npm install command below selects the
+latest published registry version; this development checkout can contain
+additional features.
 Check `hugr-lean --version` and the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
 for the exact artifact and its qualification status.
 
@@ -149,6 +151,19 @@ Accepted profile views remain intact. Originals can be retrieved in full, by lin
 range or by literal search; looking up the original is normal use. Required storage
 failure or an unhelpful final size keeps the original presentation. See the
 [summary and recovery contract](https://github.com/gustavomhss/HuGR-Lean/blob/0a6865678e1b5d314089933b9a00f47ab4391d2f/src/core/MANUAL.md).
+
+### Unreleased Deployment and ReplicaSet inventories after the 0.9.0 cut
+
+The development source adds readable Deployment lists on the existing Linux
+captured-shell route. Every resource retains its identity and complete original
+status, including condition messages; the full JSON is available through verified
+recall. This addition is outside the published 0.9.0 release and supports one literal
+command form; see [Deployment scope and preservation](https://github.com/gustavomhss/HuGR-Lean/blob/a80fc575d3286c14e422f37db10cb0eaf62c5552/docs/KUBECTL-DEPLOYMENTS.md).
+
+ReplicaSets have a separate unreleased summary on that same captured-shell
+route. It shows the declared Deployment controller reference and keeps the
+complete original `ownerReferences` and `status` visible, with verified full
+JSON recall. It is also absent from 0.9.0. See [ReplicaSet scope and preservation](https://github.com/gustavomhss/HuGR-Lean/blob/8d4f80129ba6be1d44e7324b3e1c647941661149/docs/KUBECTL-REPLICASETS.md).
 
 ## Standalone use
 

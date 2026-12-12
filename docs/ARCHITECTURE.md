@@ -61,6 +61,15 @@ early `node:util` initialization affecting inherited stderr flags on Node 22.17.
 RawStore owns verified publication; neither profiles nor core open storage.
 See [scope and evidence](GRAPHQL.md).
 
+The Deployment and ReplicaSet additions use `cli/captured-shell.ts` for the
+unchanged Linux capture guard and `cli/captured-document.ts` to select GH,
+`cli/kubectl-deployments.ts` or `cli/kubectl-replicasets.ts` reports in both runner
+and relay. Their separate pure profiles copy complete status source spans;
+ReplicaSet also validates and retains the original owner-reference array. CLI owns
+verified default RawStore publication; the existing document lifecycle owns
+timeouts, cancellation and exact fallback. No automatic registry, new process
+collector or host-specific activation is added.
+
 ## Evidence and developer tree
 
 | Location | Purpose |

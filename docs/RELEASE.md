@@ -14,9 +14,20 @@ In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavo
 repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
 environment name blank. The workflow publishes the verified tag with npm provenance.
 
-## Current publication and 0.9.0 preparation
+## Current publication — 0.9.0
 
-The latest published npm/GitHub version is [0.8.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.8.0), confirmed on 12 December 2026. The 0.9.0 candidate adds the integrated GraphQL route, verified original storage, literal recall search and readable-output preservation fixes. [PR #255](https://github.com/gustavomhss/HuGR-Lean/pull/255) closed the product integration; its evidence is retained in [delivery status](DELIVERY.md). A new version and shipped documentation require their own closed archive and the final publication gate below.
+The latest published npm/GitHub version is [0.9.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.9.0), confirmed on 12 December 2026. It adds the integrated GraphQL route, verified original storage, literal recall search and readable-output preservation fixes. [PR #255](https://github.com/gustavomhss/HuGR-Lean/pull/255) closed the product integration; its evidence is retained in [delivery status](DELIVERY.md). The [original release run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49009085268) passed its 12 qualification gates and completed npm publication. Its immediate registry readback returned E404, so the GitHub Release step was skipped; this observation does not establish the cause of the registry response. The [separate recovery run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49012807508) verified exact npm bytes and created the GitHub Release without publishing to npm again. The [distribution ledger](DISTRIBUTION.md#published-090--artifact-identity) records the artifact identity and both receipts.
+
+The approved 0.9.0 release cut is
+[`493d56c78123c182305ed09e36a02ac6ed3a61e5`](https://github.com/gustavomhss/HuGR-Lean/commit/493d56c78123c182305ed09e36a02ac6ed3a61e5).
+Archive qualification and npm publication belong to the original run; final
+registry readback and GitHub Release creation belong to the recovery run. Both
+executions bind this same source and archive; the original workflow's readback
+failure remains part of the record.
+The later Deployment inventory implementation in [PR #257](https://github.com/gustavomhss/HuGR-Lean/pull/257)
+and ReplicaSet ownership/status summary in [PR #258](https://github.com/gustavomhss/HuGR-Lean/pull/258)
+remain unreleased and are excluded from this cut. Reconciling branch documentation
+does not move the release tag or qualify a replacement archive.
 
 Use the tag-triggered `release.yml` workflow with npm Trusted Publishing. The
 legacy `scripts/release.sh` is not this canonical staged-archive publication path.

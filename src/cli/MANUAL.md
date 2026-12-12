@@ -8,12 +8,12 @@ The [native process contract](../../docs/NATIVE-PROCESS-CONTRACT.md) governs act
 no per-harness tool hook, command rewrite or policy workaround. If the actual process
 and stream boundary is not qualified, keep native execution and output.
 
-Requires Node 22+. Install the published baseline with `npm install -g hugr-lean@0.8.0`, or build the
+Requires Node 22+. Install the published baseline with `npm install -g hugr-lean@0.9.0`, or build the
 checkout and run `node dist/cli/index.js`. `tests/cli.test.ts` exercises the compiled entry;
-clean-installed package/bin smoke is separate. This manual also describes the unpublished
-0.9.0 candidate's GraphQL view, literal original-output search and preservation corrections.
-Docker, Turborepo, generic HTTP JSON, Kubernetes pod JSON and GitHub Actions matrix logs
-are already in v0.8.0. See the [extension guide](../../docs/EXTENSIONS.md) for an isolated
+clean-installed package/bin smoke is separate. Version 0.9.0 includes the GraphQL view,
+literal original-output search and preservation corrections. Docker, Turborepo,
+generic HTTP JSON, Kubernetes pod JSON and GitHub Actions matrix logs were introduced
+in v0.8.0. See the [extension guide](../../docs/EXTENSIONS.md) for an isolated
 preview setup and [delivery status](../../docs/DELIVERY.md) for the release boundary.
 
 ```text
@@ -44,7 +44,7 @@ hugr-lean --version
 - Raw defaults are 64 MiB serialized records and seven-day lazy TTL. Callers must restrict ACLs on every OS; see [raw manual](../raw/MANUAL.md) and [coverage](../../docs/COVERAGE.md) for the implemented-versus-installed evidence boundary.
 
 - `recall ID` prints the stored original, or a 1-based inclusive `A-B`, `A-` or `A` line range.
-- In the 0.9.0 candidate, `recall ID --find TEXT` searches a case-sensitive literal and returns a bounded JSON view with original line numbers and two context lines on either side. It is mutually exclusive with `--lines`; no regex or shell interpretation is used. See the [raw search contract](../raw/MANUAL.md#recall-and-privacy). A valid search with zero matches is different from an unavailable record; it does not establish that semantically related content is absent.
+- In v0.9.0, `recall ID --find TEXT` searches a case-sensitive literal and returns a bounded JSON view with original line numbers and two context lines on either side. It is mutually exclusive with `--lines`; no regex or shell interpretation is used. See the [raw search contract](../raw/MANUAL.md#recall-and-privacy). A valid search with zero matches is different from an unavailable record; it does not establish that semantically related content is absent.
   A `gh-actions:ID` receipt selects `~/.cache/hugr-lean/gh-actions` automatically;
   ordinary IDs retain the default raw directory. An explicit `--directory` overrides
   the directory for either form.
@@ -55,6 +55,24 @@ hugr-lean --version
   another program or model exposes the returned text there.
 
 ## Native shell selection
+
+### Readable ReplicaSet inventories
+
+The unreleased [ReplicaSet summary](../../docs/KUBECTL-REPLICASETS.md) accepts
+one literal `kubectl get replicasets -n <namespace> --chunk-size=0 -o json`
+command through the existing explicitly selected Linux Bash capture. It shows
+every ReplicaSet, its declared Deployment controller reference and the complete
+original owner-reference array and status. The normal default raw receipt
+recovers the exact full JSON. No health or live-controller lookup is inferred.
+
+### Readable Deployment inventories
+
+The unreleased [Deployment summary](../../docs/KUBECTL-DEPLOYMENTS.md) accepts
+one literal `kubectl get deployments -n <namespace> --chunk-size=0 -o json`
+command through the existing explicitly selected Linux Bash capture. It shows
+every Deployment and its complete original status, then a normal default-store
+recall receipt. Failed/unsupported commands and pipe/file destinations retain
+native behavior. This is separate from the Pod route below and adds no decoder.
 
 ### Candidate pod JSON recovery
 
@@ -261,7 +279,7 @@ native output.
 ### HTTP JSON terminal view
 
 Since v0.8.0, after normal activation, a compatible foreground terminal admits
-the generic JSON invocation below. The 0.9.0 candidate's
+the generic JSON invocation below. The v0.9.0
 GraphQL route described afterward adds its separately qualified literal POST:
 
 ```sh
@@ -274,7 +292,7 @@ descriptors are not admitted. A recognized complete successful JSON document may
 use shared lexical values, row schemas, string prefixes and exact URL recipes
 when the result is smaller. This is a display notation, not valid ordinary JSON.
 Failures, malformed/unsupported responses and unhelpful views remain native.
-The 0.9.0 candidate also preserves the original when a decoded JSON string
+Version 0.9.0 also preserves the original when a decoded JSON string
 (including an object key) equals an `@N` reference actually emitted in the
 selected view. This prevents literal/reference collisions; no model-specific
 configuration is required.
@@ -287,7 +305,7 @@ and [same-payload evidence](../../docs/benchmark/EXTENSION-RESULTS.md#http-json)
 
 ### GraphQL introspection terminal view
 
-The 0.9.0 candidate composes a GraphQL report into this same foreground
+Version 0.9.0 composes a GraphQL report into this same foreground
 curl boundary. It recognizes the exact frozen full-introspection query in a
 canonical GET URL or a canonical literal JSON POST body. Read the [supported
 arguments and scope](../../docs/GRAPHQL.md) before relying on the view.

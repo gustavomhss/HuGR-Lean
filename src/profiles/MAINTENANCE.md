@@ -1,5 +1,18 @@
 # Profile maintenance
 
+`kubectl-replicasets.ts` has a separate source grammar from Deployment. Preserve
+every original owner-reference/status span and reject ambiguous controllers;
+an absent controller flag never becomes a positive association. Use the retained
+ReplicaSet-to-Deployment namespace/name/UID oracle and lexical/missing-value
+tests in `tests/kubectl-replicasets.test.ts`. All resource lookup and I/O stay out
+of the pure layer; CLI supplies verified original recovery.
+
+`kubectl-deployments.ts` is a pure Deployment summary outside the default
+registry. Preserve complete status source spans, absent/zero distinctions and
+finite List/identity/pagination guards. Use `tests/kubectl-deployments.test.ts`
+and the nine pinned corpus entries; CLI owns successful capture and raw storage.
+Do not replace status spans with JSON serialization or infer healthy states.
+
 For `graphql/`, preserve the archived 38-case admission/output contract in
 `tests/graphql-projection.test.ts`. Source pins and relocation rules are in
 [GRAPHQL-PROVENANCE.md](../../docs/GRAPHQL-PROVENANCE.md). Keep filesystem,

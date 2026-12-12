@@ -15,10 +15,11 @@ One MIT TypeScript package: root default plugin only, library `hugr-lean/core`, 
 
 ## Activation and integration routes
 
-[Published v0.8.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.8.0) and the
-unpublished 0.9.0 candidate are different artifacts. The candidate adds
+[Published v0.9.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.9.0) adds
 [GraphQL](GRAPHQL.md), literal original-output search and the separate
-[summary-preservation corrections](plans/LEAN-NOISE-EDITOR-DELIVERY.md).
+[summary-preservation corrections](plans/LEAN-NOISE-EDITOR-DELIVERY.md). Current
+delivery source also includes the explicitly marked unreleased Deployment and
+ReplicaSet routes, which are absent from that published archive.
 The [extension guide](EXTENSIONS.md) describes current admission; the
 [results index](benchmark/EXTENSION-RESULTS.md) retains the measurements from their named sources.
 A registered profile, direct foreground shim, captured shell collector, automatic host view and explicit structured API are distinct admission points.
@@ -28,8 +29,10 @@ A registered profile, direct foreground shim, captured shell collector, automati
 | Published global activation / managed terminal | bash, sh, numbered rg, Bun, tsc, tsgo, npm, pnpm, Yarn, Vite, Vitest, ESLint | Exact forms and required configurations in the [terminal manual](../src/cli/MANUAL.md); shim presence alone is not compaction |
 | Integrated Docker | literal docker ps / -a / --all | Registered profile and bounded foreground/captured shell routes |
 | Integrated Turbo | supported successful lint/build reports | Captured Bash/sh; interactive process remains native |
-| Integrated curl | literal curl -q -fsS with one HTTPS URL; 0.9.0 candidate also admits canonical GraphQL GET/literal JSON POST | Foreground JSON display; GraphQL adds verified original recall on its qualified Linux Bash route; pipe/file bytes native; outside legacy/automatic registry |
+| Integrated curl | literal curl -q -fsS with one HTTPS URL; v0.9.0 also admits canonical GraphQL GET/literal JSON POST | Foreground JSON display; GraphQL adds verified original recall on its qualified Linux Bash route; pipe/file bytes native; outside legacy/automatic registry |
 | Integrated kubectl | get pod/pods/po with explicit namespace, equality selector and JSON output | Linux native Bash/Zsh foreground and narrow real OpenCode/Bash; separate v2 codec, not a registry profile |
+| Unreleased Deployment capture | `kubectl get deployments -n <namespace> --chunk-size=0 -o json` | Existing explicitly selected Linux Bash captured-shell route; complete original status and verified raw recall; absent from v0.9.0. See [supported scope](KUBECTL-DEPLOYMENTS.md). |
+| Unreleased ReplicaSet capture | `kubectl get replicasets -n <namespace> --chunk-size=0 -o json` | Existing explicitly selected Linux Bash captured-shell route; complete original owner-reference and status blocks, declared Deployment controller reference and verified raw recall; absent from v0.9.0. See [supported scope](KUBECTL-REPLICASETS.md). |
 | Integrated GitHub Actions (#217, #233) | literal gh run view --log / --log-failed | Foreground Bash/Zsh; separately qualified Linux Bash existing generic captured shell, exact RawStore receipt; unqualified direct routes remain native |
 | Standalone filter / pure core | Registered profile and eligible automatic observations | Actual success/completeness facts required; see [core manual](../src/core/MANUAL.md) |
 | Optional OpenCode adapter | Native tool and bounded MCP observations | Conservative and summarize modes have different preservation/recall contracts |
