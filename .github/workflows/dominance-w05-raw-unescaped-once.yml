@@ -1,0 +1,176 @@
+name: dominance W05 raw unescaped feasibility once
+on:
+  push:
+    branches:
+      - dominance/w05-graphql-introspection
+    paths:
+      - .github/workflows/dominance-w05-raw-unescaped-once.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dominance-w05-raw-unescaped-eaf186a
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+jobs:
+  feasibility:
+    if: >-
+      github.repository == 'gustavomhss/HuGR-Lean' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/dominance/w05-graphql-introspection' &&
+      github.run_attempt == 1 &&
+      github.event.created == false &&
+      github.event.deleted == false &&
+      github.event.forced == false &&
+      github.event.before == 'eaf186a02e4a38171d73d3ef20e81e8051aef46a'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      APPROVED_PARENT: eaf186a02e4a38171d73d3ef20e81e8051aef46a
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Admit one additive source commit and preserve the source snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
+          import {createHash} from "node:crypto";
+          import {execFileSync} from "node:child_process";
+          import {join,dirname} from "node:path";
+          const env=process.env,root=join(env.RUNNER_TEMP,"raw-unescaped-evidence");
+          mkdirSync(root);
+          const receipt={stage:"ADMISSION_STARTED",source:env.GITHUB_SHA,parent:env.APPROVED_PARENT,
+            runId:env.GITHUB_RUN_ID,attempt:env.GITHUB_RUN_ATTEMPT,modelCalls:0,producerCalls:0};
+          const save=()=>writeFileSync(join(root,"admission.json"),JSON.stringify(receipt,null,2)+"\n");save();
+          try {
+            assert.equal(process.version,"v22.17.1");assert.equal(env.GITHUB_RUN_ATTEMPT,"1");
+            assert.equal(env.GITHUB_REPOSITORY,"gustavomhss/HuGR-Lean");
+            const event=JSON.parse(readFileSync(env.GITHUB_EVENT_PATH,"utf8"));
+            assert.equal(event.before,env.APPROVED_PARENT);assert.equal(event.after,env.GITHUB_SHA);
+            for(const key of ["created","deleted","forced"])assert.equal(event[key],false);
+            assert.equal(event.commits.length,1);assert.equal(event.commits[0].id,env.GITHUB_SHA);
+            const git=args=>execFileSync("git",args,{encoding:"utf8"}).trim();
+            assert.deepEqual(git(["rev-list","--parents","-n","1","HEAD"]).split(/\s+/u),[env.GITHUB_SHA,env.APPROVED_PARENT]);
+            const workflow=".github/workflows/dominance-w05-raw-unescaped-once.yml";
+            const added=[workflow,"docs/plans/operation-dominance/W05-RAW-UNESCAPED.md",
+              "scripts/dominance/w05-raw-unescaped-codec.mjs","scripts/dominance/w05-raw-unescaped-study.mjs",
+              "tests/w05-raw-unescaped-codec.test.mjs"].sort();
+            assert.deepEqual(git(["diff","--no-renames","--name-status",env.APPROVED_PARENT,"HEAD"]).split("\n").sort(),
+              added.map(path=>"A\t"+path),"ONLY_FIVE_RESEARCH_FILES_MAY_BE_ADDED");
+            receipt.sourceHashes={};
+            for(const path of [...added,"src/raw/index.ts"]){
+              const bytes=readFileSync(path),target=join(root,"source",path);
+              mkdirSync(dirname(target),{recursive:true});writeFileSync(target,bytes,{flag:"wx"});
+              receipt.sourceHashes[path]=createHash("sha256").update(bytes).digest("hex");
+            }
+            assert.equal(receipt.sourceHashes["src/raw/index.ts"],"fd91d1de941a69be23d563d4928a0a7b1e19c7375a3a6a87a1a2ee0573b8c7b4");
+            const response=await fetch("https://api.github.com/repos/"+env.GITHUB_REPOSITORY+
+              "/actions/workflows/dominance-w05-raw-unescaped-once.yml/runs?per_page=100",{
+                headers:{Authorization:"Bearer "+env.GH_TOKEN,Accept:"application/vnd.github+json",
+                  "X-GitHub-Api-Version":"2022-11-28"},redirect:"error",signal:AbortSignal.timeout(30000)});
+            assert.equal(response.status,200);const runs=await response.json();
+            assert.equal(runs.total_count,1);assert.equal(runs.workflow_runs.length,1);
+            assert.equal(String(runs.workflow_runs[0].id),env.GITHUB_RUN_ID);
+            assert.equal(runs.workflow_runs[0].head_sha,env.GITHUB_SHA);
+            receipt.stage="ADMISSION_PASS";receipt.existingFilesUnchanged=true;save();
+          }catch(error){receipt.stage="HOLD_ADMISSION";receipt.error=String(error.message).slice(0,1200);save();throw error;}
+          NODE
+      - name: Compile and run focused correctness gates
+        run: |
+          exec > >(tee "$RUNNER_TEMP/raw-unescaped-evidence/validation.log") 2>&1
+          node --check scripts/dominance/w05-raw-unescaped-codec.mjs
+          node --check scripts/dominance/w05-raw-unescaped-study.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          npm run structure
+          npm run build
+          node --import tsx --test tests/architecture-ledger.test.ts tests/documentation-current.test.ts
+          node --test tests/w05-raw-unescaped-codec.test.mjs > "$RUNNER_TEMP/raw-unescaped-evidence/codec-controls.tap" 2>&1
+      - name: Retain and verify the original negative-experiment input archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import {writeFileSync,mkdirSync} from "node:fs";
+          import {createHash} from "node:crypto";
+          import {join} from "node:path";
+          const env=process.env,root=join(env.RUNNER_TEMP,"raw-unescaped-evidence","input");mkdirSync(root);
+          const api="https://api.github.com/repos/"+env.GITHUB_REPOSITORY;
+          const receipt={stage:"DOWNLOAD_STARTED",source:"1ebbb5aadb623570d3aee897a7d0600db1affe84",runId:48875948288,
+            artifactId:16568264596,expectedBytes:10227346,
+            expectedSha256:"560e5271a8761903f93773c394596107388c0267477a7d36d24160d354527e8b"};
+          const save=()=>writeFileSync(join(root,"receipt.json"),JSON.stringify(receipt,null,2)+"\n");save();
+          const headers={Authorization:"Bearer "+env.GH_TOKEN,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
+          const json=async path=>{const r=await fetch(api+path,{headers,redirect:"error",signal:AbortSignal.timeout(30000)});
+            assert.equal(r.status,200);return r.json();};
+          try {
+            const run=await json("/actions/runs/"+receipt.runId);
+            assert.equal(run.status,"completed");assert.equal(run.conclusion,"failure");
+            assert.equal(run.run_attempt,1);assert.equal(run.event,"push");assert.equal(run.head_sha,receipt.source);
+            receipt.originalRunConclusion=run.conclusion;
+            const metadata=await json("/actions/artifacts/"+receipt.artifactId);
+            assert.equal(metadata.id,receipt.artifactId);assert.equal(metadata.expired,false);
+            assert.equal(metadata.name,"dominance-w05-graphql-sized-"+receipt.source);
+            assert.equal(metadata.workflow_run.id,receipt.runId);assert.equal(metadata.workflow_run.head_sha,receipt.source);
+            assert.equal(metadata.size_in_bytes,receipt.expectedBytes);assert.equal(metadata.digest,"sha256:"+receipt.expectedSha256);
+            const redirect=await fetch(api+"/actions/artifacts/"+receipt.artifactId+"/zip",{
+              headers,redirect:"manual",signal:AbortSignal.timeout(30000)});
+            assert.equal(redirect.status,302);const address=new URL(redirect.headers.get("location"));
+            assert.equal(address.protocol,"https:");await redirect.body?.cancel();
+            const response=await fetch(address,{redirect:"error",signal:AbortSignal.timeout(60000)});
+            assert.equal(response.status,200);const bytes=Buffer.from(await response.arrayBuffer());
+            assert.equal(bytes.length,receipt.expectedBytes);
+            assert.equal(createHash("sha256").update(bytes).digest("hex"),receipt.expectedSha256);
+            writeFileSync(join(root,"sized.zip"),bytes,{flag:"wx"});
+            receipt.stage="DOWNLOAD_VERIFIED";receipt.bytes=bytes.length;receipt.sha256=receipt.expectedSha256;save();
+          }catch(error){receipt.stage="HOLD_DOWNLOAD";receipt.error=String(error.message).slice(0,1200);save();throw error;}
+          NODE
+          python3 - <<'PY'
+          import json,os,pathlib,stat,zipfile
+          root=pathlib.Path(os.environ['RUNNER_TEMP']);destination=root/'raw-unescaped-input';destination.mkdir()
+          with zipfile.ZipFile(root/'raw-unescaped-evidence'/'input'/'sized.zip') as archive:
+              entries=archive.infolist()
+              assert len(entries)==2692
+              assert sum(item.file_size for item in entries)==94635207
+              assert len({str(pathlib.PurePosixPath(item.filename)) for item in entries})==len(entries)
+              for item in entries:
+                  path=pathlib.PurePosixPath(item.filename)
+                  assert not path.is_absolute() and '..' not in path.parts and '\\' not in item.filename
+                  assert not stat.S_ISLNK(item.external_attr>>16)
+                  target=destination/path
+                  if item.is_dir():target.mkdir(parents=True,exist_ok=True)
+                  else:
+                      target.parent.mkdir(parents=True,exist_ok=True)
+                      with target.open('xb') as output:output.write(archive.read(item))
+          (root/'raw-unescaped-evidence'/'input'/'extraction.json').write_text(json.dumps({
+              'stage':'EXTRACTION_VERIFIED','entries':len(entries),'expandedBytes':94635207})+'\n')
+          PY
+      - name: Run the fixed twelve-observation CPU experiment once
+        env:
+          RAW_UNESCAPED_TEST_TAP: ${{ runner.temp }}/raw-unescaped-evidence/codec-controls.tap
+        run: |
+          set +e
+          node scripts/dominance/w05-raw-unescaped-study.mjs "$RUNNER_TEMP/raw-unescaped-input" "$RUNNER_TEMP/raw-unescaped-evidence/study" cpu > "$RUNNER_TEMP/raw-unescaped-evidence/study.log" 2>&1
+          raw_unescaped_status=$?
+          set -e
+          printf '%s\n' "$raw_unescaped_status" > "$RUNNER_TEMP/raw-unescaped-evidence/exit-code.txt"
+          exit "$raw_unescaped_status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-raw-unescaped-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/raw-unescaped-evidence
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 30
