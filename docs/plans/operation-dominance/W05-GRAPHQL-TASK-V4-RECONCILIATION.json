@@ -1,0 +1,140 @@
+{
+  "source": "0e63f92cfd560e1a2a5a0854f9dcdc9b73eac9ac",
+  "sourceBindings": 14,
+  "privateSourceBindings": 2,
+  "prompts": 16,
+  "pairs": 8,
+  "publicPayloadsExact": true,
+  "referenceLeakageObserved": false,
+  "packetFilesUnchanged": 56,
+  "executorControls": 6,
+  "missingCredentialEffects": {
+    "credentialPresent": false,
+    "fetchCalls": 0,
+    "childProcessCalls": 0
+  },
+  "earliestExpiryUtc": "2026-12-19T01:57:06.567000+00:00",
+  "outputBefore": 72350,
+  "outputAfter": 14938,
+  "rows": [
+    {
+      "caseId": "transit-departures",
+      "lane": "baseline",
+      "nativeTokens": 6741,
+      "viewTokens": 6741,
+      "payloadExact": true
+    },
+    {
+      "caseId": "transit-departures",
+      "lane": "candidate",
+      "nativeTokens": 6741,
+      "viewTokens": 1823,
+      "payloadExact": true
+    },
+    {
+      "caseId": "transit-stop",
+      "lane": "candidate",
+      "nativeTokens": 10789,
+      "viewTokens": 1822,
+      "payloadExact": true
+    },
+    {
+      "caseId": "transit-stop",
+      "lane": "baseline",
+      "nativeTokens": 10789,
+      "viewTokens": 10789,
+      "payloadExact": true
+    },
+    {
+      "caseId": "coursework-queue",
+      "lane": "baseline",
+      "nativeTokens": 12210,
+      "viewTokens": 12210,
+      "payloadExact": true
+    },
+    {
+      "caseId": "coursework-queue",
+      "lane": "candidate",
+      "nativeTokens": 12210,
+      "viewTokens": 1894,
+      "payloadExact": true
+    },
+    {
+      "caseId": "coursework-learner",
+      "lane": "candidate",
+      "nativeTokens": 7578,
+      "viewTokens": 1909,
+      "payloadExact": true
+    },
+    {
+      "caseId": "coursework-learner",
+      "lane": "baseline",
+      "nativeTokens": 7578,
+      "viewTokens": 7578,
+      "payloadExact": true
+    },
+    {
+      "caseId": "energy-trend",
+      "lane": "baseline",
+      "nativeTokens": 6537,
+      "viewTokens": 6537,
+      "payloadExact": true
+    },
+    {
+      "caseId": "energy-trend",
+      "lane": "candidate",
+      "nativeTokens": 6537,
+      "viewTokens": 1866,
+      "payloadExact": true
+    },
+    {
+      "caseId": "energy-meter",
+      "lane": "candidate",
+      "nativeTokens": 10391,
+      "viewTokens": 1864,
+      "payloadExact": true
+    },
+    {
+      "caseId": "energy-meter",
+      "lane": "baseline",
+      "nativeTokens": 10391,
+      "viewTokens": 10391,
+      "payloadExact": true
+    },
+    {
+      "caseId": "observatory-batches",
+      "lane": "baseline",
+      "nativeTokens": 11141,
+      "viewTokens": 11141,
+      "payloadExact": true
+    },
+    {
+      "caseId": "observatory-batches",
+      "lane": "candidate",
+      "nativeTokens": 11141,
+      "viewTokens": 1881,
+      "payloadExact": true
+    },
+    {
+      "caseId": "observatory-target",
+      "lane": "candidate",
+      "nativeTokens": 6963,
+      "viewTokens": 1879,
+      "payloadExact": true
+    },
+    {
+      "caseId": "observatory-target",
+      "lane": "baseline",
+      "nativeTokens": 6963,
+      "viewTokens": 6963,
+      "payloadExact": true
+    }
+  ],
+  "providerCalls": 0,
+  "nativeCalls": 0,
+  "outputReductionPct": 79.35314443676572,
+  "scope": "Independent post-CI file/payload reconciliation. No provider, capture, CLI or timing run.",
+  "preparedManifestSha256": "43b208d81a0a34aa10578da17bf4382da095c9db6aca748e8fae52a0856c5e03",
+  "artifactId": 16589854153,
+  "zipSha256": "1e817ecfe8b2b086e6b3d20106bbe400fbbd47a0bee1686f0228f9662792e8f1"
+}
