@@ -1,0 +1,408 @@
+{
+  "schema": "W05_RAW_UNESCAPED_INDEPENDENT_ARTIFACT_AUDIT_V1",
+  "auditor": "/root/locate_xamantra",
+  "result": "PASS_CONTINUE_TO_STORAGE_FEASIBILITY_ONLY",
+  "scope": "Read-only reconciliation of archived evidence. Independent Python decoding, hashes and arithmetic; no codec/study execution, benchmark, native capture, tests or model calls.",
+  "source": "a9bde71c7e11b0b807e32d64cc2cd48c7f204a31",
+  "parent": "eaf186a02e4a38171d73d3ef20e81e8051aef46a",
+  "runId": 48923137439,
+  "jobId": 150466962621,
+  "attempt": 1,
+  "artifactId": 16593633190,
+  "liveGithubRead": {
+    "runConclusion": "success",
+    "event": "push",
+    "headSha": "a9bde71c7e11b0b807e32d64cc2cd48c7f204a31",
+    "runAttempt": 1,
+    "artifactName": "dominance-w05-raw-unescaped-a9bde71c7e11b0b807e32d64cc2cd48c7f204a31-48923137439-1",
+    "artifactExpired": false,
+    "artifactBytes": 11696507,
+    "artifactSha256": "dbf56787a2534f6ab06ea8ffb01dd94649b3a4c20a344003e5be25c6871214d2"
+  },
+  "errors": [],
+  "outerArchive": {
+    "sha256": "dbf56787a2534f6ab06ea8ffb01dd94649b3a4c20a344003e5be25c6871214d2",
+    "bytes": 11696507,
+    "files": 544,
+    "expandedBytes": 36711960,
+    "allExtractedFilesExact": true
+  },
+  "sourceBindings": {
+    "reportSha256": "b906548d04bde30a64ccd0c0fce1ee0fcd0a1a1b3b55d107262c666b535266ce",
+    "sources": {
+      ".github/workflows/dominance-w05-raw-unescaped-once.yml": {
+        "sha256": "1182f9799b7eba653ece7d97ba71480dbf83387ac12c5f463a2bd7377110442a",
+        "bytes": 10881,
+        "matchesCommit": true
+      },
+      "docs/plans/operation-dominance/W05-RAW-UNESCAPED.md": {
+        "sha256": "9706889aa965276d8673d64e37c58ff698ade30bdde08e6e883c19f722da7944",
+        "bytes": 10810,
+        "matchesCommit": true
+      },
+      "scripts/dominance/w05-raw-unescaped-codec.mjs": {
+        "sha256": "d081ac10472d900ea233a50f7b4200c46878841a2eca489d1f56a72e7de9c0c7",
+        "bytes": 5202,
+        "matchesCommit": true
+      },
+      "scripts/dominance/w05-raw-unescaped-study.mjs": {
+        "sha256": "caf54bb7bc44752c6df006fefd7a683f2bc2472a8bc43d4ea7dadc2657c61c32",
+        "bytes": 23137,
+        "matchesCommit": true
+      },
+      "tests/w05-raw-unescaped-codec.test.mjs": {
+        "sha256": "acf0289b67fa7f30bcce6f26e11b275d33c780c15fb09167e4f01a42be2c9732",
+        "bytes": 10718,
+        "matchesCommit": true
+      },
+      "src/raw/index.ts": {
+        "sha256": "fd91d1de941a69be23d563d4928a0a7b1e19c7375a3a6a87a1a2ee0573b8c7b4",
+        "bytes": 24632,
+        "matchesCommit": true
+      }
+    },
+    "onlyFiveAdditions": true,
+    "productionRawUnchanged": true,
+    "originalDecoderSha256": "ce2f9e1cca6e9cac9e4a74d3557459f6be1f36e131d39cddc559dda5ead5f0d6",
+    "adaptedDecoderSha256": "897154e4b66be74c47afb34f1a64361ae676b598cd316eacd4b7bc4f99b097ba"
+  },
+  "inputBytes": {
+    "originalZipSha256": "560e5271a8761903f93773c394596107388c0267477a7d36d24160d354527e8b",
+    "originalZipBytes": 10227346,
+    "entries": 2692,
+    "expandedBytes": 94635207,
+    "workerReportSha256": "607a312c409bf694de87ed2a32f8f393df032246198ddca49211393d6ac904e3",
+    "originalRunConclusion": "failure",
+    "originalRecordsBound": 176,
+    "actualOriginalRecallsBound": 176,
+    "originalRecalledBytesTotal": 8160136,
+    "independentlyDecodedRaw3Files": 352,
+    "archivedDistinctRaw2Files": 176,
+    "allEncodedFiles": 528,
+    "exactTextAndMetadata": true,
+    "cohorts": {
+      "repeated": {
+        "records": 176,
+        "uniquePayloads": 22,
+        "baselineBytes": 9074840,
+        "candidateBytes": 8188472,
+        "candidateRaw3Records": 176,
+        "candidateLegacyFallbacks": 0,
+        "physicalBytesReductionFraction": 0.0976731270193193
+      },
+      "distinct": {
+        "records": 176,
+        "uniquePayloads": 176,
+        "baselineBytes": 9076248,
+        "candidateBytes": 8189880,
+        "candidateRaw3Records": 176,
+        "candidateLegacyFallbacks": 0,
+        "physicalBytesReductionFraction": 0.09765797496939266
+      }
+    }
+  },
+  "timingRecalculation": {
+    "observations": [
+      {
+        "repeat": 0,
+        "dataset": "repeated",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "lane": "baseline",
+        "elapsedMs": 13.821935999999994,
+        "records": 176,
+        "serializedBytes": 9074840
+      },
+      {
+        "repeat": 0,
+        "dataset": "repeated",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "lane": "candidate",
+        "elapsedMs": 1.4355390000000057,
+        "records": 176,
+        "serializedBytes": 8188472
+      },
+      {
+        "repeat": 0,
+        "dataset": "distinct",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "lane": "candidate",
+        "elapsedMs": 1.4444430000000352,
+        "records": 176,
+        "serializedBytes": 8189880
+      },
+      {
+        "repeat": 0,
+        "dataset": "distinct",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "lane": "baseline",
+        "elapsedMs": 14.25871699999999,
+        "records": 176,
+        "serializedBytes": 9076248
+      },
+      {
+        "repeat": 1,
+        "dataset": "repeated",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "lane": "candidate",
+        "elapsedMs": 1.2140730000000417,
+        "records": 176,
+        "serializedBytes": 8188472
+      },
+      {
+        "repeat": 1,
+        "dataset": "repeated",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "lane": "baseline",
+        "elapsedMs": 14.04209800000001,
+        "records": 176,
+        "serializedBytes": 9074840
+      },
+      {
+        "repeat": 1,
+        "dataset": "distinct",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "lane": "baseline",
+        "elapsedMs": 13.382640999999978,
+        "records": 176,
+        "serializedBytes": 9076248
+      },
+      {
+        "repeat": 1,
+        "dataset": "distinct",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "lane": "candidate",
+        "elapsedMs": 1.2085030000000074,
+        "records": 176,
+        "serializedBytes": 8189880
+      },
+      {
+        "repeat": 2,
+        "dataset": "repeated",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "lane": "baseline",
+        "elapsedMs": 16.272122999999965,
+        "records": 176,
+        "serializedBytes": 9074840
+      },
+      {
+        "repeat": 2,
+        "dataset": "repeated",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "lane": "candidate",
+        "elapsedMs": 1.5981600000000071,
+        "records": 176,
+        "serializedBytes": 8188472
+      },
+      {
+        "repeat": 2,
+        "dataset": "distinct",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "lane": "candidate",
+        "elapsedMs": 1.2241169999999784,
+        "records": 176,
+        "serializedBytes": 8189880
+      },
+      {
+        "repeat": 2,
+        "dataset": "distinct",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "lane": "baseline",
+        "elapsedMs": 13.497889999999984,
+        "records": 176,
+        "serializedBytes": 9076248
+      }
+    ],
+    "metadataRowsReconciled": 2112,
+    "cohorts": {
+      "repeated": {
+        "pairs": [
+          {
+            "repeat": 0,
+            "baselineMs": 13.821935999999994,
+            "candidateMs": 1.4355390000000057,
+            "differenceMs": -12.386396999999988,
+            "ratio": 0.1038594738103263,
+            "candidateFaster": true
+          },
+          {
+            "repeat": 1,
+            "baselineMs": 14.04209800000001,
+            "candidateMs": 1.2140730000000417,
+            "differenceMs": -12.828024999999968,
+            "ratio": 0.08645951623468522,
+            "candidateFaster": true
+          },
+          {
+            "repeat": 2,
+            "baselineMs": 16.272122999999965,
+            "candidateMs": 1.5981600000000071,
+            "differenceMs": -14.673962999999958,
+            "ratio": 0.09821459682919129,
+            "candidateFaster": true
+          }
+        ],
+        "baselineMedianMs": 14.04209800000001,
+        "candidateMedianMs": 1.4355390000000057,
+        "ratioOfMedians": 0.10223109110903546,
+        "wins": 3,
+        "medianGatePassed": true,
+        "observedMedianReductionFraction": 0.8977689088909645,
+        "medianBaselineOverCandidate": 9.781760021845422
+      },
+      "distinct": {
+        "pairs": [
+          {
+            "repeat": 0,
+            "baselineMs": 14.25871699999999,
+            "candidateMs": 1.4444430000000352,
+            "differenceMs": -12.814273999999955,
+            "ratio": 0.10130245238754905,
+            "candidateFaster": true
+          },
+          {
+            "repeat": 1,
+            "baselineMs": 13.382640999999978,
+            "candidateMs": 1.2085030000000074,
+            "differenceMs": -12.17413799999997,
+            "ratio": 0.09030377486775662,
+            "candidateFaster": true
+          },
+          {
+            "repeat": 2,
+            "baselineMs": 13.497889999999984,
+            "candidateMs": 1.2241169999999784,
+            "differenceMs": -12.273773000000006,
+            "ratio": 0.09068950776750884,
+            "candidateFaster": true
+          }
+        ],
+        "baselineMedianMs": 13.497889999999984,
+        "candidateMedianMs": 1.2241169999999784,
+        "ratioOfMedians": 0.09068950776750884,
+        "wins": 3,
+        "medianGatePassed": true,
+        "observedMedianReductionFraction": 0.9093104922324912,
+        "medianBaselineOverCandidate": 11.026633892021941
+      }
+    },
+    "pairedWins": 6,
+    "pairs": 6,
+    "originalFirstPairs": 3,
+    "candidateFirstPairs": 3,
+    "allObservationsRetained": true,
+    "continuationCriterionPassed": true,
+    "scope": "Six complete 176-record CPU pass pairs, not per-record p95 or installed storage latency."
+  },
+  "correctnessEvidence": {
+    "tapSha256": "2ff7f3fe9142b49510051337649b481f0eaecca6212fd8adc22286c9ee2ae660",
+    "tapCounts": {
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "testNames": [
+      "raw/3 wire format is exactly the frozen bounded header and unescaped payload",
+      "valid text boundaries preserve exact strings, including payload BOM and controls",
+      "safe timestamp endpoints include zero and the maximum safe deadline",
+      "every lone-surrogate class writes the exact legacy serialization",
+      "raw/2 accepts original noncanonical JSON and duplicate-member semantics without rewriting",
+      "raw/2 still rejects malformed UTF-8, JSON, IDs, schema and deadlines",
+      "raw/3 rejects every truncation and both extra-byte and declared-length mismatches",
+      "raw/3 bounds header length before decoding it",
+      "corrupt or unknown frame magic never becomes a valid legacy record",
+      "raw/3 validates expected ID, complete header schema and safe ordered timestamps",
+      "raw/3 rejects ambiguous or noncanonical metadata even when JSON.parse accepts it",
+      "full payload UTF-8 validation rejects early, middle and late invalid sequences",
+      "a later read validates changed input bytes again; metadata owns no payload proof",
+      "invalid encoder and reader inputs reject without altering caller data"
+    ],
+    "sourceBound": true,
+    "oneTapCopiedWithoutRerun": true,
+    "studyControls": 19,
+    "controlsAllPassed": true,
+    "mutationCount": 3,
+    "mutations": [
+      {
+        "label": "full late payload UTF-8",
+        "mutantSha256": "59ec86b908c0d433a0d10a76af729b1136786d9aff9bf4e2f57544f344c856d0",
+        "witnessSha256": "029d6cc6e2def71ccb136bfd32a238b4c33834e2be14485ad0bed57d9b3d4aa9",
+        "intendedFailure": {
+          "code": "ERR_ASSERTION",
+          "name": "AssertionError",
+          "message": "Missing expected exception: complete late UTF-8 validation is required"
+        }
+      },
+      {
+        "label": "exact payload length",
+        "mutantSha256": "32e526697d2fe8b802b15de72049ec12f6baef240fbf254428f7d633abbdab29",
+        "witnessSha256": "e083119210b970b7792a96641c4cb503f537b90afc7f7f409694c569a4f247be",
+        "intendedFailure": {
+          "code": "ERR_ASSERTION",
+          "name": "AssertionError",
+          "message": "Missing expected exception: exact payload length is required"
+        }
+      },
+      {
+        "label": "expected record identifier",
+        "mutantSha256": "d71a2f08b49eed22613a0f908a059717a08e9afc9b53ee1c7e3984e0b80eabcb",
+        "witnessSha256": "1ef7537463b70587afab3ffb021cec02137b22f2c10fef0db662f928e7429175",
+        "intendedFailure": {
+          "code": "ERR_ASSERTION",
+          "name": "AssertionError",
+          "message": "Missing expected exception: current expected identifier is required"
+        }
+      }
+    ],
+    "mutantsReconstructedForHashOnly": true,
+    "testsOrMutantsExecutedByAuditor": false
+  },
+  "limitations": [
+    "Only three measured pairs per cohort from one fixed Linux runner.",
+    "All historical records are preloaded and both paths are warmed by correctness checks.",
+    "Writer, filesystem reads, descriptors, locks, publication, cleanup, quotas and native routes are outside timing.",
+    "All measured candidate records use raw/3; raw/2 fallback compatibility is exercised by controls, not timed corpus records.",
+    "Reported durations are reconciled with archived logs and source; the auditor did not remeasure clocks.",
+    "A positive criterion justifies separately scoped full-store feasibility only; p95 below10ms and production qualification remain open.",
+    "Earlier negative experiments and their original numerical conclusions are unchanged."
+  ],
+  "assertions": 17441
+}
