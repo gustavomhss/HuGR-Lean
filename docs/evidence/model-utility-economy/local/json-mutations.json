@@ -1,0 +1,30 @@
+{
+  "sourceRestored": true,
+  "sourceSha256": "8f8877cfadd48fbd82995281d7c19d73976fdf69fb8ab2ed1f0c9e4091e48613",
+  "mutations": [
+    {
+      "name": "nonuniform-compound-fixed",
+      "rejected": true,
+      "exitCode": 1,
+      "tests": [
+        "\u2716 a different last compound value stays visible, including equal-valued alternate lexemes (12.661792ms)",
+        "\u2139 pass 0",
+        "\u2139 fail 1",
+        "\u2716 failing tests:",
+        "\u2716 a different last compound value stays visible, including equal-valued alternate lexemes (12.661792ms)"
+      ]
+    },
+    {
+      "name": "normalize-fixed-json-lexemes",
+      "rejected": true,
+      "exitCode": 1,
+      "tests": [
+        "\u2716 fixed objects and arrays are emitted once with exact scalar lexemes and nesting (12.494193ms)",
+        "\u2139 pass 0",
+        "\u2139 fail 1",
+        "\u2716 failing tests:",
+        "\u2716 fixed objects and arrays are emitted once with exact scalar lexemes and nesting (12.494193ms)"
+      ]
+    }
+  ]
+}

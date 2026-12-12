@@ -147,6 +147,51 @@ test("unsatisfiable read caps preserve the exact original with an explicit reaso
   }
 });
 
+test("a partial read keeps a whole first Unicode row even when it exceeds half the cap", () => {
+  const first = `const navigation = "${"🧭".repeat(70)}";`, cap = 600;
+  const output = read([first, "next", first, "last"], 9_999_998);
+  for (const readLineNumbers of [false, true]) {
+    const result = summarize({ tool: "read", output }, { readCapBytes: cap, readLineNumbers });
+    assert.equal(result.status, "summarized");
+    if (result.status !== "summarized") continue;
+    assert.ok(bytes(result.replacement) > cap / 2 && bytes(result.replacement) <= cap);
+    assert.ok(result.replacement.includes(first));
+    assert.doesNotMatch(result.replacement, /\ufffd/);
+    assert.match(result.replacement, /Showing lines 9999998-9999998\. Use offset=9999999 to continue/);
+    assert.ok(!result.replacement.includes("\nnext\n"));
+  }
+});
+
+test("a smaller partial read stores the entire original and recalls both near and distant omissions", async () => {
+  const rows = Array.from({ length: 220 }, (_, i) => `const item_${i + 1} = "${"🧭é".repeat(12)}";`);
+  rows[64] = 'const formerPreview = "keep-original-line-65";';
+  rows[176] = 'const distant = "keep-original-line-177";';
+  const original = read(rows);
+  const metadata = { truncated: false }, output = { output: original, metadata };
+  let saved = "";
+  await createAfterHook({ automatic: false }, { raw: { put: async text => { saved = text; return id; } } })(
+    { tool: "read", args: { filePath: "/repo/雪.ts" } }, output);
+  assert.equal(saved, original);
+  assert.equal(output.metadata, metadata);
+  assert.ok(output.output.endsWith(recoveryLine(id)));
+  assert.ok(bytes(output.output) <= 4096 + bytes(recoveryLine(id)));
+  assert.doesNotMatch(output.output, /keep-original-line-(65|177)/);
+  const recall = createRecallTool({ get: async () => saved });
+  assert.equal(await recall.execute({ id }), original);
+  for (const line of [65, 177]) {
+    const found = JSON.parse(await recall.execute({ id, find: `keep-original-line-${line}` }));
+    assert.equal(found.status, "complete");
+    assert.equal(found.truncated, false);
+    assert.equal(found.matchedLines, 1);
+    const range = found.ranges[0];
+    assert.equal(range.startLine, line + 1);
+    assert.equal(range.endLine, line + 5);
+    const physical = original.match(/[^\n]*\n|[^\n]+$/gu)!;
+    assert.equal(range.text, physical.slice(range.startLine - 1, range.endLine).join(""));
+    assert.ok(range.text.includes(`${line}: ${rows[line - 1]}\n`));
+  }
+});
+
 test("read line numbers must be positive and safely representable", () => {
   for (const start of [0, Number.MAX_SAFE_INTEGER]) {
     const output = read(["first", "second", "third"], start);

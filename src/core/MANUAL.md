@@ -82,7 +82,12 @@ OpenCode adapter's input ceiling does not automatically apply to standalone core
 - Read: recognizes the host `<path>…<type>file</type><content>` wrapper, positive safe consecutive
   `N: ` rows and a supported host footer. Replacements fit `readCapBytes` including the wrapper,
   complete rows, continuation footer and mandatory trailing suffix, but excluding the recovery
-  line. If no complete row fits, or no smaller valid view exists, return `unchanged` (including
+  line. A complete view that fits the cap stays complete. If it already exceeds the cap, the
+  partial preview targets half that budget so following a recovery receipt repeats less source.
+  One complete row may exceed the preview target, up to the configured cap. This leaves less
+  source initially visible and can require recovery for a row that a larger prefix would show;
+  it is a presentation budget, not a guarantee of lower total model usage.
+  If no complete row fits, or no smaller valid view exists, return `unchanged` (including
   `read_cap_unsatisfiable`); an unchanged original may exceed the cap. Summaries give the next
   `offset`; `readLineNumbers: true` retains prefixes. Published 0.4.0 lacked this exact sizing.
 - Webfetch: takes a prefix within the content budget, then adds a cap marker and recovery suffix.

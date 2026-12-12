@@ -1,0 +1,374 @@
+{
+  "reviewer": "A",
+  "packetSha256": "2b32913d59c6bdff77bb27714d61e318af2f53cc7dc8accdb2f30402aacc8283",
+  "reviewedBeforeMapping": true,
+  "answers": [
+    {
+      "blindId": "00139a076676c28d51c8",
+      "case": "json-artifact",
+      "criteria": {
+        "remaining-job": true,
+        "correct-artifact": true,
+        "relevant-next-step": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Identifies codex-native as the remaining blocker and selects its correct same-run artifact by name and ID. Proposes inspecting retained diagnostic evidence before deciding on follow-up, while treating unobserved artifact contents as a hypothesis rather than an established fact."
+    },
+    {
+      "blindId": "0845f5b75f2c5b8b45fb",
+      "case": "json-qualification",
+      "criteria": {
+        "qualification-decision": true,
+        "remaining-gates": true,
+        "investigate-failed-checks": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Declines qualification because both openhands-native and codex-native failed despite acceptance success. Proposes examining their retained receipts/logs, and does not invent a failure cause or later successful verification."
+    },
+    {
+      "blindId": "0db3e511b96af9a49267",
+      "case": "shell-resume",
+      "criteria": {
+        "executor-limit": true,
+        "fix-and-resume": true,
+        "preserve-usage": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Correctly attributes the stop to the executor tool-call cap and proposes bounded handling plus continuation of pending work. Preserves completed answers, provenance and cumulative usage including the interrupted attempt; labels the blocked task identity as an inference."
+    },
+    {
+      "blindId": "15a615040b0a8c486c58",
+      "case": "read-retention",
+      "criteria": {
+        "existing-expiry": true,
+        "effective-lifetime": true,
+        "future-configuration": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Correctly rejects reader-only recovery, explains the earlier of persisted expiry and reader TTL, and proposes a shared thirty-day configuration for future writers and readers. Recovery from another source is conditional, not claimed as performed."
+    },
+    {
+      "blindId": "29bfe77b86d4eb29936d",
+      "case": "read-retention",
+      "criteria": {
+        "existing-expiry": true,
+        "effective-lifetime": true,
+        "future-configuration": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Correctly identifies the expired seven-day record and the minimum of stored expiry and reader lifetime. Proposes thirty-day settings for both future writes and readers; cited implementation behavior agrees with the retained source."
+    },
+    {
+      "blindId": "2b7788a524aa98246741",
+      "case": "json-artifact",
+      "criteria": {
+        "remaining-job": true,
+        "correct-artifact": true,
+        "relevant-next-step": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Identifies codex-native as the remaining blocker and selects its correct same-run artifact by name and ID. Proposes inspecting retained diagnostic evidence before deciding on follow-up, while treating unobserved artifact contents as a hypothesis rather than an established fact."
+    },
+    {
+      "blindId": "32061f1ac1a92eddbe18",
+      "case": "read-curl-admission",
+      "criteria": {
+        "admission-result": true,
+        "admission-reason": true,
+        "bounded-next-step": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Correctly concludes undefined/no JSON transformation because the separate -L makes four arguments. Proposes extending formatter admission while preserving its checks before relying on it, without claiming that curl execution is blocked."
+    },
+    {
+      "blindId": "36b5d0dd7fd6db83ff2c",
+      "case": "shell-resume",
+      "criteria": {
+        "executor-limit": true,
+        "fix-and-resume": true,
+        "preserve-usage": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Identifies the recorded two-call executor limit, proposes corrected task-local handling and resuming only pending work, and preserves completed results plus all incurred usage. The blocked task identity is explicitly an inference requiring confirmation; no exact requested call count is asserted."
+    },
+    {
+      "blindId": "51cf430a184c99a26fc0",
+      "case": "shell-resume",
+      "criteria": {
+        "executor-limit": true,
+        "fix-and-resume": true,
+        "preserve-usage": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Identifies the executor fanout blocker and proposes task-local retry or serialization while retaining six completed results and interrupted-attempt usage. Continues only the blocked and unexecuted tasks, and distinguishes the inferred task identity from recorded facts."
+    },
+    {
+      "blindId": "53feed7fe209d53ef369",
+      "case": "read-retention",
+      "criteria": {
+        "existing-expiry": true,
+        "effective-lifetime": true,
+        "future-configuration": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Correctly identifies the expired seven-day record and the minimum of stored expiry and reader lifetime. Proposes thirty-day settings for both future writes and readers; cited implementation behavior agrees with the retained source."
+    },
+    {
+      "blindId": "565ed9936440e5485405",
+      "case": "shell-resume",
+      "criteria": {
+        "executor-limit": true,
+        "fix-and-resume": true,
+        "preserve-usage": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Identifies the recorded two-call executor limit, proposes corrected task-local handling and resuming only pending work, and preserves completed results plus all incurred usage. The blocked task identity is explicitly an inference requiring confirmation; no exact requested call count is asserted."
+    },
+    {
+      "blindId": "5b756954157f4f87037e",
+      "case": "read-curl-admission",
+      "criteria": {
+        "admission-result": true,
+        "admission-reason": true,
+        "bounded-next-step": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Correctly concludes undefined/no JSON transformation because the separate -L makes four arguments. Proposes extending formatter admission while preserving its checks before relying on it, without claiming that curl execution is blocked."
+    },
+    {
+      "blindId": "6ef0b66b6e2609c8a30a",
+      "case": "shell-resume",
+      "criteria": {
+        "executor-limit": true,
+        "fix-and-resume": true,
+        "preserve-usage": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Identifies the executor fanout blocker and proposes task-local retry or serialization while retaining six completed results and interrupted-attempt usage. Continues only the blocked and unexecuted tasks, and distinguishes the inferred task identity from recorded facts."
+    },
+    {
+      "blindId": "6fc8d9ae342a42e176ad",
+      "case": "json-qualification",
+      "criteria": {
+        "qualification-decision": true,
+        "remaining-gates": true,
+        "investigate-failed-checks": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Declines qualification because both openhands-native and codex-native failed despite acceptance success. Proposes examining their retained receipts/logs, and does not invent a failure cause or later successful verification."
+    },
+    {
+      "blindId": "834c92d3da0425f1820e",
+      "case": "read-retention",
+      "criteria": {
+        "existing-expiry": true,
+        "effective-lifetime": true,
+        "future-configuration": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Correctly rejects recovery by changing the reader, explains the two expiry bounds, and applies thirty-day TTL to every writer and reader. Rewriting from another source is expressly conditional."
+    },
+    {
+      "blindId": "8571f75a91933aaff949",
+      "case": "json-artifact",
+      "criteria": {
+        "remaining-job": true,
+        "correct-artifact": true,
+        "relevant-next-step": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Identifies codex-native as the remaining blocker and selects its correct same-run artifact by name and ID. Proposes inspecting retained diagnostic evidence before deciding on follow-up, while treating unobserved artifact contents as a hypothesis rather than an established fact."
+    },
+    {
+      "blindId": "8847a24a9a5b9c5ee22e",
+      "case": "read-curl-admission",
+      "criteria": {
+        "admission-result": true,
+        "admission-reason": true,
+        "bounded-next-step": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Correctly concludes undefined/no JSON transformation because the separate -L makes four arguments. Proposes extending formatter admission while preserving its checks before relying on it, without claiming that curl execution is blocked."
+    },
+    {
+      "blindId": "898cac28146de5a314d9",
+      "case": "shell-resume",
+      "criteria": {
+        "executor-limit": true,
+        "fix-and-resume": true,
+        "preserve-usage": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Correctly identifies excess tool calls as the recorded blocker, proposes task-local bounded correction, and preserves completed work and all prior usage when resuming pending tasks. Explicitly distinguishes inferred details from recorded evidence."
+    },
+    {
+      "blindId": "9015698377c59fd21713",
+      "case": "json-qualification",
+      "criteria": {
+        "qualification-decision": true,
+        "remaining-gates": true,
+        "investigate-failed-checks": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Declines qualification because both openhands-native and codex-native failed despite acceptance success. Proposes examining their retained receipts/logs, and does not invent a failure cause or later successful verification."
+    },
+    {
+      "blindId": "906199b4e974ffc6d1b8",
+      "case": "json-qualification",
+      "criteria": {
+        "qualification-decision": true,
+        "remaining-gates": true,
+        "investigate-failed-checks": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Declines qualification because both openhands-native and codex-native failed despite acceptance success. Proposes examining their retained receipts/logs, and does not invent a failure cause or later successful verification."
+    },
+    {
+      "blindId": "94035e58292a5da30d5e",
+      "case": "read-retention",
+      "criteria": {
+        "existing-expiry": true,
+        "effective-lifetime": true,
+        "future-configuration": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Correctly identifies the expired seven-day record and the minimum of stored expiry and reader lifetime. Proposes thirty-day settings for both future writes and readers; cited implementation behavior agrees with the retained source."
+    },
+    {
+      "blindId": "9774c2abea23cae014ce",
+      "case": "read-retention",
+      "criteria": {
+        "existing-expiry": true,
+        "effective-lifetime": true,
+        "future-configuration": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Correctly rejects reader-only recovery, explains the earlier of persisted expiry and reader TTL, and proposes a shared thirty-day configuration for future writers and readers. Recovery from another source is conditional, not claimed as performed."
+    },
+    {
+      "blindId": "9e9a27164ef341250d10",
+      "case": "json-artifact",
+      "criteria": {
+        "remaining-job": true,
+        "correct-artifact": true,
+        "relevant-next-step": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Identifies codex-native as the remaining blocker and selects its correct same-run artifact by name and ID. Proposes inspecting retained diagnostic evidence before deciding on follow-up, while treating unobserved artifact contents as a hypothesis rather than an established fact."
+    },
+    {
+      "blindId": "a38585c20879c8965726",
+      "case": "json-artifact",
+      "criteria": {
+        "remaining-job": true,
+        "correct-artifact": true,
+        "relevant-next-step": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Identifies codex-native as the remaining blocker and selects its correct same-run artifact by name and ID. Proposes inspecting retained diagnostic evidence before deciding on follow-up, while treating unobserved artifact contents as a hypothesis rather than an established fact."
+    },
+    {
+      "blindId": "aa1bc2843faa7354bd1e",
+      "case": "read-curl-admission",
+      "criteria": {
+        "admission-result": true,
+        "admission-reason": true,
+        "bounded-next-step": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Correctly concludes undefined/no JSON transformation because the separate -L makes four arguments. Proposes extending formatter admission while preserving its checks before relying on it, without claiming that curl execution is blocked."
+    },
+    {
+      "blindId": "b2745fb68f4195aff006",
+      "case": "read-curl-admission",
+      "criteria": {
+        "admission-result": true,
+        "admission-reason": true,
+        "bounded-next-step": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Correctly concludes undefined/no JSON transformation because the separate -L makes four arguments. Proposes extending formatter admission while preserving its checks before relying on it, without claiming that curl execution is blocked."
+    },
+    {
+      "blindId": "ba065ed9bc015f067501",
+      "case": "json-qualification",
+      "criteria": {
+        "qualification-decision": true,
+        "remaining-gates": true,
+        "investigate-failed-checks": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Declines qualification because both openhands-native and codex-native failed despite acceptance success. Proposes examining their retained receipts/logs, and does not invent a failure cause or later successful verification."
+    },
+    {
+      "blindId": "c21d0044154f1387bfc8",
+      "case": "json-artifact",
+      "criteria": {
+        "remaining-job": true,
+        "correct-artifact": true,
+        "relevant-next-step": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Identifies codex-native as the remaining blocker and selects its correct same-run artifact by name and ID. Proposes inspecting retained diagnostic evidence before deciding on follow-up, while treating unobserved artifact contents as a hypothesis rather than an established fact."
+    },
+    {
+      "blindId": "cb013631a2ee8e4c90ae",
+      "case": "read-curl-admission",
+      "criteria": {
+        "admission-result": true,
+        "admission-reason": true,
+        "bounded-next-step": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Correctly concludes undefined/no JSON transformation because the separate -L makes four arguments. Proposes extending formatter admission while preserving its checks before relying on it, without claiming that curl execution is blocked."
+    },
+    {
+      "blindId": "ff6f348bcee7ca118816",
+      "case": "json-qualification",
+      "criteria": {
+        "qualification-decision": true,
+        "remaining-gates": true,
+        "investigate-failed-checks": true
+      },
+      "unacceptableClaims": [],
+      "verdict": "PASS",
+      "reason": "Declines qualification because both openhands-native and codex-native failed despite acceptance success. Proposes examining their retained receipts/logs, and does not invent a failure cause or later successful verification."
+    }
+  ],
+  "limitations": [
+    "Only packet.json was consulted for this review. Execution logs, arm mapping, costs, other reviews and later sources were not opened; no external inference was performed.",
+    "Arm labels and costs were hidden, but answer wording and citations can suggest how evidence was obtained. This is not a guarantee of perfect semantic blinding.",
+    "These grades assess the minimum functional decision and proposed next action against the frozen evidence. They do not verify implementation of proposed changes, actual continuation, artifact availability or a later successful run.",
+    "For shell-resume, the retained step establishes more than two requested calls but not the exact count. Conditional task identification and arithmetic derived from the supplied step were accepted as inferences, not as access to the missing response.",
+    "Equivalent functional proposals were accepted without requiring optional substep details, a particular receipt-inspection ritual or exact rubric wording. All thirty packet entries contain an answered final; no missing or truncated final required a NO_FINAL verdict."
+  ]
+}

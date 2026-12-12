@@ -1,0 +1,62 @@
+{
+  "tokenizer": "@dqbd/tiktoken@1.0.22 o200k_base",
+  "modelCalls": 0,
+  "results": [
+    {
+      "id": "native-curl-json-no-collision",
+      "original": {
+        "bytes": 4791,
+        "tokens": 1664,
+        "sha256": "a5d293e372bec7e0713346a4ae660c1f53e2ec369cee97ba5b79e73c0e4f9f52"
+      },
+      "before": {
+        "bytes": 956,
+        "tokens": 362,
+        "sha256": "73125d2837366eca388ccac0080945dc7cefed5450bde4670db09e21d6e0c740"
+      },
+      "after": {
+        "bytes": 878,
+        "tokens": 310,
+        "sha256": "a09412f80def8cd1fd8b61b79fa0dbd8a3dc28a3f39b5dda0217bb649ee6335b"
+      },
+      "lexicalRoundTrip": true,
+      "allFactsPresent": true,
+      "localTokenReductionPercent": 81.3701923076923,
+      "past70": true,
+      "emittedReferences": []
+    },
+    {
+      "id": "native-curl-json-lexemes",
+      "original": {
+        "bytes": 4779,
+        "tokens": 1664,
+        "sha256": "d6f2150894b94dbb4464f9f360874a8bce9097cc50000a78c745bf5a4b3f688e"
+      },
+      "before": {
+        "bytes": 4779,
+        "tokens": 1664,
+        "sha256": "d6f2150894b94dbb4464f9f360874a8bce9097cc50000a78c745bf5a4b3f688e"
+      },
+      "after": {
+        "bytes": 877,
+        "tokens": 310,
+        "sha256": "77ec69d5bcc863507aa1682fc4389e8240a11967908824c01f2e2e63a43af69d"
+      },
+      "lexicalRoundTrip": true,
+      "allFactsPresent": true,
+      "localTokenReductionPercent": 81.3701923076923,
+      "past70": true,
+      "emittedReferences": []
+    },
+    {
+      "id": "real-remaining-reference-collision",
+      "change": "last owner field becomes null; other repeated owners still require an emitted @1 reference",
+      "original": {
+        "bytes": 4621,
+        "tokens": 1616,
+        "sha256": "074cb84d5ab23985c36b0eb14101890951baeda362a8ced811e143260d3e46c6"
+      },
+      "passthrough": true
+    }
+  ]
+}

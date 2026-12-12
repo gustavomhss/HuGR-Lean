@@ -1,0 +1,992 @@
+[
+  {
+    "case": "summarize-read-recall",
+    "repetition": 1,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 2.4334877049999903
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 2,
+        "recalls": 1,
+        "answerRetries": 0,
+        "elapsedSeconds": 5.561149479999997
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 5121,
+        "lean": 3521,
+        "difference": -1600,
+        "percent": -31.24389767623511
+      },
+      "output": {
+        "native": 328,
+        "lean": 477,
+        "difference": 149,
+        "percent": 45.426829268292686
+      },
+      "total": {
+        "native": 5449,
+        "lean": 3998,
+        "difference": -1451,
+        "percent": -26.628739218205176
+      }
+    },
+    "firstInput": {
+      "native": 5121,
+      "lean": 1507,
+      "difference": -3614,
+      "percent": -70.57215387619605
+    },
+    "observationBytes": {
+      "native": 22080,
+      "lean": 4076,
+      "difference": -18004,
+      "percent": -81.53985507246377
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false
+  },
+  {
+    "case": "summarize-read-recall",
+    "repetition": 2,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 3.571792065000011
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 2,
+        "recalls": 1,
+        "answerRetries": 0,
+        "elapsedSeconds": 5.096932303000017
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 5121,
+        "lean": 3521,
+        "difference": -1600,
+        "percent": -31.24389767623511
+      },
+      "output": {
+        "native": 328,
+        "lean": 477,
+        "difference": 149,
+        "percent": 45.426829268292686
+      },
+      "total": {
+        "native": 5449,
+        "lean": 3998,
+        "difference": -1451,
+        "percent": -26.628739218205176
+      }
+    },
+    "firstInput": {
+      "native": 5121,
+      "lean": 1507,
+      "difference": -3614,
+      "percent": -70.57215387619605
+    },
+    "observationBytes": {
+      "native": 22080,
+      "lean": 4076,
+      "difference": -18004,
+      "percent": -81.53985507246377
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false
+  },
+  {
+    "case": "summarize-read-recall",
+    "repetition": 3,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 2.539810152000001
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 2,
+        "recalls": 1,
+        "answerRetries": 0,
+        "elapsedSeconds": 5.2884700959999975
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 5121,
+        "lean": 3521,
+        "difference": -1600,
+        "percent": -31.24389767623511
+      },
+      "output": {
+        "native": 328,
+        "lean": 477,
+        "difference": 149,
+        "percent": 45.426829268292686
+      },
+      "total": {
+        "native": 5449,
+        "lean": 3998,
+        "difference": -1451,
+        "percent": -26.628739218205176
+      }
+    },
+    "firstInput": {
+      "native": 5121,
+      "lean": 1507,
+      "difference": -3614,
+      "percent": -70.57215387619605
+    },
+    "observationBytes": {
+      "native": 22080,
+      "lean": 4076,
+      "difference": -18004,
+      "percent": -81.53985507246377
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false
+  },
+  {
+    "case": "read-prefix-visible",
+    "repetition": 1,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 3.8029069979999974
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 2,
+        "recalls": 1,
+        "answerRetries": 0,
+        "elapsedSeconds": 10.933232817999993
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 5151,
+        "lean": 4605,
+        "difference": -546,
+        "percent": -10.59988351776354
+      },
+      "output": {
+        "native": 238,
+        "lean": 1529,
+        "difference": 1291,
+        "percent": 542.436974789916
+      },
+      "total": {
+        "native": 5389,
+        "lean": 6134,
+        "difference": 745,
+        "percent": 13.824457227686027
+      }
+    },
+    "firstInput": {
+      "native": 5151,
+      "lean": 1521,
+      "difference": -3630,
+      "percent": -70.4717530576587
+    },
+    "observationBytes": {
+      "native": 22100,
+      "lean": 4086,
+      "difference": -18014,
+      "percent": -81.51131221719457
+    },
+    "firstInputDownTotalUp": true,
+    "cumulativeInputDownTotalUp": true,
+    "observationBytesDownTotalUp": true
+  },
+  {
+    "case": "read-prefix-visible",
+    "repetition": 2,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 2.2701914779999868
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 2,
+        "recalls": 1,
+        "answerRetries": 0,
+        "elapsedSeconds": 10.645264174999994
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 5151,
+        "lean": 4605,
+        "difference": -546,
+        "percent": -10.59988351776354
+      },
+      "output": {
+        "native": 238,
+        "lean": 1528,
+        "difference": 1290,
+        "percent": 542.0168067226891
+      },
+      "total": {
+        "native": 5389,
+        "lean": 6133,
+        "difference": 744,
+        "percent": 13.805900909259602
+      }
+    },
+    "firstInput": {
+      "native": 5151,
+      "lean": 1521,
+      "difference": -3630,
+      "percent": -70.4717530576587
+    },
+    "observationBytes": {
+      "native": 22100,
+      "lean": 4086,
+      "difference": -18014,
+      "percent": -81.51131221719457
+    },
+    "firstInputDownTotalUp": true,
+    "cumulativeInputDownTotalUp": true,
+    "observationBytesDownTotalUp": true
+  },
+  {
+    "case": "read-prefix-visible",
+    "repetition": 3,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 3.7363426419999826
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 2,
+        "recalls": 1,
+        "answerRetries": 0,
+        "elapsedSeconds": 10.164552620999984
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 5151,
+        "lean": 4605,
+        "difference": -546,
+        "percent": -10.59988351776354
+      },
+      "output": {
+        "native": 238,
+        "lean": 1529,
+        "difference": 1291,
+        "percent": 542.436974789916
+      },
+      "total": {
+        "native": 5389,
+        "lean": 6134,
+        "difference": 745,
+        "percent": 13.824457227686027
+      }
+    },
+    "firstInput": {
+      "native": 5151,
+      "lean": 1521,
+      "difference": -3630,
+      "percent": -70.4717530576587
+    },
+    "observationBytes": {
+      "native": 22100,
+      "lean": 4086,
+      "difference": -18014,
+      "percent": -81.51131221719457
+    },
+    "firstInputDownTotalUp": true,
+    "cumulativeInputDownTotalUp": true,
+    "observationBytesDownTotalUp": true
+  },
+  {
+    "case": "read-prefix-omitted",
+    "repetition": 1,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 2.5749487989999977
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 2,
+        "recalls": 1,
+        "answerRetries": 0,
+        "elapsedSeconds": 6.413013637000006
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 5152,
+        "lean": 3689,
+        "difference": -1463,
+        "percent": -28.39673913043478
+      },
+      "output": {
+        "native": 220,
+        "lean": 635,
+        "difference": 415,
+        "percent": 188.63636363636363
+      },
+      "total": {
+        "native": 5372,
+        "lean": 4324,
+        "difference": -1048,
+        "percent": -19.50856291883842
+      }
+    },
+    "firstInput": {
+      "native": 5152,
+      "lean": 1522,
+      "difference": -3630,
+      "percent": -70.4580745341615
+    },
+    "observationBytes": {
+      "native": 22100,
+      "lean": 4086,
+      "difference": -18014,
+      "percent": -81.51131221719457
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false
+  },
+  {
+    "case": "read-prefix-omitted",
+    "repetition": 2,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 3.338024609999991
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 2,
+        "recalls": 1,
+        "answerRetries": 0,
+        "elapsedSeconds": 4.732936803000001
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 5152,
+        "lean": 3689,
+        "difference": -1463,
+        "percent": -28.39673913043478
+      },
+      "output": {
+        "native": 220,
+        "lean": 658,
+        "difference": 438,
+        "percent": 199.0909090909091
+      },
+      "total": {
+        "native": 5372,
+        "lean": 4347,
+        "difference": -1025,
+        "percent": -19.08041697691735
+      }
+    },
+    "firstInput": {
+      "native": 5152,
+      "lean": 1522,
+      "difference": -3630,
+      "percent": -70.4580745341615
+    },
+    "observationBytes": {
+      "native": 22100,
+      "lean": 4086,
+      "difference": -18014,
+      "percent": -81.51131221719457
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false
+  },
+  {
+    "case": "read-prefix-omitted",
+    "repetition": 3,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 2.928837721000008
+      },
+      "lean": {
+        "initialCorrect": false,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 2,
+        "recalls": 1,
+        "answerRetries": 0,
+        "elapsedSeconds": 5.794560675000014
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 5152,
+        "lean": 3689,
+        "difference": -1463,
+        "percent": -28.39673913043478
+      },
+      "output": {
+        "native": 220,
+        "lean": 653,
+        "difference": 433,
+        "percent": 196.8181818181818
+      },
+      "total": {
+        "native": 5372,
+        "lean": 4342,
+        "difference": -1030,
+        "percent": -19.1734921816828
+      }
+    },
+    "firstInput": {
+      "native": 5152,
+      "lean": 1522,
+      "difference": -3630,
+      "percent": -70.4580745341615
+    },
+    "observationBytes": {
+      "native": 22100,
+      "lean": 4086,
+      "difference": -18014,
+      "percent": -81.51131221719457
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false
+  },
+  {
+    "case": "native-curl-json-no-collision",
+    "repetition": 1,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 4.778218965000008
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 13.735215511999996
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 1842,
+        "lean": 480,
+        "difference": -1362,
+        "percent": -73.9413680781759
+      },
+      "output": {
+        "native": 900,
+        "lean": 2258,
+        "difference": 1358,
+        "percent": 150.88888888888889
+      },
+      "total": {
+        "native": 2742,
+        "lean": 2738,
+        "difference": -4,
+        "percent": -0.14587892049598833
+      }
+    },
+    "firstInput": {
+      "native": 1842,
+      "lean": 480,
+      "difference": -1362,
+      "percent": -73.9413680781759
+    },
+    "observationBytes": {
+      "native": 4791,
+      "lean": 878,
+      "difference": -3913,
+      "percent": -81.67397203089125
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false
+  },
+  {
+    "case": "native-curl-json-no-collision",
+    "repetition": 2,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 6.024441859999996
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 11.967987090999998
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 1842,
+        "lean": 480,
+        "difference": -1362,
+        "percent": -73.9413680781759
+      },
+      "output": {
+        "native": 900,
+        "lean": 2264,
+        "difference": 1364,
+        "percent": 151.55555555555554
+      },
+      "total": {
+        "native": 2742,
+        "lean": 2744,
+        "difference": 2,
+        "percent": 0.07293946024799416
+      }
+    },
+    "firstInput": {
+      "native": 1842,
+      "lean": 480,
+      "difference": -1362,
+      "percent": -73.9413680781759
+    },
+    "observationBytes": {
+      "native": 4791,
+      "lean": 878,
+      "difference": -3913,
+      "percent": -81.67397203089125
+    },
+    "firstInputDownTotalUp": true,
+    "cumulativeInputDownTotalUp": true,
+    "observationBytesDownTotalUp": true
+  },
+  {
+    "case": "native-curl-json-no-collision",
+    "repetition": 3,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 4.364303763000009
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 12.354147380999962
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 1842,
+        "lean": 480,
+        "difference": -1362,
+        "percent": -73.9413680781759
+      },
+      "output": {
+        "native": 898,
+        "lean": 2258,
+        "difference": 1360,
+        "percent": 151.4476614699332
+      },
+      "total": {
+        "native": 2740,
+        "lean": 2738,
+        "difference": -2,
+        "percent": -0.072992700729927
+      }
+    },
+    "firstInput": {
+      "native": 1842,
+      "lean": 480,
+      "difference": -1362,
+      "percent": -73.9413680781759
+    },
+    "observationBytes": {
+      "native": 4791,
+      "lean": 878,
+      "difference": -3913,
+      "percent": -81.67397203089125
+    },
+    "firstInputDownTotalUp": false,
+    "cumulativeInputDownTotalUp": false,
+    "observationBytesDownTotalUp": false
+  },
+  {
+    "case": "native-curl-json-lexemes",
+    "repetition": 1,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 5.983115564000002
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 18.125384964000006
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 1842,
+        "lean": 480,
+        "difference": -1362,
+        "percent": -73.9413680781759
+      },
+      "output": {
+        "native": 1021,
+        "lean": 2825,
+        "difference": 1804,
+        "percent": 176.68952007835455
+      },
+      "total": {
+        "native": 2863,
+        "lean": 3305,
+        "difference": 442,
+        "percent": 15.438351379671673
+      }
+    },
+    "firstInput": {
+      "native": 1842,
+      "lean": 480,
+      "difference": -1362,
+      "percent": -73.9413680781759
+    },
+    "observationBytes": {
+      "native": 4779,
+      "lean": 877,
+      "difference": -3902,
+      "percent": -81.64888051893702
+    },
+    "firstInputDownTotalUp": true,
+    "cumulativeInputDownTotalUp": true,
+    "observationBytesDownTotalUp": true
+  },
+  {
+    "case": "native-curl-json-lexemes",
+    "repetition": 2,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 6.248233891999973
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 15.640304656000012
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 1842,
+        "lean": 480,
+        "difference": -1362,
+        "percent": -73.9413680781759
+      },
+      "output": {
+        "native": 1020,
+        "lean": 2828,
+        "difference": 1808,
+        "percent": 177.2549019607843
+      },
+      "total": {
+        "native": 2862,
+        "lean": 3308,
+        "difference": 446,
+        "percent": 15.583508036338225
+      }
+    },
+    "firstInput": {
+      "native": 1842,
+      "lean": 480,
+      "difference": -1362,
+      "percent": -73.9413680781759
+    },
+    "observationBytes": {
+      "native": 4779,
+      "lean": 877,
+      "difference": -3902,
+      "percent": -81.64888051893702
+    },
+    "firstInputDownTotalUp": true,
+    "cumulativeInputDownTotalUp": true,
+    "observationBytesDownTotalUp": true
+  },
+  {
+    "case": "native-curl-json-lexemes",
+    "repetition": 3,
+    "valid": true,
+    "accountingComplete": true,
+    "nativeCorrect": true,
+    "leanCorrect": true,
+    "bothCorrect": true,
+    "qualityRegression": false,
+    "errors": [],
+    "taskStatistics": {
+      "native": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 7.135913684000002
+      },
+      "lean": {
+        "initialCorrect": true,
+        "firstAnswerCorrect": true,
+        "correct": true,
+        "calls": 1,
+        "recalls": 0,
+        "answerRetries": 0,
+        "elapsedSeconds": 15.081598535000012
+      }
+    },
+    "delta": {
+      "input": {
+        "native": 1842,
+        "lean": 480,
+        "difference": -1362,
+        "percent": -73.9413680781759
+      },
+      "output": {
+        "native": 1011,
+        "lean": 2833,
+        "difference": 1822,
+        "percent": 180.21760633036598
+      },
+      "total": {
+        "native": 2853,
+        "lean": 3313,
+        "difference": 460,
+        "percent": 16.123378899404138
+      }
+    },
+    "firstInput": {
+      "native": 1842,
+      "lean": 480,
+      "difference": -1362,
+      "percent": -73.9413680781759
+    },
+    "observationBytes": {
+      "native": 4779,
+      "lean": 877,
+      "difference": -3902,
+      "percent": -81.64888051893702
+    },
+    "firstInputDownTotalUp": true,
+    "cumulativeInputDownTotalUp": true,
+    "observationBytesDownTotalUp": true
+  }
+]

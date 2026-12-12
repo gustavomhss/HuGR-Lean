@@ -1,0 +1,347 @@
+{
+  "schema": "hugr-lean/model-utility-context-results/v1",
+  "productSource": "215750db5e37893fa8c94079f6ced98116991acc",
+  "executorSource": "6baa23286c1258851683db2bd8f802c68173e931",
+  "runId": 48902250965,
+  "quality": {
+    "PASS": 30
+  },
+  "reviewerAgreement": 30,
+  "cases": [
+    {
+      "case": "read-retention",
+      "quality": {
+        "native": 3,
+        "lean": 3
+      },
+      "nativeUsage": {
+        "input": 22500,
+        "output": 7375,
+        "total": 29875,
+        "reasoning": 6234,
+        "cachedInput": 14824
+      },
+      "leanUsage": {
+        "input": 50230,
+        "output": 5949,
+        "total": 56179,
+        "reasoning": 4294,
+        "cachedInput": 32928
+      },
+      "totalDelta": 26304,
+      "aggregateTotalDeltaPercent": 88.04686192468618,
+      "medianPairDeltaPercent": 86.45051536075252,
+      "pairDeltaRangePercent": [
+        86.42778500650586,
+        91.29511677282377
+      ],
+      "pairTotals": [
+        {
+          "repetition": 1,
+          "native": 9891,
+          "lean": 18921,
+          "bothCorrect": true
+        },
+        {
+          "repetition": 2,
+          "native": 9991,
+          "lean": 18626,
+          "bothCorrect": true
+        },
+        {
+          "repetition": 3,
+          "native": 9993,
+          "lean": 18632,
+          "bothCorrect": true
+        }
+      ],
+      "recalls": {
+        "native": 0,
+        "lean": 6
+      },
+      "observations": {
+        "case": "read-retention",
+        "nativeTokens": 6604,
+        "leanTokens": 1080,
+        "reductionPercent": 83.64627498485765,
+        "meets70Percent": true,
+        "identity": false
+      },
+      "interpretation": "higher_total_in_all_three_pairs"
+    },
+    {
+      "case": "read-curl-admission",
+      "quality": {
+        "native": 3,
+        "lean": 3
+      },
+      "nativeUsage": {
+        "input": 1347,
+        "output": 3725,
+        "total": 5072,
+        "reasoning": 3225,
+        "cachedInput": 744
+      },
+      "leanUsage": {
+        "input": 1347,
+        "output": 3736,
+        "total": 5083,
+        "reasoning": 3225,
+        "cachedInput": 372
+      },
+      "totalDelta": 11,
+      "aggregateTotalDeltaPercent": 0.216876971608837,
+      "medianPairDeltaPercent": 0.2366863905325367,
+      "pairDeltaRangePercent": [
+        -0.05906674542233148,
+        0.4736530491415092
+      ],
+      "pairTotals": [
+        {
+          "repetition": 1,
+          "native": 1693,
+          "lean": 1692,
+          "bothCorrect": true
+        },
+        {
+          "repetition": 2,
+          "native": 1689,
+          "lean": 1697,
+          "bothCorrect": true
+        },
+        {
+          "repetition": 3,
+          "native": 1690,
+          "lean": 1694,
+          "bothCorrect": true
+        }
+      ],
+      "recalls": {
+        "native": 0,
+        "lean": 0
+      },
+      "observations": {
+        "case": "read-curl-admission",
+        "nativeTokens": 221,
+        "leanTokens": 221,
+        "reductionPercent": 0,
+        "meets70Percent": false,
+        "identity": true
+      },
+      "interpretation": "identity_control_no_causal_saving_claim"
+    },
+    {
+      "case": "shell-resume",
+      "quality": {
+        "native": 3,
+        "lean": 3
+      },
+      "nativeUsage": {
+        "input": 29904,
+        "output": 12614,
+        "total": 42518,
+        "reasoning": 10563,
+        "cachedInput": 23096
+      },
+      "leanUsage": {
+        "input": 27737,
+        "output": 11673,
+        "total": 39410,
+        "reasoning": 9543,
+        "cachedInput": 18360
+      },
+      "totalDelta": -3108,
+      "aggregateTotalDeltaPercent": -7.309845242015145,
+      "medianPairDeltaPercent": -5.947441217150762,
+      "pairDeltaRangePercent": [
+        -11.109574835810577,
+        -4.715662473331861
+      ],
+      "pairTotals": [
+        {
+          "repetition": 1,
+          "native": 14465,
+          "lean": 12858,
+          "bothCorrect": true
+        },
+        {
+          "repetition": 2,
+          "native": 14460,
+          "lean": 13600,
+          "bothCorrect": true
+        },
+        {
+          "repetition": 3,
+          "native": 13593,
+          "lean": 12952,
+          "bothCorrect": true
+        }
+      ],
+      "recalls": {
+        "native": 3,
+        "lean": 3
+      },
+      "observations": {
+        "case": "shell-resume",
+        "nativeTokens": 2576,
+        "leanTokens": 2288,
+        "reductionPercent": 11.180124223602485,
+        "meets70Percent": false,
+        "identity": false
+      },
+      "interpretation": "lower_total_in_all_three_pairs"
+    },
+    {
+      "case": "json-qualification",
+      "quality": {
+        "native": 3,
+        "lean": 3
+      },
+      "nativeUsage": {
+        "input": 12675,
+        "output": 3966,
+        "total": 16641,
+        "reasoning": 3245,
+        "cachedInput": 8424
+      },
+      "leanUsage": {
+        "input": 6531,
+        "output": 3896,
+        "total": 10427,
+        "reasoning": 3189,
+        "cachedInput": 4328
+      },
+      "totalDelta": -6214,
+      "aggregateTotalDeltaPercent": -37.341505919115434,
+      "medianPairDeltaPercent": -37.04977375565611,
+      "pairDeltaRangePercent": [
+        -38.353734255809826,
+        -36.59426902719475
+      ],
+      "pairTotals": [
+        {
+          "repetition": 1,
+          "native": 5637,
+          "lean": 3475,
+          "bothCorrect": true
+        },
+        {
+          "repetition": 2,
+          "native": 5525,
+          "lean": 3478,
+          "bothCorrect": true
+        },
+        {
+          "repetition": 3,
+          "native": 5479,
+          "lean": 3474,
+          "bothCorrect": true
+        }
+      ],
+      "recalls": {
+        "native": 0,
+        "lean": 0
+      },
+      "observations": {
+        "case": "json-qualification",
+        "nativeTokens": 4020,
+        "leanTokens": 1971,
+        "reductionPercent": 50.97014925373134,
+        "meets70Percent": false,
+        "identity": false
+      },
+      "interpretation": "lower_total_in_all_three_pairs"
+    },
+    {
+      "case": "json-artifact",
+      "quality": {
+        "native": 3,
+        "lean": 3
+      },
+      "nativeUsage": {
+        "input": 20355,
+        "output": 4305,
+        "total": 24660,
+        "reasoning": 3402,
+        "cachedInput": 13660
+      },
+      "leanUsage": {
+        "input": 11685,
+        "output": 5473,
+        "total": 17158,
+        "reasoning": 4608,
+        "cachedInput": 7772
+      },
+      "totalDelta": -7502,
+      "aggregateTotalDeltaPercent": -30.42173560421736,
+      "medianPairDeltaPercent": -30.499210494352003,
+      "pairDeltaRangePercent": [
+        -30.55623026475589,
+        -30.208714756499454
+      ],
+      "pairTotals": [
+        {
+          "repetition": 1,
+          "native": 8234,
+          "lean": 5718,
+          "bothCorrect": true
+        },
+        {
+          "repetition": 2,
+          "native": 8233,
+          "lean": 5722,
+          "bothCorrect": true
+        },
+        {
+          "repetition": 3,
+          "native": 8193,
+          "lean": 5718,
+          "bothCorrect": true
+        }
+      ],
+      "recalls": {
+        "native": 0,
+        "lean": 0
+      },
+      "observations": {
+        "case": "json-artifact",
+        "nativeTokens": 6552,
+        "leanTokens": 3668,
+        "reductionPercent": 44.01709401709402,
+        "meets70Percent": false,
+        "identity": false
+      },
+      "interpretation": "lower_total_in_all_three_pairs"
+    }
+  ],
+  "basket": {
+    "nativeTotal": 118766,
+    "leanTotal": 128257,
+    "totalDelta": 9491,
+    "totalDeltaPercent": 7.991344324133176,
+    "qualityNative": 15,
+    "qualityLean": 15,
+    "meaning": "Observed totals for this fixed basket; no population or native-session estimate"
+  },
+  "usage": {
+    "input": 184311,
+    "output": 62712,
+    "total": 247023,
+    "reasoning": 51528,
+    "cachedInput": 124508,
+    "cost": 0
+  },
+  "generationCount": 42,
+  "unknownUsageAttempts": 0,
+  "duplicateGenerations": 0,
+  "recalls": 12,
+  "answerRetries": 0,
+  "historicalCosts": {
+    "fixes250": 246370,
+    "reconstruction251": 126986,
+    "contextual251": 247023,
+    "combined": 620379,
+    "oldInterrupted1947IncludedInFixes250": true
+  },
+  "releaseDecision": "No general economy approval; the 70% observation floor is not met across this basket."
+}

@@ -1,0 +1,55 @@
+{
+  "tokenizer": "@dqbd/tiktoken",
+  "version": "1.0.22",
+  "encoding": "o200k_base",
+  "casesSha256": "e0f403e65154f03e006e1b3ecd0ed14006d74433192f10f9305e792dd5ab6d91",
+  "scope": "Complete product observations, including headers and recovery receipts; common access line and conversation costs are in provider usage, not this proxy.",
+  "cases": [
+    {
+      "case": "read-retention",
+      "nativeTokens": 6604,
+      "leanTokens": 1080,
+      "reductionPercent": 83.64627498485765,
+      "meets70Percent": true,
+      "identity": false
+    },
+    {
+      "case": "read-curl-admission",
+      "nativeTokens": 221,
+      "leanTokens": 221,
+      "reductionPercent": 0,
+      "meets70Percent": false,
+      "identity": true
+    },
+    {
+      "case": "shell-resume",
+      "nativeTokens": 2576,
+      "leanTokens": 2288,
+      "reductionPercent": 11.180124223602485,
+      "meets70Percent": false,
+      "identity": false
+    },
+    {
+      "case": "json-qualification",
+      "nativeTokens": 4020,
+      "leanTokens": 1971,
+      "reductionPercent": 50.97014925373134,
+      "meets70Percent": false,
+      "identity": false
+    },
+    {
+      "case": "json-artifact",
+      "nativeTokens": 6552,
+      "leanTokens": 3668,
+      "reductionPercent": 44.01709401709402,
+      "meets70Percent": false,
+      "identity": false
+    }
+  ],
+  "basket": {
+    "nativeTokens": 19973,
+    "leanTokens": 9228,
+    "reductionPercent": 53.79762679617484
+  },
+  "interpretation": "Every case remains visible, including identity and values below 70%. This proxy does not establish total task savings."
+}

@@ -24,10 +24,9 @@ type Column =
   | { readonly key: string; readonly prefix: string; readonly anchor: string; readonly suffix: string };
 
 function readSchema(definition: string, parsed: unknown): Column[] {
-  const scalar = (value: unknown) => value === null || typeof value !== "object";
   assert.ok(Array.isArray(parsed) && parsed.every(value => typeof value === "string" ||
     Array.isArray(value) && typeof value[0] === "string" &&
-      (value.length === 2 && scalar(value[1]) || value.length === 4 && value.every(item => typeof item === "string"))),
+      (value.length === 2 || value.length === 4 && value.every(item => typeof item === "string"))),
   "invalid schema");
   const stream = literals(definition).slice(1, -1);
   const columns: Column[] = [];
@@ -36,16 +35,27 @@ function readSchema(definition: string, parsed: unknown): Column[] {
     if (isString(token)) columns.push({ key: token });
     else {
       assert.equal(token, "[");
-      const end = stream.indexOf("]", index);
-      assert.ok(end > index);
-      const [key, value, anchor, suffix] = stream.slice(index, end).filter((_, slot) => slot % 2 === 0);
-      assert.ok(isString(key) && value !== undefined);
-      if (anchor === undefined) columns.push({ key, literal: value });
+      const key = stream[index++];
+      assert.ok(isString(key));
+      assert.equal(stream[index++], ",");
+      const start = index, stack: string[] = [];
+      do {
+        const part = stream[index++];
+        assert.ok(part, "unfinished fixed JSON value");
+        if (part === "[" || part === "{") stack.push(part);
+        else if (part === "]" || part === "}") assert.equal(stack.pop(), part === "]" ? "[" : "{");
+      } while (stack.length);
+      const value = stream.slice(start, index).join("");
+      if (stream[index] !== ",") columns.push({ key, literal: value });
       else {
+        index++;
+        const anchor = stream[index++];
+        assert.equal(stream[index++], ",");
+        const suffix = stream[index++];
         assert.ok(isString(value) && isString(anchor) && isString(suffix));
         columns.push({ key, prefix: JSON.parse(value), anchor, suffix: JSON.parse(suffix) });
       }
-      index = end + 1;
+      assert.equal(stream[index++], "]");
     }
     if (index < stream.length) assert.equal(stream[index++], ",");
   }

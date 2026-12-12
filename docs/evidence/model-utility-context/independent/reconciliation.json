@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "sourceCheckout": "6baa23286c1258851683db2bd8f802c68173e931",
+  "ciExecutionRoot": "/home/runner/work/_temp/utility-context/evidence/execution",
+  "localExecutionRoot": "/workspace/scratch/8843521056d0/muse250/context-collected/execution",
+  "files": [
+    {
+      "file": "blind-answers.json",
+      "ciSha256": "2b32913d59c6bdff77bb27714d61e318af2f53cc7dc8accdb2f30402aacc8283",
+      "localSha256": "2b32913d59c6bdff77bb27714d61e318af2f53cc7dc8accdb2f30402aacc8283",
+      "byteIdenticalBeforeNormalization": true,
+      "allowedNormalization": "none",
+      "match": true
+    },
+    {
+      "file": "blind-mapping.json",
+      "ciSha256": "53b261fdb4b3f1067ba164a5cc7e6580db2d1166573f666a1c00f7edc9319521",
+      "localSha256": "53b261fdb4b3f1067ba164a5cc7e6580db2d1166573f666a1c00f7edc9319521",
+      "byteIdenticalBeforeNormalization": true,
+      "allowedNormalization": "none",
+      "match": true
+    },
+    {
+      "file": "calls.json",
+      "ciSha256": "3733758f878083f2b2bbc5f598296efec65d0220f455d94f328234ef49248b0f",
+      "localSha256": "83d9c5b808ce7824117116ea93268d15943597be3dcbc9e23b0ad59f5c393dd3",
+      "byteIdenticalBeforeNormalization": false,
+      "allowedNormalization": "absolute execution root in call paths only",
+      "normalizedPathFields": 42,
+      "localNormalizedPathFields": 42,
+      "normalizedCiSha256": "238b57c2473381f270a9faeede50ef0cabda63654e43eb9ea906808b56996600",
+      "normalizedLocalSha256": "238b57c2473381f270a9faeede50ef0cabda63654e43eb9ea906808b56996600",
+      "match": true
+    },
+    {
+      "file": "pairs.json",
+      "ciSha256": "300a6ab5fdf546d3382b853a7de15e1768d30ce0b6e4904a5866a09e955b470f",
+      "localSha256": "300a6ab5fdf546d3382b853a7de15e1768d30ce0b6e4904a5866a09e955b470f",
+      "byteIdenticalBeforeNormalization": true,
+      "allowedNormalization": "none",
+      "match": true
+    },
+    {
+      "file": "summary.json",
+      "ciSha256": "48ba48271a9adab5205e04f91059f248e846aafb06f3bad2191411dbbb7dda4c",
+      "localSha256": "48ba48271a9adab5205e04f91059f248e846aafb06f3bad2191411dbbb7dda4c",
+      "byteIdenticalBeforeNormalization": true,
+      "allowedNormalization": "none",
+      "match": true
+    },
+    {
+      "file": "tasks.json",
+      "ciSha256": "a5321bef426f5b185516e0f49bc44c86172222365ffba6bf37fffd515d7c5ee8",
+      "localSha256": "bade1e9aacb82457765e2cc718412807f7f0574dd360fe8880f005c2adf27e2c",
+      "byteIdenticalBeforeNormalization": false,
+      "allowedNormalization": "absolute execution root in call paths only",
+      "normalizedPathFields": 42,
+      "localNormalizedPathFields": 42,
+      "normalizedCiSha256": "d59ea315129172ca6ec90b8ed034b6d56ea5c979b99eb72f99770628d5bfe6a8",
+      "normalizedLocalSha256": "d59ea315129172ca6ec90b8ed034b6d56ea5c979b99eb72f99770628d5bfe6a8",
+      "match": true
+    }
+  ],
+  "independentCrossChecks": {
+    "independentStatusPass": true,
+    "sameRequestCount": true,
+    "sameUniqueGenerationCount": true,
+    "sameTaskCount": true,
+    "allGlobalUsageFieldsMatch": true,
+    "allTaskUsageFieldsMatch": true
+  },
+  "blinding": "No cost, arm or semantic outcomes disclosed to reviewers."
+}

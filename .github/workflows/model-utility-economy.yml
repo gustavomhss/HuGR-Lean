@@ -1,0 +1,114 @@
+name: model utility focused economy
+
+on:
+  push:
+    branches: [codex/lean-v080-utility-economy]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: model-utility-economy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: ${{ !contains(github.event.head_commit.message, '[lean-utility-context') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out the exact candidate
+        uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - name: Check out the immutable task and accounting source
+        uses: actions/checkout@v4
+        with:
+          ref: fc19ab2459ccaf0d40ac6f663a9174f25298563b
+          path: audit
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - name: Verify source identities and install Linux prerequisites
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C ../audit rev-parse HEAD)" = fc19ab2459ccaf0d40ac6f663a9174f25298563b
+          mkdir -p "$RUNNER_TEMP/utility-economy/evidence/packages/candidate"
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify preservation, real native curl and public contracts
+        run: |
+          npm run structure
+          npm run typecheck
+          node --import tsx --test \
+            tests/summarize.test.ts tests/summarize-preservation.test.ts \
+            tests/json-references.test.ts tests/json-reference-constants.test.ts \
+            tests/recall.test.ts tests/recall-find.test.ts tests/cli-recall-find.test.ts \
+            tests/raw.test.ts tests/api-surface.test.ts tests/plugin.test.ts tests/cli.test.ts \
+            tests/architecture-ledger.test.ts tests/documentation-current.test.ts \
+            | tee "$RUNNER_TEMP/utility-economy/evidence/product-tests.log"
+          python3 scripts/model-utility-economy/test_economy.py --audit-root "$GITHUB_WORKSPACE/audit" \
+            2>&1 | tee "$RUNNER_TEMP/utility-economy/evidence/harness-tests.log"
+      - name: Build and inspect the installed candidate
+        run: |
+          npm run build
+          npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/utility-economy/evidence/packages/candidate" > "$RUNNER_TEMP/utility-economy/evidence/packages/candidate/pack.json"
+          npm install --prefix "$RUNNER_TEMP/utility-economy/candidate" "$RUNNER_TEMP/utility-economy/evidence/packages/candidate/hugr-lean-0.8.0.tgz" --ignore-scripts --no-audit --no-fund --package-lock=false
+          node --input-type=module - "$RUNNER_TEMP/utility-economy/candidate" <<'NODE'
+          import { execFileSync } from 'node:child_process';
+          import { PACKAGE_API_INSPECT } from './scripts/package-api.mjs';
+          execFileSync(process.execPath, ['--input-type=module', '-e', PACKAGE_API_INSPECT], { cwd: process.argv[2], stdio: 'inherit' });
+          NODE
+      - name: Freeze the installed observations and validate the complete schedule
+        run: |
+          node scripts/model-utility-economy/prepare.mjs \
+            --audit-root "$GITHUB_WORKSPACE/audit" \
+            --candidate "$RUNNER_TEMP/utility-economy/candidate/node_modules/hugr-lean" \
+            --candidate-source "$GITHUB_SHA" \
+            --candidate-tarball "$RUNNER_TEMP/utility-economy/evidence/packages/candidate/hugr-lean-0.8.0.tgz" \
+            --output "$RUNNER_TEMP/utility-economy/evidence/fixtures"
+          python3 scripts/model-utility-economy/run.py \
+            --audit-root "$GITHUB_WORKSPACE/audit" \
+            --cases "$RUNNER_TEMP/utility-economy/evidence/fixtures/cases.json" \
+            --plan "$RUNNER_TEMP/utility-economy/evidence/fixtures/plan.json" \
+            --package "$RUNNER_TEMP/utility-economy/candidate/node_modules/hugr-lean" \
+            --check-only
+      - name: Run the 30 frozen Muse tasks once
+        id: inference
+        if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[lean-utility-economy-muse]')
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: |
+          python3 scripts/model-utility-economy/run.py \
+            --audit-root "$GITHUB_WORKSPACE/audit" \
+            --cases "$RUNNER_TEMP/utility-economy/evidence/fixtures/cases.json" \
+            --plan "$RUNNER_TEMP/utility-economy/evidence/fixtures/plan.json" \
+            --package "$RUNNER_TEMP/utility-economy/candidate/node_modules/hugr-lean" \
+            --output "$RUNNER_TEMP/utility-economy/evidence/execution"
+      - name: Recount all raw responses and recovery receipts
+        if: always() && (steps.inference.outcome == 'success' || steps.inference.outcome == 'failure' || steps.inference.outcome == 'cancelled')
+        run: |
+          python3 scripts/model-utility-economy/reconcile.py \
+            --audit-root "$GITHUB_WORKSPACE/audit" \
+            --cases "$RUNNER_TEMP/utility-economy/evidence/fixtures/cases.json" \
+            --execution "$RUNNER_TEMP/utility-economy/evidence/execution" \
+            --output "$RUNNER_TEMP/utility-economy/evidence/results"
+      - name: Retain candidate identity and every attempted generation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-utility-economy-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/utility-economy/evidence
+          if-no-files-found: warn
+          retention-days: 90

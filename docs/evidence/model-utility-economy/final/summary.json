@@ -1,0 +1,197 @@
+{
+  "harness": "frozen-observation-economy-v1",
+  "baseSource": "172f2deac511aae6f9ddcef0c2c01fee7ae735af",
+  "auditSource": "fc19ab2459ccaf0d40ac6f663a9174f25298563b",
+  "source": "215750db5e37893fa8c94079f6ced98116991acc",
+  "model": "meta/muse-ember-1.1:free",
+  "provider": "Meta",
+  "inferenceConfigVersion": "muse-meta-mandatory-reasoning-default-v1",
+  "nativeActivationClaim": false,
+  "proofLimits": "Fresh fixed-observation replay; historical #250 costs remain separate; no full native host-session economy claim.",
+  "casesSha256": "6fabd61ea67915ea1cecac038973c4f704c293e65bf250442dccb89f31695657",
+  "executions": [
+    {
+      "directory": "/home/runner/work/_temp/utility-economy/evidence/execution",
+      "planSha256": "0efdaf5e98243a4b585b99d6058b74ed7238adcd44debe25b31c7a4b2f9995e6",
+      "executorSha256": "7ecbd0105dbd091dcd6b4c76be82633340a86a5592bc500cc99a6a8f4f3c899d",
+      "frozenHarnessSha256": "c6abda864245a5de1dc1ca76cfd32a92a140d1fc07d50ff6ad2f6691aa1507b5",
+      "executionSummarySha256": "6f63e5d12406bbe2060c4b474354f27a427c8447022cd89c6f870fa3c0fe4c0b",
+      "counterCheckStatus": "matched",
+      "recordedStatus": "completed",
+      "rawLocalCounters": {
+        "requestsAttempted": 39,
+        "knownUsage": {
+          "input": 95649,
+          "output": 31337,
+          "total": 126986
+        },
+        "knownTotalTokens": 126986,
+        "attemptsWithUnknownUsage": 0
+      }
+    }
+  ],
+  "readerFork": {
+    "originalFunctionSha256": "58eae30e6c711259dce5d0143e5a55ce2f61847a6f4f1947d50309a131579fa7",
+    "forkFunctionSha256": "bdc1d847098f21fba3442d7bb766405f68af65a7beeac920e7139a41a5e04fe9",
+    "allowedChange": {
+      "before": "len(tool_calls) > 2",
+      "after": "len(tool_calls) > 8"
+    }
+  },
+  "errors": [],
+  "callErrorCount": 0,
+  "taskErrorCount": 0,
+  "statusCounts": {
+    "PASS delimitado": 2,
+    "FAIL econômico": 2,
+    "INCONCLUSIVO": 1
+  },
+  "attemptedCalls": 39,
+  "uniqueGenerationIds": 39,
+  "knownUsage": {
+    "input": 95649,
+    "output": 31337,
+    "total": 126986
+  },
+  "knownSubcounts": {
+    "reasoning": 27615,
+    "cachedInput": 49140
+  },
+  "unknownUsageAttempts": 0,
+  "unknownSubcountAttempts": {
+    "reasoning": 0,
+    "cachedInput": 0
+  },
+  "knownUsageFromFailedCalls": {
+    "input": 0,
+    "output": 0,
+    "total": 0
+  },
+  "knownUsageFromIncorrectAnswers": {
+    "input": 0,
+    "output": 0,
+    "total": 0
+  },
+  "duplicateGenerationAttempts": 0,
+  "unexecutedTasks": 0,
+  "validPairs": 15,
+  "initialCorrectTasks": 21,
+  "eventualCorrectTasks": 30,
+  "answerRetries": 0,
+  "recallRequests": 9,
+  "successfulCLIRecalls": 9,
+  "successfulFindRecalls": 9,
+  "counterexamples": {
+    "firstInputDownTotalUp": [
+      {
+        "case": "read-prefix-visible",
+        "repetition": 1,
+        "bothCorrect": true
+      },
+      {
+        "case": "read-prefix-visible",
+        "repetition": 2,
+        "bothCorrect": true
+      },
+      {
+        "case": "read-prefix-visible",
+        "repetition": 3,
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-no-collision",
+        "repetition": 2,
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-lexemes",
+        "repetition": 1,
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-lexemes",
+        "repetition": 2,
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-lexemes",
+        "repetition": 3,
+        "bothCorrect": true
+      }
+    ],
+    "cumulativeInputDownTotalUp": [
+      {
+        "case": "read-prefix-visible",
+        "repetition": 1,
+        "bothCorrect": true
+      },
+      {
+        "case": "read-prefix-visible",
+        "repetition": 2,
+        "bothCorrect": true
+      },
+      {
+        "case": "read-prefix-visible",
+        "repetition": 3,
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-no-collision",
+        "repetition": 2,
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-lexemes",
+        "repetition": 1,
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-lexemes",
+        "repetition": 2,
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-lexemes",
+        "repetition": 3,
+        "bothCorrect": true
+      }
+    ],
+    "observationBytesDownTotalUp": [
+      {
+        "case": "read-prefix-visible",
+        "repetition": 1,
+        "bothCorrect": true
+      },
+      {
+        "case": "read-prefix-visible",
+        "repetition": 2,
+        "bothCorrect": true
+      },
+      {
+        "case": "read-prefix-visible",
+        "repetition": 3,
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-no-collision",
+        "repetition": 2,
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-lexemes",
+        "repetition": 1,
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-lexemes",
+        "repetition": 2,
+        "bothCorrect": true
+      },
+      {
+        "case": "native-curl-json-lexemes",
+        "repetition": 3,
+        "bothCorrect": true
+      }
+    ]
+  }
+}
