@@ -47,7 +47,7 @@ TAP failures keep their original indentation, assertion body and exact diagnosti
 continuation range instead of showing only the later parent-suite failure.
 
 `profiles`, `runnerProfiles`, and `formatProfiles` are internal readonly arrays, not package subpath exports. Consumers use `filter` from `hugr-lean/core`.
-Each entry implements `match(argv): boolean` and `reduce(output, observation): Reduction | undefined`; core resolves identity and validates/renders the result. This table covers integrated source, not just the published v0.7.0 package. Docker and Turbo are integrated but unreleased; see the [extension guide](../../docs/EXTENSIONS.md).
+Each entry implements `match(argv): boolean` and `reduce(output, observation): Reduction | undefined`; core resolves identity and validates/renders the result. Docker and Turbo were published in 0.8.0; see the [extension guide](../../docs/EXTENSIONS.md).
 
 | ID | Bounded invocation / success grammar (source owns exact closed flags) | Retained evidence / permitted change |
 | --- | --- | --- |
