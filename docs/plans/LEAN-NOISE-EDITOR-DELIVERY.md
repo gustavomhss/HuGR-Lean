@@ -55,6 +55,15 @@ to verify these corrections.
 
 No new workflow, model harness or compression target is part of this step.
 
+The CI integration also registers the TAP capture in the existing closed corpus
+as an exact conservative-route case. Prospective kubectl admission recognizes
+the independently reviewed literal-search CLI delta and pins its raw helper
+dependencies. The historical 17-entry freeze is retained: its 14 non-manifest,
+non-entry files remain exact, and the previous manifest and GH-recall modes stay
+supported. Negative controls reject changes outside the reviewed delta. This
+admission still requires fresh installed process and recovery proofs for the
+candidate; it does not transfer historical model qualification.
+
 ## Existing evidence
 
 - [Original four corrective behaviors and complete historical evidence](https://github.com/gustavomhss/HuGR-Lean/pull/250).

@@ -64,7 +64,7 @@ def main():
     parser.add_argument("--candidate-sha")
     parser.add_argument("--package-provenance", type=Path)
     parser.add_argument("--prospective-release", action="store_true",
-                        help="Admit only reviewed manifest and exact GH-recall CLI differences")
+                        help="Admit only reviewed manifest and exact GH-recall / bounded recall-find CLI differences")
     args = parser.parse_args()
     assert platform.system() == "Linux", "qualification requires Linux process semantics"
     assert args.lean.is_absolute() and args.lean.is_file()
