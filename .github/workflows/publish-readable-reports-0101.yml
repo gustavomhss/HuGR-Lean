@@ -1,0 +1,89 @@
+name: Start qualified 0.10.1 release
+on:
+  push:
+    branches: [publish/readable-reports-v0101]
+    paths: [.github/workflows/publish-readable-reports-0101.yml]
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: start-qualified-v0.10.1
+  cancel-in-progress: false
+jobs:
+  start:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      APPROVED_CANDIDATE: 9783beef56602a31e0baa075327457d492039c28
+      APPROVED_TREE: d7d717d0025538ac1d7f17f9c55c1822c0e020cc
+      QUALIFIED_HEAD: f6d5f56602c3571a6135a67d6cafb975983ac0d1
+      QUALIFICATION_RUN: '49035215432'
+      RELEASE_TAG: v0.10.1
+    steps:
+      - name: Bind reviewed merge, create exact tag and dispatch canonical release
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re, urllib.error, urllib.parse, urllib.request
+          repo = 'gustavomhss/HuGR-Lean'
+          assert os.environ['GITHUB_REPOSITORY'] == repo
+          assert os.environ['GITHUB_REF'] == 'refs/heads/publish/readable-reports-v0101'
+          candidate, tree, head = (os.environ[k] for k in ['APPROVED_CANDIDATE','APPROVED_TREE','QUALIFIED_HEAD'])
+          assert all(re.fullmatch('[a-f0-9]{40}', x) for x in [candidate,tree,head])
+          tag = os.environ['RELEASE_TAG']
+          assert tag == 'v0.10.1'
+          directory = pathlib.Path(os.environ['RUNNER_TEMP']) / 'release-start'
+          directory.mkdir()
+          def api(path, method='GET', body=None, missing=False):
+              request = urllib.request.Request('https://api.github.com/repos/'+repo+'/'+path,
+                  data=None if body is None else json.dumps(body).encode(), method=method,
+                  headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],
+                      'Accept':'application/vnd.github+json', 'Content-Type':'application/json',
+                      'X-GitHub-Api-Version':'2022-11-28'})
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      payload = response.read()
+                      return json.loads(payload) if payload else None
+              except urllib.error.HTTPError as error:
+                  if missing and error.code == 404: return None
+                  raise RuntimeError(method+' '+path+' returned HTTP '+str(error.code)) from None
+          pr = api('pulls/263')
+          assert pr['merged'] and pr['merge_commit_sha'] == candidate and pr['head']['sha'] == head
+          source = api('git/commits/'+candidate)
+          assert source['tree']['sha'] == tree
+          assert head in [parent['sha'] for parent in source['parents']]
+          assert api('git/ref/heads/delivery/github-ready')['object']['sha'] == candidate
+          run = api('actions/runs/'+os.environ['QUALIFICATION_RUN'])
+          assert run['head_sha'] == head and run['event'] == 'pull_request'
+          assert run['status'] == 'completed' and run['conclusion'] == 'success'
+          assert run['path'] == '.github/workflows/documentation-qualification.yml'
+          assert run['run_attempt'] == 1
+          metadata = api('contents/package.json?ref='+candidate)
+          import base64
+          assert json.loads(base64.b64decode(metadata['content']))['version'] == '0.10.1'
+          reference = api('git/ref/tags/'+tag, missing=True)
+          created = reference is None
+          if created: reference = api('git/refs', 'POST', {'ref':'refs/tags/'+tag,'sha':candidate})
+          assert reference['object']['type'] == 'commit' and reference['object']['sha'] == candidate
+          existing = api('actions/workflows/release.yml/runs?'+urllib.parse.urlencode({'head_sha':candidate,'per_page':100}))
+          runs = existing['workflow_runs']
+          assert len(runs) == existing['total_count'], 'Inspect pagination before any dispatch'
+          assert all(item['head_sha'] == candidate and item['path'] == '.github/workflows/release.yml' for item in runs)
+          record = {'candidate':candidate,'tree':tree,'qualifiedHead':head,'qualificationRun':run['id'],
+              'tag':tag,'tagCreated':created,'helperRun':os.environ['GITHUB_RUN_ID'],
+              'existingReleaseRuns':[{'id':item['id'],'status':item['status'],'conclusion':item['conclusion']} for item in runs]}
+          if runs:
+              record['dispatch'] = 'not repeated; release execution already exists'
+          else:
+              record['dispatchResponse'] = api('actions/workflows/release.yml/dispatches', 'POST', {'ref':tag,'inputs':{'tag':tag}})
+              record['dispatch'] = 'accepted on exact tag; publication remains in canonical release.yml'
+          (directory/'receipt.json').write_text(json.dumps(record,indent=2)+'\n')
+          print(json.dumps(record))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: start-v0101-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/release-start/
+          if-no-files-found: warn
+          retention-days: 30
