@@ -138,6 +138,42 @@ tests, package checks and actual red/green container preflight. The companion
 also passed. CI success certifies those checks and the accounting integrity; it
 does not certify successful agent work or economic improvement.
 
+## Subsequent TAP-preservation correction
+
+The trace audit identified a concrete diagnostic omission in the measured
+package: its initial stdout presentation retained the failure totals but omitted
+the names of the second and third failing subtests. It presented 6,212 of the
+original 10,895 bytes. The original remained available and all nine recovery
+actions in the pilot succeeded. This finding does not establish that those
+omissions caused the six stopping outcomes.
+
+The command fell through to the generic shell summarizer, which did not treat
+`not ok` headings as failure evidence. The subsequent [production correction](https://github.com/gustavomhss/HuGR-Lean/commit/0a55bbfca02122e9d6c37c6048bb74bbc496b19b)
+adds a conservative guard before cleanup: TAP failures and bailouts remain exact;
+TAP with failed or unknown exit, or unconfirmed completeness, also remains exact.
+Successful supported handling remains available. Command recognition, profiles
+and native activation were not expanded.
+
+The real capture is now a byte-exact regression fixture. Replaying the measured
+installed package reproduced both missing failure names. The corrected installed
+package preserved all 10,895 bytes and exact original recovery, with execution
+metadata and separate stderr intact. The [before/after receipts and package](../evidence/model-utility-work/independent/tap-preservation/README.md)
+are labeled as subsequent engineering validation, outside the model collection.
+
+Local validation passed 172 related product tests and nine installed-presentation
+tests. Four focused TAP regressions cover the real observation, ANSI/CRLF and
+headerless failures, uncertain completion/exit, and an all-pass control with
+exact recall. Removing the guard makes the three preservation regressions fail
+while the all-pass control stays green. Typecheck and structure also passed.
+The installed regression is included in the existing Linux preparation workflow,
+whose inference step remains explicitly closed.
+
+The validation commit was integrated onto the concurrently published reporting
+correction without changing the product source; the evidence manifest records
+both identities and the identical source hashes. No new model request was made
+for this fix. It is not part of measured commit `ef9ce87`; the six outcomes and
+consumption above remain unchanged, and no economic improvement is claimed.
+
 ## Decision
 
 Close this known-case collection as an execution pilot with **one valid source

@@ -36,6 +36,11 @@ provider metadata and actual container preflight are frozen in the artifact.
 - `independent/next-ci-task.md`: feasibility and proposed briefing for a retained
   CI incident. It contains verifier-only analysis, not model input or a completed
   new campaign. The original review is retained alongside it.
+- [`independent/tap-preservation/`](independent/tap-preservation/README.md):
+  diagnosis of omitted failure names, before/after installed-package receipts,
+  the subsequently corrected package and its nine-test log. This separate
+  engineering validation preserves the original pilot and makes no new model
+  utility or economic claim.
 - `preflight-48924364152/`: the earlier real container dependency-resolution
   failure, raw streams and provenance. It made zero model calls and is retained
   as a failed preparation attempt.

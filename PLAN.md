@@ -22,6 +22,11 @@ settings are not qualified for a broad economic comparison. Preserve the raw
 records and close inference for this pilot; future work first qualifies the
 settings and tools on a real operational task with the original output.
 
+The subsequent trace audit also found omitted TAP failure names in the generic
+fallback. A separate conservative correction now preserves failed or uncertain
+TAP exactly, with focused and installed-package regressions. It does not change
+the measured candidate, pilot outcomes or economic conclusions.
+
 ## Scope of this plan
 The frozen profile and exact-evidence rules below describe the conservative filtering pipeline.
 Default summarize mode has a separate lossy/recovery contract in the [core manual](src/core/MANUAL.md)

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -133,6 +133,25 @@ test("failed and incomplete captures retain actual facts and separate diagnostic
       }
     }
   }
+});
+
+test("installed fallback preserves the complete real TAP failure capture and its original", async t => {
+  const { present } = await setup(t);
+  const original = await readFile(new URL("../../fixtures/summarize/node-tap-real-failure.txt", import.meta.url), "utf8");
+  const source = request("lean", { stdout: original, stderr: "" }, {
+    args: { command: "node --import tsx --test --test-reporter=tap tests/noise-editor-collision.test.ts" },
+    metadata: { exit: 1, truncated: false, complete: true, signal: null },
+  });
+  const result = await present(source);
+  assert.deepEqual(result.args, source.args);
+  assert.deepEqual(result.metadata, source.metadata);
+  assert.equal(result.streams.stdout.text, original);
+  assert.equal(result.streams.stdout.changed, false);
+  assert.equal(result.streams.stderr.text, "");
+  const recalled = await present({ op: "recall", id: result.streams.stdout.raw.id });
+  assert.equal(recalled.available, true);
+  assert.equal(recalled.text, original);
+  assert.equal(recalled.raw.sha256, describe(original).sha256);
 });
 
 test("strict requests reject extra fields and malformed streams before any capture is saved", async t => {
