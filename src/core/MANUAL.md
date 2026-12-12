@@ -83,13 +83,23 @@ OpenCode adapter's input ceiling does not automatically apply to standalone core
   `N: ` rows and a supported host footer. Replacements fit `readCapBytes` including the wrapper,
   complete rows, continuation footer and mandatory trailing suffix, but excluding the recovery
   line. A complete view that fits the cap stays complete. If it already exceeds the cap, the
-  partial preview targets half that budget so following a recovery receipt repeats less source.
-  One complete row may exceed the preview target, up to the configured cap. This leaves less
-  source initially visible and can require recovery for a row that a larger prefix would show;
-  it is a presentation budget, not a guarantee of lower total model usage.
+  partial preview targets half that budget. For JavaScript/TypeScript paths, the preview can
+  combine a prefix with literal source lines that match declaration-like forms. These are
+  navigation aids, not a syntax tree, complete declarations, inferred scope ranges, or method
+  bodies. Their first column gives the physical original-observation line for `recall --lines`;
+  the second gives the source line. A host's read `offset` instead addresses source lines.
+  The renderer prefers showing every matching line beyond the prefix and shortens the prefix
+  to make room. If even a one-row prefix cannot coexist with the index, it shows an explicitly
+  counted sample spread across the captured observation. Huge individual lines are omitted,
+  never cut into invented signatures. No question or model configuration enters this choice.
+  Unknown extensions or observations without enough matching lines keep the ordinary prefix
+  view. One complete row may exceed the preview target, up to the configured cap. Any omitted
+  body can require recovery; this is a presentation budget, not a guarantee of lower total
+  model usage. A capture that was already partial cannot provide missing file content.
   If no complete row fits, or no smaller valid view exists, return `unchanged` (including
   `read_cap_unsatisfiable`); an unchanged original may exceed the cap. Summaries give the next
-  `offset`; `readLineNumbers: true` retains prefixes. Published 0.4.0 lacked this exact sizing.
+  host `offset`; `readLineNumbers: true` retains prefixes in the main excerpt. Navigation
+  always labels both coordinate systems. Published 0.4.0 lacked this exact sizing.
 - Webfetch: takes a prefix within the content budget, then adds a cap marker and recovery suffix.
   The complete returned text can therefore exceed `webfetchCapBytes`.
 - `grep`, `glob` and directory `read` views use the automatic pipeline when applicable unless

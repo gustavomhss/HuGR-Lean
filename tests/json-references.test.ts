@@ -121,7 +121,7 @@ test("an outer reference leaves independently repeated children eligible", () =>
 test("row schemas and URL prefixes preserve escaped and reordered JSON lexemes", () => {
   const origin = "https://example.com/a/long/collection/";
   const rows = Array.from({ length: 18 }, (_, index) =>
-    '{"id":' + index + ',"target_url":"' + origin + index + '\\u002Fdetail","meta":{"name":"^1","null":null}}');
+    '{"id":' + (index + 1000) + ',"target_url":"' + origin + index + '\\u002Fdetail","meta":{"name":"^1","null":null}}');
   rows.push('{"target_url":"https:\\/\\/example.com/unique","id":-0,"\\u006deta":{"name":"%1","null":null}}');
   const data = "[" + rows.join(",") + "]";
   const view = jsonReferences(data);

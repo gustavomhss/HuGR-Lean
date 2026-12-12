@@ -13,4 +13,6 @@
 - Summarize statuses, suffix text and byte accounting affect every embedding host, the adapter
   and recall UX. A change can require storage even when the old algorithm called it a rewrite.
   Test failure/unknown exits, CR frames, continuation boundaries, read caps and storage failure.
+  Read navigation must preserve each literal line and distinguish physical original-output
+  coordinates from host source offsets; test non-1 source starts and partially sampled indexes.
 - No persisted core schema exists; use [maintenance](MAINTENANCE.md) before revising the [public manual](MANUAL.md).

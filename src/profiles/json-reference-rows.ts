@@ -3,11 +3,12 @@ import type { JsonNode } from "../core/structured-json.js";
 export type JsonObject = Extract<JsonNode, { kind: "object" }>;
 type Source = (node: JsonNode) => string;
 const anchorPattern = /^"[A-Za-z0-9_~%/.-]{3,192}"$/u;
+const integerAnchorPattern = /^(?:0|[1-9]\d{0,23})$/u;
 const urlPattern = /^"https?:\/\//u;
 const maximumAnchorMatches = 4;
 
 function urlAnchor(literal: string): string | undefined {
-  return anchorPattern.test(literal) ? literal.slice(1, -1) : undefined;
+  return anchorPattern.test(literal) ? literal.slice(1, -1) : integerAnchorPattern.test(literal) ? literal : undefined;
 }
 
 /** Remove layout only; scalar spellings and object/array order remain source-backed. */
@@ -39,8 +40,19 @@ export function jsonRowTemplate(rows: readonly JsonObject[], source: Source) {
       continue;
     }
     let template: string | undefined;
+    if (field.value.kind === "scalar" && typeof field.value.value === "string" &&
+        literal.length <= 512 && Buffer.byteLength(literal) <= 512) {
+      // Copy only a retained earlier string column. No generated anchor, cycle,
+      // date conversion or escape normalization is needed to rebuild the token.
+      const same = indices.slice(0, 16).find(anchorIndex => rows.every(row => {
+        const anchor = row.entries[anchorIndex]!.value, value = row.entries[index]!.value;
+        return anchor.kind === "scalar" && typeof anchor.value === "string" &&
+          value.kind === "scalar" && typeof value.value === "string" && source(anchor) === source(value);
+      }));
+      if (same !== undefined) template = "[" + [key, '""', source(fields[same]!.key), '""'].join(",") + "]";
+    }
     const scheme = urlPattern.exec(literal)?.[0];
-    if (scheme && literal.length <= 512 && Buffer.byteLength(literal) <= 512) {
+    if (template === undefined && scheme && literal.length <= 512 && Buffer.byteLength(literal) <= 512) {
       for (const { index: anchorIndex, anchor } of anchors) {
         let offset = literal.indexOf(anchor, scheme.length);
         // The scheme stays in the fixed prefix. A name may occur again in the path.

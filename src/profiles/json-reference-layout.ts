@@ -4,6 +4,7 @@ import { jsonRowTemplate, type JsonObject } from "./json-reference-rows.js";
 const prefixCandidates = 8;
 const urlOrigin = /^"https?:\/\/[A-Za-z0-9._:-]+\//u;
 const pathFolders = /^(?:[A-Za-z0-9._~%-]+\/)*/u;
+const timestamp = /^"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})"$/u;
 
 type Group<Node extends JsonNode> = { readonly literal: string; readonly nodes: Node[]; readonly saved: number };
 
@@ -37,17 +38,21 @@ function urlPrefixes(lexeme: string, origin: string): string[] {
 export function jsonLayout(nodes: Iterable<JsonNode>, source: (node: JsonNode) => string) {
   const schemas = new Map<string, JsonObject[]>();
   const origins = new Map<string, JsonNode[]>();
+  const prefixes = new Map<string, JsonNode[]>();
   for (const node of nodes) {
     if (node.kind === "object" && node.entries.length > 0) {
       record(schemas, node.entries.map(entry => source(entry.key)).join(","), node);
     } else if (node.kind === "scalar" && typeof node.value === "string") {
       const literal = source(node);
+      if (timestamp.test(literal)) {
+        // Lexical prefixes only: retain seconds, fractional precision and zone unchanged.
+        for (const end of [12, 15, 18]) record(prefixes, literal.slice(1, end), node);
+      }
       if (!literal.startsWith('"http')) continue;
       const origin = urlOrigin.exec(literal.slice(0, 256))?.[0];
       if (origin) record(origins, origin, node);
     }
   }
-  const prefixes = new Map<string, JsonNode[]>();
   for (const [origin, group] of origins) {
     // Deeper prefixes can only repeat when their complete origin repeats.
     if (group.length < 2) continue;

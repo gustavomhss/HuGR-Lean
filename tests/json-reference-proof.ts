@@ -70,8 +70,8 @@ function expandRow(columns: readonly Column[], cells: readonly string[]): string
     if ("literal" in column) return column.key + ":" + column.literal;
     if ("anchor" in column) {
       const anchor = literalCells.get(column.anchor);
-      assert.ok(isString(anchor), "missing URL anchor");
-      return column.key + ':"' + column.prefix + anchor.slice(1, -1) + column.suffix + '"';
+      assert.ok(anchor && (isString(anchor) || /^(?:0|[1-9]\d*)$/u.test(anchor)), "missing URL anchor");
+      return column.key + ':"' + column.prefix + (isString(anchor) ? anchor.slice(1, -1) : anchor) + column.suffix + '"';
     }
     return column.key + ":" + literalCells.get(column.key);
   }).join(",") + "}";
