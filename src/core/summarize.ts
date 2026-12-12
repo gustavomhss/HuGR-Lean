@@ -49,6 +49,8 @@ const FAILURE = /error|fail|panic|exception|fatal|traceback|assert|denied|abort|
 const WARNING = /warn|deprecat/i;
 const CONTINUATION = /^(?:\s+\S|\s*at |\s*[|^~]|\s*-->|\s*File "|\[previous line repeated \d+ more times\]$)/;
 const ANSI = /\x1b\[[0-?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b[@-Z\\-_]/g;
+const TAP_HEADER = /^TAP version \d+\r?$/m;
+const TAP_DIAGNOSTIC = /^[ \t]*(?:not ok(?:[ \t]|\r?$)|Bail out!)/m;
 
 function options(value: SummarizeOptions | undefined): Required<SummarizeOptions> {
   const merged = { ...defaultSummarizeOptions, ...(record(value) ? value : {}) };
@@ -248,6 +250,11 @@ export function summarize(observation: SummarizeObservation, value?: SummarizeOp
     if (tool === "bash") {
       const exit = metadata.exit;
       const failed = !(typeof exit === "number" && exit === 0);
+      // Generic head/tail blocks cannot bind TAP names to their YAML diagnostics.
+      // Preserve failures and uncertain TAP observations exactly, before cleanup.
+      const evidence = output.replace(ANSI, "");
+      if (TAP_DIAGNOSTIC.test(evidence) ||
+          (TAP_HEADER.test(evidence) && (failed || metadata.truncated !== false))) return unchanged("shell_tap_evidence");
       const cleanup = shellCleanup(output, failed), clean = cleanup.text;
       const summary = bytes(clean) > o.shellThresholdBytes ? summarizeShell(clean, o, failed) : undefined;
       if (summary !== undefined) {
