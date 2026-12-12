@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### Node inventory summaries
+
+- Add one bounded `kubectl get nodes --chunk-size=0 -o json` summary on the
+  existing explicitly selected Linux Bash capture route.
+- Preserve every Node identity, full labels/spec and every original non-image
+  status value, including unknown fields, conditions, quantities and timestamps.
+  Make no health, scheduling or free-capacity inference.
+- Show known image catalogs as entry counts with their full-JSON source paths;
+  malformed or unknown catalog entries remain native. Reuse verified default
+  raw recall and all existing capture, cancellation and fallback behavior.
+- Extend one normal installed-package proof to all three resource reports,
+  preserving historical corpus expectations and original-byte evidence.
+
 ### ReplicaSet inventory summaries
 
 - Add one bounded `kubectl get replicasets -n <namespace> --chunk-size=0 -o json`

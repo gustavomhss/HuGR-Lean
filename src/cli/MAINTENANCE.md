@@ -30,9 +30,16 @@ preservation; restore every mutated byte before packaging.
 
 For ReplicaSets, also run `tests/kubectl-replicasets*.test.ts` and the namespace,
 original-owner and original-status probes in `scripts/kubectl-replicasets-mutation.mjs`.
-The existing package script now exercises both resource routes with one normal
-tarball/install. Keep the source manifest's historical Deployment-only expectation
-separate from the combined route's four-summary/five-native disposition.
+The existing package script exercises resource routes with one normal tarball/install.
+Keep the source manifest's historical Deployment-only expectation separate from
+the combined route's explicitly expanded dispositions.
+
+For Nodes, run `tests/kubectl-nodes*.test.ts` and the scope, original-spec and
+original-status probes in `scripts/kubectl-nodes-mutation.mjs`. The combined
+installed proof now has five archived summaries and four native controls,
+including Node-all and retaining the original single-Node selector as native.
+Keep explicit assertion diagnostics and save partial TAP before subprocess
+error checks so failed preservation probes remain observable under Node 22.
 
 Keep the activation compiler's `node:util` import inside `buildPreservingEntry`.
 In Node 22.17.1, loading it initializes stderr and can change a shared pipe's

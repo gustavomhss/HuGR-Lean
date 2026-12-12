@@ -1,4 +1,4 @@
-// Installed Deployment/ReplicaSet replay of retained real cluster captures; no new cluster or model calls.
+// Installed Deployment/ReplicaSet/Node replay of retained cluster captures; no new cluster or model calls.
 // Process/activation controls adapted from this repository's MIT
 // scripts/gh-actions-generic-capture-smoke.mjs at 0a6865678e1b5d314089933b9a00f47ab4391d2f.
 import assert from "node:assert/strict";
@@ -23,20 +23,20 @@ const manifest = JSON.parse(readFileSync(join(fixtureRoot, "manifest.json"), "ut
 assert.equal(manifest.cases.length, 9);
 assert.equal(manifest.cases.filter(row => row.expected === "summary").length, 2);
 // The retained manifest records the Deployment-only delivery. This candidate
-// intentionally adds exactly the two archived ReplicaSet cohorts, without
-// changing their source bytes or pretending they remain native controls.
-const summaries = new Set(["Deployment-similar", "Deployment-varied", "ReplicaSet-similar", "ReplicaSet-varied"]);
+// retains the delivered ReplicaSet cohorts and adds the archived Node list,
+// without changing source bytes. The selected single Node remains native.
+const summaries = new Set(["Deployment-similar", "Deployment-varied", "ReplicaSet-similar", "ReplicaSet-varied", "Node-all"]);
 const archiveExpectations = manifest.cases.map(row => ({ id: row.id, kind: row.kind,
   originalExpected: row.expected, currentRouteExpected: summaries.has(row.id) ? "summary" : "native" }));
-assert.equal(archiveExpectations.filter(row => row.currentRouteExpected === "summary").length, 4);
-assert.equal(archiveExpectations.filter(row => row.currentRouteExpected === "native").length, 5);
+assert.equal(archiveExpectations.filter(row => row.currentRouteExpected === "summary").length, 5);
+assert.equal(archiveExpectations.filter(row => row.currentRouteExpected === "native").length, 4);
 const deploymentUIDs = new Map();
 for (const row of manifest.cases.filter(row => row.kind === "Deployment")) {
   const source = readFileSync(join(fixtureRoot, row.stdout));
   assert.equal(sha(source), row.receipt.stdoutSha256);
   for (const item of JSON.parse(source).items) deploymentUIDs.set(item.metadata.namespace + "/" + item.metadata.name, item.metadata.uid);
 }
-const temporary = mkdtempSync(join(tmpdir(), "lean-workloads-package-"));
+const temporary = mkdtempSync(join(tmpdir(), "lean-resources-package-"));
 const work = join(temporary, "work"), home = join(temporary, "home"), native = join(temporary, "native");
 const consumer = join(temporary, "consumer"), active = join(temporary, "active.json"), marker = join(temporary, "completed");
 const callsFile = join(temporary, "calls.jsonl"), dataFile = join(temporary, "stdout.bin");
@@ -107,6 +107,13 @@ function retainRedirect(label, file, expected) {
   assert.equal(outcomes.at(-1)?.label, label);
   outcomes.at(-1).redirected = { path, bytes: bytes.length, sha256: sha(bytes) };
 }
+function retainInput(label, bytes, sourceCase, transforms = []) {
+  const path = label + ".input.json";
+  writeFileSync(join(out, path), bytes);
+  return { input: { path, bytes: bytes.length, sha256: sha(bytes) },
+    sourceFixture: { id: sourceCase.id, path: sourceCase.stdout, sha256: sourceCase.receipt.stdoutSha256 },
+    transforms, serialization: transforms.length ? "JSON.stringify(value, null, 4) + LF" : "unchanged retained bytes" };
+}
 // Independent oracle for the pinned, four-space kubectl JSON captures. Verify
 // each reconstructed literal occurs exactly in the retained source before
 // requiring those same bytes in the correct resource's displayed block.
@@ -125,14 +132,30 @@ function compactCase(label, argv, run, raw, evidence = {}) {
   assert.ok(result.stdout.length < raw.length, label + " must be smaller including recovery");
   assert.ok(text.includes("# original " + raw.length + " bytes SHA-256 " + sha(raw) + "\n"));
   const original = raw.toString("utf8"), items = JSON.parse(raw).items;
-  const heading = (item, ordinal) => item.kind + " " + item.metadata.namespace + "/" + item.metadata.name + " (source /items/" + ordinal + ")\n";
+  const heading = (item, ordinal) => item.kind + " " + (item.kind === "Node" ? "" : item.metadata.namespace + "/") +
+    item.metadata.name + " (source /items/" + ordinal + ")\n";
   for (const [ordinal, item] of items.entries()) {
     const start = text.indexOf(heading(item, ordinal)); assert.ok(start >= 0, label + " resource identity");
     const end = ordinal + 1 < items.length ? text.indexOf(heading(items[ordinal + 1], ordinal + 1), start + 1) : text.length;
     assert.ok(end > start, label + " resource order");
     const block = text.slice(start, end);
     assert.ok(block.includes("uid: " + item.metadata.uid + "\n"));
-    if (item.status !== undefined) assert.ok(block.includes(originalFragment(item.status, 12, original)), label + " entire original status");
+    if (item.kind === "Node") {
+      const pointer = "/items/" + ordinal;
+      assert.ok(block.includes("labels (original JSON, " + pointer + "/metadata/labels):\n" +
+        originalFragment(item.metadata.labels, 16, original) + "\n"), label + " entire original Node labels");
+      assert.ok(block.includes("spec (original JSON, " + pointer + "/spec):\n" +
+        originalFragment(item.spec, 12, original) + "\n"), label + " entire original Node spec");
+      for (const [key, value] of Object.entries(item.status)) {
+        if (key === "images") continue;
+        assert.ok(block.includes("status field " + JSON.stringify(key) + " (original JSON value, " + pointer + "/status):\n" +
+          originalFragment(value, 16, original) + "\n"), label + " original Node status field " + key);
+      }
+      assert.ok(block.includes("images: " + item.status.images.length + " catalog entries; details in full JSON at " +
+        pointer + "/status/images\n"), label + " image catalog entry count");
+    } else if (item.status !== undefined) {
+      assert.ok(block.includes(originalFragment(item.status, 12, original)), label + " entire original status");
+    }
     for (const condition of item.status?.conditions ?? []) {
       if (condition.message !== undefined) assert.ok(block.includes(JSON.stringify(condition.message)), label + " condition message");
       if (condition.reason !== undefined) assert.ok(block.includes(JSON.stringify(condition.reason)), label + " condition reason");
@@ -183,14 +206,15 @@ try {
   const tarball = join(temporary, packed[0].filename), packageBytes = readFileSync(tarball);
   packageSha = sha(packageBytes); writeFileSync(join(out, packed[0].filename), packageBytes);
   writeFileSync(join(out, "pack.json"), JSON.stringify(packed, null, 2) + "\n");
-  writeFileSync(join(consumer, "package.json"), '{"name":"workloads-proof-consumer","private":true,"type":"module"}\n');
+  writeFileSync(join(consumer, "package.json"), '{"name":"resources-proof-consumer","private":true,"type":"module"}\n');
   success(node, [npm, "install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", tarball], { cwd: consumer, env: npmEnv });
   installed = join(consumer, "node_modules/hugr-lean"); cli = join(installed, "dist/cli/index.js");
   shell = join(installed, "dist/cli/shell.js");
   assert.ok(!existsSync(join(installed, "scripts")), "no research installer in runtime");
   const beforeInventory = inventory(installed);
   for (const path of ["dist/cli/kubectl-deployments.js", "dist/profiles/kubectl-deployments.js",
-    "dist/cli/kubectl-replicasets.js", "dist/profiles/kubectl-replicasets.js"])
+    "dist/cli/kubectl-replicasets.js", "dist/profiles/kubectl-replicasets.js",
+    "dist/cli/kubectl-nodes.js", "dist/profiles/kubectl-nodes.js"])
     assert.ok(beforeInventory.some(file => file.path === path), "missing packaged module: " + path);
   writeFileSync(join(out, "installed-inventory.json"), JSON.stringify(beforeInventory, null, 2) + "\n");
   // A fixture executable replays the exact retained stdout once. Its argv,
@@ -208,7 +232,8 @@ process.stdout.write(fs.readFileSync(${JSON.stringify(dataFile)}), () => fs.writ
     assert.equal(raw.length, row.receipt.stdoutBytes); assert.equal(sha(raw), row.receipt.stdoutSha256);
     assert.ok(argv.every(arg => /^[a-zA-Z0-9_.:/=,-]+$/.test(arg)), "literal retained argv");
     const command = "kubectl " + argv.join(" ");
-    const evidence = archiveExpectations.find(entry => entry.id === row.id);
+    const evidence = { ...archiveExpectations.find(entry => entry.id === row.id),
+      ...(row.kind === "Node" ? retainInput(row.id, raw, row) : {}) };
     if (evidence.currentRouteExpected === "summary") compactCase(row.id, argv, () => invoke(command), raw, evidence);
     else nativeCase(row.id, argv, () => invoke(command), raw, { evidence });
   }
@@ -287,12 +312,55 @@ process.stdout.write(fs.readFileSync(${JSON.stringify(dataFile)}), () => fs.writ
   compactCase("replicaset-failure-detail", replicaArgv, () => invoke(replicaCommand),
     Buffer.from(JSON.stringify(failedReplica, null, 4) + "\n"), { fixture: "synthetic failure condition added to retained ReplicaSet capture" });
 
+  const nodeSample = manifest.cases.find(row => row.id === "Node-all");
+  const nodeRaw = readFileSync(join(fixtureRoot, nodeSample.stdout)), nodeArgv = nodeSample.receipt.argv.slice(1);
+  const nodeCommand = "kubectl " + nodeArgv.join(" ");
+  const nodeNative = (label, bytes = nodeRaw, { run = () => invoke(nodeCommand), source = nodeSample,
+    transforms = [], ...caseOptions } = {}) => nativeCase(label, nodeArgv, run, bytes,
+    { ...caseOptions, evidence: retainInput(label, bytes, source, transforms) });
+  const serialized = value => Buffer.from(JSON.stringify(value, null, 4) + "\n");
+  nodeNative("node-native-baseline", nodeRaw, { run: () => call("/bin/bash", ["-c", nodeCommand]) });
+  nodeNative("node-failed-command", nodeRaw, { stderr: "original Node request failure\n", status: 27 });
+  nodeNative("node-stderr-warning", nodeRaw, { stderr: "original Node request warning\n" });
+  const nodeNamespace = JSON.parse(nodeRaw); nodeNamespace.items[0].metadata.namespace = "unexpected-namespace";
+  nodeNative("node-namespace-contamination", serialized(nodeNamespace),
+    { transforms: [{ op: "add", path: "/items/0/metadata/namespace", value: "unexpected-namespace" }] });
+  const nodePage = JSON.parse(nodeRaw); nodePage.metadata.continue = "unconsumed-node-page";
+  nodeNative("node-pagination", serialized(nodePage),
+    { transforms: [{ op: "add", path: "/metadata/continue", value: "unconsumed-node-page" }] });
+  const nodeBadImage = JSON.parse(nodeRaw); nodeBadImage.items[0].status.images[0].names = "not-an-array";
+  nodeNative("node-malformed-image", serialized(nodeBadImage),
+    { transforms: [{ op: "replace", path: "/items/0/status/images/0/names", value: "not-an-array" }] });
+  const nodeUnknownImage = JSON.parse(nodeRaw); nodeUnknownImage.items[0].status.images[0].message = "original image diagnostic";
+  nodeNative("node-unknown-image-field", serialized(nodeUnknownImage),
+    { transforms: [{ op: "add", path: "/items/0/status/images/0/message", value: "original image diagnostic" }] });
+  nodeNative("node-wrong-kind", raw, { source: sample });
+  nodeNative("node-recovery-unavailable", nodeRaw, { run: () => invoke(nodeCommand, { env: { ...env, HOME: unavailable } }) });
+  const singleNode = manifest.cases.find(row => row.id === "Node-single");
+  nodeNative("node-single-exact-command", readFileSync(join(fixtureRoot, singleNode.stdout)), { source: singleNode });
+  const nodeDiagnostic = JSON.parse(nodeRaw), firstNode = nodeDiagnostic.items[0];
+  const readyAt = firstNode.status.conditions.findIndex(condition => condition.type === "Ready"); assert.ok(readyAt >= 0);
+  const diagnostic = { code: "FixtureStorageUnavailable", message: "original Node diagnostic\nRetain the complete detail.", attempts: 0 };
+  const taint = { key: "example.test/maintenance", value: "fixture", effect: "NoExecute", timeAdded: "2026-12-12T00:00:00Z" };
+  firstNode.spec.unschedulable = true; firstNode.spec.taints.push(taint); firstNode.status.failureDiagnostic = diagnostic;
+  Object.assign(firstNode.status.conditions[readyAt], { status: "False", reason: "FixtureNodeNotReady", message: "original NotReady diagnostic" });
+  const nodeChanges = [{ op: "add", path: "/items/0/spec/unschedulable", value: true },
+    { op: "add", path: "/items/0/spec/taints/-", value: taint },
+    { op: "add", path: "/items/0/status/failureDiagnostic", value: diagnostic },
+    ...Object.entries({ status: "False", reason: "FixtureNodeNotReady", message: "original NotReady diagnostic" })
+      .map(([key, value]) => ({ op: "replace", path: "/items/0/status/conditions/" + readyAt + "/" + key, value }))];
+  const nodeDiagnosticBytes = serialized(nodeDiagnostic);
+  compactCase("node-original-diagnostic", nodeArgv, () => invoke(nodeCommand), nodeDiagnosticBytes,
+    { ...retainInput("node-original-diagnostic", nodeDiagnosticBytes, nodeSample, nodeChanges),
+      fixture: "synthetic taint, unschedulable and diagnostic fields added to retained Node capture" });
+
   // Cancel after native completion while a real ambiguous storage lock blocks
   // publication. The installed package is not patched to simulate a slow save.
   const lock = join(home, ".cache/hugr-lean/raw/.lock"); mkdirSync(lock, { mode: 0o700 });
   try {
     for (const [label, original, arguments_] of [["pending-recovery-sigterm", raw, argv],
-      ["replicaset-pending-recovery-sigterm", replicaRaw, replicaArgv]]) {
+      ["replicaset-pending-recovery-sigterm", replicaRaw, replicaArgv],
+      ["node-pending-recovery-sigterm", nodeRaw, nodeArgv]]) {
       select(original);
       const before = observedCalls().length, child = spawn(node, [shell, "-c", "kubectl " + arguments_.join(" ")], options);
       const stdout = [], stderr = []; let timer;
@@ -312,7 +380,8 @@ process.stdout.write(fs.readFileSync(${JSON.stringify(dataFile)}), () => fs.writ
       equalBytes(result.stdout, original, label + " original"); assert.equal(result.stderr.length, 0);
       expectOne(before, arguments_, label); assert.ok(existsSync(lock), "ambiguous lock must survive");
       record(label, result, { disposition: "native", argv: arguments_, originalBytes: original.length,
-        originalSha256: sha(original), executions: 1, nativeProducerReaped: true, ambiguousLockRetained: true });
+        originalSha256: sha(original), executions: 1, nativeProducerReaped: true, ambiguousLockRetained: true,
+        ...(arguments_ === nodeArgv ? retainInput(label, original, nodeSample) : {}) });
     }
   } finally { rmSync(lock, { recursive: true, force: true }); }
 
@@ -338,6 +407,10 @@ process.stdout.write(fs.readFileSync(${JSON.stringify(dataFile)}), () => fs.writ
   nativeCase("global-path-shell", argv, () => cleanCall("bash", ["-c", command], activated), raw);
   compactCase("replicaset-global-configured-shell", replicaArgv, () => globalCaller(activated, replicaCommand), replicaRaw);
   nativeCase("replicaset-global-direct-producer", replicaArgv, () => cleanCall("kubectl", replicaArgv, activated), replicaRaw);
+  compactCase("node-global-configured-shell", nodeArgv, () => globalCaller(activated, nodeCommand), nodeRaw,
+    retainInput("node-global-configured-shell", nodeRaw, nodeSample));
+  nativeCase("node-global-direct-producer", nodeArgv, () => cleanCall("kubectl", nodeArgv, activated), nodeRaw,
+    { evidence: retainInput("node-global-direct-producer", nodeRaw, nodeSample) });
   success(node, [cli, "off"]);
   nativeCase("global-off-existing-shell", argv, () => globalCaller(activated), raw);
   const deactivated = readActivation(); assert.equal(deactivated.SHELL, env.SHELL);
@@ -346,15 +419,15 @@ process.stdout.write(fs.readFileSync(${JSON.stringify(dataFile)}), () => fs.writ
   const calls = readFileSync(callsFile);
   assert.equal(observedCalls().length, outcomes.length, "every observed producer invocation has one outcome");
   writeFileSync(join(out, "calls.jsonl"), calls);
-  const report = { schema: "hugr-lean/kubectl-workloads-package/2", status: "PASS",
+  const report = { schema: "hugr-lean/kubectl-resources-package/3", status: "PASS",
     candidate: process.env.CANDIDATE_SHA ?? process.env.GITHUB_SHA ?? null, node: process.version, platform: process.platform,
     packageSha256: packageSha, packageBytes: packageBytes.length, installedFiles: beforeInventory.length,
     installedInventorySha256: sha(JSON.stringify(beforeInventory)), runtimeOverlays: 0,
     sourceRun: manifest.sourceRun, sourceArtifact: manifest.sourceArtifact,
     sourceArchiveSha256: manifest.archiveSha256, archivedCases: manifest.cases.length,
-    archiveExpectations, archiveCounts: { total: 9, summary: 4, native: 5 },
+    archiveExpectations, archiveCounts: { total: 9, summary: 5, native: 4 },
     verifiedRecalls: recalls, invocations: observedCalls().length, callsSha256: sha(calls), outcomes,
-    scope: "Installed Deployment and ReplicaSet Linux Bash captured-shell replay of retained cluster bytes; no new live cluster or model trial" };
+    scope: "Installed Deployment, ReplicaSet and Node Linux Bash captured-shell replay of retained cluster bytes; no new live cluster or model trial" };
   writeFileSync(join(out, "report.json"), JSON.stringify(report, null, 2) + "\n");
   console.log(JSON.stringify({ status: report.status, packageSha256: packageSha, archivedCases: report.archivedCases,
     verifiedRecalls: recalls, invocations: report.invocations, controls: outcomes.length - manifest.cases.length }));

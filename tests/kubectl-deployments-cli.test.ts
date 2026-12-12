@@ -42,7 +42,7 @@ test("document selection retains Deployment and GH while admitting only separate
   assert.equal(capturedDocumentReport("gh run view 123 --log")?.document?.replyMs, 12000);
   for (const refused of ["gh run view --log", "gh run view 123 --json jobs", "echo native",
     command.replace("deployments", "services"),
-    "kubectl get nodes --chunk-size=0 -o json", "kubectl get pods -n x -l app=x -o json"]) {
+    "kubectl get namespaces --chunk-size=0 -o json", "kubectl get pods -n x -l app=x -o json"]) {
     assert.equal(capturedDocumentReport(refused), undefined, refused);
   }
 });

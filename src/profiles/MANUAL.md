@@ -1,5 +1,12 @@
 # Profile manual
 
+`kubectl-nodes.ts` supports the separate unreleased
+[Node capture route](../../docs/KUBECTL-NODES.md). It preserves complete original
+labels/spec and every non-image status value, using original quoted keys and
+source paths. Only a validated image catalog is replaced with an entry count;
+its full original remains in CLI-verified raw. Missing fields remain absent,
+with no health, scheduling or quantity inference. No core registry is changed.
+
 `kubectl-replicasets.ts` supports the separate unreleased
 [ReplicaSet capture route](../../docs/KUBECTL-REPLICASETS.md). It preserves every
 identity, full original owner-reference array and status object. A displayed

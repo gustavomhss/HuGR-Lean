@@ -1,0 +1,74 @@
+name: Node summary package integration
+on:
+  push:
+    branches: [delivery/kube-node-summary]
+    paths:
+      - src/**
+      - tests/**
+      - fixtures/kubectl-deployments/**
+      - scripts/kubectl-deployments-*.mjs
+      - scripts/kubectl-replicasets-*.mjs
+      - scripts/kubectl-nodes-*.mjs
+      - package*.json
+      - tsconfig*.json
+      - .github/workflows/kubectl-nodes-delivery.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kubectl-nodes-delivery-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  installed-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Record exact candidate and workflow
+        env:
+          CANDIDATE_SHA: ${{ github.sha }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/node-evidence"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$WORKFLOW_SHA" = "$CANDIDATE_SHA"
+          node -e 'const fs=require("node:fs");fs.writeFileSync(process.env.RUNNER_TEMP+"/node-evidence/candidate.json",JSON.stringify({candidate:process.env.CANDIDATE_SHA,workflow:process.env.WORKFLOW_SHA,node:process.version,platform:process.platform,event:process.env.GITHUB_EVENT_NAME,run:process.env.GITHUB_RUN_ID},null,2)+"\n")'
+      - name: Install Linux proof prerequisites
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby python3 gcc
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run structure
+      - run: npm run typecheck
+      - name: Verify Node, ReplicaSet, Deployment and shared preservation contracts
+        run: |
+          set -o pipefail
+          node --import tsx --test --test-concurrency=2 --test-reporter=tap tests/kubectl-nodes*.test.ts tests/kubectl-replicasets*.test.ts tests/kubectl-deployments*.test.ts tests/captured-shell.test.ts tests/cli-shell.test.ts tests/cli-kubectl-native-admission.test.ts tests/kubectl-native-context.test.ts tests/gh-actions-recovery.test.ts tests/profile-gh-actions.test.ts tests/graphql-cli.test.ts tests/raw*.test.ts tests/architecture-ledger.test.ts 2>&1 | tee "$RUNNER_TEMP/node-evidence/contracts.tap"
+      - name: Mutation probe Node scope and original scheduling/status fields
+        env:
+          CANDIDATE_SHA: ${{ github.sha }}
+        run: node scripts/kubectl-nodes-mutation.mjs "$RUNNER_TEMP/node-evidence/mutation"
+      - name: Preserve descriptor flags before native fallback
+        run: |
+          set -o pipefail
+          node --import tsx --test --test-reporter=tap --test-name-pattern='native fallback keeps original blocking flags' tests/global-kubectl-native.test.ts 2>&1 | tee "$RUNNER_TEMP/node-evidence/descriptors.tap"
+      - name: Verify one installed package, three resource routes and exact recall
+        env:
+          CANDIDATE_SHA: ${{ github.sha }}
+        run: node scripts/kubectl-deployments-package.mjs "$RUNNER_TEMP/node-evidence/package"
+      - name: Retain exact candidate package and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: node-delivery-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/node-evidence
+          if-no-files-found: error
