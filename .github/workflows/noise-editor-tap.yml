@@ -1,0 +1,38 @@
+name: Noise editor — Node TAP pilot
+on:
+  push:
+    branches: [research/noise-editor-node-tap-pilot]
+    paths:
+      - 'scripts/noise-editor/**'
+      - 'fixtures/noise-editor/invoice-repair/**'
+      - '.github/workflows/noise-editor-tap.yml'
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci
+      - run: npm run structure
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Capture and compare actual test reports
+        run: node scripts/noise-editor/node-tap-pilot.mjs "$RUNNER_TEMP/noise-editor-tap"
+      - name: Verify fixed invoice-repair fixture offline
+        run: node scripts/noise-editor/repair-offline.mjs "$RUNNER_TEMP/noise-editor-repair-offline"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: noise-editor-tap-evidence
+          path: |
+            ${{ runner.temp }}/noise-editor-tap
+            ${{ runner.temp }}/noise-editor-repair-offline
+          if-no-files-found: warn
+          retention-days: 90
