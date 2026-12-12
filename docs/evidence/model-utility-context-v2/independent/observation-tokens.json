@@ -1,0 +1,87 @@
+{
+  "tokenizer": "@dqbd/tiktoken",
+  "version": "1.0.22",
+  "encoding": "o200k_base",
+  "casesSha256": "02fae55970bca59713ce3937adb3ee43af2f61f949d316fd9eca571806c8936d",
+  "scope": "Complete product observations, including headers and recovery receipts; common access line and conversation costs are in provider usage, not this proxy.",
+  "cases": [
+    {
+      "case": "read-retention",
+      "nativeTokens": 6604,
+      "leanTokens": 970,
+      "reductionPercent": 85.31193216232586,
+      "meets70Percent": true,
+      "identity": false
+    },
+    {
+      "case": "read-curl-admission",
+      "nativeTokens": 221,
+      "leanTokens": 221,
+      "reductionPercent": 0,
+      "meets70Percent": false,
+      "identity": true
+    },
+    {
+      "case": "shell-resume",
+      "nativeTokens": 2576,
+      "leanTokens": 2289,
+      "reductionPercent": 11.141304347826088,
+      "meets70Percent": false,
+      "identity": false
+    },
+    {
+      "case": "json-qualification",
+      "nativeTokens": 4020,
+      "leanTokens": 1894,
+      "reductionPercent": 52.885572139303484,
+      "meets70Percent": false,
+      "identity": false
+    },
+    {
+      "case": "json-artifact",
+      "nativeTokens": 6552,
+      "leanTokens": 2854,
+      "reductionPercent": 56.44078144078144,
+      "meets70Percent": false,
+      "identity": false
+    },
+    {
+      "case": "read-cli-completeness",
+      "nativeTokens": 2854,
+      "leanTokens": 670,
+      "reductionPercent": 76.52417659425367,
+      "meets70Percent": true,
+      "identity": false
+    },
+    {
+      "case": "read-turbo-warning-index",
+      "nativeTokens": 3521,
+      "leanTokens": 986,
+      "reductionPercent": 71.99659187730758,
+      "meets70Percent": true,
+      "identity": false
+    },
+    {
+      "case": "json-browser-dialog",
+      "nativeTokens": 4144,
+      "leanTokens": 2468,
+      "reductionPercent": 40.44401544401544,
+      "meets70Percent": false,
+      "identity": false
+    },
+    {
+      "case": "json-next-compatibility",
+      "nativeTokens": 3611,
+      "leanTokens": 3592,
+      "reductionPercent": 0.5261700360011077,
+      "meets70Percent": false,
+      "identity": false
+    }
+  ],
+  "basket": {
+    "nativeTokens": 34103,
+    "leanTokens": 15944,
+    "reductionPercent": 53.24751488138873
+  },
+  "interpretation": "Every case remains visible, including identity and values below 70%. This proxy does not establish total task savings."
+}

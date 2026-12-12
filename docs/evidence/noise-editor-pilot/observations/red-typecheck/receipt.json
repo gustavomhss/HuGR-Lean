@@ -1,0 +1,43 @@
+{
+  "schema": "hugr-lean/offline-command-receipt/v1",
+  "variant": "red",
+  "action": "typecheck",
+  "state": "finished",
+  "argv": [
+    "npm",
+    "run",
+    "typecheck"
+  ],
+  "cwd": "/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/red",
+  "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/npm",
+  "startedAt": "2026-12-12T02:23:02.037345+00:00",
+  "timeoutSeconds": 120,
+  "sourceTreeBeforeSha256": "3ecf49e7ca1497cf157ebad1fd4471f85e77845c5c4f7476b4378b38e0ae47b2",
+  "acceptanceBefore": {
+    "tests/noise-editor-collision.test.ts": "cb9ee6fc2daee90bba28ecfb5fc151eb77b09cbaca5f8962a17704359d6d6907",
+    "tests/noise-editor-json-reference-proof.ts": "4e213759e98a7f4ff3e2ee34e032301d7406494572b68f64d678289b1ff760f3"
+  },
+  "streamPolicy": "Exact stdout/stderr recorded separately; arrival ordering not asserted.",
+  "modelCalls": 0,
+  "finishedAt": "2026-12-12T02:23:08.465187+00:00",
+  "durationSeconds": 6.427666746996692,
+  "exitCode": 0,
+  "timedOut": false,
+  "signal": null,
+  "sourceTreeAfterSha256": "3ecf49e7ca1497cf157ebad1fd4471f85e77845c5c4f7476b4378b38e0ae47b2",
+  "sourceUnchanged": true,
+  "streams": {
+    "stdout": {
+      "path": "stdout.log",
+      "bytes": 45,
+      "sha256": "ffda4b21d0e121897f7d68b7e9639c0eae4b34fd44c5a2dac08cede76579e71f",
+      "utf8RoundTrip": true
+    },
+    "stderr": {
+      "path": "stderr.log",
+      "bytes": 150,
+      "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829",
+      "utf8RoundTrip": true
+    }
+  }
+}

@@ -111,7 +111,7 @@ test("read line-number prefixes compact losslessly; large reads cap with an offs
   const capped = summarize({ tool: "read", output: big });
   assert.equal(capped.status, "summarized");
   if (capped.status !== "summarized") return;
-  assert.ok(bytes(capped.replacement) <= defaultSummarizeOptions.readCapBytes / 2);
+  assert.ok(bytes(capped.replacement) <= defaultSummarizeOptions.readCapBytes);
   const last = Number(/Showing lines 1-(\d+)\. Use offset=(\d+) to continue/.exec(capped.replacement)?.[1]);
   assert.ok(last > 50 && last < 600);
   assert.ok(capped.replacement.endsWith(`Use offset=${last + 1} to continue.)\n</content>`));

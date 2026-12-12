@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-12",
+  "baseCommit": "fbfc860f93c79c53b25265bfe922f65dc5b988f7",
+  "candidateSrcTree": "aab74739134db407618ad707a6450f004f97c10c",
+  "route": "Installed public default factory, replay of captured stdout; not native interception or model inference",
+  "runtime": "Linux Node v24.24.0; original captures and target CI Node 22.17.1",
+  "baselinePackage": {
+    "path": "../model-utility-work/independent/tap-preservation/tap-after-fix-package.tgz",
+    "sha256": "c04c63527a944e1a5d57e4c52b6821baf81783d9ad1076d1ccf957adf10bae10"
+  },
+  "candidatePackage": {
+    "bytes": 427872,
+    "sha256": "3db2843845d832118b752760ed8f9a1ab238521be445e9d926738270a1341790"
+  },
+  "allPassPresentationUnchangedExceptRealReceiptId": true,
+  "newMixedFailureBlocksByteExact": true,
+  "testResults": {
+    "focused": {
+      "tests": 78,
+      "pass": 78,
+      "fail": 0
+    },
+    "installed": {
+      "tests": 13,
+      "pass": 13,
+      "fail": 0
+    },
+    "typecheck": "PASS",
+    "structure": "PASS (pre-existing size notices)",
+    "publicApi": "PASS"
+  },
+  "files": {
+    "before.json": {
+      "bytes": 2148,
+      "sha256": "1418a122736c0b4c059bbc9b12c2f79c37189ac887aab6319768756bc17de347"
+    },
+    "after.json": {
+      "bytes": 2386,
+      "sha256": "008a114c974718eb41761169fa8a7aeeaa16c4658a76f17ea2a9ff8c5952c5fc"
+    },
+    "before.all-pass.txt": {
+      "bytes": 7623,
+      "sha256": "e049030446f2e0236ad34e665a7383215b216342bc9eb08aa5a13a4f2e5fb81d"
+    },
+    "before.mixed.txt": {
+      "bytes": 10895,
+      "sha256": "4c590a20881ca871fc798547801eec593c79a50acb97d726da6faf33ed9f254b"
+    },
+    "after.all-pass.txt": {
+      "bytes": 7623,
+      "sha256": "b13119b27d83e9ecc927b489362c2ebad9df22f1b12bff9c597665a5c85e7c6f"
+    },
+    "after.mixed.txt": {
+      "bytes": 10615,
+      "sha256": "f875b67f0bed579c40230e2be3a9501f87cc4fce8ca743f089b70297deb2bd10"
+    },
+    "installed-tests.log": {
+      "bytes": 3044,
+      "sha256": "b2d7e6b699f1e37b159e7aff739339b38fced66c82273c3764e7a70f142c723e"
+    }
+  },
+  "productionFiles": {
+    "src/core/summarize.ts": {
+      "sha256": "e5b4ebf4873160672aa8e654145ec0d947309739e7b6530fb1afc66f8594b8de"
+    },
+    "src/core/tap-summary.ts": {
+      "sha256": "09a914e68c2aa82d980dad5c35f9f9129a6e7fe567ecf39e8f71a5ebecafd801"
+    }
+  },
+  "inferenceCalls": 0
+}

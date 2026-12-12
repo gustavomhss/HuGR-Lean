@@ -1,0 +1,42 @@
+{
+  "inventoryEncoding": "SHA256 of UTF-8 JSON arrays sorted by path, each item {path,sha256}, no whitespace; file hashes cover exact bytes.",
+  "baseSource": "624da70d48e601b9e602790db987ecf7e57284d3",
+  "referenceSource": "5364aa31ce0e8c52f0d0954b01f58408fc327458",
+  "onlyProductionSourceDifference": [
+    "src/profiles/json-references.ts"
+  ],
+  "variants": {
+    "red": {
+      "sourceFiles": 155,
+      "sourceInventorySha256": "3ecf49e7ca1497cf157ebad1fd4471f85e77845c5c4f7476b4378b38e0ae47b2",
+      "distributionFiles": 266,
+      "distributionInventorySha256": "9b7da606ab97157c6a4376abc4d7dbf2f181a00104dd047ab13954a7d939c0d8",
+      "selectedSourceHashes": {
+        "src/profiles/json-references.ts": "3d5224ad15dfad61b405dbe067a6049fbb2dda64d47ed9674e0fa57c33edfa34",
+        "src/cli/curl-json.ts": "2c70c811ffad5182c8b4d35dd31dadd76b8208bfdb3a8b8b568dd20796ed0a80",
+        "src/cli/foreground-terminal.ts": "d489820529fb2a5247014c96a40b943b8b53a299f990f2fdb5a61483824d4270"
+      },
+      "selectedDistributionHashes": {
+        "dist/profiles/json-references.js": "43cd678450996e6ad4efc9273a2b46710fbca070af9e9eeec9c2dd82a7a23fa2",
+        "dist/profiles/json-references.d.ts": "408ea50c6fcbfd7415f03e3ab52309c31533140901356ae3bfdaddc946c48ef2",
+        "dist/cli/curl-json.js": "24c79e89ee62f5401bbd0cd72663ef72b01eb16865cc1791af2dbac884a10dcf"
+      }
+    },
+    "green": {
+      "sourceFiles": 155,
+      "sourceInventorySha256": "7e42d8d089056ce6c315c3e132d1116c56f6ea72d815df99e942161a140b97bb",
+      "distributionFiles": 266,
+      "distributionInventorySha256": "2eb0026141fce84e0b9d107ca5ba96fbd632e24e4eaa7163186a5277f0da0ac7",
+      "selectedSourceHashes": {
+        "src/profiles/json-references.ts": "4e11c11a2ed621da6ea0ffa77e52b8c9b8d4b944d4a34640883a5e7963437100",
+        "src/cli/curl-json.ts": "2c70c811ffad5182c8b4d35dd31dadd76b8208bfdb3a8b8b568dd20796ed0a80",
+        "src/cli/foreground-terminal.ts": "d489820529fb2a5247014c96a40b943b8b53a299f990f2fdb5a61483824d4270"
+      },
+      "selectedDistributionHashes": {
+        "dist/profiles/json-references.js": "6f8c3416af7c96b367fb85b89c84a1502283b3622118405bb95392a920161470",
+        "dist/profiles/json-references.d.ts": "408ea50c6fcbfd7415f03e3ab52309c31533140901356ae3bfdaddc946c48ef2",
+        "dist/cli/curl-json.js": "24c79e89ee62f5401bbd0cd72663ef72b01eb16865cc1791af2dbac884a10dcf"
+      }
+    }
+  }
+}

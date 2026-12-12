@@ -1,0 +1,124 @@
+name: model utility real repair pilot
+
+on:
+  push:
+    branches: [codex/lean-v080-utility-context-v2]
+    paths:
+      - 'src/**'
+      - 'scripts/model-utility-work/**'
+      - '.github/workflows/model-utility-work.yml'
+      - 'docs/benchmark/MODEL-UTILITY-WORK-PILOT.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: model-utility-work-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: fc19ab2459ccaf0d40ac6f663a9174f25298563b
+          path: audit
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - name: Install the frozen dependency lock and check the executor
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C ../audit rev-parse HEAD)" = fc19ab2459ccaf0d40ac6f663a9174f25298563b
+          mkdir -p "$RUNNER_TEMP/utility-work/evidence/packages"
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run structure
+          npm run typecheck
+          python3 -m unittest discover -s scripts/model-utility-work -p 'test_*.py' -v \
+            2>&1 | tee "$RUNNER_TEMP/utility-work/evidence/executor-tests.log"
+      - name: Build, install and exercise the exact public package
+        run: |
+          npm run build
+          npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/utility-work/evidence/packages" \
+            > "$RUNNER_TEMP/utility-work/evidence/packages/pack.json"
+          npm install --prefix "$RUNNER_TEMP/utility-work/installed" \
+            "$RUNNER_TEMP/utility-work/evidence/packages/hugr-lean-0.8.0.tgz" \
+            --ignore-scripts --no-audit --no-fund --package-lock=false
+          node --input-type=module - "$RUNNER_TEMP/utility-work/installed" <<'NODE'
+          import { execFileSync } from 'node:child_process';
+          import { PACKAGE_API_INSPECT } from './scripts/package-api.mjs';
+          execFileSync(process.execPath, ['--input-type=module', '-e', PACKAGE_API_INSPECT], { cwd: process.argv[2], stdio: 'inherit' });
+          NODE
+          HUGR_WORK_PACKAGE_DIR="$RUNNER_TEMP/utility-work/installed/node_modules/hugr-lean" \
+            node --test scripts/model-utility-work/test_presentation.mjs \
+            | tee "$RUNNER_TEMP/utility-work/evidence/presentation-tests.log"
+          git diff --exit-code HEAD -- src package.json package-lock.json tsconfig.json scripts/build.mjs scripts/model-utility-work
+      - name: Reproduce failure and known repair in the actual Linux container
+        run: |
+          docker pull node:22.17.1-bookworm-slim
+          python3 scripts/model-utility-work/prepare.py \
+            --audit-root "$GITHUB_WORKSPACE/audit" \
+            --package "$RUNNER_TEMP/utility-work/installed/node_modules/hugr-lean" \
+            --tarball "$RUNNER_TEMP/utility-work/evidence/packages/hugr-lean-0.8.0.tgz" \
+            --deps "$PWD/node_modules" \
+            --image node:22.17.1-bookworm-slim \
+            --output "$RUNNER_TEMP/utility-work/evidence/preflight"
+          python3 scripts/model-utility-work/run.py \
+            --audit-root "$GITHUB_WORKSPACE/audit" \
+            --plan "$RUNNER_TEMP/utility-work/evidence/preflight/plan.json" \
+            --package "$RUNNER_TEMP/utility-work/installed/node_modules/hugr-lean" \
+            --tarball "$RUNNER_TEMP/utility-work/evidence/packages/hugr-lean-0.8.0.tgz" \
+            --deps "$PWD/node_modules" \
+            --output "$RUNNER_TEMP/utility-work/evidence/collection" --check-only
+      - name: Historical real repair pilot (closed)
+        id: inference
+        # The frozen six-slot collection completed in run 48925411826.
+        # Keep preparation and offline tests active; a new protocol owns new inference.
+        if: ${{ false }}
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: |
+          python3 scripts/model-utility-work/run.py \
+            --audit-root "$GITHUB_WORKSPACE/audit" \
+            --plan "$RUNNER_TEMP/utility-work/evidence/preflight/plan.json" \
+            --package "$RUNNER_TEMP/utility-work/installed/node_modules/hugr-lean" \
+            --tarball "$RUNNER_TEMP/utility-work/evidence/packages/hugr-lean-0.8.0.tgz" \
+            --deps "$PWD/node_modules" \
+            --output "$RUNNER_TEMP/utility-work/evidence/collection"
+      - name: Recount raw responses and prepare blind repair review
+        if: always() && (steps.inference.outcome == 'success' || steps.inference.outcome == 'failure' || steps.inference.outcome == 'cancelled')
+        run: |
+          python3 scripts/model-utility-work/recount.py \
+            --audit-root "$GITHUB_WORKSPACE/audit" \
+            --plan "$RUNNER_TEMP/utility-work/evidence/preflight/plan.json" \
+            --collection "$RUNNER_TEMP/utility-work/evidence/collection" \
+            --output "$RUNNER_TEMP/utility-work/evidence/results"
+      - name: Retain actual work, checks, package and every known cost
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-utility-work-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/utility-work/evidence/*.log
+            ${{ runner.temp }}/utility-work/evidence/packages
+            ${{ runner.temp }}/utility-work/evidence/preflight
+            ${{ runner.temp }}/utility-work/evidence/collection
+            ${{ runner.temp }}/utility-work/evidence/results
+          if-no-files-found: warn
+          retention-days: 90

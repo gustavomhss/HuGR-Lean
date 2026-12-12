@@ -1,0 +1,137 @@
+{
+  "schema": "hugr-lean/work-post-unblinding-join/v1",
+  "packetSha256": "22a1b2b7f024be26b29f31360dafa3a5d7c9f82b3cc62a9cd1af89d2e925bf1c",
+  "reviewHashes": {
+    "review-1.json": "9e010adebe799dc1acdd6933acfb67b353fe18a5cda91d8b33dbb067f039a2f1",
+    "review-2.json": "375ce9e184b3daabab7c15ad70ac91cd7b9d751cd6d4fbce91ef6fd62a9ed765"
+  },
+  "rows": [
+    {
+      "blindId": "1b298d1673cc43fcb9e330347c29db01",
+      "slot": "r1-native",
+      "case": "json-collision-repair",
+      "arm": "native",
+      "repetition": 1,
+      "reviewerVerdicts": [
+        "FAIL",
+        "FAIL"
+      ],
+      "sourceVerified": false,
+      "status": "task_token_budget",
+      "requests": 15,
+      "knownUsage": {
+        "input": 428303,
+        "output": 8515,
+        "total": 436818
+      },
+      "completeFinal": false,
+      "actualFinalTextPresent": false
+    },
+    {
+      "blindId": "17d2c11d57164af78339507cb8552533",
+      "slot": "r1-lean",
+      "case": "json-collision-repair",
+      "arm": "lean",
+      "repetition": 1,
+      "reviewerVerdicts": [
+        "FAIL",
+        "FAIL"
+      ],
+      "sourceVerified": false,
+      "status": "final_truncated",
+      "requests": 15,
+      "knownUsage": {
+        "input": 375248,
+        "output": 18496,
+        "total": 393744
+      },
+      "completeFinal": false,
+      "actualFinalTextPresent": false
+    },
+    {
+      "blindId": "37ddb14f0e9a41b7a79e7558d9708bee",
+      "slot": "r2-lean",
+      "case": "json-collision-repair",
+      "arm": "lean",
+      "repetition": 2,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "sourceVerified": true,
+      "status": "task_token_budget",
+      "requests": 17,
+      "knownUsage": {
+        "input": 423963,
+        "output": 15113,
+        "total": 439076
+      },
+      "completeFinal": false,
+      "actualFinalTextPresent": false
+    },
+    {
+      "blindId": "3d415203faf94dc2a264d5c6df341c84",
+      "slot": "r2-native",
+      "case": "json-collision-repair",
+      "arm": "native",
+      "repetition": 2,
+      "reviewerVerdicts": [
+        "FAIL",
+        "FAIL"
+      ],
+      "sourceVerified": false,
+      "status": "final_truncated",
+      "requests": 12,
+      "knownUsage": {
+        "input": 288332,
+        "output": 11796,
+        "total": 300128
+      },
+      "completeFinal": false,
+      "actualFinalTextPresent": false
+    },
+    {
+      "blindId": "30c7a39d522e43608e1a77b29fb01a3c",
+      "slot": "r3-native",
+      "case": "json-collision-repair",
+      "arm": "native",
+      "repetition": 3,
+      "reviewerVerdicts": [
+        "FAIL",
+        "FAIL"
+      ],
+      "sourceVerified": false,
+      "status": "final_truncated",
+      "requests": 8,
+      "knownUsage": {
+        "input": 139604,
+        "output": 11061,
+        "total": 150665
+      },
+      "completeFinal": false,
+      "actualFinalTextPresent": false
+    },
+    {
+      "blindId": "c6f0eb41c6184bd8a41d81e05b7af695",
+      "slot": "r3-lean",
+      "case": "json-collision-repair",
+      "arm": "lean",
+      "repetition": 3,
+      "reviewerVerdicts": [
+        "FAIL",
+        "FAIL"
+      ],
+      "sourceVerified": false,
+      "status": "task_token_budget",
+      "requests": 15,
+      "knownUsage": {
+        "input": 394280,
+        "output": 16466,
+        "total": 410746
+      },
+      "completeFinal": false,
+      "actualFinalTextPresent": false
+    }
+  ],
+  "finalTextSource": "Primary responses and independent/accounting.json; historical CI presence flags are documented as incorrect."
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "hugr-lean/context-v2-blind-review-seal/1",
+  "sealedAtUTC": "2026-12-12T01:51:24.668174+00:00",
+  "packetSha256": "28186acf09735d82df96d0d5b150c0586e88cd68edcae957dd6050fb4c316f79",
+  "reviews": [
+    {
+      "path": "review-a.json",
+      "sha256": "d3fe1e38ff6f0525370083de5df9fe085a20be7f9b88981e24c4a94656c2ed24",
+      "reviewer": "heldout_review",
+      "reviewed": 54,
+      "pass": 51,
+      "fail": 3
+    },
+    {
+      "path": "review-b.json",
+      "sha256": "fd45094a54dd3f02b22037191776501a027d06405465af2c10ee3f8f4e444ba8",
+      "reviewer": "read_reduction",
+      "reviewed": 54,
+      "pass": 51,
+      "fail": 3
+    }
+  ],
+  "ids": 54,
+  "disagreements": [],
+  "mappingReadAtSeal": false,
+  "costsReadAtSeal": false,
+  "note": "These booleans record the state at sealing and remain immutable after subsequent unblinding."
+}

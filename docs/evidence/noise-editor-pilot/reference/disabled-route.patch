@@ -1,0 +1,10 @@
+--- a/src/profiles/json-references.ts
++++ b/src/profiles/json-references.ts
+@@ -20,6 +20,7 @@
+ 
+ /** Factor identical source values, preserving JSON tokens, nesting and positional order. */
+ export function jsonReferences(output: string): string | undefined {
++  return undefined; // Offline negative control: route disabled.
+   const root = parseJson(output);
+   if (!root || root.kind === "scalar" || protocolError(root)) return;
+   const groups = new Map<string, JsonNode[]>();

@@ -1,0 +1,756 @@
+{
+  "schema": "hugr-lean/repair-trace-diagnostic/v1",
+  "source": "ef9ce87b873aaaa90c654058a7d6acea681fd675",
+  "workflowRun": "48925411826",
+  "artifactSha256": "011155d8934fd787c47076a00a454b95dfc911b8a16097f2a844369c483aea15",
+  "mode": "Read-only analysis of retained primary artifacts; no model request, test rerun or product change.",
+  "inputRoot": "/workspace/scratch/474540d12264/collection-48925411826/contents",
+  "aggregate": {
+    "requests": 82,
+    "knownUsage": {
+      "input": 2049730,
+      "output": 81447,
+      "total": 2131177
+    },
+    "inputShareOfTotalPercent": 96.17830898137508,
+    "perArm": {
+      "native": {
+        "requests": 35,
+        "toolCounts": {
+          "list_files": 8,
+          "read_file": 24,
+          "search": 18,
+          "check": 1
+        },
+        "knownUsage": {
+          "input": 856239,
+          "output": 31372,
+          "total": 887611
+        },
+        "verifiedRepairs": 0
+      },
+      "lean": {
+        "requests": 47,
+        "toolCounts": {
+          "list_files": 6,
+          "read_file": 31,
+          "recall": 9,
+          "search": 13,
+          "check": 1,
+          "replace_text": 4
+        },
+        "knownUsage": {
+          "input": 1193491,
+          "output": 50075,
+          "total": 1243566
+        },
+        "verifiedRepairs": 1
+      }
+    },
+    "totalTokenChangePercent": 40.102589985928525,
+    "requestCountChangePercent": 34.28571428571428,
+    "meanTokensPerRequestChangePercent": 4.331715946968062,
+    "meanTokensPerRequest": {
+      "native": 25360.314285714285,
+      "lean": 26458.85106382979
+    },
+    "toolCounts": {
+      "list_files": 14,
+      "read_file": 55,
+      "search": 31,
+      "check": 2,
+      "recall": 9,
+      "replace_text": 4
+    },
+    "recordedToolErrors": 0,
+    "successfulRecalls": 9,
+    "recallBytes": 59644,
+    "initialStdoutReductionPercent": 42.98301973382286,
+    "firstRequestInputReductionPercent": 31.409074142382888,
+    "leanOwnObservationsReductionPercent": 54.38762246347159,
+    "capKinds": {
+      "task_token_budget": 3,
+      "final_truncated": 3
+    }
+  },
+  "initialObservation": {
+    "native": {
+      "originalStdoutBytes": 10895,
+      "presentedStdoutBytes": 10895,
+      "failedCheckStatsPresent": true,
+      "testNamesPresent": [
+        "reference frames abstain when a decoded string equals an emitted @N label",
+        "reference collisions include nested definitions, array values and JSON keys",
+        "reference collisions match complete emitted identifiers including multiple digits",
+        "noncolliding reference-shaped strings keep lossless compaction",
+        "row-only and derived frames ignore references that are not emitted"
+      ],
+      "testNamesOmitted": [],
+      "rawAvailableViaReceipt": true,
+      "initialRequestUtf8Bytes": 16430,
+      "firstRequestProviderInputTokens": [
+        5422,
+        5422,
+        5422
+      ]
+    },
+    "lean": {
+      "originalStdoutBytes": 10895,
+      "presentedStdoutBytes": 6212,
+      "failedCheckStatsPresent": true,
+      "testNamesPresent": [
+        "reference frames abstain when a decoded string equals an emitted @N label",
+        "noncolliding reference-shaped strings keep lossless compaction",
+        "row-only and derived frames ignore references that are not emitted"
+      ],
+      "testNamesOmitted": [
+        "reference collisions include nested definitions, array values and JSON keys",
+        "reference collisions match complete emitted identifiers including multiple digits"
+      ],
+      "rawAvailableViaReceipt": true,
+      "initialRequestUtf8Bytes": 11497,
+      "firstRequestProviderInputTokens": [
+        3719,
+        3719,
+        3719
+      ]
+    }
+  },
+  "slots": [
+    {
+      "case": "json-collision-repair",
+      "repetition": 1,
+      "arm": "native",
+      "slot": "r1-native",
+      "status": "task_token_budget",
+      "requests": 15,
+      "knownUsage": {
+        "input": 428303,
+        "output": 8515,
+        "total": 436818
+      },
+      "toolCounts": {
+        "list_files": 3,
+        "read_file": 9,
+        "search": 7,
+        "check": 1
+      },
+      "toolErrors": [],
+      "agentElapsedSeconds": 77.996083538,
+      "verificationElapsedSeconds": 18.217829878999993,
+      "selfChecks": [
+        {
+          "call": 11,
+          "evidence": "collection/tasks/r1-native/call-11/tool-0",
+          "name": "acceptance",
+          "exitCode": 1,
+          "counts": {
+            "tests": 5,
+            "pass": 2,
+            "fail": 3,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        }
+      ],
+      "edits": [],
+      "checksAfterFirstEdit": 0,
+      "recalls": [],
+      "repeatedReadPaths": {},
+      "regexLikeLiteralSearches": [
+        {
+          "call": 8,
+          "evidence": "collection/tasks/r1-native/call-8/tool-0",
+          "query": "json-references|jsonReferences|Lean JSON",
+          "matches": 0,
+          "literalSearch": true
+        },
+        {
+          "call": 14,
+          "evidence": "collection/tasks/r1-native/call-14/tool-0",
+          "query": "expandJsonReferences|decodeJsonReferences",
+          "matches": 0,
+          "literalSearch": true
+        }
+      ],
+      "lastRequest": {
+        "call": 15,
+        "knownTokensBefore": 385643,
+        "knownTokensAfter": 436818,
+        "inputTokens": 51133,
+        "outputTokens": 42,
+        "reasoningTokens": 0,
+        "finishReason": "tool_calls",
+        "nativeFinishReason": "completed",
+        "contentCharacters": 0,
+        "returnedToolCalls": 1,
+        "toolsExecuted": [
+          "search"
+        ],
+        "evidence": "collection/tasks/r1-native/call-15"
+      },
+      "verifiedRepair": false,
+      "finalAcceptanceCounts": {
+        "tests": 5,
+        "pass": 2,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "finalChangedPaths": [],
+      "sourceObservation": "Source remains identical to initial snapshot.",
+      "budgetStop": {
+        "bound": 400000,
+        "lastAdmittedRequestBeganBelowBound": true,
+        "overshootTokens": 36818,
+        "lastResponseAndItsToolActionsRetained": true,
+        "nextRequestPrevented": true
+      }
+    },
+    {
+      "case": "json-collision-repair",
+      "repetition": 1,
+      "arm": "lean",
+      "slot": "r1-lean",
+      "status": "final_truncated",
+      "requests": 15,
+      "knownUsage": {
+        "input": 375248,
+        "output": 18496,
+        "total": 393744
+      },
+      "toolCounts": {
+        "list_files": 2,
+        "read_file": 9,
+        "recall": 3,
+        "search": 6
+      },
+      "toolErrors": [],
+      "agentElapsedSeconds": 128.36976312700003,
+      "verificationElapsedSeconds": 18.183628134000003,
+      "selfChecks": [],
+      "edits": [],
+      "checksAfterFirstEdit": 0,
+      "recalls": [
+        {
+          "call": 6,
+          "evidence": "collection/tasks/r1-lean/call-6/tool-0",
+          "selection": {
+            "lines": "26-180"
+          },
+          "available": true,
+          "bytes": 9129
+        },
+        {
+          "call": 7,
+          "evidence": "collection/tasks/r1-lean/call-7/tool-0",
+          "selection": {
+            "lines": "198-220"
+          },
+          "available": true,
+          "bytes": 1295
+        },
+        {
+          "call": 9,
+          "evidence": "collection/tasks/r1-lean/call-9/tool-0",
+          "selection": {},
+          "available": true,
+          "bytes": 10895
+        }
+      ],
+      "repeatedReadPaths": {
+        "tests/json-references.test.ts": 2,
+        "src/core/structured-json.ts": 2
+      },
+      "regexLikeLiteralSearches": [
+        {
+          "call": 11,
+          "evidence": "collection/tasks/r1-lean/call-11/tool-0",
+          "query": "jsonReferences\\(",
+          "matches": 0,
+          "literalSearch": true
+        }
+      ],
+      "lastRequest": {
+        "call": 15,
+        "knownTokensBefore": 343154,
+        "knownTokensAfter": 393744,
+        "inputTokens": 42207,
+        "outputTokens": 8383,
+        "reasoningTokens": 8190,
+        "finishReason": "length",
+        "nativeFinishReason": "max_output_tokens",
+        "contentCharacters": 0,
+        "returnedToolCalls": 0,
+        "toolsExecuted": [],
+        "evidence": "collection/tasks/r1-lean/call-15"
+      },
+      "verifiedRepair": false,
+      "finalAcceptanceCounts": {
+        "tests": 5,
+        "pass": 2,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "finalChangedPaths": [],
+      "sourceObservation": "Source remains identical to initial snapshot.",
+      "budgetStop": {
+        "requestedMaxOutputTokens": 8192,
+        "providerNativeFinishReason": "max_output_tokens",
+        "responseContentNull": true,
+        "noToolsReturned": true,
+        "usageIsProviderReportedAndRetainedInFull": true
+      }
+    },
+    {
+      "case": "json-collision-repair",
+      "repetition": 2,
+      "arm": "lean",
+      "slot": "r2-lean",
+      "status": "task_token_budget",
+      "requests": 17,
+      "knownUsage": {
+        "input": 423963,
+        "output": 15113,
+        "total": 439076
+      },
+      "toolCounts": {
+        "list_files": 2,
+        "read_file": 11,
+        "search": 2,
+        "recall": 4,
+        "check": 1,
+        "replace_text": 2
+      },
+      "toolErrors": [],
+      "agentElapsedSeconds": 106.700740677,
+      "verificationElapsedSeconds": 18.402159259999962,
+      "selfChecks": [
+        {
+          "call": 11,
+          "evidence": "collection/tasks/r2-lean/call-11/tool-0",
+          "name": "acceptance",
+          "exitCode": 1,
+          "counts": {
+            "tests": 5,
+            "pass": 2,
+            "fail": 3,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        }
+      ],
+      "edits": [
+        {
+          "call": 16,
+          "evidence": "collection/tasks/r2-lean/call-16/tool-0",
+          "path": "src/profiles/json-references.ts",
+          "changed": true
+        },
+        {
+          "call": 17,
+          "evidence": "collection/tasks/r2-lean/call-17/tool-0",
+          "path": "src/profiles/json-references.ts",
+          "changed": true
+        }
+      ],
+      "checksAfterFirstEdit": 0,
+      "recalls": [
+        {
+          "call": 9,
+          "evidence": "collection/tasks/r2-lean/call-9/tool-0",
+          "selection": {
+            "lines": "26-175"
+          },
+          "available": true,
+          "bytes": 8694
+        },
+        {
+          "call": 10,
+          "evidence": "collection/tasks/r2-lean/call-10/tool-0",
+          "selection": {
+            "lines": "31-110"
+          },
+          "available": true,
+          "bytes": 4688
+        },
+        {
+          "call": 13,
+          "evidence": "collection/tasks/r2-lean/call-13/tool-0",
+          "selection": {
+            "lines": "52-117"
+          },
+          "available": true,
+          "bytes": 3930
+        },
+        {
+          "call": 14,
+          "evidence": "collection/tasks/r2-lean/call-14/tool-0",
+          "selection": {
+            "lines": "198-230"
+          },
+          "available": true,
+          "bytes": 1708
+        }
+      ],
+      "repeatedReadPaths": {
+        "src/profiles/json-references.ts": 2,
+        "src/core/structured-json.ts": 2
+      },
+      "regexLikeLiteralSearches": [],
+      "lastRequest": {
+        "call": 17,
+        "knownTokensBefore": 391901,
+        "knownTokensAfter": 439076,
+        "inputTokens": 46781,
+        "outputTokens": 394,
+        "reasoningTokens": 0,
+        "finishReason": "tool_calls",
+        "nativeFinishReason": "completed",
+        "contentCharacters": 0,
+        "returnedToolCalls": 1,
+        "toolsExecuted": [
+          "replace_text"
+        ],
+        "evidence": "collection/tasks/r2-lean/call-17"
+      },
+      "verifiedRepair": true,
+      "finalAcceptanceCounts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "finalChangedPaths": [
+        "src/profiles/json-references.ts"
+      ],
+      "sourceObservation": "Complete collision guard recorded; independently verified.",
+      "budgetStop": {
+        "bound": 400000,
+        "lastAdmittedRequestBeganBelowBound": true,
+        "overshootTokens": 39076,
+        "lastResponseAndItsToolActionsRetained": true,
+        "nextRequestPrevented": true
+      }
+    },
+    {
+      "case": "json-collision-repair",
+      "repetition": 2,
+      "arm": "native",
+      "slot": "r2-native",
+      "status": "final_truncated",
+      "requests": 12,
+      "knownUsage": {
+        "input": 288332,
+        "output": 11796,
+        "total": 300128
+      },
+      "toolCounts": {
+        "list_files": 3,
+        "read_file": 8,
+        "search": 7
+      },
+      "toolErrors": [],
+      "agentElapsedSeconds": 92.85065391400002,
+      "verificationElapsedSeconds": 18.494810968000024,
+      "selfChecks": [],
+      "edits": [],
+      "checksAfterFirstEdit": 0,
+      "recalls": [],
+      "repeatedReadPaths": {},
+      "regexLikeLiteralSearches": [
+        {
+          "call": 7,
+          "evidence": "collection/tasks/r2-native/call-7/tool-1",
+          "query": "expandJsonReferences|Lean JSON",
+          "matches": 0,
+          "literalSearch": true
+        }
+      ],
+      "lastRequest": {
+        "call": 12,
+        "knownTokensBefore": 248540,
+        "knownTokensAfter": 300128,
+        "inputTokens": 43189,
+        "outputTokens": 8399,
+        "reasoningTokens": 8190,
+        "finishReason": "length",
+        "nativeFinishReason": "max_output_tokens",
+        "contentCharacters": 0,
+        "returnedToolCalls": 0,
+        "toolsExecuted": [],
+        "evidence": "collection/tasks/r2-native/call-12"
+      },
+      "verifiedRepair": false,
+      "finalAcceptanceCounts": {
+        "tests": 5,
+        "pass": 2,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "finalChangedPaths": [],
+      "sourceObservation": "Source remains identical to initial snapshot.",
+      "budgetStop": {
+        "requestedMaxOutputTokens": 8192,
+        "providerNativeFinishReason": "max_output_tokens",
+        "responseContentNull": true,
+        "noToolsReturned": true,
+        "usageIsProviderReportedAndRetainedInFull": true
+      }
+    },
+    {
+      "case": "json-collision-repair",
+      "repetition": 3,
+      "arm": "native",
+      "slot": "r3-native",
+      "status": "final_truncated",
+      "requests": 8,
+      "knownUsage": {
+        "input": 139604,
+        "output": 11061,
+        "total": 150665
+      },
+      "toolCounts": {
+        "list_files": 2,
+        "read_file": 7,
+        "search": 4
+      },
+      "toolErrors": [],
+      "agentElapsedSeconds": 76.71086973700005,
+      "verificationElapsedSeconds": 18.327986535000036,
+      "selfChecks": [],
+      "edits": [],
+      "checksAfterFirstEdit": 0,
+      "recalls": [],
+      "repeatedReadPaths": {},
+      "regexLikeLiteralSearches": [
+        {
+          "call": 7,
+          "evidence": "collection/tasks/r3-native/call-7/tool-1",
+          "query": "expandJsonReferences|@1",
+          "matches": 0,
+          "literalSearch": true
+        }
+      ],
+      "lastRequest": {
+        "call": 8,
+        "knownTokensBefore": 111553,
+        "knownTokensAfter": 150665,
+        "inputTokens": 30720,
+        "outputTokens": 8392,
+        "reasoningTokens": 8190,
+        "finishReason": "length",
+        "nativeFinishReason": "max_output_tokens",
+        "contentCharacters": 0,
+        "returnedToolCalls": 0,
+        "toolsExecuted": [],
+        "evidence": "collection/tasks/r3-native/call-8"
+      },
+      "verifiedRepair": false,
+      "finalAcceptanceCounts": {
+        "tests": 5,
+        "pass": 2,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "finalChangedPaths": [],
+      "sourceObservation": "Source remains identical to initial snapshot.",
+      "budgetStop": {
+        "requestedMaxOutputTokens": 8192,
+        "providerNativeFinishReason": "max_output_tokens",
+        "responseContentNull": true,
+        "noToolsReturned": true,
+        "usageIsProviderReportedAndRetainedInFull": true
+      }
+    },
+    {
+      "case": "json-collision-repair",
+      "repetition": 3,
+      "arm": "lean",
+      "slot": "r3-lean",
+      "status": "task_token_budget",
+      "requests": 15,
+      "knownUsage": {
+        "input": 394280,
+        "output": 16466,
+        "total": 410746
+      },
+      "toolCounts": {
+        "list_files": 2,
+        "read_file": 11,
+        "recall": 2,
+        "search": 5,
+        "replace_text": 2
+      },
+      "toolErrors": [],
+      "agentElapsedSeconds": 111.86943864199998,
+      "verificationElapsedSeconds": 18.122776283000007,
+      "selfChecks": [],
+      "edits": [
+        {
+          "call": 14,
+          "evidence": "collection/tasks/r3-lean/call-14/tool-0",
+          "path": "src/profiles/json-references.ts",
+          "changed": true
+        },
+        {
+          "call": 15,
+          "evidence": "collection/tasks/r3-lean/call-15/tool-0",
+          "path": "src/profiles/json-references.ts",
+          "changed": true
+        }
+      ],
+      "checksAfterFirstEdit": 0,
+      "recalls": [
+        {
+          "call": 7,
+          "evidence": "collection/tasks/r3-lean/call-7/tool-0",
+          "selection": {
+            "lines": "26-175"
+          },
+          "available": true,
+          "bytes": 8694
+        },
+        {
+          "call": 9,
+          "evidence": "collection/tasks/r3-lean/call-9/tool-0",
+          "selection": {},
+          "available": true,
+          "bytes": 10611
+        }
+      ],
+      "repeatedReadPaths": {
+        "src/profiles/json-references.ts": 2,
+        "src/core/structured-json.ts": 3
+      },
+      "regexLikeLiteralSearches": [],
+      "lastRequest": {
+        "call": 15,
+        "knownTokensBefore": 365363,
+        "knownTokensAfter": 410746,
+        "inputTokens": 45100,
+        "outputTokens": 283,
+        "reasoningTokens": 0,
+        "finishReason": "tool_calls",
+        "nativeFinishReason": "completed",
+        "contentCharacters": 0,
+        "returnedToolCalls": 1,
+        "toolsExecuted": [
+          "replace_text"
+        ],
+        "evidence": "collection/tasks/r3-lean/call-15"
+      },
+      "verifiedRepair": false,
+      "finalAcceptanceCounts": {
+        "tests": 5,
+        "pass": 2,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "finalChangedPaths": [
+        "src/profiles/json-references.ts"
+      ],
+      "sourceObservation": "Partial implementation records decoded labels and one candidate label list, but no final collision guard is connected; frozen acceptance remains red.",
+      "budgetStop": {
+        "bound": 400000,
+        "lastAdmittedRequestBeganBelowBound": true,
+        "overshootTokens": 10746,
+        "lastResponseAndItsToolActionsRetained": true,
+        "nextRequestPrevented": true
+      }
+    }
+  ],
+  "directFindings": [
+    {
+      "finding": "Every attempt ended at an execution/generation limit; none produced a completed final response.",
+      "evidence": [
+        "collection/tasks/*/task.json",
+        "collection/tasks/*/call-*/response.json"
+      ]
+    },
+    {
+      "finding": "The three provider stops have native_finish_reason=max_output_tokens, content=null and no tool_calls; each reports 8190 reasoning tokens. Provider output accounting is retained as returned, including totals above the requested max_tokens field.",
+      "evidence": [
+        "collection/tasks/r1-lean/call-15/response.json",
+        "collection/tasks/r2-native/call-12/response.json",
+        "collection/tasks/r3-native/call-8/response.json"
+      ]
+    },
+    {
+      "finding": "The three per-task consumption stops admitted the last request below 400000 known tokens, retained its complete usage and actions, and blocked the next request. Two of those attempts were stopped immediately after edits; independent verification still ran.",
+      "evidence": [
+        "collection/tasks/r1-native/call-15",
+        "collection/tasks/r2-lean/call-17",
+        "collection/tasks/r3-lean/call-15"
+      ]
+    },
+    {
+      "finding": "The Lean initial view preserves test totals and a recovery receipt but omits the names of the second and third failing subtests. The uncompressed initial view contains all five names.",
+      "evidence": [
+        "preflight/initial-native-audit.json",
+        "preflight/initial-lean-audit.json"
+      ]
+    },
+    {
+      "finding": "All three Lean attempts reread structured-json.ts and then recovered ranges; the full-file view is 36066 to 3649 bytes and contains navigation rather than complete bodies. All nine recorded recalls succeeded.",
+      "evidence": [
+        "collection/tasks/r1-lean/call-4/tool-1/presentation.json",
+        "collection/tasks/r1-lean/call-6/tool-0/recall.json",
+        "collection/tasks/r2-lean/call-4/tool-1/presentation.json",
+        "collection/tasks/r2-lean/call-9/tool-0/recall.json",
+        "collection/tasks/r3-lean/call-4/tool-1/presentation.json",
+        "collection/tasks/r3-lean/call-7/tool-0/recall.json"
+      ]
+    },
+    {
+      "finding": "No recorded tool execution errors occurred. Five regex-like queries were sent to a literal-search tool and returned zero matches; they are ordinary model/tool-use behavior, not infrastructure failures.",
+      "evidence": [
+        "collection/tasks/r1-native/call-8/tool-0",
+        "collection/tasks/r1-native/call-14/tool-0",
+        "collection/tasks/r1-lean/call-11/tool-0",
+        "collection/tasks/r2-native/call-7/tool-0",
+        "collection/tasks/r3-native/call-7/tool-1"
+      ]
+    },
+    {
+      "finding": "Only two attempts edited source, both Lean. Each made two edits. Neither made a model-directed post-edit check; external verification found one complete repair and one incomplete patch.",
+      "evidence": [
+        "collection/tasks/r2-lean/final-evidence/diff.patch",
+        "collection/tasks/r3-lean/final-evidence/diff.patch",
+        "collection/tasks/r2-lean/final-evidence/verification.json",
+        "collection/tasks/r3-lean/final-evidence/verification.json"
+      ]
+    }
+  ],
+  "inferencesAndLimits": [
+    "Observed aggregate +40.10% is a valid cost of these bounded traces, not a product ranking: all six are censored, only one repair was verified and this is one known repair with three repetitions.",
+    "History input accounts for most recorded tokens. More calls and their accumulated histories explain the arithmetic increase; the traces do not identify a counterfactual cost if either arm had been allowed to finish.",
+    "The source-read summarization was followed by extra reads and recovery. This supports investigating that cost locally; it does not establish that recovery itself is a quality failure or that summarization caused every failed repair.",
+    "The initial reduction omitted two failure names. This is direct evidence of incomplete initial presentation under the generic route, not evidence that the retained original was lost.",
+    "Equal limits preserve symmetry but did not yield completed executions here. Limits should be calibrated before claiming completed-task economics; changing bounds would define a new protocol, not revise this result."
+  ],
+  "smallestNextAdjustment": {
+    "recommendation": "Preserve this result as the bounded feasibility pilot. Before another six-slot A/B, calibrate one fresh raw control on the same task with explicitly larger per-response output and per-task cumulative-token allowances; keep task, tools, acceptance, no coaching and no automatic final retry unchanged. Freeze new bounds only after the control completes a real edit/check/final sequence. This is a protocol calibration, not a product adjustment or an economic comparison.",
+    "why": "There are two independently observed forms of censoring, affecting both arms. Enlarging only one limit would leave the other observed stopping mechanism. A single raw feasibility control is the smallest new inference scope; it cannot supply an economic ranking.",
+    "specificObservedThresholds": {
+      "currentPerResponseMaxTokens": 8192,
+      "currentPerTaskKnownTokenBound": 400000,
+      "longestObservedRequestCount": 17,
+      "largestRecordedRequestPromptTokens": 51133
+    },
+    "notDone": "No parameter, task, script or product change has been made, and no new call or test has been run."
+  }
+}

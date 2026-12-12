@@ -1,0 +1,119 @@
+name: model utility preservation (contextual collection closed)
+
+on:
+  push:
+    branches: [codex/lean-v080-utility-context-v2]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: model-utility-context-v2-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    defaults:
+      run:
+        shell: bash
+        working-directory: candidate
+    steps:
+      - name: Check out the frozen product and evaluation
+        uses: actions/checkout@v4
+        with:
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out the immutable transport and accounting source
+        uses: actions/checkout@v4
+        with:
+          ref: fc19ab2459ccaf0d40ac6f663a9174f25298563b
+          path: audit
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - name: Verify source identities and install Linux prerequisites
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C ../audit rev-parse HEAD)" = fc19ab2459ccaf0d40ac6f663a9174f25298563b
+          mkdir -p "$RUNNER_TEMP/utility-context-v2/evidence/packages/candidate"
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify preservation, native curl and public contracts
+        run: |
+          npm run structure
+          npm run typecheck
+          node --import tsx --test \
+            tests/summarize.test.ts tests/summarize-preservation.test.ts tests/tap-summary.test.ts \
+            tests/json-references.test.ts \
+            tests/recall.test.ts tests/recall-find.test.ts tests/cli-recall-find.test.ts \
+            tests/raw.test.ts tests/api-surface.test.ts tests/plugin.test.ts tests/plugin-summary-composition.test.ts tests/cli.test.ts \
+            tests/architecture-ledger.test.ts tests/documentation-current.test.ts \
+            | tee "$RUNNER_TEMP/utility-context-v2/evidence/product-tests.log"
+          python3 scripts/model-utility-context-v2/test_context.py --audit-root "$GITHUB_WORKSPACE/audit" \
+            2>&1 | tee "$RUNNER_TEMP/utility-context-v2/evidence/harness-tests.log"
+      - name: Build and inspect the exact installed candidate
+        run: |
+          git diff --exit-code HEAD -- src package.json package-lock.json tsconfig.json scripts/build.mjs
+          npm run build
+          npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/utility-context-v2/evidence/packages/candidate" > "$RUNNER_TEMP/utility-context-v2/evidence/packages/candidate/pack.json"
+          npm install --prefix "$RUNNER_TEMP/utility-context-v2/candidate" "$RUNNER_TEMP/utility-context-v2/evidence/packages/candidate/hugr-lean-0.8.0.tgz" --ignore-scripts --no-audit --no-fund --package-lock=false
+          node --input-type=module - "$RUNNER_TEMP/utility-context-v2/candidate" <<'NODE'
+          import { execFileSync } from 'node:child_process';
+          import { PACKAGE_API_INSPECT } from './scripts/package-api.mjs';
+          execFileSync(process.execPath, ['--input-type=module', '-e', PACKAGE_API_INSPECT], { cwd: process.argv[2], stdio: 'inherit' });
+          NODE
+      - name: Freeze nine tasks and verify installed recovery before inference
+        run: |
+          node scripts/model-utility-context-v2/prepare.mjs \
+            --source-root "$PWD" \
+            --candidate "$RUNNER_TEMP/utility-context-v2/candidate/node_modules/hugr-lean" \
+            --candidate-tarball "$RUNNER_TEMP/utility-context-v2/evidence/packages/candidate/hugr-lean-0.8.0.tgz" \
+            --candidate-source "$GITHUB_SHA" \
+            --executor-source "$GITHUB_SHA" \
+            --output "$RUNNER_TEMP/utility-context-v2/evidence/fixtures"
+          python3 scripts/model-utility-context-v2/run.py \
+            --audit-root "$GITHUB_WORKSPACE/audit" \
+            --cases "$RUNNER_TEMP/utility-context-v2/evidence/fixtures/cases.json" \
+            --plan "$RUNNER_TEMP/utility-context-v2/evidence/fixtures/plan.json" \
+            --package "$RUNNER_TEMP/utility-context-v2/candidate/node_modules/hugr-lean" \
+            --check-only
+      - name: Historical contextual Muse collection (closed)
+        id: inference
+        # The completed collection and its original workflow remain pinned at bcf4b1f.
+        # Owner direction: docs/plans/LEAN-NOISE-EDITOR.md. New work needs task execution,
+        # not another iteration of this document-question campaign.
+        if: ${{ false }}
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: |
+          python3 scripts/model-utility-context-v2/run.py \
+            --audit-root "$GITHUB_WORKSPACE/audit" \
+            --cases "$RUNNER_TEMP/utility-context-v2/evidence/fixtures/cases.json" \
+            --plan "$RUNNER_TEMP/utility-context-v2/evidence/fixtures/plan.json" \
+            --package "$RUNNER_TEMP/utility-context-v2/candidate/node_modules/hugr-lean" \
+            --output "$RUNNER_TEMP/utility-context-v2/evidence/execution"
+      - name: Recount every raw response and prepare blinded first answers
+        if: always() && (steps.inference.outcome == 'success' || steps.inference.outcome == 'failure' || steps.inference.outcome == 'cancelled')
+        run: |
+          python3 scripts/model-utility-context-v2/reconcile.py \
+            --audit-root "$GITHUB_WORKSPACE/audit" \
+            --cases "$RUNNER_TEMP/utility-context-v2/evidence/fixtures/cases.json" \
+            --execution "$RUNNER_TEMP/utility-context-v2/evidence/execution" \
+            --output "$RUNNER_TEMP/utility-context-v2/evidence/results"
+      - name: Retain package, originals, answers, recoveries and all known usage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-utility-context-v2-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/utility-context-v2/evidence
+          if-no-files-found: warn
+          retention-days: 90

@@ -38,9 +38,8 @@ test("reference frames abstain when a decoded string equals an emitted @N label"
   const report = curlJsonTerminalReport(argv);
   assert.ok(report);
   for (const literal of ['"@1"', '"\\u00401"', '"@\\u0031"', '"\\u0040\\u0031"']) {
-    // The last owner differs, so @1 remains emitted rather than becoming a fixed compound field.
     const data = "[" + Array.from({ length: 12 }, (_, index) =>
-      '{"id":' + index + ',"owner":' + (index === 11 ? "null" : shared) + ',"literal":' + literal + "}").join(",") + "]";
+      '{"id":' + index + ',"owner":' + shared + ',"literal":' + literal + "}").join(",") + "]";
     assert.equal(jsonReferences(data), undefined, literal);
     assert.equal(report.reduce(data), undefined, "the admitted curl route preserves the original");
   }
@@ -126,11 +125,11 @@ test("row schemas and URL prefixes preserve escaped and reordered JSON lexemes",
   const data = "[" + rows.join(",") + "]";
   const view = jsonReferences(data);
   assert.ok(view);
-  assert.match(view, /\n%[1-9]\d* = \["id","target_url",\["meta",\{"name":"\^1","null":null\}\]\]/u);
+  assert.match(view, /\n%[1-9]\d* = \["id","target_url","meta"\]/u);
   assert.match(view, /\n\^[1-9]\d* = "https:\/\/example.com\//u);
   assert.ok(Buffer.byteLength(view) < Buffer.byteLength(data) * 0.6);
   assert.equal(jsonLexemes(expandJsonReferences(view)), data);
-  const invalidSchema = view.replace(/(%[1-9]\d* = )\["id","target_url",/u, '$1["id",0,"target_url",');
+  const invalidSchema = view.replace(/(%[1-9]\d* = )\["id","target_url","meta"\]/u, '$1["id",0,"target_url","meta"]');
   assert.throws(() => expandJsonReferences(invalidSchema), /invalid schema/);
 });
 

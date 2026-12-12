@@ -1,0 +1,109 @@
+{
+  "schema": "hugr-lean/json-prefix-installed-check/2",
+  "supersedes": "json-next-installed-proof.json",
+  "archiveBytes": 423399,
+  "archiveSha256": "c33d187836f99bb823646b32b85aaf3867ac128ea45874df8c94b805131c846f",
+  "rows": [
+    {
+      "path": "docs/evidence/gh-actions-logs/c87c89f/github-actions-metadata.json",
+      "sourceInstalledEqual": true,
+      "admittedCurlReducerEqual": true,
+      "exactLexemes": true,
+      "developmentPresentationUnchanged": true
+    },
+    {
+      "path": "docs/evidence/gh-actions-logs/5fd4876/github-actions-metadata.json",
+      "sourceInstalledEqual": true,
+      "admittedCurlReducerEqual": true,
+      "exactLexemes": true,
+      "developmentPresentationUnchanged": true
+    },
+    {
+      "path": "docs/evidence/gh-actions-logs/b30b0cc/github-actions-metadata.json",
+      "sourceInstalledEqual": true,
+      "admittedCurlReducerEqual": true,
+      "exactLexemes": true,
+      "developmentPresentationUnchanged": true
+    },
+    {
+      "path": "fixtures/profiles/webpack/webpack-registry.json",
+      "sourceInstalledEqual": true,
+      "admittedCurlReducerEqual": true,
+      "exactLexemes": true,
+      "developmentPresentationUnchanged": true
+    },
+    {
+      "path": "fixtures/profiles/jest/jest-registry.json",
+      "sourceInstalledEqual": true,
+      "admittedCurlReducerEqual": true,
+      "exactLexemes": true,
+      "developmentPresentationUnchanged": true
+    },
+    {
+      "path": "fixtures/profiles/prettier/captures/package-metadata.json",
+      "sourceInstalledEqual": true,
+      "admittedCurlReducerEqual": true,
+      "exactLexemes": true,
+      "developmentPresentationUnchanged": true
+    },
+    {
+      "path": "fixtures/observed-output/contract-p13/results-20261206/ci/artifact-metadata.json",
+      "sourceInstalledEqual": true,
+      "admittedCurlReducerEqual": true,
+      "exactLexemes": true,
+      "developmentPresentationUnchanged": true
+    },
+    {
+      "path": "fixtures/observed-output/codemode/runtime/package-lock.json",
+      "sourceInstalledEqual": true,
+      "admittedCurlReducerEqual": true,
+      "exactLexemes": true,
+      "developmentPresentationUnchanged": true
+    }
+  ],
+  "mixedTypes": [
+    {
+      "ending": "42",
+      "exactLexemes": true,
+      "stringCopyDeclined": true
+    },
+    {
+      "ending": "900719925474099312345",
+      "exactLexemes": true,
+      "stringCopyDeclined": true
+    },
+    {
+      "ending": "-0",
+      "exactLexemes": true,
+      "stringCopyDeclined": true
+    },
+    {
+      "ending": "1e+03",
+      "exactLexemes": true,
+      "stringCopyDeclined": true
+    },
+    {
+      "ending": "null",
+      "exactLexemes": true,
+      "stringCopyDeclined": true
+    },
+    {
+      "ending": "true",
+      "exactLexemes": true,
+      "stringCopyDeclined": true
+    },
+    {
+      "ending": "[1,2]",
+      "exactLexemes": true,
+      "stringCopyDeclined": true
+    },
+    {
+      "ending": "{\"x\":1}",
+      "exactLexemes": true,
+      "stringCopyDeclined": true
+    }
+  ],
+  "unsupportedCurlPassthrough": true,
+  "protocolFailurePassthrough": true,
+  "nativeTerminal": "Not run locally: /usr/bin/ruby missing. Existing terminal test must run in Linux CI."
+}

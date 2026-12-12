@@ -1,4 +1,5 @@
 import { filterAutomatic } from "./automatic.js";
+import { summarizeFailedTap } from "./tap-summary.js";
 
 /** Byte budgets are UTF-8; cuts never split a UTF-16 surrogate pair. */
 export interface SummarizeOptions {
@@ -8,7 +9,7 @@ export interface SummarizeOptions {
   readonly tailBytes?: number;
   /** Budget for warning lines, and for failure lines of a command that exited 0. */
   readonly errorBytes?: number;
-  /** Maximum read replacement budget, including wrapper/suffix but excluding recall; partial views target half. */
+  /** Read replacement budget, including wrapper/suffix but excluding recall; refuses if no whole row fits. */
   readonly readCapBytes?: number;
   readonly webfetchCapBytes?: number;
   /** Keep the host's `N: ` read prefixes instead of compacting them into one header line. */
@@ -48,6 +49,8 @@ const FAILURE = /error|fail|panic|exception|fatal|traceback|assert|denied|abort|
 const WARNING = /warn|deprecat/i;
 const CONTINUATION = /^(?:\s+\S|\s*at |\s*[|^~]|\s*-->|\s*File "|\[previous line repeated \d+ more times\]$)/;
 const ANSI = /\x1b\[[0-?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b[@-Z\\-_]/g;
+const TAP_HEADER = /^TAP version \d+\r?$/m;
+const TAP_DIAGNOSTIC = /^[ \t]*(?:not ok(?:[ \t]|\r?$)|Bail out!)/m;
 
 function options(value: SummarizeOptions | undefined): Required<SummarizeOptions> {
   const merged = { ...defaultSummarizeOptions, ...(record(value) ? value : {}) };
@@ -187,15 +190,11 @@ function summarizeRead(text: string, o: Required<SummarizeOptions>): { text: str
   };
   // The cap excludes the recovery line, but includes the full wrapper and mandatory suffix.
   // If not even one intact source row fits, leave the original rather than inventing a partial row.
-  const minimum = bytes(partial(1));
-  if (content.length < 2 || minimum > o.readCapBytes) return { reason: "read_cap_unsatisfiable" };
-  // A partial view can be repeated with the next recovery call. Keep its prefix
-  // smaller, while admitting one intact row whenever it fits the configured cap.
-  const partialCap = Math.max(minimum, Math.floor(o.readCapBytes / 2));
+  if (content.length < 2 || bytes(partial(1)) > o.readCapBytes) return { reason: "read_cap_unsatisfiable" };
   let low = 1, high = content.length - 1;
   while (low < high) {
     const middle = Math.ceil((low + high) / 2);
-    if (bytes(partial(middle)) <= partialCap) low = middle; else high = middle - 1;
+    if (bytes(partial(middle)) <= o.readCapBytes) low = middle; else high = middle - 1;
   }
   return { text: partial(low), lossy: true };
 }
@@ -224,6 +223,15 @@ export function summarize(observation: SummarizeObservation, value?: SummarizeOp
     if (tool === "bash") {
       const exit = metadata.exit;
       const failed = !(typeof exit === "number" && exit === 0);
+      // Complete flat TAP can omit silent successes while keeping each failure
+      // byte-for-byte. This lossy view requires original storage by the caller.
+      const tap = exit === 1 && metadata.truncated === false ? summarizeFailedTap(output) : undefined;
+      if (tap !== undefined) return done("summarized", tap, "shell_tap_successes");
+      // Generic head/tail blocks cannot bind TAP names to their YAML diagnostics.
+      // Preserve failures and uncertain TAP observations exactly, before cleanup.
+      const evidence = output.replace(ANSI, "");
+      if (TAP_DIAGNOSTIC.test(evidence) ||
+          (TAP_HEADER.test(evidence) && (failed || metadata.truncated !== false))) return unchanged("shell_tap_evidence");
       const cleanup = shellCleanup(output, failed), clean = cleanup.text;
       const summary = bytes(clean) > o.shellThresholdBytes ? summarizeShell(clean, o, failed) : undefined;
       if (summary !== undefined) {

@@ -1,0 +1,17 @@
+{
+  "schema": "hugr-lean/tap-preservation-installed-proof/v1",
+  "stage": "measured-package-before-fix",
+  "source": "ef9ce87b873aaaa90c654058a7d6acea681fd675",
+  "packageSha256": "497a255d393b654a7370aa90771bf601da2b0cd9f46ffc147366cc417545454a",
+  "node": "v24.24.0",
+  "platform": "Linux",
+  "command": "node --import tsx --test --test-reporter=tap tests/noise-editor-collision.test.ts",
+  "originalSha256": "4c590a20881ca871fc798547801eec593c79a50acb97d726da6faf33ed9f254b",
+  "originalBytes": 10895,
+  "presentedBytes": 6212,
+  "omittedFailedTestNames": [
+    "reference collisions include nested definitions, array values and JSON keys",
+    "reference collisions match complete emitted identifiers including multiple digits"
+  ],
+  "exactOriginalReadbackVerifiedByBridge": true
+}

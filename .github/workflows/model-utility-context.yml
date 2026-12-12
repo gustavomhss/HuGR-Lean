@@ -83,9 +83,10 @@ jobs:
             --plan "$RUNNER_TEMP/utility-context/evidence/fixtures/plan.json" \
             --package "$RUNNER_TEMP/utility-context/candidate/node_modules/hugr-lean" \
             --check-only
-      - name: Collect the 30 frozen contextual Muse tasks once
+      - name: Historical contextual Muse collection (closed)
         id: inference
-        if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[lean-utility-context-muse]')
+        # Preserve the frozen experiment; the campaign needs no further collection.
+        if: ${{ false }}
         env:
           OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
         run: |

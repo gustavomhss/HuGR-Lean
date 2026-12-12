@@ -1,0 +1,652 @@
+{
+  "schema": "hugr-lean/model-utility-context-v2-analysis/1",
+  "candidateSource": "bcf4b1f55cac321d2fc1f5cb48f9eea242947b3b",
+  "summarySha256": "cd186a02873117971f100cdb656648e3cf6e91d9e6c2548a58997c0bbd04f600",
+  "qualitySha256": "d781c7bf70ab026a03da3bad376f726cc4b0494b55973441e555e2f21a635585",
+  "accounting": {
+    "schema": "hugr-lean/model-utility-context-accounting/v2",
+    "source": "bcf4b1f55cac321d2fc1f5cb48f9eea242947b3b",
+    "executorSource": "bcf4b1f55cac321d2fc1f5cb48f9eea242947b3b",
+    "semanticGrading": "pending_offline_blind_review",
+    "errors": [],
+    "scheduledTasks": 54,
+    "observedTasks": 54,
+    "answers": 51,
+    "taskBudgetFailures": 3,
+    "infrastructureBlocks": 0,
+    "requests": 72,
+    "uniqueGenerationIds": 72,
+    "duplicates": 0,
+    "unknownGenerationIdAttempts": 0,
+    "unknownUsageAttempts": 0,
+    "knownUsage": {
+      "input": 273618,
+      "output": 111557,
+      "total": 385175,
+      "reasoning": 91699,
+      "cachedInput": 191640,
+      "cost": 0
+    },
+    "knownAttemptUsage": {
+      "input": 273618,
+      "output": 111557,
+      "total": 385175,
+      "reasoning": 91699,
+      "cachedInput": 191640,
+      "cost": 0
+    },
+    "answerRetries": 0,
+    "historicalAttemptsIncluded": 0,
+    "subsetAccounting": {
+      "reasoning": {
+        "known": 91699,
+        "unreportedCalls": 0
+      },
+      "cachedInput": {
+        "known": 191640,
+        "unreportedCalls": 0
+      }
+    },
+    "integrityErrors": 0,
+    "integrity": "PASS",
+    "completeAccounting": true,
+    "collectionStatus": "completed"
+  },
+  "cases": [
+    {
+      "case": "read-retention",
+      "basket": "original-five",
+      "tasks": 6,
+      "correctFirstFinals": 6,
+      "allTasksCompleted": true,
+      "qualityPass": true,
+      "nativeUsage": {
+        "input": 22470,
+        "output": 8365,
+        "total": 30835,
+        "reasoning": 6909,
+        "cachedInput": 14824,
+        "cost": 0
+      },
+      "leanUsage": {
+        "input": 23109,
+        "output": 7395,
+        "total": 30504,
+        "reasoning": 5466,
+        "cachedInput": 13392,
+        "cost": 0
+      },
+      "savedTokens": 331,
+      "reductionPercent": 1.0734554888924923,
+      "recalls": {
+        "native": 0,
+        "lean": 9
+      },
+      "calls": {
+        "native": 3,
+        "lean": 6
+      },
+      "medianPairedReductionPercent": 1.0801868431296224,
+      "pairedReductionPercents": [
+        1.1183506758728,
+        1.0801868431296224,
+        1.021798365122616
+      ],
+      "allPairsSave": true,
+      "observation": {
+        "case": "read-retention",
+        "nativeTokens": 6604,
+        "leanTokens": 970,
+        "reductionPercent": 85.31193216232586,
+        "meets70Percent": true,
+        "identity": false
+      },
+      "economicOutcome": "lower_total_cost",
+      "fullTargetPass": true,
+      "previousContextualRound": {
+        "nativeTotal": 29875,
+        "leanTotal": 56179,
+        "reductionPercent": -88.0468619246862,
+        "comparisonLimit": "Different collection times; primary comparison is each round native versus Lean, not a simultaneous old/new product trial."
+      }
+    },
+    {
+      "case": "read-curl-admission",
+      "basket": "original-five",
+      "tasks": 6,
+      "correctFirstFinals": 6,
+      "allTasksCompleted": true,
+      "qualityPass": true,
+      "nativeUsage": {
+        "input": 1347,
+        "output": 3744,
+        "total": 5091,
+        "reasoning": 3225,
+        "cachedInput": 744,
+        "cost": 0
+      },
+      "leanUsage": {
+        "input": 1347,
+        "output": 3741,
+        "total": 5088,
+        "reasoning": 3225,
+        "cachedInput": 372,
+        "cost": 0
+      },
+      "savedTokens": 3,
+      "reductionPercent": 0.05892751915144372,
+      "recalls": {
+        "native": 0,
+        "lean": 0
+      },
+      "calls": {
+        "native": 3,
+        "lean": 3
+      },
+      "medianPairedReductionPercent": -0.11827321111768185,
+      "pairedReductionPercents": [
+        0.5294117647058824,
+        -0.2352941176470588,
+        -0.11827321111768185
+      ],
+      "allPairsSave": false,
+      "observation": {
+        "case": "read-curl-admission",
+        "nativeTokens": 221,
+        "leanTokens": 221,
+        "reductionPercent": 0,
+        "meets70Percent": false,
+        "identity": true
+      },
+      "economicOutcome": "lower_total_cost",
+      "fullTargetPass": false,
+      "previousContextualRound": {
+        "nativeTotal": 5072,
+        "leanTotal": 5083,
+        "reductionPercent": -0.21687697160883282,
+        "comparisonLimit": "Different collection times; primary comparison is each round native versus Lean, not a simultaneous old/new product trial."
+      }
+    },
+    {
+      "case": "shell-resume",
+      "basket": "original-five",
+      "tasks": 6,
+      "correctFirstFinals": 3,
+      "allTasksCompleted": false,
+      "qualityPass": false,
+      "nativeUsage": {
+        "input": 30639,
+        "output": 14000,
+        "total": 44639,
+        "reasoning": 12051,
+        "cachedInput": 23608,
+        "cost": 0
+      },
+      "leanUsage": {
+        "input": 27309,
+        "output": 13528,
+        "total": 40837,
+        "reasoning": 11793,
+        "cachedInput": 21048,
+        "cost": 0
+      },
+      "savedTokens": 3802,
+      "reductionPercent": 8.517215887452675,
+      "recalls": {
+        "native": 3,
+        "lean": 3
+      },
+      "calls": {
+        "native": 6,
+        "lean": 6
+      },
+      "medianPairedReductionPercent": 8.668813741277509,
+      "pairedReductionPercents": [
+        8.75393793149675,
+        8.668813741277509,
+        8.12634989200864
+      ],
+      "allPairsSave": true,
+      "observation": {
+        "case": "shell-resume",
+        "nativeTokens": 2576,
+        "leanTokens": 2289,
+        "reductionPercent": 11.141304347826088,
+        "meets70Percent": false,
+        "identity": false
+      },
+      "economicOutcome": "quality_or_completion_negative",
+      "fullTargetPass": false,
+      "previousContextualRound": {
+        "nativeTotal": 42518,
+        "leanTotal": 39410,
+        "reductionPercent": 7.309845242015147,
+        "comparisonLimit": "Different collection times; primary comparison is each round native versus Lean, not a simultaneous old/new product trial."
+      }
+    },
+    {
+      "case": "json-qualification",
+      "basket": "original-five",
+      "tasks": 6,
+      "correctFirstFinals": 6,
+      "allTasksCompleted": true,
+      "qualityPass": true,
+      "nativeUsage": {
+        "input": 12675,
+        "output": 4048,
+        "total": 16723,
+        "reasoning": 3274,
+        "cachedInput": 12636,
+        "cost": 0
+      },
+      "leanUsage": {
+        "input": 6294,
+        "output": 5246,
+        "total": 11540,
+        "reasoning": 4491,
+        "cachedInput": 4072,
+        "cost": 0
+      },
+      "savedTokens": 5183,
+      "reductionPercent": 30.993242839203493,
+      "recalls": {
+        "native": 0,
+        "lean": 0
+      },
+      "calls": {
+        "native": 3,
+        "lean": 3
+      },
+      "medianPairedReductionPercent": 30.47653560427614,
+      "pairedReductionPercents": [
+        32.00634137748811,
+        30.46860864845305,
+        30.47653560427614
+      ],
+      "allPairsSave": true,
+      "observation": {
+        "case": "json-qualification",
+        "nativeTokens": 4020,
+        "leanTokens": 1894,
+        "reductionPercent": 52.885572139303484,
+        "meets70Percent": false,
+        "identity": false
+      },
+      "economicOutcome": "lower_total_cost",
+      "fullTargetPass": false,
+      "previousContextualRound": {
+        "nativeTotal": 16641,
+        "leanTotal": 10427,
+        "reductionPercent": 37.34150591911544,
+        "comparisonLimit": "Different collection times; primary comparison is each round native versus Lean, not a simultaneous old/new product trial."
+      }
+    },
+    {
+      "case": "json-artifact",
+      "basket": "original-five",
+      "tasks": 6,
+      "correctFirstFinals": 6,
+      "allTasksCompleted": true,
+      "qualityPass": true,
+      "nativeUsage": {
+        "input": 20355,
+        "output": 4312,
+        "total": 24667,
+        "reasoning": 3402,
+        "cachedInput": 20316,
+        "cost": 0
+      },
+      "leanUsage": {
+        "input": 9228,
+        "output": 6163,
+        "total": 15391,
+        "reasoning": 5247,
+        "cachedInput": 6236,
+        "cost": 0
+      },
+      "savedTokens": 9276,
+      "reductionPercent": 37.6048972311185,
+      "recalls": {
+        "native": 0,
+        "lean": 0
+      },
+      "calls": {
+        "native": 3,
+        "lean": 3
+      },
+      "medianPairedReductionPercent": 37.750516215231386,
+      "pairedReductionPercents": [
+        37.750516215231386,
+        37.83521417303725,
+        37.22690101305993
+      ],
+      "allPairsSave": true,
+      "observation": {
+        "case": "json-artifact",
+        "nativeTokens": 6552,
+        "leanTokens": 2854,
+        "reductionPercent": 56.44078144078144,
+        "meets70Percent": false,
+        "identity": false
+      },
+      "economicOutcome": "lower_total_cost",
+      "fullTargetPass": false,
+      "previousContextualRound": {
+        "nativeTotal": 24660,
+        "leanTotal": 17158,
+        "reductionPercent": 30.421735604217357,
+        "comparisonLimit": "Different collection times; primary comparison is each round native versus Lean, not a simultaneous old/new product trial."
+      }
+    },
+    {
+      "case": "read-cli-completeness",
+      "basket": "supplemental-four",
+      "tasks": 6,
+      "correctFirstFinals": 6,
+      "allTasksCompleted": true,
+      "qualityPass": true,
+      "nativeUsage": {
+        "input": 11067,
+        "output": 3897,
+        "total": 14964,
+        "reasoning": 3132,
+        "cachedInput": 7900,
+        "cost": 0
+      },
+      "leanUsage": {
+        "input": 17931,
+        "output": 4871,
+        "total": 22802,
+        "reasoning": 3552,
+        "cachedInput": 10820,
+        "cost": 0
+      },
+      "savedTokens": -7838,
+      "reductionPercent": -52.379043036621226,
+      "recalls": {
+        "native": 0,
+        "lean": 3
+      },
+      "calls": {
+        "native": 3,
+        "lean": 6
+      },
+      "medianPairedReductionPercent": -52.38572574178028,
+      "pairedReductionPercents": [
+        -52.38572574178028,
+        -52.47842665061208,
+        -52.27318245543762
+      ],
+      "allPairsSave": false,
+      "observation": {
+        "case": "read-cli-completeness",
+        "nativeTokens": 2854,
+        "leanTokens": 670,
+        "reductionPercent": 76.52417659425367,
+        "meets70Percent": true,
+        "identity": false
+      },
+      "economicOutcome": "higher_or_equal_total_cost",
+      "fullTargetPass": false
+    },
+    {
+      "case": "read-turbo-warning-index",
+      "basket": "supplemental-four",
+      "tasks": 6,
+      "correctFirstFinals": 6,
+      "allTasksCompleted": true,
+      "qualityPass": true,
+      "nativeUsage": {
+        "input": 13146,
+        "output": 7285,
+        "total": 20431,
+        "reasoning": 6222,
+        "cachedInput": 9308,
+        "cost": 0
+      },
+      "leanUsage": {
+        "input": 33078,
+        "output": 6985,
+        "total": 40063,
+        "reasoning": 5058,
+        "cachedInput": 17812,
+        "cost": 0
+      },
+      "savedTokens": -19632,
+      "reductionPercent": -96.08927610004405,
+      "recalls": {
+        "native": 0,
+        "lean": 6
+      },
+      "calls": {
+        "native": 3,
+        "lean": 9
+      },
+      "medianPairedReductionPercent": -96.37351343415064,
+      "pairedReductionPercents": [
+        -96.49045521292217,
+        -95.40381791483114,
+        -96.37351343415064
+      ],
+      "allPairsSave": false,
+      "observation": {
+        "case": "read-turbo-warning-index",
+        "nativeTokens": 3521,
+        "leanTokens": 986,
+        "reductionPercent": 71.99659187730758,
+        "meets70Percent": true,
+        "identity": false
+      },
+      "economicOutcome": "higher_or_equal_total_cost",
+      "fullTargetPass": false
+    },
+    {
+      "case": "json-browser-dialog",
+      "basket": "supplemental-four",
+      "tasks": 6,
+      "correctFirstFinals": 6,
+      "allTasksCompleted": true,
+      "qualityPass": true,
+      "nativeUsage": {
+        "input": 12717,
+        "output": 3814,
+        "total": 16531,
+        "reasoning": 3201,
+        "cachedInput": 8424,
+        "cost": 0
+      },
+      "leanUsage": {
+        "input": 7995,
+        "output": 4106,
+        "total": 12101,
+        "reasoning": 3387,
+        "cachedInput": 5096,
+        "cost": 0
+      },
+      "savedTokens": 4430,
+      "reductionPercent": 26.798136833827353,
+      "recalls": {
+        "native": 0,
+        "lean": 0
+      },
+      "calls": {
+        "native": 3,
+        "lean": 3
+      },
+      "medianPairedReductionPercent": 26.959985515118596,
+      "pairedReductionPercents": [
+        27.014303820387468,
+        26.41750227894257,
+        26.959985515118596
+      ],
+      "allPairsSave": true,
+      "observation": {
+        "case": "json-browser-dialog",
+        "nativeTokens": 4144,
+        "leanTokens": 2468,
+        "reductionPercent": 40.44401544401544,
+        "meets70Percent": false,
+        "identity": false
+      },
+      "economicOutcome": "lower_total_cost",
+      "fullTargetPass": false
+    },
+    {
+      "case": "json-next-compatibility",
+      "basket": "supplemental-four",
+      "tasks": 6,
+      "correctFirstFinals": 6,
+      "allTasksCompleted": true,
+      "qualityPass": true,
+      "nativeUsage": {
+        "input": 11478,
+        "output": 4794,
+        "total": 16272,
+        "reasoning": 3873,
+        "cachedInput": 7516,
+        "cost": 0
+      },
+      "leanUsage": {
+        "input": 11433,
+        "output": 5263,
+        "total": 16696,
+        "reasoning": 4191,
+        "cachedInput": 7516,
+        "cost": 0
+      },
+      "savedTokens": -424,
+      "reductionPercent": -2.6057030481809242,
+      "recalls": {
+        "native": 0,
+        "lean": 0
+      },
+      "calls": {
+        "native": 3,
+        "lean": 3
+      },
+      "medianPairedReductionPercent": -2.6548672566371683,
+      "pairedReductionPercents": [
+        -2.6548672566371683,
+        -2.4511610762992997,
+        -2.7111766875691625
+      ],
+      "allPairsSave": false,
+      "observation": {
+        "case": "json-next-compatibility",
+        "nativeTokens": 3611,
+        "leanTokens": 3592,
+        "reductionPercent": 0.5261700360011077,
+        "meets70Percent": false,
+        "identity": false
+      },
+      "economicOutcome": "higher_or_equal_total_cost",
+      "fullTargetPass": false
+    }
+  ],
+  "baskets": {
+    "original-five": {
+      "tasks": 30,
+      "correctFirstFinals": 27,
+      "allTasksCompleted": false,
+      "qualityPass": false,
+      "nativeUsage": {
+        "input": 87486,
+        "output": 34469,
+        "total": 121955,
+        "reasoning": 28861,
+        "cachedInput": 72128,
+        "cost": 0
+      },
+      "leanUsage": {
+        "input": 67287,
+        "output": 36073,
+        "total": 103360,
+        "reasoning": 30222,
+        "cachedInput": 45120,
+        "cost": 0
+      },
+      "savedTokens": 18595,
+      "reductionPercent": 15.247427329752778,
+      "recalls": {
+        "native": 3,
+        "lean": 12
+      },
+      "calls": {
+        "native": 18,
+        "lean": 21
+      }
+    },
+    "supplemental-four": {
+      "tasks": 24,
+      "correctFirstFinals": 24,
+      "allTasksCompleted": true,
+      "qualityPass": true,
+      "nativeUsage": {
+        "input": 48408,
+        "output": 19790,
+        "total": 68198,
+        "reasoning": 16428,
+        "cachedInput": 33148,
+        "cost": 0
+      },
+      "leanUsage": {
+        "input": 70437,
+        "output": 21225,
+        "total": 91662,
+        "reasoning": 16188,
+        "cachedInput": 41244,
+        "cost": 0
+      },
+      "savedTokens": -23464,
+      "reductionPercent": -34.40570104695152,
+      "recalls": {
+        "native": 0,
+        "lean": 9
+      },
+      "calls": {
+        "native": 12,
+        "lean": 21
+      }
+    },
+    "all-nine": {
+      "tasks": 54,
+      "correctFirstFinals": 51,
+      "allTasksCompleted": false,
+      "qualityPass": false,
+      "nativeUsage": {
+        "input": 135894,
+        "output": 54259,
+        "total": 190153,
+        "reasoning": 45289,
+        "cachedInput": 105276,
+        "cost": 0
+      },
+      "leanUsage": {
+        "input": 137724,
+        "output": 57298,
+        "total": 195022,
+        "reasoning": 46410,
+        "cachedInput": 86364,
+        "cost": 0
+      },
+      "savedTokens": -4869,
+      "reductionPercent": -2.56056964654778,
+      "recalls": {
+        "native": 3,
+        "lean": 21
+      },
+      "calls": {
+        "native": 30,
+        "lean": 42
+      }
+    }
+  },
+  "knownCampaignUsage": {
+    "historicalTokens": 620379,
+    "newTokens": 385175,
+    "totalTokens": 1005554,
+    "historicalBlocked1947CountedOnce": true
+  },
+  "generalApproval": false,
+  "interpretation": "Paired costs include every known generation and recovery. Initial observation reduction and complete-task savings are separate gates; all controls and negative cases remain visible. This bounded replay does not qualify all native routes or the npm release."
+}

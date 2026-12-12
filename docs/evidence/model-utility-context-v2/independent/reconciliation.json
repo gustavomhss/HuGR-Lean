@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "source": "bcf4b1f55cac321d2fc1f5cb48f9eea242947b3b",
+  "providerCalls": 0,
+  "files": [
+    {
+      "file": "calls",
+      "match": "equal after only execution-root paths",
+      "pathFieldsNormalized": 72
+    },
+    {
+      "file": "tasks",
+      "match": "equal after only execution-root paths",
+      "pathFieldsNormalized": 72
+    },
+    {
+      "file": "pairs",
+      "match": "byte-exact",
+      "pathFieldsNormalized": 0
+    },
+    {
+      "file": "summary",
+      "match": "byte-exact",
+      "pathFieldsNormalized": 0
+    },
+    {
+      "file": "blind-answers",
+      "match": "byte-exact",
+      "pathFieldsNormalized": 0
+    },
+    {
+      "file": "blind-mapping",
+      "match": "byte-exact",
+      "pathFieldsNormalized": 0
+    }
+  ],
+  "integrity": "PASS",
+  "completeAccounting": true,
+  "requests": 72,
+  "semanticGrade": "still blinded"
+}

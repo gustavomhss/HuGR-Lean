@@ -1,0 +1,42 @@
+{
+  "schema": "hugr-lean/offline-command-receipt/v1",
+  "variant": "removed-test-gate",
+  "state": "finished",
+  "argv": [
+    "sha256sum",
+    "--check",
+    "/workspace/scratch/8843521056d0/muse250/noise-editor-pilot/docs/evidence/noise-editor-pilot/task/acceptance.sha256"
+  ],
+  "cwd": "/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/green",
+  "executable": "/usr/bin/sha256sum",
+  "startedAt": "2026-12-12T02:22:39.721175+00:00",
+  "timeoutSeconds": 60,
+  "streamPolicy": "Exact stdout/stderr recorded separately; arrival ordering not asserted.",
+  "modelCalls": 0,
+  "finishedAt": "2026-12-12T02:22:39.725002+00:00",
+  "durationSeconds": 0.0037624059987138025,
+  "exitCode": 1,
+  "timedOut": false,
+  "signal": null,
+  "streams": {
+    "stdout": {
+      "path": "stdout.log",
+      "bytes": 92,
+      "sha256": "0c8ff6f89c368b8131e09ea8d820d281326faa393cfd4ae6f7e6186a6171d31e",
+      "utf8RoundTrip": true
+    },
+    "stderr": {
+      "path": "stderr.log",
+      "bytes": 54,
+      "sha256": "c21162752e0e9447063c54afadaabcd769aa943d1dc1e9641847e990d83020b9",
+      "utf8RoundTrip": true
+    }
+  },
+  "testStats": {},
+  "control": "Removal of a test changes the externally frozen acceptance hash; no test process was invoked after this rejected gate.",
+  "testProcessInvoked": false,
+  "acceptanceBeforeSha256": "cb9ee6fc2daee90bba28ecfb5fc151eb77b09cbaca5f8962a17704359d6d6907",
+  "acceptanceMutationSha256": "a8fb0ca041a05c62951b4628368ef8b882c63f26158d6151e2a23c13245e4eec",
+  "acceptanceRestoredSha256": "cb9ee6fc2daee90bba28ecfb5fc151eb77b09cbaca5f8962a17704359d6d6907",
+  "acceptanceRestored": true
+}

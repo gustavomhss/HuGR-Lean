@@ -1,5 +1,7 @@
 # Focused reconstruction tasks: correct answers, bounded economic HOLD
 
+> Campaign disposition, 12 December 2026: this completed experiment retains its original candidate, criteria and results. The [current campaign ledger](../plans/LEAN-UTILITY-CAMPAIGN.md) withdraws the later read/JSON experiments from the integration candidate. Historical next-step suggestions below are not an active collection queue; no model collection or universal reduction floor is reopened.
+
 ## Scope correction after collection
 
 The five tasks below are **reconstruction and recovery probes**, not a sample

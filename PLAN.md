@@ -1,5 +1,45 @@
 # HuGR-Lean: completion plan
 
+## Current product direction
+
+The owner's 11 December 2026 [noise-editor direction](docs/plans/LEAN-NOISE-EDITOR.md)
+governs new product and utility work. Optimize useful, readable information and
+verified task completion; retain the original for normal investigation. A 70–90%
+reduction is a goal for sufficiently noisy workloads, not a universal admission
+rule. Historical protocols and results retain their original criteria and dates.
+The contextual v2 collection is complete; its next grammar-refinement round is
+suspended. Existing native execution, evidence and recovery contracts still apply.
+
+The [real repair pilot](docs/benchmark/MODEL-UTILITY-WORK-PILOT.md) freezes one known
+repair with fresh source workspaces, editing, actual checks and independent final
+verification. Its six attempts measure execution feasibility and total consumption;
+they do not establish broad savings or change historical criteria.
+
+That [six-attempt collection is complete](docs/benchmark/MODEL-UTILITY-WORK-RESULTS.md):
+one independently verified source repair, no complete final responses, and
+40.10% higher observed consumption with Lean under the frozen limits. The model
+settings are not qualified for a broad economic comparison. Preserve the raw
+records and close inference for this pilot. The owner's subsequent clarification
+puts concrete output presentation before any further model-setting qualification
+or economic experiment.
+
+The subsequent trace audit also found omitted TAP failure names in the generic
+fallback. A separate conservative correction now preserves failed or uncertain
+TAP exactly, with focused and installed-package regressions. It does not change
+the measured candidate, pilot outcomes or economic conclusions.
+
+The bounded TAP step is complete: retained real before/after captures, literal
+failure preservation and installed receipt recovery are recorded in its
+[evidence](docs/evidence/noise-editor-tap/README.md). The conservative guard still
+preserves unsupported or uncertain TAP intact. This step is part of the existing
+[model-utility campaign](docs/plans/LEAN-UTILITY-CAMPAIGN.md), whose full 89-row /
+112-entry inventory is now reconciled with later corrections and limitations.
+The integration candidate withdraws the half-cap read, read-navigation and two
+post-#250 JSON factoring experiments; their measured results remain historical.
+Completion is the scoped candidate, consolidated evidence and Linux validation
+for lead review. No new model collection, universal floor, merge or release is
+part of this closeout.
+
 ## Scope of this plan
 The frozen profile and exact-evidence rules below describe the conservative filtering pipeline.
 Default summarize mode has a separate lossy/recovery contract in the [core manual](src/core/MANUAL.md)

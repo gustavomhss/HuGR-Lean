@@ -1,0 +1,494 @@
+{
+  "schema": "hugr-lean/campaign-disposition-review/v1",
+  "mode": "Read-only review of exact local Git objects plus read-only GitHub PR/run metadata; no tests, model calls, CI dispatches or repository edits.",
+  "reviewedHead": "ec87ed8b9418d63dfebc65ba379e3149038aef30",
+  "sourceTree": "aab74739134db407618ad707a6450f004f97c10c",
+  "baselinePublishedSource": "624da70d48e601b9e602790db987ecf7e57284d3",
+  "excluded": [
+    "W05",
+    "#245",
+    "#253"
+  ],
+  "pullRequests": [
+    {
+      "number": 250,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "base": "delivery/github-ready",
+      "baseSha": "624da70d48e601b9e602790db987ecf7e57284d3",
+      "head": "codex/lean-v080-utility-fixes",
+      "headSha": "172f2deac511aae6f9ddcef0c2c01fee7ae735af",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/pull/250",
+      "runtimeDeltaPaths": [
+        "src/cli/index.ts",
+        "src/opencode/index.ts",
+        "src/profiles/eslint.ts",
+        "src/profiles/json-references.ts",
+        "src/profiles/structured-events.ts",
+        "src/raw/index.ts",
+        "src/raw/recall-find.ts"
+      ],
+      "testDeltaPaths": [
+        "tests/api-surface.test.ts",
+        "tests/cli-eslint-terminal.test.ts",
+        "tests/cli-recall-find.test.ts",
+        "tests/json-references.test.ts",
+        "tests/recall-find.test.ts",
+        "tests/structured-events.test.ts"
+      ]
+    },
+    {
+      "number": 251,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "base": "codex/lean-v080-utility-fixes",
+      "baseSha": "172f2deac511aae6f9ddcef0c2c01fee7ae735af",
+      "head": "codex/lean-v080-utility-economy",
+      "headSha": "ddf5a0a0ca33b9d43151ebab3c48c900357c0848",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/pull/251",
+      "runtimeDeltaPaths": [
+        "src/core/summarize.ts",
+        "src/profiles/json-reference-rows.ts"
+      ],
+      "testDeltaPaths": [
+        "tests/json-reference-constants.test.ts",
+        "tests/json-reference-proof.ts",
+        "tests/json-references.test.ts",
+        "tests/summarize-preservation.test.ts",
+        "tests/summarize.test.ts"
+      ]
+    },
+    {
+      "number": 252,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "base": "codex/lean-v080-utility-economy",
+      "baseSha": "ddf5a0a0ca33b9d43151ebab3c48c900357c0848",
+      "head": "codex/lean-v080-utility-context-v2",
+      "headSha": "ec87ed8b9418d63dfebc65ba379e3149038aef30",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/pull/252",
+      "runtimeDeltaPaths": [
+        "src/core/read-navigation.ts",
+        "src/core/summarize.ts",
+        "src/core/tap-summary.ts",
+        "src/opencode/index.ts",
+        "src/profiles/json-reference-layout.ts",
+        "src/profiles/json-reference-rows.ts",
+        "src/profiles/json-references.ts"
+      ],
+      "testDeltaPaths": [
+        "tests/json-reference-prefixes.test.ts",
+        "tests/json-reference-proof.ts",
+        "tests/json-references.test.ts",
+        "tests/plugin-summary-composition.test.ts",
+        "tests/read-navigation.test.ts",
+        "tests/recall.test.ts",
+        "tests/summarize-preservation.test.ts",
+        "tests/tap-summary.test.ts"
+      ]
+    }
+  ],
+  "currentCIEvidence": [
+    {
+      "run": 48933558900,
+      "head": "ec87ed8b9418d63dfebc65ba379e3149038aef30",
+      "conclusion": "success",
+      "scope": "201 product tests plus historical executor/offline gates; inference skipped",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48933558900"
+    },
+    {
+      "run": 48933558881,
+      "head": "ec87ed8b9418d63dfebc65ba379e3149038aef30",
+      "conclusion": "success",
+      "scope": "13 installed package tests; 48 Python executor tests; installed recovery and real preflight; inference skipped",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48933558881"
+    }
+  ],
+  "candidateInventory": [
+    {
+      "id": "events-multiplicity",
+      "pr": 250,
+      "kind": "functional/readability correction",
+      "change": "Every explicit structured-event occurrence emits its whole lexical row; duplicate events no longer become a standalone equals sign.",
+      "surface": "Explicit structured events reducer; not continuous native event streaming.",
+      "runtimePaths": [
+        "src/profiles/structured-events.ts"
+      ],
+      "proof": [
+        "tests/structured-events.test.ts",
+        "docs/evidence/model-utility-fixes/local/events-mutation.json",
+        "docs/benchmark/MODEL-UTILITY-FIXES-RESULTS.md"
+      ],
+      "disposition": "Correction has preservation, mutation and bounded quality evidence; reuse it. Published-event diagnosis remains a distinct failure."
+    },
+    {
+      "id": "json-reference-collision",
+      "pr": 250,
+      "kind": "functional correctness fix",
+      "change": "Decline selected JSON reference frames when decoded source string values or keys equal labels actually emitted by the selected frame.",
+      "surface": "Existing native foreground HTTPS curl representation through curlJsonTerminalReport -> jsonReferences; admission unchanged.",
+      "runtimePaths": [
+        "src/profiles/json-references.ts"
+      ],
+      "proof": [
+        "tests/json-references.test.ts",
+        "docs/evidence/model-utility-fixes/local/json-mutation.json",
+        "docs/evidence/noise-editor-pilot/README.md"
+      ],
+      "disposition": "Preserve this correctness guard even if later grammar experiments are excluded. Exact source/layout RawStore recovery is not the native JSON representation contract."
+    },
+    {
+      "id": "eslint-final-newline",
+      "pr": 250,
+      "kind": "native transcript preservation fix",
+      "change": "Decline foreground warning-report reduction whose sole saving was the final newline; native transcript is flushed unchanged.",
+      "surface": "Existing foreground-terminal ESLint route; no new native activation.",
+      "runtimePaths": [
+        "src/profiles/eslint.ts"
+      ],
+      "proof": [
+        "tests/cli-eslint-terminal.test.ts",
+        "docs/evidence/model-utility-fixes/local/eslint-mutation.json",
+        "docs/benchmark/MODEL-UTILITY-FIXES-RESULTS.md"
+      ],
+      "disposition": "Identity containment is a valid correction; it carries no token-saving attribution."
+    },
+    {
+      "id": "literal-recall-search",
+      "pr": 250,
+      "kind": "bounded recovery capability",
+      "change": "Find a literal in an already retained original, return exact original rows and coordinates with two context lines, at most ten ranges and 8192-byte JSON; explicit incomplete/unavailable outcomes.",
+      "surface": "Standalone CLI recall, raw public module and legacy explicit recall tool; neither new retention guarantee nor permission change.",
+      "runtimePaths": [
+        "src/raw/recall-find.ts",
+        "src/raw/index.ts",
+        "src/cli/index.ts",
+        "src/opencode/index.ts"
+      ],
+      "proof": [
+        "tests/recall-find.test.ts",
+        "tests/cli-recall-find.test.ts",
+        "docs/evidence/model-utility-fixes/independent/recall-audit.json"
+      ],
+      "disposition": "Existing 18 real searches/407 independent checks plus negative product controls suffice for this capability; raw use is normal work."
+    },
+    {
+      "id": "partial-read-half-cap",
+      "pr": 251,
+      "kind": "presentation experiment",
+      "change": "When a complete read does not fit readCapBytes, target half that cap for the prefix; do not split source rows.",
+      "surface": "Explicit summarize read wrapper. Default cap remains 8192; partial target normally 4096 before receipt.",
+      "runtimePaths": [
+        "src/core/summarize.ts"
+      ],
+      "proof": [
+        "tests/summarize-preservation.test.ts",
+        "docs/benchmark/MODEL-UTILITY-ECONOMY-RESULTS.md",
+        "docs/benchmark/MODEL-UTILITY-CONTEXT-RESULTS.md"
+      ],
+      "disposition": "Preservation is evidenced; task-economy results are mixed/negative. No semantic-loss defect was established by the retained tests. A release disposition is still needed, not another model round."
+    },
+    {
+      "id": "compound-json-constants",
+      "pr": 251,
+      "kind": "grammar experiment",
+      "change": "Stable row fields may include exact objects/arrays up to the existing bound; compact lexical JSON is placed in a row definition.",
+      "surface": "Existing foreground native curl JSON path, not generic JSON fallback.",
+      "runtimePaths": [
+        "src/profiles/json-reference-rows.ts"
+      ],
+      "proof": [
+        "tests/json-reference-constants.test.ts",
+        "docs/evidence/model-utility-economy/independent/package-audit.json"
+      ],
+      "disposition": "Extra factoring remains unpromoted by current direction, but is active in the draft runtime; inclusion in a final merge must be explicit."
+    },
+    {
+      "id": "read-navigation",
+      "pr": 252,
+      "kind": "presentation experiment",
+      "change": "Partial JS/TS reads show literal declaration-like lines with distinct source and raw-recall coordinates; may reduce prefix to one line, does not infer bodies.",
+      "surface": "Explicit summarize read wrapper.",
+      "runtimePaths": [
+        "src/core/read-navigation.ts",
+        "src/core/summarize.ts"
+      ],
+      "proof": [
+        "tests/read-navigation.test.ts",
+        "docs/evidence/model-utility-context-v2/local/product-reviews.json",
+        "docs/benchmark/MODEL-UTILITY-CONTEXT-V2-RESULTS.md"
+      ],
+      "disposition": "Coordinate/cap/recovery preservation is evidenced. Large-read usefulness is not universally established; complete-task costs +52.38% and +96.09% in two contextual controls remain historical outcomes."
+    },
+    {
+      "id": "extra-json-factoring",
+      "pr": 252,
+      "kind": "grammar experiment",
+      "change": "Factor timestamp lexical prefixes, integer source lexemes in URL/string recipes, and identical retained earlier string columns; header expands from URL to string reconstruction.",
+      "surface": "Existing foreground native curl JSON path; directly reachable, no experiment gate.",
+      "runtimePaths": [
+        "src/profiles/json-reference-layout.ts",
+        "src/profiles/json-reference-rows.ts",
+        "src/profiles/json-references.ts"
+      ],
+      "proof": [
+        "tests/json-reference-prefixes.test.ts",
+        "tests/json-reference-proof.ts",
+        "docs/evidence/model-utility-context-v2/local/product-reviews.json"
+      ],
+      "disposition": "Declared unpromoted in current direction; not absent or disabled in candidate code. Do not accidentally ship it merely because preservation checks are green."
+    },
+    {
+      "id": "profile-summary-composition",
+      "pr": 252,
+      "kind": "evidence preservation fix",
+      "change": "Do not cut an accepted reduced profile presentation with a second generic summary. Where the former summary required retention, append the original receipt to the full profile view, or keep original when storage/size prevents replacement.",
+      "surface": "Existing explicit compatibility after-hook only; normalized/declined outputs retain separate behavior.",
+      "runtimePaths": [
+        "src/opencode/index.ts"
+      ],
+      "proof": [
+        "tests/plugin-summary-composition.test.ts",
+        "tests/recall.test.ts",
+        "docs/plans/LEAN-NOISE-EDITOR.md"
+      ],
+      "disposition": "Ready scoped correction with existing preservation, recovery, size, mutation and concurrency evidence; not native activation or measured cost improvement."
+    },
+    {
+      "id": "tap-failure-guard",
+      "pr": 252,
+      "kind": "post-collection correctness correction",
+      "change": "Preserve failed, bailout or uncertain TAP before generic cleanup.",
+      "surface": "Explicit summary API; conservative profiles remain exit-zero only.",
+      "runtimePaths": [
+        "src/core/summarize.ts"
+      ],
+      "proof": [
+        "tests/summarize-preservation.test.ts",
+        "docs/evidence/model-utility-work/independent/tap-preservation/README.md"
+      ],
+      "disposition": "Measured-candidate omission of two failing test names is fixed after the collection. Historical tokens/verdicts remain unchanged."
+    },
+    {
+      "id": "tap-silent-successes",
+      "pr": 252,
+      "kind": "bounded useful-output delivery",
+      "change": "For complete consistent flat Node TAP with exit 1/truncated false, omit silent successful blocks, retain every failed block and footer verbatim, and show a package-issued receipt after successful storage.",
+      "surface": "Explicit installed default factory, not native failed-process interception.",
+      "runtimePaths": [
+        "src/core/tap-summary.ts",
+        "src/core/summarize.ts"
+      ],
+      "proof": [
+        "tests/tap-summary.test.ts",
+        "scripts/model-utility-work/test_presentation.mjs",
+        "docs/evidence/noise-editor-tap/README.md",
+        "docs/evidence/noise-editor-tap/manifest.json"
+      ],
+      "disposition": "This bounded product step is complete at ec87: real before/after, literal failures, full/range/find recovery, storage-disabled/failure fallback and two green Linux workflows. Do not start another model round to close it."
+    }
+  ],
+  "historicalEconomics": [
+    {
+      "stage": "#250 fixes + continuation",
+      "candidate": "5364aa31ce0e8c52f0d0954b01f58408fc327458",
+      "knownTokens": 246370,
+      "uniqueGenerations": 82,
+      "result": "54/54 candidate tasks correct; five bounded economic passes, two identity containments, two economic failures. Shell inclusive history remains inconclusive; original blocked 1947 counted once.",
+      "report": "docs/benchmark/MODEL-UTILITY-FIXES-RESULTS.md"
+    },
+    {
+      "stage": "#251 reconstruction probes",
+      "candidate": "215750db5e37893fa8c94079f6ced98116991acc",
+      "knownTokens": 126986,
+      "uniqueGenerations": 39,
+      "result": "30/30 correct; two bounded economic passes, two failures, one inconclusive. Reconstruction/coordinates probe, not ordinary work.",
+      "report": "docs/benchmark/MODEL-UTILITY-ECONOMY-RESULTS.md"
+    },
+    {
+      "stage": "#251 contextual decisions, same product",
+      "candidate": "215750db5e37893fa8c94079f6ced98116991acc",
+      "knownTokens": 247023,
+      "uniqueGenerations": 42,
+      "result": "30/30 blinded answers pass; basket 118766 original vs 128257 Lean, +7.99%. No new product change in this round.",
+      "report": "docs/benchmark/MODEL-UTILITY-CONTEXT-RESULTS.md"
+    },
+    {
+      "stage": "#252 contextual v2",
+      "candidate": "bcf4b1f55cac321d2fc1f5cb48f9eea242947b3b",
+      "knownTokens": 385175,
+      "uniqueGenerations": 72,
+      "result": "51/54 pass; three Lean shell finals truncated. Basket 190153 vs195022, +2.56%; two code reads +52.38%/+96.09%.",
+      "report": "docs/benchmark/MODEL-UTILITY-CONTEXT-V2-RESULTS.md"
+    },
+    {
+      "stage": "#252 real repair feasibility",
+      "candidate": "ef9ce87b873aaaa90c654058a7d6acea681fd675",
+      "knownTokens": 2131177,
+      "uniqueGenerations": 82,
+      "result": "One of six independently verified repairs; zero completed final responses. All six limit-censored. 887611 vs1243566, +40.10% observed cost, not cost per equivalent completed repair. Later TAP fixes do not revise this.",
+      "report": "docs/benchmark/MODEL-UTILITY-WORK-RESULTS.md"
+    }
+  ],
+  "historicalAccounting": {
+    "knownTokens": 3136731,
+    "uniqueGenerations": 317,
+    "interpretation": "Different workloads/protocols; this sum is consumption accounting, not an aggregate savings metric. Includes blocked 1947 tokens exactly once."
+  },
+  "completedCurrentStep": {
+    "scope": "Explicit complete flat Node TAP failures; preserve unsupported/uncertain TAP; original receipt recovery when replacing.",
+    "status": "Complete with existing local/installed/Linux evidence; no new model evaluation needed for this bounded claim.",
+    "allPassCapture": {
+      "originalBytes": 38561,
+      "currentBytes": 7623,
+      "reductionPercent": 80.2313218018205,
+      "newBenefitAttributableToEc87": false
+    },
+    "mixedCapture": {
+      "originalBytes": 10895,
+      "currentBytes": 10615,
+      "reductionPercent": 2.569986232216613,
+      "failedBlocksByteExact": true,
+      "rawFullLineFindVerified": true,
+      "newBenefitAttributableToEc87": true
+    }
+  },
+  "remainingRisksAndDisposition": [
+    {
+      "id": "non-tap-generic-diagnostics",
+      "priority": "P1 for a broad literal-error claim; not a defect in the new TAP helper",
+      "type": "confirmed source-contract limitation",
+      "finding": "Outside TAP, the default explicit shell summary still normalizes ANSI/CRLF and run-length marks repeated lines before keeping regex-matched failure continuations. Exit-zero failures and warnings have a 4096-byte budget; unrecognized diagnostic text is not guaranteed. A small cleaned non-TAP diagnostic may be rewritten without a raw receipt, as permitted by the old rewritten contract.",
+      "evidence": [
+        "src/core/summarize.ts: shellCleanup, summarizeShell and bash branch",
+        "src/core/MANUAL.md: lines 45-89",
+        "tests/summarize-preservation.test.ts: existing regex/continuation budget controls"
+      ],
+      "effect": "Cannot truthfully generalize the exact TAP failure guarantee to every shell output.",
+      "smallestProductAdjustment": "After the admitted TAP helper, preserve non-TAP failed/unknown or explicitly diagnostic output before generic normalization/truncation, unless a producer-specific retained-span reduction already owns its evidence. This is a conservative fallback change, not a new grammar/model benchmark. If retaining the legacy behavior, scope the final guarantee explicitly to the admitted routes instead."
+    },
+    {
+      "id": "unpromoted-code-still-reachable",
+      "priority": "P1 disposition before integrating stacked PRs",
+      "type": "confirmed integration mismatch",
+      "finding": "Current direction calls the extra JSON factoring unpromoted; the full stacked candidate nevertheless imports and executes it through curlJsonTerminalReport.reduce=jsonReferences without a feature flag. Merging the whole stack promotes these grammar extensions. The read-half-cap/navigation experiments likewise remain defaults inside the candidate explicit summary.",
+      "evidence": [
+        "docs/plans/LEAN-NOISE-EDITOR.md: Decisions taken now #4",
+        "src/cli/curl-json.ts",
+        "src/profiles/json-reference-layout.ts",
+        "src/profiles/json-reference-rows.ts",
+        "src/core/summarize.ts"
+      ],
+      "effect": "The correctness-fix delivery is bundled with candidate-only experiments unless a concrete per-change integration decision is made.",
+      "smallestAdjustment": "Write one disposition for each live experiment; separate held grammar deltas from the integration candidate while preserving their immutable source/evidence. Retain published native JSON behavior plus the #250 collision fix. Do not delete negative results or infer that economic negatives alone prove a corruption bug."
+    },
+    {
+      "id": "native-vs-explicit-scope",
+      "priority": "P1 claim boundary, no new implementation requirement",
+      "type": "verified scope limitation",
+      "finding": "TAP failure consolidation and composition correction are on the explicit default factory. Existing native conservative process handling has its own exit/completeness admission; no failed-native-exit route was added. Native curl is a separate lexical reconstruction contract, without installed RawStore recovery of original whitespace.",
+      "evidence": [
+        "docs/evidence/noise-editor-tap/README.md",
+        "src/core/MANUAL.md",
+        "src/cli/curl-json.ts",
+        "docs/benchmark/MODEL-UTILITY-ECONOMY-RESULTS.md: Limits and disposition"
+      ],
+      "effect": "Use route-specific claims: exact original through the emitted receipt where retained, not universal raw availability or native activation from explicit replay."
+    },
+    {
+      "id": "historical-next-step-text",
+      "priority": "P2 documentation closeout",
+      "type": "confirmed competing documentary instructions",
+      "finding": "Historical #251 reports/PR body still say the observation floor and more economic work remain pending; contextual-v2 result tail says the next candidate must widen read views and compare compact JSON. Current PLAN/noise-editor direction supersedes universal 70%, suspends those proposals and closes inference. These old result paragraphs must not silently become a new task queue.",
+      "evidence": [
+        "docs/benchmark/MODEL-UTILITY-CONTEXT-RESULTS.md: Current disposition",
+        "docs/benchmark/MODEL-UTILITY-ECONOMY-RESULTS.md: Limits and disposition",
+        "docs/benchmark/MODEL-UTILITY-CONTEXT-V2-RESULTS.md: Consequence for further work",
+        "docs/plans/LEAN-NOISE-EDITOR.md"
+      ],
+      "smallestAdjustment": "Add a current campaign disposition pointer/dated supersession note without rewriting frozen results or thresholds."
+    },
+    {
+      "id": "release-and-changelog-hygiene",
+      "priority": "P2 documentation closeout",
+      "type": "confirmed documentary staleness",
+      "finding": "CHANGELOG Unreleased lists earlier fixes/experiments/composition but omits the later TAP guard and success-consolidation delivery. DELIVERY/DISTRIBUTION/FEATURES retain dated December-8 wording that v0.7.0 is the latest public artifact, while this campaign explicitly uses published v0.8.0 source 624da70.",
+      "evidence": [
+        "CHANGELOG.md: Unreleased",
+        "docs/DELIVERY.md: 0.8.0 delivery and qualification",
+        "docs/DISTRIBUTION.md: opening",
+        "docs/FEATURES.md: opening",
+        "docs/benchmark/MODEL-UTILITY-FIXES-RESULTS.md: identity table"
+      ],
+      "smallestAdjustment": "Record current candidate/release boundary with dated provenance; keep old closeout as historical. Add the TAP change to Unreleased. Do not treat source version or draft CI as registry publication proof."
+    },
+    {
+      "id": "historical-inference-gates",
+      "priority": "P2 closure hygiene, not an active new collection",
+      "type": "confirmed workflow state",
+      "finding": "Contextual-v2 and work-pilot inference are explicitly false. The older fixes/economy/context workflows still retain marker-gated inference on their respective old branches, including the fixes-resume path. No inference is automatically due from the current candidate.",
+      "evidence": [
+        ".github/workflows/model-utility-fixes.yml",
+        ".github/workflows/model-utility-economy.yml",
+        ".github/workflows/model-utility-context.yml",
+        ".github/workflows/model-utility-context-v2.yml",
+        ".github/workflows/model-utility-work.yml"
+      ],
+      "smallestAdjustment": "When declaring the entire campaign closed, make all historical collection gates unambiguously closed while preserving offline validation and immutable historical workflows/receipts."
+    }
+  ],
+  "minimumNextStep": {
+    "product": "Close the confirmed generic non-TAP failure-preservation gap conservatively, preserving failed/unknown/diagnostic originals before generic cleanup unless an admitted producer-specific view already retains the exact evidence. Reuse the existing failed-output/composition/raw controls; do not invent another model campaign.",
+    "integration": "Explicitly separate held JSON/read experiments from correctness fixes before treating the whole stacked candidate as ready to ship. No automatic promotion follows from a green TAP-specific CI.",
+    "documentation": "One current disposition index ties each change to ready/held/published, labels old future-work paragraphs historical, and records the already complete TAP delivery.",
+    "stopCondition": "Once scoped behavior and selected integration candidate are concrete and the necessary existing gates are satisfied, report completion. Broad economic superiority/native-wide assertions remain unclaimed; they are not reasons to keep this delivery in an indefinite experiment loop."
+  },
+  "evidence": [
+    {
+      "path": "docs/plans/LEAN-NOISE-EDITOR.md",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/blob/ec87ed8b9418d63dfebc65ba379e3149038aef30/docs/plans/LEAN-NOISE-EDITOR.md",
+      "sha256": "4f737ed8e49a8265832d4a7b554f0fd7e38dfd9459d2ea6de98bc318d0ab2649"
+    },
+    {
+      "path": "docs/evidence/noise-editor-tap/README.md",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/blob/ec87ed8b9418d63dfebc65ba379e3149038aef30/docs/evidence/noise-editor-tap/README.md",
+      "sha256": "4ef06b1dc338642d1b55cb45df49194ddc46f0eaa959ef8b59831db9a05fd014"
+    },
+    {
+      "path": "docs/evidence/noise-editor-tap/manifest.json",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/blob/ec87ed8b9418d63dfebc65ba379e3149038aef30/docs/evidence/noise-editor-tap/manifest.json",
+      "sha256": "e427b7214463a41c259bfd6652020e5ff095ce75bb6138bbb82cad053bafb18c"
+    },
+    {
+      "path": "src/core/summarize.ts",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/blob/ec87ed8b9418d63dfebc65ba379e3149038aef30/src/core/summarize.ts",
+      "sha256": "e5b4ebf4873160672aa8e654145ec0d947309739e7b6530fb1afc66f8594b8de"
+    },
+    {
+      "path": "src/core/tap-summary.ts",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/blob/ec87ed8b9418d63dfebc65ba379e3149038aef30/src/core/tap-summary.ts",
+      "sha256": "09a914e68c2aa82d980dad5c35f9f9129a6e7fe567ecf39e8f71a5ebecafd801"
+    },
+    {
+      "path": "src/opencode/index.ts",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/blob/ec87ed8b9418d63dfebc65ba379e3149038aef30/src/opencode/index.ts",
+      "sha256": "ce646097b87b8fcbaea70021378d8dc66cec5e4a612cd30b825f37b0f396440b"
+    },
+    {
+      "path": "src/cli/curl-json.ts",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/blob/ec87ed8b9418d63dfebc65ba379e3149038aef30/src/cli/curl-json.ts",
+      "sha256": "2c70c811ffad5182c8b4d35dd31dadd76b8208bfdb3a8b8b568dd20796ed0a80"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/blob/ec87ed8b9418d63dfebc65ba379e3149038aef30/CHANGELOG.md",
+      "sha256": "93b3e8eaef6141c7d6754eb1fc06dd4cfed66a23bff154be3740c69d149a6eef"
+    }
+  ]
+}

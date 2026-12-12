@@ -10,20 +10,13 @@ function urlAnchor(literal: string): string | undefined {
   return anchorPattern.test(literal) ? literal.slice(1, -1) : undefined;
 }
 
-/** Remove layout only; scalar spellings and object/array order remain source-backed. */
-function literalJson(node: JsonNode, source: Source): string {
-  if (node.kind === "scalar") return source(node);
-  if (node.kind === "array") return "[" + node.items.map(item => literalJson(item, source)).join(",") + "]";
-  return "{" + node.entries.map(entry => source(entry.key) + ":" + literalJson(entry.value, source)).join(",") + "}";
-}
-
 /** Describe only columns whose exact source tokens can be reconstructed for every row. */
 export function jsonRowTemplate(rows: readonly JsonObject[], source: Source) {
   const fields = rows[0]!.entries;
   const sample = fields.map(field => source(field.value));
   const stable = new Set<number>();
   for (const [index, literal] of sample.entries()) {
-    if (literal.length <= 256 && Buffer.byteLength(literal) <= 256 &&
+    if (fields[index]!.value.kind === "scalar" && literal.length <= 256 && Buffer.byteLength(literal) <= 256 &&
         rows.every(row => source(row.entries[index]!.value) === literal)) stable.add(index);
   }
   const anchors = sample.flatMap((literal, index) => {
@@ -35,7 +28,7 @@ export function jsonRowTemplate(rows: readonly JsonObject[], source: Source) {
   for (const [index, field] of fields.entries()) {
     const key = source(field.key), literal = sample[index]!;
     if (stable.has(index)) {
-      rules.push("[" + key + "," + literalJson(field.value, source) + "]");
+      rules.push("[" + key + "," + literal + "]");
       continue;
     }
     let template: string | undefined;

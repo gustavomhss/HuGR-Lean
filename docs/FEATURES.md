@@ -1,5 +1,11 @@
 # Feature ledger
 
+**Utility campaign update, 12 December 2026.** The audited published baseline is
+v0.8.0 at `624da70d48e601b9e602790db987ecf7e57284d3`; the correction stack remains
+an unreleased draft. The [campaign ledger](plans/LEAN-UTILITY-CAMPAIGN.md) reconciles
+the entire inventory and current dispositions. The dated delivery history below
+does not assert the current registry's latest version.
+
 **Delivery-source inventory, 8 December 2026.** This is the canonical map of registered
 features, execution routes, evidence-only families and research dispositions.
 Delivery manifest: **v0.8.0**; [#232 merged after exact-artifact qualification](DISTRIBUTION.md#qualified-080-candidate--immutable-rehearsal-evidence). At this dated closeout, the latest public artifact remained **v0.7.0**. Publication requires the separate authorized tag workflow and registry readback. This ledger describes source registration, not automatic availability in earlier installed versions.
@@ -18,8 +24,8 @@ fixture directory or decoder is not an assertion of universal compaction.
 | Surface | Owner | Admission / preservation |
 | --- | --- | --- |
 | `hugr-lean/core` | [core](../src/core/MANUAL.md) | Pure filter, automatic and structured APIs; no command execution or persistence. Source-backed evidence and strict smaller-byte acceptance. |
-| `summarize()` | [core](../src/core/MANUAL.md) | Separate lossy/recovery contract for bounded eligible text; callers must save before exposing material summaries. Not the conservative API. |
-| Root / `hugr-lean/server` | [OpenCode adapter](../src/opencode/MANUAL.md) | Native after-hook and bounded MCP text blocks; host owns execution and metadata; default summarize mode, configurable lossless mode and recall. |
+| `summarize()` | [core](../src/core/MANUAL.md) | Separate lossy/recovery contract for bounded eligible text; callers must save before exposing material summaries. The candidate retains the published full-cap read excerpt and removes silent successes from complete flat Node TAP failures while retaining failed blocks verbatim. Unsupported or uncertain failed TAP remains exact. Not the conservative API. |
+| Root / `hugr-lean/server` | [OpenCode adapter](../src/opencode/MANUAL.md) | Native after-hook and bounded MCP text blocks; host owns execution and metadata; default summarize mode, configurable lossless mode and recall. The unreleased composition correction preserves accepted profile presentations while retaining recovery where the previous second summary required it. |
 | `hugr-lean/raw` | [raw](../src/raw/MANUAL.md) | Local exact-string store, capacity/TTL/lock bounds, optional eviction and caller-managed access control. |
 | `hugr-lean filter` | [CLI](../src/cli/MANUAL.md) | Captured stdin, actual exit/completeness, explicit command or structured format; exact passthrough on refusal; never executes the command. |
 | `raw list/get/purge`, `recall` | [CLI and raw](../src/cli/MANUAL.md) | Record ID or line-range recovery, bounded literal search, explicit missing/expired status; not an archive service. |

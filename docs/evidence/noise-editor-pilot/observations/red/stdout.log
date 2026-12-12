@@ -1,0 +1,243 @@
+TAP version 13
+# Subtest: reference frames abstain when a decoded string equals an emitted @N label
+not ok 1 - reference frames abstain when a decoded string equals an emitted @N label
+  ---
+  duration_ms: 6.080363
+  type: 'test'
+  location: '/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/red/tests/noise-editor-collision.test.ts:1:489'
+  failureType: 'testCodeFailure'
+  error: |-
+    "@1"
+    + actual - expected
+    
+    + 'Lean JSON | @N refers to a value defined above the body. %N lists row keys. ^N prefixes a string.\n' +
+    +   '@1 = {"spaces":"  kept  ","tag":"literal @1","id":9223372036854775807,"exponent":1e+03,"empty":[],"null":null,"utf8":"☀","escape":"\\u0061"}\n' +
+    +   '%1 = ["id","owner","literal"]\n' +
+    +   '---\n' +
+    +   '[%1[0,@1,"@1"],\n' +
+    +   '%1[1,@1,"@1"],\n' +
+    +   '%1[2,@1,"@1"],\n' +
+    +   '%1[3,@1,"@1"],\n' +
+    +   '%1[4,@1,"@1"],\n' +
+    +   '%1[5,@1,"@1"],\n' +
+    +   '%1[6,@1,"@1"],\n' +
+    +   '%1[7,@1,"@1"],\n' +
+    +   '%1[8,@1,"@1"],\n' +
+    +   '%1[9,@1,"@1"],\n' +
+    +   '%1[10,@1,"@1"],\n' +
+    +   '%1[11,@1,"@1"]]\n'
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual: |-
+    Lean JSON | @N refers to a value defined above the body. %N lists row keys. ^N prefixes a string.
+    @1 = {"spaces":"  kept  ","tag":"literal @1","id":9223372036854775807,"exponent":1e+03,"empty":[],"null":null,"utf8":"☀","escape":"\u0061"}
+    %1 = ["id","owner","literal"]
+    ---
+    [%1[0,@1,"@1"],
+    %1[1,@1,"@1"],
+    %1[2,@1,"@1"],
+    %1[3,@1,"@1"],
+    %1[4,@1,"@1"],
+    %1[5,@1,"@1"],
+    %1[6,@1,"@1"],
+    %1[7,@1,"@1"],
+    %1[8,@1,"@1"],
+    %1[9,@1,"@1"],
+    %1[10,@1,"@1"],
+    %1[11,@1,"@1"]]
+    
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/red/tests/noise-editor-collision.test.ts:17:12)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.start (node:internal/test_runner/test:1292:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+# Subtest: reference collisions include nested definitions, array values and JSON keys
+not ok 2 - reference collisions include nested definitions, array values and JSON keys
+  ---
+  duration_ms: 0.886489
+  type: 'test'
+  location: '/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/red/tests/noise-editor-collision.test.ts:1:977'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'Lean JSON | @N refers to a value defined above the body\n' +
+    +   '@1 = {"spaces":"  kept  ","tag":"literal @1","id":9223372036854775807,"exponent":1e+03,"empty":[],"null":null,"utf8":"☀","escape":"\\u0061"}\n' +
+    +   '---\n' +
+    +   '[@1,\n' +
+    +   '@1,\n' +
+    +   '@1,\n' +
+    +   '@1,\n' +
+    +   '@1,\n' +
+    +   '@1,\n' +
+    +   '@1,\n' +
+    +   '@1,\n' +
+    +   '@1,\n' +
+    +   '@1,\n' +
+    +   '@1,\n' +
+    +   '@1,\n' +
+    +   '"@1"]\n'
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual: |-
+    Lean JSON | @N refers to a value defined above the body
+    @1 = {"spaces":"  kept  ","tag":"literal @1","id":9223372036854775807,"exponent":1e+03,"empty":[],"null":null,"utf8":"☀","escape":"\u0061"}
+    ---
+    [@1,
+    @1,
+    @1,
+    @1,
+    @1,
+    @1,
+    @1,
+    @1,
+    @1,
+    @1,
+    @1,
+    @1,
+    "@1"]
+    
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/red/tests/noise-editor-collision.test.ts:31:12)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+# Subtest: reference collisions match complete emitted identifiers including multiple digits
+not ok 3 - reference collisions match complete emitted identifiers including multiple digits
+  ---
+  duration_ms: 1.3179
+  type: 'test'
+  location: '/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/red/tests/noise-editor-collision.test.ts:1:1401'
+  failureType: 'testCodeFailure'
+  error: |-
+    @1
+    + actual - expected
+    
+    + 'Lean JSON | @N refers to a value defined above the body\n' +
+    +   '@1 = {"id":10,"payload":"group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-"}\n' +
+    +   '@2 = {"id":11,"payload":"group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-"}\n' +
+    +   '@3 = {"id":0,"payload":"group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-"}\n' +
+    +   '@4 = {"id":1,"payload":"group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-"}\n' +
+    +   '@5 = {"id":2,"payload":"group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-"}\n' +
+    +   '@6 = {"id":3,"payload":"group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-"}\n' +
+    +   '@7 = {"id":4,"payload":"group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-"}\n' +
+    +   '@8 = {"id":5,"payload":"group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-"}\n' +
+    +   '@9 = {"id":6,"payload":"group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-"}\n' +
+    +   '@10 = {"id":7,"payload":"group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-"}\n' +
+    +   '@11 = {"id":8,"payload":"group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-"}\n' +
+    +   '@12 = {"id":9,"payload":"group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-"}\n' +
+    +   '---\n' +
+    +   '[@3,\n' +
+    +   '@3,\n' +
+    +   '@4,\n' +
+    +   '@4,\n' +
+    +   '@5,\n' +
+    +   '@5,\n' +
+    +   '@6,\n' +
+    +   '@6,\n' +
+    +   '@7,\n' +
+    +   '@7,\n' +
+    +   '@8,\n' +
+    +   '@8,\n' +
+    +   '@9,\n' +
+    +   '@9,\n' +
+    +   '@10,\n' +
+    +   '@10,\n' +
+    +   '@11,\n' +
+    +   '@11,\n' +
+    +   '@12,\n' +
+    +   '@12,\n' +
+    +   '@1,\n' +
+    +   '@1,\n' +
+    +   '@2,\n' +
+    +   '@2,\n' +
+    +   '"@1"]\n'
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual: |-
+    Lean JSON | @N refers to a value defined above the body
+    @1 = {"id":10,"payload":"group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-group-10-"}
+    @2 = {"id":11,"payload":"group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-group-11-"}
+    @3 = {"id":0,"payload":"group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-group-0-"}
+    @4 = {"id":1,"payload":"group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-group-1-"}
+    @5 = {"id":2,"payload":"group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-group-2-"}
+    @6 = {"id":3,"payload":"group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-group-3-"}
+    @7 = {"id":4,"payload":"group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-group-4-"}
+    @8 = {"id":5,"payload":"group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-group-5-"}
+    @9 = {"id":6,"payload":"group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-group-6-"}
+    @10 = {"id":7,"payload":"group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-group-7-"}
+    @11 = {"id":8,"payload":"group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-group-8-"}
+    @12 = {"id":9,"payload":"group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-group-9-"}
+    ---
+    [@3,
+    @3,
+    @4,
+    @4,
+    @5,
+    @5,
+    @6,
+    @6,
+    @7,
+    @7,
+    @8,
+    @8,
+    @9,
+    @9,
+    @10,
+    @10,
+    @11,
+    @11,
+    @12,
+    @12,
+    @1,
+    @1,
+    @2,
+    @2,
+    "@1"]
+    
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/red/tests/noise-editor-collision.test.ts:41:12)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: noncolliding reference-shaped strings keep lossless compaction
+ok 4 - noncolliding reference-shaped strings keep lossless compaction
+  ---
+  duration_ms: 11.450941
+  type: 'test'
+  ...
+# Subtest: row-only and derived frames ignore references that are not emitted
+ok 5 - row-only and derived frames ignore references that are not emitted
+  ---
+  duration_ms: 2.450635
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 2
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 327.431834

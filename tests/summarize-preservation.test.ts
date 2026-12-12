@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { recoveryLine, summarize } from "../src/core/summarize.js";
 import { createAfterHook, createRecallTool } from "../src/opencode/index.js";
@@ -9,6 +10,99 @@ const id = "a".repeat(32);
 const frames = `${"progress 10% ".repeat(30)}\r${"progress 50% ".repeat(30)}\rcomplete`;
 const directory = (entries: string[]) => `<path>/repo</path>\n<type>directory</type>\n<entries>\n${entries.join("\n")}\n\n(${entries.length} entries)\n</entries>`;
 const read = (rows: string[], start = 1, suffix = "") => `<path>/repo/雪.ts</path>\n<type>file</type>\n<content>\n${rows.map((row, i) => `${start + i}: ${row}`).join("\n")}\n(End of file - total ${start + rows.length - 1} lines)\n</content>${suffix}`;
+const tapCommand = "node --import tsx --test --test-reporter=tap tests/noise-editor-collision.test.ts";
+const tapFailure = readFileSync(new URL("../fixtures/summarize/node-tap-real-failure.txt", import.meta.url), "utf8");
+const tapPass = `TAP version 13\n${Array.from({ length: 60 }, (_, i) => [
+  `# Subtest: passing case ${i + 1}`, `ok ${i + 1} - passing case ${i + 1}`,
+  "  ---", "  duration_ms: 1", "  type: 'test'", "  ...",
+].join("\n")).join("\n")}\n1..60\n# tests 60\n# suites 0\n# pass 60\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 60\n`;
+
+test("complete mixed TAP omits only silent successes and keeps failures outside generic budgets", async () => {
+  assert.equal(bytes(tapFailure), 10895);
+  const metadata = { exit: 1, truncated: false }, args = { command: tapCommand };
+  const result = summarize({ tool: "bash", output: tapFailure, args, metadata });
+  assert.equal(result.status, "summarized");
+  if (result.status !== "summarized") return;
+  const firstSuccess = tapFailure.indexOf("# Subtest: noncolliding reference-shaped strings");
+  const errors = tapFailure.slice(tapFailure.indexOf("# Subtest:"), firstSuccess);
+  const footer = tapFailure.slice(tapFailure.indexOf("1..5\n"));
+  assert.ok(result.replacement.includes(errors), "all three complete failure blocks remain literal and contiguous");
+  assert.ok(result.replacement.endsWith(footer), "original counts and scope remain intact");
+  assert.ok(!result.replacement.includes("ok 4 - noncolliding reference-shaped strings"));
+  assert.ok(!result.replacement.includes("ok 5 - row-only and derived frames"));
+  assert.deepEqual(summarize({ tool: "bash", output: tapFailure, args, metadata },
+    { shellThresholdBytes: 0, headBytes: 0, tailBytes: 0, errorBytes: 0 }), result);
+  let saved = "";
+  const output = { output: tapFailure, metadata }, input = { tool: "bash", args };
+  await createAfterHook({}, { raw: { put: async text => { saved = text; return id; } } })(input, output);
+  assert.equal(output.output, result.replacement + recoveryLine(id));
+  assert.equal(bytes(output.output), result.outputBytes);
+  assert.ok(bytes(output.output) < bytes(tapFailure));
+  assert.equal(output.metadata, metadata);
+  assert.equal(input.args, args);
+  assert.equal(saved, tapFailure);
+  assert.equal(await createRecallTool({ get: async () => saved }).execute({ id }), tapFailure);
+});
+
+test("mixed TAP keeps the original when recovery is disabled or storage fails", async () => {
+  const metadata = { exit: 1, truncated: false }, args = { command: tapCommand };
+  for (const options of [{ raw: false as const }, { mode: "lossless" as const }, {}]) {
+    let stored = 0;
+    const output = { output: tapFailure, metadata }, input = { tool: "bash", args };
+    await createAfterHook(options, { raw: { put: async () => { stored++; throw new Error("store unavailable"); } } })(input, output);
+    assert.equal(output.output, tapFailure, JSON.stringify(options));
+    assert.equal(output.metadata, metadata);
+    assert.equal(input.args, args);
+    assert.equal(stored, Object.keys(options).length ? 0 : 1);
+  }
+});
+
+test("uncertain or unsupported TAP execution facts preserve the full real failure capture", async () => {
+  for (const metadata of [{ exit: 1, truncated: true }, { exit: 1 }, { truncated: false }, {}, { exit: 2, truncated: false }]) {
+    const result = summarize({ tool: "bash", output: tapFailure, metadata });
+    assert.equal(result.status, "unchanged", JSON.stringify(metadata));
+    assert.equal(result.outputBytes, bytes(tapFailure));
+    let stored = 0;
+    const output = { output: tapFailure, metadata };
+    await createAfterHook({}, { raw: { put: async () => { stored++; return id; } } })(
+      { tool: "bash", args: { command: tapCommand } }, output);
+    assert.equal(output.output, tapFailure);
+    assert.equal(stored, 0, "an exact presentation does not need a summary receipt");
+  }
+});
+
+test("TAP failure signals preserve the original before shell cleanup even with a zero exit", () => {
+  const headerless = tapFailure.slice(tapFailure.indexOf("# Subtest: reference collisions include"));
+  const colored = tapFailure.replaceAll("not ok", "\x1b[31mnot ok\x1b[0m").replaceAll("\n", "\r\n");
+  for (const output of [tapFailure, headerless, colored, `Bail out! interrupted\n${tapPass}`]) {
+    const result = summarize({ tool: "bash", output, metadata: { exit: 0, truncated: false } }, { errorBytes: 0 });
+    assert.equal(result.status, "unchanged");
+    assert.equal(result.outputBytes, bytes(output));
+  }
+});
+
+test("failed or incomplete TAP observations stay exact without a visible failed result", async () => {
+  for (const metadata of [{ exit: 1, truncated: false }, { exit: 0, truncated: true }, { exit: 0 }, { truncated: false }, {}]) {
+    assert.equal(summarize({ tool: "bash", output: tapPass, metadata }).status, "unchanged", JSON.stringify(metadata));
+    const output = { output: tapPass, metadata };
+    await createAfterHook({}, { raw: { put: async () => id } })({ tool: "bash", args: { command: tapCommand } }, output);
+    assert.equal(output.output, tapPass, JSON.stringify(metadata));
+  }
+});
+
+test("complete all-pass TAP still summarizes and retains exact recall", async () => {
+  const metadata = { exit: 0, truncated: false };
+  assert.equal(summarize({ tool: "bash", output: tapPass, metadata }).status, "summarized");
+  let saved = "";
+  const output = { output: tapPass, metadata };
+  await createAfterHook({}, { raw: { put: async text => { saved = text; return id; } } })(
+    { tool: "bash", args: { command: tapCommand } }, output);
+  assert.ok(bytes(output.output) < bytes(tapPass));
+  assert.ok(output.output.includes("# pass 60\n# fail 0"));
+  assert.ok(output.output.endsWith(recoveryLine(id)));
+  assert.equal(saved, tapPass);
+  assert.equal(await createRecallTool({ get: async () => saved }).execute({ id }), tapPass);
+});
 
 test("CR overwrite cleanup is lossy even below the shell threshold and counts actual recall bytes", () => {
   const result = summarize({ tool: "bash", output: frames, metadata: { exit: 0 } });
@@ -157,12 +251,12 @@ test("a partial read keeps a whole first Unicode row even when it exceeds half t
     assert.ok(bytes(result.replacement) > cap / 2 && bytes(result.replacement) <= cap);
     assert.ok(result.replacement.includes(first));
     assert.doesNotMatch(result.replacement, /\ufffd/);
-    assert.match(result.replacement, /Showing lines 9999998-9999998\. Use offset=9999999 to continue/);
-    assert.ok(!result.replacement.includes("\nnext\n"));
+    assert.match(result.replacement, /Showing lines 9999998-9999999\. Use offset=10000000 to continue/);
+    assert.ok(result.replacement.includes(readLineNumbers ? "\n9999999: next\n" : "\nnext\n"));
   }
 });
 
-test("a smaller partial read stores the entire original and recalls both near and distant omissions", async () => {
+test("a partial read stores the entire original and recalls both visible and distant source rows", async () => {
   const rows = Array.from({ length: 220 }, (_, i) => `const item_${i + 1} = "${"🧭é".repeat(12)}";`);
   rows[64] = 'const formerPreview = "keep-original-line-65";';
   rows[176] = 'const distant = "keep-original-line-177";';
@@ -174,8 +268,9 @@ test("a smaller partial read stores the entire original and recalls both near an
   assert.equal(saved, original);
   assert.equal(output.metadata, metadata);
   assert.ok(output.output.endsWith(recoveryLine(id)));
-  assert.ok(bytes(output.output) <= 4096 + bytes(recoveryLine(id)));
-  assert.doesNotMatch(output.output, /keep-original-line-(65|177)/);
+  assert.ok(bytes(output.output) <= 8192 + bytes(recoveryLine(id)));
+  assert.match(output.output, /keep-original-line-65/);
+  assert.doesNotMatch(output.output, /keep-original-line-177/);
   const recall = createRecallTool({ get: async () => saved });
   assert.equal(await recall.execute({ id }), original);
   for (const line of [65, 177]) {

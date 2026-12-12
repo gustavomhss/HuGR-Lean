@@ -1,0 +1,235 @@
+{
+  "schema": "hugr-lean/utility-campaign-integration/v1",
+  "date": "2026-12-12",
+  "integrationProductCommit": "cf8b675d7537a1420b3560463bd4381052ecc404",
+  "integrationProductTree": "ed187ed22f83336a44667e5307b69c91b8205611",
+  "sourceTree": "b513a1874180e37b68862fc1708361b6ab75e066",
+  "parentSource": "ec87ed8b9418d63dfebc65ba379e3149038aef30",
+  "restorationSource": "172f2deac511aae6f9ddcef0c2c01fee7ae735af",
+  "reviewedLocalSourceCommits": [
+    "f768df4481c21d5173a661153a6d895c31c260de",
+    "bc0f022d0b6e335b57b035f5e948ac226068b9b5"
+  ],
+  "publicVsLocalIdentity": "The complete Git tree of local d5bea7cf equals public cf8b675 (ed187ed22f83336a44667e5307b69c91b8205611); only their commit metadata/history grouping differ. Relative to independently reviewed bc0f022d, d5bea7cf changes four workflow files and restores src/profiles/README.md. All runtime .ts files remain identical to bc0f022d; the README accounts for the src tree change from 341568e3 to b513a187.",
+  "sourceContinuity": [
+    {
+      "path": "src/profiles/json-reference-layout.ts",
+      "comparisonSource": "172f2deac511aae6f9ddcef0c2c01fee7ae735af",
+      "scope": "entire_file",
+      "bytes": 4081,
+      "sha256": "3de8f9d3ddbd6ab81b7e69d2b920ff9691527296b2d6657c8d9e72a67ee40e5a",
+      "exactlyEqual": true
+    },
+    {
+      "path": "src/profiles/json-reference-rows.ts",
+      "comparisonSource": "172f2deac511aae6f9ddcef0c2c01fee7ae735af",
+      "scope": "entire_file",
+      "bytes": 2810,
+      "sha256": "e856c620fa11b07f4a4787ea7ea8d2ff7eca7b153c3b1d04b8e2fa59b9e6e7e0",
+      "exactlyEqual": true
+    },
+    {
+      "path": "src/profiles/json-references.ts",
+      "comparisonSource": "172f2deac511aae6f9ddcef0c2c01fee7ae735af",
+      "scope": "entire_file",
+      "bytes": 6619,
+      "sha256": "4e11c11a2ed621da6ea0ffa77e52b8c9b8d4b944d4a34640883a5e7963437100",
+      "exactlyEqual": true
+    },
+    {
+      "path": "src/core/summarize.ts",
+      "comparisonSources": [
+        "172f2deac511aae6f9ddcef0c2c01fee7ae735af",
+        "624da70d48e601b9e602790db987ecf7e57284d3"
+      ],
+      "scope": "function summarizeRead through its closing brace and LF, excluding the blank separator before summarizeCapped",
+      "bytes": 2225,
+      "sha256": "9d85056ff8cfe31fc018f1789aa9d8e80456fb81c73645508deffb28cd10dc59",
+      "exactlyEqual": true
+    },
+    {
+      "path": "src/core/tap-summary.ts",
+      "comparisonSource": "ec87ed8b9418d63dfebc65ba379e3149038aef30",
+      "scope": "entire_file",
+      "bytes": 3417,
+      "sha256": "09a914e68c2aa82d980dad5c35f9f9129a6e7fe567ecf39e8f71a5ebecafd801",
+      "exactlyEqual": true
+    },
+    {
+      "path": "src/opencode/index.ts",
+      "comparisonSource": "ec87ed8b9418d63dfebc65ba379e3149038aef30",
+      "scope": "entire_file",
+      "bytes": 10431,
+      "sha256": "ce646097b87b8fcbaea70021378d8dc66cec5e4a612cd30b825f37b0f396440b",
+      "exactlyEqual": true
+    },
+    {
+      "path": "src/raw/index.ts",
+      "comparisonSource": "ec87ed8b9418d63dfebc65ba379e3149038aef30",
+      "scope": "entire_file",
+      "bytes": 23115,
+      "sha256": "cb5401429907750d480908aac0b6d5c3257fa5eb3a93636596c1504902853649",
+      "exactlyEqual": true
+    },
+    {
+      "path": "src/raw/recall-find.ts",
+      "comparisonSource": "ec87ed8b9418d63dfebc65ba379e3149038aef30",
+      "scope": "entire_file",
+      "bytes": 3296,
+      "sha256": "00119f0dd51b3917e6d8088eba48d6c91e27009a8fc3e6ec45eb8dd7a50f50ec",
+      "exactlyEqual": true
+    },
+    {
+      "path": "src/profiles/structured-events.ts",
+      "comparisonSource": "ec87ed8b9418d63dfebc65ba379e3149038aef30",
+      "scope": "entire_file",
+      "bytes": 1877,
+      "sha256": "bbc44935c531fd4b2a407f1a776e5d46c91f25c4be08c3864135d3349d8c3c8e",
+      "exactlyEqual": true
+    },
+    {
+      "path": "src/profiles/eslint.ts",
+      "comparisonSource": "ec87ed8b9418d63dfebc65ba379e3149038aef30",
+      "scope": "entire_file",
+      "bytes": 6636,
+      "sha256": "4ef595b667b28234534c5b0b91073183305e4e660931a9325d897b11e9960172",
+      "exactlyEqual": true
+    }
+  ],
+  "withdrawnExperiments": [
+    {
+      "id": "read-half-cap",
+      "disposition": "RETIRADO_DO_CANDIDATO",
+      "scope": "Restore the prior read prefix budget behavior from #250.",
+      "historicalRowIds": [
+        "summarize-read"
+      ],
+      "integrationSource": "cf8b675d7537a1420b3560463bd4381052ecc404"
+    },
+    {
+      "id": "read-navigation",
+      "disposition": "RETIRADO_DO_CANDIDATO",
+      "scope": "Remove the contextual-v2 literal navigation presentation from the candidate; retain all measured historical results.",
+      "historicalRowIds": [
+        "summarize-read"
+      ],
+      "integrationSource": "cf8b675d7537a1420b3560463bd4381052ecc404"
+    },
+    {
+      "id": "json-compound-factoring",
+      "disposition": "RETIRADO_DO_CANDIDATO",
+      "scope": "Restore post-#250 changes to complex constant row factoring in the three JSON representation files.",
+      "historicalRowIds": [
+        "nativo-curl"
+      ],
+      "integrationSource": "cf8b675d7537a1420b3560463bd4381052ecc404"
+    },
+    {
+      "id": "json-timestamp-integer-copy-factoring",
+      "disposition": "RETIRADO_DO_CANDIDATO",
+      "scope": "Withdraw contextual-v2 timestamp prefixes, integer anchors and copied string-column factoring by restoring the three JSON files to #250.",
+      "historicalRowIds": [
+        "nativo-curl"
+      ],
+      "integrationSource": "cf8b675d7537a1420b3560463bd4381052ecc404"
+    }
+  ],
+  "preservedCorrections": [
+    "JSON reference-collision containment from #250",
+    "Structured events preservation from #250",
+    "ESLint foreground identity containment from #250",
+    "Bounded literal recall find",
+    "Default-summary accepted-profile composition correction",
+    "TAP preservation and selective silent-success omission at ec87"
+  ],
+  "runtimeFilesChangedFromPublished": [
+    "src/cli/index.ts",
+    "src/core/summarize.ts",
+    "src/core/tap-summary.ts",
+    "src/opencode/index.ts",
+    "src/profiles/eslint.ts",
+    "src/profiles/json-references.ts",
+    "src/profiles/structured-events.ts",
+    "src/raw/index.ts",
+    "src/raw/recall-find.ts"
+  ],
+  "historicalEvidenceEdited": false,
+  "nativeActivationChanged": false,
+  "newModelCalls": 0,
+  "newNativeHostQualification": false,
+  "inferenceWorkflowCopiesClosed": [
+    "model-utility-fixes.yml",
+    "model-utility-economy.yml",
+    "model-utility-context.yml",
+    "model-utility-context-v2.yml",
+    "model-utility-work.yml"
+  ],
+  "workflowScope": "Only this integration candidate; historical branch files and commits are not rewritten. Offline preparation, source/package checks and recovery remain enabled.",
+  "independentReviews": [
+    {
+      "file": "campaign-matrix-review.json.gz",
+      "reviewedSource": "ec87ed8b9418d63dfebc65ba379e3149038aef30",
+      "format": "gzip",
+      "storedBytes": 204811,
+      "storedSha256": "4e00cffd915567ca086ca4589479d7f51b42cfc209e01d7290d9300ebd906852",
+      "originalBytes": 2632466,
+      "originalSha256": "836cf34cf3582ae7168035cf78d13a20e0815997d088d6c87e527cd21a49ab62",
+      "unchangedOriginalSnapshot": true
+    },
+    {
+      "file": "campaign-disposition-review.json",
+      "reviewedSource": "ec87ed8b9418d63dfebc65ba379e3149038aef30",
+      "format": "json",
+      "storedBytes": 26354,
+      "storedSha256": "65814825458d9b249c576dca8465ef719ee4f6d62429b9264000e6aaad9fc152",
+      "originalBytes": 26354,
+      "originalSha256": "65814825458d9b249c576dca8465ef719ee4f6d62429b9264000e6aaad9fc152",
+      "unchangedOriginalSnapshot": true
+    },
+    {
+      "file": "campaign-failure-preservation-review.json",
+      "reviewedSource": "ec87ed8b9418d63dfebc65ba379e3149038aef30",
+      "format": "json",
+      "storedBytes": 20743,
+      "storedSha256": "cc8ebfae717c271b1ead05688666184498d4800e17e96ff90cf55f07c30fa0a3",
+      "originalBytes": 20743,
+      "originalSha256": "cc8ebfae717c271b1ead05688666184498d4800e17e96ff90cf55f07c30fa0a3",
+      "unchangedOriginalSnapshot": true
+    }
+  ],
+  "validation": {
+    "readRestoration": {
+      "testsPassed": 86,
+      "testsFailed": 0,
+      "typecheck": "PASS",
+      "structure": "PASS_WITH_EXISTING_WARNINGS",
+      "gitDiffCheck": "PASS"
+    },
+    "jsonRestoration": {
+      "testsPassed": 13,
+      "testsFailed": 0,
+      "testsSkipped": 1,
+      "skipReason": "Interactive curl test requires /usr/bin/ruby; final Linux CI installs Ruby.",
+      "collisionMutation": "3 collision tests fail with guard removed; 3 pass after restoration.",
+      "typecheck": "PASS",
+      "structure": "PASS_WITH_EXISTING_WARNINGS"
+    },
+    "independentIntegrationSourceReview": "PASS: three JSON files and read renderer restored; other summarize logic, TAP, composition, recall, events, ESLint and CLI activation preserved.",
+    "rootTypecheck": "PASS",
+    "integratedProductSuite": "See local-validation.json for the integrated check.",
+    "linuxGate": "Exact final PR head checks and retained package artifact are recorded on PR #252; this file does not predeclare their outcome.",
+    "historicalTapPackageIdentity": "Retain the ec87 manifest unchanged; it is not the new candidate package identity.",
+    "activeWorkflowSourceReview": {
+      "source": "cf8b675d7537a1420b3560463bd4381052ecc404",
+      "mode": "read-only; no execution by this reviewer",
+      "activeWorkflows": [
+        "model-utility-context-v2.yml",
+        "model-utility-work.yml"
+      ],
+      "result": "No concrete blocker: installed public package tests exercise TAP failure blocks, real full/range/find recall and accepted-profile composition; active preparation does not require withdrawn half-cap/navigation/factoring.",
+      "historicalPreparerLimit": "model-utility-economy/prepare.mjs retains the experimental line-65 omission assertion for its original pin. Its historical-branch workflow is outside the active PR gates; original criteria were not weakened."
+    }
+  },
+  "reviewBoundary": "Candidate for lead review; no merge or publication. Honest negative, identity and unqualified outcomes close audit items without forcing new collection.",
+  "localFrozenProductCommit": "d5bea7cf96db04e3eb80edf786c61c3d5f4529a0"
+}

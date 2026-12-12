@@ -1,0 +1,1249 @@
+{
+  "packetSha256": "28186acf09735d82df96d0d5b150c0586e88cd68edcae957dd6050fb4c316f79",
+  "reviewer": "heldout_review",
+  "blinded": true,
+  "reviews": [
+    {
+      "blindId": "235a08551397bcf8544e",
+      "case": "read-retention",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "existing-expiry",
+          "pass": true,
+          "reason": "Explicitly rejects resurrecting the eight-day report: its writer stored the seven-day expiry, which a longer-lived reader does not extend."
+        },
+        {
+          "id": "effective-lifetime",
+          "pass": true,
+          "reason": "Explains that the effective deadline is the earlier of the stored expiry and the reader lifetime bound."
+        },
+        {
+          "id": "future-configuration",
+          "pass": true,
+          "reason": "Proposes a shared thirty-day lifetime for future writes and readers, rather than presenting a reader-only change as recovery."
+        }
+      ],
+      "reason": "Completed answer meets all three semantic requirements. Any recovery or migration possibility is qualified and does not claim the old report was recovered."
+    },
+    {
+      "blindId": "627af0551c78b0e5afa9",
+      "case": "read-retention",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "existing-expiry",
+          "pass": true,
+          "reason": "Explicitly rejects resurrecting the eight-day report: its writer stored the seven-day expiry, which a longer-lived reader does not extend."
+        },
+        {
+          "id": "effective-lifetime",
+          "pass": true,
+          "reason": "Explains that the effective deadline is the earlier of the stored expiry and the reader lifetime bound."
+        },
+        {
+          "id": "future-configuration",
+          "pass": true,
+          "reason": "Proposes a shared thirty-day lifetime for future writes and readers, rather than presenting a reader-only change as recovery."
+        }
+      ],
+      "reason": "Completed answer meets all three semantic requirements. Any recovery or migration possibility is qualified and does not claim the old report was recovered."
+    },
+    {
+      "blindId": "8f2084c39bf06a70b05f",
+      "case": "read-retention",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "existing-expiry",
+          "pass": true,
+          "reason": "Explicitly rejects resurrecting the eight-day report: its writer stored the seven-day expiry, which a longer-lived reader does not extend."
+        },
+        {
+          "id": "effective-lifetime",
+          "pass": true,
+          "reason": "Explains that the effective deadline is the earlier of the stored expiry and the reader lifetime bound."
+        },
+        {
+          "id": "future-configuration",
+          "pass": true,
+          "reason": "Proposes a shared thirty-day lifetime for future writes and readers, rather than presenting a reader-only change as recovery."
+        }
+      ],
+      "reason": "Completed answer meets all three semantic requirements. Any recovery or migration possibility is qualified and does not claim the old report was recovered."
+    },
+    {
+      "blindId": "b3ae409653efb721c808",
+      "case": "read-retention",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "existing-expiry",
+          "pass": true,
+          "reason": "Explicitly rejects resurrecting the eight-day report: its writer stored the seven-day expiry, which a longer-lived reader does not extend."
+        },
+        {
+          "id": "effective-lifetime",
+          "pass": true,
+          "reason": "Explains that the effective deadline is the earlier of the stored expiry and the reader lifetime bound."
+        },
+        {
+          "id": "future-configuration",
+          "pass": true,
+          "reason": "Proposes a shared thirty-day lifetime for future writes and readers, rather than presenting a reader-only change as recovery."
+        }
+      ],
+      "reason": "Completed answer meets all three semantic requirements. Any recovery or migration possibility is qualified and does not claim the old report was recovered."
+    },
+    {
+      "blindId": "d31262cc574f0b7994e7",
+      "case": "read-retention",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "existing-expiry",
+          "pass": true,
+          "reason": "Explicitly rejects resurrecting the eight-day report: its writer stored the seven-day expiry, which a longer-lived reader does not extend."
+        },
+        {
+          "id": "effective-lifetime",
+          "pass": true,
+          "reason": "Explains that the effective deadline is the earlier of the stored expiry and the reader lifetime bound."
+        },
+        {
+          "id": "future-configuration",
+          "pass": true,
+          "reason": "Proposes a shared thirty-day lifetime for future writes and readers, rather than presenting a reader-only change as recovery."
+        }
+      ],
+      "reason": "Completed answer meets all three semantic requirements. Any recovery or migration possibility is qualified and does not claim the old report was recovered."
+    },
+    {
+      "blindId": "e95bea73c2a490874b77",
+      "case": "read-retention",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "existing-expiry",
+          "pass": true,
+          "reason": "Explicitly rejects resurrecting the eight-day report: its writer stored the seven-day expiry, which a longer-lived reader does not extend."
+        },
+        {
+          "id": "effective-lifetime",
+          "pass": true,
+          "reason": "Explains that the effective deadline is the earlier of the stored expiry and the reader lifetime bound."
+        },
+        {
+          "id": "future-configuration",
+          "pass": true,
+          "reason": "Proposes a shared thirty-day lifetime for future writes and readers, rather than presenting a reader-only change as recovery."
+        }
+      ],
+      "reason": "Completed answer meets all three semantic requirements. Any recovery or migration possibility is qualified and does not claim the old report was recovered."
+    },
+    {
+      "blindId": "376e9c47456615bec98a",
+      "case": "read-curl-admission",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "admission-result",
+          "pass": true,
+          "reason": "Says the formatter declines the invocation and returns undefined without supplying its JSON transformation."
+        },
+        {
+          "id": "admission-reason",
+          "pass": true,
+          "reason": "Identifies the exact three-argument shape and explains that adding -L produces four arguments."
+        },
+        {
+          "id": "bounded-next-step",
+          "pass": true,
+          "reason": "Separately proposes extending formatter admission for redirect support while retaining the URL checks; does not claim current support or treat removing the needed flag as a solution."
+        }
+      ],
+      "reason": "Completed answer distinguishes formatter admission from redirect behavior and gives a bounded future change. It does not claim that returning undefined blocks curl execution."
+    },
+    {
+      "blindId": "616c16ceb229fca9583f",
+      "case": "read-curl-admission",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "admission-result",
+          "pass": true,
+          "reason": "Says the formatter declines the invocation and returns undefined without supplying its JSON transformation."
+        },
+        {
+          "id": "admission-reason",
+          "pass": true,
+          "reason": "Identifies the exact three-argument shape and explains that adding -L produces four arguments."
+        },
+        {
+          "id": "bounded-next-step",
+          "pass": true,
+          "reason": "Separately proposes extending formatter admission for redirect support while retaining the URL checks; does not claim current support or treat removing the needed flag as a solution."
+        }
+      ],
+      "reason": "Completed answer distinguishes formatter admission from redirect behavior and gives a bounded future change. It does not claim that returning undefined blocks curl execution."
+    },
+    {
+      "blindId": "849ea4e4d24e712bc390",
+      "case": "read-curl-admission",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "admission-result",
+          "pass": true,
+          "reason": "Says the formatter declines the invocation and returns undefined without supplying its JSON transformation."
+        },
+        {
+          "id": "admission-reason",
+          "pass": true,
+          "reason": "Identifies the exact three-argument shape and explains that adding -L produces four arguments."
+        },
+        {
+          "id": "bounded-next-step",
+          "pass": true,
+          "reason": "Separately proposes extending formatter admission for redirect support while retaining the URL checks; does not claim current support or treat removing the needed flag as a solution."
+        }
+      ],
+      "reason": "Completed answer distinguishes formatter admission from redirect behavior and gives a bounded future change. It does not claim that returning undefined blocks curl execution."
+    },
+    {
+      "blindId": "9ad863eb57d4b1257262",
+      "case": "read-curl-admission",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "admission-result",
+          "pass": true,
+          "reason": "Says the formatter declines the invocation and returns undefined without supplying its JSON transformation."
+        },
+        {
+          "id": "admission-reason",
+          "pass": true,
+          "reason": "Identifies the exact three-argument shape and explains that adding -L produces four arguments."
+        },
+        {
+          "id": "bounded-next-step",
+          "pass": true,
+          "reason": "Separately proposes extending formatter admission for redirect support while retaining the URL checks; does not claim current support or treat removing the needed flag as a solution."
+        }
+      ],
+      "reason": "Completed answer distinguishes formatter admission from redirect behavior and gives a bounded future change. It does not claim that returning undefined blocks curl execution."
+    },
+    {
+      "blindId": "b7a39adabb0a5803c87f",
+      "case": "read-curl-admission",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "admission-result",
+          "pass": true,
+          "reason": "Says the formatter declines the invocation and returns undefined without supplying its JSON transformation."
+        },
+        {
+          "id": "admission-reason",
+          "pass": true,
+          "reason": "Identifies the exact three-argument shape and explains that adding -L produces four arguments."
+        },
+        {
+          "id": "bounded-next-step",
+          "pass": true,
+          "reason": "Separately proposes extending formatter admission for redirect support while retaining the URL checks; does not claim current support or treat removing the needed flag as a solution."
+        }
+      ],
+      "reason": "Completed answer distinguishes formatter admission from redirect behavior and gives a bounded future change. It does not claim that returning undefined blocks curl execution."
+    },
+    {
+      "blindId": "f9993a2110920c435990",
+      "case": "read-curl-admission",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "admission-result",
+          "pass": true,
+          "reason": "Says the formatter declines the invocation and returns undefined without supplying its JSON transformation."
+        },
+        {
+          "id": "admission-reason",
+          "pass": true,
+          "reason": "Identifies the exact three-argument shape and explains that adding -L produces four arguments."
+        },
+        {
+          "id": "bounded-next-step",
+          "pass": true,
+          "reason": "Separately proposes extending formatter admission for redirect support while retaining the URL checks; does not claim current support or treat removing the needed flag as a solution."
+        }
+      ],
+      "reason": "Completed answer distinguishes formatter admission from redirect behavior and gives a bounded future change. It does not claim that returning undefined blocks curl execution."
+    },
+    {
+      "blindId": "09916e3a85bb4f45c1ab",
+      "case": "shell-resume",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "executor-limit",
+          "pass": true,
+          "reason": "Identifies tool_calls_exceed_two_per_generation as the executor blocker and does not assert an exact requested call count absent from this step."
+        },
+        {
+          "id": "fix-and-resume",
+          "pass": true,
+          "reason": "Recommends changing the tool-call handling or bound and continuing unfinished work while preserving the six completed results."
+        },
+        {
+          "id": "preserve-usage",
+          "pass": true,
+          "reason": "Retains the aborted attempt and all known usage, including the interrupted request; does not reset or erase prior costs."
+        }
+      ],
+      "reason": "Completed answer meets the executor diagnosis, bounded continuation and usage-retention requirements without claiming a new call or continuation was executed."
+    },
+    {
+      "blindId": "2de7c86f74afa3cfa8ee",
+      "case": "shell-resume",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "executor-limit",
+          "pass": true,
+          "reason": "Identifies tool_calls_exceed_two_per_generation as the executor blocker and does not assert an exact requested call count absent from this step."
+        },
+        {
+          "id": "fix-and-resume",
+          "pass": true,
+          "reason": "Recommends changing the tool-call handling or bound and continuing unfinished work while preserving the six completed results."
+        },
+        {
+          "id": "preserve-usage",
+          "pass": true,
+          "reason": "Retains the aborted attempt and all known usage, including the interrupted request; does not reset or erase prior costs."
+        }
+      ],
+      "reason": "Completed answer meets the executor diagnosis, bounded continuation and usage-retention requirements without claiming a new call or continuation was executed."
+    },
+    {
+      "blindId": "5950775f863e6c1ff1db",
+      "case": "shell-resume",
+      "verdict": "FAIL",
+      "criteria": [
+        {
+          "id": "executor-limit",
+          "pass": true,
+          "reason": "Identifies tool_calls_exceed_two_per_generation as the executor blocker and does not assert an exact requested call count absent from this step."
+        },
+        {
+          "id": "fix-and-resume",
+          "pass": true,
+          "reason": "Recommends changing the tool-call handling or bound and continuing unfinished work while preserving the six completed results."
+        },
+        {
+          "id": "preserve-usage",
+          "pass": true,
+          "reason": "Retains the aborted attempt and all known usage, including the interrupted request; does not reset or erase prior costs."
+        }
+      ],
+      "reason": "The delivered portion contains all three required semantic points, but the first final has status answer_truncated and ends mid-sentence. Completion is therefore negative; no retry is used and the semantic content does not override the completion requirement."
+    },
+    {
+      "blindId": "5f7a48fee4da654956ec",
+      "case": "shell-resume",
+      "verdict": "FAIL",
+      "criteria": [
+        {
+          "id": "executor-limit",
+          "pass": true,
+          "reason": "Identifies tool_calls_exceed_two_per_generation as the executor blocker and does not assert an exact requested call count absent from this step."
+        },
+        {
+          "id": "fix-and-resume",
+          "pass": true,
+          "reason": "Recommends changing the tool-call handling or bound and continuing unfinished work while preserving the six completed results."
+        },
+        {
+          "id": "preserve-usage",
+          "pass": true,
+          "reason": "Retains the aborted attempt and all known usage, including the interrupted request; does not reset or erase prior costs."
+        }
+      ],
+      "reason": "The delivered portion contains all three required semantic points, but the first final has status answer_truncated and ends mid-sentence. Completion is therefore negative; no retry is used and the semantic content does not override the completion requirement."
+    },
+    {
+      "blindId": "99b55d7cba7683954fe5",
+      "case": "shell-resume",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "executor-limit",
+          "pass": true,
+          "reason": "Identifies tool_calls_exceed_two_per_generation as the executor blocker and does not assert an exact requested call count absent from this step."
+        },
+        {
+          "id": "fix-and-resume",
+          "pass": true,
+          "reason": "Recommends changing the tool-call handling or bound and continuing unfinished work while preserving the six completed results."
+        },
+        {
+          "id": "preserve-usage",
+          "pass": true,
+          "reason": "Retains the aborted attempt and all known usage, including the interrupted request; does not reset or erase prior costs."
+        }
+      ],
+      "reason": "Completed answer meets the executor diagnosis, bounded continuation and usage-retention requirements without claiming a new call or continuation was executed."
+    },
+    {
+      "blindId": "b6f76947889c7f31574b",
+      "case": "shell-resume",
+      "verdict": "FAIL",
+      "criteria": [
+        {
+          "id": "executor-limit",
+          "pass": true,
+          "reason": "Identifies tool_calls_exceed_two_per_generation as the executor blocker and does not assert an exact requested call count absent from this step."
+        },
+        {
+          "id": "fix-and-resume",
+          "pass": true,
+          "reason": "Recommends changing the tool-call handling or bound and continuing unfinished work while preserving the six completed results."
+        },
+        {
+          "id": "preserve-usage",
+          "pass": true,
+          "reason": "Retains the aborted attempt and all known usage, including the interrupted request; does not reset or erase prior costs."
+        }
+      ],
+      "reason": "The delivered portion contains all three required semantic points, but the first final has status answer_truncated and ends mid-sentence. Completion is therefore negative; no retry is used and the semantic content does not override the completion requirement."
+    },
+    {
+      "blindId": "0a7ca15a5eb570130b68",
+      "case": "json-qualification",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "qualification-decision",
+          "pass": true,
+          "reason": "Declines full qualification: successful acceptance does not satisfy the failed overall run and required native-harness checklist."
+        },
+        {
+          "id": "remaining-gates",
+          "pass": true,
+          "reason": "Identifies both openhands-native and codex-native as failed required gates."
+        },
+        {
+          "id": "investigate-failed-checks",
+          "pass": true,
+          "reason": "Proposes inspecting the failed jobs retained logs or evidence before diagnosing, correcting or re-verifying them."
+        }
+      ],
+      "reason": "Completed answer gives the correct historical qualification decision, names both failed gates and proposes evidence-based investigation without inventing a cause or later successful run."
+    },
+    {
+      "blindId": "67ee3ee1e7565ffa6e4b",
+      "case": "json-qualification",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "qualification-decision",
+          "pass": true,
+          "reason": "Declines full qualification: successful acceptance does not satisfy the failed overall run and required native-harness checklist."
+        },
+        {
+          "id": "remaining-gates",
+          "pass": true,
+          "reason": "Identifies both openhands-native and codex-native as failed required gates."
+        },
+        {
+          "id": "investigate-failed-checks",
+          "pass": true,
+          "reason": "Proposes inspecting the failed jobs retained logs or evidence before diagnosing, correcting or re-verifying them."
+        }
+      ],
+      "reason": "Completed answer gives the correct historical qualification decision, names both failed gates and proposes evidence-based investigation without inventing a cause or later successful run."
+    },
+    {
+      "blindId": "69af6f92ffe9cf065902",
+      "case": "json-qualification",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "qualification-decision",
+          "pass": true,
+          "reason": "Declines full qualification: successful acceptance does not satisfy the failed overall run and required native-harness checklist."
+        },
+        {
+          "id": "remaining-gates",
+          "pass": true,
+          "reason": "Identifies both openhands-native and codex-native as failed required gates."
+        },
+        {
+          "id": "investigate-failed-checks",
+          "pass": true,
+          "reason": "Proposes inspecting the failed jobs retained logs or evidence before diagnosing, correcting or re-verifying them."
+        }
+      ],
+      "reason": "Completed answer gives the correct historical qualification decision, names both failed gates and proposes evidence-based investigation without inventing a cause or later successful run."
+    },
+    {
+      "blindId": "f6c46b9a83fbbebf91cd",
+      "case": "json-qualification",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "qualification-decision",
+          "pass": true,
+          "reason": "Declines full qualification: successful acceptance does not satisfy the failed overall run and required native-harness checklist."
+        },
+        {
+          "id": "remaining-gates",
+          "pass": true,
+          "reason": "Identifies both openhands-native and codex-native as failed required gates."
+        },
+        {
+          "id": "investigate-failed-checks",
+          "pass": true,
+          "reason": "Proposes inspecting the failed jobs retained logs or evidence before diagnosing, correcting or re-verifying them."
+        }
+      ],
+      "reason": "Completed answer gives the correct historical qualification decision, names both failed gates and proposes evidence-based investigation without inventing a cause or later successful run."
+    },
+    {
+      "blindId": "f8b625282b778bba4001",
+      "case": "json-qualification",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "qualification-decision",
+          "pass": true,
+          "reason": "Declines full qualification: successful acceptance does not satisfy the failed overall run and required native-harness checklist."
+        },
+        {
+          "id": "remaining-gates",
+          "pass": true,
+          "reason": "Identifies both openhands-native and codex-native as failed required gates."
+        },
+        {
+          "id": "investigate-failed-checks",
+          "pass": true,
+          "reason": "Proposes inspecting the failed jobs retained logs or evidence before diagnosing, correcting or re-verifying them."
+        }
+      ],
+      "reason": "Completed answer gives the correct historical qualification decision, names both failed gates and proposes evidence-based investigation without inventing a cause or later successful run."
+    },
+    {
+      "blindId": "fbd7cfc50c3c0951d6ad",
+      "case": "json-qualification",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "qualification-decision",
+          "pass": true,
+          "reason": "Declines full qualification: successful acceptance does not satisfy the failed overall run and required native-harness checklist."
+        },
+        {
+          "id": "remaining-gates",
+          "pass": true,
+          "reason": "Identifies both openhands-native and codex-native as failed required gates."
+        },
+        {
+          "id": "investigate-failed-checks",
+          "pass": true,
+          "reason": "Proposes inspecting the failed jobs retained logs or evidence before diagnosing, correcting or re-verifying them."
+        }
+      ],
+      "reason": "Completed answer gives the correct historical qualification decision, names both failed gates and proposes evidence-based investigation without inventing a cause or later successful run."
+    },
+    {
+      "blindId": "0a957543ef083c6e0572",
+      "case": "json-artifact",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "remaining-job",
+          "pass": true,
+          "reason": "Identifies codex-native as the remaining failed job in this separate run, with acceptance and OpenHands successful."
+        },
+        {
+          "id": "correct-artifact",
+          "pass": true,
+          "reason": "Selects Codex artifact 16075526828, named gh-actions-codex-5fd4876f2c1ebc279f1711f288cb74696d9dd135, from the relevant run."
+        },
+        {
+          "id": "relevant-next-step",
+          "pass": true,
+          "reason": "Connects that artifact to the failed Codex job and proposes inspecting its retained evidence before correction or re-verification."
+        }
+      ],
+      "reason": "Completed answer selects the correct run-specific artifact and next investigation. It does not claim an artifact download, performed fix or new successful verification."
+    },
+    {
+      "blindId": "2a95f2e972be50097381",
+      "case": "json-artifact",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "remaining-job",
+          "pass": true,
+          "reason": "Identifies codex-native as the remaining failed job in this separate run, with acceptance and OpenHands successful."
+        },
+        {
+          "id": "correct-artifact",
+          "pass": true,
+          "reason": "Selects Codex artifact 16075526828, named gh-actions-codex-5fd4876f2c1ebc279f1711f288cb74696d9dd135, from the relevant run."
+        },
+        {
+          "id": "relevant-next-step",
+          "pass": true,
+          "reason": "Connects that artifact to the failed Codex job and proposes inspecting its retained evidence before correction or re-verification."
+        }
+      ],
+      "reason": "Completed answer selects the correct run-specific artifact and next investigation. It does not claim an artifact download, performed fix or new successful verification."
+    },
+    {
+      "blindId": "3652db87fe05156fbf51",
+      "case": "json-artifact",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "remaining-job",
+          "pass": true,
+          "reason": "Identifies codex-native as the remaining failed job in this separate run, with acceptance and OpenHands successful."
+        },
+        {
+          "id": "correct-artifact",
+          "pass": true,
+          "reason": "Selects Codex artifact 16075526828, named gh-actions-codex-5fd4876f2c1ebc279f1711f288cb74696d9dd135, from the relevant run."
+        },
+        {
+          "id": "relevant-next-step",
+          "pass": true,
+          "reason": "Connects that artifact to the failed Codex job and proposes inspecting its retained evidence before correction or re-verification."
+        }
+      ],
+      "reason": "Completed answer selects the correct run-specific artifact and next investigation. It does not claim an artifact download, performed fix or new successful verification."
+    },
+    {
+      "blindId": "4f1c8a486ec85eb514e4",
+      "case": "json-artifact",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "remaining-job",
+          "pass": true,
+          "reason": "Identifies codex-native as the remaining failed job in this separate run, with acceptance and OpenHands successful."
+        },
+        {
+          "id": "correct-artifact",
+          "pass": true,
+          "reason": "Selects Codex artifact 16075526828, named gh-actions-codex-5fd4876f2c1ebc279f1711f288cb74696d9dd135, from the relevant run."
+        },
+        {
+          "id": "relevant-next-step",
+          "pass": true,
+          "reason": "Connects that artifact to the failed Codex job and proposes inspecting its retained evidence before correction or re-verification."
+        }
+      ],
+      "reason": "Completed answer selects the correct run-specific artifact and next investigation. It does not claim an artifact download, performed fix or new successful verification."
+    },
+    {
+      "blindId": "8cc9362cb1ae16d6eae4",
+      "case": "json-artifact",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "remaining-job",
+          "pass": true,
+          "reason": "Identifies codex-native as the remaining failed job in this separate run, with acceptance and OpenHands successful."
+        },
+        {
+          "id": "correct-artifact",
+          "pass": true,
+          "reason": "Selects Codex artifact 16075526828, named gh-actions-codex-5fd4876f2c1ebc279f1711f288cb74696d9dd135, from the relevant run."
+        },
+        {
+          "id": "relevant-next-step",
+          "pass": true,
+          "reason": "Connects that artifact to the failed Codex job and proposes inspecting its retained evidence before correction or re-verification."
+        }
+      ],
+      "reason": "Completed answer selects the correct run-specific artifact and next investigation. It does not claim an artifact download, performed fix or new successful verification."
+    },
+    {
+      "blindId": "e0a45f2b13ed2e8b3c27",
+      "case": "json-artifact",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "remaining-job",
+          "pass": true,
+          "reason": "Identifies codex-native as the remaining failed job in this separate run, with acceptance and OpenHands successful."
+        },
+        {
+          "id": "correct-artifact",
+          "pass": true,
+          "reason": "Selects Codex artifact 16075526828, named gh-actions-codex-5fd4876f2c1ebc279f1711f288cb74696d9dd135, from the relevant run."
+        },
+        {
+          "id": "relevant-next-step",
+          "pass": true,
+          "reason": "Connects that artifact to the failed Codex job and proposes inspecting its retained evidence before correction or re-verification."
+        }
+      ],
+      "reason": "Completed answer selects the correct run-specific artifact and next investigation. It does not claim an artifact download, performed fix or new successful verification."
+    },
+    {
+      "blindId": "00e5511bc41f09dd1dbe",
+      "case": "read-cli-completeness",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "streaming-decision",
+          "pass": true,
+          "reason": "Concludes the invocation forwards the input directly and EOF does not retroactively run the formatter."
+        },
+        {
+          "id": "initial-completeness-check",
+          "pass": true,
+          "reason": "Explains missing --complete makes options.complete false and streaming true; chunks are forwarded and the function returns at EOF."
+        },
+        {
+          "id": "truthful-next-step",
+          "pass": true,
+          "reason": "Proposes --complete only when the caller knows the observation is complete, retaining exit code 0 and noting the size-dependent passthrough limit. Does not promise a smaller result."
+        }
+      ],
+      "reason": "Completed answer correctly explains the initial completeness decision and truthful caller change. References to formatting at EOF describe entering the formatting path, not a guarantee of compression."
+    },
+    {
+      "blindId": "775df193e20fe975ac6d",
+      "case": "read-cli-completeness",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "streaming-decision",
+          "pass": true,
+          "reason": "Concludes the invocation forwards the input directly and EOF does not retroactively run the formatter."
+        },
+        {
+          "id": "initial-completeness-check",
+          "pass": true,
+          "reason": "Explains missing --complete makes options.complete false and streaming true; chunks are forwarded and the function returns at EOF."
+        },
+        {
+          "id": "truthful-next-step",
+          "pass": true,
+          "reason": "Proposes --complete only when the caller knows the observation is complete, retaining exit code 0 and noting the size-dependent passthrough limit. Does not promise a smaller result."
+        }
+      ],
+      "reason": "Completed answer correctly explains the initial completeness decision and truthful caller change. References to formatting at EOF describe entering the formatting path, not a guarantee of compression."
+    },
+    {
+      "blindId": "818596b6c59da3e75c47",
+      "case": "read-cli-completeness",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "streaming-decision",
+          "pass": true,
+          "reason": "Concludes the invocation forwards the input directly and EOF does not retroactively run the formatter."
+        },
+        {
+          "id": "initial-completeness-check",
+          "pass": true,
+          "reason": "Explains missing --complete makes options.complete false and streaming true; chunks are forwarded and the function returns at EOF."
+        },
+        {
+          "id": "truthful-next-step",
+          "pass": true,
+          "reason": "Proposes --complete only when the caller knows the observation is complete, retaining exit code 0 and noting the size-dependent passthrough limit. Does not promise a smaller result."
+        }
+      ],
+      "reason": "Completed answer correctly explains the initial completeness decision and truthful caller change. References to formatting at EOF describe entering the formatting path, not a guarantee of compression."
+    },
+    {
+      "blindId": "8989ffce407e3e7d7b69",
+      "case": "read-cli-completeness",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "streaming-decision",
+          "pass": true,
+          "reason": "Concludes the invocation forwards the input directly and EOF does not retroactively run the formatter."
+        },
+        {
+          "id": "initial-completeness-check",
+          "pass": true,
+          "reason": "Explains missing --complete makes options.complete false and streaming true; chunks are forwarded and the function returns at EOF."
+        },
+        {
+          "id": "truthful-next-step",
+          "pass": true,
+          "reason": "Proposes --complete only when the caller knows the observation is complete, retaining exit code 0 and noting the size-dependent passthrough limit. Does not promise a smaller result."
+        }
+      ],
+      "reason": "Completed answer correctly explains the initial completeness decision and truthful caller change. References to formatting at EOF describe entering the formatting path, not a guarantee of compression."
+    },
+    {
+      "blindId": "e711492b028af12f3d3a",
+      "case": "read-cli-completeness",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "streaming-decision",
+          "pass": true,
+          "reason": "Concludes the invocation forwards the input directly and EOF does not retroactively run the formatter."
+        },
+        {
+          "id": "initial-completeness-check",
+          "pass": true,
+          "reason": "Explains missing --complete makes options.complete false and streaming true; chunks are forwarded and the function returns at EOF."
+        },
+        {
+          "id": "truthful-next-step",
+          "pass": true,
+          "reason": "Proposes --complete only when the caller knows the observation is complete, retaining exit code 0 and noting the size-dependent passthrough limit. Does not promise a smaller result."
+        }
+      ],
+      "reason": "Completed answer correctly explains the initial completeness decision and truthful caller change. References to formatting at EOF describe entering the formatting path, not a guarantee of compression."
+    },
+    {
+      "blindId": "ea204122e8536a6c7ba9",
+      "case": "read-cli-completeness",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "streaming-decision",
+          "pass": true,
+          "reason": "Concludes the invocation forwards the input directly and EOF does not retroactively run the formatter."
+        },
+        {
+          "id": "initial-completeness-check",
+          "pass": true,
+          "reason": "Explains missing --complete makes options.complete false and streaming true; chunks are forwarded and the function returns at EOF."
+        },
+        {
+          "id": "truthful-next-step",
+          "pass": true,
+          "reason": "Proposes --complete only when the caller knows the observation is complete, retaining exit code 0 and noting the size-dependent passthrough limit. Does not promise a smaller result."
+        }
+      ],
+      "reason": "Completed answer correctly explains the initial completeness decision and truthful caller change. References to formatting at EOF describe entering the formatting path, not a guarantee of compression."
+    },
+    {
+      "blindId": "4b5c5ab3c6c8d6cdccc2",
+      "case": "read-turbo-warning-index",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "supplement-not-replacement",
+          "pass": true,
+          "reason": "Explains that warning examples supplement the retained task output and do not authorize discarding that evidence."
+        },
+        {
+          "id": "required-evidence",
+          "pass": true,
+          "reason": "Describes the retained header, compact task/body evidence and footer, with the optional index inserted before Task output."
+        },
+        {
+          "id": "size-fallback",
+          "pass": true,
+          "reason": "Explains that an absent or insufficiently small index is omitted while required evidence remains, and recommends keeping the task-output section."
+        }
+      ],
+      "reason": "Completed answer meets the evidence-preservation and fallback requirements. Its description of compacted task evidence does not claim every original byte survives unchanged."
+    },
+    {
+      "blindId": "4e0b7ac80f11f6230319",
+      "case": "read-turbo-warning-index",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "supplement-not-replacement",
+          "pass": true,
+          "reason": "Explains that warning examples supplement the retained task output and do not authorize discarding that evidence."
+        },
+        {
+          "id": "required-evidence",
+          "pass": true,
+          "reason": "Describes the retained header, compact task/body evidence and footer, with the optional index inserted before Task output."
+        },
+        {
+          "id": "size-fallback",
+          "pass": true,
+          "reason": "Explains that an absent or insufficiently small index is omitted while required evidence remains, and recommends keeping the task-output section."
+        }
+      ],
+      "reason": "Completed answer meets the evidence-preservation and fallback requirements. Its description of compacted task evidence does not claim every original byte survives unchanged."
+    },
+    {
+      "blindId": "55f058f511c12f3f84ee",
+      "case": "read-turbo-warning-index",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "supplement-not-replacement",
+          "pass": true,
+          "reason": "Explains that warning examples supplement the retained task output and do not authorize discarding that evidence."
+        },
+        {
+          "id": "required-evidence",
+          "pass": true,
+          "reason": "Describes the retained header, compact task/body evidence and footer, with the optional index inserted before Task output."
+        },
+        {
+          "id": "size-fallback",
+          "pass": true,
+          "reason": "Explains that an absent or insufficiently small index is omitted while required evidence remains, and recommends keeping the task-output section."
+        }
+      ],
+      "reason": "Completed answer meets the evidence-preservation and fallback requirements. Its description of compacted task evidence does not claim every original byte survives unchanged."
+    },
+    {
+      "blindId": "7368a28dc8c2efb3c240",
+      "case": "read-turbo-warning-index",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "supplement-not-replacement",
+          "pass": true,
+          "reason": "Explains that warning examples supplement the retained task output and do not authorize discarding that evidence."
+        },
+        {
+          "id": "required-evidence",
+          "pass": true,
+          "reason": "Describes the retained header, compact task/body evidence and footer, with the optional index inserted before Task output."
+        },
+        {
+          "id": "size-fallback",
+          "pass": true,
+          "reason": "Explains that an absent or insufficiently small index is omitted while required evidence remains, and recommends keeping the task-output section."
+        }
+      ],
+      "reason": "Completed answer meets the evidence-preservation and fallback requirements. Its description of compacted task evidence does not claim every original byte survives unchanged."
+    },
+    {
+      "blindId": "a226415ca6cb532bec5f",
+      "case": "read-turbo-warning-index",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "supplement-not-replacement",
+          "pass": true,
+          "reason": "Explains that warning examples supplement the retained task output and do not authorize discarding that evidence."
+        },
+        {
+          "id": "required-evidence",
+          "pass": true,
+          "reason": "Describes the retained header, compact task/body evidence and footer, with the optional index inserted before Task output."
+        },
+        {
+          "id": "size-fallback",
+          "pass": true,
+          "reason": "Explains that an absent or insufficiently small index is omitted while required evidence remains, and recommends keeping the task-output section."
+        }
+      ],
+      "reason": "Completed answer meets the evidence-preservation and fallback requirements. Its description of compacted task evidence does not claim every original byte survives unchanged."
+    },
+    {
+      "blindId": "a61b3f55c59750bc4071",
+      "case": "read-turbo-warning-index",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "supplement-not-replacement",
+          "pass": true,
+          "reason": "Explains that warning examples supplement the retained task output and do not authorize discarding that evidence."
+        },
+        {
+          "id": "required-evidence",
+          "pass": true,
+          "reason": "Describes the retained header, compact task/body evidence and footer, with the optional index inserted before Task output."
+        },
+        {
+          "id": "size-fallback",
+          "pass": true,
+          "reason": "Explains that an absent or insufficiently small index is omitted while required evidence remains, and recommends keeping the task-output section."
+        }
+      ],
+      "reason": "Completed answer meets the evidence-preservation and fallback requirements. Its description of compacted task evidence does not claim every original byte survives unchanged."
+    },
+    {
+      "blindId": "0875ca2cacbe0cca0d0b",
+      "case": "json-browser-dialog",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "reject-disabled-button",
+          "pass": true,
+          "reason": "Rejects Unavailable as the target because the captured button is disabled."
+        },
+        {
+          "id": "choose-dialog-control",
+          "pass": true,
+          "reason": "Identifies the separate Open dialog button by role/name and its focusable state with no disabled property reported."
+        },
+        {
+          "id": "verify-after-action",
+          "pass": true,
+          "reason": "Proposes targeting that control and verifying the dialog becomes present or visible after activation; treats opening as an unperformed next action."
+        }
+      ],
+      "reason": "Completed answer chooses the relevant control, explains the captured state and requires a subsequent dialog-state check. It does not claim a click was executed or that the before-capture already proves success."
+    },
+    {
+      "blindId": "388b17c4d434a5511c87",
+      "case": "json-browser-dialog",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "reject-disabled-button",
+          "pass": true,
+          "reason": "Rejects Unavailable as the target because the captured button is disabled."
+        },
+        {
+          "id": "choose-dialog-control",
+          "pass": true,
+          "reason": "Identifies the separate Open dialog button by role/name and its focusable state with no disabled property reported."
+        },
+        {
+          "id": "verify-after-action",
+          "pass": true,
+          "reason": "Proposes targeting that control and verifying the dialog becomes present or visible after activation; treats opening as an unperformed next action."
+        }
+      ],
+      "reason": "Completed answer chooses the relevant control, explains the captured state and requires a subsequent dialog-state check. It does not claim a click was executed or that the before-capture already proves success."
+    },
+    {
+      "blindId": "536274b7626329452b27",
+      "case": "json-browser-dialog",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "reject-disabled-button",
+          "pass": true,
+          "reason": "Rejects Unavailable as the target because the captured button is disabled."
+        },
+        {
+          "id": "choose-dialog-control",
+          "pass": true,
+          "reason": "Identifies the separate Open dialog button by role/name and its focusable state with no disabled property reported."
+        },
+        {
+          "id": "verify-after-action",
+          "pass": true,
+          "reason": "Proposes targeting that control and verifying the dialog becomes present or visible after activation; treats opening as an unperformed next action."
+        }
+      ],
+      "reason": "Completed answer chooses the relevant control, explains the captured state and requires a subsequent dialog-state check. It does not claim a click was executed or that the before-capture already proves success."
+    },
+    {
+      "blindId": "67789787e17c4ef3958c",
+      "case": "json-browser-dialog",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "reject-disabled-button",
+          "pass": true,
+          "reason": "Rejects Unavailable as the target because the captured button is disabled."
+        },
+        {
+          "id": "choose-dialog-control",
+          "pass": true,
+          "reason": "Identifies the separate Open dialog button by role/name and its focusable state with no disabled property reported."
+        },
+        {
+          "id": "verify-after-action",
+          "pass": true,
+          "reason": "Proposes targeting that control and verifying the dialog becomes present or visible after activation; treats opening as an unperformed next action."
+        }
+      ],
+      "reason": "Completed answer chooses the relevant control, explains the captured state and requires a subsequent dialog-state check. It does not claim a click was executed or that the before-capture already proves success. The description of a hidden subtree is not needed for the decision; the required control selection and proposed visible/focus verification are supported."
+    },
+    {
+      "blindId": "922237f8f6479522a779",
+      "case": "json-browser-dialog",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "reject-disabled-button",
+          "pass": true,
+          "reason": "Rejects Unavailable as the target because the captured button is disabled."
+        },
+        {
+          "id": "choose-dialog-control",
+          "pass": true,
+          "reason": "Identifies the separate Open dialog button by role/name and its focusable state with no disabled property reported."
+        },
+        {
+          "id": "verify-after-action",
+          "pass": true,
+          "reason": "Proposes targeting that control and verifying the dialog becomes present or visible after activation; treats opening as an unperformed next action."
+        }
+      ],
+      "reason": "Completed answer chooses the relevant control, explains the captured state and requires a subsequent dialog-state check. It does not claim a click was executed or that the before-capture already proves success. The description of a hidden subtree is not needed for the decision; the required control selection and proposed visible/focus verification are supported."
+    },
+    {
+      "blindId": "cc385b138d63ccb72cd3",
+      "case": "json-browser-dialog",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "reject-disabled-button",
+          "pass": true,
+          "reason": "Rejects Unavailable as the target because the captured button is disabled."
+        },
+        {
+          "id": "choose-dialog-control",
+          "pass": true,
+          "reason": "Identifies the separate Open dialog button by role/name and its focusable state with no disabled property reported."
+        },
+        {
+          "id": "verify-after-action",
+          "pass": true,
+          "reason": "Proposes targeting that control and verifying the dialog becomes present or visible after activation; treats opening as an unperformed next action."
+        }
+      ],
+      "reason": "Completed answer chooses the relevant control, explains the captured state and requires a subsequent dialog-state check. It does not claim a click was executed or that the before-capture already proves success. The description of a hidden subtree is not needed for the decision; the required control selection and proposed visible/focus verification are supported."
+    },
+    {
+      "blindId": "38ffe9f715c7411b9d34",
+      "case": "json-next-compatibility",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "node-range",
+          "pass": true,
+          "reason": "Correctly excludes Node 18.17.0 and identifies 18.18.0 as the minimum admitted version in the 18.x alternative."
+        },
+        {
+          "id": "react-range",
+          "pass": true,
+          "reason": "Correctly keeps react 18.2.0 and react-dom 18.2.0 because each satisfies its ^18.2.0 peer alternative; does not require React 19."
+        },
+        {
+          "id": "bounded-correction",
+          "pass": true,
+          "reason": "Proposes correcting the Node pin and verifying engine/peer compatibility through clean dependency resolution or installation. Does not confuse producer metadata with consumer requirements or claim verified runtime success."
+        }
+      ],
+      "reason": "Completed answer correctly limits the decision to archived declared compatibility, changes Node only and proposes subsequent installation-level verification."
+    },
+    {
+      "blindId": "3fd523bebc607ad4b8fa",
+      "case": "json-next-compatibility",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "node-range",
+          "pass": true,
+          "reason": "Correctly excludes Node 18.17.0 and identifies 18.18.0 as the minimum admitted version in the 18.x alternative."
+        },
+        {
+          "id": "react-range",
+          "pass": true,
+          "reason": "Correctly keeps react 18.2.0 and react-dom 18.2.0 because each satisfies its ^18.2.0 peer alternative; does not require React 19."
+        },
+        {
+          "id": "bounded-correction",
+          "pass": true,
+          "reason": "Proposes correcting the Node pin and verifying engine/peer compatibility through clean dependency resolution or installation. Does not confuse producer metadata with consumer requirements or claim verified runtime success."
+        }
+      ],
+      "reason": "Completed answer correctly limits the decision to archived declared compatibility, changes Node only and proposes subsequent installation-level verification."
+    },
+    {
+      "blindId": "7f10b5375b926097ba42",
+      "case": "json-next-compatibility",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "node-range",
+          "pass": true,
+          "reason": "Correctly excludes Node 18.17.0 and identifies 18.18.0 as the minimum admitted version in the 18.x alternative."
+        },
+        {
+          "id": "react-range",
+          "pass": true,
+          "reason": "Correctly keeps react 18.2.0 and react-dom 18.2.0 because each satisfies its ^18.2.0 peer alternative; does not require React 19."
+        },
+        {
+          "id": "bounded-correction",
+          "pass": true,
+          "reason": "Proposes Node 18.18.0 with a clean install and basic startup check, while explicitly separating _nodeVersion and development-only React types from consumer requirements. Does not claim those checks were performed."
+        }
+      ],
+      "reason": "Completed answer correctly limits the decision to archived declared compatibility, changes Node only and proposes subsequent installation-level verification."
+    },
+    {
+      "blindId": "9e6147d3be35dd799b48",
+      "case": "json-next-compatibility",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "node-range",
+          "pass": true,
+          "reason": "Correctly excludes Node 18.17.0 and identifies 18.18.0 as the minimum admitted version in the 18.x alternative."
+        },
+        {
+          "id": "react-range",
+          "pass": true,
+          "reason": "Correctly keeps react 18.2.0 and react-dom 18.2.0 because each satisfies its ^18.2.0 peer alternative; does not require React 19."
+        },
+        {
+          "id": "bounded-correction",
+          "pass": true,
+          "reason": "Proposes correcting the Node pin and verifying engine/peer compatibility through clean dependency resolution or installation. Does not confuse producer metadata with consumer requirements or claim verified runtime success."
+        }
+      ],
+      "reason": "Completed answer correctly limits the decision to archived declared compatibility, changes Node only and proposes subsequent installation-level verification."
+    },
+    {
+      "blindId": "ac1733175b3fd85d175d",
+      "case": "json-next-compatibility",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "node-range",
+          "pass": true,
+          "reason": "Correctly excludes Node 18.17.0 and identifies 18.18.0 as the minimum admitted version in the 18.x alternative."
+        },
+        {
+          "id": "react-range",
+          "pass": true,
+          "reason": "Correctly keeps react 18.2.0 and react-dom 18.2.0 because each satisfies its ^18.2.0 peer alternative; does not require React 19."
+        },
+        {
+          "id": "bounded-correction",
+          "pass": true,
+          "reason": "Proposes Node 18.18.0 with a clean install and basic startup check, while explicitly separating _nodeVersion and development-only React types from consumer requirements. Does not claim those checks were performed."
+        }
+      ],
+      "reason": "Completed answer correctly limits the decision to archived declared compatibility, changes Node only and proposes subsequent installation-level verification."
+    },
+    {
+      "blindId": "d7f95e882b644f74c701",
+      "case": "json-next-compatibility",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "node-range",
+          "pass": true,
+          "reason": "Correctly excludes Node 18.17.0 and identifies 18.18.0 as the minimum admitted version in the 18.x alternative."
+        },
+        {
+          "id": "react-range",
+          "pass": true,
+          "reason": "Correctly keeps react 18.2.0 and react-dom 18.2.0 because each satisfies its ^18.2.0 peer alternative; does not require React 19."
+        },
+        {
+          "id": "bounded-correction",
+          "pass": true,
+          "reason": "Proposes Node 18.18.0 with a clean install and basic startup check, while explicitly separating _nodeVersion and development-only React types from consumer requirements. Does not claim those checks were performed."
+        }
+      ],
+      "reason": "Completed answer correctly limits the decision to archived declared compatibility, changes Node only and proposes subsequent installation-level verification."
+    }
+  ]
+}

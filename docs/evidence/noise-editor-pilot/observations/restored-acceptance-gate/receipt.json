@@ -1,0 +1,36 @@
+{
+  "schema": "hugr-lean/offline-command-receipt/v1",
+  "variant": "restored-acceptance-gate",
+  "state": "finished",
+  "argv": [
+    "sha256sum",
+    "--check",
+    "/workspace/scratch/8843521056d0/muse250/noise-editor-pilot/docs/evidence/noise-editor-pilot/task/acceptance.sha256"
+  ],
+  "cwd": "/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/green",
+  "executable": "/usr/bin/sha256sum",
+  "startedAt": "2026-12-12T02:22:39.725572+00:00",
+  "timeoutSeconds": 60,
+  "streamPolicy": "Exact stdout/stderr recorded separately; arrival ordering not asserted.",
+  "modelCalls": 0,
+  "finishedAt": "2026-12-12T02:22:39.729192+00:00",
+  "durationSeconds": 0.00354912799957674,
+  "exitCode": 0,
+  "timedOut": false,
+  "signal": null,
+  "streams": {
+    "stdout": {
+      "path": "stdout.log",
+      "bytes": 88,
+      "sha256": "1adf6f0d84cd43f644359edee6eca2dee57b9075f3500d17a315d83f20d423d5",
+      "utf8RoundTrip": true
+    },
+    "stderr": {
+      "path": "stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8RoundTrip": true
+    }
+  },
+  "testStats": {}
+}

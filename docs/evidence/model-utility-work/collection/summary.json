@@ -1,0 +1,65 @@
+{
+  "schema": "hugr-lean/repair-recount/v1",
+  "planSha256": "ba553cb78856bafd415d8ae6eca372338632eae2b6a52c597a5619710966f5e6",
+  "integrityPassed": true,
+  "infrastructurePassed": true,
+  "allSlotsStarted": true,
+  "completeAccounting": true,
+  "requestsAttempted": 82,
+  "knownUsage": {
+    "input": 2049730,
+    "output": 81447,
+    "total": 2131177
+  },
+  "attemptsWithUnknownUsage": 0,
+  "historicalKnownTokens": 1005554,
+  "historicalUniqueGenerationIds": 235,
+  "currentUniqueGenerationIds": 82,
+  "historicalPlusCurrentKnownTokens": 3136731,
+  "knownReportedCost": 0,
+  "attemptsWithUnknownCost": 0,
+  "accounting": "Input + output = total. Reasoning is within output; cached input is within input. Unknown usage is not zero.",
+  "measurement": "Observation bytes describe presentations, not full provider input tokens. All recorded attempts remain included.",
+  "groups": {
+    "native": {
+      "slots": 3,
+      "started": 3,
+      "completeFinals": 0,
+      "verifiedRepairs": 0,
+      "knownUsage": {
+        "input": 856239,
+        "output": 31372,
+        "total": 887611
+      },
+      "attemptsWithUnknownUsage": 0,
+      "observationBytes": {
+        "originalBytes": 255996,
+        "presentedBytes": 255996,
+        "recallBytes": 0
+      }
+    },
+    "lean": {
+      "slots": 3,
+      "started": 3,
+      "completeFinals": 0,
+      "verifiedRepairs": 1,
+      "knownUsage": {
+        "input": 1193491,
+        "output": 50075,
+        "total": 1243566
+      },
+      "attemptsWithUnknownUsage": 0,
+      "observationBytes": {
+        "originalBytes": 332344,
+        "presentedBytes": 151590,
+        "recallBytes": 59644
+      }
+    }
+  },
+  "totalTokenChangePercent": 40.102589985928525,
+  "blindPacketSha256": "22a1b2b7f024be26b29f31360dafa3a5d7c9f82b3cc62a9cd1af89d2e925bf1c",
+  "blindMappingSha256": "fd30b4142014532f130e6dea6cdc96f1b0da8b2a4eddb28f81bb9207f8a65465",
+  "errors": [],
+  "infrastructure": [],
+  "limitations": []
+}

@@ -1,5 +1,21 @@
 # Delivery status
 
+## Utility campaign baseline and candidate — 2026-12-12
+
+The campaign audits published **v0.8.0**, source
+`624da70d48e601b9e602790db987ecf7e57284d3`, and published archive SHA-256
+`e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687`.
+The [published-artifact audit](https://github.com/gustavomhss/HuGR-Lean/pull/248)
+and [consolidated campaign ledger](plans/LEAN-UTILITY-CAMPAIGN.md) provide its scope
+and evidence. This is a pinned baseline, not a new registry-latest lookup.
+
+The correction stack #250 → #251 → #252 remains **draft and unreleased**. Its
+current candidate keeps the validated corrections and withdraws the later read
+and JSON experiments. Neither its package manifest nor its Linux validation
+publishes a version or extends native-host/economic claims beyond the retained
+evidence. The following 8 December section records the earlier pre-publication
+state and is retained as history.
+
 ## 0.8.0 delivery and qualification — 2026-12-08
 
 - **Published:** [v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) remains the latest public npm/GitHub artifact.

@@ -1,0 +1,33 @@
+{
+  "schema": "hugr-lean/work-final-presence-correction/v1",
+  "measuredSource": "ef9ce87b873aaaa90c654058a7d6acea681fd675",
+  "originalFixCommit": "2587214a5550196ae7ec1b348fe4c06ec5aa8c85",
+  "correctedAuditorSha256": "12e47ce868c6a587fe9ab773565216fcfa3fed79ebd3f68e1a2be6e948fd768d",
+  "freshReplayPassed": true,
+  "newModelCalls": 0,
+  "callsByteIdentical": true,
+  "summaryUnchangedApartFromFreshBlindIdentifiers": true,
+  "tasksChangesOnly": [
+    {
+      "slot": "r1-lean",
+      "field": "modelCompletion.finalTextPresent",
+      "before": true,
+      "after": false
+    },
+    {
+      "slot": "r2-native",
+      "field": "modelCompletion.finalTextPresent",
+      "before": true,
+      "after": false
+    },
+    {
+      "slot": "r3-native",
+      "field": "modelCompletion.finalTextPresent",
+      "before": true,
+      "after": false
+    }
+  ],
+  "originalTasksSha256": "47f35864daa917fc2b8d8d02ef56c43a5200ae8db3dc9bdf81892dbfc37ff382",
+  "correctedTasksSha256": "e059d9df2021ec84e5191d1b8cd4db395e2d05b676d5b43f8482a0752e9c9c41",
+  "originalArtifactUntouched": true
+}

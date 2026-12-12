@@ -2,7 +2,22 @@
 
 ## Current version and delivery source
 
-The latest versioned publication remains [v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0). At the 8 December 2026 closeout, #232 had merged the qualified 0.8.0 source into delivery, but its manifest version did not identify a published npm or GitHub artifact. Do not transfer the v0.7.0 attestation, registry metadata or release evidence to 0.8.0. See [delivery status](DELIVERY.md), [release gate](RELEASE.md), [extension guide](EXTENSIONS.md) and [showcase claim sheet](SHOWCASE-0.8.0.md).
+As of the 12 December utility-campaign closeout, the audited published baseline is
+**v0.8.0**, source `624da70d48e601b9e602790db987ecf7e57284d3`, published archive SHA-256
+`e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687`.
+See the [published-artifact audit](https://github.com/gustavomhss/HuGR-Lean/pull/248)
+and [current campaign disposition](plans/LEAN-UTILITY-CAMPAIGN.md). The #250–#252
+correction candidate is draft and unreleased; its build does not inherit the
+published archive's identity. This statement identifies the campaign baseline,
+not the current registry's latest tag.
+
+**Historical 8 December closeout:** the latest publication then remained
+[v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0). #232 had merged
+the qualified 0.8.0 source into delivery, but its manifest version did not identify
+a published artifact. The receipts below retain their original dates and scope;
+do not transfer the v0.7.0 attestation or registry evidence to 0.8.0. See
+[delivery status](DELIVERY.md), [release gate](RELEASE.md), [extension guide](EXTENSIONS.md)
+and [showcase claim sheet](SHOWCASE-0.8.0.md).
 
 ## Qualified 0.8.0 candidate — immutable rehearsal evidence
 

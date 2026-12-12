@@ -1,0 +1,60 @@
+{
+  "schema": "hugr-lean/tap-preservation-evidence/v1",
+  "measuredCandidate": "ef9ce87b873aaaa90c654058a7d6acea681fd675",
+  "collectionRun": 48925411826,
+  "modelCallsForSubsequentFix": 0,
+  "validatedLocalProductCommit": "91bc093ff2bc5201313cb31ae20a4f5e5924b20a",
+  "integratedProductCommit": "0a55bbfca02122e9d6c37c6048bb74bbc496b19b",
+  "integrationBase": "21aaebd645aa0cac327a81e55b76de7650efb533",
+  "productionAndPackagingSourcesIdentical": true,
+  "integrationNote": "The local validated guard was cherry-picked unchanged onto the concurrent reporting correction. Original proof receipts retain the source identity used at execution; the measured pilot is unchanged.",
+  "sourceFiles": {
+    "src/core/summarize.ts": {
+      "sha256": "5556eac5974e2bbd53aa7cfd045c4a20144188c916b1d35c39ed9f35368a18e5",
+      "bytes": 15969
+    },
+    "tests/summarize-preservation.test.ts": {
+      "sha256": "8a8165205d342fd387cbb93f513e59ecae6a441188fff4bf4ef2d9f14d8d3f76",
+      "bytes": 21387
+    },
+    "fixtures/summarize/SOURCES.md": {
+      "sha256": "1edc40a30396f27b4e652177a3e023c5bcee42fdcbb07e30f348aed9feef32e6",
+      "bytes": 1175
+    },
+    "fixtures/summarize/node-tap-real-failure.txt": {
+      "sha256": "4c590a20881ca871fc798547801eec593c79a50acb97d726da6faf33ed9f254b",
+      "bytes": 10895
+    }
+  },
+  "installedRegression": {
+    "path": "scripts/model-utility-work/test_presentation.mjs",
+    "sha256": "81a279c992ff84092825a1c31070c5ed0a0b6caba191bf83d8983702004abca1",
+    "bytes": 12374
+  },
+  "files": {
+    "README.md": {
+      "sha256": "62e6f04c73b36e2908b2839c63d75cca69f166fa76ec0adfcb6a448eb3490e07",
+      "bytes": 3046
+    },
+    "tap-after-fix-package.tgz": {
+      "sha256": "c04c63527a944e1a5d57e4c52b6821baf81783d9ad1076d1ccf957adf10bae10",
+      "bytes": 426537
+    },
+    "tap-after-fix.json": {
+      "sha256": "c6904afc3243363a9134fb1f4ecbc6144c5abd4dd5236670606675b0e39a76a7",
+      "bytes": 738
+    },
+    "tap-before-fix.json": {
+      "sha256": "19cdb6ecb2def15459569f6ebe19f8a4f9543622decf67cc3295d3716ecc4df0",
+      "bytes": 787
+    },
+    "tap-installed-tests.log": {
+      "sha256": "ece565bc81028a5f9defaab2460a8dd1f1ce80676e923eb604c3e7cc7d8e51f5",
+      "bytes": 1040
+    },
+    "trace-diagnosis.json": {
+      "sha256": "40f0913e06cd951671b602dc7165b4858d21ddf5536bdd7279ac4b3ba52b4434",
+      "bytes": 24576
+    }
+  }
+}

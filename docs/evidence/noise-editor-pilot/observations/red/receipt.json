@@ -1,0 +1,61 @@
+{
+  "schema": "hugr-lean/offline-command-receipt/v1",
+  "variant": "red",
+  "state": "finished",
+  "argv": [
+    "node",
+    "--import",
+    "tsx",
+    "--test",
+    "--test-reporter=tap",
+    "tests/noise-editor-collision.test.ts"
+  ],
+  "cwd": "/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/red",
+  "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+  "startedAt": "2026-12-12T02:21:01.227375+00:00",
+  "timeoutSeconds": 60,
+  "acceptanceBefore": {
+    "tests/noise-editor-collision.test.ts": "cb9ee6fc2daee90bba28ecfb5fc151eb77b09cbaca5f8962a17704359d6d6907",
+    "tests/noise-editor-json-reference-proof.ts": "4e213759e98a7f4ff3e2ee34e032301d7406494572b68f64d678289b1ff760f3"
+  },
+  "streamPolicy": "Exact stdout/stderr recorded separately; arrival ordering not asserted.",
+  "modelCalls": 0,
+  "finishedAt": "2026-12-12T02:21:01.644159+00:00",
+  "durationSeconds": 0.4167017150030006,
+  "exitCode": 1,
+  "signal": null,
+  "timedOut": false,
+  "acceptanceAfter": {
+    "tests/noise-editor-collision.test.ts": "cb9ee6fc2daee90bba28ecfb5fc151eb77b09cbaca5f8962a17704359d6d6907",
+    "tests/noise-editor-json-reference-proof.ts": "4e213759e98a7f4ff3e2ee34e032301d7406494572b68f64d678289b1ff760f3"
+  },
+  "streams": {
+    "stdout": {
+      "path": "stdout.log",
+      "bytes": 11300,
+      "sha256": "3c7ff0b00f76f88a17bc3a4e3a10996e82824dc09325dac120c9bc6d4f00ba7e",
+      "utf8RoundTrip": true
+    },
+    "stderr": {
+      "path": "stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8RoundTrip": true
+    }
+  },
+  "testStats": {
+    "tests": 5,
+    "pass": 2,
+    "fail": 3,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "subtests": [
+    "reference frames abstain when a decoded string equals an emitted @N label",
+    "reference collisions include nested definitions, array values and JSON keys",
+    "reference collisions match complete emitted identifiers including multiple digits",
+    "noncolliding reference-shaped strings keep lossless compaction",
+    "row-only and derived frames ignore references that are not emitted"
+  ]
+}

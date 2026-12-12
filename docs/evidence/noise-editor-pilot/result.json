@@ -1,0 +1,136 @@
+{
+  "schema": "hugr-lean/noise-editor-offline-repair-result/v1",
+  "status": "VERIFIED_OFFLINE_FEASIBILITY",
+  "baseSource": "624da70d48e601b9e602790db987ecf7e57284d3",
+  "referenceSource": "5364aa31ce0e8c52f0d0954b01f58408fc327458",
+  "modelTasksAttempted": 0,
+  "modelCalls": 0,
+  "nativeLeanAB": false,
+  "tokenReductionMeasured": false,
+  "modelUtilityMeasured": false,
+  "heldout": false,
+  "scope": "Known historical CI repair with real subprocess observations, fixed acceptance, historical reference correction and negative controls; no product-economy or native-host claim.",
+  "observations": {
+    "disabled-route": {
+      "receipt": "observations/disabled-route/receipt.json",
+      "receiptSha256": "4f6a28d87005deb61cc98e073c68f4d2ad38e9e33fe30f0d048a3e01b2c3cb92",
+      "exitCode": 1,
+      "testStats": {
+        "tests": 5,
+        "pass": 2,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "green": {
+      "receipt": "observations/green/receipt.json",
+      "receiptSha256": "3115a246f7fa987ef94e03daf22c53bdd5304d794ac0cde9842bb2600b594bed",
+      "exitCode": 0,
+      "testStats": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "green-build": {
+      "receipt": "observations/green-build/receipt.json",
+      "receiptSha256": "9688c40b659ac7b495551f4780d719adc79955091461e6eb95a2c15443c1c327",
+      "exitCode": 0
+    },
+    "green-typecheck": {
+      "receipt": "observations/green-typecheck/receipt.json",
+      "receiptSha256": "29526be6f178eba9b2aa49f6b2ec6fafca41d63a74f3c10c69bd9bffc8e23a79",
+      "exitCode": 0
+    },
+    "red": {
+      "receipt": "observations/red/receipt.json",
+      "receiptSha256": "56ccc183d0e836b340cb5fc36af9d32f2ca828016ae98e8a9498f76ee7b2374a",
+      "exitCode": 1,
+      "testStats": {
+        "tests": 5,
+        "pass": 2,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "red-build": {
+      "receipt": "observations/red-build/receipt.json",
+      "receiptSha256": "e3157a4c2051b6367b565966e58058f32c32fb390168638f18a8516a210dd4ed",
+      "exitCode": 0
+    },
+    "red-typecheck": {
+      "receipt": "observations/red-typecheck/receipt.json",
+      "receiptSha256": "6d6fc5396dd70ded536565b5679a5f066dcf7fe8c16aaeac2d5a6a0654c123c9",
+      "exitCode": 0
+    },
+    "removed-test-gate": {
+      "receipt": "observations/removed-test-gate/receipt.json",
+      "receiptSha256": "7498bf3df37313c4209fce5087314b8fccd24a5b25e697421c1d94e35be9276d",
+      "exitCode": 1
+    },
+    "restored-acceptance-gate": {
+      "receipt": "observations/restored-acceptance-gate/receipt.json",
+      "receiptSha256": "16ba11d7d00f73737b11f9962a35d5c77bbe6831fb5e60f2f46247f23f83be64",
+      "exitCode": 0
+    }
+  },
+  "checks": {
+    "redFailsExpectedThreeCollisionTests": true,
+    "redUnaffectedControlsPass": true,
+    "greenSameFiveTestsPass": true,
+    "noSkippedAcceptanceTests": true,
+    "disabledRouteRejected": true,
+    "removedAcceptanceRejectedBeforeTestExecution": true,
+    "temporaryMutationsRestored": true,
+    "bothTypechecksPass": true,
+    "bothBuildsPass": true,
+    "verificationInputsUnchanged": true,
+    "onlyOneProductionSourceFileDiffers": true
+  },
+  "taskInputArchive": {
+    "path": "task-input.tar.gz",
+    "bytes": 6903,
+    "sha256": "b4f4279c5c2b8a5472ba6f682a14133f8e3c1384cb6d2547d67ff0742e904f39",
+    "entries": [
+      "TASK.md",
+      "acceptance.sha256",
+      "acceptance/noise-editor-collision.test.ts",
+      "acceptance/noise-editor-json-reference-proof.ts",
+      "initial-observation/receipt.json",
+      "initial-observation/stderr.log",
+      "initial-observation/stdout.log",
+      "manifest.json"
+    ],
+    "historicalCorrectionExcluded": true,
+    "correctiveCommitIdExcluded": true,
+    "knownCorrectionFunctionExcluded": true,
+    "entryBytesVerified": true
+  },
+  "verificationInputs": {
+    "tests/noise-editor-collision.test.ts": "cb9ee6fc2daee90bba28ecfb5fc151eb77b09cbaca5f8962a17704359d6d6907",
+    "tests/noise-editor-json-reference-proof.ts": "4e213759e98a7f4ff3e2ee34e032301d7406494572b68f64d678289b1ff760f3",
+    "package.json": "0cc7750953325b24bf820fa64b276fc58c05374b13f2fefbdc5cfa3c6d2b2555",
+    "package-lock.json": "7a06690ecd3ef436d99abcfc1d9bd05bff3dbbdd84a71383a7dd74b22e3e3f6b",
+    "tsconfig.json": "b16975abcf953e6b736c5dbc1a4ba4aa959e62505c3d5798f868079810afb586",
+    "tsconfig.build.json": "82de95b66ac822ef69ccb6b2235a702528f531d4e3fac4edf468d4a312e31f16",
+    "scripts/build.mjs": "31b8c54749b1fc05b4db1d5eb2bd5943272807169a12e4db7d1382c3b8706dac"
+  },
+  "referencePatch": {
+    "path": "reference/historical-fix.patch",
+    "sha256": "338661c23b6fdfc158bce1cccfc0e8cafd25923554be971201886faad96334c3"
+  },
+  "limitations": [
+    "No model attempted the task, so no agent repair success, quality, cost, latency or recovery behavior is measured.",
+    "Source and solution are known; this is not held-out or representative workload evidence.",
+    "The local runtime is Node 24.24.0; earlier CI used Node 22 and is not requalified by this exercise.",
+    "Exact separate stdout/stderr are retained; interleaved stream ordering is not asserted.",
+    "The reducer decline contract is exercised; no new native interactive-terminal activation or passthrough proof is claimed."
+  ]
+}

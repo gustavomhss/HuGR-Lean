@@ -1,0 +1,93 @@
+TAP version 13
+# Subtest: reference frames abstain when a decoded string equals an emitted @N label
+ok 1 - reference frames abstain when a decoded string equals an emitted @N label
+  ---
+  duration_ms: 1.118263
+  type: 'test'
+  ...
+# Subtest: reference collisions include nested definitions, array values and JSON keys
+ok 2 - reference collisions include nested definitions, array values and JSON keys
+  ---
+  duration_ms: 0.273227
+  type: 'test'
+  ...
+# Subtest: reference collisions match complete emitted identifiers including multiple digits
+not ok 3 - reference collisions match complete emitted identifiers including multiple digits
+  ---
+  duration_ms: 5.409245
+  type: 'test'
+  location: '/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/green/tests/noise-editor-collision.test.ts:1:1401'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(view)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/green/tests/noise-editor-collision.test.ts:45:10)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: noncolliding reference-shaped strings keep lossless compaction
+not ok 4 - noncolliding reference-shaped strings keep lossless compaction
+  ---
+  duration_ms: 0.279405
+  type: 'test'
+  location: '/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/green/tests/noise-editor-collision.test.ts:1:1953'
+  failureType: 'testCodeFailure'
+  error: '@2'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/green/tests/noise-editor-collision.test.ts:56:12)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: row-only and derived frames ignore references that are not emitted
+not ok 5 - row-only and derived frames ignore references that are not emitted
+  ---
+  duration_ms: 0.884265
+  type: 'test'
+  location: '/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/green/tests/noise-editor-collision.test.ts:1:2688'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(view)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/green/tests/noise-editor-collision.test.ts:75:12)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 2
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 270.945529
