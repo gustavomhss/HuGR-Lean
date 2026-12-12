@@ -1,5 +1,26 @@
 # Readable-output corrections for the delivery branch
 
+## Completed and published — 12 December 2026
+
+[PR #255](https://github.com/gustavomhss/HuGR-Lean/pull/255) integrated the
+reviewed corrections at `0a6865678e1b5d314089933b9a00f47ab4391d2f`.
+The merge preserved tree `125a9ff2d4a2e58d7bd8d474179915dfda099048`, exactly
+the tree of qualified candidate `e27719dc352e56bd78217698eecbbbf113b13c65`.
+
+That candidate passed [Linux verify](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48997861263)
+and [GraphQL package integration](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48998009117).
+The corrections were subsequently included in the published
+[v0.9.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.9.0).
+[PR #256](https://github.com/gustavomhss/HuGR-Lean/pull/256) and the
+[delivery record](../DELIVERY.md) retain the separate versioned archive and
+publication receipts. The integration tarball and historical results retain
+their original identities.
+
+Source drafts #250, #251 and #252 are closed as history. The criteria below
+record the completed integration's acceptance; they do not reopen collection,
+integration or publication. Independent research and subsequent deliveries
+retain their separate scope.
+
 ## Objective and boundary
 
 The owner's 12 December 2026 clarification governs this integration: consolidate
@@ -9,7 +30,7 @@ need a source excerpt or the whole log immediately. Recovery is normal use, and
 70–90% reduction is a goal only when enough routine noise exists.
 
 This finite product integration initially used `delivery/github-ready` at
-`624da70d48e601b9e602790db987ecf7e57284d3`. It now reconciles the delivery update at
+`624da70d48e601b9e602790db987ecf7e57284d3`. It was reconciled with the delivery update at
 `81995cfec5d834f6c752f3d977c7949ccc12aa83`, which already integrated GraphQL and
 verified original storage. Both sets of behavior are retained; the corrected
 recall CLI itself is unchanged by that base update. The previous corrective work lived in
@@ -46,7 +67,7 @@ executors are outside this integration. No dictionary or decoding recipe is
 introduced. No new provider calls, research matrix or release version is needed
 to verify these corrections.
 
-## Validation to complete this step
+## Acceptance criteria for the completed integration
 
 1. Reuse the focused source tests for each correction and the real TAP capture.
    Keep source-provenance hashes and compare complete failure blocks literally.
