@@ -12,6 +12,12 @@ function children(node: JsonNode): readonly JsonNode[] {
   return node.kind === "array" ? node.items : node.kind === "object" ? node.entries.map(entry => entry.value) : [];
 }
 
+function hasReferenceCollision(node: JsonNode, labels: ReadonlySet<string>): boolean {
+  if (node.kind === "scalar") return typeof node.value === "string" && labels.has(node.value);
+  if (node.kind === "array") return node.items.some(item => hasReferenceCollision(item, labels));
+  return node.entries.some(entry => labels.has(entry.name) || hasReferenceCollision(entry.value, labels));
+}
+
 /** Factor identical source values, preserving JSON tokens, nesting and positional order. */
 export function jsonReferences(output: string): string | undefined {
   const root = parseJson(output);
@@ -112,6 +118,12 @@ export function jsonReferences(output: string): string | undefined {
       const current = replacement === undefined ? size : Buffer.byteLength(replacement);
       if (current - Buffer.byteLength(derived) >= minimumLayoutSavings) replacement = derived;
     }
+  }
+  if (replacement !== undefined) {
+    // Derived rows can remove allocated references. Check only definitions in the selected frame,
+    // against decoded strings everywhere in the source, including inside definitions and keys.
+    const labels = new Set([...replacement.matchAll(/\n(@[1-9]\d*) = /gu)].map(match => match[1]!));
+    if (labels.size && hasReferenceCollision(root, labels)) return;
   }
   return replacement;
 }

@@ -79,6 +79,15 @@ OpenCode adapter's input ceiling does not automatically apply to standalone core
   recovery even below `shellThresholdBytes`; that threshold controls head/tail shortening only.
   The published 0.4.0 algorithm had destructive cleanup, a 40-line continuation limit and
   boundary bugs; its absolute failure-preservation claim is not reliable.
+- Node TAP failures: before generic shell cleanup, a complete flat report with
+  numeric `exit: 1` and `truncated: false` can omit fully recognized silent passing
+  blocks. It keeps every failed block and the final counts as literal original
+  spans, adds a passing-progress omission notice, and returns `summarized`.
+  The caller must save the complete original and append recovery. Generic
+  head/tail/error budgets never cut this accepted presentation. Unsupported or
+  uncertain failed TAP, including nested reports, skips/TODOs and bailouts,
+  remains exact. Reports containing only failures have no passing progress to
+  remove. This does not broaden conservative profiles or native activation.
 - Read: recognizes the host `<path>…<type>file</type><content>` wrapper, positive safe consecutive
   `N: ` rows and a supported host footer. Replacements fit `readCapBytes` including the wrapper,
   complete rows, continuation footer and mandatory trailing suffix, but excluding the recovery

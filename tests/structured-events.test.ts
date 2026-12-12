@@ -26,26 +26,31 @@ function reconstruct(compact: string): string[] {
   const keys = header!.split("\t");
   const rows: string[] = [];
   for (const line of lines) {
-    if (line === "=") {
-      assert.ok(rows.length > 0);
-      rows.push(rows[rows.length - 1]!);
-    } else {
-      const cells = line.split("\t");
-      assert.equal(cells.length, keys.length);
-      rows.push(`{${keys.map((key, index) => `${key}:${cells[index]}`).join(",")}}`);
-    }
+    const cells = line.split("\t");
+    assert.equal(cells.length, keys.length, "every event occurrence must contain its complete fields");
+    rows.push(`{${keys.map((key, index) => `${key}:${cells[index]}`).join(",")}}`);
   }
   return rows;
 }
 
-test("events reconstruct ordered records and every contiguous warning/error occurrence", () => {
+test("events expose complete ordered records for every contiguous warning/error occurrence", () => {
   const warning = event('"2026-10-09"', '{"stack":["a","b"],"payload":false}');
   const error = event('"2026-10-10"', '{"stack":["a","c"],"payload":null}', '"failed"', '"worker"', '"error"');
   const rows = [warning, warning, warning, error, error, warning];
   const compact = view(input(rows));
   assert.deepEqual(reconstruct(compact), rows);
-  assert.equal(compact.split("\n").filter(line => line === "=").length, 3);
-  assert.notEqual(compact.split("\n").at(-2), "=");
+});
+
+test("event counting retains the repeated reference and timestamp without interpreting aliases", () => {
+  const first = { time: "2026-01-01", level: "warning", source: "Café🦀", message: "Keep\tthis\nmessage",
+    details: { ref: "node-7", ok: false, value: 0 } };
+  const records = [first, first, { ...first, details: { ...first.details, ref: "node-8" } },
+    { ...first, time: "2026-01-02" }];
+  const displayed = reconstruct(view(JSON.stringify(records, null, 4) + "\n")).map(row => JSON.parse(row) as typeof first);
+  assert.equal(displayed.length, 4);
+  assert.deepEqual(displayed.map(row => row.details.ref), ["node-7", "node-7", "node-8", "node-7"]);
+  assert.deepEqual(displayed.map(row => row.time), ["2026-01-01", "2026-01-01", "2026-01-01", "2026-01-02"]);
+  assert.deepEqual(displayed, records);
 });
 
 test("events keep differing payloads, timestamps, stacks, sources, escapes and huge integers distinct", () => {
@@ -63,12 +68,11 @@ test("events keep differing payloads, timestamps, stacks, sources, escapes and h
   assert.deepEqual(reconstruct(view(input(rows))), rows);
 });
 
-test("events compact nested JSON whitespace only; lexical tuples still repeat", () => {
+test("events compact nested JSON whitespace while keeping both complete lexical tuples", () => {
   const rows = [event("1", '{ "stack" : [ "😀", { "n" : 9007199254740993 } ] }'),
     event("1", '{"stack":["😀",{"n":9007199254740993}]}')];
   const compact = view(input(rows));
   assert.deepEqual(reconstruct(compact), [rows[1], rows[1]]);
-  assert.equal(compact.split("\n").at(-2), "=");
 });
 
 test("events accept arbitrary JSON details and optional details absent uniformly", () => {
@@ -78,16 +82,19 @@ test("events accept arbitrary JSON details and optional details absent uniformly
   }
 });
 
-test("normal row required spans contain original values and fixed formatting only", () => {
-  const output = input([event('"😀"', '{"stack":["trace"],"payload":9007199254740993}')]);
+test("every occurrence requires its own original value spans, including identical rows", () => {
+  const row = event('"😀"', '{"stack":["trace"],"payload":9007199254740993}');
+  const output = input([row, row]);
   const reduction = reduceEvents(output, observation(output));
   assert.ok(reduction);
-  const values = reduction.required.map(([start, end]) => output.slice(start, end));
   for (const value of ['"😀"', '"warning"', '"worker"', '"ready"', '"trace"', "9007199254740993"]) {
-    assert.ok(values.includes(value), value);
+    for (const offset of [output.indexOf(row), output.lastIndexOf(row)]) {
+      const start = offset + row.indexOf(value), end = start + value.length;
+      assert.ok(reduction.required.some(span => span[0] === start && span[1] === end), `missing occurrence at ${start}: ${value}`);
+    }
   }
   for (const piece of reduction.pieces) {
-    if (!Array.isArray(piece)) assert.ok(["\t", "\n", "=", "[", "]", "{", "}", ":", ","].includes((piece as { text: string }).text));
+    if (!Array.isArray(piece)) assert.ok(["\t", "\n", "[", "]", "{", "}", ":", ","].includes((piece as { text: string }).text));
   }
 });
 
@@ -103,7 +110,10 @@ test("events refuse unknown keys, nonuniform fields, bad order/types and malform
     input([event("1", '{"x":1,"x":2}')]), input(['{"time":1,"level":"info","source":"s"}']),
   ]) {
     assert.equal(reduceEvents(output, observation(output)), undefined, output);
-    assert.equal(filterStructured(observation(output), { reducers: { events: reduceEvents } }).status, "passthrough", output);
+    const result = filterStructured(observation(output), { reducers: { events: reduceEvents } });
+    assert.equal(result.status, "passthrough", output);
+    assert.ok(!("replacement" in result));
+    assert.equal(result.outputBytes, Buffer.byteLength(output));
   }
 });
 

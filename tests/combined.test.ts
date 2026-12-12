@@ -78,6 +78,11 @@ const goldens: Readonly<Record<string, Golden>> = {
       "   Duration  1.28s (transform 26ms, setup 0ms, collect 10ms, tests 5ms, environment 0ms, prepare 324ms)\n\n",
   },
   "formats/lint_tsc_errors.txt": { command: "tsc --pretty false", profile: "tsc" },
+  // Replay the summary capture through the existing conservative Node route;
+  // this route must preserve the complete failed report, without summarizing it.
+  "summarize/node-tap-real-failure.txt": {
+    command: "node --test --test-reporter=tap", profile: "node-test",
+  },
 };
 
 // Independent native semantic anchors, not an extraction of parser-declared
@@ -125,6 +130,8 @@ function listFixtures(path = ""): string[] {
     if (path === "" && item.name === "automatic") continue;
     // MCP captures have their own frozen inventory and default-route checks in observed-output-corpus.test.ts.
     if (path === "" && item.name === "observed-output") continue;
+    // GraphQL sources and expected views have a closed inventory in graphql-projection.test.ts.
+    if (path === "" && item.name === "graphql") continue;
     const name = path ? `${path}/${item.name}` : item.name;
     assert.ok(item.isDirectory() || item.isFile(), `Cannot enumerate fixture entry: ${name}`);
     if (item.isDirectory()) files.push(...listFixtures(name));
