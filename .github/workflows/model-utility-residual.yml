@@ -1,11 +1,7 @@
 name: Six current presentation utility residuals
 'on':
   push:
-    branches: [ci/musember-residual-six-20261212]
-    paths:
-      - '.github/workflows/model-utility-residual.yml'
-      - 'scripts/model-utility-residual/**'
-      - 'docs/evidence/model-utility-residual/**'
+    branches: [ci/musember-residual-six-live-20261212]
 permissions:
   contents: read
 concurrency:
