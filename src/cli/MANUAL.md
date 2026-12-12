@@ -8,9 +8,13 @@ The [native process contract](../../docs/NATIVE-PROCESS-CONTRACT.md) governs act
 no per-harness tool hook, command rewrite or policy workaround. If the actual process
 and stream boundary is not qualified, keep native execution and output.
 
-Requires Node 22+. Install with `npm install -g hugr-lean@0.8.0` after publication, or build the
+Requires Node 22+. Install the published baseline with `npm install -g hugr-lean@0.8.0`, or build the
 checkout and run `node dist/cli/index.js`. `tests/cli.test.ts` exercises the compiled entry;
-clean-installed package/bin smoke is separate. This manual also describes delivery-branch routes not present in the published v0.7.0 package: Docker, Turborepo, HTTP JSON, Kubernetes pod JSON and GitHub Actions matrix logs. See the [extension guide](../../docs/EXTENSIONS.md) for an isolated preview setup and [delivery status](../../docs/DELIVERY.md) for the release boundary.
+clean-installed package/bin smoke is separate. This manual also describes the unpublished
+0.9.0 candidate's GraphQL view, literal original-output search and preservation corrections.
+Docker, Turborepo, generic HTTP JSON, Kubernetes pod JSON and GitHub Actions matrix logs
+are already in v0.8.0. See the [extension guide](../../docs/EXTENSIONS.md) for an isolated
+preview setup and [delivery status](../../docs/DELIVERY.md) for the release boundary.
 
 ```text
 hugr-lean filter --command 'cargo build' [--exit-code 0] [--complete] [--terminal-rendered]
@@ -40,7 +44,7 @@ hugr-lean --version
 - Raw defaults are 64 MiB serialized records and seven-day lazy TTL. Callers must restrict ACLs on every OS; see [raw manual](../raw/MANUAL.md) and [coverage](../../docs/COVERAGE.md) for the implemented-versus-installed evidence boundary.
 
 - `recall ID` prints the stored original, or a 1-based inclusive `A-B`, `A-` or `A` line range.
-- `recall ID --find TEXT` searches a case-sensitive literal and returns a bounded JSON view with original line numbers and two context lines on either side. It is mutually exclusive with `--lines`; no regex or shell interpretation is used. See the [raw search contract](../raw/MANUAL.md#recall-and-privacy). A valid search with zero matches is different from an unavailable record; it does not establish that semantically related content is absent.
+- In the 0.9.0 candidate, `recall ID --find TEXT` searches a case-sensitive literal and returns a bounded JSON view with original line numbers and two context lines on either side. It is mutually exclusive with `--lines`; no regex or shell interpretation is used. See the [raw search contract](../raw/MANUAL.md#recall-and-privacy). A valid search with zero matches is different from an unavailable record; it does not establish that semantically related content is absent.
   A `gh-actions:ID` receipt selects `~/.cache/hugr-lean/gh-actions` automatically;
   ordinary IDs retain the default raw directory. An explicit `--directory` overrides
   the directory for either form.
@@ -54,12 +58,12 @@ hugr-lean --version
 
 ### Candidate pod JSON recovery
 
-The integrated, unreleased v2 format uses `hugr-lean recover kubectl-pods-json-v2 < view.txt`.
+The v2 format published in v0.8.0 uses `hugr-lean recover kubectl-pods-json-v2 < view.txt`.
 It receives only the serialized view and verifies the original plus the entire
 visible index before stdout. Existing v1 views retain the command below. Both
 format modules remain pure and are not registered as legacy profiles. Decoder
 installation alone is not evidence of native terminal/harness behavior. The
-integrated, unreleased v2 route is described below.
+v2 route is described below.
 
 The pod-JSON research candidate includes a self-contained decoder:
 
@@ -75,13 +79,13 @@ an altered display/hash or input beyond 1 MiB fails with nonzero status and no
 partial original. The decoder also accepts uniform CRLF transport of the view,
 while restoring the independently recorded original line endings.
 
-Both decoders are included in the integrated development source, not asserted for
-the published v0.7.0 npm artifact. Decoder installation alone does not activate
+Both decoders are included in v0.8.0; neither is asserted for the older v0.7.0
+npm artifact. Decoder installation alone does not activate
 kubectl comparison. Only the separate v2 native route below is integrated; v1 remains research.
 
 ### Candidate pod JSON integration
 
-The integrated but unreleased source adds a finite native route after the existing global
+Version 0.8.0 adds a finite native route after the existing global
 activation. [Extension guide](../../docs/EXTENSIONS.md#kubernetes-compare-observed-pod-replicas) and [final integrated evidence](../../docs/benchmark/EXTENSION-RESULTS.md#kubernetes-pod-json). Open a new compatible terminal after running `hugr-lean on`, then
 use the original command:
 
@@ -133,8 +137,8 @@ The native process route is separate from those APIs.
 The user accepted the measured 67–76% token reduction with correct answers.
 Historical K3 timing remains unchanged: it did not improve in both measured
 cases. The [installed qualification protocol](../../docs/benchmark/kubectl-native-protocol-2026-12-07.md)
-defines the exact client, shell and harness evidence; this candidate description
-does not assert a new npm release or support beyond the recorded tests.
+defines the exact client, shell and harness evidence; release preparation does
+not expand support beyond those recorded tests.
 
 ### Global activation
 
@@ -176,7 +180,7 @@ and no `RIPGREP_CONFIG_PATH`. Terminal session leaders, redirections, other dire
 and missing or extra standard descriptors take the native path. Failures and unknown output
 are passed through. Terminal filtering requires `ps` to verify the terminal session.
 
-In integrated but unreleased source, the same activation admits the literal commands `docker ps`, `docker ps -a`,
+Since v0.8.0, the same activation admits the literal commands `docker ps`, `docker ps -a`,
 and `docker ps --all`. The original Docker command runs once with its original
 arguments. Successful default ASCII tables keep all seven headers and fields,
 empty ports and row order; Lean replaces only alignment padding with tabs.
@@ -239,7 +243,7 @@ See the [pipe capture notes](../../fixtures/bun-session/SOURCES.md) for producer
 
 ### Turborepo task reports
 
-In integrated but unreleased source, with global activation, Turbo runs directly on its inherited terminal with its
+Since v0.8.0, with global activation, Turbo runs directly on its inherited terminal with its
 original arguments and shell-visible process ID. Output goes straight to the
 terminal, so bytes already written remain visible even if Turbo receives
 SIGKILL.
@@ -256,8 +260,8 @@ native output.
 
 ### HTTP JSON terminal view
 
-In integrated but unreleased source, after normal activation, a compatible
-foreground terminal admits the generic JSON invocation below. The candidate
+Since v0.8.0, after normal activation, a compatible foreground terminal admits
+the generic JSON invocation below. The 0.9.0 candidate's
 GraphQL route described afterward adds its separately qualified literal POST:
 
 ```sh
@@ -270,7 +274,7 @@ descriptors are not admitted. A recognized complete successful JSON document may
 use shared lexical values, row schemas, string prefixes and exact URL recipes
 when the result is smaller. This is a display notation, not valid ordinary JSON.
 Failures, malformed/unsupported responses and unhelpful views remain native.
-The current candidate also preserves the original when a decoded JSON string
+The 0.9.0 candidate also preserves the original when a decoded JSON string
 (including an object key) equals an `@N` reference actually emitted in the
 selected view. This prevents literal/reference collisions; no model-specific
 configuration is required.
@@ -283,7 +287,7 @@ and [same-payload evidence](../../docs/benchmark/EXTENSION-RESULTS.md#http-json)
 
 ### GraphQL introspection terminal view
 
-The candidate after v0.8.0 composes a GraphQL report into this same foreground
+The 0.9.0 candidate composes a GraphQL report into this same foreground
 curl boundary. It recognizes the exact frozen full-introspection query in a
 canonical GET URL or a canonical literal JSON POST body. Read the [supported
 arguments and scope](../../docs/GRAPHQL.md) before relying on the view.
@@ -418,9 +422,9 @@ path, remove the empty directory after verifying that the installer has exited.
 
 ### GitHub Actions matrix logs (unreleased candidate)
 
-**Status: integrated in the delivery source after v0.7.0; not present in the published v0.7.0 package.**
+**Current status: published in v0.8.0; absent from the older v0.7.0 package.**
 
-After installing a package built from this delivery source, run `hugr-lean on` once and open a normal new
+After installing v0.8.0 or a later qualified package, run `hugr-lean on` once and open a normal new
 Bash or Zsh terminal. Keep the original command:
 
 ```sh

@@ -1,9 +1,9 @@
 # GraphQL introspection in the normal package
 
-**Candidate integration after v0.8.0, 12 December 2026.** This change puts the
-previously qualified GraphQL presentation in the normal TypeScript build and npm
-package. It is not a new published release. The baseline is
-[`delivery/github-ready` at 624da70](https://github.com/gustavomhss/HuGR-Lean/commit/624da70d48e601b9e602790db987ecf7e57284d3).
+**0.9.0 candidate, 12 December 2026.** The qualified GraphQL presentation is
+integrated in the normal TypeScript build and npm package. Version 0.9.0 is not
+published; the published baseline is v0.8.0 at
+[commit `624da70`](https://github.com/gustavomhss/HuGR-Lean/commit/624da70d48e601b9e602790db987ecf7e57284d3).
 
 ## What the user receives
 
@@ -29,7 +29,7 @@ See the [raw contract](../src/raw/MANUAL.md).
 
 ## Supported invocation
 
-Use normal Lean activation and a supported foreground terminal. This candidate
+Use normal Lean activation and a supported foreground terminal. The 0.9.0 candidate
 qualifies Linux Bash with the existing native process wrapper and document
 broker. There is no additional GraphQL installation step.
 
@@ -83,6 +83,10 @@ coercion or other GraphQL versions are not inferred from similar-looking JSON.
 
 ## Evidence reused and the remaining integration gate
 
+The integration gate is complete for the merged source. The 0.9.0 release still
+requires qualification and publication of its own final archive; the results
+below do not substitute for that gate.
+
 | Evidence | What it establishes |
 | --- | --- |
 | [Numeric/GET result](https://github.com/gustavomhss/HuGR-Lean/blob/b58276435c2cea31c995ab2c44bc7bffbac0afb3/docs/plans/operation-dominance/W05-GRAPHQL-NUMERIC-RESULT.md) | Exact query binding, semantic admission and fact reconstruction; 38 archived sources, 24 accepted views, 14 refusals |
@@ -90,12 +94,14 @@ coercion or other GraphQL versions are not inferred from similar-looking JSON.
 | [Muse result](https://github.com/gustavomhss/HuGR-Lean/blob/b58276435c2cea31c995ab2c44bc7bffbac0afb3/docs/plans/operation-dominance/W05-GRAPHQL-MUSE-V4-RESULT.md) | Eight paired tasks, 8/8 first-answer correctness in both arms, 16 calls and 70.33% lower pooled total tokens on that finite workload |
 | [Source and fixture provenance](GRAPHQL-PROVENANCE.md) | Pinned original modules, exact archived sources/views and the TypeScript relocation |
 | [Package integration workflow](../.github/workflows/graphql-delivery.yml) | Typecheck, architecture, focused preservation, mutation control, ordinary npm pack/install, 38-case parity and actual local HTTPS calls with CLI recall |
+| [Final integrated package run 48998009117](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48998009117) | Commit `e27719dc352e56bd78217698eecbbbf113b13c65`: 214 checks passed, 38 installed cases, 13 local HTTPS curl requests and three exact recalls; merged through [#255](https://github.com/gustavomhss/HuGR-Lean/pull/255) without changing the tested tree |
 
-Historical overlay installations did not qualify a normal release tarball. The
-new package integration workflow closes that specific gap; it does not repeat
+Historical overlay installations did not qualify a normal package tarball. The
+package integration workflow closes that specific gap; it does not repeat
 the model trial or claim universal token savings. Its package, installed-file
 inventory, complete outputs and recalls are retained together in the CI artifact.
-Lead review and release authorization remain separate from this candidate check.
+The merged product integration and its retained package are recorded in [#255](https://github.com/gustavomhss/HuGR-Lean/pull/255).
+The closed release archive and registry readback remain separate from this integration check.
 
 ## Decision to stop the storage experiments
 

@@ -1,6 +1,6 @@
 # Extension guide
 
-**0.8.0 release-candidate snapshot: 8 December 2026.** [Published v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) remains the latest public artifact until 0.8.0 is explicitly tagged and published. The extensions marked **Integrated** are in the 0.8.0 delivery source; the merged #232 qualification and exact archive are recorded in the distribution ledger. Publication is a separate gate. See [delivery status](DELIVERY.md), [full coverage](COVERAGE.md), [measured results](benchmark/EXTENSION-RESULTS.md), [research ledger](RESEARCH.md), and [feature ledger](FEATURES.md). See also [evidence availability](benchmark/EVIDENCE-AVAILABILITY.md) for replay and retention limits.
+**0.9.0 candidate status: 12 December 2026.** [Published v0.8.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.8.0) is the current public baseline. The 0.9.0 candidate adds [GraphQL introspection](GRAPHQL.md) and [readable-output/original-recovery corrections](plans/LEAN-NOISE-EDITOR-DELIVERY.md); it is not published. The historical #232 qualification and archive remain in the distribution ledger. See [delivery status](DELIVERY.md), [full coverage](COVERAGE.md), [measured results](benchmark/EXTENSION-RESULTS.md), [research ledger](RESEARCH.md), and [feature ledger](FEATURES.md). See also [evidence availability](benchmark/EVIDENCE-AVAILABILITY.md) for replay and retention limits.
 
 ## Start here
 
@@ -20,13 +20,17 @@ hugr-lean on
 hugr-lean status
 ```
 
-To use the exact 0.8.0 registry version, run `npm install -g hugr-lean@0.8.0` only after its publication.
-Before publication, to evaluate the qualified candidate, use a fresh disposable Linux VM,
+The exact published baseline is `npm install -g hugr-lean@0.8.0`. Use
+`npm install -g hugr-lean@0.9.0` only after its publication.
+Before publication, to evaluate the 0.9.0 candidate, use a fresh disposable Linux VM,
 container with a compatible interactive shell, or dedicated test account. Do not mount or reuse
 your normal home, shell configuration, Lean activation or npm global prefix. Checkout the exact
-candidate SHA named in [the immutable rehearsal record](DISTRIBUTION.md#qualified-080-candidate--immutable-rehearsal-evidence) and install the retained `hugr-lean-0.8.0.tgz` after verifying its recorded digest. Rebuilding source produces a separate archive that must be independently qualified. A candidate tarball is not
-a published artifact; record the full source SHA and archive SHA-256 and never reuse v0.7.0
-provenance or registry evidence.
+candidate SHA and archive named in [the distribution ledger](DISTRIBUTION.md), after
+verifying its recorded digest. Rebuilding source produces a separate archive that must
+be independently qualified. A candidate tarball is not a published artifact; record
+the full source SHA and archive SHA-256 and never transfer a prior version's provenance
+or registry evidence. The [0.8.0 rehearsal record](DISTRIBUTION.md#qualified-080-candidate--immutable-rehearsal-evidence)
+continues to describe only its historical candidate.
 
 Lean does not require a command prefix or extra LLM call for the native routes below. Its optional [OpenCode adapter](../src/opencode/MANUAL.md) and [pure core API](../src/core/MANUAL.md) have separate contracts. The command, producer and capture boundary matter: support in one route does not imply support in another.
 
@@ -37,6 +41,7 @@ Lean does not require a command prefix or extra LLM call for the native routes b
 | Docker containers | `docker ps`, `docker ps -a`, `docker ps --all` | Conservative profile; admitted foreground Bash/Zsh and separate-stream shell capture | Seven columns, tab-separated instead of alignment padding |
 | Turborepo | `turbo run lint build`, `turbo run lint`, `turbo run build` | Admitted Bash/sh collector; captured complete successful stdout | Task-prefix folding, validated inventory compaction and warning navigation |
 | HTTP JSON | `curl -q -fsS 'https://…'` | Compatible foreground terminal; single literal HTTPS request | Repeated values, row schemas and exact lexical string recipes |
+| GraphQL introspection (0.9.0 candidate) | Exact frozen query in canonical GET or literal JSON POST; see [arguments](GRAPHQL.md#supported-invocation) | Qualified Linux Bash foreground curl route | Compact schema view with verified local original recall |
 | Kubernetes replicas | `kubectl get pods -n checkout -l app=checkout -o json` | Linux Bash/Zsh foreground; narrow actual OpenCode/Bash normal-tool route | Replica comparisons, original JSON pointers and self-contained byte-exact recovery |
 | GitHub Actions matrix logs | `gh run view … --log` / `--log-failed` | Qualified foreground Bash/Zsh terminal; qualified existing Linux Bash generic captured shell (#233) | Evidence-first failure view plus verified local byte-exact recall |
 
@@ -125,7 +130,17 @@ To obtain untouched JSON, use an ordinary pipe or redirect, which deliberately t
 curl -q -fsS 'https://api.github.com/orgs/denoland/repos?per_page=20' > repos.json
 ```
 
-This starts a new native request; a mutable endpoint can return different data. If the exact observation must be archived, choose the native file/pipe route at capture time. There is no documented installed curl recovery command. The supported form is exactly `-q -fsS` followed by one literal HTTPS URL, without credentials in the URL or curl glob/escape syntax. Other argv, nonterminal routes, failures and unsupported/nonbeneficial JSON remain native. The native redirects and pipes were byte-compared in the controlled proof; the compact view was compared at the lexical JSON level. [CLI manual](../src/cli/MANUAL.md#http-json-terminal-view).
+This starts a new native request; a mutable endpoint can return different data. If the exact observation must be archived, choose the native file/pipe route at capture time. This generic JSON view has no installed recovery command. Outside the separately described GraphQL route below, the supported form is exactly `-q -fsS` followed by one literal HTTPS URL, without credentials in the URL or curl glob/escape syntax. Other argv, nonterminal routes, failures and unsupported/nonbeneficial JSON remain native. The native redirects and pipes were byte-compared in the controlled proof; the compact view was compared at the lexical JSON level. [CLI manual](../src/cli/MANUAL.md#http-json-terminal-view).
+
+### GraphQL introspection in the 0.9.0 candidate
+
+The admitted foreground curl route recognizes the exact frozen introspection query
+in a canonical GET URL or literal JSON POST body. A complete supported response
+becomes a schema view with a byte count, SHA-256 and `hugr-lean recall <id>` footer.
+The original is saved and read back before the view is emitted. Errors, partial
+responses, unsupported schemas and storage failures preserve the original.
+See [supported arguments, boundaries and retained evidence](GRAPHQL.md); this route
+does not broaden the generic JSON view or activate research reducers.
 
 ### Kubernetes: compare observed pod replicas
 
@@ -153,9 +168,9 @@ The [complete profile and automatic-reducer inventory](COVERAGE.md) lists indivi
 
 ### GitHub Actions matrix logs
 
-Delivery #217 and #233 integrate the qualified foreground terminal and the separately
-qualified existing generic Linux Bash captured-shell entry, selected for 0.8.0.
-Neither is present in the published v0.7.0 artifact. Keep the same commands:
+Version 0.8.0 includes delivery #217's qualified foreground terminal route and
+#233's separately qualified existing generic Linux Bash captured-shell entry.
+The older v0.7.0 artifact contains neither. Keep the same commands:
 
 ```sh
 gh run view 47482515888 --log -R cli/cli

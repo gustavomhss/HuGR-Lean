@@ -2,7 +2,18 @@
 
 ## Current version and delivery source
 
-The latest versioned publication remains [v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0). At the 8 December 2026 closeout, #232 had merged the qualified 0.8.0 source into delivery, but its manifest version did not identify a published npm or GitHub artifact. Do not transfer the v0.7.0 attestation, registry metadata or release evidence to 0.8.0. See [delivery status](DELIVERY.md), [release gate](RELEASE.md), [extension guide](EXTENSIONS.md) and [showcase claim sheet](SHOWCASE-0.8.0.md).
+The latest versioned publication is [v0.8.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.8.0), confirmed in GitHub and the npm registry on 12 December 2026. The delivery source now prepares 0.9.0 from the integrated GraphQL and readable-output corrections. Version changes and shipped documentation produce a new archive; the product proofs from #255 do not identify that future published tarball. See [delivery status](DELIVERY.md), [release gate](RELEASE.md), [extension guide](EXTENSIONS.md) and the historical [0.8.0 showcase claim sheet](SHOWCASE-0.8.0.md).
+
+## Published 0.8.0 — artifact identity
+
+- Tag target: [`624da70d48e601b9e602790db987ecf7e57284d3`](https://github.com/gustavomhss/HuGR-Lean/commit/624da70d48e601b9e602790db987ecf7e57284d3).
+- GitHub release: [v0.8.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.8.0), published on 8 December 2026 UTC.
+- npm version: [`hugr-lean@0.8.0`](https://www.npmjs.com/package/hugr-lean/v/0.8.0); registry metadata reports 364 files and SHA-1 `2aa82fe935dfe619e4a176d47d3fdbfbee6dcc7c`.
+- GitHub tarball asset: 380,957 bytes; asset-metadata SHA-256 `e48a79524644f3f4957059f84884a6fc3a59a442e1d2fe7626b61384abdd9687`. Its checksum file is attached to the same release.
+
+These are fresh registry/release metadata observations, not a new independent
+download audit. The earlier rehearsal below identifies a different archive and
+remains unchanged; neither digest qualifies the 0.9.0 candidate.
 
 ## Qualified 0.8.0 candidate — immutable rehearsal evidence
 

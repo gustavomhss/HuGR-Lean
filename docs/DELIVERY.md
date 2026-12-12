@@ -1,5 +1,16 @@
 # Delivery status
 
+## Current publication and 0.9.0 candidate — 2026-12-12
+
+- **Published:** [v0.8.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.8.0) is the latest GitHub release and npm registry version, checked on 12 December 2026. The tag identifies `624da70d48e601b9e602790db987ecf7e57284d3`.
+- **Integrated product:** [PR #255](https://github.com/gustavomhss/HuGR-Lean/pull/255) merged at [`0a686567`](https://github.com/gustavomhss/HuGR-Lean/commit/0a6865678e1b5d314089933b9a00f47ab4391d2f), retaining the GraphQL delivery, readable-output corrections and full/line/literal-search recall. Its tree exactly matches the tested `e27719d` candidate.
+- **Reused product evidence:** [Linux verify](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48997861263) passed 3,118 general tests with zero failures and five conditional skips; [GraphQL package integration](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48998009117) passed 214 checks and three exact original recalls. These results qualify that product tree, not the new versioned release archive.
+- **Release candidate:** the manifests and notes now select 0.9.0. Publication still requires the canonical closed archive, the existing release workflow and exact npm readback. Preparing these files does not publish 0.9.0. See [distribution status](DISTRIBUTION.md) and [release gates](RELEASE.md).
+- **Scope:** supported summaries consolidate routine output while keeping failure details and the original recovery contract. The TAP change is in the explicit summary API; native activation and research dispositions do not expand.
+
+The 0.8.0 closeout below is a historical snapshot from before its publication;
+its then-current authorization and publication statements are not current status.
+
 ## 0.8.0 delivery and qualification — 2026-12-08
 
 - **Published:** [v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) remains the latest public npm/GitHub artifact.

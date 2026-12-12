@@ -8,7 +8,7 @@ Do not open a public issue for an unfixed vulnerability. You should get a reply 
 
 Supported version: the latest published release. Release provenance establishes origin, not
 absence of defects; the [delivery status](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DELIVERY.md)
-distinguishes the current published version from historical limitations of 0.4.0 and the unpublished 0.8.0 candidate.
+distinguishes published artifacts, release candidates and the historical limitations of 0.4.0.
 
 ## Data flow
 
@@ -49,7 +49,7 @@ distinguishes the current published version from historical limitations of 0.4.0
 
 ### Separate GitHub Actions log storage (0.8.0 route)
 
-The matrix-log routes are selected for 0.8.0. The admitted foreground terminal
+The matrix-log routes were introduced in 0.8.0. The admitted foreground terminal
 route saves the entire original merged PTY stream; the separately qualified Linux
 Bash generic captured-shell route saves complete stdout only when the native
 command succeeds, stderr is empty and all process/stream gates pass. Both verify
@@ -79,6 +79,14 @@ This is not secure erasure and does not delete other copies or backups. Use
 native output rather than activation when local original retention is not
 acceptable. Neither a compact log nor its receipt authorizes sharing private
 workflow data with another service. See the [recovery contract](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#github-actions-matrix-logs-unreleased-candidate).
+
+### GraphQL originals (0.9.0)
+
+The supported foreground GraphQL route retains the original response in the normal
+raw store and verifies its readback before showing a compact view. Schema descriptions
+and defaults may contain private information; storage has the same plaintext,
+ownership and retention limits above. Original-output search returns matching source
+lines through the normal recall path. Neither verification nor search redacts data.
 
 ## Distribution
 

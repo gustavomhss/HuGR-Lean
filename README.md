@@ -16,7 +16,7 @@ keeps the original bytes. See the [native process contract](https://github.com/g
 
 ## Install
 
-This README describes the 0.8.0 delivery source. The unversioned npm install command below
+This README describes the 0.9.0 delivery source. The unversioned npm install command below
 selects the latest published registry version, which may differ from this source before publication.
 Check `hugr-lean --version` and the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
 for the exact artifact and its qualification status.
@@ -136,12 +136,19 @@ Structural encoder work remains research-only and is not shipped in 0.8.0. See t
 [complete feature ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/FEATURES.md)
 and [architecture map](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/ARCHITECTURE.md).
 
-### GraphQL candidate after 0.8.0
+### Version 0.9.0
 
-The development candidate adds compact GraphQL introspection to the normal
-foreground curl route, with verified storage and exact recall of the original.
-It supports the frozen canonical GET and literal POST forms. This addition is
-unreleased; see [supported arguments, limits and existing evidence](docs/GRAPHQL.md).
+This version adds compact GraphQL introspection to the normal foreground curl
+route, with verified storage and exact recall of the original. It supports the
+frozen canonical GET and literal POST forms on the qualified Linux Bash route;
+see [supported arguments, limits and evidence](https://github.com/gustavomhss/HuGR-Lean/blob/0a6865678e1b5d314089933b9a00f47ab4391d2f/docs/GRAPHQL.md).
+
+The explicit summary API can omit silent passing blocks from complete supported
+Node TAP reports while retaining every failure block and final counter as emitted.
+Accepted profile views remain intact. Originals can be retrieved in full, by line
+range or by literal search; looking up the original is normal use. Required storage
+failure or an unhelpful final size keeps the original presentation. See the
+[summary and recovery contract](https://github.com/gustavomhss/HuGR-Lean/blob/0a6865678e1b5d314089933b9a00f47ab4391d2f/src/core/MANUAL.md).
 
 ## Standalone use
 

@@ -14,7 +14,16 @@ In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavo
 repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
 environment name blank. The workflow publishes the verified tag with npm provenance.
 
-## Current 0.8.0 candidate status (not published)
+## Current publication and 0.9.0 preparation
+
+The latest published npm/GitHub version is [0.8.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.8.0), confirmed on 12 December 2026. The 0.9.0 candidate adds the integrated GraphQL route, verified original storage, literal recall search and readable-output preservation fixes. [PR #255](https://github.com/gustavomhss/HuGR-Lean/pull/255) closed the product integration; its evidence is retained in [delivery status](DELIVERY.md). A new version and shipped documentation require their own closed archive and the final publication gate below.
+
+Use the tag-triggered `release.yml` workflow with npm Trusted Publishing. The
+legacy `scripts/release.sh` is not this canonical staged-archive publication path.
+The existing publication gate includes Linux, macOS and Windows general checks
+and six native Linux lanes; a Linux-only result does not satisfy that matrix.
+
+## Historical 0.8.0 candidate closeout (before publication)
 
 The 0.8.0 candidate [#232](https://github.com/gustavomhss/HuGR-Lean/pull/232) passed the complete no-publication
 rehearsal and merged into delivery with an identical tested tree. The
@@ -53,11 +62,12 @@ still rejects both candidate and bundled manifest mutations. Prospective install
 kubectl checks separately verify the original historical manifest hashes against
 Git, allow only the exact reviewed test entrypoint changes and coherent version
 identities, require the installed manifest bytes to match the candidate, and keep
-all 14 other frozen source hashes strict. The prospective CLI admission accepts
-only the original entrypoint or the exact two-hunk GH recall namespace addition
-from the reviewed #217 candidate, with its exact imported recovery helper blob.
-The receipt records whether the CLI and non-manifest hashes changed; no other
-CLI delta is allowed. This is not #217 acceptance or activation approval.
+all 14 other frozen source hashes strict. The prospective CLI admission accepts only the original entrypoint or the
+explicitly reviewed GH recall and literal-search compositions. It pins the
+complete CLI delta and imported recovery helpers, and admits only the reviewed
+raw-entry identities, including verified GraphQL storage with recall search.
+The receipt records the selected admission and raw-entry mode; unrelated CLI,
+helper or frozen-source changes remain rejected. This is not #217 acceptance or activation approval.
 Historical model experiments
 and their 17-file identity remain immutable; the new installed proof is a
 separate observation. The read-only
@@ -110,6 +120,37 @@ separately authorized recovery action. The archive is retained for 30 days by
 this workflow; maintain an independent release evidence record before it expires.
 Tag checks reduce accidental drift but cannot make two registries atomic or
 prevent a later authorized tag move.
+
+## 0.9.0 — 2026-12-12
+
+```sh
+npm install -g hugr-lean@0.9.0
+hugr-lean on
+```
+
+This release adds the supported GraphQL introspection view to the normal
+foreground curl route: canonical GET and literal JSON POST on the qualified Linux
+Bash boundary. The complete original is stored and verified before a smaller
+schema view is shown. Unsupported inputs and uncertain storage preserve the
+original; see [the exact invocation and limits](https://github.com/gustavomhss/HuGR-Lean/blob/v0.9.0/docs/GRAPHQL.md).
+
+The explicit summary API can remove silent passing blocks from complete flat Node
+TAP reports that contain failures while retaining every failure block and final
+counter verbatim. Accepted profile presentations remain intact. Required storage
+failure or a final view that is not smaller preserves the original presentation.
+This does not broaden native process activation or the conservative filter.
+
+Original-output recall now supports bounded literal search with original line
+coordinates and explicit incomplete results, alongside full and line-range
+recovery. Structured event occurrences stay explicit; ambiguous generated JSON
+references preserve their input; foreground ESLint keeps its exact transcript.
+`RawStore.putVerified()` verifies original publication before returning its ID
+and retains the existing raw/2 storage format.
+
+Retrieving the original is ordinary use. There is no universal reduction target
+or new model-utility claim. Kafka, guarded context compression and other retained
+research remain outside automatic product activation. The release workflow
+qualifies one closed archive and verifies the bytes read back from npm.
 
 ## 0.8.0 — 2026-12-08
 

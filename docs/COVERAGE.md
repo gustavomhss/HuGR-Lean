@@ -15,8 +15,12 @@ One MIT TypeScript package: root default plugin only, library `hugr-lean/core`, 
 
 ## Activation and integration routes
 
-[Published v0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) and unreleased delivery source are different artifacts.
-The [extension guide](EXTENSIONS.md) and [results index](benchmark/EXTENSION-RESULTS.md) describe the integrated additions at 1604bab6.
+[Published v0.8.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.8.0) and the
+unpublished 0.9.0 candidate are different artifacts. The candidate adds
+[GraphQL](GRAPHQL.md), literal original-output search and the separate
+[summary-preservation corrections](plans/LEAN-NOISE-EDITOR-DELIVERY.md).
+The [extension guide](EXTENSIONS.md) describes current admission; the
+[results index](benchmark/EXTENSION-RESULTS.md) retains the measurements from their named sources.
 A registered profile, direct foreground shim, captured shell collector, automatic host view and explicit structured API are distinct admission points.
 
 | Route | Admitted command/tool families | Scope |
@@ -24,7 +28,7 @@ A registered profile, direct foreground shim, captured shell collector, automati
 | Published global activation / managed terminal | bash, sh, numbered rg, Bun, tsc, tsgo, npm, pnpm, Yarn, Vite, Vitest, ESLint | Exact forms and required configurations in the [terminal manual](../src/cli/MANUAL.md); shim presence alone is not compaction |
 | Integrated Docker | literal docker ps / -a / --all | Registered profile and bounded foreground/captured shell routes |
 | Integrated Turbo | supported successful lint/build reports | Captured Bash/sh; interactive process remains native |
-| Integrated curl | literal curl -q -fsS with one HTTPS URL | Foreground JSON display only; pipe/file bytes native; outside legacy/automatic registry |
+| Integrated curl | literal curl -q -fsS with one HTTPS URL; 0.9.0 candidate also admits canonical GraphQL GET/literal JSON POST | Foreground JSON display; GraphQL adds verified original recall on its qualified Linux Bash route; pipe/file bytes native; outside legacy/automatic registry |
 | Integrated kubectl | get pod/pods/po with explicit namespace, equality selector and JSON output | Linux native Bash/Zsh foreground and narrow real OpenCode/Bash; separate v2 codec, not a registry profile |
 | Integrated GitHub Actions (#217, #233) | literal gh run view --log / --log-failed | Foreground Bash/Zsh; separately qualified Linux Bash existing generic captured shell, exact RawStore receipt; unqualified direct routes remain native |
 | Standalone filter / pure core | Registered profile and eligible automatic observations | Actual success/completeness facts required; see [core manual](../src/core/MANUAL.md) |
@@ -35,9 +39,9 @@ A registered profile, direct foreground shim, captured shell collector, automati
 
 ## Profile coverage
 
-The integrated, unreleased [GitHub Actions matrix-log route](GH-ACTIONS-LOGS-ACCEPTANCE.md)
+The [GitHub Actions matrix-log route](GH-ACTIONS-LOGS-ACCEPTANCE.md), published in v0.8.0,
 uses a separate foreground terminal route with verified raw recovery; #233
-integrates an additional qualified Linux Bash generic captured-shell entry. It is
+integrated an additional qualified Linux Bash generic captured-shell entry. It is
 not a conservative profile-registry entry: its bounded excerpts can omit original bytes
 only after the exact capture has been stored and read back. See its acceptance
 report for qualified versions, commands, hosted process evidence and harness limits.
