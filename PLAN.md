@@ -10,6 +10,11 @@ rule. Historical protocols and results retain their original criteria and dates.
 The contextual v2 collection is complete; its next grammar-refinement round is
 suspended. Existing native execution, evidence and recovery contracts still apply.
 
+The [real repair pilot](docs/benchmark/MODEL-UTILITY-WORK-PILOT.md) freezes one known
+repair with fresh source workspaces, editing, actual checks and independent final
+verification. Its six attempts measure execution feasibility and total consumption;
+they do not establish broad savings or change historical criteria.
+
 ## Scope of this plan
 The frozen profile and exact-evidence rules below describe the conservative filtering pipeline.
 Default summarize mode has a separate lossy/recovery contract in the [core manual](src/core/MANUAL.md)
