@@ -1,5 +1,12 @@
 # Profile maintenance
 
+`kubectl-nodes.ts` preserves every original labels/spec/non-image status span.
+Use the retained three-Node independent source oracle and lexical diagnostics,
+unknown fields, quantities, scheduling/absence and malformed catalog controls
+in `tests/kubectl-nodes.test.ts`. Unknown image entry fields must refuse the
+summary. Never convert allocatable values to free capacity or infer scheduling
+from absent flags. The CLI retains full original recovery before publication.
+
 `kubectl-replicasets.ts` has a separate source grammar from Deployment. Preserve
 every original owner-reference/status span and reject ambiguous controllers;
 an absent controller flag never becomes a positive association. Use the retained

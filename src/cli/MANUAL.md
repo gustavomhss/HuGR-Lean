@@ -56,6 +56,15 @@ hugr-lean --version
 
 ## Native shell selection
 
+### Readable Node inventories
+
+The unreleased [Node summary](../../docs/KUBECTL-NODES.md) accepts only
+`kubectl get nodes --chunk-size=0 -o json` on the existing configured Linux
+Bash capture. It keeps complete original labels/spec and every non-image
+status value, with image catalog counts and verified full JSON recall. It
+does not infer readiness, schedulability or free capacity. Selectors, namespace
+flags, single-item inventories and unsupported sources remain native.
+
 ### Readable ReplicaSet inventories
 
 The unreleased [ReplicaSet summary](../../docs/KUBECTL-REPLICASETS.md) accepts

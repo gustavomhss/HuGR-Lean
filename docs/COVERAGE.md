@@ -18,8 +18,8 @@ One MIT TypeScript package: root default plugin only, library `hugr-lean/core`, 
 [Published v0.9.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.9.0) adds
 [GraphQL](GRAPHQL.md), literal original-output search and the separate
 [summary-preservation corrections](plans/LEAN-NOISE-EDITOR-DELIVERY.md). Current
-delivery source also includes the explicitly marked unreleased Deployment and
-ReplicaSet routes, which are absent from that published archive.
+delivery source also includes the explicitly marked unreleased Deployment,
+ReplicaSet and Node routes, which are absent from that published archive.
 The [extension guide](EXTENSIONS.md) describes current admission; the
 [results index](benchmark/EXTENSION-RESULTS.md) retains the measurements from their named sources.
 A registered profile, direct foreground shim, captured shell collector, automatic host view and explicit structured API are distinct admission points.
@@ -33,6 +33,7 @@ A registered profile, direct foreground shim, captured shell collector, automati
 | Integrated kubectl | get pod/pods/po with explicit namespace, equality selector and JSON output | Linux native Bash/Zsh foreground and narrow real OpenCode/Bash; separate v2 codec, not a registry profile |
 | Unreleased Deployment capture | `kubectl get deployments -n <namespace> --chunk-size=0 -o json` | Existing explicitly selected Linux Bash captured-shell route; complete original status and verified raw recall; absent from v0.9.0. See [supported scope](KUBECTL-DEPLOYMENTS.md). |
 | Unreleased ReplicaSet capture | `kubectl get replicasets -n <namespace> --chunk-size=0 -o json` | Existing explicitly selected Linux Bash captured-shell route; complete original owner-reference and status blocks, declared Deployment controller reference and verified raw recall; absent from v0.9.0. See [supported scope](KUBECTL-REPLICASETS.md). |
+| Unreleased Node capture | `kubectl get nodes --chunk-size=0 -o json` | Existing explicitly selected Linux Bash captured-shell route; original labels/spec/non-image status, image catalog entry counts and verified full raw recall. Absent from v0.9.0. See [supported scope](KUBECTL-NODES.md). |
 | Integrated GitHub Actions (#217, #233) | literal gh run view --log / --log-failed | Foreground Bash/Zsh; separately qualified Linux Bash existing generic captured shell, exact RawStore receipt; unqualified direct routes remain native |
 | Standalone filter / pure core | Registered profile and eligible automatic observations | Actual success/completeness facts required; see [core manual](../src/core/MANUAL.md) |
 | Optional OpenCode adapter | Native tool and bounded MCP observations | Conservative and summarize modes have different preservation/recall contracts |

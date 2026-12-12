@@ -2,8 +2,10 @@ import type { TerminalDocumentReport } from "./foreground-terminal.js";
 import { ghActionsShellReport } from "./gh-actions.js";
 import { kubectlDeploymentsShellReport } from "./kubectl-deployments.js";
 import { kubectlReplicaSetsShellReport } from "./kubectl-replicasets.js";
+import { kubectlNodesShellReport } from "./kubectl-nodes.js";
 
 /** Report selection only; the existing captured-shell admission owns transport authority. */
 export function capturedDocumentReport(command: string): TerminalDocumentReport | undefined {
-  return ghActionsShellReport(command) ?? kubectlDeploymentsShellReport(command) ?? kubectlReplicaSetsShellReport(command);
+  return ghActionsShellReport(command) ?? kubectlDeploymentsShellReport(command) ??
+    kubectlReplicaSetsShellReport(command) ?? kubectlNodesShellReport(command);
 }

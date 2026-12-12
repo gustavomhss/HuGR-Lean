@@ -6,6 +6,12 @@
 
 ## Change impact
 
+- `kubectl-nodes.ts` affects only the Node document route. Losing unknown status
+  values, labels/spec or condition text can remove diagnostic/scheduling evidence.
+  Keep image omission limited to the known catalog grammar, preserve quantities
+  and absent/empty/false distinctions, and retain the independent source oracle
+  and mutation probes. Do not widen the existing transport boundary.
+
 - `kubectl-replicasets.ts` affects only the ReplicaSet document route. Changes
   can misattribute controller ownership or lose original owner/status details;
   recheck explicit/absent/false flags, duplicate/self/multiple owners, preserved

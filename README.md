@@ -152,7 +152,7 @@ range or by literal search; looking up the original is normal use. Required stor
 failure or an unhelpful final size keeps the original presentation. See the
 [summary and recovery contract](https://github.com/gustavomhss/HuGR-Lean/blob/0a6865678e1b5d314089933b9a00f47ab4391d2f/src/core/MANUAL.md).
 
-### Unreleased Deployment and ReplicaSet inventories after the 0.9.0 cut
+### Unreleased Kubernetes inventories after the 0.9.0 cut
 
 The development source adds readable Deployment lists on the existing Linux
 captured-shell route. Every resource retains its identity and complete original
@@ -164,6 +164,12 @@ ReplicaSets have a separate unreleased summary on that same captured-shell
 route. It shows the declared Deployment controller reference and keeps the
 complete original `ownerReferences` and `status` visible, with verified full
 JSON recall. It is also absent from 0.9.0. See [ReplicaSet scope and preservation](https://github.com/gustavomhss/HuGR-Lean/blob/8d4f80129ba6be1d44e7324b3e1c647941661149/docs/KUBECTL-REPLICASETS.md).
+
+The separate [Node summary](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/KUBECTL-NODES.md) retains original labels,
+spec and every non-image status value, including diagnostic messages and resource
+quantities. Image catalogs become entry counts with details in the verified
+full JSON. This route is also absent from the published 0.9.0 archive. It admits
+one literal cluster-wide command and does not infer health or schedulability.
 
 ## Standalone use
 

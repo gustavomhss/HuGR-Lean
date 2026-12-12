@@ -7,7 +7,8 @@ The latest versioned publication is [v0.9.0](https://github.com/gustavomhss/HuGR
 Later delivery source also includes the unreleased Deployment inventory summary
 from [PR #257](https://github.com/gustavomhss/HuGR-Lean/pull/257) and ReplicaSet
 ownership/status summary from [PR #258](https://github.com/gustavomhss/HuGR-Lean/pull/258).
-Both implementations are outside the published 0.9.0 release, even when the
+The subsequent [Node inventory summary](KUBECTL-NODES.md) is also unreleased.
+All three implementations are outside the published 0.9.0 release, even when the
 development manifest says 0.9.0; their source and future archives do not inherit
 the frozen release's identity.
 

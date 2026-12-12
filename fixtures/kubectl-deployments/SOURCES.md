@@ -24,10 +24,13 @@ the other seven observations remain its refusal controls.
 
 The subsequent ReplicaSet packet reuses both unchanged ReplicaSet files and
 checks their references against the retained Deployments by namespace/name/UID.
-Its pure profile has its own two-summary/seven-refusal expectation. The combined
-installed CLI proof intentionally expects four summary cohorts (two of each
-kind) and five native controls. No old measurements are relabeled as results
-of the expanded route. Historical W04 codec results remain on their source branch.
+Its pure profile has its own two-summary/seven-refusal expectation. At #258 the
+combined installed proof had four summaries and five native controls. The Node
+packet additionally summarizes `Node-all.json`, with original labels/spec and
+non-image status values, while `Node-single.json` and its selector remain native.
+The current combined proof therefore has five summaries and four native controls.
+Neither source bytes nor historical manifest dispositions/measurements change.
+Historical W04 codec results remain on their source branch.
 
 Source-code donors are separately pinned in
 [the delivery packet](../../docs/plans/operation-dominance/W04-DEPLOYMENTS-DELIVERY.md).

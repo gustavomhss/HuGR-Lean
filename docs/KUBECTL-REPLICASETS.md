@@ -75,9 +75,11 @@ All source JSON bytes and hashes remain unchanged in the
 [existing corpus](../fixtures/kubectl-deployments/SOURCES.md).
 
 The combined installed proof uses the ordinary npm tarball, with one build and
-installation and no overlays. It now expects four summary cohorts (two
-Deployment and two ReplicaSet) and five native archived controls. It checks
-both resource routes, existing GH capture, exact original recovery, failure and
+installation and no overlays. At #258 it had four summary cohorts (two
+Deployment and two ReplicaSet) and five native controls. The later
+[Node delivery](KUBECTL-NODES.md) adds Node-all, making the current proof five
+summaries and four native controls. It checks all three resource routes,
+existing GH capture, exact original recovery, failure and
 descriptor behavior, activation and pending-storage cancellation. Dedicated
 pure tests verify original owner/status spans and ambiguous reference refusal.
 

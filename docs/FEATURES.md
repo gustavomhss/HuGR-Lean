@@ -22,6 +22,12 @@ owner-reference array and status, displays only a declared Deployment controller
 reference and provides verified default raw recall. It is also unreleased and
 absent from the published 0.9.0 archive.
 
+The separate unreleased [Node summary](KUBECTL-NODES.md) retains original
+labels/spec and every non-image status value. Known image catalogs become
+entry counts; their details remain in verified full JSON. One literal
+cluster-wide command is admitted without health or scheduling inference. This
+implementation is also absent from the published 0.9.0 archive.
+
 **Historical delivery closeout, 8 December 2026.** The delivery manifest was
 **v0.8.0**; [#232 merged after exact-artifact qualification](DISTRIBUTION.md#qualified-080-candidate--immutable-rehearsal-evidence).
 At that dated closeout, the latest public artifact remained **v0.7.0**. This
@@ -144,7 +150,7 @@ is the executable/argv/configuration contract, not this inventory.
 | `docker` | Published in v0.8.0: literal default ps tables, prompt/descriptor guards. |
 | `turbo` | Published in v0.8.0: complete captured stdout; direct interactive stays native. |
 | `curl` | Literal foreground HTTPS JSON in v0.8.0; v0.9.0 adds [canonical GraphQL GET and literal POST](GRAPHQL.md) with verified original recall. Ordinary pipes/files and unsupported POST stay native. |
-| `kubectl` | Published in v0.8.0: bounded Linux Pod JSON v2 and exact self-contained recovery. Unreleased after the 0.9.0 cut: [Deployment](KUBECTL-DEPLOYMENTS.md) and [ReplicaSet](KUBECTL-REPLICASETS.md) summaries on the explicit generic Bash capture with original status/owner evidence and default raw recall. |
+| `kubectl` | Published in v0.8.0: bounded Linux Pod JSON v2 and exact self-contained recovery. Unreleased after the 0.9.0 cut: [Deployment](KUBECTL-DEPLOYMENTS.md), [ReplicaSet](KUBECTL-REPLICASETS.md) and [Node](KUBECTL-NODES.md) summaries on explicit generic Bash capture with original diagnostic evidence and verified raw recall. Node image catalogs are counted; other Node status values remain original. |
 | `gh` | Published in v0.8.0: bounded foreground-terminal matrix-log view, verified local receipt and exact recovery. #233 integrated the additional qualified Linux Bash captured-shell entry (including global activation). Ordinary non-TTY producer shim and unqualified hosts stay native; see the [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). |
 
 Configured Zsh shell selection and managed terminal are separate entry paths, not extra

@@ -12,10 +12,14 @@ Accountable owner and review contact: `gustavomhss`; the lead assigns an indepen
   `captured-shell.ts` retains the GH transport guard, while `captured-document.ts`
   is the shared report-selection seam in runner/relay. Changes need the installed
   Deployment proof, GH regression, namespace binding and exact raw/status checks.
+- Node admission/publication belongs to `kubectl-nodes.ts`; its literal
+  cluster-wide command uses the same selector/guard. The pure Node profile owns
+  scope, catalog validation and original field preservation. Require the combined
+  three-resource installed proof and verified full recall.
 - ReplicaSet admission/publication belongs to `kubectl-replicasets.ts`; it uses
   the same selector and transport guard while retaining a separate source grammar.
   The pure profile owns controller-reference validation. Check both resource
-  routes in the combined installed proof before changing their shared selection.
+  routes, plus the separately admitted Node route, before changing shared selection.
 - Command mode maps supplied facts into the core automatic pipeline; reducer scope is owned by [core](../core/OWNERSHIP.md) and [profiles](../profiles/OWNERSHIP.md).
 - Coordinate observation defaults/results with [core](../core/OWNERSHIP.md), local storage guarantees with [raw](../raw/OWNERSHIP.md), and host diagnostics with [OpenCode](../opencode/OWNERSHIP.md).
 - Review must use actual built/installed entry points and byte-exact failure/unknown-output controls; mocked argument calls alone do not prove packaging.

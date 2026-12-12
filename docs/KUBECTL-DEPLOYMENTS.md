@@ -72,9 +72,10 @@ appropriate report.
 The [corpus manifest](../fixtures/kubectl-deployments/manifest.json) pins all nine
 archived real-cluster observations. Two Deployment lists exercise this pure
 summary; seven sources exercise its refusal. The original #257 installed proof
-also preserved those seven other commands. The current combined installed
-proof additionally summarizes the two ReplicaSet cohorts through their own
-report and preserves the five remaining native controls. Pure tests inspect
+also preserved those seven other commands. The #258 combined proof added both
+ReplicaSet cohorts. The later [Node delivery](KUBECTL-NODES.md) adds Node-all,
+bringing the current combined proof to five summaries and four native controls.
+Each resource report keeps its separate source grammar. Pure tests inspect
 complete original status substrings and lexical edge cases. The installed proof packs
 and installs the ordinary package, then exercises the shell boundary, exact
 recall, activation, cancellation and native fallback using local producer
