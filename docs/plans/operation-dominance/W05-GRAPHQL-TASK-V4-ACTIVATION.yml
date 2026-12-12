@@ -1,0 +1,205 @@
+# DRAFT ONLY. Keep outside .github/workflows until the new bounded approval.
+# Replace the sole __APPROVED_PARENT_SHA__ placeholder with the reviewed docs head.
+name: dominance W05 approved current-display task V4 once
+on:
+  push:
+    branches:
+      - dominance/w05-graphql-introspection
+    paths:
+      - .github/workflows/dominance-w05-graphql-task-v4-once.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dominance-w05-task-v4-43b208d81a0a34aa10578da17bf4382da095c9db6aca748e8fae52a0856c5e03
+  cancel-in-progress: false
+jobs:
+  execute:
+    if: >-
+      github.repository == 'gustavomhss/HuGR-Lean' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/dominance/w05-graphql-introspection' &&
+      github.run_attempt == 1 &&
+      github.event.created == false &&
+      github.event.deleted == false &&
+      github.event.forced == false &&
+      github.event.before == '__APPROVED_PARENT_SHA__'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      APPROVED_PARENT: __APPROVED_PARENT_SHA__
+      PREP_CANDIDATE: 0e63f92cfd560e1a2a5a0854f9dcdc9b73eac9ac
+      PREP_RUN: '48916033147'
+      PREP_ARTIFACT: '16589854153'
+      PREP_ZIP_SHA256: 1e817ecfe8b2b086e6b3d20106bbe400fbbd47a0bee1686f0228f9662792e8f1
+      PACKET_SHA256: 43b208d81a0a34aa10578da17bf4382da095c9db6aca748e8fae52a0856c5e03
+      PRIVATE_KEY_SHA256: 65c017ca925e565d2c7ba42a299506c9cb7348f3f497d319e375756f9babbf67
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Admit the approved single push and freeze all executable sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
+          import {execFileSync} from "node:child_process";
+          import {join} from "node:path";
+          const env=process.env, root=join(env.RUNNER_TEMP,"v4-once-evidence");
+          mkdirSync(root);
+          const receipt={stage:"ADMISSION_STARTED",activationCommit:env.GITHUB_SHA,approvedParent:env.APPROVED_PARENT,
+            preparationCommit:env.PREP_CANDIDATE,runId:env.GITHUB_RUN_ID,runAttempt:env.GITHUB_RUN_ATTEMPT,modelCallsAtAdmission:0};
+          const save=()=>writeFileSync(join(root,"admission.json"),JSON.stringify(receipt,null,2)+"\n");
+          save();
+          try {
+            assert.equal(process.version,"v22.17.1");assert.equal(env.GITHUB_RUN_ATTEMPT,"1");
+            assert.equal(env.GITHUB_REPOSITORY,"gustavomhss/HuGR-Lean");assert.equal(env.GITHUB_EVENT_NAME,"push");
+            assert.equal(env.GITHUB_REF,"refs/heads/dominance/w05-graphql-introspection");
+            assert.match(env.APPROVED_PARENT,/^[a-f0-9]{40}$/u);
+            const event=JSON.parse(readFileSync(env.GITHUB_EVENT_PATH,"utf8"));
+            assert.equal(event.before,env.APPROVED_PARENT);assert.equal(event.after,env.GITHUB_SHA);
+            for(const key of ["created","deleted","forced"])assert.equal(event[key],false);
+            assert.equal(event.commits.length,1);assert.equal(event.commits[0].id,env.GITHUB_SHA);
+            const git=args=>execFileSync("git",args,{encoding:"utf8"}).trim();
+            assert.deepEqual(git(["rev-list","--parents","-n","1","HEAD"]).split(/\s+/u),[env.GITHUB_SHA,env.APPROVED_PARENT]);
+            const workflow=".github/workflows/dominance-w05-graphql-task-v4-once.yml";
+            assert.deepEqual(git(["diff","--name-only",env.APPROVED_PARENT,"HEAD"]).split("\n"),[workflow]);
+            execFileSync("git",["diff","--exit-code",env.PREP_CANDIDATE,"HEAD","--",".",
+              ":!"+workflow,":!docs/plans/operation-dominance/W05-GRAPHQL-TASK-V4*"],{stdio:"inherit"});
+            // Fresh output directories alone cannot prevent resubmission on a fresh runner.
+            // A dedicated never-before-used workflow plus this persistent run-list check
+            // denies a second run, including a later attempt to restore the old parent.
+            const response=await fetch("https://api.github.com/repos/"+env.GITHUB_REPOSITORY+
+              "/actions/workflows/dominance-w05-graphql-task-v4-once.yml/runs?per_page=100",
+              {headers:{Authorization:"Bearer "+env.GH_TOKEN,Accept:"application/vnd.github+json",
+                "X-GitHub-Api-Version":"2022-11-28"},redirect:"error",signal:AbortSignal.timeout(30000)});
+            assert.equal(response.status,200);const runs=await response.json();
+            assert.equal(runs.total_count,1,"THIS_CAMPAIGN_WORKFLOW_ALREADY_HAS_A_RUN");
+            assert.equal(runs.workflow_runs.length,1);assert.equal(String(runs.workflow_runs[0].id),env.GITHUB_RUN_ID);
+            assert.equal(runs.workflow_runs[0].head_sha,env.GITHUB_SHA);
+            receipt.stage="ADMISSION_PASS";receipt.maxModelCalls=48;receipt.samePacketNoResubmission=true;save();
+          } catch(error) {receipt.stage="HOLD_ADMISSION";receipt.error=String(error.message).slice(0,1000);save();throw error;}
+          NODE
+      - name: Build frozen runtime, package/control worktrees and offline oracles
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          git worktree add --detach "$RUNNER_TEMP/v4-package-base" ff7cb68c7c93f34333799517f0421d96b6913ece
+          git worktree add --detach "$RUNNER_TEMP/v4-control" 2a0d1b6648cd1f349827177f2febccacbfe6e104
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/v4-package-base/node_modules"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/v4-control/node_modules"
+          npm --prefix "$RUNNER_TEMP/v4-package-base" run build
+          npm --prefix "$RUNNER_TEMP/v4-control" run build
+          npm install --prefix "$RUNNER_TEMP/v4-oracles" --save-exact --ignore-scripts --no-audit --no-fund graphql@16.11.0 @dqbd/tiktoken@1.0.22
+      - name: Download and verify the exact prepared and numeric input archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import {writeFileSync,mkdirSync} from "node:fs";
+          import {createHash} from "node:crypto";
+          import {join} from "node:path";
+          const env=process.env, api="https://api.github.com/repos/"+env.GITHUB_REPOSITORY,
+            root=join(env.RUNNER_TEMP,"v4-once-evidence","inputs");
+          mkdirSync(root);
+          const headers={Authorization:"Bearer "+env.GH_TOKEN,Accept:"application/vnd.github+json",
+            "X-GitHub-Api-Version":"2022-11-28"};
+          const json=async path=>{const r=await fetch(api+path,{headers,redirect:"error",signal:AbortSignal.timeout(30000)});
+            assert.equal(r.status,200);return r.json();};
+          async function download(stem,id,run,candidate,name,digest) {
+            const execution=await json("/actions/runs/"+run);
+            assert.equal(execution.status,"completed");assert.equal(execution.conclusion,"success");
+            assert.equal(execution.run_attempt,1);assert.equal(execution.event,"push");assert.equal(execution.head_sha,candidate);
+            const metadata=await json("/actions/artifacts/"+id);
+            assert.equal(String(metadata.id),id);assert.equal(metadata.name,name);assert.equal(metadata.expired,false);
+            assert.equal(String(metadata.workflow_run.id),run);assert.equal(metadata.workflow_run.head_sha,candidate);
+            assert.equal(metadata.digest,"sha256:"+digest);
+            const redirect=await fetch(api+"/actions/artifacts/"+id+"/zip",
+              {headers,redirect:"manual",signal:AbortSignal.timeout(30000)});
+            assert.equal(redirect.status,302);const address=new URL(redirect.headers.get("location"));
+            assert.equal(address.protocol,"https:");
+            await redirect.body?.cancel();
+            // The signed object-store request has no GitHub/provider authorization header.
+            const response=await fetch(address,{redirect:"error",signal:AbortSignal.timeout(60000)});
+            assert.equal(response.status,200);const bytes=Buffer.from(await response.arrayBuffer());
+            assert.equal(bytes.length,metadata.size_in_bytes);assert.ok(bytes.length<=64*1024*1024);
+            assert.equal(createHash("sha256").update(bytes).digest("hex"),digest);
+            writeFileSync(join(root,stem+".zip"),bytes,{flag:"wx"});
+            writeFileSync(join(root,stem+"-receipt.json"),JSON.stringify({id,run,candidate,name,sha256:digest,bytes:bytes.length},null,2)+"\n",{flag:"wx"});
+          }
+          await download("prepared",env.PREP_ARTIFACT,env.PREP_RUN,env.PREP_CANDIDATE,
+            "dominance-w05-graphql-task-v4-"+env.PREP_CANDIDATE,env.PREP_ZIP_SHA256);
+          await download("numeric","16575154717","48889639767","18420f6eef7b05e0e2dcedb413d806ea015ff90e",
+            "dominance-w05-graphql-numeric-18420f6eef7b05e0e2dcedb413d806ea015ff90e",
+            "c6676c0bbd53d864d34c89ac03cc14873b4d09daaa00ae95107101e0e1b1c625");
+          NODE
+          python3 - <<'PY'
+          import os,pathlib,stat,zipfile
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          for name in ["prepared","numeric"]:
+              destination=root/("v4-"+name+"-input")
+              destination.mkdir()
+              with zipfile.ZipFile(root/"v4-once-evidence"/"inputs"/(name+".zip")) as archive:
+                  entries=archive.infolist()
+                  assert len({item.filename for item in entries})==len(entries)
+                  assert sum(item.file_size for item in entries)<=128*1024*1024
+                  for item in entries:
+                      path=pathlib.PurePosixPath(item.filename)
+                      assert not path.is_absolute() and ".." not in path.parts and "\\" not in item.filename
+                      assert not stat.S_ISLNK(item.external_attr>>16)
+                  archive.extractall(destination)
+          PY
+      - name: Bind frozen packet/key and validate without provider credentials
+        id: preflight
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import {readFileSync} from "node:fs";
+          import {join} from "node:path";
+          import {createHash} from "node:crypto";
+          const env=process.env,root=join(env.RUNNER_TEMP,"v4-prepared-input");
+          const hash=path=>createHash("sha256").update(readFileSync(join(root,path))).digest("hex");
+          const read=path=>JSON.parse(readFileSync(join(root,path),"utf8"));
+          assert.equal(hash("prepared/packet/manifest.json"),env.PACKET_SHA256);
+          assert.equal(hash("prepared/private/key.json"),env.PRIVATE_KEY_SHA256);
+          const manifest=read("prepared/packet/manifest.json"), preparation=read("prepared/report.json"),
+            preflight=read("executor-preflight/report.json");
+          assert.equal(manifest.candidate,env.PREP_CANDIDATE);assert.equal(manifest.maxModelCalls,48);
+          assert.equal(manifest.providerAuthorized,false);assert.equal(manifest.modelCalls,0);
+          assert.equal(preparation.disposition,"V4_INSTALLED_PACKET_PREPARED_NOT_AUTHORIZED");
+          assert.deepEqual(preparation.errors,[]);
+          assert.equal(preflight.disposition,"V4_EXECUTOR_PREFLIGHT_PASS_NO_PROVIDER");assert.equal(preflight.modelCalls,0);
+          assert.equal(preflight.manifestSha256,env.PACKET_SHA256);
+          assert.equal(read("installed/report.json").disposition,"V4_INSTALLED_VIEWS_AND_RECOVERY_PREPARED");
+          NODE
+          node scripts/dominance/w05-graphql-task-v4-execute.mjs "$RUNNER_TEMP/v4-prepared-input/prepared" "$RUNNER_TEMP/v4-numeric-input" "$RUNNER_TEMP/v4-package-base" "$RUNNER_TEMP/v4-control" "$RUNNER_TEMP/v4-oracles" "$RUNNER_TEMP/v4-once-evidence/preflight" --validate-only
+      - name: Execute the newly approved frozen campaign once
+        if: >-
+          steps.preflight.outcome == 'success' &&
+          github.run_attempt == 1 &&
+          github.event.before == '__APPROVED_PARENT_SHA__'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          # This is the only credential-bearing step and the only --execute call.
+          # Keep current HEAD/GITHUB_SHA: the installer binds the activation checkout.
+          set +e
+          node scripts/dominance/w05-graphql-task-v4-execute.mjs "$RUNNER_TEMP/v4-prepared-input/prepared" "$RUNNER_TEMP/v4-numeric-input" "$RUNNER_TEMP/v4-package-base" "$RUNNER_TEMP/v4-control" "$RUNNER_TEMP/v4-oracles" "$RUNNER_TEMP/v4-once-evidence/campaign" --execute > "$RUNNER_TEMP/v4-once-evidence/executor.log" 2>&1
+          task_v4_status=$?
+          set -e
+          printf '%s\n' "$task_v4_status" > "$RUNNER_TEMP/v4-once-evidence/executor-exit-code.txt"
+          exit "$task_v4_status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-graphql-task-v4-execution-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/v4-once-evidence/
+          if-no-files-found: warn
+
