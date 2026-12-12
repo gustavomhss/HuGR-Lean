@@ -1,7 +1,7 @@
 name: Six current presentation utility residuals
 'on':
   push:
-    branches: [research/musember-residual-six-20261212]
+    branches: [ci/musember-residual-six-20261212]
     paths:
       - '.github/workflows/model-utility-residual.yml'
       - 'scripts/model-utility-residual/**'
@@ -22,9 +22,6 @@ jobs:
         working-directory: executor
     env:
       PYTHONDONTWRITEBYTECODE: '1'
-      LEAN_EVIDENCE: ${{ runner.temp }}/lean-residual-six
-      LEAN_PACKAGE: ${{ runner.temp }}/lean-residual-package
-      LEAN_PRODUCT: ${{ github.workspace }}/product
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,6 +36,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.17.1'
+      - name: Initialize paths after the runner exists
+        run: |
+          printf 'LEAN_EVIDENCE=%s\n' "$RUNNER_TEMP/lean-residual-six" >> "$GITHUB_ENV"
+          printf 'LEAN_PACKAGE=%s\n' "$RUNNER_TEMP/lean-residual-package" >> "$GITHUB_ENV"
+          printf 'LEAN_PRODUCT=%s\n' "$GITHUB_WORKSPACE/product" >> "$GITHUB_ENV"
       - name: Build the frozen product source without a model credential
         working-directory: product
         run: |

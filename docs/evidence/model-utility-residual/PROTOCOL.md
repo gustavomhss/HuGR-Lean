@@ -21,6 +21,13 @@ the creation push of the dedicated branch, attempt 1, with the explicit
 `[lean-residual-model]` marker. Later pushes and workflow reruns do not collect
 another cohort.
 
+The execution branch is `ci/musember-residual-six-20261212`; the research PR
+tracks the same reviewed commit. Initial run `49034059491` was rejected before
+job creation because runner-dependent paths appeared in job-level `env`.
+It created zero jobs and made zero model calls. Those paths now initialize in
+a runner step. Product, reviewed cases, model configuration and executor are
+unchanged by this launch correction.
+
 ## Six presentations and useful decisions
 
 | Presentation | Retained source | Task |
