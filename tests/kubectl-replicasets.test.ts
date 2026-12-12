@@ -101,18 +101,21 @@ test("ReplicaSet ownerReferences and status retain complete source spans with le
   const data = fixture(); data.items[0]!.metadata.annotations = { context: "🚀 context ".repeat(180) };
   for (const item of data.items) { item.metadata.ownerReferences = "__OWNERS__"; item.status = "__STATUS__"; }
   const source = JSON.stringify(data).replaceAll('"__OWNERS__"', () => references).replaceAll('"__STATUS__"', () => status);
-  const summary = createKubectlReplicaSetSummary(source); assert.ok(summary);
+  const summary = createKubectlReplicaSetSummary(source); assert.ok(summary, "lexical ReplicaSet fixture must produce a summary");
   const blocks = blocksOf(summary.text); assert.equal(blocks.length, 2);
   for (const [ordinal, block] of blocks.entries()) {
-    assert.ok(block.includes("ownerReferences (original JSON, /items/" + ordinal + "/metadata/ownerReferences):\n" + references + "\n"));
-    assert.ok(block.includes("status (original JSON, /items/" + ordinal + "/status):\n" + status + "\n"));
-    assert.ok(block.includes("controller reference: Deployment actual-controller (apiVersion apps/v1; uid full-owner-uid)\n"));
+    assert.ok(block.includes("ownerReferences (original JSON, /items/" + ordinal + "/metadata/ownerReferences):\n" + references + "\n"),
+      "ReplicaSet " + ordinal + " original ownerReferences span changed");
+    assert.ok(block.includes("status (original JSON, /items/" + ordinal + "/status):\n" + status + "\n"),
+      "ReplicaSet " + ordinal + " original status span changed");
+    assert.ok(block.includes("controller reference: Deployment actual-controller (apiVersion apps/v1; uid full-owner-uid)\n"),
+      "ReplicaSet " + ordinal + " explicit controller reference changed");
     assert.equal(block.includes("controller reference: Deployment misleading-prefix"), false);
   }
   assert.equal(summary.text.split(references).length - 1, 2);
   assert.equal(summary.text.split(status).length - 1, 2);
   assert.equal(summary.inputBytes, Buffer.byteLength(source));
-  assert.ok(summary.inputBytes > source.length);
+  assert.ok(summary.inputBytes > source.length, "UTF-8 byte counts must retain the multibyte fixture");
 });
 
 test("absent, empty, false and unspecified owners remain distinguishable without inferring a controller", () => {
