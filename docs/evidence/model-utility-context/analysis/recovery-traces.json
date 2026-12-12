@@ -1,0 +1,134 @@
+[
+  {
+    "case": "read-retention",
+    "arm": "native",
+    "repetition": 1,
+    "call": "call-1",
+    "input": 7500,
+    "output": 2391,
+    "reasoning": 2078,
+    "finishReason": "stop",
+    "recalls": []
+  },
+  {
+    "case": "read-retention",
+    "arm": "lean",
+    "repetition": 1,
+    "call": "call-1",
+    "input": 1957,
+    "output": 489,
+    "reasoning": 339,
+    "finishReason": "tool_calls",
+    "recalls": [
+      {
+        "function": {
+          "name": "recall",
+          "arguments": "{\"id\":\"3e1635e3b13ab0fe2e3e9c4ee8f147e4\",\"lines\":\"97-400\"}"
+        },
+        "exitCode": 0,
+        "bytes": 17301,
+        "lines": "97-400",
+        "find": null
+      }
+    ]
+  },
+  {
+    "case": "read-retention",
+    "arm": "lean",
+    "repetition": 1,
+    "call": "call-2",
+    "input": 6814,
+    "output": 94,
+    "reasoning": 8,
+    "finishReason": "tool_calls",
+    "recalls": [
+      {
+        "function": {
+          "name": "recall",
+          "arguments": "{\"id\":\"3e1635e3b13ab0fe2e3e9c4ee8f147e4\",\"lines\":\"400-700\"}"
+        },
+        "exitCode": 0,
+        "bytes": 4047,
+        "lines": "400-700",
+        "find": null
+      }
+    ]
+  },
+  {
+    "case": "read-retention",
+    "arm": "lean",
+    "repetition": 1,
+    "call": "call-3",
+    "input": 8019,
+    "output": 1548,
+    "reasoning": 1239,
+    "finishReason": "stop",
+    "recalls": []
+  },
+  {
+    "case": "shell-resume",
+    "arm": "native",
+    "repetition": 1,
+    "call": "call-1",
+    "input": 3396,
+    "output": 624,
+    "reasoning": 488,
+    "finishReason": "tool_calls",
+    "recalls": [
+      {
+        "function": {
+          "name": "recall",
+          "arguments": "{\"id\":\"09eef517c83ec9f16ad739ded6013c13\"}"
+        },
+        "exitCode": 0,
+        "bytes": 7074,
+        "lines": null,
+        "find": null
+      }
+    ]
+  },
+  {
+    "case": "shell-resume",
+    "arm": "native",
+    "repetition": 1,
+    "call": "call-2",
+    "input": 6572,
+    "output": 3873,
+    "reasoning": 3311,
+    "finishReason": "stop",
+    "recalls": []
+  },
+  {
+    "case": "shell-resume",
+    "arm": "lean",
+    "repetition": 1,
+    "call": "call-1",
+    "input": 3109,
+    "output": 466,
+    "reasoning": 336,
+    "finishReason": "tool_calls",
+    "recalls": [
+      {
+        "function": {
+          "name": "recall",
+          "arguments": "{\"id\":\"09eef517c83ec9f16ad739ded6013c13\"}"
+        },
+        "exitCode": 0,
+        "bytes": 7074,
+        "lines": null,
+        "find": null
+      }
+    ]
+  },
+  {
+    "case": "shell-resume",
+    "arm": "lean",
+    "repetition": 1,
+    "call": "call-2",
+    "input": 6127,
+    "output": 3156,
+    "reasoning": 2625,
+    "finishReason": "stop",
+    "recalls": []
+  }
+]

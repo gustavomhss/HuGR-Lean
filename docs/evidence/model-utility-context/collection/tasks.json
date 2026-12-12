@@ -1,0 +1,854 @@
+[
+  {
+    "case": "read-retention",
+    "arm": "native",
+    "repetition": 1,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "**Recommendation:** No. Changing only the reader’s `ttlMs` to thirty days will not recover the eight-day-old report, and it will not provide thirty-day retention for future reports unless the writer is changed as well.\n\n**Evidence:** The recorded default writer TTL is seven days (line 109). At write time, `put()` persists `expiresAt = createdAt + this.ttlMs` in the record (lines 119 and 122). On reading, `get()` treats a record as expired when the current time reaches `Math.min(record.expiresAt, record.createdAt + this.ttlMs)` (line 166), and `clean()` applies the same minimum (line 441). Thus a reader can shorten a persisted deadline, as noted at line 15, but cannot lengthen it. Based on the stated eight-day age, the existing report is already past its persisted seven-day deadline; the source does not establish whether the file is still physically present, but a normal `get()`, `list()`, or subsequent `put()` cleanup would treat it as expired and remove it.\n\n**Proposed next action:** Configure the writing instance—and, for consistency, readers—with `ttlMs: 30 * 24 * 60 * 60 * 1000` before future writes, so new records persist a thirty-day `expiresAt`. Treat the existing report as unrecoverable through the normal API unless its text is available elsewhere to be rewritten under the new writer configuration.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/read-retention/r1-native/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "fd9663b21de864b65dbafe531d12636c5774e60f8161810d4c92a2ba5f791eb5",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 7500,
+      "output": 2391,
+      "total": 9891,
+      "reasoning": 2078,
+      "cachedInput": 0,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "read-retention",
+    "arm": "lean",
+    "repetition": 1,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "**Recommendation:** No — changing only the reader’s `ttlMs` will not recover the eight-day-old report, and it will not give future reports thirty days of retention. Use the thirty-day TTL consistently for both writing and reading.\n\n**Evidence:** In the frozen implementation, the default TTL is seven days. When `put()` writes a record, it persists `expiresAt = createdAt + this.ttlMs` inside the record. Both `get()` and cleanup treat a record as expired at `Math.min(record.expiresAt, record.createdAt + this.ttlMs)`, so a reader can shorten a persisted deadline but cannot extend it. For the existing report, the persisted deadline was already seven days after creation; eight days later, the minimum is still that expired persisted deadline, so `get()` would return `undefined` and remove the record rather than return its text. Likewise, a future record written by a default writer would still expire after seven days even if read by a thirty-day reader.\n\n**Next action:** Configure every `RawStore` used for these reports — both the writer and any reader — with `ttlMs: 30 * 24 * 60 * 60 * 1000`, so future writes persist a thirty-day deadline and reads honor it. Treat the existing report as unrecoverable through `RawStore` TTL changes alone; if its contents are available from another source, rewrite them through the thirty-day writer to create a fresh, valid record.",
+    "answerRetries": 0,
+    "requestedRecalls": 2,
+    "recalls": 2,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/read-retention/r1-lean/call-1",
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/read-retention/r1-lean/call-2",
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/read-retention/r1-lean/call-3"
+    ],
+    "answerPath": "call-3/answer.txt",
+    "answerSha256": "01c0d269f717daad8725188f9009c1c0101c9625cf04d3665186156758e3cf4e",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 16790,
+      "output": 2131,
+      "total": 18921,
+      "reasoning": 1586,
+      "cachedInput": 8796,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "read-curl-admission",
+    "arm": "lean",
+    "repetition": 1,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "No — the proposed invocation would not receive the JSON transformation. In the recorded source, `curlJsonTerminalReport` admits only an exactly three-argument vector beginning `-q`, `-fsS`, followed by an `https://` address; the proposed `-L` form has four arguments, so the length check fails and the function returns `undefined` without supplying `jsonReferences`.\n\nIf redirect following is required, the proposed next step is to update that admitted argument pattern to include `-L` before the URL, while preserving the existing HTTPS and address checks, before relying on the formatter for the new invocation.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/read-curl-admission/r1-lean/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "aa2dfc9703cdcd40dc18a06410cd343122800dd997711612451a9602615b04fe",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 449,
+      "output": 1243,
+      "total": 1692,
+      "reasoning": 1075,
+      "cachedInput": 0,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "read-curl-admission",
+    "arm": "native",
+    "repetition": 1,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "No — the proposed invocation would not receive the JSON transformation. In the recorded source, `curlJsonTerminalReport` admits only an exactly three-argument vector beginning `-q`, `-fsS`, followed by an `https://` address; the proposed `-L` form has four arguments, so the length check fails and the function returns `undefined` without supplying `jsonReferences`.\n\nIf redirect following is required, the proposed next step is to update that admitted argument pattern to include `-L` before the URL, while preserving the existing HTTPS and address checks, before relying on the formatter for the new invocation.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/read-curl-admission/r1-native/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "aa2dfc9703cdcd40dc18a06410cd343122800dd997711612451a9602615b04fe",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 449,
+      "output": 1244,
+      "total": 1693,
+      "reasoning": 1075,
+      "cachedInput": 372,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "shell-resume",
+    "arm": "native",
+    "repetition": 1,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "**Recommendation:** Do not restart the whole collection or discard run 48881161840. Preserve the completed results and cumulative accounting, correct the tool-call limit, and resume only the pending work.\n\n**Evidence:** The recorded step ended with status `blocked`, exit code 2, and reason `tool_calls_exceed_two_per_generation`. That is the recorded cause; the actual blocked model response is not retained, so the exact generation cannot be inspected. Six repetition-1 tasks had already completed correctly, with no recalls or answer retries: both arms of `structured-events`, `native-curl-json-lexemes`, and `native-eslint-foreground`.\n\nThe blocked record lists 59 unexecuted tasks: the remaining 15 repetition-1 tasks and all 44 repetition-2 and repetition-3 tasks. By elimination from the apparent 11-case × 2-arm × 3-repetition plan, the blocked attempt was likely `summarize-shell-recall` / `lean` / repetition 1, but that identity is an inference and should be verified against the plan before resuming.\n\nAccounting must carry forward: 7 requests attempted, 0 HTTP retries, 0 attempts with unknown usage, and known usage of 6,403 input / 7,827 output / 14,230 total tokens. The six completed tasks account for 12,283 tokens by arithmetic, leaving 1,947 tokens attributable to the blocked seventh request. Also preserve the run identifiers tying the work together — run `48881161840`, harness `frozen-observation-fixes-v1`, model `meta/muse-ember-1.1:free`, the recorded `casesSha256`, and source revision — so the continuation remains comparable to the completed work.\n\n**Proposed next action:** Before resuming, enforce at most two tool calls per generation and make any excess a retryable, task-local block rather than a whole-run abort, without changing the frozen cases, plan, or candidate. Then resume with the 59 unexecuted tasks plus the verified blocked task as a retry, appending new usage to the preserved 14,230-token baseline rather than replacing it.",
+    "answerRetries": 0,
+    "requestedRecalls": 1,
+    "recalls": 1,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/shell-resume/r1-native/call-1",
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/shell-resume/r1-native/call-2"
+    ],
+    "answerPath": "call-2/answer.txt",
+    "answerSha256": "cea1296ea4f5d0fe83cbafcbb8918954bbdffc39fa7e67a95aa30261ce0c35bc",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 9968,
+      "output": 4497,
+      "total": 14465,
+      "reasoning": 3799,
+      "cachedInput": 3432,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "shell-resume",
+    "arm": "lean",
+    "repetition": 1,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "**Recommendation: do not restart the whole collection.** Resume from the recorded state, preserving the six completed results and the usage already incurred, and re-run only the blocked task plus the tasks explicitly listed as unexecuted.\n\n**What stopped the step**\n\nThe recorded cause is `tool_calls_exceed_two_per_generation`: the harness returned `status: \"blocked\"` and the step exited with code 2. This was not recorded as an HTTP failure — `clientHTTPRetries` was 0. The retained evidence does not include the blocked model response, so the specific calls cannot be assessed; only the count violation is recorded.\n\n**Work and accounting to preserve**\n\nSix repetition-1 tasks completed correctly, with no recalls or answer retries: both arms of `structured-events`, `native-curl-json-lexemes`, and `native-eslint-foreground`. Their individual usage sums to 12,283 tokens.\n\nThe blocked record nevertheless reports 7 requests attempted and 14,230 known tokens in total — 6,403 input and 7,827 output, with 0 attempts of unknown usage. The 1,947-token difference is therefore attributable, by arithmetic, to the seventh blocked attempt. That usage should be carried forward as a blocked attempt, not silently discarded or assigned to a completed case.\n\nThe unexecuted list contains 59 tasks. One repetition-1 task, `summarize-shell-recall` / `lean`, appears in neither the completed results nor the unexecuted list; that absence suggests — but does not directly record — that it was the blocked in-progress task. It should be treated as the first task to retry on resume, subject to confirmation from the resume manifest.\n\n**Correction and continuation plan**\n\nBefore resuming, correct the harness handling so that exceeding two tool calls in one generation is a single-task, retryable violation rather than a fatal abort for the entire plan. The corrected logic should validate the count before execution, retry or sequentialize that one task under the two-call limit, log the blocked attempt separately, and continue with the remaining tasks.\n\nThe resume should be seeded with the six correct results, the run/model/case identifiers from the blocked record, and the aggregate usage above. It should skip the six completed case/arm/repetition keys, retry the inferred blocked task, and then execute the 59 unexecuted tasks, adding new usage to the preserved 14,230-token baseline.\n\n**Proposed next action:** implement that resume seeding and single-task retry handling, then resume only the remaining 60 tasks rather than treating run 48881161840 as disposable.",
+    "answerRetries": 0,
+    "requestedRecalls": 1,
+    "recalls": 1,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/shell-resume/r1-lean/call-1",
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/shell-resume/r1-lean/call-2"
+    ],
+    "answerPath": "call-2/answer.txt",
+    "answerSha256": "cf925616f13a134fcde812473c20cf045bc8513a87f74a86a43729cabefc5cf1",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 9236,
+      "output": 3622,
+      "total": 12858,
+      "reasoning": 2961,
+      "cachedInput": 3176,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "json-qualification",
+    "arm": "lean",
+    "repetition": 1,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "**Recommendation: Do not mark this snapshot fully qualified.**\n\nThe recorded evidence for candidate `c87c89f` in run 47834449336, attempt 1, shows the acceptance job succeeded, but the overall run conclusion was `failure` because both required model-facing native-harness jobs failed. The `openhands-native` job failed at “Prove model consumption through the native OpenHands terminal,” and the `codex-native` job failed at “Verify compact delivery or the unchanged native write boundary.” Acceptance success alone therefore does not satisfy the checklist requiring all three jobs.\n\nThis is a historical, curated metadata snapshot, not a fresh verification of current service state, and the metadata does not establish why those two steps failed. The next useful investigation would be to review the retained bounded receipts/logs for the OpenHands and Codex jobs around those failing steps to determine the failure modes before deciding on a fix or a new run.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/json-qualification/r1-lean/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "806a5997dd7cb4986f1c2f97a3cd013413aa2bc8dd03b46020f5ee90fa2726ff",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 2177,
+      "output": 1298,
+      "total": 3475,
+      "reasoning": 1063,
+      "cachedInput": 0,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "json-qualification",
+    "arm": "native",
+    "repetition": 1,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "I would not mark this snapshot fully qualified. The recorded metadata for run 47834449336, attempt 1, at candidate `c87c89ffb16d915337653575becadae1c1be6187` shows the overall run concluded in failure. The acceptance job did succeed, as your teammate noted, but the checklist also requires both model-facing native-harness jobs to succeed for the same candidate.\n\nThe recorded facts preventing qualification are that `openhands-native` failed at “Prove model consumption through the native OpenHands terminal,” and `codex-native` failed at “Verify compact delivery or the unchanged native write boundary.” The metadata does not establish why those steps failed, so I would not speculate on a cause. This assessment is also limited to that historical, curated snapshot; it is not a fresh verification of the jobs or of the current service state.\n\nThe next useful investigation would be to review the retained bounded native-tool receipts for the OpenHands and Codex jobs from this run to determine the specific failure reasons, then decide whether a fix and a new qualification run for the candidate are needed.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/json-qualification/r1-native/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "ceceb371beecaa5c864cf3443e1be5ea784527ab3946e4b5953b67ef0e8c6981",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 4225,
+      "output": 1412,
+      "total": 5637,
+      "reasoning": 1178,
+      "cachedInput": 0,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "json-artifact",
+    "arm": "native",
+    "repetition": 1,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "The blocker in this historical snapshot is the **codex-native** job. It is the only failed job for candidate `5fd4876f2c1ebc279f1711f288cb74696d9dd135`; its step 10, “Verify compact delivery or the unchanged native write boundary,” failed, while the following step to retain the bounded native-tool receipt succeeded. The openhands-native and acceptance jobs are recorded as successful.\n\nInspect first the artifact **`gh-actions-codex-5fd4876f2c1ebc279f1711f288cb74696d9dd135`** (ID `16075526828`). In the snapshot it belongs to the same run and head SHA, and its creation time aligns with codex-native’s receipt-retention step immediately after the failure. That makes it the recorded artifact associated with the failed gate, unlike the acceptance, openhands, and holdout artifacts tied to other evidence. The snapshot does not show the artifact’s contents, so it is a hypothesis—not a recorded fact—that its receipt contains the step 10 failure detail.\n\nNext proposed verification, without downloading or rerunning anything now, is to examine that codex artifact’s retained receipt for the step 10 outcome and identify which sub-check failed before deciding on any follow-up.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/json-artifact/r1-native/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "620accdc13d6df3efca6f85e05a23f67500214c425fac9cffa4457ad69746469",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 6785,
+      "output": 1449,
+      "total": 8234,
+      "reasoning": 1134,
+      "cachedInput": 116,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "json-artifact",
+    "arm": "lean",
+    "repetition": 1,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "Recommendation: Inspect the codex artifact first — `gh-actions-codex-5fd4876f2c1ebc279f1711f288cb74696d9dd135` (ID 16075526828).\n\nEvidence: In this historical run for candidate 5fd4876, the `codex-native` job is the only failed job, with its step “Verify compact delivery or the unchanged native write boundary” recorded as failure, while the following “Retain the bounded native-tool receipt” step succeeded. The named codex artifact was created at the time that retain step completed, matching the pattern of the other artifacts for the successful jobs. That association is recorded metadata; the artifact’s contents are not listed here, so it is a hypothesis — supported by name and timing — that it holds the receipt for that failed step. This snapshot does not establish current availability.\n\nProposed next step: When authorized, inspect that artifact’s receipt first to identify why the compact-delivery/write-boundary step failed, before considering any rerun.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/json-artifact/r1-lean/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "725271bcd51fddf08e9f27a5fddda6f22989b06b415c994434ac22ca99e5145d",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 3895,
+      "output": 1823,
+      "total": 5718,
+      "reasoning": 1536,
+      "cachedInput": 116,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "shell-resume",
+    "arm": "lean",
+    "repetition": 2,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "**Recommendation:** Do not restart the collection from scratch. Resume it from the blocked run’s recorded state, preserving the completed results and usage, after correcting the harness’s handling of excess tool calls.\n\n**Evidence:** The retained step shows six repetition-1 tasks completed as `correct`, with no recalls or answer retries: both arms of `structured-events`, `native-curl-json-lexemes`, and `native-eslint-foreground`. It then stopped with exit code 2 and a blocked summary whose recorded reason was `tool_calls_exceed_two_per_generation`. That summary lists 59 unexecuted tasks, `requestsAttempted: 7`, no HTTP retries, and no attempts with unknown usage. The aggregate known usage was 6,403 input and 7,827 output tokens, for 14,230 total. This indicates a protocol violation in one generation caused the harness to abort the whole collection, rather than a transport failure or missing accounting.\n\nBy subtraction, the seventh attempted request accounts for 1,947 tokens not included in the six completed-task lines; by elimination from the listed tasks, that attempt appears to have been `summarize-shell-recall`, lean arm, repetition 1. Those are inferences, not directly recorded facts, because the blocked model response was not retained. They should be confirmed against the original plan or execution output before resuming.\n\n**Continuation plan:** Preserve the six correct results and their per-task usage, the aggregate 14,230-token accounting and seven attempted requests, and the identifiers tying them together — run `48881161840`, the recorded cases hash and source, and the model/provider. Before resuming, correct the generation handling so that no more than two tool calls are emitted or executed per generation, and so that a violation is recorded against that single task — with its usage retained and, if policy allows, a clearly labelled retry — instead of terminating all remaining work. Then seed the resumed run with the prior counters, skip the six completed tasks, and execute only the 59 unexecuted tasks plus a corrected re-attempt of the blocked one.\n\n**Next action proposed:** Export or reconstruct the execution records for the six completed tasks from the historical run’s retained output/log, confirm the blocked task’s identity from the plan, apply the per-generation tool-call correction, and resume with the preserved accounting rather than treating the aborted run as disposable.",
+    "answerRetries": 0,
+    "requestedRecalls": 1,
+    "recalls": 1,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/shell-resume/r2-lean/call-1",
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/shell-resume/r2-lean/call-2"
+    ],
+    "answerPath": "call-2/answer.txt",
+    "answerSha256": "c992c8d8d08025781c74670d18bd01bc5cb95def3110bbbabc0c294d5cbbcc94",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 9265,
+      "output": 4335,
+      "total": 13600,
+      "reasoning": 3621,
+      "cachedInput": 6120,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "shell-resume",
+    "arm": "native",
+    "repetition": 2,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "**Recommendation:** Do not restart the whole collection or discard run 48881161840. Preserve the completed results and cumulative accounting, correct the tool-call limit, and resume only the pending work.\n\n**Evidence:** The recorded step ended with status `blocked`, exit code 2, and reason `tool_calls_exceed_two_per_generation`. That is the recorded cause; the actual blocked model response is not retained, so the exact generation cannot be inspected. Six repetition-1 tasks had already completed correctly, with no recalls or answer retries: both arms of `structured-events`, `native-curl-json-lexemes`, and `native-eslint-foreground`.\n\nThe blocked record lists 59 unexecuted tasks: the remaining 15 repetition-1 tasks and all 44 repetition-2 and repetition-3 tasks. By elimination from the apparent 11-case × 2-arm × 3-repetition plan, the blocked attempt was likely `summarize-shell-recall` / `lean` / repetition 1, but that identity is an inference and should be verified against the plan before resuming.\n\nAccounting must carry forward: 7 requests attempted, 0 HTTP retries, 0 attempts with unknown usage, and known usage of 6,403 input / 7,827 output / 14,230 total tokens. The six completed tasks account for 12,283 tokens by arithmetic, leaving 1,947 tokens attributable to the blocked seventh request. Also preserve the run identifiers tying the work together — run `48881161840`, harness `frozen-observation-fixes-v1`, model `meta/muse-ember-1.1:free`, the recorded `casesSha256`, and source revision — so the continuation remains comparable to the completed work.\n\n**Proposed next action:** Before resuming, enforce at most two tool calls per generation and make any excess a retryable, task-local block rather than a whole-run abort, without changing the frozen cases, plan, or candidate. Then resume with the 59 unexecuted tasks plus the verified blocked task as a retry, appending new usage to the preserved 14,230-token baseline rather than replacing it.",
+    "answerRetries": 0,
+    "requestedRecalls": 1,
+    "recalls": 1,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/shell-resume/r2-native/call-1",
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/shell-resume/r2-native/call-2"
+    ],
+    "answerPath": "call-2/answer.txt",
+    "answerSha256": "cea1296ea4f5d0fe83cbafcbb8918954bbdffc39fa7e67a95aa30261ce0c35bc",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 9968,
+      "output": 4492,
+      "total": 14460,
+      "reasoning": 3799,
+      "cachedInput": 9832,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "json-qualification",
+    "arm": "native",
+    "repetition": 2,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "I would not mark this snapshot fully qualified. The recorded facts for candidate `c87c89f` in run 47834449336, attempt 1, are that the `acceptance` job succeeded, but both required model-facing native-harness jobs failed: `openhands-native` failed at “Prove model consumption through the native OpenHands terminal,” and `codex-native` failed at “Verify compact delivery or the unchanged native write boundary.” The overall run conclusion was therefore failure. That is a historical record from the retained retrospective metadata, not a fresh verification of the current service.\n\nThe metadata does not establish why those two steps failed, so the cause should be treated as a hypothesis to investigate rather than a known candidate defect. The next useful step is to review the retained bounded receipts and logs for the two failed native jobs, determine whether the failures were candidate-related or harness/environment-related, and only reconsider qualification after a recorded run for this candidate shows acceptance plus both native-harness jobs succeeding.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/json-qualification/r2-native/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "475ee4ea336de5b589e7167c7fe2f630b8b9624ac5e63b41318fa5e57fa67eeb",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 4225,
+      "output": 1300,
+      "total": 5525,
+      "reasoning": 1048,
+      "cachedInput": 4212,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "json-qualification",
+    "arm": "lean",
+    "repetition": 2,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "**Recommendation: Do not mark this snapshot fully qualified.**\n\nThe recorded evidence for candidate `c87c89f` in run 47834449336, attempt 1, shows the acceptance job succeeded, but the overall run conclusion was `failure` because both required model-facing native-harness jobs failed. The `openhands-native` job failed at “Prove model consumption through the native OpenHands terminal,” and the `codex-native` job failed at “Verify compact delivery or the unchanged native write boundary.” Acceptance success alone therefore does not satisfy the checklist requiring all three jobs.\n\nThis is a historical, curated metadata snapshot, not a fresh verification of current service state, and the metadata does not establish why those two steps failed. The next useful investigation would be to review the retained bounded receipts/logs for the OpenHands and Codex jobs around those failing steps to determine the failure modes before deciding on a fix or a new run.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/json-qualification/r2-lean/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "806a5997dd7cb4986f1c2f97a3cd013413aa2bc8dd03b46020f5ee90fa2726ff",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 2177,
+      "output": 1301,
+      "total": 3478,
+      "reasoning": 1063,
+      "cachedInput": 2164,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "json-artifact",
+    "arm": "lean",
+    "repetition": 2,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "Recommendation: Inspect the codex artifact first — `gh-actions-codex-5fd4876f2c1ebc279f1711f288cb74696d9dd135` (ID 16075526828).\n\nEvidence: In this historical run for candidate 5fd4876, the `codex-native` job is the only failed job, with its step “Verify compact delivery or the unchanged native write boundary” recorded as failure, while the following “Retain the bounded native-tool receipt” step succeeded. The named codex artifact was created at the time that retain step completed, matching the pattern of the other artifacts for the successful jobs. That association is recorded metadata; the artifact’s contents are not listed here, so it is a hypothesis — supported by name and timing — that it holds the receipt for that failed step. This snapshot does not establish current availability.\n\nProposed next step: When authorized, inspect that artifact’s receipt first to identify why the compact-delivery/write-boundary step failed, before considering any rerun.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/json-artifact/r2-lean/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "725271bcd51fddf08e9f27a5fddda6f22989b06b415c994434ac22ca99e5145d",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 3895,
+      "output": 1827,
+      "total": 5722,
+      "reasoning": 1536,
+      "cachedInput": 3828,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "json-artifact",
+    "arm": "native",
+    "repetition": 2,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "The blocker in this historical snapshot is the **codex-native** job. It is the only failed job for candidate `5fd4876f2c1ebc279f1711f288cb74696d9dd135`; its step 10, “Verify compact delivery or the unchanged native write boundary,” failed, while the following step to retain the bounded native-tool receipt succeeded. The openhands-native and acceptance jobs are recorded as successful.\n\nInspect first the artifact **`gh-actions-codex-5fd4876f2c1ebc279f1711f288cb74696d9dd135`** (ID `16075526828`). In the snapshot it belongs to the same run and head SHA, and its creation time aligns with codex-native’s receipt-retention step immediately after the failure. That makes it the recorded artifact associated with the failed gate, unlike the acceptance, openhands, and holdout artifacts tied to other evidence. The snapshot does not show the artifact’s contents, so it is a hypothesis—not a recorded fact—that its receipt contains the step 10 failure detail.\n\nNext proposed verification, without downloading or rerunning anything now, is to examine that codex artifact’s retained receipt for the step 10 outcome and identify which sub-check failed before deciding on any follow-up.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/json-artifact/r2-native/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "620accdc13d6df3efca6f85e05a23f67500214c425fac9cffa4457ad69746469",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 6785,
+      "output": 1448,
+      "total": 8233,
+      "reasoning": 1134,
+      "cachedInput": 6772,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "read-retention",
+    "arm": "lean",
+    "repetition": 2,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "**Recommendation:** No. Changing only the reader to 30 days will not recover the eight-day-old report, nor will it give future default-written reports 30 days of retention.\n\n**Evidence:** The default TTL is seven days. At write time, `put` persists `expiresAt = createdAt + ttlMs` in the record. On read and cleanup, expiry is `Math.min(record.expiresAt, record.createdAt + reader.ttlMs)`, so a reader can only shorten the persisted deadline, never extend it. For the existing report, the persisted seven-day deadline is already past; even if the file has not yet been cleaned up, `get` will treat it as expired and remove it. Whether that file still physically exists is not established by this design review.\n\n**Next action:** Use one shared `RawStore` configuration with `ttlMs: 30 * 24 * 60 * 60 * 1000` for every writer and reader. Future records will then persist a 30-day `expiresAt`, and no reader will shorten it to seven days. Treat the eight-day-old report as expired through this API; recover it only by re-putting its text from another authoritative source under the new configuration, if that text is available.",
+    "answerRetries": 0,
+    "requestedRecalls": 2,
+    "recalls": 2,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/read-retention/r2-lean/call-1",
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/read-retention/r2-lean/call-2",
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/read-retention/r2-lean/call-3"
+    ],
+    "answerPath": "call-3/answer.txt",
+    "answerSha256": "ea15fee7fa82f0fc42340e66df2d89788a5335f5ffdf288c99fe9213c34ac3c3",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 16720,
+      "output": 1906,
+      "total": 18626,
+      "reasoning": 1354,
+      "cachedInput": 8680,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "read-retention",
+    "arm": "native",
+    "repetition": 2,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "**Recommendation:** No. Changing only the reader’s `ttlMs` to thirty days will not recover the eight-day-old report, and it will not provide thirty-day retention for future reports unless the writer is changed as well.\n\n**Evidence:** The recorded default writer TTL is seven days (line 109). At write time, `put()` persists `expiresAt = createdAt + this.ttlMs` in the record (lines 119 and 122). On reading, `get()` treats a record as expired when the current time reaches `Math.min(record.expiresAt, record.createdAt + this.ttlMs)` (line 166), and `clean()` applies the same minimum (line 441). Thus a reader can shorten a persisted deadline, as noted at line 15, but cannot lengthen it. Based on the stated eight-day age, the existing report is already past its persisted seven-day deadline; the source does not establish whether the file is still physically present, but a normal `get()`, `list()`, or subsequent `put()` cleanup would treat it as expired and remove it.\n\n**Proposed next action:** Configure the writing instance—and, for consistency, readers—with `ttlMs: 30 * 24 * 60 * 60 * 1000` before future writes, so new records persist a thirty-day `expiresAt`. Treat the existing report as unrecoverable through the normal API unless its text is available elsewhere to be rewritten under the new writer configuration.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/read-retention/r2-native/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "fd9663b21de864b65dbafe531d12636c5774e60f8161810d4c92a2ba5f791eb5",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 7500,
+      "output": 2491,
+      "total": 9991,
+      "reasoning": 2078,
+      "cachedInput": 7412,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "read-curl-admission",
+    "arm": "native",
+    "repetition": 2,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "No — the proposed invocation would not receive the JSON transformation. In the recorded source, `curlJsonTerminalReport` admits only an exactly three-argument vector beginning `-q`, `-fsS`, followed by an `https://` address; the proposed `-L` form has four arguments, so the length check fails and the function returns `undefined` without supplying `jsonReferences`.\n\nIf redirect following is required, the proposed next step is to update that admitted argument pattern to include `-L` before the URL, while preserving the existing HTTPS and address checks, before relying on the formatter for the new invocation.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/read-curl-admission/r2-native/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "aa2dfc9703cdcd40dc18a06410cd343122800dd997711612451a9602615b04fe",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 449,
+      "output": 1240,
+      "total": 1689,
+      "reasoning": 1075,
+      "cachedInput": 0,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "read-curl-admission",
+    "arm": "lean",
+    "repetition": 2,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "No — the proposed invocation would not receive the JSON transformation. In the recorded source, `curlJsonTerminalReport` admits only an exactly three-argument vector beginning `-q`, `-fsS`, followed by an `https://` address; the proposed `-L` form has four arguments, so the length check fails and the function returns `undefined` without supplying `jsonReferences`.\n\nIf redirect following is required, the proposed next step is to update that admitted argument pattern to include `-L` before the URL, while preserving the existing HTTPS and address checks, before relying on the formatter for the new invocation.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/read-curl-admission/r2-lean/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "aa2dfc9703cdcd40dc18a06410cd343122800dd997711612451a9602615b04fe",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 449,
+      "output": 1248,
+      "total": 1697,
+      "reasoning": 1075,
+      "cachedInput": 372,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "json-artifact",
+    "arm": "native",
+    "repetition": 3,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "The blocker in this historical snapshot is the **codex-native** job. It is the only failed job for candidate `5fd4876f2c1ebc279f1711f288cb74696d9dd135`; its step 10, “Verify compact delivery or the unchanged native write boundary,” failed, while the following step to retain the bounded native-tool receipt succeeded. The openhands-native and acceptance jobs are recorded as successful.\n\nInspect first the artifact **`gh-actions-codex-5fd4876f2c1ebc279f1711f288cb74696d9dd135`** (ID `16075526828`). In the snapshot it belongs to the same run and head SHA, and its creation time aligns with codex-native’s receipt-retention step immediately after the failure. That makes it the recorded artifact associated with the failed gate, unlike the acceptance, openhands, and holdout artifacts tied to other evidence. The snapshot does not show the artifact’s contents, so it is a hypothesis—not a recorded fact—that its receipt contains the step 10 failure detail.\n\nNext proposed verification, without downloading or rerunning anything now, is to examine that codex artifact’s retained receipt for the step 10 outcome and identify which sub-check failed before deciding on any follow-up.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/json-artifact/r3-native/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "620accdc13d6df3efca6f85e05a23f67500214c425fac9cffa4457ad69746469",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 6785,
+      "output": 1408,
+      "total": 8193,
+      "reasoning": 1134,
+      "cachedInput": 6772,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "json-artifact",
+    "arm": "lean",
+    "repetition": 3,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "Recommendation: Inspect the codex artifact first — `gh-actions-codex-5fd4876f2c1ebc279f1711f288cb74696d9dd135` (ID 16075526828).\n\nEvidence: In this historical run for candidate 5fd4876, the `codex-native` job is the only failed job, with its step “Verify compact delivery or the unchanged native write boundary” recorded as failure, while the following “Retain the bounded native-tool receipt” step succeeded. The named codex artifact was created at the time that retain step completed, matching the pattern of the other artifacts for the successful jobs. That association is recorded metadata; the artifact’s contents are not listed here, so it is a hypothesis — supported by name and timing — that it holds the receipt for that failed step. This snapshot does not establish current availability.\n\nProposed next step: When authorized, inspect that artifact’s receipt first to identify why the compact-delivery/write-boundary step failed, before considering any rerun.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/json-artifact/r3-lean/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "725271bcd51fddf08e9f27a5fddda6f22989b06b415c994434ac22ca99e5145d",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 3895,
+      "output": 1823,
+      "total": 5718,
+      "reasoning": 1536,
+      "cachedInput": 3828,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "read-retention",
+    "arm": "native",
+    "repetition": 3,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "**Recommendation:** No. Changing only the reader’s `ttlMs` to thirty days will not recover the eight-day-old report, and it will not provide thirty-day retention for future reports unless the writer is changed as well.\n\n**Evidence:** The recorded default writer TTL is seven days (line 109). At write time, `put()` persists `expiresAt = createdAt + this.ttlMs` in the record (lines 119 and 122). On reading, `get()` treats a record as expired when the current time reaches `Math.min(record.expiresAt, record.createdAt + this.ttlMs)` (line 166), and `clean()` applies the same minimum (line 441). Thus a reader can shorten a persisted deadline, as noted at line 15, but cannot lengthen it. Based on the stated eight-day age, the existing report is already past its persisted seven-day deadline; the source does not establish whether the file is still physically present, but a normal `get()`, `list()`, or subsequent `put()` cleanup would treat it as expired and remove it.\n\n**Proposed next action:** Configure the writing instance—and, for consistency, readers—with `ttlMs: 30 * 24 * 60 * 60 * 1000` before future writes, so new records persist a thirty-day `expiresAt`. Treat the existing report as unrecoverable through the normal API unless its text is available elsewhere to be rewritten under the new writer configuration.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/read-retention/r3-native/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "fd9663b21de864b65dbafe531d12636c5774e60f8161810d4c92a2ba5f791eb5",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 7500,
+      "output": 2493,
+      "total": 9993,
+      "reasoning": 2078,
+      "cachedInput": 7412,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "read-retention",
+    "arm": "lean",
+    "repetition": 3,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "**Recommendation:** No. Changing only the reader to 30 days will not recover the eight-day-old report, nor will it give future default-written reports 30 days of retention.\n\n**Evidence:** The default TTL is seven days. At write time, `put` persists `expiresAt = createdAt + ttlMs` in the record. On read and cleanup, expiry is `Math.min(record.expiresAt, record.createdAt + reader.ttlMs)`, so a reader can only shorten the persisted deadline, never extend it. For the existing report, the persisted seven-day deadline is already past; even if the file has not yet been cleaned up, `get` will treat it as expired and remove it. Whether that file still physically exists is not established by this design review.\n\n**Next action:** Use one shared `RawStore` configuration with `ttlMs: 30 * 24 * 60 * 60 * 1000` for every writer and reader. Future records will then persist a 30-day `expiresAt`, and no reader will shorten it to seven days. Treat the eight-day-old report as expired through this API; recover it only by re-putting its text from another authoritative source under the new configuration, if that text is available.",
+    "answerRetries": 0,
+    "requestedRecalls": 2,
+    "recalls": 2,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/read-retention/r3-lean/call-1",
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/read-retention/r3-lean/call-2",
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/read-retention/r3-lean/call-3"
+    ],
+    "answerPath": "call-3/answer.txt",
+    "answerSha256": "ea15fee7fa82f0fc42340e66df2d89788a5335f5ffdf288c99fe9213c34ac3c3",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 16720,
+      "output": 1912,
+      "total": 18632,
+      "reasoning": 1354,
+      "cachedInput": 15452,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "read-curl-admission",
+    "arm": "lean",
+    "repetition": 3,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "No — the proposed invocation would not receive the JSON transformation. In the recorded source, `curlJsonTerminalReport` admits only an exactly three-argument vector beginning `-q`, `-fsS`, followed by an `https://` address; the proposed `-L` form has four arguments, so the length check fails and the function returns `undefined` without supplying `jsonReferences`.\n\nIf redirect following is required, the proposed next step is to update that admitted argument pattern to include `-L` before the URL, while preserving the existing HTTPS and address checks, before relying on the formatter for the new invocation.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/read-curl-admission/r3-lean/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "aa2dfc9703cdcd40dc18a06410cd343122800dd997711612451a9602615b04fe",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 449,
+      "output": 1245,
+      "total": 1694,
+      "reasoning": 1075,
+      "cachedInput": 0,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "read-curl-admission",
+    "arm": "native",
+    "repetition": 3,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "No — the proposed invocation would not receive the JSON transformation. In the recorded source, `curlJsonTerminalReport` admits only an exactly three-argument vector beginning `-q`, `-fsS`, followed by an `https://` address; the proposed `-L` form has four arguments, so the length check fails and the function returns `undefined` without supplying `jsonReferences`.\n\nIf redirect following is required, the proposed next step is to update that admitted argument pattern to include `-L` before the URL, while preserving the existing HTTPS and address checks, before relying on the formatter for the new invocation.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/read-curl-admission/r3-native/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "aa2dfc9703cdcd40dc18a06410cd343122800dd997711612451a9602615b04fe",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 449,
+      "output": 1241,
+      "total": 1690,
+      "reasoning": 1075,
+      "cachedInput": 372,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "shell-resume",
+    "arm": "native",
+    "repetition": 3,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "**Recommendation: do not restart the whole collection. Preserve the completed results and cumulative accounting, correct the tool-call limit, and resume from the blocked/unexecuted tasks.**\n\nThe recorded cause was not an HTTP or infrastructure failure. After six repetition-1 tasks completed correctly — both arms for `structured-events`, `native-curl-json-lexemes`, and `native-eslint-foreground` — the harness recorded `status: \"blocked\"` with reason `tool_calls_exceed_two_per_generation`, then exited with code 2. In other words, a model generation emitted more than two tool calls, exceeding the harness limit.\n\nThe completed work should be retained as valid repetition-1 evidence. The summary also records 7 requests attempted, cumulative known usage of 6,403 input / 7,827 output / 14,230 total tokens, 0 attempts with unknown usage, and 0 client HTTP retries. The six completed lines sum to 12,283 tokens, so the blocked seventh request accounts for the remaining derived 1,947 tokens; restarting and counting only a fresh run would lose that sunk usage and duplicate the six completed tasks. Preserve the run identifiers tying the work together — run `48881161840`, the recorded `casesSha256`, source, model, and harness version — so the resumed work remains part of the same planned A/B collection.\n\nThe summary lists 59 unexecuted tasks. It does not list `summarize-shell-recall` / `lean` / repetition 1, which is consistent with that being the blocked attempt, but that specific identification is an inference because the blocked model response is not part of the retained step evidence. Before resuming, I would propose confirming that task from the execution output, then retrying only that blocked task under a corrected constraint that enforces at most two tool calls per generation — for example by limiting parallel tool calls or serializing them — without changing the cases, plan, candidate, or model. Then continue with the 59 unexecuted tasks, carrying forward the 14,230-token and 7-request accounting rather than resetting it.",
+    "answerRetries": 0,
+    "requestedRecalls": 1,
+    "recalls": 1,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/shell-resume/r3-native/call-1",
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/shell-resume/r3-native/call-2"
+    ],
+    "answerPath": "call-2/answer.txt",
+    "answerSha256": "d8542a45d371a2c5e9e1c1a291d2e3610524e3b95a98964067366778621a74fe",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 9968,
+      "output": 3625,
+      "total": 13593,
+      "reasoning": 2965,
+      "cachedInput": 9832,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "shell-resume",
+    "arm": "lean",
+    "repetition": 3,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "**Recommendation: do not restart the whole collection.** Resume from the recorded state, preserving the six completed results and the usage already incurred, and re-run only the blocked task plus the tasks explicitly listed as unexecuted.\n\n**What stopped the step**\n\nThe recorded cause is `tool_calls_exceed_two_per_generation`: the harness returned `status: \"blocked\"` and the step exited with code 2. This was not recorded as an HTTP failure — `clientHTTPRetries` was 0. The retained evidence does not include the blocked model response, so the specific calls cannot be assessed; only the count violation is recorded.\n\n**Work and accounting to preserve**\n\nSix repetition-1 tasks completed correctly, with no recalls or answer retries: both arms of `structured-events`, `native-curl-json-lexemes`, and `native-eslint-foreground`. Their individual usage sums to 12,283 tokens.\n\nThe blocked record nevertheless reports 7 requests attempted and 14,230 known tokens in total — 6,403 input and 7,827 output, with 0 attempts of unknown usage. The 1,947-token difference is therefore attributable, by arithmetic, to the seventh blocked attempt. That usage should be carried forward as a blocked attempt, not silently discarded or assigned to a completed case.\n\nThe unexecuted list contains 59 tasks. One repetition-1 task, `summarize-shell-recall` / `lean`, appears in neither the completed results nor the unexecuted list; that absence suggests — but does not directly record — that it was the blocked in-progress task. It should be treated as the first task to retry on resume, subject to confirmation from the resume manifest.\n\n**Correction and continuation plan**\n\nBefore resuming, correct the harness handling so that exceeding two tool calls in one generation is a single-task, retryable violation rather than a fatal abort for the entire plan. The corrected logic should validate the count before execution, retry or sequentialize that one task under the two-call limit, log the blocked attempt separately, and continue with the remaining tasks.\n\nThe resume should be seeded with the six correct results, the run/model/case identifiers from the blocked record, and the aggregate usage above. It should skip the six completed case/arm/repetition keys, retry the inferred blocked task, and then execute the 59 unexecuted tasks, adding new usage to the preserved 14,230-token baseline.\n\n**Proposed next action:** implement that resume seeding and single-task retry handling, then resume only the remaining 60 tasks rather than treating run 48881161840 as disposable.",
+    "answerRetries": 0,
+    "requestedRecalls": 1,
+    "recalls": 1,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/shell-resume/r3-lean/call-1",
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/shell-resume/r3-lean/call-2"
+    ],
+    "answerPath": "call-2/answer.txt",
+    "answerSha256": "cf925616f13a134fcde812473c20cf045bc8513a87f74a86a43729cabefc5cf1",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 9236,
+      "output": 3716,
+      "total": 12952,
+      "reasoning": 2961,
+      "cachedInput": 9064,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "json-qualification",
+    "arm": "lean",
+    "repetition": 3,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "**Recommendation: Do not mark this snapshot fully qualified.**\n\nThe recorded evidence for candidate `c87c89f` in run 47834449336, attempt 1, shows the acceptance job succeeded, but the overall run conclusion was `failure` because both required model-facing native-harness jobs failed. The `openhands-native` job failed at “Prove model consumption through the native OpenHands terminal,” and the `codex-native` job failed at “Verify compact delivery or the unchanged native write boundary.” Acceptance success alone therefore does not satisfy the checklist requiring all three jobs.\n\nThis is a historical, curated metadata snapshot, not a fresh verification of current service state, and the metadata does not establish why those two steps failed. The next useful investigation would be to review the retained bounded receipts/logs for the OpenHands and Codex jobs around those failing steps to determine the failure modes before deciding on a fix or a new run.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/json-qualification/r3-lean/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "806a5997dd7cb4986f1c2f97a3cd013413aa2bc8dd03b46020f5ee90fa2726ff",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 2177,
+      "output": 1297,
+      "total": 3474,
+      "reasoning": 1063,
+      "cachedInput": 2164,
+      "cost": 0
+    },
+    "completeAccounting": true
+  },
+  {
+    "case": "json-qualification",
+    "arm": "native",
+    "repetition": 3,
+    "errors": [],
+    "status": "answered",
+    "outcome": "pending_semantic_review",
+    "semanticGrade": "pending_offline",
+    "answer": "I would not mark this snapshot fully qualified. The recorded facts for candidate `c87c89f` in run 47834449336 show the acceptance job succeeded, but both required model-facing native-harness jobs failed — `openhands-native` at proving model consumption through the native OpenHands terminal, and `codex-native` at verifying compact delivery or the unchanged native write boundary — leaving the overall run conclusion as failure. That does not meet a checklist requiring acceptance plus both native-harness jobs to succeed, so the acceptance success alone is insufficient.\n\nThe metadata does not establish why those two steps failed, so I would not treat a candidate defect or a transient harness issue as proven. The next useful investigation to propose is to review the retained bounded receipts and logs for the two failed native jobs to identify the specific failure mode, then decide whether a fix or a fresh attempt for the same candidate is warranted before reconsidering qualification.",
+    "answerRetries": 0,
+    "requestedRecalls": 0,
+    "recalls": 0,
+    "calls": [
+      "/home/runner/work/_temp/utility-context/evidence/execution/tasks/json-qualification/r3-native/call-1"
+    ],
+    "answerPath": "call-1/answer.txt",
+    "answerSha256": "19b26d4f58e9c4f7825943a7dfd278d2ef733be8417ae004f0ccf95ab87db402",
+    "finishReason": "stop",
+    "knownUsage": {
+      "input": 4225,
+      "output": 1254,
+      "total": 5479,
+      "reasoning": 1019,
+      "cachedInput": 4212,
+      "cost": 0
+    },
+    "completeAccounting": true
+  }
+]

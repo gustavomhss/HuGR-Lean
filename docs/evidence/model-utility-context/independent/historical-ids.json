@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "method": "Read generation IDs directly from every response.json member in the three pinned historical ZIPs; compare their union with the current raw execution responses. Historical reused copies are deduplicated for the set intersection.",
+  "currentGenerationIdSetSha256": "4a5c6285a60d92b499abf76aedb8c98c9e82380213da60daa96bc36a9680015e",
+  "currentGenerationIdsUnique": true,
+  "currentGenerationCount": 42,
+  "historicalUnionGenerationCount": 121,
+  "historicalUnionGenerationIdSetSha256": "fa2b88d277bb79a192b21a06817f953920b68aa31e8aa232b8e2462600a9438f",
+  "overlapCount": 0,
+  "archives": [
+    {
+      "archive": "prior-48881161840.zip",
+      "sha256": "cfca97c448b3487484ee42bf97d0f315533b3c2e13eb292e69c062a336739b15",
+      "pinnedSha256Matches": true,
+      "rawResponseFiles": 7,
+      "uniqueGenerationIds": 7,
+      "duplicateCopiesInArchive": 0,
+      "missingGenerationIds": [],
+      "generationIdSetSha256": "36e64f511d2f510501b0a2bdd38ba1cac6d331f5c2cb08f601019273aff9ee0a",
+      "currentOverlapCount": 0,
+      "currentOverlapIds": []
+    },
+    {
+      "archive": "continuation-48885173954.zip",
+      "sha256": "ab068f3dc8d7bb439baab04057794db3ba9aebaf880cd005c9b3a39672021c37",
+      "pinnedSha256Matches": true,
+      "rawResponseFiles": 75,
+      "uniqueGenerationIds": 75,
+      "duplicateCopiesInArchive": 0,
+      "missingGenerationIds": [],
+      "generationIdSetSha256": "9e7220a88f0e3e9fa27bce54db1cc5b0f05b62581e460a8510a93adabd7b5dd5",
+      "currentOverlapCount": 0,
+      "currentOverlapIds": []
+    },
+    {
+      "archive": "economy-48893293253.zip",
+      "sha256": "f964d3e31a20fe73199c4b00629ea568b63bd9c17d350c49e2b364b41b633497",
+      "pinnedSha256Matches": true,
+      "rawResponseFiles": 39,
+      "uniqueGenerationIds": 39,
+      "duplicateCopiesInArchive": 0,
+      "missingGenerationIds": [],
+      "generationIdSetSha256": "366db77b2835e303803850e8fe775815a5e7a5c935fcbcab0f413e52446b1b00",
+      "currentOverlapCount": 0,
+      "currentOverlapIds": []
+    }
+  ],
+  "blinding": "No cost, arm or semantic outcomes disclosed."
+}

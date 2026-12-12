@@ -16,7 +16,8 @@ is uneconomic for ordinary tasks, nor does the new study erase these costs.
 The separate [contextual protocol](MODEL-UTILITY-CONTEXT-PROTOCOL.md) evaluates
 work decisions with the same frozen product, first-final-answer grading and
 all recovery costs. It is still a small contextual replay, not a native-session
-or population-wide claim.
+or population-wide claim. The completed [contextual results](MODEL-UTILITY-CONTEXT-RESULTS.md)
+retain all 30 approved answers and the basket's +7.99% token result separately.
 
 ## Decision
 

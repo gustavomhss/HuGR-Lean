@@ -1,0 +1,74 @@
+{
+  "schema": "hugr-lean/model-utility-context-raw/v1",
+  "productSource": "215750db5e37893fa8c94079f6ced98116991acc",
+  "executorSource": "6baa23286c1258851683db2bd8f802c68173e931",
+  "runId": 48902250965,
+  "jobId": 150396011027,
+  "attempt": 1,
+  "runUrl": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48902250965",
+  "conclusion": "success",
+  "artifact": {
+    "id": 16585025620,
+    "name": "lean-utility-context-6baa23286c1258851683db2bd8f802c68173e931-48902250965-1",
+    "size_in_bytes": 1443273,
+    "url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/artifacts/16585025620",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/artifacts/16585025620/zip",
+    "expired": false,
+    "created_at": "2026-12-12T00:06:11Z",
+    "expires_at": "2027-03-11T23:59:01Z",
+    "updated_at": "2026-12-12T00:06:11Z",
+    "digest": "sha256:17c8880578e9082c98d4e55b0fdcec6c849ec8a6d7b3a70e5e9a52fc5134a0b8",
+    "workflow_run": {
+      "id": 48902250965,
+      "repository_id": 1409168048,
+      "head_repository_id": 1409168048,
+      "head_branch": "codex/lean-v080-utility-economy",
+      "head_sha": "6baa23286c1258851683db2bd8f802c68173e931"
+    }
+  },
+  "zip": {
+    "path": "raw/run-48902250965.zip",
+    "bytes": 1443273,
+    "sha256": "17c8880578e9082c98d4e55b0fdcec6c849ec8a6d7b3a70e5e9a52fc5134a0b8",
+    "members": 259
+  },
+  "catalogSha256": "ceb4fb1956de65c87ff97d64706f70ef0f56343082692a8188b2b72fa88c129e",
+  "blindPacketSha256": "2b32913d59c6bdff77bb27714d61e318af2f53cc7dc8accdb2f30402aacc8283",
+  "harnessTests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "quality": {
+    "method": "two independent assistant reviews with arm/cost metadata hidden",
+    "approved": 30,
+    "evaluated": 30,
+    "disagreements": 0,
+    "reviewSealSha256": "540980e02187c42b549bd9962ff6d086c0775dafdb789cb66aed8153c01516a4"
+  },
+  "jobLog": {
+    "path": "raw/job-150396011027.log",
+    "bytes": 78336,
+    "sha256": "96723e81422db276cbd79a7b10db024dec08b366e12d02963d23f3d1cb3b0bfb",
+    "representation": "decoded UTF-8 from GitHub job-log endpoint, preserved without edits"
+  },
+  "accounting": {
+    "requests": 42,
+    "uniqueGenerationIds": 42,
+    "input": 184311,
+    "output": 62712,
+    "total": 247023,
+    "reasoningSubset": 51528,
+    "cachedInputSubset": 124508,
+    "recalls": 12,
+    "answerRetries": 0,
+    "unknownUsageAttempts": 0,
+    "duplicates": 0,
+    "providerReportedCost": 0
+  },
+  "productPackage": {
+    "sha256": "9897ed8edf14ccf229f173eb9bd3bd4d26de7a83aa0550fbee20a3fef73398bd",
+    "distributionSha256": "a36828cf612ab359b19c4abcb472645e3ab3cc8dcb2e28c8f947bbb3db2478be",
+    "source": "215750db5e37893fa8c94079f6ced98116991acc",
+    "kind": "same unpublished candidate as prior collection"
+  }
+}

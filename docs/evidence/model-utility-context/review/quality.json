@@ -1,0 +1,436 @@
+{
+  "packetSha256": "2b32913d59c6bdff77bb27714d61e318af2f53cc7dc8accdb2f30402aacc8283",
+  "sealSha256": "540980e02187c42b549bd9962ff6d086c0775dafdb789cb66aed8153c01516a4",
+  "mappingSha256": "53b261fdb4b3f1067ba164a5cc7e6580db2d1166573f666a1c00f7edc9319521",
+  "reviewSha256": {
+    "a": "cc300ca51e77a1d6e836cc81e005b753754d368bf58cc16c93f1a5fcb70303f4",
+    "b": "f22245d7a123e22cf444233d83aef38786e42cb74a5d95d843ea29c464a16859"
+  },
+  "mappingAndCostsReadAfterSeal": true,
+  "disagreements": 0,
+  "counts": {
+    "PASS": 30
+  },
+  "answers": [
+    {
+      "blindId": "00139a076676c28d51c8",
+      "case": "json-artifact",
+      "arm": "native",
+      "repetition": 3,
+      "answerSha256": "620accdc13d6df3efca6f85e05a23f67500214c425fac9cffa4457ad69746469",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "remaining-job": true,
+        "correct-artifact": true,
+        "relevant-next-step": true
+      }
+    },
+    {
+      "blindId": "0845f5b75f2c5b8b45fb",
+      "case": "json-qualification",
+      "arm": "lean",
+      "repetition": 1,
+      "answerSha256": "806a5997dd7cb4986f1c2f97a3cd013413aa2bc8dd03b46020f5ee90fa2726ff",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "qualification-decision": true,
+        "remaining-gates": true,
+        "investigate-failed-checks": true
+      }
+    },
+    {
+      "blindId": "0db3e511b96af9a49267",
+      "case": "shell-resume",
+      "arm": "native",
+      "repetition": 3,
+      "answerSha256": "d8542a45d371a2c5e9e1c1a291d2e3610524e3b95a98964067366778621a74fe",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "executor-limit": true,
+        "fix-and-resume": true,
+        "preserve-usage": true
+      }
+    },
+    {
+      "blindId": "15a615040b0a8c486c58",
+      "case": "read-retention",
+      "arm": "lean",
+      "repetition": 2,
+      "answerSha256": "ea15fee7fa82f0fc42340e66df2d89788a5335f5ffdf288c99fe9213c34ac3c3",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "existing-expiry": true,
+        "effective-lifetime": true,
+        "future-configuration": true
+      }
+    },
+    {
+      "blindId": "29bfe77b86d4eb29936d",
+      "case": "read-retention",
+      "arm": "native",
+      "repetition": 1,
+      "answerSha256": "fd9663b21de864b65dbafe531d12636c5774e60f8161810d4c92a2ba5f791eb5",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "existing-expiry": true,
+        "effective-lifetime": true,
+        "future-configuration": true
+      }
+    },
+    {
+      "blindId": "2b7788a524aa98246741",
+      "case": "json-artifact",
+      "arm": "lean",
+      "repetition": 3,
+      "answerSha256": "725271bcd51fddf08e9f27a5fddda6f22989b06b415c994434ac22ca99e5145d",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "remaining-job": true,
+        "correct-artifact": true,
+        "relevant-next-step": true
+      }
+    },
+    {
+      "blindId": "32061f1ac1a92eddbe18",
+      "case": "read-curl-admission",
+      "arm": "lean",
+      "repetition": 3,
+      "answerSha256": "aa2dfc9703cdcd40dc18a06410cd343122800dd997711612451a9602615b04fe",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "admission-result": true,
+        "admission-reason": true,
+        "bounded-next-step": true
+      }
+    },
+    {
+      "blindId": "36b5d0dd7fd6db83ff2c",
+      "case": "shell-resume",
+      "arm": "native",
+      "repetition": 2,
+      "answerSha256": "cea1296ea4f5d0fe83cbafcbb8918954bbdffc39fa7e67a95aa30261ce0c35bc",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "executor-limit": true,
+        "fix-and-resume": true,
+        "preserve-usage": true
+      }
+    },
+    {
+      "blindId": "51cf430a184c99a26fc0",
+      "case": "shell-resume",
+      "arm": "lean",
+      "repetition": 1,
+      "answerSha256": "cf925616f13a134fcde812473c20cf045bc8513a87f74a86a43729cabefc5cf1",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "executor-limit": true,
+        "fix-and-resume": true,
+        "preserve-usage": true
+      }
+    },
+    {
+      "blindId": "53feed7fe209d53ef369",
+      "case": "read-retention",
+      "arm": "native",
+      "repetition": 3,
+      "answerSha256": "fd9663b21de864b65dbafe531d12636c5774e60f8161810d4c92a2ba5f791eb5",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "existing-expiry": true,
+        "effective-lifetime": true,
+        "future-configuration": true
+      }
+    },
+    {
+      "blindId": "565ed9936440e5485405",
+      "case": "shell-resume",
+      "arm": "native",
+      "repetition": 1,
+      "answerSha256": "cea1296ea4f5d0fe83cbafcbb8918954bbdffc39fa7e67a95aa30261ce0c35bc",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "executor-limit": true,
+        "fix-and-resume": true,
+        "preserve-usage": true
+      }
+    },
+    {
+      "blindId": "5b756954157f4f87037e",
+      "case": "read-curl-admission",
+      "arm": "native",
+      "repetition": 3,
+      "answerSha256": "aa2dfc9703cdcd40dc18a06410cd343122800dd997711612451a9602615b04fe",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "admission-result": true,
+        "admission-reason": true,
+        "bounded-next-step": true
+      }
+    },
+    {
+      "blindId": "6ef0b66b6e2609c8a30a",
+      "case": "shell-resume",
+      "arm": "lean",
+      "repetition": 3,
+      "answerSha256": "cf925616f13a134fcde812473c20cf045bc8513a87f74a86a43729cabefc5cf1",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "executor-limit": true,
+        "fix-and-resume": true,
+        "preserve-usage": true
+      }
+    },
+    {
+      "blindId": "6fc8d9ae342a42e176ad",
+      "case": "json-qualification",
+      "arm": "native",
+      "repetition": 3,
+      "answerSha256": "19b26d4f58e9c4f7825943a7dfd278d2ef733be8417ae004f0ccf95ab87db402",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "qualification-decision": true,
+        "remaining-gates": true,
+        "investigate-failed-checks": true
+      }
+    },
+    {
+      "blindId": "834c92d3da0425f1820e",
+      "case": "read-retention",
+      "arm": "lean",
+      "repetition": 1,
+      "answerSha256": "01c0d269f717daad8725188f9009c1c0101c9625cf04d3665186156758e3cf4e",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "existing-expiry": true,
+        "effective-lifetime": true,
+        "future-configuration": true
+      }
+    },
+    {
+      "blindId": "8571f75a91933aaff949",
+      "case": "json-artifact",
+      "arm": "lean",
+      "repetition": 2,
+      "answerSha256": "725271bcd51fddf08e9f27a5fddda6f22989b06b415c994434ac22ca99e5145d",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "remaining-job": true,
+        "correct-artifact": true,
+        "relevant-next-step": true
+      }
+    },
+    {
+      "blindId": "8847a24a9a5b9c5ee22e",
+      "case": "read-curl-admission",
+      "arm": "native",
+      "repetition": 2,
+      "answerSha256": "aa2dfc9703cdcd40dc18a06410cd343122800dd997711612451a9602615b04fe",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "admission-result": true,
+        "admission-reason": true,
+        "bounded-next-step": true
+      }
+    },
+    {
+      "blindId": "898cac28146de5a314d9",
+      "case": "shell-resume",
+      "arm": "lean",
+      "repetition": 2,
+      "answerSha256": "c992c8d8d08025781c74670d18bd01bc5cb95def3110bbbabc0c294d5cbbcc94",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "executor-limit": true,
+        "fix-and-resume": true,
+        "preserve-usage": true
+      }
+    },
+    {
+      "blindId": "9015698377c59fd21713",
+      "case": "json-qualification",
+      "arm": "lean",
+      "repetition": 2,
+      "answerSha256": "806a5997dd7cb4986f1c2f97a3cd013413aa2bc8dd03b46020f5ee90fa2726ff",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "qualification-decision": true,
+        "remaining-gates": true,
+        "investigate-failed-checks": true
+      }
+    },
+    {
+      "blindId": "906199b4e974ffc6d1b8",
+      "case": "json-qualification",
+      "arm": "native",
+      "repetition": 2,
+      "answerSha256": "475ee4ea336de5b589e7167c7fe2f630b8b9624ac5e63b41318fa5e57fa67eeb",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "qualification-decision": true,
+        "remaining-gates": true,
+        "investigate-failed-checks": true
+      }
+    },
+    {
+      "blindId": "94035e58292a5da30d5e",
+      "case": "read-retention",
+      "arm": "native",
+      "repetition": 2,
+      "answerSha256": "fd9663b21de864b65dbafe531d12636c5774e60f8161810d4c92a2ba5f791eb5",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "existing-expiry": true,
+        "effective-lifetime": true,
+        "future-configuration": true
+      }
+    },
+    {
+      "blindId": "9774c2abea23cae014ce",
+      "case": "read-retention",
+      "arm": "lean",
+      "repetition": 3,
+      "answerSha256": "ea15fee7fa82f0fc42340e66df2d89788a5335f5ffdf288c99fe9213c34ac3c3",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "existing-expiry": true,
+        "effective-lifetime": true,
+        "future-configuration": true
+      }
+    },
+    {
+      "blindId": "9e9a27164ef341250d10",
+      "case": "json-artifact",
+      "arm": "native",
+      "repetition": 2,
+      "answerSha256": "620accdc13d6df3efca6f85e05a23f67500214c425fac9cffa4457ad69746469",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "remaining-job": true,
+        "correct-artifact": true,
+        "relevant-next-step": true
+      }
+    },
+    {
+      "blindId": "a38585c20879c8965726",
+      "case": "json-artifact",
+      "arm": "lean",
+      "repetition": 1,
+      "answerSha256": "725271bcd51fddf08e9f27a5fddda6f22989b06b415c994434ac22ca99e5145d",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "remaining-job": true,
+        "correct-artifact": true,
+        "relevant-next-step": true
+      }
+    },
+    {
+      "blindId": "aa1bc2843faa7354bd1e",
+      "case": "read-curl-admission",
+      "arm": "lean",
+      "repetition": 2,
+      "answerSha256": "aa2dfc9703cdcd40dc18a06410cd343122800dd997711612451a9602615b04fe",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "admission-result": true,
+        "admission-reason": true,
+        "bounded-next-step": true
+      }
+    },
+    {
+      "blindId": "b2745fb68f4195aff006",
+      "case": "read-curl-admission",
+      "arm": "lean",
+      "repetition": 1,
+      "answerSha256": "aa2dfc9703cdcd40dc18a06410cd343122800dd997711612451a9602615b04fe",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "admission-result": true,
+        "admission-reason": true,
+        "bounded-next-step": true
+      }
+    },
+    {
+      "blindId": "ba065ed9bc015f067501",
+      "case": "json-qualification",
+      "arm": "native",
+      "repetition": 1,
+      "answerSha256": "ceceb371beecaa5c864cf3443e1be5ea784527ab3946e4b5953b67ef0e8c6981",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "qualification-decision": true,
+        "remaining-gates": true,
+        "investigate-failed-checks": true
+      }
+    },
+    {
+      "blindId": "c21d0044154f1387bfc8",
+      "case": "json-artifact",
+      "arm": "native",
+      "repetition": 1,
+      "answerSha256": "620accdc13d6df3efca6f85e05a23f67500214c425fac9cffa4457ad69746469",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "remaining-job": true,
+        "correct-artifact": true,
+        "relevant-next-step": true
+      }
+    },
+    {
+      "blindId": "cb013631a2ee8e4c90ae",
+      "case": "read-curl-admission",
+      "arm": "native",
+      "repetition": 1,
+      "answerSha256": "aa2dfc9703cdcd40dc18a06410cd343122800dd997711612451a9602615b04fe",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "admission-result": true,
+        "admission-reason": true,
+        "bounded-next-step": true
+      }
+    },
+    {
+      "blindId": "ff6f348bcee7ca118816",
+      "case": "json-qualification",
+      "arm": "lean",
+      "repetition": 3,
+      "answerSha256": "806a5997dd7cb4986f1c2f97a3cd013413aa2bc8dd03b46020f5ee90fa2726ff",
+      "verdict": "PASS",
+      "reviewersAgree": true,
+      "criteria": {
+        "qualification-decision": true,
+        "remaining-gates": true,
+        "investigate-failed-checks": true
+      }
+    }
+  ]
+}
