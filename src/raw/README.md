@@ -4,6 +4,7 @@ Local exact-string recovery, exposed through `hugr-lean/raw`; [index.ts](index.t
 
 ## Scope
 - `RawStore` constructs without I/O; `put`, `get`, `list`, and `purge` operate on a dedicated local directory.
+- [recall-find.ts](recall-find.ts) provides bounded literal search over text already retrieved by the caller; it does no storage or network I/O.
 - Defaults: `~/.cache/hugr-lean/raw`, 64 MiB aggregate serialized UTF-8 record bytes, seven-day TTL, bounded separate lock metadata.
 - Expiry cleanup is lazy. By default, full byte/count capacity rejects new writes after expired
   cleanup. `evict: true` permits removal of the oldest unexpired records to admit new ones.

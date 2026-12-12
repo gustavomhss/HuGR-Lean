@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased — readable output and original recovery
+
+- Summarize silent passing blocks in complete flat Node TAP reports with failures;
+  retain every failed block and final count verbatim. Save the complete original
+  before exposing the summary and its recall receipt. Unsupported or uncertain
+  failed TAP remains unchanged.
+- Keep accepted profile presentations intact instead of shortening them a second
+  time. Preserve the existing original-recovery trigger and keep the original if
+  required storage fails or the full presentation plus receipt is not smaller.
+- Add bounded literal search to original-output recall, retaining original line
+  coordinates and explicitly reporting incomplete results. Full and line-range
+  recall keep their existing exact-text behavior.
+- Show each structured event occurrence as a complete row, including repeats.
+- Preserve ambiguous JSON originals when a literal collides with an emitted
+  reference, and retain the exact ESLint foreground transcript including its
+  closing newline.
+
+These changes do not alter native process activation or publish a new version.
+See the [integration scope](docs/plans/LEAN-NOISE-EDITOR-DELIVERY.md).
+
 ## 0.8.0 — 2026-12-08
 
 This release adds conservative native extensions, exact recovery where the route supports it,

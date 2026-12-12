@@ -18,11 +18,11 @@ fixture directory or decoder is not an assertion of universal compaction.
 | Surface | Owner | Admission / preservation |
 | --- | --- | --- |
 | `hugr-lean/core` | [core](../src/core/MANUAL.md) | Pure filter, automatic and structured APIs; no command execution or persistence. Source-backed evidence and strict smaller-byte acceptance. |
-| `summarize()` | [core](../src/core/MANUAL.md) | Separate lossy/recovery contract for bounded eligible text; callers must save before exposing material summaries. Not the conservative API. |
-| Root / `hugr-lean/server` | [OpenCode adapter](../src/opencode/MANUAL.md) | Native after-hook and bounded MCP text blocks; host owns execution and metadata; default summarize mode, configurable lossless mode and recall. |
+| `summarize()` | [core](../src/core/MANUAL.md) | Separate lossy/recovery contract for bounded eligible text; callers must save before exposing material summaries. The unreleased correction omits silent successes from complete flat mixed Node TAP while retaining failed blocks verbatim; unsupported or uncertain failed TAP remains exact. Not the conservative API. |
+| Root / `hugr-lean/server` | [OpenCode adapter](../src/opencode/MANUAL.md) | Native after-hook and bounded MCP text blocks; host owns execution and metadata; default summarize mode, configurable lossless mode and recall. Accepted profile presentations remain whole, with original recovery wherever the previous second summary required it. |
 | `hugr-lean/raw` | [raw](../src/raw/MANUAL.md) | Local exact-string store, capacity/TTL/lock bounds, optional eviction and caller-managed access control. |
 | `hugr-lean filter` | [CLI](../src/cli/MANUAL.md) | Captured stdin, actual exit/completeness, explicit command or structured format; exact passthrough on refusal; never executes the command. |
-| `raw list/get/purge`, `recall` | [CLI and raw](../src/cli/MANUAL.md) | Record ID or line-range recovery, explicit missing/expired status; not an archive service. |
+| `raw list/get/purge`, `recall` | [CLI and raw](../src/cli/MANUAL.md) | Record ID, line-range or bounded literal search; original coordinates and explicit incomplete/missing/expired status; not an archive service. |
 | `doctor`, `version` | [CLI](../src/cli/MANUAL.md) | Installed package facts and version; not a real-host compatibility test. |
 | `on/off/status`, `launch`, `terminal`, `hugr-lean-shell` | [activation and execution](../src/cli/MANUAL.md#global-activation) | Managed shell/terminal boundaries; literal executable/argv, native fallback, descriptor and process checks. |
 | `recover kubectl-pods-json[-v2]` | [CLI recovery](../src/cli/MANUAL.md#candidate-pod-json-recovery) | Integrated standalone decoders; only v2 native compaction enabled, v1 decoder is retained compatibility/research. |
@@ -87,7 +87,7 @@ and selection semantics: [structured tools](STRUCTURED-TOOLS.md).
 | `processes` | Retain every process row in admitted record layout. |
 | `files` | Retain paths, metadata and symlink targets. |
 | `windows` | Retain IDs, titles, focus, state and geometry. |
-| `events` | Explicit completed event array; exact repeat markers preserve multiplicity. |
+| `events` | Explicit completed event array; every occurrence is a complete row, preserving multiplicity and order. |
 | `accessibility` | All admitted nodes and relationships. |
 | `accessibility-properties` | Only specified empty optional properties omitted. |
 | `accessibility-scope` | Explicit scoped selection; retain protected modal trees, focus and ancestry. |
