@@ -1,6 +1,6 @@
 # Readable ReplicaSet inventories
 
-This unreleased addition summarizes a complete, successful ReplicaSet inventory
+The 0.10.1 route summarizes a complete, successful ReplicaSet inventory
 on the existing explicitly selected Linux Bash capture route. Every resource
 retains its namespace/name, full UID, requested replicas, generation and
 deletion timestamp. Its complete original `ownerReferences` array and `status`
@@ -85,4 +85,5 @@ pure tests verify original owner/status spans and ambiguous reference refusal.
 
 This is installed replay of retained real-cluster bytes, not another live-cluster
 or model-utility study. See the [delivery packet](plans/operation-dominance/W04-REPLICASETS-DELIVERY.md)
-for the exact source pins, ownership and finite completion criteria.
+for the exact source pins, ownership and finite completion criteria. Publication
+receipts are tracked in [distribution status](DISTRIBUTION.md).

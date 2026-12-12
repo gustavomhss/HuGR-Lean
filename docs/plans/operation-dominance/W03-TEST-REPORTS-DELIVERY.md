@@ -1,10 +1,11 @@
 # W03 readable test-report delivery — 12 December 2026
 
-Status: integrated source for the next **0.10.0 candidate**, not yet published.
-Final combined installed-package evidence, byte results, Linux CI and release
-identity remain pending. The common [December closeout](CLOSEOUT-2026-12.md)
-owns those results. The published 0.9.0 archive is a separate artifact and does
-not include this addition.
+Status: integration completed by [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261)
+in the **0.10.0** source. The unchanged view is carried into the unpublished
+**0.10.1** candidate; its own archive qualification remains pending. Combined installed-package recovery, focused
+Linux CI and documentation CI passed. The common
+[December closeout](CLOSEOUT-2026-12.md) records the merge and evidence identities.
+The published 0.9.0 archive is a separate artifact and does not include this addition.
 
 ## Bounded product decision
 
@@ -62,8 +63,8 @@ original run exercised the installed shell wrapper.
 
 Vitest small grows under the readable view. Playwright small is admitted because
 the complete view including its receipt is smaller; historical research
-eligibility is not used as a new percentage gate. Final installed measurements
-must be recorded separately and are still pending.
+eligibility is not used as a new percentage gate. The completed installed proof
+records its own original/view/recovery evidence separately from historical scores.
 
 All report/suite fields outside the test arrays retain original quoted keys and
 exact value spans. Test outcomes reconcile with reporter counts. Vitest's nested
@@ -109,15 +110,21 @@ retry/log/attachment retention, count reconciliation, command refusals and raw
 publication failure. A preservation mutation must be caught by those explicit
 source-fragment assertions and restored exactly afterward.
 
-The final combined installed proof must use one normal pack/install, label its
-local emitters as replays, and preserve each call/stream/redirect receipt. It
-must bind the displayed records to independent original-source expectations,
-verify full default recall by byte count and SHA-256, and retain native nonzero,
-stderr, unsupported-boundary, malformed/oversized, unavailable-store and
-pending-recovery cancellation outcomes. Global activation and existing report
-regressions share that finite proof.
+The completed combined installed proof used one normal pack/install, labeled its
+local emitters as replays, and retained call/stream/redirect receipts. Independent
+original-source expectations, full default recall by bytes/SHA-256, native
+failure/stderr, unsupported boundaries, malformed/oversized sources, unavailable
+storage and pending-recovery cancellation controls passed alongside global
+activation and existing report regressions.
 
-These installed and final Linux CI results are pending. The closeout must pin
-the qualified candidate, actual tarball and evidence identities before any
-release claim. Source capture success and historical research scores do not
-substitute for those final receipts.
+[Linux CI 49031304707, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49031304707/attempts/1)
+passed the combined delivery: 243 + 1 checks, zero skips, four mutation controls,
+44 retained captures, 111 invocations and 28 original recalls. Documentation CI
+[49031360159](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49031360159) passed.
+Merge `23329b9890beb21ecde10a4a35831fb016bfa965` records tree
+`b342287116203644ac8082e36d9df9e182bf7f02`.
+
+The [closeout receipt](CLOSEOUT-2026-12.md#finite-work-ledger) pins artifact
+16641321089 and the normal installed-proof tarball. That tarball is not the
+closed release archive. Publication and the final versioned archive's own
+qualification/readback remain pending.

@@ -1,9 +1,9 @@
 # Delivery status
 
-## Next 0.10.0 candidate — 2026-12-12
+## Next 0.10.1 candidate — 2026-12-12
 
 - **Not yet published:** 0.9.0 remains the versioned npm/GitHub baseline below.
-  The 0.10.0 candidate has no publication receipt or qualified release digest yet.
+  The 0.10.1 candidate has no publication receipt or qualified release digest yet.
 - **Candidate scope:** [Deployment](KUBECTL-DEPLOYMENTS.md) #257,
   [ReplicaSet](KUBECTL-REPLICASETS.md) #258 and [Node](KUBECTL-NODES.md) #259
   inventories, plus readable [Vitest/Playwright reports](TEST-REPORTS.md) and

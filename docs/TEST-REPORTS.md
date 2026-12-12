@@ -1,10 +1,12 @@
 # Readable JSON test reports
 
-Status: part of the next **0.10.0 candidate**, not yet published. The published
-0.9.0 archive does not contain this addition. Final integrated Linux CI,
-installed-package recovery checks and installed byte results remain pending;
-the [December closeout](plans/operation-dominance/CLOSEOUT-2026-12.md) owns those
-receipts and the publication decision.
+Status: integrated by [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261)
+in the **0.10.0** source. The unchanged view is carried into the **0.10.1**
+candidate, not yet published; its own archive qualification remains pending.
+Focused Linux CI, installed-package recovery and documentation CI passed.
+The [December closeout](plans/operation-dominance/CLOSEOUT-2026-12.md) records the
+confirmed receipts and the still-pending publication. The published 0.9.0
+archive does not contain this addition.
 
 This view shortens routine reported passes while keeping diagnostic test
 records visible in their original JSON. Full and partial access to the original
@@ -129,9 +131,10 @@ Playwright flaky specs with failed/passed attempts, plus their skipped records.
 The independent fixture oracle protects 44 complete diagnostic/skip records
 across the five summary cases.
 
-These are source-level dispositions, not final installed-package byte results.
+These source dispositions were confirmed by the completed installed replay.
 The [W03 delivery record](plans/operation-dominance/W03-TEST-REPORTS-DELIVERY.md)
-defines the remaining integrated proof. Historical encoded representations and
+links the passing CI and ordinary pack/install receipts. Its tarball is not the
+closed release archive, and publication remains pending. Historical encoded representations and
 their token scores are described in the pinned
 [third holdout](https://github.com/gustavomhss/HuGR-Lean/blob/cc15cd65dddce92e35d68240273332b06010d893/docs/plans/operation-dominance/W03-TEST-REPORTS-THIRD-HOLDOUT.md);
 they are not this readable presentation or evidence of a published feature.

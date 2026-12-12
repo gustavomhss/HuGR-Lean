@@ -13,7 +13,7 @@ const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
 cpSync(INSTALLED_PACKAGE,installed,{recursive:true});
 try{
   const probes=[
-    {name:"outer-fifo-must-stay-native",file:"dist/cli/gh-actions.js",
+    {name:"outer-fifo-must-stay-native",file:"dist/cli/captured-shell.js",
       before:"!out.isSocket() || !err.isSocket() ||",
       after:"!(out.isSocket() || out.isFIFO()) || !(err.isSocket() || err.isFIFO()) ||",
       expected:/explicit-collector-outer-pipe stdout length/u},

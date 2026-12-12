@@ -41,7 +41,7 @@ including Node-all and retaining the original single-Node selector as native.
 Keep explicit assertion diagnostics and save partial TAP before subprocess
 error checks so failed preservation probes remain observable under Node 22.
 
-For the unreleased readable reports, use `tests/test-report-summary*.test.ts`,
+For the 0.10.1 readable reports, use `tests/test-report-summary*.test.ts`,
 `tests/iac-event-summary*.test.ts` and the affected captured-shell checks.
 Keep literal argv selection separate from process admission: both runner and
 relay must use `captured-document.ts`, and the runner must apply
@@ -57,7 +57,8 @@ of constructing expectations with production parsers. Require normal tarball
 installation, one replay invocation per case, exact native/refusal streams and
 statuses, verified full/partial recall, and cancellation during pending raw
 publication. This is a qualification procedure, not a receipt of publication
-or CI success.
+or CI success; actual publication receipts belong in
+[distribution status](../../docs/DISTRIBUTION.md).
 
 Run `scripts/readable-reports-mutation.mjs <evidence-dir>` with `CANDIDATE_SHA`
 set to the exact candidate when qualifying code changes. Its three test-report
