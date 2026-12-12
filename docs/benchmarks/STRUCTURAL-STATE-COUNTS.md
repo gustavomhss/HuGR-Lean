@@ -10,16 +10,27 @@ establish performance for a representative production workload.
 
 ## Correction to the model benchmark
 
-The next [literal-field comparison](STRUCTURAL-READABLE-FIELDS.md) is prepared
-but has no inference result yet. It keeps the corrected nine tasks and adds a
-fresh readable arm alongside fresh native/current controls. One uniform policy
-passes the full-view floor on a14/H5 and retains the other four current views
-exactly. The six selected displays use 2,217 versus 2,263 current tokens
-(74.25% reduction from 8,610 native). An independent research reader verifies
-all candidate fields and rejects 24 corruptions. This new grammar remains
-research-only; product reader/route admission is not claimed. The fixed
-three-arm comparison will count every call and report the four changed tasks
-separately from the five with identical current/readable observations.
+The [literal-field comparison](STRUCTURAL-READABLE-FIELDS.md) is complete:
+**all 27 final answers are correct and supported**, with **22,672 native /
+44,859 current / 21,714 readable tokens** across every one of 31 calls.
+Readable uses 51.6% fewer tokens than current but only 4.23% fewer than native
+in this single run. The four tasks with changed observations use 11,706 native /
+22,526 current / 7,155 readable tokens. The other five have identical current/
+readable request bodies; their 7,774-token current/readable difference cannot
+be attributed to the new representation. Every task, including four unfavorable
+readable/current pairs, remains counted. Both compact arms request the original
+for the same two missing fields, and all four originals are actually delivered.
+
+The uniform policy selects literal field groups on a14/H5 and retains the
+other four qualified views exactly. Selected display size is 8,610 → 2,217
+tokens (74.25% reduction), a separate measure from total model usage. The
+[derived evidence](STRUCTURAL-READABLE-EVIDENCE.json) retains final answers,
+fixed factual labels, actual support and every call's usage. The independent
+protocol/accounting audit passes. This grammar remains research-only; a single
+run on reused synthetic snapshots with unequal caching and changed field
+availability does not establish general product savings or product admission.
+[Run 48913710508](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48913710508)
+executes comparator `312aaebbfe5d3fc632c148a3f7b0fc40a9f926a5`.
 
 The earlier model wrapper instructed a complete seven-column table to answer
 directly, but required recovery rather than interpretation whenever a needed
