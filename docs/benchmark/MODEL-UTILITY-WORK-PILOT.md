@@ -42,6 +42,8 @@ Multiple tool calls in a valid response are accepted in order. Bad arguments and
 
 Recount every request/response/receipt independently. Validate identities, hashes, model/provider, unique generation IDs, zero reported cost and conversation continuity. Sum actual prompt plus completion tokens; reasoning is already inside completion, and cached input is already inside prompt. Unknown usage remains unknown. Include failed, truncated, interrupted, recovery and debugging calls. Keep end-to-end cost and initial presentation size separate.
 
+The integrated `recount.py` rebuilds conversation history, edits, final source, diffs and check results from the retained primary records, then reconciles them with the runner's summaries. It preserves per-attempt agent and verification time, including partial collections. Only the already pinned transport's usage parser is shared; summation and reconciliation are independent. The auditor does not execute edited code and does not replace the blinded review of whether a repair addresses the defect generally.
+
 All six scheduled slots appear, including unstarted slots. Review patches with opaque identifiers before opening their arm/cost mapping. Preserve negative results. Report source verification, final status, tool activity, known/unknown consumption and elapsed time per attempt. This small known task cannot establish a stable economic ranking.
 
 The historical contextual campaign remains closed and immutable: 235 unique generations and 1,005,554 known tokens before this pilot. New consumption is separate and added once. Historical criteria and unfavorable results are not rewritten.
