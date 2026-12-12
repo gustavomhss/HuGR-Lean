@@ -1,0 +1,2089 @@
+{
+  "schema": "hugr-lean-evidence-reuse-v1",
+  "date": "2026-12-12",
+  "timezone": "America/Sao_Paulo",
+  "repository": "gustavomhss/HuGR-Lean",
+  "currentMain": "fc5f8ef87497d207f5458a29c9f3e93afc1b9744",
+  "runtimeReference": "82e8ebe9b763cfa26883ec0556d19e00593c1dd2",
+  "unitDefinition": "One declared current transformation contract: a registered profile, automatic family, explicit structured format, summary mode, or independently implemented native presentation/renderer. This is a contract-row census, not the count of distinct algorithms, command names, corpus families, platforms, or flags.",
+  "denominatorMethod": "Inventory frozen before joining outcomes. Whole-product flag excludes identity; union with core flag yields 57 declared rows. Units are declared renderer contracts, not unique algorithms or traffic shares.",
+  "execution": "Read-only reconciliation; no new product tests, CI, model calls or remote mutation.",
+  "inputFiles": [
+    {
+      "file": "inventory.json",
+      "sha256": "5f303e735c4743c97572436dbeaaa3211427e563fc7746129ea612b997c64a45"
+    },
+    {
+      "file": "model-mapping.json",
+      "sha256": "c8211322a010c0983bb5df957104a45178c8788d2f80501533f7fc99809101d6"
+    },
+    {
+      "file": "native-reuse.json",
+      "sha256": "fa8ebe815822112c164368a38863ff1aa7fed7534f48de6b8b22313b203080e2"
+    },
+    {
+      "file": "historical-cohort-recount.json",
+      "sha256": "199b959d76b29b235839a6cd01648f959edaf95ef3c015eeca14c9876a837b90"
+    }
+  ],
+  "counts": {
+    "coreDeclared": 40,
+    "coreModelEvaluated": 38,
+    "coreModelPercentOfDeclared": 95,
+    "coreIdentityControls": 2,
+    "coreTransforming": 38,
+    "coreTransformingModelEvaluated": 38,
+    "additionalNativePresentations": 16,
+    "additionalSpecializedTapPresentation": 1,
+    "expandedDeclared": 57,
+    "expandedTransforming": 55,
+    "expandedTransformingModelEvaluated": 49,
+    "expandedModelPercentOfTransforming": 89.0909090909091,
+    "expandedIdentityControls": 2,
+    "specificModelABNotLocated": 6
+  },
+  "specificModelABNotLocated": [
+    "native/bun-pipes-install",
+    "native/bun-pipes-build",
+    "native/kubectl-deployments",
+    "native/kubectl-replicasets",
+    "native/kubectl-nodes",
+    "summarize/bash-failed-flat-tap"
+  ],
+  "claimLimits": [
+    "Evaluated does not mean every case passed or had economic benefit.",
+    "Source continuity supports bounded reuse, not whole-package or whole-host equivalence.",
+    "Identity controls are not model trials.",
+    "Historical model replay and native transport are separate axes.",
+    "Raw retrieval is normal supported use; no universal reduction floor is imposed.",
+    "Deployment, ReplicaSet and Node are in current main, outside published npm v0.9.0."
+  ],
+  "routes": [
+    {
+      "id": "profile/cargo-test",
+      "kind": "profile",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/cargo-test.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/cargo-test.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/profile-cargo-test.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "profile-cargo-test"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/cargo-test",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "profile/cargo-build",
+      "kind": "profile",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/cargo-build.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/cargo-build.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/profile-cargo-build.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "profile-cargo-build"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/cargo-build",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "profile/cargo-check",
+      "kind": "profile",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/cargo-build.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/cargo-build.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/profile-cargo-build.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "profile-cargo-check"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/cargo-check",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "profile/pytest",
+      "kind": "profile",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/pytest.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/pytest.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/runners.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "profile-pytest"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/pytest",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "profile/go-test-verbose",
+      "kind": "profile",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/go-test-text.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/go-test-text.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/profile-go-test-text.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "profile-go-test-verbose"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/go-test-verbose",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "profile/jest",
+      "kind": "profile",
+      "changesPresentation": false,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": false,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/formats.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/formats.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/formats.test.ts"
+      ],
+      "identityControl": true,
+      "modelCaseIds": [],
+      "modelEvaluated": false,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/jest",
+      "applicabilityStatus": "IDENTITY_CONTROL",
+      "applicabilityReason": "Plaintext é controle de identidade, com corpus/replay instalado. A matriz explicitamente dispensa A/B redundante para reivindicar economia.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "profile/vitest",
+      "kind": "profile",
+      "changesPresentation": false,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": false,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/formats.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/formats.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/formats.test.ts",
+        "tests/vitest-preservation.test.ts"
+      ],
+      "identityControl": true,
+      "modelCaseIds": [],
+      "modelEvaluated": false,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/vitest",
+      "applicabilityStatus": "IDENTITY_CONTROL",
+      "applicabilityReason": "Plaintext é controle de identidade, com corpus/replay instalado. A matriz explicitamente dispensa A/B redundante para reivindicar economia.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "profile/git-status",
+      "kind": "profile",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/formats.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/formats.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/formats.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "profile-git-status"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/git-status",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "profile/rg",
+      "kind": "profile",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/formats.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/formats.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/formats.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "profile-rg"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/rg",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "profile/tsc",
+      "kind": "profile",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/tsc.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/tsc.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/profile-tsc.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "profile-tsc"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/tsc",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "profile/node-test",
+      "kind": "profile",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/node-test.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/node-test.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/core.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "profile-node-test"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/node-test",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "profile/go-test-json",
+      "kind": "profile",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/go-test-json.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/go-test-json.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/profile-go-test-json.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "profile-go-test-json"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/go-test-json",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "profile/pnpm-install",
+      "kind": "profile",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/pnpm-install.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/pnpm-install.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/profile-pnpm-install.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "profile-pnpm-install"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/pnpm-install",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "profile/cargo-clippy",
+      "kind": "profile",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/cargo-clippy.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/cargo-clippy.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/profile-cargo-clippy.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "profile-cargo-clippy"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/cargo-clippy",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "profile/eslint",
+      "kind": "profile",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/eslint.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/eslint.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/profile-eslint.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "profile-eslint"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/eslint",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados. #250 também avaliou o perfil explícito; contenção foreground é outra rota.",
+      "retainedCorrectionCases250": [
+        {
+          "case": "profile-eslint",
+          "status": "PASS delimitado",
+          "selection": "candidate",
+          "economicGate": "three_correct_pairs_total_lower",
+          "nativeAndLeanIdentical": false,
+          "validPairs": 3,
+          "nativeCorrect": 3,
+          "leanCorrect": 3,
+          "totalDeltaPercentMedian": -20.133947258267057,
+          "totalDeltaPercentMin": -20.778145695364238,
+          "totalDeltaPercentMax": -17.206982543640898,
+          "executionRevisions": [
+            "recall-fanout8-continuation-v2"
+          ],
+          "reusedV1PairsWithoutTools": 0,
+          "inclusiveObservedCostStatus": "PASS delimitado",
+          "inclusiveInterpretation": "Includes the previous shell Lean r1 interruption; mixed-limit history is not a new A/B pair."
+        }
+      ]
+    },
+    {
+      "id": "profile/biome",
+      "kind": "profile",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/biome.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/biome.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/profile-biome.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "profile-biome"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/biome",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "profile/ruff",
+      "kind": "profile",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/ruff.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/ruff.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/profile-ruff.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "profile-ruff"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/ruff",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "profile/go-mod",
+      "kind": "profile",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/go-mod.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/go-mod.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/profile-go-mod.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "profile-go-mod"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/go-mod",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "profile/pyright",
+      "kind": "profile",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/pyright.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/pyright.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/profile-pyright.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "profile-pyright"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/pyright",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "profile/pylint",
+      "kind": "profile",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/pylint.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/pylint.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/profile-pylint.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "profile-pylint"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/pylint",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "profile/docker-ps",
+      "kind": "profile",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/docker-ps.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/docker-ps.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/profile-docker-ps.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "profile-docker-ps",
+        "profile-docker-ps-running"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/docker-ps",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "profile/turbo",
+      "kind": "profile",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/turbo.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/turbo.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/profile-turbo.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "profile-turbo",
+        "profile-turbo-direct"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=profile/turbo",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "automatic/auto-cli",
+      "kind": "automatic",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/core/automatic-registry.ts",
+        "src/profiles/auto-cli.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/automatic-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/auto-cli.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/auto-cli.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "auto-cli-ps",
+        "auto-cli-ls",
+        "auto-cli-ffmpeg"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=automatic/auto-cli",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "automatic/auto-files",
+      "kind": "automatic",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/core/automatic-registry.ts",
+        "src/profiles/auto-files.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/automatic-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/auto-files.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/auto-files.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "auto-files-glob",
+        "auto-files-directory",
+        "auto-files-grep"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=automatic/auto-files",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "automatic/auto-snapshot",
+      "kind": "automatic",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/core/automatic-registry.ts",
+        "src/profiles/auto-snapshot.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/automatic-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/auto-snapshot.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/auto-snapshot.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "auto-snapshot-playwright-before",
+        "auto-snapshot-playwright-modal",
+        "auto-snapshot-devtools-before",
+        "auto-snapshot-devtools-modal"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=automatic/auto-snapshot",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "automatic/auto-cdp",
+      "kind": "automatic",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/core/automatic-registry.ts",
+        "src/profiles/auto-cdp.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/automatic-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/auto-cdp.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/auto-cdp.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "auto-cdp-modal"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=automatic/auto-cdp",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "automatic/auto-json",
+      "kind": "automatic",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/core/automatic-registry.ts",
+        "src/profiles/auto-json.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/automatic-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/auto-json.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/auto-json.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "auto-json-playwright-dom",
+        "auto-json-mcp-json",
+        "auto-json-mcp-ndjson"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=automatic/auto-json",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "structured/json",
+      "kind": "structured",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/core/structured-registry.ts",
+        "src/profiles/structured-json.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/structured-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/structured-json.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/structured-json.test.ts",
+        "tests/structured-public.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "structured-json"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=structured/json",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "structured/table",
+      "kind": "structured",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/core/structured-registry.ts",
+        "src/profiles/structured-table.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/structured-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/structured-table.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/structured-table.test.ts",
+        "tests/structured-public.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "structured-table"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=structured/table",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": [
+        {
+          "case": "structured-table",
+          "status": "PASS delimitado",
+          "selection": "candidate",
+          "economicGate": "three_correct_pairs_total_lower",
+          "nativeAndLeanIdentical": false,
+          "validPairs": 3,
+          "nativeCorrect": 3,
+          "leanCorrect": 3,
+          "totalDeltaPercentMedian": -19.152276295133436,
+          "totalDeltaPercentMin": -19.53125,
+          "totalDeltaPercentMax": -16.93548387096774,
+          "executionRevisions": [
+            "recall-fanout8-continuation-v2"
+          ],
+          "reusedV1PairsWithoutTools": 0,
+          "inclusiveObservedCostStatus": "PASS delimitado",
+          "inclusiveInterpretation": "Includes the previous shell Lean r1 interruption; mixed-limit history is not a new A/B pair."
+        }
+      ]
+    },
+    {
+      "id": "structured/progress",
+      "kind": "structured",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/core/structured-registry.ts",
+        "src/profiles/structured-progress.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/structured-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/structured-progress.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/structured-progress.test.ts",
+        "tests/structured-public.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "structured-progress"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=structured/progress",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "structured/processes",
+      "kind": "structured",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/core/structured-registry.ts",
+        "src/profiles/structured-processes.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/structured-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/structured-processes.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/structured-processes.test.ts",
+        "tests/structured-public.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "structured-processes"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=structured/processes",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "structured/files",
+      "kind": "structured",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/core/structured-registry.ts",
+        "src/profiles/structured-files.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/structured-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/structured-files.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/structured-files.test.ts",
+        "tests/structured-public.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "structured-files"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=structured/files",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "structured/windows",
+      "kind": "structured",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/core/structured-registry.ts",
+        "src/profiles/structured-windows.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/structured-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/structured-windows.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/structured-windows.test.ts",
+        "tests/structured-public.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "structured-windows"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=structured/windows",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "structured/events",
+      "kind": "structured",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/core/structured-registry.ts",
+        "src/profiles/structured-events.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/structured-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/structured-events.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/structured-events.test.ts",
+        "tests/structured-public.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "structured-events"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=structured/events",
+      "applicabilityStatus": "RETAINED_CORRECTION_250",
+      "applicabilityReason": "FAIL da 0.8.0 preservado. #250 corrigiu para uma linha completa por ocorrência; 3/3 pares corretos e total menor. A correção permanece em #252/main.",
+      "retainedCorrectionCases250": [
+        {
+          "case": "structured-events",
+          "status": "PASS delimitado",
+          "selection": "candidate",
+          "economicGate": "three_correct_pairs_total_lower",
+          "nativeAndLeanIdentical": false,
+          "validPairs": 3,
+          "nativeCorrect": 3,
+          "leanCorrect": 3,
+          "totalDeltaPercentMedian": -2.393162393162393,
+          "totalDeltaPercentMin": -2.8181041844577286,
+          "totalDeltaPercentMax": -0.779896013864818,
+          "executionRevisions": [
+            "frozen-observation-fixes-v1",
+            "recall-fanout8-continuation-v2"
+          ],
+          "reusedV1PairsWithoutTools": 1,
+          "inclusiveObservedCostStatus": "PASS delimitado",
+          "inclusiveInterpretation": "Includes the previous shell Lean r1 interruption; mixed-limit history is not a new A/B pair."
+        }
+      ]
+    },
+    {
+      "id": "structured/accessibility",
+      "kind": "structured",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/core/structured-registry.ts",
+        "src/profiles/structured-accessibility.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/structured-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/structured-accessibility.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/structured-accessibility.test.ts",
+        "tests/structured-public.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "structured-accessibility"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=structured/accessibility",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "structured/accessibility-properties",
+      "kind": "structured",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/core/structured-registry.ts",
+        "src/profiles/structured-accessibility-properties.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/structured-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/structured-accessibility-properties.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/structured-accessibility-properties.test.ts",
+        "tests/structured-public.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "structured-accessibility-properties"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=structured/accessibility-properties",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "structured/accessibility-scope",
+      "kind": "structured",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/core/structured-registry.ts",
+        "src/profiles/structured-accessibility-scope.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/structured-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/structured-accessibility-scope.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/structured-accessibility-scope.test.ts",
+        "tests/structured-public.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "structured-accessibility-scope"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=structured/accessibility-scope",
+      "applicabilityStatus": "SAME_PRESENTATION_CONTRACT",
+      "applicabilityReason": "Prova da API direta e do renderer nominal mantida; preservar resultado histórico, inclusive negativo. Não transferir automaticamente a host ou composição default não exercitados.",
+      "retainedCorrectionCases250": []
+    },
+    {
+      "id": "summarize/bash",
+      "kind": "summary",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/core/summarize.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/summarize.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/summarize.test.ts",
+        "tests/summarize-preservation.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "summarize-shell-recall"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=summarize/bash",
+      "applicabilityStatus": "REUSE_GENERIC_CASE_KEEP_TAP_SEPARATE",
+      "applicabilityReason": "Caso catalog scan #248/#250 é genérico sintético sem TAP/perfil aceito; continua prova desse ramo e busca. TAP/composição possuem provas próprias de preservação/recuperação, não economia transferida desse caso.",
+      "retainedCorrectionCases250": [
+        {
+          "case": "summarize-shell-recall",
+          "status": "PASS delimitado",
+          "selection": "candidate",
+          "economicGate": "three_correct_pairs_total_lower",
+          "nativeAndLeanIdentical": false,
+          "validPairs": 3,
+          "nativeCorrect": 3,
+          "leanCorrect": 3,
+          "totalDeltaPercentMedian": -11.534643637085567,
+          "totalDeltaPercentMin": -11.572052401746724,
+          "totalDeltaPercentMax": -11.23729826658697,
+          "executionRevisions": [
+            "recall-fanout8-continuation-v2"
+          ],
+          "reusedV1PairsWithoutTools": 0,
+          "inclusiveObservedCostStatus": "INCONCLUSIVO",
+          "inclusiveInterpretation": "Includes the previous shell Lean r1 interruption; mixed-limit history is not a new A/B pair."
+        }
+      ]
+    },
+    {
+      "id": "summarize/read",
+      "kind": "summary",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/core/summarize.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/summarize.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/summarize.test.ts",
+        "tests/summarize-preservation.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "summarize-read-recall"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=summarize/read",
+      "applicabilityStatus": "RESTORED_RENDERER_AND_RETAINED_RECALL",
+      "applicabilityReason": "summarizeRead restaurado à 0.8.0/#250, SHA256 9d85056ff8cfe31fc018f1789aa9d8e80456fb81c73645508deffb28cd10dc59 no recibo #252. Busca #250 mantida. Não transferir half-cap/navegação retirados.",
+      "retainedCorrectionCases250": [
+        {
+          "case": "summarize-read-recall",
+          "status": "FAIL econômico",
+          "selection": "candidate",
+          "economicGate": "three_correct_pairs_total_lower",
+          "nativeAndLeanIdentical": false,
+          "validPairs": 3,
+          "nativeCorrect": 3,
+          "leanCorrect": 3,
+          "totalDeltaPercentMedian": 1.3213433657551845,
+          "totalDeltaPercentMin": 1.3213433657551845,
+          "totalDeltaPercentMax": 1.3213433657551845,
+          "executionRevisions": [
+            "recall-fanout8-continuation-v2"
+          ],
+          "reusedV1PairsWithoutTools": 0,
+          "inclusiveObservedCostStatus": "FAIL econômico",
+          "inclusiveInterpretation": "Includes the previous shell Lean r1 interruption; mixed-limit history is not a new A/B pair."
+        }
+      ]
+    },
+    {
+      "id": "summarize/webfetch",
+      "kind": "summary",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/core/summarize.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/summarize.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/summarize.test.ts",
+        "tests/summarize-preservation.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "summarize-webfetch-recall"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "currentRoutes.currentId=summarize/webfetch",
+      "applicabilityStatus": "STABLE_RENDERER_AND_RETAINED_RECALL",
+      "applicabilityReason": "Renderer preservado, busca literal #250 mantida e avaliada. Ponte RawStore: put/get antigos preservados, putVerified acrescentado para GraphQL.",
+      "retainedCorrectionCases250": [
+        {
+          "case": "summarize-webfetch-recall",
+          "status": "PASS delimitado",
+          "selection": "candidate",
+          "economicGate": "three_correct_pairs_total_lower",
+          "nativeAndLeanIdentical": false,
+          "validPairs": 3,
+          "nativeCorrect": 3,
+          "leanCorrect": 3,
+          "totalDeltaPercentMedian": -16.00337268128162,
+          "totalDeltaPercentMin": -16.00337268128162,
+          "totalDeltaPercentMax": -15.76188060206325,
+          "executionRevisions": [
+            "recall-fanout8-continuation-v2"
+          ],
+          "reusedV1PairsWithoutTools": 0,
+          "inclusiveObservedCostStatus": "PASS delimitado",
+          "inclusiveInterpretation": "Includes the previous shell Lean r1 interruption; mixed-limit history is not a new A/B pair."
+        }
+      ]
+    },
+    {
+      "id": "native/bun-pipes-install",
+      "kind": "native",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/bun-session.ts",
+        "src/cli/shell-relay.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/bun-session.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/shell-relay.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/bun-session.test.ts",
+        "tests/cli-bun-session.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [],
+      "modelEvaluated": false,
+      "applicabilityStatus": "TECHNICAL_EVIDENCE_PRESENT_SPECIFIC_MODEL_AB_NOT_LOCATED",
+      "applicabilityReason": "Same producer family as the terminal row, but independent separated-stream presentation/renderer. The terminal case is not automatically transferred.",
+      "evidenceFile": "native-reuse.json",
+      "evidenceKey": "routes.id=bun_pipes_install"
+    },
+    {
+      "id": "native/bun-pipes-build",
+      "kind": "native",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/bun-session.ts",
+        "src/cli/shell-relay.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/bun-session.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/shell-relay.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/bun-session.test.ts",
+        "tests/cli-bun-session.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [],
+      "modelEvaluated": false,
+      "applicabilityStatus": "TECHNICAL_EVIDENCE_PRESENT_SPECIFIC_MODEL_AB_NOT_LOCATED",
+      "applicabilityReason": "Same producer family as the terminal row, but independent separated-stream presentation/renderer. The terminal case is not automatically transferred.",
+      "evidenceFile": "native-reuse.json",
+      "evidenceKey": "routes.id=bun_pipes_build"
+    },
+    {
+      "id": "native/bun-pipes-test",
+      "kind": "native",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/bun-session.ts",
+        "src/cli/shell-relay.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/bun-session.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/shell-relay.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/bun-session.test.ts",
+        "tests/cli-bun-session.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "native-bun-pipes-test"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "primaryCases64",
+      "historicalObservations": [
+        {
+          "caseId": "native-bun-pipes-test",
+          "cohort": "muse",
+          "disposition": "FAIL_ECONOMICO",
+          "axes": {
+            "quality": "PASS_DELIMITADO",
+            "economy": "FAIL",
+            "qualityRegressionPairs": [],
+            "totalIncreasePairs": [
+              1,
+              2,
+              3
+            ],
+            "totalTiePairs": [],
+            "completeValidPairs": 3
+          },
+          "nativeFinalCorrect": 3,
+          "leanFinalCorrect": 3,
+          "nativeActivationClaim": false
+        }
+      ],
+      "applicabilityStatus": "IDENTICAL_RENDERER_SOURCE",
+      "sourceContinuity": {
+        "src/profiles/bun-session.ts": {
+          "from": "624da70d48e601b9e602790db987ecf7e57284d3",
+          "to": "fc5f8ef87497d207f5458a29c9f3e93afc1b9744",
+          "byteExact": true,
+          "bytes": 8353,
+          "sha256": "9c8728364f67d4a7ae17745bc6baa1978f5793bba5260ee65683c94d1e4d017a"
+        }
+      },
+      "applicabilityReason": "Complete renderer source is byte-identical to the measured v0.8.0 source. This does not establish a new native model session on the current whole package."
+    },
+    {
+      "id": "native/bun-terminal-install",
+      "kind": "native",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/bun-terminal.ts",
+        "src/cli/session-output.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/bun-terminal.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/session-output.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/bun-terminal.test.ts",
+        "tests/cli-bun-session.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "native-bun-install"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "primaryCases64",
+      "historicalObservations": [
+        {
+          "caseId": "native-bun-install",
+          "cohort": "muse",
+          "disposition": "FAIL_ECONOMICO",
+          "axes": {
+            "quality": "PASS_DELIMITADO",
+            "economy": "FAIL",
+            "qualityRegressionPairs": [],
+            "totalIncreasePairs": [
+              1,
+              2,
+              3
+            ],
+            "totalTiePairs": [],
+            "completeValidPairs": 3
+          },
+          "nativeFinalCorrect": 3,
+          "leanFinalCorrect": 3,
+          "nativeActivationClaim": false
+        }
+      ],
+      "applicabilityStatus": "IDENTICAL_RENDERER_SOURCE",
+      "sourceContinuity": {
+        "src/profiles/bun-terminal.ts": {
+          "from": "624da70d48e601b9e602790db987ecf7e57284d3",
+          "to": "fc5f8ef87497d207f5458a29c9f3e93afc1b9744",
+          "byteExact": true,
+          "bytes": 5444,
+          "sha256": "39f7fdf9691846b9e8b6d0048c694eaae6cfa9a5bec380a612cabab2e34aa9b2"
+        }
+      },
+      "applicabilityReason": "Complete renderer source is byte-identical to the measured v0.8.0 source. This does not establish a new native model session on the current whole package."
+    },
+    {
+      "id": "native/bun-terminal-build",
+      "kind": "native",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/bun-terminal.ts",
+        "src/cli/session-output.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/bun-terminal.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/session-output.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/bun-terminal.test.ts",
+        "tests/cli-bun-session.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "native-bun-build"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "primaryCases64",
+      "historicalObservations": [
+        {
+          "caseId": "native-bun-build",
+          "cohort": "muse",
+          "disposition": "FAIL_ECONOMICO",
+          "axes": {
+            "quality": "PASS_DELIMITADO",
+            "economy": "FAIL",
+            "qualityRegressionPairs": [],
+            "totalIncreasePairs": [
+              1,
+              2,
+              3
+            ],
+            "totalTiePairs": [],
+            "completeValidPairs": 3
+          },
+          "nativeFinalCorrect": 3,
+          "leanFinalCorrect": 3,
+          "nativeActivationClaim": false
+        }
+      ],
+      "applicabilityStatus": "IDENTICAL_RENDERER_SOURCE",
+      "sourceContinuity": {
+        "src/profiles/bun-terminal.ts": {
+          "from": "624da70d48e601b9e602790db987ecf7e57284d3",
+          "to": "fc5f8ef87497d207f5458a29c9f3e93afc1b9744",
+          "byteExact": true,
+          "bytes": 5444,
+          "sha256": "39f7fdf9691846b9e8b6d0048c694eaae6cfa9a5bec380a612cabab2e34aa9b2"
+        }
+      },
+      "applicabilityReason": "Complete renderer source is byte-identical to the measured v0.8.0 source. This does not establish a new native model session on the current whole package."
+    },
+    {
+      "id": "native/bun-terminal-test",
+      "kind": "native",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/bun-terminal.ts",
+        "src/cli/session-output.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/bun-terminal.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/session-output.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/bun-terminal.test.ts",
+        "tests/cli-bun-session.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "native-bun-test"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "primaryCases64",
+      "historicalObservations": [
+        {
+          "caseId": "native-bun-test",
+          "cohort": "muse",
+          "disposition": "INCONCLUSIVO",
+          "axes": {
+            "quality": "PASS_DELIMITADO",
+            "economy": "INCONCLUSIVO",
+            "qualityRegressionPairs": [],
+            "totalIncreasePairs": [
+              2,
+              3
+            ],
+            "totalTiePairs": [],
+            "completeValidPairs": 3
+          },
+          "nativeFinalCorrect": 3,
+          "leanFinalCorrect": 3,
+          "nativeActivationClaim": false
+        }
+      ],
+      "applicabilityStatus": "IDENTICAL_RENDERER_SOURCE",
+      "sourceContinuity": {
+        "src/profiles/bun-terminal.ts": {
+          "from": "624da70d48e601b9e602790db987ecf7e57284d3",
+          "to": "fc5f8ef87497d207f5458a29c9f3e93afc1b9744",
+          "byteExact": true,
+          "bytes": 5444,
+          "sha256": "39f7fdf9691846b9e8b6d0048c694eaae6cfa9a5bec380a612cabab2e34aa9b2"
+        }
+      },
+      "applicabilityReason": "Complete renderer source is byte-identical to the measured v0.8.0 source. This does not establish a new native model session on the current whole package."
+    },
+    {
+      "id": "native/typescript-terminal",
+      "kind": "native",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/tsc.ts",
+        "src/cli/session-output.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/tsc.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/session-output.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/profile-ts-terminal.test.ts",
+        "tests/profile-ts-native.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "native-tsgo-warm"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "primaryCases64",
+      "historicalObservations": [
+        {
+          "caseId": "native-tsgo-warm",
+          "cohort": "muse",
+          "disposition": "PASS_DELIMITADO",
+          "axes": {
+            "quality": "PASS_DELIMITADO",
+            "economy": "PASS_DELIMITADO",
+            "qualityRegressionPairs": [],
+            "totalIncreasePairs": [],
+            "totalTiePairs": [],
+            "completeValidPairs": 3
+          },
+          "nativeFinalCorrect": 3,
+          "leanFinalCorrect": 3,
+          "nativeActivationClaim": false
+        }
+      ],
+      "applicabilityStatus": "IDENTICAL_RENDERER_SOURCE",
+      "sourceContinuity": {
+        "src/profiles/tsc.ts": {
+          "from": "624da70d48e601b9e602790db987ecf7e57284d3",
+          "to": "fc5f8ef87497d207f5458a29c9f3e93afc1b9744",
+          "byteExact": true,
+          "bytes": 9349,
+          "sha256": "53909ba1398b2611b5f5e2aa07cb2817adfd7cbc032b42d5c6e46b70a7b128b6"
+        }
+      },
+      "applicabilityReason": "Complete renderer source is byte-identical to the measured v0.8.0 source. This does not establish a new native model session on the current whole package.",
+      "replayBridge": "native-tsgo-warm calls profiles/tsc.js:terminalCompilerReport with argv [tsgo,-b,--verbose]; distinct from the plain tsc profile."
+    },
+    {
+      "id": "native/vite-terminal",
+      "kind": "native",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/vite-terminal.ts",
+        "src/cli/vite-vitest.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/vite-terminal.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/vite-vitest.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/cli-vite-vitest.test.ts",
+        "tests/cli-vite-vitest-scripts.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "native-vite-build"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "primaryCases64",
+      "historicalObservations": [
+        {
+          "caseId": "native-vite-build",
+          "cohort": "muse",
+          "disposition": "PASS_DELIMITADO",
+          "axes": {
+            "quality": "PASS_DELIMITADO",
+            "economy": "PASS_DELIMITADO",
+            "qualityRegressionPairs": [],
+            "totalIncreasePairs": [],
+            "totalTiePairs": [],
+            "completeValidPairs": 3
+          },
+          "nativeFinalCorrect": 3,
+          "leanFinalCorrect": 3,
+          "nativeActivationClaim": false
+        }
+      ],
+      "applicabilityStatus": "IDENTICAL_RENDERER_SOURCE",
+      "sourceContinuity": {
+        "src/profiles/vite-terminal.ts": {
+          "from": "624da70d48e601b9e602790db987ecf7e57284d3",
+          "to": "fc5f8ef87497d207f5458a29c9f3e93afc1b9744",
+          "byteExact": true,
+          "bytes": 3487,
+          "sha256": "51cc3e3bbbacd53e18b872c2786038ec09e42df124bd5ac995badbd9b35479ef"
+        }
+      },
+      "applicabilityReason": "Complete renderer source is byte-identical to the measured v0.8.0 source. This does not establish a new native model session on the current whole package."
+    },
+    {
+      "id": "native/vitest-terminal",
+      "kind": "native",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/profiles/vitest-terminal.ts",
+        "src/cli/vite-vitest.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/vitest-terminal.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/vite-vitest.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/cli-vite-vitest.test.ts",
+        "tests/cli-vite-vitest-scripts.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "native-vitest-run"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "primaryCases64",
+      "historicalObservations": [
+        {
+          "caseId": "native-vitest-run",
+          "cohort": "muse",
+          "disposition": "INCONCLUSIVO",
+          "axes": {
+            "quality": "INCONCLUSIVO",
+            "economy": "NAO_QUALIFICADO_POR_QUALIDADE",
+            "qualityRegressionPairs": [],
+            "totalIncreasePairs": [],
+            "totalTiePairs": [],
+            "completeValidPairs": 3
+          },
+          "nativeFinalCorrect": 1,
+          "leanFinalCorrect": 3,
+          "nativeActivationClaim": false
+        }
+      ],
+      "applicabilityStatus": "IDENTICAL_RENDERER_SOURCE",
+      "sourceContinuity": {
+        "src/profiles/vitest-terminal.ts": {
+          "from": "624da70d48e601b9e602790db987ecf7e57284d3",
+          "to": "fc5f8ef87497d207f5458a29c9f3e93afc1b9744",
+          "byteExact": true,
+          "bytes": 4074,
+          "sha256": "ebdb7d78c41ef532728c4f2b8d79403c62bac3abc210eb5815aaa391f393b42b"
+        }
+      },
+      "applicabilityReason": "Complete renderer source is byte-identical to the measured v0.8.0 source. This does not establish a new native model session on the current whole package."
+    },
+    {
+      "id": "native/curl-json-references",
+      "kind": "native",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/cli/curl-json.ts",
+        "src/profiles/json-references.ts",
+        "src/profiles/json-reference-rows.ts",
+        "src/profiles/json-reference-layout.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/curl-json.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/json-references.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/json-reference-rows.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/json-reference-layout.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/json-references.test.ts",
+        "tests/profile-json-layout.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "native-curl-json-lexemes"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "primaryCases64",
+      "historicalObservations": [
+        {
+          "caseId": "native-curl-json-lexemes",
+          "cohort": "nemotron",
+          "disposition": "FAIL_QUALIDADE",
+          "axes": {
+            "quality": "FAIL",
+            "economy": "SEM_PROVA_SUFICIENTE",
+            "qualityRegressionPairs": [
+              1
+            ],
+            "totalIncreasePairs": [
+              1
+            ],
+            "totalTiePairs": [],
+            "completeValidPairs": 1
+          },
+          "nativeFinalCorrect": 1,
+          "leanFinalCorrect": 0,
+          "nativeActivationClaim": false
+        }
+      ],
+      "applicabilityStatus": "RESTORED_RENDERER_WITH_RETAINED_250_CORRECTIONS",
+      "applicabilityReason": "The historical Nemotron quality failure remains recorded. Current JSON reference restoration and collision refusal are linked through correctionCases250 and sourceContinuity in model-mapping.json. This is not a universal positive result."
+    },
+    {
+      "id": "native/graphql-introspection",
+      "kind": "native",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/cli/graphql.ts",
+        "src/profiles/graphql/numeric-projection.ts",
+        "src/profiles/graphql/compact-render.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/graphql.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/graphql/numeric-projection.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/graphql/compact-render.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/graphql-projection.test.ts",
+        "tests/graphql-cli.test.ts",
+        "docs/GRAPHQL.md",
+        "docs/GRAPHQL-PROVENANCE.md"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [],
+      "modelEvaluated": true,
+      "evidenceFile": "native-reuse.json",
+      "evidenceKey": "routes.id=graphql",
+      "applicabilityStatus": "PRESENTATION_IDENTITY_AND_INTEGRATION_BRIDGE",
+      "applicabilityReason": "12/12 current GraphQL profile/CLI blobs equal to the final ordinary-package integration source e27719dc352e56bd78217698eecbbbf113b13c65. Existing equivalence record shows normalized nine-module research→TypeScript body equality and exact 24 admitted archived bodies. Historical model installation used overlays; later ordinary-package integration closes that installation gap without creating a new model trial."
+    },
+    {
+      "id": "native/kubectl-pods-json-v2",
+      "kind": "native",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/cli/kubectl-native.ts",
+        "src/profiles/kubectl-pods-json-v2.ts",
+        "src/profiles/kubectl-pods-json-v2-view.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/kubectl-native.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/kubectl-pods-json-v2.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/kubectl-pods-json-v2-view.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/kubectl-pods-json-v2-view.test.ts",
+        "tests/kubectl-pods-json-v2-codec.test.ts",
+        "tests/cli-kubectl-native-admission.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [],
+      "modelEvaluated": true,
+      "evidenceFile": "native-reuse.json",
+      "evidenceKey": "routes.id=pod_json_v2",
+      "applicabilityStatus": "PRESENTATION_IDENTITY_AND_INTEGRATION_BRIDGE",
+      "applicabilityReason": "All 12 inspected Pod JSON parser/profile/CLI recovery blobs exactly match final #195 candidate c22a8a5e069d823ee47fdcfbc66530f8d3a5a09b. Its integration receipt separately records 17/17 frozen source blobs from the measured implementation. This does not identify current whole-package bytes with the old package."
+    },
+    {
+      "id": "native/gh-actions-matrix",
+      "kind": "native",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/cli/gh-actions.ts",
+        "src/profiles/gh-actions.ts",
+        "src/profiles/gh-actions-view.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/gh-actions.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/gh-actions.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/gh-actions-view.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/profile-gh-actions.test.ts",
+        "tests/gh-actions-first-view.test.ts",
+        "docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [
+        "gh-log-named",
+        "gh-log-unknown",
+        "gh-log-failed-unknown"
+      ],
+      "modelEvaluated": true,
+      "evidenceFile": "model-mapping.json",
+      "evidenceKey": "primaryCases64",
+      "historicalObservations": [
+        {
+          "caseId": "gh-log-named",
+          "cohort": "muse",
+          "disposition": "FAIL_ECONOMICO",
+          "axes": {
+            "quality": "PASS_DELIMITADO",
+            "economy": "FAIL",
+            "qualityRegressionPairs": [],
+            "totalIncreasePairs": [
+              1,
+              2,
+              3
+            ],
+            "totalTiePairs": [],
+            "completeValidPairs": 3
+          },
+          "nativeFinalCorrect": 3,
+          "leanFinalCorrect": 3,
+          "nativeActivationClaim": false
+        },
+        {
+          "caseId": "gh-log-unknown",
+          "cohort": "muse",
+          "disposition": "FAIL_ECONOMICO",
+          "axes": {
+            "quality": "PASS_DELIMITADO",
+            "economy": "FAIL",
+            "qualityRegressionPairs": [],
+            "totalIncreasePairs": [
+              1,
+              2,
+              3
+            ],
+            "totalTiePairs": [],
+            "completeValidPairs": 3
+          },
+          "nativeFinalCorrect": 3,
+          "leanFinalCorrect": 3,
+          "nativeActivationClaim": false
+        },
+        {
+          "caseId": "gh-log-failed-unknown",
+          "cohort": "muse",
+          "disposition": "PASS_DELIMITADO",
+          "axes": {
+            "quality": "PASS_DELIMITADO",
+            "economy": "PASS_DELIMITADO",
+            "qualityRegressionPairs": [],
+            "totalIncreasePairs": [],
+            "totalTiePairs": [],
+            "completeValidPairs": 3
+          },
+          "nativeFinalCorrect": 3,
+          "leanFinalCorrect": 3,
+          "nativeActivationClaim": false
+        }
+      ],
+      "applicabilityStatus": "PRESERVED_GH_RENDERER",
+      "applicabilityReason": "Six of eight inspected GH blobs exactly match #217. The profile re-export file changes only a comment; gh-actions.ts retains the existing foreground report and adds generic-shell selectors. Parser/view/failure/scope/preamble/recovery bodies are unchanged. Current whole executable is not declared identical to the historical 416,979-byte archive.",
+      "nativeEvidenceKey": "native-reuse.json:routes.id=gh_foreground"
+    },
+    {
+      "id": "native/kubectl-deployments",
+      "kind": "native",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/cli/kubectl-deployments.ts",
+        "src/profiles/kubectl-deployments.ts",
+        "src/cli/captured-document.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/kubectl-deployments.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/kubectl-deployments.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/captured-document.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/kubectl-deployments.test.ts",
+        "tests/kubectl-deployments-cli.test.ts",
+        "docs/KUBECTL-DEPLOYMENTS.md"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [],
+      "modelEvaluated": false,
+      "applicabilityStatus": "TECHNICAL_EVIDENCE_PRESENT_SPECIFIC_MODEL_AB_NOT_LOCATED",
+      "applicabilityReason": "Current main source capability added after the frozen published v0.9.0 artifact. Technical qualification does not by itself establish model utility.",
+      "evidenceFile": "native-reuse.json",
+      "evidenceKey": "routes.id=deployments"
+    },
+    {
+      "id": "native/kubectl-replicasets",
+      "kind": "native",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/cli/kubectl-replicasets.ts",
+        "src/profiles/kubectl-replicasets.ts",
+        "src/cli/captured-document.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/kubectl-replicasets.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/kubectl-replicasets.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/captured-document.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/kubectl-replicasets.test.ts",
+        "tests/kubectl-replicasets-cli.test.ts",
+        "docs/KUBECTL-REPLICASETS.md"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [],
+      "modelEvaluated": false,
+      "applicabilityStatus": "TECHNICAL_EVIDENCE_PRESENT_SPECIFIC_MODEL_AB_NOT_LOCATED",
+      "applicabilityReason": "Current main source capability added after the frozen published v0.9.0 artifact. Technical qualification does not by itself establish model utility.",
+      "evidenceFile": "native-reuse.json",
+      "evidenceKey": "routes.id=replicasets"
+    },
+    {
+      "id": "native/kubectl-nodes",
+      "kind": "native",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/cli/kubectl-nodes.ts",
+        "src/profiles/kubectl-nodes.ts",
+        "src/cli/captured-document.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/kubectl-nodes.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/kubectl-nodes.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/captured-document.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/kubectl-nodes.test.ts",
+        "tests/kubectl-nodes-cli.test.ts",
+        "docs/KUBECTL-NODES.md"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [],
+      "modelEvaluated": false,
+      "applicabilityStatus": "TECHNICAL_EVIDENCE_PRESENT_SPECIFIC_MODEL_AB_NOT_LOCATED",
+      "applicabilityReason": "Current main source capability added after the frozen published v0.9.0 artifact. Technical qualification does not by itself establish model utility.",
+      "evidenceFile": "native-reuse.json",
+      "evidenceKey": "routes.id=nodes"
+    },
+    {
+      "id": "summarize/bash-failed-flat-tap",
+      "kind": "specialized-summary",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "source": [
+        "src/core/summarize.ts",
+        "src/core/tap-summary.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/summarize.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/tap-summary.ts"
+      ],
+      "technicalEvidencePaths": [
+        "tests/tap-summary.test.ts",
+        "tests/summarize-preservation.test.ts"
+      ],
+      "identityControl": false,
+      "modelCaseIds": [],
+      "modelEvaluated": false,
+      "applicabilityStatus": "TECHNICAL_EVIDENCE_PRESENT_SPECIFIC_MODEL_AB_NOT_LOCATED",
+      "applicabilityReason": "Independent grammar/source-span renderer introduced after historical generic-summary evidence. Counted before joining outcomes; generic summarize/bash in the expanded inventory excludes this subdomain.",
+      "excludedRelatedResearch": "native-reuse.json:routes.id=research_tap_253 is not transferred as current TAP model evidence."
+    }
+  ]
+}

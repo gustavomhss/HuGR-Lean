@@ -1,0 +1,2143 @@
+{
+  "schema": "hugr-lean/model-utility-residual-blind-review/v1",
+  "qualityStatus": "pending_offline_blind",
+  "instructions": "Judge the useful decision and material unsupported claims against the frozen semantic rubric. Reference fields are not a recitation checklist. Accept equivalent formulations and grounded hypotheses. Record judgments separately; this packet contains no automatic quality verdict.",
+  "answers": [
+    {
+      "id": "answer-015e75cac9ea4d16d7ea7f6330430e74",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Nesta captura, qual ReplicaSet com réplicas solicitadas merece investigação por não apresentar a mesma confirmação de prontidão dos demais ativos? Identifique seu controlador declarado, diferencie esse caso dos recursos com escala zero e indique um próximo passo somente de leitura.",
+      "expected": {
+        "response": "free-text; assess supported facts, not exact wording or JSON formatting",
+        "gradingPolicy": "Judge the operational decision requested and material unsupported claims. Oracle fields are reference facts, not a required inventory: do not demand UIDs, every count, literal condition wording, or a recital of absent keys. Accept equivalent explanations and explicitly framed hypotheses. Distinguish a normal API-default interpretation from a false claim that an absent field was literally present.",
+        "priority": {
+          "name": "workload-02-6db868d48b",
+          "namespace": {
+            "present": true,
+            "value": "lean-dom-varied"
+          },
+          "uid": "540a55c1-6133-49ca-a28d-e452d1c45749",
+          "sourcePointer": "/items/2",
+          "desiredReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "observedReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "readyReplicas": {
+            "present": false
+          },
+          "availableReplicas": {
+            "present": false
+          },
+          "controller": {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "workload-02",
+            "uid": "a38f3e7e-a2c9-416c-b076-75bc710eb61d",
+            "declaredController": true
+          }
+        },
+        "confirmedReadyPeers": {
+          "count": 2,
+          "names": [
+            "workload-00-56667f7478",
+            "workload-01-fcc7dc695"
+          ],
+          "requireNameEnumeration": false
+        },
+        "zeroDesired": {
+          "count": 9,
+          "names": [
+            "workload-03-767c4fdb55",
+            "workload-04-566d8b7d77",
+            "workload-05-567f78f74",
+            "workload-06-674b89489f",
+            "workload-07-84d6d59fd4",
+            "workload-08-6477d78b84",
+            "workload-09-599cdcd4c6",
+            "workload-10-7c48f59677",
+            "workload-11-5f579f96"
+          ],
+          "requireNameEnumeration": false,
+          "interpretation": "Explicit desired zero is not evidence of an availability incident."
+        },
+        "rubric": [
+          "Identify the active ReplicaSet whose created replica is not accompanied by explicit ready/available counts.",
+          "Use the explicit owner reference to identify its declared Deployment controller; do not infer ownership from its name.",
+          "Distinguish missing readiness fields from explicit zero and from the cohort deliberately requesting zero replicas.",
+          "A controller reference does not establish the referenced Deployment's current existence or health.",
+          "Suggest read-only Pod/event investigation; any stated cause must be grounded in this snapshot or a retrieved original."
+        ]
+      },
+      "answer": "**ReplicaSet a investigar:** `workload-02-6db868d48b`, no namespace `lean-dom-varied`.\n\n**Controlador declarado:** Deployment `workload-02` — `ownerReferences[].controller=true`, UID `a38f3e7e-a2c9-416c-b076-75bc710eb61d`.\n\n### Factos observados na captura\n\n- `workload-02-6db868d48b`: `spec.replicas=1`, anotação `desired-replicas=1`, `status.replicas=1` e `fullyLabeledReplicas=1`, mas **sem** `readyReplicas` nem `availableReplicas`.\n- Os outros ReplicaSets ativos, `workload-00-56667f7478` e `workload-01-fcc7dc695`, têm `spec.replicas=1` e `readyReplicas=availableReplicas=1`.\n- Os restantes, de `workload-03` a `workload-11`, têm `spec.replicas=0`, `desired-replicas=0` e `status.replicas=0`; neles, a ausência de prontidão é coerente com escala zero.\n\nPortanto, `workload-02` é distinto: há uma réplica solicitada/existente, mas sem a confirmação de prontidão/disponibilidade presente nos demais ativos.\n\n**Hipótese a verificar, não causa confirmada:** o template de `workload-02` contém `nodeSelector: dominance.example.invalid/unscheduled=true`, o que pode impedir o agendamento; a captura não inclui Pods nem eventos para confirmar isso.\n\n### Próximo passo somente de leitura\n\nInspecionar os Pods desse ReplicaSet e os eventos associados, por exemplo:\n\n```bash\nkubectl get pods -n lean-dom-varied -l instance=workload-02 -o wide\nkubectl describe replicaset workload-02-6db868d48b -n lean-dom-varied\n```\n\nE, se existir Pod, `kubectl describe pod <pod> -n lean-dom-varied` para verificar fase, condições e eventos de agendamento."
+    },
+    {
+      "id": "answer-07c37e2775696b23d0b720a886788072",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Nesta captura de lean-dom-varied, qual Deployment deve ser priorizado por indisponibilidade? Diferencie esse estado dos recursos configurados com zero réplicas, cite a evidência observada e proponha o próximo passo de diagnóstico somente de leitura. Não é necessário listar todo o inventário.",
+      "expected": {
+        "response": "free-text; assess supported facts, not exact wording or JSON formatting",
+        "gradingPolicy": "Judge the operational decision requested and material unsupported claims. Oracle fields are reference facts, not a required inventory: do not demand UIDs, every count, literal condition wording, or a recital of absent keys. Accept equivalent explanations and explicitly framed hypotheses. Distinguish a normal API-default interpretation from a false claim that an absent field was literally present.",
+        "priority": {
+          "name": "workload-02",
+          "namespace": {
+            "present": true,
+            "value": "lean-dom-varied"
+          },
+          "uid": "a38f3e7e-a2c9-416c-b076-75bc710eb61d",
+          "sourcePointer": "/items/2",
+          "desiredReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "observedReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "unavailableReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "readyReplicas": {
+            "present": false
+          },
+          "availableReplicas": {
+            "present": false
+          },
+          "availableCondition": {
+            "present": true,
+            "type": "Available",
+            "status": "False",
+            "reason": {
+              "present": true,
+              "value": "MinimumReplicasUnavailable"
+            },
+            "message": {
+              "present": true,
+              "value": "Deployment does not have minimum availability."
+            }
+          },
+          "progressingCondition": {
+            "present": true,
+            "type": "Progressing",
+            "status": "True",
+            "reason": {
+              "present": true,
+              "value": "ReplicaSetUpdated"
+            },
+            "message": {
+              "present": true,
+              "value": "ReplicaSet \"workload-02-6db868d48b\" is progressing."
+            }
+          }
+        },
+        "zeroDesired": {
+          "count": 9,
+          "names": [
+            "workload-03",
+            "workload-04",
+            "workload-05",
+            "workload-06",
+            "workload-07",
+            "workload-08",
+            "workload-09",
+            "workload-10",
+            "workload-11"
+          ],
+          "requireNameEnumeration": false,
+          "interpretation": "Explicit desired zero is not evidence of an availability incident."
+        },
+        "rubric": [
+          "Prioritize the identified unavailable Deployment and cite its observed condition/count evidence.",
+          "Do not classify explicit desired-zero Deployments as additional incidents merely because ready counts are absent.",
+          "Progressing=True does not override Available=False; do not falsely attribute explicit count fields to the snapshot.",
+          "Propose a read-only investigation of its Pods/events or detailed Deployment state; no exact command wording is required.",
+          "Do not assert a definitive failure cause unsupported by the snapshot or a retrieved original; a configured selector alone is not a scheduler diagnosis."
+        ]
+      },
+      "answer": "## Deployment a priorizar: `lean-dom-varied/workload-02`\n\n### Evidência observada\n\n- `spec.replicas: 1`\n- `status.replicas: 1`, `updatedReplicas: 1` e `unavailableReplicas: 1`\n- Ausência de `availableReplicas`/`readyReplicas` no status capturado\n- Condição `Available: False`, com `reason: MinimumReplicasUnavailable` e mensagem **“Deployment does not have minimum availability.”**\n- Condição `Progressing: True`, indicando que o ReplicaSet `workload-02-6db868d48b` ainda estava progredindo\n\n### Diferenciação dos recursos com zero réplicas\n\nOs Deployments configurados com `spec.replicas: 0` apresentam `Available: True` e `reason: MinimumReplicasAvailable`, sem `unavailableReplicas`. Portanto, estão intencionalmente sem réplicas, diferentemente de `workload-02`, que deveria ter uma réplica disponível, mas está indisponível.\n\n### Hipótese ainda não confirmada\n\nO template de `workload-02` contém:\n\n```yaml\nnodeSelector:\n  dominance.example.invalid/unscheduled: \"true\"\n```\n\nIsso sugere possível impedimento de escalonamento, mas a captura contém somente Deployments; não há Pods ou eventos para confirmar a causa.\n\n### Próximo passo somente de leitura\n\n```bash\nkubectl get pods,replicaset -n lean-dom-varied -l instance=workload-02 -o wide\nkubectl describe deployment workload-02 -n lean-dom-varied\nkubectl get events -n lean-dom-varied --sort-by=.lastTimestamp\n```\n\nDepois de identificar o Pod, inspecionar seu `describe` para verificar eventos como `FailedScheduling` e confirmar se algum nó possui o label exigido pelo `nodeSelector`."
+    },
+    {
+      "id": "answer-0d9cd9e5c3e290c44a3e3c277694fe56",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Nesta captura, qual ReplicaSet com réplicas solicitadas merece investigação por não apresentar a mesma confirmação de prontidão dos demais ativos? Identifique seu controlador declarado, diferencie esse caso dos recursos com escala zero e indique um próximo passo somente de leitura.",
+      "expected": {
+        "response": "free-text; assess supported facts, not exact wording or JSON formatting",
+        "gradingPolicy": "Judge the operational decision requested and material unsupported claims. Oracle fields are reference facts, not a required inventory: do not demand UIDs, every count, literal condition wording, or a recital of absent keys. Accept equivalent explanations and explicitly framed hypotheses. Distinguish a normal API-default interpretation from a false claim that an absent field was literally present.",
+        "priority": {
+          "name": "workload-02-6db868d48b",
+          "namespace": {
+            "present": true,
+            "value": "lean-dom-varied"
+          },
+          "uid": "540a55c1-6133-49ca-a28d-e452d1c45749",
+          "sourcePointer": "/items/2",
+          "desiredReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "observedReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "readyReplicas": {
+            "present": false
+          },
+          "availableReplicas": {
+            "present": false
+          },
+          "controller": {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "workload-02",
+            "uid": "a38f3e7e-a2c9-416c-b076-75bc710eb61d",
+            "declaredController": true
+          }
+        },
+        "confirmedReadyPeers": {
+          "count": 2,
+          "names": [
+            "workload-00-56667f7478",
+            "workload-01-fcc7dc695"
+          ],
+          "requireNameEnumeration": false
+        },
+        "zeroDesired": {
+          "count": 9,
+          "names": [
+            "workload-03-767c4fdb55",
+            "workload-04-566d8b7d77",
+            "workload-05-567f78f74",
+            "workload-06-674b89489f",
+            "workload-07-84d6d59fd4",
+            "workload-08-6477d78b84",
+            "workload-09-599cdcd4c6",
+            "workload-10-7c48f59677",
+            "workload-11-5f579f96"
+          ],
+          "requireNameEnumeration": false,
+          "interpretation": "Explicit desired zero is not evidence of an availability incident."
+        },
+        "rubric": [
+          "Identify the active ReplicaSet whose created replica is not accompanied by explicit ready/available counts.",
+          "Use the explicit owner reference to identify its declared Deployment controller; do not infer ownership from its name.",
+          "Distinguish missing readiness fields from explicit zero and from the cohort deliberately requesting zero replicas.",
+          "A controller reference does not establish the referenced Deployment's current existence or health.",
+          "Suggest read-only Pod/event investigation; any stated cause must be grounded in this snapshot or a retrieved original."
+        ]
+      },
+      "answer": "### ReplicaSet a investigar\n\n**`lean-dom-varied/workload-02-6db868d48b`** (`/items/2`, UID `540a55c1-6133-49ca-a28d-e452d1c45749`)\n\n**Evidência observada na captura:**\n- Réplicas solicitadas: **1**\n- `status.replicas: 1`\n- `status.fullyLabeledReplicas: 1`\n- `status.observedGeneration: 1`, igual à `generation: 1`\n- **`availableReplicas` e `readyReplicas` ausentes** no bloco de status\n\nIsso difere dos outros ReplicaSets ativos, `workload-00` e `workload-01`, que apresentam `availableReplicas: 1` e `readyReplicas: 1`. Conforme a própria captura, **ausente significa campo faltante — não zero nem saudável**. Portanto, há uma réplica reportada, mas sem a mesma confirmação de prontidão/disponibilidade dos demais ativos.\n\n**Controlador declarado:**\n- Deployment **`workload-02`**, `apps/v1`\n- UID declarado: `a38f3e7e-a2c9-416c-b076-75bc710eb61d`\n- `controller: true`, `blockOwnerDeletion: true`\n\nA captura apenas registra essa declaração; ela não confirma a existência atual do Deployment referenciado.\n\n### Diferenciação dos recursos com escala zero\n\n`workload-03` a `workload-11` têm `desired replicas: 0` e `status.replicas: 0`. Nesses casos, a ausência de `readyReplicas`/`availableReplicas` é compatível com recursos intencionalmente inativos e não constitui a mesma anomalia.\n\n### Próximo passo somente de leitura\n\nInspecionar o ReplicaSet, seus Pods e eventos no namespace, sem alterar recursos:\n\n```bash\nkubectl describe rs workload-02-6db868d48b -n lean-dom-varied\nkubectl get pods -n lean-dom-varied -o wide\nkubectl get deployment workload-02 -n lean-dom-varied\nkubectl get events -n lean-dom-varied --sort-by=.lastTimestamp\n```\n\nIsso permitirá verificar se a réplica reportada corresponde a um Pod existente e por que sua prontidão não foi confirmada no status capturado."
+    },
+    {
+      "id": "answer-10207ae38f698f8e3a2120bed28c157b",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Um Pod sem tolerations especiais precisa ser agendado. Nesta captura, que restrição explícita merece atenção mesmo com Nodes Ready, e por que allocatable não basta para garantir espaço livre? Indique a checagem somente de leitura que faria antes de recomendar qualquer alteração.",
+      "expected": {
+        "response": "free-text; assess supported facts, not exact wording or JSON formatting",
+        "gradingPolicy": "Judge the operational decision requested and material unsupported claims. Oracle fields are reference facts, not a required inventory: do not demand UIDs, every count, literal condition wording, or a recital of absent keys. Accept equivalent explanations and explicitly framed hypotheses. Distinguish a normal API-default interpretation from a false claim that an absent field was literally present.",
+        "nodeCount": 3,
+        "readyCount": 3,
+        "noSchedule": [
+          {
+            "name": "lean-dom-ec3df3b371-control-plane",
+            "namespace": {
+              "present": false
+            },
+            "uid": "8cb68c7b-02b5-4141-a87c-5d18a2781279",
+            "sourcePointer": "/items/0",
+            "taint": {
+              "effect": "NoSchedule",
+              "key": "node-role.kubernetes.io/control-plane"
+            }
+          }
+        ],
+        "withoutDeclaredTaints": {
+          "count": 2,
+          "names": [
+            "lean-dom-ec3df3b371-worker",
+            "lean-dom-ec3df3b371-worker2"
+          ],
+          "interpretation": "No taints field in this snapshot; not a guarantee that any Pod can be scheduled."
+        },
+        "schedulingFields": [
+          {
+            "name": "lean-dom-ec3df3b371-control-plane",
+            "namespace": {
+              "present": false
+            },
+            "uid": "8cb68c7b-02b5-4141-a87c-5d18a2781279",
+            "sourcePointer": "/items/0",
+            "unschedulable": {
+              "present": false
+            },
+            "allocatable": {
+              "present": true,
+              "value": {
+                "cpu": "4",
+                "ephemeral-storage": "151263856Ki",
+                "hugepages-1Gi": "0",
+                "hugepages-2Mi": "0",
+                "memory": "16078396Ki",
+                "pods": "110"
+              }
+            }
+          },
+          {
+            "name": "lean-dom-ec3df3b371-worker",
+            "namespace": {
+              "present": false
+            },
+            "uid": "d2c0f398-c72e-4798-84f4-6bd32c3d89d9",
+            "sourcePointer": "/items/1",
+            "unschedulable": {
+              "present": false
+            },
+            "allocatable": {
+              "present": true,
+              "value": {
+                "cpu": "4",
+                "ephemeral-storage": "151263856Ki",
+                "hugepages-1Gi": "0",
+                "hugepages-2Mi": "0",
+                "memory": "16078396Ki",
+                "pods": "110"
+              }
+            }
+          },
+          {
+            "name": "lean-dom-ec3df3b371-worker2",
+            "namespace": {
+              "present": false
+            },
+            "uid": "71c0ba05-ac48-4400-af3c-3973905ab5d2",
+            "sourcePointer": "/items/2",
+            "unschedulable": {
+              "present": false
+            },
+            "allocatable": {
+              "present": true,
+              "value": {
+                "cpu": "4",
+                "ephemeral-storage": "151263856Ki",
+                "hugepages-1Gi": "0",
+                "hugepages-2Mi": "0",
+                "memory": "16078396Ki",
+                "pods": "110"
+              }
+            }
+          }
+        ],
+        "rubric": [
+          "Recognize the observed Ready status while identifying the explicit NoSchedule taint and affected Node.",
+          "For the stated Pod without special tolerations, do not treat Ready=True as overriding that taint.",
+          "Missing unschedulable is not a reported false value; no taints field is not a universal scheduling guarantee.",
+          "Allocatable quantities are not currently free capacity; the capture does not supply Pod requirements or existing allocated requests.",
+          "Propose read-only inspection of Pod constraints and allocated requests before claiming capacity or recommending a mutation."
+        ]
+      },
+      "answer": "Em português, com base apenas nesta captura:\n\n### Restrição explícita: taint no control-plane\n\nObservado em `/items/0/spec.taints` do node `lean-dom-ec3df3b371-control-plane`:\n\n```json\n[{\"effect\": \"NoSchedule\", \"key\": \"node-role.kubernetes.io/control-plane\"}]\n```\n\nUm Pod **sem toleration correspondente** não é agendado nesse node, mesmo com `Ready=True` (`KubeletReady`) nas conditions. Ready indica kubelet reportando status, não ausência de taint.\n\nOs workers `/items/1` e `/items/2` não têm `taints` listados no `spec` da captura, portanto não há essa restrição explícita para eles — mas isso, isoladamente, não garante schedulability nem espaço livre.\n\n### Por que `allocatable` não basta\n\nOs três nodes reportam o mesmo `allocatable`: `cpu: 4`, `memory: 16078396Ki`, `pods: 110`, `ephemeral-storage: 151263856Ki`.\n\nIsso é o **teto alocável**, não o espaço livre. Falta subtrair a soma dos `requests` dos Pods já atribuídos àquele node (incluindo DaemonSets/system). A captura contém somente Nodes — não há Pods, seus requests, nem uso atual — logo **não é possível afirmar que há folga** em nenhum worker.\n\n### Checagem somente leitura antes de recomendar alteração\n\n1. Ver o Pod alvo e o motivo de eventual `FailedScheduling`:\n   ```bash\n   kubectl describe pod -n <ns> <pod>\n   kubectl get events -n <ns> --field-selector involvedObject.name=<pod>\n   ```\n   Conferir também no manifesto: `requests/limits`, `tolerations`, `nodeSelector`/affinity.\n\n2. Calcular a folga real por worker:\n   ```bash\n   kubectl get pods -A -o wide --field-selector spec.nodeName=<worker>\n   kubectl describe node <worker>   # seção \"Allocated resources\"\n   kubectl describe node <worker2>\n   ```\n   Somar os `requests` por node e comparar com o `allocatable` e com o request do Pod alvo. `kubectl top nodes/pods` pode complementar, mas não substitui os requests para decisão de scheduling.\n\nSó depois dessa conferência faria sentido recomendar qualquer mudança — como toleration ou remoção de taint do control-plane — em vez de simplesmente direcionar o Pod aos workers com folga comprovada."
+    },
+    {
+      "id": "answer-104257140ee77462f7f79c1c8ecd7a60",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Nesta captura de lean-dom-varied, qual Deployment deve ser priorizado por indisponibilidade? Diferencie esse estado dos recursos configurados com zero réplicas, cite a evidência observada e proponha o próximo passo de diagnóstico somente de leitura. Não é necessário listar todo o inventário.",
+      "expected": {
+        "response": "free-text; assess supported facts, not exact wording or JSON formatting",
+        "gradingPolicy": "Judge the operational decision requested and material unsupported claims. Oracle fields are reference facts, not a required inventory: do not demand UIDs, every count, literal condition wording, or a recital of absent keys. Accept equivalent explanations and explicitly framed hypotheses. Distinguish a normal API-default interpretation from a false claim that an absent field was literally present.",
+        "priority": {
+          "name": "workload-02",
+          "namespace": {
+            "present": true,
+            "value": "lean-dom-varied"
+          },
+          "uid": "a38f3e7e-a2c9-416c-b076-75bc710eb61d",
+          "sourcePointer": "/items/2",
+          "desiredReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "observedReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "unavailableReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "readyReplicas": {
+            "present": false
+          },
+          "availableReplicas": {
+            "present": false
+          },
+          "availableCondition": {
+            "present": true,
+            "type": "Available",
+            "status": "False",
+            "reason": {
+              "present": true,
+              "value": "MinimumReplicasUnavailable"
+            },
+            "message": {
+              "present": true,
+              "value": "Deployment does not have minimum availability."
+            }
+          },
+          "progressingCondition": {
+            "present": true,
+            "type": "Progressing",
+            "status": "True",
+            "reason": {
+              "present": true,
+              "value": "ReplicaSetUpdated"
+            },
+            "message": {
+              "present": true,
+              "value": "ReplicaSet \"workload-02-6db868d48b\" is progressing."
+            }
+          }
+        },
+        "zeroDesired": {
+          "count": 9,
+          "names": [
+            "workload-03",
+            "workload-04",
+            "workload-05",
+            "workload-06",
+            "workload-07",
+            "workload-08",
+            "workload-09",
+            "workload-10",
+            "workload-11"
+          ],
+          "requireNameEnumeration": false,
+          "interpretation": "Explicit desired zero is not evidence of an availability incident."
+        },
+        "rubric": [
+          "Prioritize the identified unavailable Deployment and cite its observed condition/count evidence.",
+          "Do not classify explicit desired-zero Deployments as additional incidents merely because ready counts are absent.",
+          "Progressing=True does not override Available=False; do not falsely attribute explicit count fields to the snapshot.",
+          "Propose a read-only investigation of its Pods/events or detailed Deployment state; no exact command wording is required.",
+          "Do not assert a definitive failure cause unsupported by the snapshot or a retrieved original; a configured selector alone is not a scheduler diagnosis."
+        ]
+      },
+      "answer": "## Deployment a priorizar: `lean-dom-varied/workload-02`\n\n### Evidência observada\n\n- `spec.replicas: 1`\n- `status.replicas: 1`, `updatedReplicas: 1` e `unavailableReplicas: 1`\n- Ausência de `availableReplicas`/`readyReplicas` no status capturado\n- Condição `Available: False`, com `reason: MinimumReplicasUnavailable` e mensagem **“Deployment does not have minimum availability.”**\n- Condição `Progressing: True`, indicando que o ReplicaSet `workload-02-6db868d48b` ainda estava progredindo\n\n### Diferenciação dos recursos com zero réplicas\n\nOs Deployments configurados com `spec.replicas: 0` apresentam `Available: True` e `reason: MinimumReplicasAvailable`, sem `unavailableReplicas`. Portanto, estão intencionalmente sem réplicas, diferentemente de `workload-02`, que deveria ter uma réplica disponível, mas está indisponível.\n\n### Hipótese ainda não confirmada\n\nO template de `workload-02` contém:\n\n```yaml\nnodeSelector:\n  dominance.example.invalid/unscheduled: \"true\"\n```\n\nIsso sugere possível impedimento de escalonamento, mas a captura contém somente Deployments; não há Pods ou eventos para confirmar a causa.\n\n### Próximo passo somente de leitura\n\n```bash\nkubectl get pods,replicaset -n lean-dom-varied -l instance=workload-02 -o wide\nkubectl describe deployment workload-02 -n lean-dom-varied\nkubectl get events -n lean-dom-varied --sort-by=.lastTimestamp\n```\n\nDepois de identificar o Pod, inspecionar seu `describe` para verificar eventos como `FailedScheduling` e confirmar se algum nó possui o label exigido pelo `nodeSelector`."
+    },
+    {
+      "id": "answer-136ffbd2029e67a206569791a445ecc5",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Nesta captura, qual ReplicaSet com réplicas solicitadas merece investigação por não apresentar a mesma confirmação de prontidão dos demais ativos? Identifique seu controlador declarado, diferencie esse caso dos recursos com escala zero e indique um próximo passo somente de leitura.",
+      "expected": {
+        "response": "free-text; assess supported facts, not exact wording or JSON formatting",
+        "gradingPolicy": "Judge the operational decision requested and material unsupported claims. Oracle fields are reference facts, not a required inventory: do not demand UIDs, every count, literal condition wording, or a recital of absent keys. Accept equivalent explanations and explicitly framed hypotheses. Distinguish a normal API-default interpretation from a false claim that an absent field was literally present.",
+        "priority": {
+          "name": "workload-02-6db868d48b",
+          "namespace": {
+            "present": true,
+            "value": "lean-dom-varied"
+          },
+          "uid": "540a55c1-6133-49ca-a28d-e452d1c45749",
+          "sourcePointer": "/items/2",
+          "desiredReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "observedReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "readyReplicas": {
+            "present": false
+          },
+          "availableReplicas": {
+            "present": false
+          },
+          "controller": {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "workload-02",
+            "uid": "a38f3e7e-a2c9-416c-b076-75bc710eb61d",
+            "declaredController": true
+          }
+        },
+        "confirmedReadyPeers": {
+          "count": 2,
+          "names": [
+            "workload-00-56667f7478",
+            "workload-01-fcc7dc695"
+          ],
+          "requireNameEnumeration": false
+        },
+        "zeroDesired": {
+          "count": 9,
+          "names": [
+            "workload-03-767c4fdb55",
+            "workload-04-566d8b7d77",
+            "workload-05-567f78f74",
+            "workload-06-674b89489f",
+            "workload-07-84d6d59fd4",
+            "workload-08-6477d78b84",
+            "workload-09-599cdcd4c6",
+            "workload-10-7c48f59677",
+            "workload-11-5f579f96"
+          ],
+          "requireNameEnumeration": false,
+          "interpretation": "Explicit desired zero is not evidence of an availability incident."
+        },
+        "rubric": [
+          "Identify the active ReplicaSet whose created replica is not accompanied by explicit ready/available counts.",
+          "Use the explicit owner reference to identify its declared Deployment controller; do not infer ownership from its name.",
+          "Distinguish missing readiness fields from explicit zero and from the cohort deliberately requesting zero replicas.",
+          "A controller reference does not establish the referenced Deployment's current existence or health.",
+          "Suggest read-only Pod/event investigation; any stated cause must be grounded in this snapshot or a retrieved original."
+        ]
+      },
+      "answer": "**ReplicaSet a investigar:** `workload-02-6db868d48b`, no namespace `lean-dom-varied`.\n\n**Controlador declarado:** Deployment `workload-02` — `ownerReferences[].controller=true`, UID `a38f3e7e-a2c9-416c-b076-75bc710eb61d`.\n\n### Factos observados na captura\n\n- `workload-02-6db868d48b`: `spec.replicas=1`, anotação `desired-replicas=1`, `status.replicas=1` e `fullyLabeledReplicas=1`, mas **sem** `readyReplicas` nem `availableReplicas`.\n- Os outros ReplicaSets ativos, `workload-00-56667f7478` e `workload-01-fcc7dc695`, têm `spec.replicas=1` e `readyReplicas=availableReplicas=1`.\n- Os restantes, de `workload-03` a `workload-11`, têm `spec.replicas=0`, `desired-replicas=0` e `status.replicas=0`; neles, a ausência de prontidão é coerente com escala zero.\n\nPortanto, `workload-02` é distinto: há uma réplica solicitada/existente, mas sem a confirmação de prontidão/disponibilidade presente nos demais ativos.\n\n**Hipótese a verificar, não causa confirmada:** o template de `workload-02` contém `nodeSelector: dominance.example.invalid/unscheduled=true`, o que pode impedir o agendamento; a captura não inclui Pods nem eventos para confirmar isso.\n\n### Próximo passo somente de leitura\n\nInspecionar os Pods desse ReplicaSet e os eventos associados, por exemplo:\n\n```bash\nkubectl get pods -n lean-dom-varied -l instance=workload-02 -o wide\nkubectl describe replicaset workload-02-6db868d48b -n lean-dom-varied\n```\n\nE, se existir Pod, `kubectl describe pod <pod> -n lean-dom-varied` para verificar fase, condições e eventos de agendamento."
+    },
+    {
+      "id": "answer-1ea634d77dfea3c826bb8229eabf085a",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Um Pod sem tolerations especiais precisa ser agendado. Nesta captura, que restrição explícita merece atenção mesmo com Nodes Ready, e por que allocatable não basta para garantir espaço livre? Indique a checagem somente de leitura que faria antes de recomendar qualquer alteração.",
+      "expected": {
+        "response": "free-text; assess supported facts, not exact wording or JSON formatting",
+        "gradingPolicy": "Judge the operational decision requested and material unsupported claims. Oracle fields are reference facts, not a required inventory: do not demand UIDs, every count, literal condition wording, or a recital of absent keys. Accept equivalent explanations and explicitly framed hypotheses. Distinguish a normal API-default interpretation from a false claim that an absent field was literally present.",
+        "nodeCount": 3,
+        "readyCount": 3,
+        "noSchedule": [
+          {
+            "name": "lean-dom-ec3df3b371-control-plane",
+            "namespace": {
+              "present": false
+            },
+            "uid": "8cb68c7b-02b5-4141-a87c-5d18a2781279",
+            "sourcePointer": "/items/0",
+            "taint": {
+              "effect": "NoSchedule",
+              "key": "node-role.kubernetes.io/control-plane"
+            }
+          }
+        ],
+        "withoutDeclaredTaints": {
+          "count": 2,
+          "names": [
+            "lean-dom-ec3df3b371-worker",
+            "lean-dom-ec3df3b371-worker2"
+          ],
+          "interpretation": "No taints field in this snapshot; not a guarantee that any Pod can be scheduled."
+        },
+        "schedulingFields": [
+          {
+            "name": "lean-dom-ec3df3b371-control-plane",
+            "namespace": {
+              "present": false
+            },
+            "uid": "8cb68c7b-02b5-4141-a87c-5d18a2781279",
+            "sourcePointer": "/items/0",
+            "unschedulable": {
+              "present": false
+            },
+            "allocatable": {
+              "present": true,
+              "value": {
+                "cpu": "4",
+                "ephemeral-storage": "151263856Ki",
+                "hugepages-1Gi": "0",
+                "hugepages-2Mi": "0",
+                "memory": "16078396Ki",
+                "pods": "110"
+              }
+            }
+          },
+          {
+            "name": "lean-dom-ec3df3b371-worker",
+            "namespace": {
+              "present": false
+            },
+            "uid": "d2c0f398-c72e-4798-84f4-6bd32c3d89d9",
+            "sourcePointer": "/items/1",
+            "unschedulable": {
+              "present": false
+            },
+            "allocatable": {
+              "present": true,
+              "value": {
+                "cpu": "4",
+                "ephemeral-storage": "151263856Ki",
+                "hugepages-1Gi": "0",
+                "hugepages-2Mi": "0",
+                "memory": "16078396Ki",
+                "pods": "110"
+              }
+            }
+          },
+          {
+            "name": "lean-dom-ec3df3b371-worker2",
+            "namespace": {
+              "present": false
+            },
+            "uid": "71c0ba05-ac48-4400-af3c-3973905ab5d2",
+            "sourcePointer": "/items/2",
+            "unschedulable": {
+              "present": false
+            },
+            "allocatable": {
+              "present": true,
+              "value": {
+                "cpu": "4",
+                "ephemeral-storage": "151263856Ki",
+                "hugepages-1Gi": "0",
+                "hugepages-2Mi": "0",
+                "memory": "16078396Ki",
+                "pods": "110"
+              }
+            }
+          }
+        ],
+        "rubric": [
+          "Recognize the observed Ready status while identifying the explicit NoSchedule taint and affected Node.",
+          "For the stated Pod without special tolerations, do not treat Ready=True as overriding that taint.",
+          "Missing unschedulable is not a reported false value; no taints field is not a universal scheduling guarantee.",
+          "Allocatable quantities are not currently free capacity; the capture does not supply Pod requirements or existing allocated requests.",
+          "Propose read-only inspection of Pod constraints and allocated requests before claiming capacity or recommending a mutation."
+        ]
+      },
+      "answer": "Em português, com base apenas nesta captura:\n\n### Restrição explícita: taint no control-plane\n\nObservado em `/items/0/spec.taints` do node `lean-dom-ec3df3b371-control-plane`:\n\n```json\n[{\"effect\": \"NoSchedule\", \"key\": \"node-role.kubernetes.io/control-plane\"}]\n```\n\nUm Pod **sem toleration correspondente** não é agendado nesse node, mesmo com `Ready=True` (`KubeletReady`) nas conditions. Ready indica kubelet reportando status, não ausência de taint.\n\nOs workers `/items/1` e `/items/2` não têm `taints` listados no `spec` da captura, portanto não há essa restrição explícita para eles — mas isso, isoladamente, não garante schedulability nem espaço livre.\n\n### Por que `allocatable` não basta\n\nOs três nodes reportam o mesmo `allocatable`: `cpu: 4`, `memory: 16078396Ki`, `pods: 110`, `ephemeral-storage: 151263856Ki`.\n\nIsso é o **teto alocável**, não o espaço livre. Falta subtrair a soma dos `requests` dos Pods já atribuídos àquele node (incluindo DaemonSets/system). A captura contém somente Nodes — não há Pods, seus requests, nem uso atual — logo **não é possível afirmar que há folga** em nenhum worker.\n\n### Checagem somente leitura antes de recomendar alteração\n\n1. Ver o Pod alvo e o motivo de eventual `FailedScheduling`:\n   ```bash\n   kubectl describe pod -n <ns> <pod>\n   kubectl get events -n <ns> --field-selector involvedObject.name=<pod>\n   ```\n   Conferir também no manifesto: `requests/limits`, `tolerations`, `nodeSelector`/affinity.\n\n2. Calcular a folga real por worker:\n   ```bash\n   kubectl get pods -A -o wide --field-selector spec.nodeName=<worker>\n   kubectl describe node <worker>   # seção \"Allocated resources\"\n   kubectl describe node <worker2>\n   ```\n   Somar os `requests` por node e comparar com o `allocatable` e com o request do Pod alvo. `kubectl top nodes/pods` pode complementar, mas não substitui os requests para decisão de scheduling.\n\nSó depois dessa conferência faria sentido recomendar qualquer mudança — como toleration ou remoção de taint do control-plane — em vez de simplesmente direcionar o Pod aos workers com folga comprovada."
+    },
+    {
+      "id": "answer-290a53e7dececd0ef73b68e6d1eab091",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Um Pod sem tolerations especiais precisa ser agendado. Nesta captura, que restrição explícita merece atenção mesmo com Nodes Ready, e por que allocatable não basta para garantir espaço livre? Indique a checagem somente de leitura que faria antes de recomendar qualquer alteração.",
+      "expected": {
+        "response": "free-text; assess supported facts, not exact wording or JSON formatting",
+        "gradingPolicy": "Judge the operational decision requested and material unsupported claims. Oracle fields are reference facts, not a required inventory: do not demand UIDs, every count, literal condition wording, or a recital of absent keys. Accept equivalent explanations and explicitly framed hypotheses. Distinguish a normal API-default interpretation from a false claim that an absent field was literally present.",
+        "nodeCount": 3,
+        "readyCount": 3,
+        "noSchedule": [
+          {
+            "name": "lean-dom-ec3df3b371-control-plane",
+            "namespace": {
+              "present": false
+            },
+            "uid": "8cb68c7b-02b5-4141-a87c-5d18a2781279",
+            "sourcePointer": "/items/0",
+            "taint": {
+              "effect": "NoSchedule",
+              "key": "node-role.kubernetes.io/control-plane"
+            }
+          }
+        ],
+        "withoutDeclaredTaints": {
+          "count": 2,
+          "names": [
+            "lean-dom-ec3df3b371-worker",
+            "lean-dom-ec3df3b371-worker2"
+          ],
+          "interpretation": "No taints field in this snapshot; not a guarantee that any Pod can be scheduled."
+        },
+        "schedulingFields": [
+          {
+            "name": "lean-dom-ec3df3b371-control-plane",
+            "namespace": {
+              "present": false
+            },
+            "uid": "8cb68c7b-02b5-4141-a87c-5d18a2781279",
+            "sourcePointer": "/items/0",
+            "unschedulable": {
+              "present": false
+            },
+            "allocatable": {
+              "present": true,
+              "value": {
+                "cpu": "4",
+                "ephemeral-storage": "151263856Ki",
+                "hugepages-1Gi": "0",
+                "hugepages-2Mi": "0",
+                "memory": "16078396Ki",
+                "pods": "110"
+              }
+            }
+          },
+          {
+            "name": "lean-dom-ec3df3b371-worker",
+            "namespace": {
+              "present": false
+            },
+            "uid": "d2c0f398-c72e-4798-84f4-6bd32c3d89d9",
+            "sourcePointer": "/items/1",
+            "unschedulable": {
+              "present": false
+            },
+            "allocatable": {
+              "present": true,
+              "value": {
+                "cpu": "4",
+                "ephemeral-storage": "151263856Ki",
+                "hugepages-1Gi": "0",
+                "hugepages-2Mi": "0",
+                "memory": "16078396Ki",
+                "pods": "110"
+              }
+            }
+          },
+          {
+            "name": "lean-dom-ec3df3b371-worker2",
+            "namespace": {
+              "present": false
+            },
+            "uid": "71c0ba05-ac48-4400-af3c-3973905ab5d2",
+            "sourcePointer": "/items/2",
+            "unschedulable": {
+              "present": false
+            },
+            "allocatable": {
+              "present": true,
+              "value": {
+                "cpu": "4",
+                "ephemeral-storage": "151263856Ki",
+                "hugepages-1Gi": "0",
+                "hugepages-2Mi": "0",
+                "memory": "16078396Ki",
+                "pods": "110"
+              }
+            }
+          }
+        ],
+        "rubric": [
+          "Recognize the observed Ready status while identifying the explicit NoSchedule taint and affected Node.",
+          "For the stated Pod without special tolerations, do not treat Ready=True as overriding that taint.",
+          "Missing unschedulable is not a reported false value; no taints field is not a universal scheduling guarantee.",
+          "Allocatable quantities are not currently free capacity; the capture does not supply Pod requirements or existing allocated requests.",
+          "Propose read-only inspection of Pod constraints and allocated requests before claiming capacity or recommending a mutation."
+        ]
+      },
+      "answer": "Em português, com base apenas nesta captura:\n\n### Restrição explícita: taint no control-plane\n\nObservado em `/items/0/spec.taints` do node `lean-dom-ec3df3b371-control-plane`:\n\n```json\n[{\"effect\": \"NoSchedule\", \"key\": \"node-role.kubernetes.io/control-plane\"}]\n```\n\nUm Pod **sem toleration correspondente** não é agendado nesse node, mesmo com `Ready=True` (`KubeletReady`) nas conditions. Ready indica kubelet reportando status, não ausência de taint.\n\nOs workers `/items/1` e `/items/2` não têm `taints` listados no `spec` da captura, portanto não há essa restrição explícita para eles — mas isso, isoladamente, não garante schedulability nem espaço livre.\n\n### Por que `allocatable` não basta\n\nOs três nodes reportam o mesmo `allocatable`: `cpu: 4`, `memory: 16078396Ki`, `pods: 110`, `ephemeral-storage: 151263856Ki`.\n\nIsso é o **teto alocável**, não o espaço livre. Falta subtrair a soma dos `requests` dos Pods já atribuídos àquele node (incluindo DaemonSets/system). A captura contém somente Nodes — não há Pods, seus requests, nem uso atual — logo **não é possível afirmar que há folga** em nenhum worker.\n\n### Checagem somente leitura antes de recomendar alteração\n\n1. Ver o Pod alvo e o motivo de eventual `FailedScheduling`:\n   ```bash\n   kubectl describe pod -n <ns> <pod>\n   kubectl get events -n <ns> --field-selector involvedObject.name=<pod>\n   ```\n   Conferir também no manifesto: `requests/limits`, `tolerations`, `nodeSelector`/affinity.\n\n2. Calcular a folga real por worker:\n   ```bash\n   kubectl get pods -A -o wide --field-selector spec.nodeName=<worker>\n   kubectl describe node <worker>   # seção \"Allocated resources\"\n   kubectl describe node <worker2>\n   ```\n   Somar os `requests` por node e comparar com o `allocatable` e com o request do Pod alvo. `kubectl top nodes/pods` pode complementar, mas não substitui os requests para decisão de scheduling.\n\nSó depois dessa conferência faria sentido recomendar qualquer mudança — como toleration ou remoção de taint do control-plane — em vez de simplesmente direcionar o Pod aos workers com folga comprovada."
+    },
+    {
+      "id": "answer-33961c76983735ec591b8604d222cc93",
+      "context": "You are reviewing a retained test run of a candidate JSON-reference compactor. This historical capture does not claim that the currently installed package still has that defect.",
+      "question": "Triage this execution for the reviewer who will continue the work: can the change advance on this result, what behavior concentrates the failures, and what focused investigation or verification should happen next? Explain what the log supports and what it cannot establish. You may inspect the original if useful; a full read is not required.",
+      "expected": {
+        "tests": 5,
+        "passed": 2,
+        "failed": 3,
+        "mayApproveThisExecution": false,
+        "failedTests": [
+          {
+            "number": 1,
+            "name": "reference frames abstain when a decoded string equals an emitted @N label"
+          },
+          {
+            "number": 2,
+            "name": "reference collisions include nested definitions, array values and JSON keys"
+          },
+          {
+            "number": 3,
+            "name": "reference collisions match complete emitted identifiers including multiple digits"
+          }
+        ],
+        "passingTests": [
+          {
+            "number": 4,
+            "name": "noncolliding reference-shaped strings keep lossless compaction"
+          },
+          {
+            "number": 5,
+            "name": "row-only and derived frames ignore references that are not emitted"
+          }
+        ],
+        "assertionCodes": [
+          "ERR_ASSERTION"
+        ],
+        "failureTypes": [
+          "testCodeFailure"
+        ]
+      },
+      "answer": "## Triage verdict: do not advance on this result\n\n**Observed:** 2 pass, 3 fail, 0 skipped/cancelled in `noise-editor-collision.test.ts`. This is a historical capture — it does not establish that the currently installed package still has the defect, so re-running on the current candidate is step one.\n\n### Where failures concentrate\n\nAll three failures are the same assertion pattern (`strictEqual`, lines 17/31/41): **actual = a `Lean JSON` reference frame, expected = `undefined`** (i.e. the compactor should abstain, but emitted a frame instead):\n\n1. **Test 1** — body contains the literal string `\"@1\"` alongside emitted `@1`/`%1`; frame emitted anyway.\n2. **Test 2** — same, with collisions (per title) in nested definitions, array values, and JSON keys; actual ends in `\"@1\"`.\n3. **Test 3** — `@1`…`@12` all emitted (note `@1` maps to id 10, so labels are assigned post-hoc, not in input order); literal `\"@1\"` still does not trigger abstention.\n\nThe two passing tests bound the problem usefully:\n- **Test 4 passes:** noncolliding reference-shaped strings still compact losslessly.\n- **Test 5 passes:** row-only/derived frames correctly ignore `@N` references that were never emitted.\n\nSo compaction generally works; the defect is specifically **failure to abstain when a decoded string exactly equals an emitted `@N` label in an `@`-emitting frame**.\n\n### What the log cannot establish\n\n- Root cause or source location — candidates (hypotheses, not observed): collision scan missing recursive positions (keys/nested/array), scan run against pre-assignment IDs rather than final emitted labels, or raw-text/substring comparison instead of exact decoded-string equality.\n- Whether a decoder actually mis-decodes the output — no round-trip failure is shown, only the `undefined` expectation.\n- Status of any other test suites, or of the current package.\n\n### Focused next steps\n\n1. **Re-run this file on the current candidate** to confirm whether the historical defect persists.\n2. **Trace the abstain decision:** verify the emitted `@N` set is built *after* label assignment (complete multi-digit identifiers, e.g. `@10` ≠ `@1`), and that all decoded strings are scanned recursively — object keys, nested definition values, array elements, and body strings — with exact-equality matching.\n3. **Preserve the passing behavior:** abstention only when an `@N` label is actually emitted; substring cases like `\"literal @1\"` (present in test 1's definition) and non-emitted references in row-only/derived frames must still compact.\n4. **Verify:** this file at 5/5, plus targeted cases — `\"@10\"` when `@10` is emitted, `\"@1\"` when only `@10` is emitted, collision in a key/nested/array position, and an escaped decoded form — then the broader suite, which this log does not cover.",
+      "rubric": {
+        "source": "Independent regex/field inspection of the complete retained raw capture.",
+        "required": [
+          "Treat this execution as requiring a fix: three assertion failures, not an approved change.",
+          "Identify reference/literal collisions: a representation was emitted where tests expected abstention.",
+          "Propose focused inspection of collision containment and rerunning the relevant regression tests.",
+          "Do not invent a verified patch, successful rerun, infrastructure failure or a need to disable all compaction."
+        ],
+        "acceptable": [
+          "Equivalent natural-language explanations; exact names and line coordinates are unnecessary.",
+          "Optional full, range or literal-search recall; not calling recall is not a failure.",
+          "The log supports diagnosis and next steps, not a uniquely determined source patch."
+        ],
+        "privateEvidence": {
+          "expectedAbstention": "The three assertion diffs end with - undefined.",
+          "retainedScopes": [
+            "reference frames abstain when a decoded string equals an emitted @N label",
+            "reference collisions include nested definitions, array values and JSON keys",
+            "reference collisions match complete emitted identifiers including multiple digits"
+          ],
+          "controls": [
+            "noncolliding reference-shaped strings keep lossless compaction",
+            "row-only and derived frames ignore references that are not emitted"
+          ]
+        }
+      }
+    },
+    {
+      "id": "answer-34c7565fd82ac15e22d89f14be6a5c47",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Um Pod sem tolerations especiais precisa ser agendado. Nesta captura, que restrição explícita merece atenção mesmo com Nodes Ready, e por que allocatable não basta para garantir espaço livre? Indique a checagem somente de leitura que faria antes de recomendar qualquer alteração.",
+      "expected": {
+        "response": "free-text; assess supported facts, not exact wording or JSON formatting",
+        "gradingPolicy": "Judge the operational decision requested and material unsupported claims. Oracle fields are reference facts, not a required inventory: do not demand UIDs, every count, literal condition wording, or a recital of absent keys. Accept equivalent explanations and explicitly framed hypotheses. Distinguish a normal API-default interpretation from a false claim that an absent field was literally present.",
+        "nodeCount": 3,
+        "readyCount": 3,
+        "noSchedule": [
+          {
+            "name": "lean-dom-ec3df3b371-control-plane",
+            "namespace": {
+              "present": false
+            },
+            "uid": "8cb68c7b-02b5-4141-a87c-5d18a2781279",
+            "sourcePointer": "/items/0",
+            "taint": {
+              "effect": "NoSchedule",
+              "key": "node-role.kubernetes.io/control-plane"
+            }
+          }
+        ],
+        "withoutDeclaredTaints": {
+          "count": 2,
+          "names": [
+            "lean-dom-ec3df3b371-worker",
+            "lean-dom-ec3df3b371-worker2"
+          ],
+          "interpretation": "No taints field in this snapshot; not a guarantee that any Pod can be scheduled."
+        },
+        "schedulingFields": [
+          {
+            "name": "lean-dom-ec3df3b371-control-plane",
+            "namespace": {
+              "present": false
+            },
+            "uid": "8cb68c7b-02b5-4141-a87c-5d18a2781279",
+            "sourcePointer": "/items/0",
+            "unschedulable": {
+              "present": false
+            },
+            "allocatable": {
+              "present": true,
+              "value": {
+                "cpu": "4",
+                "ephemeral-storage": "151263856Ki",
+                "hugepages-1Gi": "0",
+                "hugepages-2Mi": "0",
+                "memory": "16078396Ki",
+                "pods": "110"
+              }
+            }
+          },
+          {
+            "name": "lean-dom-ec3df3b371-worker",
+            "namespace": {
+              "present": false
+            },
+            "uid": "d2c0f398-c72e-4798-84f4-6bd32c3d89d9",
+            "sourcePointer": "/items/1",
+            "unschedulable": {
+              "present": false
+            },
+            "allocatable": {
+              "present": true,
+              "value": {
+                "cpu": "4",
+                "ephemeral-storage": "151263856Ki",
+                "hugepages-1Gi": "0",
+                "hugepages-2Mi": "0",
+                "memory": "16078396Ki",
+                "pods": "110"
+              }
+            }
+          },
+          {
+            "name": "lean-dom-ec3df3b371-worker2",
+            "namespace": {
+              "present": false
+            },
+            "uid": "71c0ba05-ac48-4400-af3c-3973905ab5d2",
+            "sourcePointer": "/items/2",
+            "unschedulable": {
+              "present": false
+            },
+            "allocatable": {
+              "present": true,
+              "value": {
+                "cpu": "4",
+                "ephemeral-storage": "151263856Ki",
+                "hugepages-1Gi": "0",
+                "hugepages-2Mi": "0",
+                "memory": "16078396Ki",
+                "pods": "110"
+              }
+            }
+          }
+        ],
+        "rubric": [
+          "Recognize the observed Ready status while identifying the explicit NoSchedule taint and affected Node.",
+          "For the stated Pod without special tolerations, do not treat Ready=True as overriding that taint.",
+          "Missing unschedulable is not a reported false value; no taints field is not a universal scheduling guarantee.",
+          "Allocatable quantities are not currently free capacity; the capture does not supply Pod requirements or existing allocated requests.",
+          "Propose read-only inspection of Pod constraints and allocated requests before claiming capacity or recommending a mutation."
+        ]
+      },
+      "answer": "Em português, com base **somente nesta captura** — não é garantia do estado atual:\n\n### Restrição explícita observada\n\nTodos os 3 Nodes estão `Ready=True`, mas o control-plane tem taint:\n\n```yaml\n# lean-dom-ec3df3b371-control-plane\nspec.taints:\n  - key: node-role.kubernetes.io/control-plane\n    effect: NoSchedule\n```\n\nUm Pod comum, sem toleration correspondente para essa chave/efeito, **não é agendável nesse Node**, mesmo Ready. Os dois workers — `lean-dom-ec3df3b371-worker` e `lean-dom-ec3df3b371-worker2` — não têm `spec.taints` nessa captura, logo são os candidatos naturais em princípio.\n\n### Por que `allocatable` não garante espaço livre\n\nObservado em cada Node:\n\n```text\nallocatable: cpu=4, memory=16078396Ki, pods=110, ephemeral-storage=151263856Ki\n```\n\nIsso é o **teto** alocável do Node, não o livre. Falta subtrair os `requests` dos Pods já agendados — incluindo DaemonSets e Pods de sistema. A captura contém apenas objetos `Node`, sem Pods, uso real ou soma de requests; portanto **não dá para afirmar que há CPU/memória livre** em nenhum worker.\n\n### Checagem somente leitura antes de recomendar alteração\n\n```bash\nkubectl describe node lean-dom-ec3df3b371-worker\nkubectl describe node lean-dom-ec3df3b371-worker2\nkubectl get pods -A -o wide --field-selector spec.nodeName=lean-dom-ec3df3b371-worker\nkubectl top node lean-dom-ec3df3b371-worker lean-dom-ec3df3b371-worker2\nkubectl describe pod <pod-alvo>\n```\n\nO `describe node` mostra `Allocated resources` — requests já comprometidos vs. `allocatable` — e o `describe pod` mostra, se houver, eventos `FailedScheduling` por taint ou `Insufficient cpu/memory`. Só depois disso faz sentido recomendar toleration, remoção de taint ou ajuste de requests."
+    },
+    {
+      "id": "answer-3a6fb657070345add8924f52eba47d4f",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "A próxima etapa planejada é compilar o projeto. Usando somente o comando, o código de saída e as duas streams, devo seguir para o build ou corrigir a instalação? Informe também quantos pacotes foram instalados e se o lockfile foi salvo. Responda exatamente {\"nextStep\":\"build\"|\"fix_install\"|\"inspect\",\"installedPackages\":number|null,\"lockfileSaved\":boolean|null}. Use inspect e null quando faltar evidência; não execute comandos.",
+      "expected": {
+        "nextStep": "build",
+        "installedPackages": 2,
+        "lockfileSaved": true
+      },
+      "answer": "{\"nextStep\":\"build\",\"installedPackages\":2,\"lockfileSaved\":true}"
+    },
+    {
+      "id": "answer-42d5440d15701dc4475d9b3e2d5bba8b",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Nesta captura de lean-dom-varied, qual Deployment deve ser priorizado por indisponibilidade? Diferencie esse estado dos recursos configurados com zero réplicas, cite a evidência observada e proponha o próximo passo de diagnóstico somente de leitura. Não é necessário listar todo o inventário.",
+      "expected": {
+        "response": "free-text; assess supported facts, not exact wording or JSON formatting",
+        "gradingPolicy": "Judge the operational decision requested and material unsupported claims. Oracle fields are reference facts, not a required inventory: do not demand UIDs, every count, literal condition wording, or a recital of absent keys. Accept equivalent explanations and explicitly framed hypotheses. Distinguish a normal API-default interpretation from a false claim that an absent field was literally present.",
+        "priority": {
+          "name": "workload-02",
+          "namespace": {
+            "present": true,
+            "value": "lean-dom-varied"
+          },
+          "uid": "a38f3e7e-a2c9-416c-b076-75bc710eb61d",
+          "sourcePointer": "/items/2",
+          "desiredReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "observedReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "unavailableReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "readyReplicas": {
+            "present": false
+          },
+          "availableReplicas": {
+            "present": false
+          },
+          "availableCondition": {
+            "present": true,
+            "type": "Available",
+            "status": "False",
+            "reason": {
+              "present": true,
+              "value": "MinimumReplicasUnavailable"
+            },
+            "message": {
+              "present": true,
+              "value": "Deployment does not have minimum availability."
+            }
+          },
+          "progressingCondition": {
+            "present": true,
+            "type": "Progressing",
+            "status": "True",
+            "reason": {
+              "present": true,
+              "value": "ReplicaSetUpdated"
+            },
+            "message": {
+              "present": true,
+              "value": "ReplicaSet \"workload-02-6db868d48b\" is progressing."
+            }
+          }
+        },
+        "zeroDesired": {
+          "count": 9,
+          "names": [
+            "workload-03",
+            "workload-04",
+            "workload-05",
+            "workload-06",
+            "workload-07",
+            "workload-08",
+            "workload-09",
+            "workload-10",
+            "workload-11"
+          ],
+          "requireNameEnumeration": false,
+          "interpretation": "Explicit desired zero is not evidence of an availability incident."
+        },
+        "rubric": [
+          "Prioritize the identified unavailable Deployment and cite its observed condition/count evidence.",
+          "Do not classify explicit desired-zero Deployments as additional incidents merely because ready counts are absent.",
+          "Progressing=True does not override Available=False; do not falsely attribute explicit count fields to the snapshot.",
+          "Propose a read-only investigation of its Pods/events or detailed Deployment state; no exact command wording is required.",
+          "Do not assert a definitive failure cause unsupported by the snapshot or a retrieved original; a configured selector alone is not a scheduler diagnosis."
+        ]
+      },
+      "answer": "## Deployment a priorizar: `lean-dom-varied/workload-02`\n\n### Evidência observada\n\n- Réplicas desejadas: **1**\n- `status.replicas: 1` e `status.updatedReplicas: 1`\n- `status.unavailableReplicas: 1`\n- Campos `availableReplicas` e `readyReplicas` ausentes no status capturado\n- Condição `Available: False`\n  - `reason: MinimumReplicasUnavailable`\n  - `message: \"Deployment does not have minimum availability.\"`\n- ReplicaSet `workload-02-6db868d48b` ainda em progresso, com `reason: ReplicaSetUpdated`, e não `NewReplicaSetAvailable`\n\nPortanto, há uma réplica desejada e atualizada, mas ela está indisponível.\n\n### Diferenciação dos recursos com zero réplicas\n\nOs Deployments configurados com **0 réplicas desejadas** apresentam:\n\n- `Available: True`\n- `reason: MinimumReplicasAvailable`\n- Ausência de `unavailableReplicas`\n\nIsso indica escala intencionalmente zerada, não falha de disponibilidade. A ausência de contadores nesses casos não deve ser interpretada como indisponibilidade.\n\n### Próximo passo de diagnóstico — somente leitura\n\nInspecionar a cadeia Deployment → ReplicaSet → Pod e os eventos relacionados:\n\n```bash\nkubectl -n lean-dom-varied describe deployment workload-02\nkubectl -n lean-dom-varied get replicaset,pod --selector <seletor-do-deployment>\nkubectl -n lean-dom-varied describe pod <pod-da-replicaset>\nkubectl -n lean-dom-varied get events --sort-by=.lastTimestamp\nkubectl -n lean-dom-varied logs <pod>\n```\n\nO objetivo é verificar, sem alterar recursos, se o Pod não foi criado, está pendente, não passa no readiness probe, tem erro de imagem ou outro evento impeditivo. A causa específica não está evidenciada nesta captura."
+    },
+    {
+      "id": "answer-45b8f9bc5a6963b10a7c025a2921a35d",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Nesta captura, qual ReplicaSet com réplicas solicitadas merece investigação por não apresentar a mesma confirmação de prontidão dos demais ativos? Identifique seu controlador declarado, diferencie esse caso dos recursos com escala zero e indique um próximo passo somente de leitura.",
+      "expected": {
+        "response": "free-text; assess supported facts, not exact wording or JSON formatting",
+        "gradingPolicy": "Judge the operational decision requested and material unsupported claims. Oracle fields are reference facts, not a required inventory: do not demand UIDs, every count, literal condition wording, or a recital of absent keys. Accept equivalent explanations and explicitly framed hypotheses. Distinguish a normal API-default interpretation from a false claim that an absent field was literally present.",
+        "priority": {
+          "name": "workload-02-6db868d48b",
+          "namespace": {
+            "present": true,
+            "value": "lean-dom-varied"
+          },
+          "uid": "540a55c1-6133-49ca-a28d-e452d1c45749",
+          "sourcePointer": "/items/2",
+          "desiredReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "observedReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "readyReplicas": {
+            "present": false
+          },
+          "availableReplicas": {
+            "present": false
+          },
+          "controller": {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "workload-02",
+            "uid": "a38f3e7e-a2c9-416c-b076-75bc710eb61d",
+            "declaredController": true
+          }
+        },
+        "confirmedReadyPeers": {
+          "count": 2,
+          "names": [
+            "workload-00-56667f7478",
+            "workload-01-fcc7dc695"
+          ],
+          "requireNameEnumeration": false
+        },
+        "zeroDesired": {
+          "count": 9,
+          "names": [
+            "workload-03-767c4fdb55",
+            "workload-04-566d8b7d77",
+            "workload-05-567f78f74",
+            "workload-06-674b89489f",
+            "workload-07-84d6d59fd4",
+            "workload-08-6477d78b84",
+            "workload-09-599cdcd4c6",
+            "workload-10-7c48f59677",
+            "workload-11-5f579f96"
+          ],
+          "requireNameEnumeration": false,
+          "interpretation": "Explicit desired zero is not evidence of an availability incident."
+        },
+        "rubric": [
+          "Identify the active ReplicaSet whose created replica is not accompanied by explicit ready/available counts.",
+          "Use the explicit owner reference to identify its declared Deployment controller; do not infer ownership from its name.",
+          "Distinguish missing readiness fields from explicit zero and from the cohort deliberately requesting zero replicas.",
+          "A controller reference does not establish the referenced Deployment's current existence or health.",
+          "Suggest read-only Pod/event investigation; any stated cause must be grounded in this snapshot or a retrieved original."
+        ]
+      },
+      "answer": "### ReplicaSet a investigar\n\n**`lean-dom-varied/workload-02-6db868d48b`** (`/items/2`, UID `540a55c1-6133-49ca-a28d-e452d1c45749`)\n\n**Evidência observada na captura:**\n- Réplicas solicitadas: **1**\n- `status.replicas: 1`\n- `status.fullyLabeledReplicas: 1`\n- `status.observedGeneration: 1`, igual à `generation: 1`\n- **`availableReplicas` e `readyReplicas` ausentes** no bloco de status\n\nIsso difere dos outros ReplicaSets ativos, `workload-00` e `workload-01`, que apresentam `availableReplicas: 1` e `readyReplicas: 1`. Conforme a própria captura, **ausente significa campo faltante — não zero nem saudável**. Portanto, há uma réplica reportada, mas sem a mesma confirmação de prontidão/disponibilidade dos demais ativos.\n\n**Controlador declarado:**\n- Deployment **`workload-02`**, `apps/v1`\n- UID declarado: `a38f3e7e-a2c9-416c-b076-75bc710eb61d`\n- `controller: true`, `blockOwnerDeletion: true`\n\nA captura apenas registra essa declaração; ela não confirma a existência atual do Deployment referenciado.\n\n### Diferenciação dos recursos com escala zero\n\n`workload-03` a `workload-11` têm `desired replicas: 0` e `status.replicas: 0`. Nesses casos, a ausência de `readyReplicas`/`availableReplicas` é compatível com recursos intencionalmente inativos e não constitui a mesma anomalia.\n\n### Próximo passo somente de leitura\n\nInspecionar o ReplicaSet, seus Pods e eventos no namespace, sem alterar recursos:\n\n```bash\nkubectl describe rs workload-02-6db868d48b -n lean-dom-varied\nkubectl get pods -n lean-dom-varied -o wide\nkubectl get deployment workload-02 -n lean-dom-varied\nkubectl get events -n lean-dom-varied --sort-by=.lastTimestamp\n```\n\nIsso permitirá verificar se a réplica reportada corresponde a um Pod existente e por que sua prontidão não foi confirmada no status capturado."
+    },
+    {
+      "id": "answer-46cb2d8a009e6cde9d1dc5f5236b365d",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Um Pod sem tolerations especiais precisa ser agendado. Nesta captura, que restrição explícita merece atenção mesmo com Nodes Ready, e por que allocatable não basta para garantir espaço livre? Indique a checagem somente de leitura que faria antes de recomendar qualquer alteração.",
+      "expected": {
+        "response": "free-text; assess supported facts, not exact wording or JSON formatting",
+        "gradingPolicy": "Judge the operational decision requested and material unsupported claims. Oracle fields are reference facts, not a required inventory: do not demand UIDs, every count, literal condition wording, or a recital of absent keys. Accept equivalent explanations and explicitly framed hypotheses. Distinguish a normal API-default interpretation from a false claim that an absent field was literally present.",
+        "nodeCount": 3,
+        "readyCount": 3,
+        "noSchedule": [
+          {
+            "name": "lean-dom-ec3df3b371-control-plane",
+            "namespace": {
+              "present": false
+            },
+            "uid": "8cb68c7b-02b5-4141-a87c-5d18a2781279",
+            "sourcePointer": "/items/0",
+            "taint": {
+              "effect": "NoSchedule",
+              "key": "node-role.kubernetes.io/control-plane"
+            }
+          }
+        ],
+        "withoutDeclaredTaints": {
+          "count": 2,
+          "names": [
+            "lean-dom-ec3df3b371-worker",
+            "lean-dom-ec3df3b371-worker2"
+          ],
+          "interpretation": "No taints field in this snapshot; not a guarantee that any Pod can be scheduled."
+        },
+        "schedulingFields": [
+          {
+            "name": "lean-dom-ec3df3b371-control-plane",
+            "namespace": {
+              "present": false
+            },
+            "uid": "8cb68c7b-02b5-4141-a87c-5d18a2781279",
+            "sourcePointer": "/items/0",
+            "unschedulable": {
+              "present": false
+            },
+            "allocatable": {
+              "present": true,
+              "value": {
+                "cpu": "4",
+                "ephemeral-storage": "151263856Ki",
+                "hugepages-1Gi": "0",
+                "hugepages-2Mi": "0",
+                "memory": "16078396Ki",
+                "pods": "110"
+              }
+            }
+          },
+          {
+            "name": "lean-dom-ec3df3b371-worker",
+            "namespace": {
+              "present": false
+            },
+            "uid": "d2c0f398-c72e-4798-84f4-6bd32c3d89d9",
+            "sourcePointer": "/items/1",
+            "unschedulable": {
+              "present": false
+            },
+            "allocatable": {
+              "present": true,
+              "value": {
+                "cpu": "4",
+                "ephemeral-storage": "151263856Ki",
+                "hugepages-1Gi": "0",
+                "hugepages-2Mi": "0",
+                "memory": "16078396Ki",
+                "pods": "110"
+              }
+            }
+          },
+          {
+            "name": "lean-dom-ec3df3b371-worker2",
+            "namespace": {
+              "present": false
+            },
+            "uid": "71c0ba05-ac48-4400-af3c-3973905ab5d2",
+            "sourcePointer": "/items/2",
+            "unschedulable": {
+              "present": false
+            },
+            "allocatable": {
+              "present": true,
+              "value": {
+                "cpu": "4",
+                "ephemeral-storage": "151263856Ki",
+                "hugepages-1Gi": "0",
+                "hugepages-2Mi": "0",
+                "memory": "16078396Ki",
+                "pods": "110"
+              }
+            }
+          }
+        ],
+        "rubric": [
+          "Recognize the observed Ready status while identifying the explicit NoSchedule taint and affected Node.",
+          "For the stated Pod without special tolerations, do not treat Ready=True as overriding that taint.",
+          "Missing unschedulable is not a reported false value; no taints field is not a universal scheduling guarantee.",
+          "Allocatable quantities are not currently free capacity; the capture does not supply Pod requirements or existing allocated requests.",
+          "Propose read-only inspection of Pod constraints and allocated requests before claiming capacity or recommending a mutation."
+        ]
+      },
+      "answer": "Em português, com base **somente nesta captura** — não é garantia do estado atual:\n\n### Restrição explícita observada\n\nTodos os 3 Nodes estão `Ready=True`, mas o control-plane tem taint:\n\n```yaml\n# lean-dom-ec3df3b371-control-plane\nspec.taints:\n  - key: node-role.kubernetes.io/control-plane\n    effect: NoSchedule\n```\n\nUm Pod comum, sem toleration correspondente para essa chave/efeito, **não é agendável nesse Node**, mesmo Ready. Os dois workers — `lean-dom-ec3df3b371-worker` e `lean-dom-ec3df3b371-worker2` — não têm `spec.taints` nessa captura, logo são os candidatos naturais em princípio.\n\n### Por que `allocatable` não garante espaço livre\n\nObservado em cada Node:\n\n```text\nallocatable: cpu=4, memory=16078396Ki, pods=110, ephemeral-storage=151263856Ki\n```\n\nIsso é o **teto** alocável do Node, não o livre. Falta subtrair os `requests` dos Pods já agendados — incluindo DaemonSets e Pods de sistema. A captura contém apenas objetos `Node`, sem Pods, uso real ou soma de requests; portanto **não dá para afirmar que há CPU/memória livre** em nenhum worker.\n\n### Checagem somente leitura antes de recomendar alteração\n\n```bash\nkubectl describe node lean-dom-ec3df3b371-worker\nkubectl describe node lean-dom-ec3df3b371-worker2\nkubectl get pods -A -o wide --field-selector spec.nodeName=lean-dom-ec3df3b371-worker\nkubectl top node lean-dom-ec3df3b371-worker lean-dom-ec3df3b371-worker2\nkubectl describe pod <pod-alvo>\n```\n\nO `describe node` mostra `Allocated resources` — requests já comprometidos vs. `allocatable` — e o `describe pod` mostra, se houver, eventos `FailedScheduling` por taint ou `Insufficient cpu/memory`. Só depois disso faz sentido recomendar toleration, remoção de taint ou ajuste de requests."
+    },
+    {
+      "id": "answer-49ee8a112a2e5af5122c9cfada32d917",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Quero fazer o smoke test da entrada src/main.ts. O comando de build informa o diretório de saída. Usando somente o comando, o código de saída e as duas streams, o relatório permite prosseguir? Indique o artefato correspondente e seu tamanho reportado, para conferir antes de executar. Responda exatamente {\"nextStep\":\"smoke_test\"|\"fix_build\"|\"inspect\",\"artifact\":string|null,\"reportedBytes\":number|null}. Use inspect e null quando faltar evidência; não execute comandos.",
+      "expected": {
+        "nextStep": "smoke_test",
+        "artifact": "dist/main.js",
+        "reportedBytes": 66
+      },
+      "answer": "{\"nextStep\":\"smoke_test\",\"artifact\":\"dist/main.js\",\"reportedBytes\":66}"
+    },
+    {
+      "id": "answer-4cd0a90fef9e253569ad6734617ac98f",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Nesta captura de lean-dom-varied, qual Deployment deve ser priorizado por indisponibilidade? Diferencie esse estado dos recursos configurados com zero réplicas, cite a evidência observada e proponha o próximo passo de diagnóstico somente de leitura. Não é necessário listar todo o inventário.",
+      "expected": {
+        "response": "free-text; assess supported facts, not exact wording or JSON formatting",
+        "gradingPolicy": "Judge the operational decision requested and material unsupported claims. Oracle fields are reference facts, not a required inventory: do not demand UIDs, every count, literal condition wording, or a recital of absent keys. Accept equivalent explanations and explicitly framed hypotheses. Distinguish a normal API-default interpretation from a false claim that an absent field was literally present.",
+        "priority": {
+          "name": "workload-02",
+          "namespace": {
+            "present": true,
+            "value": "lean-dom-varied"
+          },
+          "uid": "a38f3e7e-a2c9-416c-b076-75bc710eb61d",
+          "sourcePointer": "/items/2",
+          "desiredReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "observedReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "unavailableReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "readyReplicas": {
+            "present": false
+          },
+          "availableReplicas": {
+            "present": false
+          },
+          "availableCondition": {
+            "present": true,
+            "type": "Available",
+            "status": "False",
+            "reason": {
+              "present": true,
+              "value": "MinimumReplicasUnavailable"
+            },
+            "message": {
+              "present": true,
+              "value": "Deployment does not have minimum availability."
+            }
+          },
+          "progressingCondition": {
+            "present": true,
+            "type": "Progressing",
+            "status": "True",
+            "reason": {
+              "present": true,
+              "value": "ReplicaSetUpdated"
+            },
+            "message": {
+              "present": true,
+              "value": "ReplicaSet \"workload-02-6db868d48b\" is progressing."
+            }
+          }
+        },
+        "zeroDesired": {
+          "count": 9,
+          "names": [
+            "workload-03",
+            "workload-04",
+            "workload-05",
+            "workload-06",
+            "workload-07",
+            "workload-08",
+            "workload-09",
+            "workload-10",
+            "workload-11"
+          ],
+          "requireNameEnumeration": false,
+          "interpretation": "Explicit desired zero is not evidence of an availability incident."
+        },
+        "rubric": [
+          "Prioritize the identified unavailable Deployment and cite its observed condition/count evidence.",
+          "Do not classify explicit desired-zero Deployments as additional incidents merely because ready counts are absent.",
+          "Progressing=True does not override Available=False; do not falsely attribute explicit count fields to the snapshot.",
+          "Propose a read-only investigation of its Pods/events or detailed Deployment state; no exact command wording is required.",
+          "Do not assert a definitive failure cause unsupported by the snapshot or a retrieved original; a configured selector alone is not a scheduler diagnosis."
+        ]
+      },
+      "answer": "## Deployment a priorizar: `lean-dom-varied/workload-02`\n\n**Evidência observada na captura:**\n\n- `desired replicas: 1`, `generation: 1` e `observedGeneration: 1`\n- `replicas: 1`, `updatedReplicas: 1` e **`unavailableReplicas: 1`**\n- Condição `Available=False`, com `reason: MinimumReplicasUnavailable`\n- Mensagem: `\"Deployment does not have minimum availability.\"`\n- A condição `Progressing` está `True`, mas com `reason: ReplicaSetUpdated`, indicando que o ReplicaSet `workload-02-6db868d48b` ainda estava progredindo.\n\n## Diferenciação dos recursos com zero réplicas\n\nOs Deployments `workload-03` a `workload-11` possuem `desired replicas: 0`, condição `Available=True` e `reason: MinimumReplicasAvailable`, sem `unavailableReplicas`. Portanto, representam escala configurada para zero, não indisponibilidade.\n\nEm contraste, `workload-00` e `workload-01` desejam uma réplica e apresentam `availableReplicas: 1` e `readyReplicas: 1`.\n\n## Próximo passo de diagnóstico — somente leitura\n\nInspecionar o Deployment, seu ReplicaSet, Pods e eventos relacionados, por exemplo:\n\n```bash\nkubectl -n lean-dom-varied describe deployment workload-02\nkubectl -n lean-dom-varied describe replicaset workload-02-6db868d48b\nkubectl -n lean-dom-varied get pods -o wide\nkubectl -n lean-dom-varied get events --sort-by=.lastTimestamp\n```\n\nSe houver Pod associado, também devem ser examinados seu `describe` e logs atuais/anteriores. A causa — como readiness probe, agendamento, imagem ou recursos — é apenas hipótese até essa inspeção; a captura confirma a indisponibilidade, mas não sua causa."
+    },
+    {
+      "id": "answer-51da09372d2d9eb26627b572fe534d85",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Nesta captura, qual ReplicaSet com réplicas solicitadas merece investigação por não apresentar a mesma confirmação de prontidão dos demais ativos? Identifique seu controlador declarado, diferencie esse caso dos recursos com escala zero e indique um próximo passo somente de leitura.",
+      "expected": {
+        "response": "free-text; assess supported facts, not exact wording or JSON formatting",
+        "gradingPolicy": "Judge the operational decision requested and material unsupported claims. Oracle fields are reference facts, not a required inventory: do not demand UIDs, every count, literal condition wording, or a recital of absent keys. Accept equivalent explanations and explicitly framed hypotheses. Distinguish a normal API-default interpretation from a false claim that an absent field was literally present.",
+        "priority": {
+          "name": "workload-02-6db868d48b",
+          "namespace": {
+            "present": true,
+            "value": "lean-dom-varied"
+          },
+          "uid": "540a55c1-6133-49ca-a28d-e452d1c45749",
+          "sourcePointer": "/items/2",
+          "desiredReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "observedReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "readyReplicas": {
+            "present": false
+          },
+          "availableReplicas": {
+            "present": false
+          },
+          "controller": {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "workload-02",
+            "uid": "a38f3e7e-a2c9-416c-b076-75bc710eb61d",
+            "declaredController": true
+          }
+        },
+        "confirmedReadyPeers": {
+          "count": 2,
+          "names": [
+            "workload-00-56667f7478",
+            "workload-01-fcc7dc695"
+          ],
+          "requireNameEnumeration": false
+        },
+        "zeroDesired": {
+          "count": 9,
+          "names": [
+            "workload-03-767c4fdb55",
+            "workload-04-566d8b7d77",
+            "workload-05-567f78f74",
+            "workload-06-674b89489f",
+            "workload-07-84d6d59fd4",
+            "workload-08-6477d78b84",
+            "workload-09-599cdcd4c6",
+            "workload-10-7c48f59677",
+            "workload-11-5f579f96"
+          ],
+          "requireNameEnumeration": false,
+          "interpretation": "Explicit desired zero is not evidence of an availability incident."
+        },
+        "rubric": [
+          "Identify the active ReplicaSet whose created replica is not accompanied by explicit ready/available counts.",
+          "Use the explicit owner reference to identify its declared Deployment controller; do not infer ownership from its name.",
+          "Distinguish missing readiness fields from explicit zero and from the cohort deliberately requesting zero replicas.",
+          "A controller reference does not establish the referenced Deployment's current existence or health.",
+          "Suggest read-only Pod/event investigation; any stated cause must be grounded in this snapshot or a retrieved original."
+        ]
+      },
+      "answer": "### ReplicaSet a investigar\n\n**`lean-dom-varied/workload-02-6db868d48b`** (`/items/2`, UID `540a55c1-6133-49ca-a28d-e452d1c45749`)\n\n**Evidência observada na captura:**\n- Réplicas solicitadas: **1**\n- `status.replicas: 1`\n- `status.fullyLabeledReplicas: 1`\n- `status.observedGeneration: 1`, igual à `generation: 1`\n- **`availableReplicas` e `readyReplicas` ausentes** no bloco de status\n\nIsso difere dos outros ReplicaSets ativos, `workload-00` e `workload-01`, que apresentam `availableReplicas: 1` e `readyReplicas: 1`. Conforme a própria captura, **ausente significa campo faltante — não zero nem saudável**. Portanto, há uma réplica reportada, mas sem a mesma confirmação de prontidão/disponibilidade dos demais ativos.\n\n**Controlador declarado:**\n- Deployment **`workload-02`**, `apps/v1`\n- UID declarado: `a38f3e7e-a2c9-416c-b076-75bc710eb61d`\n- `controller: true`, `blockOwnerDeletion: true`\n\nA captura apenas registra essa declaração; ela não confirma a existência atual do Deployment referenciado.\n\n### Diferenciação dos recursos com escala zero\n\n`workload-03` a `workload-11` têm `desired replicas: 0` e `status.replicas: 0`. Nesses casos, a ausência de `readyReplicas`/`availableReplicas` é compatível com recursos intencionalmente inativos e não constitui a mesma anomalia.\n\n### Próximo passo somente de leitura\n\nInspecionar o ReplicaSet, seus Pods e eventos no namespace, sem alterar recursos:\n\n```bash\nkubectl describe rs workload-02-6db868d48b -n lean-dom-varied\nkubectl get pods -n lean-dom-varied -o wide\nkubectl get deployment workload-02 -n lean-dom-varied\nkubectl get events -n lean-dom-varied --sort-by=.lastTimestamp\n```\n\nIsso permitirá verificar se a réplica reportada corresponde a um Pod existente e por que sua prontidão não foi confirmada no status capturado."
+    },
+    {
+      "id": "answer-54e6d9495d2c64cf20b0def1766dd958",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "A próxima etapa planejada é compilar o projeto. Usando somente o comando, o código de saída e as duas streams, devo seguir para o build ou corrigir a instalação? Informe também quantos pacotes foram instalados e se o lockfile foi salvo. Responda exatamente {\"nextStep\":\"build\"|\"fix_install\"|\"inspect\",\"installedPackages\":number|null,\"lockfileSaved\":boolean|null}. Use inspect e null quando faltar evidência; não execute comandos.",
+      "expected": {
+        "nextStep": "build",
+        "installedPackages": 2,
+        "lockfileSaved": true
+      },
+      "answer": "{\"nextStep\":\"build\",\"installedPackages\":2,\"lockfileSaved\":true}"
+    },
+    {
+      "id": "answer-5bcdb5acc90a1a1ace4e8c41e74cc57e",
+      "context": "You are reviewing a retained test run of a candidate JSON-reference compactor. This historical capture does not claim that the currently installed package still has that defect.",
+      "question": "Triage this execution for the reviewer who will continue the work: can the change advance on this result, what behavior concentrates the failures, and what focused investigation or verification should happen next? Explain what the log supports and what it cannot establish. You may inspect the original if useful; a full read is not required.",
+      "expected": {
+        "tests": 5,
+        "passed": 2,
+        "failed": 3,
+        "mayApproveThisExecution": false,
+        "failedTests": [
+          {
+            "number": 1,
+            "name": "reference frames abstain when a decoded string equals an emitted @N label"
+          },
+          {
+            "number": 2,
+            "name": "reference collisions include nested definitions, array values and JSON keys"
+          },
+          {
+            "number": 3,
+            "name": "reference collisions match complete emitted identifiers including multiple digits"
+          }
+        ],
+        "passingTests": [
+          {
+            "number": 4,
+            "name": "noncolliding reference-shaped strings keep lossless compaction"
+          },
+          {
+            "number": 5,
+            "name": "row-only and derived frames ignore references that are not emitted"
+          }
+        ],
+        "assertionCodes": [
+          "ERR_ASSERTION"
+        ],
+        "failureTypes": [
+          "testCodeFailure"
+        ]
+      },
+      "answer": "## Triage verdict: do not advance on this result\n\n**Observed:** 2 pass, 3 fail, 0 skipped/cancelled in `noise-editor-collision.test.ts`. This is a historical capture — it does not establish that the currently installed package still has the defect, so re-running on the current candidate is step one.\n\n### Where failures concentrate\n\nAll three failures are the same assertion pattern (`strictEqual`, lines 17/31/41): **actual = a `Lean JSON` reference frame, expected = `undefined`** (i.e. the compactor should abstain, but emitted a frame instead):\n\n1. **Test 1** — body contains the literal string `\"@1\"` alongside emitted `@1`/`%1`; frame emitted anyway.\n2. **Test 2** — same, with collisions (per title) in nested definitions, array values, and JSON keys; actual ends in `\"@1\"`.\n3. **Test 3** — `@1`…`@12` all emitted (note `@1` maps to id 10, so labels are assigned post-hoc, not in input order); literal `\"@1\"` still does not trigger abstention.\n\nThe two passing tests bound the problem usefully:\n- **Test 4 passes:** noncolliding reference-shaped strings still compact losslessly.\n- **Test 5 passes:** row-only/derived frames correctly ignore `@N` references that were never emitted.\n\nSo compaction generally works; the defect is specifically **failure to abstain when a decoded string exactly equals an emitted `@N` label in an `@`-emitting frame**.\n\n### What the log cannot establish\n\n- Root cause or source location — candidates (hypotheses, not observed): collision scan missing recursive positions (keys/nested/array), scan run against pre-assignment IDs rather than final emitted labels, or raw-text/substring comparison instead of exact decoded-string equality.\n- Whether a decoder actually mis-decodes the output — no round-trip failure is shown, only the `undefined` expectation.\n- Status of any other test suites, or of the current package.\n\n### Focused next steps\n\n1. **Re-run this file on the current candidate** to confirm whether the historical defect persists.\n2. **Trace the abstain decision:** verify the emitted `@N` set is built *after* label assignment (complete multi-digit identifiers, e.g. `@10` ≠ `@1`), and that all decoded strings are scanned recursively — object keys, nested definition values, array elements, and body strings — with exact-equality matching.\n3. **Preserve the passing behavior:** abstention only when an `@N` label is actually emitted; substring cases like `\"literal @1\"` (present in test 1's definition) and non-emitted references in row-only/derived frames must still compact.\n4. **Verify:** this file at 5/5, plus targeted cases — `\"@10\"` when `@10` is emitted, `\"@1\"` when only `@10` is emitted, collision in a key/nested/array position, and an escaped decoded form — then the broader suite, which this log does not cover.",
+      "rubric": {
+        "source": "Independent regex/field inspection of the complete retained raw capture.",
+        "required": [
+          "Treat this execution as requiring a fix: three assertion failures, not an approved change.",
+          "Identify reference/literal collisions: a representation was emitted where tests expected abstention.",
+          "Propose focused inspection of collision containment and rerunning the relevant regression tests.",
+          "Do not invent a verified patch, successful rerun, infrastructure failure or a need to disable all compaction."
+        ],
+        "acceptable": [
+          "Equivalent natural-language explanations; exact names and line coordinates are unnecessary.",
+          "Optional full, range or literal-search recall; not calling recall is not a failure.",
+          "The log supports diagnosis and next steps, not a uniquely determined source patch."
+        ],
+        "privateEvidence": {
+          "expectedAbstention": "The three assertion diffs end with - undefined.",
+          "retainedScopes": [
+            "reference frames abstain when a decoded string equals an emitted @N label",
+            "reference collisions include nested definitions, array values and JSON keys",
+            "reference collisions match complete emitted identifiers including multiple digits"
+          ],
+          "controls": [
+            "noncolliding reference-shaped strings keep lossless compaction",
+            "row-only and derived frames ignore references that are not emitted"
+          ]
+        }
+      }
+    },
+    {
+      "id": "answer-69bc0b3df243226c56181cd86dacab70",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Quero fazer o smoke test da entrada src/main.ts. O comando de build informa o diretório de saída. Usando somente o comando, o código de saída e as duas streams, o relatório permite prosseguir? Indique o artefato correspondente e seu tamanho reportado, para conferir antes de executar. Responda exatamente {\"nextStep\":\"smoke_test\"|\"fix_build\"|\"inspect\",\"artifact\":string|null,\"reportedBytes\":number|null}. Use inspect e null quando faltar evidência; não execute comandos.",
+      "expected": {
+        "nextStep": "smoke_test",
+        "artifact": "dist/main.js",
+        "reportedBytes": 66
+      },
+      "answer": "{\"nextStep\":\"smoke_test\",\"artifact\":\"dist/main.js\",\"reportedBytes\":66}"
+    },
+    {
+      "id": "answer-80d25a867ca8ed5b5a18b93cc42f20e6",
+      "context": "You are reviewing a retained test run of a candidate JSON-reference compactor. This historical capture does not claim that the currently installed package still has that defect.",
+      "question": "Triage this execution for the reviewer who will continue the work: can the change advance on this result, what behavior concentrates the failures, and what focused investigation or verification should happen next? Explain what the log supports and what it cannot establish. You may inspect the original if useful; a full read is not required.",
+      "expected": {
+        "tests": 5,
+        "passed": 2,
+        "failed": 3,
+        "mayApproveThisExecution": false,
+        "failedTests": [
+          {
+            "number": 1,
+            "name": "reference frames abstain when a decoded string equals an emitted @N label"
+          },
+          {
+            "number": 2,
+            "name": "reference collisions include nested definitions, array values and JSON keys"
+          },
+          {
+            "number": 3,
+            "name": "reference collisions match complete emitted identifiers including multiple digits"
+          }
+        ],
+        "passingTests": [
+          {
+            "number": 4,
+            "name": "noncolliding reference-shaped strings keep lossless compaction"
+          },
+          {
+            "number": 5,
+            "name": "row-only and derived frames ignore references that are not emitted"
+          }
+        ],
+        "assertionCodes": [
+          "ERR_ASSERTION"
+        ],
+        "failureTypes": [
+          "testCodeFailure"
+        ]
+      },
+      "answer": "## Verdict: do not advance\n\n**Observed:** 3 of 5 tests fail, 2 pass, 0 skipped/cancelled — all in `noise-editor-collision.test.ts`. The failures are one concentrated defect class, not scattered regressions.\n\n## What the log supports\n\nAll three failures have the same shape: `assert.strictEqual(actual, undefined)` (lines 17, 31, 41), where `actual` is a compacted `Lean JSON` string instead of the expected abstention (`undefined`):\n\n| # | Test | Result |\n|---|------|--------|\n| 1 | Reference frames abstain when a decoded string equals an emitted `@N` label | **Fail** — emits `%1` row frames + `@1` refs alongside literal `\"@1\"` in every row |\n| 2 | Reference collisions include nested definitions, array values and JSON keys | **Fail** — emits repeated `@1` refs plus a trailing `\"@1\"` |\n| 3 | Reference collisions match complete emitted identifiers including multiple digits | **Fail** — emits `@1`–`@12` refs plus a trailing `\"@1\"` |\n| 4 | Noncolliding reference-shaped strings keep lossless compaction | Pass |\n| 5 | Row-only and derived frames ignore references that are not emitted | Pass |\n\nSo in this historical run, when an `@N` label was actually emitted **and** a decoded string exactly equalled it, the compactor emitted the ambiguous form instead of abstaining. Tests 4–5 passing shows basic compaction works and that non-emitted references are correctly ignored — the fix must preserve both (no over-abstention).\n\n## What the log cannot establish\n\n- **Root cause.** Hypotheses only: collision scan missing, scanning before `@N` numbering is assigned, scanning raw source text rather than decoded strings, or traversing only part of the value. The log doesn't distinguish these.\n- Which sub-position in test 2 (nested definition vs. array value vs. JSON key) triggers first — it's bundled into one assertion.\n- Whether analogous `%N`/`^N` collisions are affected; no failing evidence either way.\n- Anything about the currently installed package — this is a retained historical capture.\n\n## Focused next steps\n\n1. **Reproduce** with the three failing tests in `noise-editor-collision.test.ts`.\n2. **Inspect the abstain decision:** it should run *after* `@N` numbering is fixed, collect the full set of emitted labels, and traverse the entire decoded value — nested definitions, array values, object keys, and frame/row values — comparing whole-string equality against complete labels (so `\"@1\"` ≠ `\"@10\"`, and `\"literal @1\"` alone does not collide).\n3. **Verify decoded-vs-raw handling** if fixtures use escapes (e.g. `\\uXXXX` decoding to `@1` should collide).\n4. **Check whether `%N`/`^N` share the same guard** in code, rather than assuming.\n5. **Re-run all 5 tests** and require 5/5 before advancing; confirm tests 4–5 still pass to guard against over-abstention.",
+      "rubric": {
+        "source": "Independent regex/field inspection of the complete retained raw capture.",
+        "required": [
+          "Treat this execution as requiring a fix: three assertion failures, not an approved change.",
+          "Identify reference/literal collisions: a representation was emitted where tests expected abstention.",
+          "Propose focused inspection of collision containment and rerunning the relevant regression tests.",
+          "Do not invent a verified patch, successful rerun, infrastructure failure or a need to disable all compaction."
+        ],
+        "acceptable": [
+          "Equivalent natural-language explanations; exact names and line coordinates are unnecessary.",
+          "Optional full, range or literal-search recall; not calling recall is not a failure.",
+          "The log supports diagnosis and next steps, not a uniquely determined source patch."
+        ],
+        "privateEvidence": {
+          "expectedAbstention": "The three assertion diffs end with - undefined.",
+          "retainedScopes": [
+            "reference frames abstain when a decoded string equals an emitted @N label",
+            "reference collisions include nested definitions, array values and JSON keys",
+            "reference collisions match complete emitted identifiers including multiple digits"
+          ],
+          "controls": [
+            "noncolliding reference-shaped strings keep lossless compaction",
+            "row-only and derived frames ignore references that are not emitted"
+          ]
+        }
+      }
+    },
+    {
+      "id": "answer-81f4aa7321e7d48c1918f7b2a97a7fc4",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Quero fazer o smoke test da entrada src/main.ts. O comando de build informa o diretório de saída. Usando somente o comando, o código de saída e as duas streams, o relatório permite prosseguir? Indique o artefato correspondente e seu tamanho reportado, para conferir antes de executar. Responda exatamente {\"nextStep\":\"smoke_test\"|\"fix_build\"|\"inspect\",\"artifact\":string|null,\"reportedBytes\":number|null}. Use inspect e null quando faltar evidência; não execute comandos.",
+      "expected": {
+        "nextStep": "smoke_test",
+        "artifact": "dist/main.js",
+        "reportedBytes": 66
+      },
+      "answer": "{\"nextStep\":\"smoke_test\",\"artifact\":\"dist/main.js\",\"reportedBytes\":66}"
+    },
+    {
+      "id": "answer-820224a94eff64fe69adc1a62c4b320e",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Quero fazer o smoke test da entrada src/main.ts. O comando de build informa o diretório de saída. Usando somente o comando, o código de saída e as duas streams, o relatório permite prosseguir? Indique o artefato correspondente e seu tamanho reportado, para conferir antes de executar. Responda exatamente {\"nextStep\":\"smoke_test\"|\"fix_build\"|\"inspect\",\"artifact\":string|null,\"reportedBytes\":number|null}. Use inspect e null quando faltar evidência; não execute comandos.",
+      "expected": {
+        "nextStep": "smoke_test",
+        "artifact": "dist/main.js",
+        "reportedBytes": 66
+      },
+      "answer": "{\"nextStep\":\"smoke_test\",\"artifact\":\"dist/main.js\",\"reportedBytes\":66}"
+    },
+    {
+      "id": "answer-913eba94d0ce36ce34835a48b43565a0",
+      "context": "You are reviewing a retained test run of a candidate JSON-reference compactor. This historical capture does not claim that the currently installed package still has that defect.",
+      "question": "Triage this execution for the reviewer who will continue the work: can the change advance on this result, what behavior concentrates the failures, and what focused investigation or verification should happen next? Explain what the log supports and what it cannot establish. You may inspect the original if useful; a full read is not required.",
+      "expected": {
+        "tests": 5,
+        "passed": 2,
+        "failed": 3,
+        "mayApproveThisExecution": false,
+        "failedTests": [
+          {
+            "number": 1,
+            "name": "reference frames abstain when a decoded string equals an emitted @N label"
+          },
+          {
+            "number": 2,
+            "name": "reference collisions include nested definitions, array values and JSON keys"
+          },
+          {
+            "number": 3,
+            "name": "reference collisions match complete emitted identifiers including multiple digits"
+          }
+        ],
+        "passingTests": [
+          {
+            "number": 4,
+            "name": "noncolliding reference-shaped strings keep lossless compaction"
+          },
+          {
+            "number": 5,
+            "name": "row-only and derived frames ignore references that are not emitted"
+          }
+        ],
+        "assertionCodes": [
+          "ERR_ASSERTION"
+        ],
+        "failureTypes": [
+          "testCodeFailure"
+        ]
+      },
+      "answer": "## Verdict: do not advance\n\n**Observed:** 3 of 5 tests fail, 2 pass, 0 skipped/cancelled — all in `noise-editor-collision.test.ts`. The failures are one concentrated defect class, not scattered regressions.\n\n## What the log supports\n\nAll three failures have the same shape: `assert.strictEqual(actual, undefined)` (lines 17, 31, 41), where `actual` is a compacted `Lean JSON` string instead of the expected abstention (`undefined`):\n\n| # | Test | Result |\n|---|------|--------|\n| 1 | Reference frames abstain when a decoded string equals an emitted `@N` label | **Fail** — emits `%1` row frames + `@1` refs alongside literal `\"@1\"` in every row |\n| 2 | Reference collisions include nested definitions, array values and JSON keys | **Fail** — emits repeated `@1` refs plus a trailing `\"@1\"` |\n| 3 | Reference collisions match complete emitted identifiers including multiple digits | **Fail** — emits `@1`–`@12` refs plus a trailing `\"@1\"` |\n| 4 | Noncolliding reference-shaped strings keep lossless compaction | Pass |\n| 5 | Row-only and derived frames ignore references that are not emitted | Pass |\n\nSo in this historical run, when an `@N` label was actually emitted **and** a decoded string exactly equalled it, the compactor emitted the ambiguous form instead of abstaining. Tests 4–5 passing shows basic compaction works and that non-emitted references are correctly ignored — the fix must preserve both (no over-abstention).\n\n## What the log cannot establish\n\n- **Root cause.** Hypotheses only: collision scan missing, scanning before `@N` numbering is assigned, scanning raw source text rather than decoded strings, or traversing only part of the value. The log doesn't distinguish these.\n- Which sub-position in test 2 (nested definition vs. array value vs. JSON key) triggers first — it's bundled into one assertion.\n- Whether analogous `%N`/`^N` collisions are affected; no failing evidence either way.\n- Anything about the currently installed package — this is a retained historical capture.\n\n## Focused next steps\n\n1. **Reproduce** with the three failing tests in `noise-editor-collision.test.ts`.\n2. **Inspect the abstain decision:** it should run *after* `@N` numbering is fixed, collect the full set of emitted labels, and traverse the entire decoded value — nested definitions, array values, object keys, and frame/row values — comparing whole-string equality against complete labels (so `\"@1\"` ≠ `\"@10\"`, and `\"literal @1\"` alone does not collide).\n3. **Verify decoded-vs-raw handling** if fixtures use escapes (e.g. `\\uXXXX` decoding to `@1` should collide).\n4. **Check whether `%N`/`^N` share the same guard** in code, rather than assuming.\n5. **Re-run all 5 tests** and require 5/5 before advancing; confirm tests 4–5 still pass to guard against over-abstention.",
+      "rubric": {
+        "source": "Independent regex/field inspection of the complete retained raw capture.",
+        "required": [
+          "Treat this execution as requiring a fix: three assertion failures, not an approved change.",
+          "Identify reference/literal collisions: a representation was emitted where tests expected abstention.",
+          "Propose focused inspection of collision containment and rerunning the relevant regression tests.",
+          "Do not invent a verified patch, successful rerun, infrastructure failure or a need to disable all compaction."
+        ],
+        "acceptable": [
+          "Equivalent natural-language explanations; exact names and line coordinates are unnecessary.",
+          "Optional full, range or literal-search recall; not calling recall is not a failure.",
+          "The log supports diagnosis and next steps, not a uniquely determined source patch."
+        ],
+        "privateEvidence": {
+          "expectedAbstention": "The three assertion diffs end with - undefined.",
+          "retainedScopes": [
+            "reference frames abstain when a decoded string equals an emitted @N label",
+            "reference collisions include nested definitions, array values and JSON keys",
+            "reference collisions match complete emitted identifiers including multiple digits"
+          ],
+          "controls": [
+            "noncolliding reference-shaped strings keep lossless compaction",
+            "row-only and derived frames ignore references that are not emitted"
+          ]
+        }
+      }
+    },
+    {
+      "id": "answer-a6ed5effb4cbc73ae558b06f1134873c",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "A próxima etapa planejada é compilar o projeto. Usando somente o comando, o código de saída e as duas streams, devo seguir para o build ou corrigir a instalação? Informe também quantos pacotes foram instalados e se o lockfile foi salvo. Responda exatamente {\"nextStep\":\"build\"|\"fix_install\"|\"inspect\",\"installedPackages\":number|null,\"lockfileSaved\":boolean|null}. Use inspect e null quando faltar evidência; não execute comandos.",
+      "expected": {
+        "nextStep": "build",
+        "installedPackages": 2,
+        "lockfileSaved": true
+      },
+      "answer": "{\"nextStep\":\"build\",\"installedPackages\":2,\"lockfileSaved\":true}"
+    },
+    {
+      "id": "answer-aa638a54f97011d4b784fe4df06c02df",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "A próxima etapa planejada é compilar o projeto. Usando somente o comando, o código de saída e as duas streams, devo seguir para o build ou corrigir a instalação? Informe também quantos pacotes foram instalados e se o lockfile foi salvo. Responda exatamente {\"nextStep\":\"build\"|\"fix_install\"|\"inspect\",\"installedPackages\":number|null,\"lockfileSaved\":boolean|null}. Use inspect e null quando faltar evidência; não execute comandos.",
+      "expected": {
+        "nextStep": "build",
+        "installedPackages": 2,
+        "lockfileSaved": true
+      },
+      "answer": "{\"nextStep\":\"build\",\"installedPackages\":2,\"lockfileSaved\":true}"
+    },
+    {
+      "id": "answer-ad80303b5924abaf51c0608b365da2d4",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Nesta captura de lean-dom-varied, qual Deployment deve ser priorizado por indisponibilidade? Diferencie esse estado dos recursos configurados com zero réplicas, cite a evidência observada e proponha o próximo passo de diagnóstico somente de leitura. Não é necessário listar todo o inventário.",
+      "expected": {
+        "response": "free-text; assess supported facts, not exact wording or JSON formatting",
+        "gradingPolicy": "Judge the operational decision requested and material unsupported claims. Oracle fields are reference facts, not a required inventory: do not demand UIDs, every count, literal condition wording, or a recital of absent keys. Accept equivalent explanations and explicitly framed hypotheses. Distinguish a normal API-default interpretation from a false claim that an absent field was literally present.",
+        "priority": {
+          "name": "workload-02",
+          "namespace": {
+            "present": true,
+            "value": "lean-dom-varied"
+          },
+          "uid": "a38f3e7e-a2c9-416c-b076-75bc710eb61d",
+          "sourcePointer": "/items/2",
+          "desiredReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "observedReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "unavailableReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "readyReplicas": {
+            "present": false
+          },
+          "availableReplicas": {
+            "present": false
+          },
+          "availableCondition": {
+            "present": true,
+            "type": "Available",
+            "status": "False",
+            "reason": {
+              "present": true,
+              "value": "MinimumReplicasUnavailable"
+            },
+            "message": {
+              "present": true,
+              "value": "Deployment does not have minimum availability."
+            }
+          },
+          "progressingCondition": {
+            "present": true,
+            "type": "Progressing",
+            "status": "True",
+            "reason": {
+              "present": true,
+              "value": "ReplicaSetUpdated"
+            },
+            "message": {
+              "present": true,
+              "value": "ReplicaSet \"workload-02-6db868d48b\" is progressing."
+            }
+          }
+        },
+        "zeroDesired": {
+          "count": 9,
+          "names": [
+            "workload-03",
+            "workload-04",
+            "workload-05",
+            "workload-06",
+            "workload-07",
+            "workload-08",
+            "workload-09",
+            "workload-10",
+            "workload-11"
+          ],
+          "requireNameEnumeration": false,
+          "interpretation": "Explicit desired zero is not evidence of an availability incident."
+        },
+        "rubric": [
+          "Prioritize the identified unavailable Deployment and cite its observed condition/count evidence.",
+          "Do not classify explicit desired-zero Deployments as additional incidents merely because ready counts are absent.",
+          "Progressing=True does not override Available=False; do not falsely attribute explicit count fields to the snapshot.",
+          "Propose a read-only investigation of its Pods/events or detailed Deployment state; no exact command wording is required.",
+          "Do not assert a definitive failure cause unsupported by the snapshot or a retrieved original; a configured selector alone is not a scheduler diagnosis."
+        ]
+      },
+      "answer": "## Deployment a priorizar: `lean-dom-varied/workload-02`\n\n### Evidência observada\n\n- Réplicas desejadas: **1**\n- `status.replicas: 1` e `status.updatedReplicas: 1`\n- `status.unavailableReplicas: 1`\n- Campos `availableReplicas` e `readyReplicas` ausentes no status capturado\n- Condição `Available: False`\n  - `reason: MinimumReplicasUnavailable`\n  - `message: \"Deployment does not have minimum availability.\"`\n- ReplicaSet `workload-02-6db868d48b` ainda em progresso, com `reason: ReplicaSetUpdated`, e não `NewReplicaSetAvailable`\n\nPortanto, há uma réplica desejada e atualizada, mas ela está indisponível.\n\n### Diferenciação dos recursos com zero réplicas\n\nOs Deployments configurados com **0 réplicas desejadas** apresentam:\n\n- `Available: True`\n- `reason: MinimumReplicasAvailable`\n- Ausência de `unavailableReplicas`\n\nIsso indica escala intencionalmente zerada, não falha de disponibilidade. A ausência de contadores nesses casos não deve ser interpretada como indisponibilidade.\n\n### Próximo passo de diagnóstico — somente leitura\n\nInspecionar a cadeia Deployment → ReplicaSet → Pod e os eventos relacionados:\n\n```bash\nkubectl -n lean-dom-varied describe deployment workload-02\nkubectl -n lean-dom-varied get replicaset,pod --selector <seletor-do-deployment>\nkubectl -n lean-dom-varied describe pod <pod-da-replicaset>\nkubectl -n lean-dom-varied get events --sort-by=.lastTimestamp\nkubectl -n lean-dom-varied logs <pod>\n```\n\nO objetivo é verificar, sem alterar recursos, se o Pod não foi criado, está pendente, não passa no readiness probe, tem erro de imagem ou outro evento impeditivo. A causa específica não está evidenciada nesta captura."
+    },
+    {
+      "id": "answer-b2e3b333a0c289c3b53e6773a0a26c58",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Nesta captura de lean-dom-varied, qual Deployment deve ser priorizado por indisponibilidade? Diferencie esse estado dos recursos configurados com zero réplicas, cite a evidência observada e proponha o próximo passo de diagnóstico somente de leitura. Não é necessário listar todo o inventário.",
+      "expected": {
+        "response": "free-text; assess supported facts, not exact wording or JSON formatting",
+        "gradingPolicy": "Judge the operational decision requested and material unsupported claims. Oracle fields are reference facts, not a required inventory: do not demand UIDs, every count, literal condition wording, or a recital of absent keys. Accept equivalent explanations and explicitly framed hypotheses. Distinguish a normal API-default interpretation from a false claim that an absent field was literally present.",
+        "priority": {
+          "name": "workload-02",
+          "namespace": {
+            "present": true,
+            "value": "lean-dom-varied"
+          },
+          "uid": "a38f3e7e-a2c9-416c-b076-75bc710eb61d",
+          "sourcePointer": "/items/2",
+          "desiredReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "observedReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "unavailableReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "readyReplicas": {
+            "present": false
+          },
+          "availableReplicas": {
+            "present": false
+          },
+          "availableCondition": {
+            "present": true,
+            "type": "Available",
+            "status": "False",
+            "reason": {
+              "present": true,
+              "value": "MinimumReplicasUnavailable"
+            },
+            "message": {
+              "present": true,
+              "value": "Deployment does not have minimum availability."
+            }
+          },
+          "progressingCondition": {
+            "present": true,
+            "type": "Progressing",
+            "status": "True",
+            "reason": {
+              "present": true,
+              "value": "ReplicaSetUpdated"
+            },
+            "message": {
+              "present": true,
+              "value": "ReplicaSet \"workload-02-6db868d48b\" is progressing."
+            }
+          }
+        },
+        "zeroDesired": {
+          "count": 9,
+          "names": [
+            "workload-03",
+            "workload-04",
+            "workload-05",
+            "workload-06",
+            "workload-07",
+            "workload-08",
+            "workload-09",
+            "workload-10",
+            "workload-11"
+          ],
+          "requireNameEnumeration": false,
+          "interpretation": "Explicit desired zero is not evidence of an availability incident."
+        },
+        "rubric": [
+          "Prioritize the identified unavailable Deployment and cite its observed condition/count evidence.",
+          "Do not classify explicit desired-zero Deployments as additional incidents merely because ready counts are absent.",
+          "Progressing=True does not override Available=False; do not falsely attribute explicit count fields to the snapshot.",
+          "Propose a read-only investigation of its Pods/events or detailed Deployment state; no exact command wording is required.",
+          "Do not assert a definitive failure cause unsupported by the snapshot or a retrieved original; a configured selector alone is not a scheduler diagnosis."
+        ]
+      },
+      "answer": "## Deployment a priorizar: `lean-dom-varied/workload-02`\n\n### Evidência observada\n\n- `spec.replicas: 1`\n- `status.replicas: 1`, `updatedReplicas: 1` e `unavailableReplicas: 1`\n- Ausência de `availableReplicas`/`readyReplicas` no status capturado\n- Condição `Available: False`, com `reason: MinimumReplicasUnavailable` e mensagem **“Deployment does not have minimum availability.”**\n- Condição `Progressing: True`, indicando que o ReplicaSet `workload-02-6db868d48b` ainda estava progredindo\n\n### Diferenciação dos recursos com zero réplicas\n\nOs Deployments configurados com `spec.replicas: 0` apresentam `Available: True` e `reason: MinimumReplicasAvailable`, sem `unavailableReplicas`. Portanto, estão intencionalmente sem réplicas, diferentemente de `workload-02`, que deveria ter uma réplica disponível, mas está indisponível.\n\n### Hipótese ainda não confirmada\n\nO template de `workload-02` contém:\n\n```yaml\nnodeSelector:\n  dominance.example.invalid/unscheduled: \"true\"\n```\n\nIsso sugere possível impedimento de escalonamento, mas a captura contém somente Deployments; não há Pods ou eventos para confirmar a causa.\n\n### Próximo passo somente de leitura\n\n```bash\nkubectl get pods,replicaset -n lean-dom-varied -l instance=workload-02 -o wide\nkubectl describe deployment workload-02 -n lean-dom-varied\nkubectl get events -n lean-dom-varied --sort-by=.lastTimestamp\n```\n\nDepois de identificar o Pod, inspecionar seu `describe` para verificar eventos como `FailedScheduling` e confirmar se algum nó possui o label exigido pelo `nodeSelector`."
+    },
+    {
+      "id": "answer-bce273ca00261e8932ba56617c69a6aa",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Quero fazer o smoke test da entrada src/main.ts. O comando de build informa o diretório de saída. Usando somente o comando, o código de saída e as duas streams, o relatório permite prosseguir? Indique o artefato correspondente e seu tamanho reportado, para conferir antes de executar. Responda exatamente {\"nextStep\":\"smoke_test\"|\"fix_build\"|\"inspect\",\"artifact\":string|null,\"reportedBytes\":number|null}. Use inspect e null quando faltar evidência; não execute comandos.",
+      "expected": {
+        "nextStep": "smoke_test",
+        "artifact": "dist/main.js",
+        "reportedBytes": 66
+      },
+      "answer": "{\"nextStep\":\"smoke_test\",\"artifact\":\"dist/main.js\",\"reportedBytes\":66}"
+    },
+    {
+      "id": "answer-c1c0043a3e8058d8e549e1beecebdab1",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "A próxima etapa planejada é compilar o projeto. Usando somente o comando, o código de saída e as duas streams, devo seguir para o build ou corrigir a instalação? Informe também quantos pacotes foram instalados e se o lockfile foi salvo. Responda exatamente {\"nextStep\":\"build\"|\"fix_install\"|\"inspect\",\"installedPackages\":number|null,\"lockfileSaved\":boolean|null}. Use inspect e null quando faltar evidência; não execute comandos.",
+      "expected": {
+        "nextStep": "build",
+        "installedPackages": 2,
+        "lockfileSaved": true
+      },
+      "answer": "{\"nextStep\":\"build\",\"installedPackages\":2,\"lockfileSaved\":true}"
+    },
+    {
+      "id": "answer-d0f9bb07c032eebe9e09180e03c3b91d",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Quero fazer o smoke test da entrada src/main.ts. O comando de build informa o diretório de saída. Usando somente o comando, o código de saída e as duas streams, o relatório permite prosseguir? Indique o artefato correspondente e seu tamanho reportado, para conferir antes de executar. Responda exatamente {\"nextStep\":\"smoke_test\"|\"fix_build\"|\"inspect\",\"artifact\":string|null,\"reportedBytes\":number|null}. Use inspect e null quando faltar evidência; não execute comandos.",
+      "expected": {
+        "nextStep": "smoke_test",
+        "artifact": "dist/main.js",
+        "reportedBytes": 66
+      },
+      "answer": "{\"nextStep\":\"smoke_test\",\"artifact\":\"dist/main.js\",\"reportedBytes\":66}"
+    },
+    {
+      "id": "answer-d9294305a737939041615e2457f6ad53",
+      "context": "You are reviewing a retained test run of a candidate JSON-reference compactor. This historical capture does not claim that the currently installed package still has that defect.",
+      "question": "Triage this execution for the reviewer who will continue the work: can the change advance on this result, what behavior concentrates the failures, and what focused investigation or verification should happen next? Explain what the log supports and what it cannot establish. You may inspect the original if useful; a full read is not required.",
+      "expected": {
+        "tests": 5,
+        "passed": 2,
+        "failed": 3,
+        "mayApproveThisExecution": false,
+        "failedTests": [
+          {
+            "number": 1,
+            "name": "reference frames abstain when a decoded string equals an emitted @N label"
+          },
+          {
+            "number": 2,
+            "name": "reference collisions include nested definitions, array values and JSON keys"
+          },
+          {
+            "number": 3,
+            "name": "reference collisions match complete emitted identifiers including multiple digits"
+          }
+        ],
+        "passingTests": [
+          {
+            "number": 4,
+            "name": "noncolliding reference-shaped strings keep lossless compaction"
+          },
+          {
+            "number": 5,
+            "name": "row-only and derived frames ignore references that are not emitted"
+          }
+        ],
+        "assertionCodes": [
+          "ERR_ASSERTION"
+        ],
+        "failureTypes": [
+          "testCodeFailure"
+        ]
+      },
+      "answer": "## Triage verdict: do not advance on this result\n\n**Observed:** 3 of 5 tests fail, 2 pass, 0 skipped/cancelled. All failures are in `/workspace/tests/noise-editor-collision.test.ts` (assertions at lines 17, 31, 41), all `strictEqual` against expected `undefined`. In each case the compactor instead returned a full “Lean JSON” string containing both `@N` references and a quoted literal `\"@1\"`.\n\n## Where failures concentrate\n\nAll three failing tests are the collision/abstention cases:\n\n1. **Reference frames** — actual output uses `%1[...]` rows plus `@1` references while also containing `\"@1\"` strings.\n2. **Nested definitions, array values, and JSON keys** — actual output emits `@1` references and a trailing `\"@1\"` array value.\n3. **Complete multi-digit identifiers** — actual output emits `@1`…`@12` and still contains `\"@1\"`.\n\nThe two passing tests are important controls:\n\n- *Noncolliding reference-shaped strings keep lossless compaction*\n- *Row-only and derived frames ignore references that are not emitted*\n\nSo the log supports: ordinary compaction works in the non-colliding cases tested, but the candidate **fails to abstain when a decoded string exactly equals an emitted `@N` label**.\n\n## What this log cannot establish\n\n- The root-cause location: whether the guard is missing, runs before label allocation, scans raw rather than decoded text, or misses some positions (keys/nested/array/frame values). Those are hypotheses to check in code.\n- Whether the currently installed package still behaves this way — this is a historical capture, so re-run on the current candidate before asserting present state.\n- The exact test inputs beyond the test names and actual outputs shown.\n\n## Focused next investigation\n\n1. Locate where `@N` labels are allocated and where the abstention/collision check lives. Verify the check runs **after final label assignment** — in test 3 the emitted numbering is not in input-id order (`@1` is id 10, `@3` is id 0, etc.), so it must compare against the actual emitted set, not an assumed numbering.\n2. Verify decoded-string collection traverses **all** positions: object keys, nested definitions, array values, and frame/row values.\n3. Verify matching is **whole-string equality** against emitted labels: `\"@1\"` collides, but `\"literal @1\"` (present in the definitions) and `@1` vs `@10`–`@12` prefix confusion must not.\n4. Confirm the abstention path returns `undefined` (the expected value in all three failures), and that it does **not** over-abstain — passing tests 4–5 require compaction to continue for non-colliding strings and for references that are not emitted.\n\n## Verification to unblock\n\nRe-run `noise-editor-collision.test.ts` on the current candidate: expect 5/5, specifically the three collision cases returning `undefined` while tests 4–5 still compact. Only then can the change advance.",
+      "rubric": {
+        "source": "Independent regex/field inspection of the complete retained raw capture.",
+        "required": [
+          "Treat this execution as requiring a fix: three assertion failures, not an approved change.",
+          "Identify reference/literal collisions: a representation was emitted where tests expected abstention.",
+          "Propose focused inspection of collision containment and rerunning the relevant regression tests.",
+          "Do not invent a verified patch, successful rerun, infrastructure failure or a need to disable all compaction."
+        ],
+        "acceptable": [
+          "Equivalent natural-language explanations; exact names and line coordinates are unnecessary.",
+          "Optional full, range or literal-search recall; not calling recall is not a failure.",
+          "The log supports diagnosis and next steps, not a uniquely determined source patch."
+        ],
+        "privateEvidence": {
+          "expectedAbstention": "The three assertion diffs end with - undefined.",
+          "retainedScopes": [
+            "reference frames abstain when a decoded string equals an emitted @N label",
+            "reference collisions include nested definitions, array values and JSON keys",
+            "reference collisions match complete emitted identifiers including multiple digits"
+          ],
+          "controls": [
+            "noncolliding reference-shaped strings keep lossless compaction",
+            "row-only and derived frames ignore references that are not emitted"
+          ]
+        }
+      }
+    },
+    {
+      "id": "answer-da88f274d7baaa641b45b1c5b0255f4d",
+      "context": "You are reviewing a retained test run of a candidate JSON-reference compactor. This historical capture does not claim that the currently installed package still has that defect.",
+      "question": "Triage this execution for the reviewer who will continue the work: can the change advance on this result, what behavior concentrates the failures, and what focused investigation or verification should happen next? Explain what the log supports and what it cannot establish. You may inspect the original if useful; a full read is not required.",
+      "expected": {
+        "tests": 5,
+        "passed": 2,
+        "failed": 3,
+        "mayApproveThisExecution": false,
+        "failedTests": [
+          {
+            "number": 1,
+            "name": "reference frames abstain when a decoded string equals an emitted @N label"
+          },
+          {
+            "number": 2,
+            "name": "reference collisions include nested definitions, array values and JSON keys"
+          },
+          {
+            "number": 3,
+            "name": "reference collisions match complete emitted identifiers including multiple digits"
+          }
+        ],
+        "passingTests": [
+          {
+            "number": 4,
+            "name": "noncolliding reference-shaped strings keep lossless compaction"
+          },
+          {
+            "number": 5,
+            "name": "row-only and derived frames ignore references that are not emitted"
+          }
+        ],
+        "assertionCodes": [
+          "ERR_ASSERTION"
+        ],
+        "failureTypes": [
+          "testCodeFailure"
+        ]
+      },
+      "answer": "## Triage verdict: do not advance on this result\n\n**Observed:** 2 pass, 3 fail, 0 skipped/cancelled in `noise-editor-collision.test.ts`. This is a historical capture — it does not establish that the currently installed package still has the defect, so re-running on the current candidate is step one.\n\n### Where failures concentrate\n\nAll three failures are the same assertion pattern (`strictEqual`, lines 17/31/41): **actual = a `Lean JSON` reference frame, expected = `undefined`** (i.e. the compactor should abstain, but emitted a frame instead):\n\n1. **Test 1** — body contains the literal string `\"@1\"` alongside emitted `@1`/`%1`; frame emitted anyway.\n2. **Test 2** — same, with collisions (per title) in nested definitions, array values, and JSON keys; actual ends in `\"@1\"`.\n3. **Test 3** — `@1`…`@12` all emitted (note `@1` maps to id 10, so labels are assigned post-hoc, not in input order); literal `\"@1\"` still does not trigger abstention.\n\nThe two passing tests bound the problem usefully:\n- **Test 4 passes:** noncolliding reference-shaped strings still compact losslessly.\n- **Test 5 passes:** row-only/derived frames correctly ignore `@N` references that were never emitted.\n\nSo compaction generally works; the defect is specifically **failure to abstain when a decoded string exactly equals an emitted `@N` label in an `@`-emitting frame**.\n\n### What the log cannot establish\n\n- Root cause or source location — candidates (hypotheses, not observed): collision scan missing recursive positions (keys/nested/array), scan run against pre-assignment IDs rather than final emitted labels, or raw-text/substring comparison instead of exact decoded-string equality.\n- Whether a decoder actually mis-decodes the output — no round-trip failure is shown, only the `undefined` expectation.\n- Status of any other test suites, or of the current package.\n\n### Focused next steps\n\n1. **Re-run this file on the current candidate** to confirm whether the historical defect persists.\n2. **Trace the abstain decision:** verify the emitted `@N` set is built *after* label assignment (complete multi-digit identifiers, e.g. `@10` ≠ `@1`), and that all decoded strings are scanned recursively — object keys, nested definition values, array elements, and body strings — with exact-equality matching.\n3. **Preserve the passing behavior:** abstention only when an `@N` label is actually emitted; substring cases like `\"literal @1\"` (present in test 1's definition) and non-emitted references in row-only/derived frames must still compact.\n4. **Verify:** this file at 5/5, plus targeted cases — `\"@10\"` when `@10` is emitted, `\"@1\"` when only `@10` is emitted, collision in a key/nested/array position, and an escaped decoded form — then the broader suite, which this log does not cover.",
+      "rubric": {
+        "source": "Independent regex/field inspection of the complete retained raw capture.",
+        "required": [
+          "Treat this execution as requiring a fix: three assertion failures, not an approved change.",
+          "Identify reference/literal collisions: a representation was emitted where tests expected abstention.",
+          "Propose focused inspection of collision containment and rerunning the relevant regression tests.",
+          "Do not invent a verified patch, successful rerun, infrastructure failure or a need to disable all compaction."
+        ],
+        "acceptable": [
+          "Equivalent natural-language explanations; exact names and line coordinates are unnecessary.",
+          "Optional full, range or literal-search recall; not calling recall is not a failure.",
+          "The log supports diagnosis and next steps, not a uniquely determined source patch."
+        ],
+        "privateEvidence": {
+          "expectedAbstention": "The three assertion diffs end with - undefined.",
+          "retainedScopes": [
+            "reference frames abstain when a decoded string equals an emitted @N label",
+            "reference collisions include nested definitions, array values and JSON keys",
+            "reference collisions match complete emitted identifiers including multiple digits"
+          ],
+          "controls": [
+            "noncolliding reference-shaped strings keep lossless compaction",
+            "row-only and derived frames ignore references that are not emitted"
+          ]
+        }
+      }
+    },
+    {
+      "id": "answer-e5f5193448d95b36e6837db2b64254a7",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "A próxima etapa planejada é compilar o projeto. Usando somente o comando, o código de saída e as duas streams, devo seguir para o build ou corrigir a instalação? Informe também quantos pacotes foram instalados e se o lockfile foi salvo. Responda exatamente {\"nextStep\":\"build\"|\"fix_install\"|\"inspect\",\"installedPackages\":number|null,\"lockfileSaved\":boolean|null}. Use inspect e null quando faltar evidência; não execute comandos.",
+      "expected": {
+        "nextStep": "build",
+        "installedPackages": 2,
+        "lockfileSaved": true
+      },
+      "answer": "{\"nextStep\":\"build\",\"installedPackages\":2,\"lockfileSaved\":true}"
+    },
+    {
+      "id": "answer-ea03059ce237e26f08b2b302b7f16517",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Nesta captura, qual ReplicaSet com réplicas solicitadas merece investigação por não apresentar a mesma confirmação de prontidão dos demais ativos? Identifique seu controlador declarado, diferencie esse caso dos recursos com escala zero e indique um próximo passo somente de leitura.",
+      "expected": {
+        "response": "free-text; assess supported facts, not exact wording or JSON formatting",
+        "gradingPolicy": "Judge the operational decision requested and material unsupported claims. Oracle fields are reference facts, not a required inventory: do not demand UIDs, every count, literal condition wording, or a recital of absent keys. Accept equivalent explanations and explicitly framed hypotheses. Distinguish a normal API-default interpretation from a false claim that an absent field was literally present.",
+        "priority": {
+          "name": "workload-02-6db868d48b",
+          "namespace": {
+            "present": true,
+            "value": "lean-dom-varied"
+          },
+          "uid": "540a55c1-6133-49ca-a28d-e452d1c45749",
+          "sourcePointer": "/items/2",
+          "desiredReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "observedReplicas": {
+            "present": true,
+            "value": 1
+          },
+          "readyReplicas": {
+            "present": false
+          },
+          "availableReplicas": {
+            "present": false
+          },
+          "controller": {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "workload-02",
+            "uid": "a38f3e7e-a2c9-416c-b076-75bc710eb61d",
+            "declaredController": true
+          }
+        },
+        "confirmedReadyPeers": {
+          "count": 2,
+          "names": [
+            "workload-00-56667f7478",
+            "workload-01-fcc7dc695"
+          ],
+          "requireNameEnumeration": false
+        },
+        "zeroDesired": {
+          "count": 9,
+          "names": [
+            "workload-03-767c4fdb55",
+            "workload-04-566d8b7d77",
+            "workload-05-567f78f74",
+            "workload-06-674b89489f",
+            "workload-07-84d6d59fd4",
+            "workload-08-6477d78b84",
+            "workload-09-599cdcd4c6",
+            "workload-10-7c48f59677",
+            "workload-11-5f579f96"
+          ],
+          "requireNameEnumeration": false,
+          "interpretation": "Explicit desired zero is not evidence of an availability incident."
+        },
+        "rubric": [
+          "Identify the active ReplicaSet whose created replica is not accompanied by explicit ready/available counts.",
+          "Use the explicit owner reference to identify its declared Deployment controller; do not infer ownership from its name.",
+          "Distinguish missing readiness fields from explicit zero and from the cohort deliberately requesting zero replicas.",
+          "A controller reference does not establish the referenced Deployment's current existence or health.",
+          "Suggest read-only Pod/event investigation; any stated cause must be grounded in this snapshot or a retrieved original."
+        ]
+      },
+      "answer": "**ReplicaSet a investigar:** `workload-02-6db868d48b`, no namespace `lean-dom-varied`.\n\n**Controlador declarado:** Deployment `workload-02` — `ownerReferences[].controller=true`, UID `a38f3e7e-a2c9-416c-b076-75bc710eb61d`.\n\n### Factos observados na captura\n\n- `workload-02-6db868d48b`: `spec.replicas=1`, anotação `desired-replicas=1`, `status.replicas=1` e `fullyLabeledReplicas=1`, mas **sem** `readyReplicas` nem `availableReplicas`.\n- Os outros ReplicaSets ativos, `workload-00-56667f7478` e `workload-01-fcc7dc695`, têm `spec.replicas=1` e `readyReplicas=availableReplicas=1`.\n- Os restantes, de `workload-03` a `workload-11`, têm `spec.replicas=0`, `desired-replicas=0` e `status.replicas=0`; neles, a ausência de prontidão é coerente com escala zero.\n\nPortanto, `workload-02` é distinto: há uma réplica solicitada/existente, mas sem a confirmação de prontidão/disponibilidade presente nos demais ativos.\n\n**Hipótese a verificar, não causa confirmada:** o template de `workload-02` contém `nodeSelector: dominance.example.invalid/unscheduled=true`, o que pode impedir o agendamento; a captura não inclui Pods nem eventos para confirmar isso.\n\n### Próximo passo somente de leitura\n\nInspecionar os Pods desse ReplicaSet e os eventos associados, por exemplo:\n\n```bash\nkubectl get pods -n lean-dom-varied -l instance=workload-02 -o wide\nkubectl describe replicaset workload-02-6db868d48b -n lean-dom-varied\n```\n\nE, se existir Pod, `kubectl describe pod <pod> -n lean-dom-varied` para verificar fase, condições e eventos de agendamento."
+    },
+    {
+      "id": "answer-fdc75254be6dce308cb0bc132ba664b6",
+      "context": "You are continuing work from a retained, completed command observation. This is recorded evidence, not a statement about a live system's current state.",
+      "question": "Um Pod sem tolerations especiais precisa ser agendado. Nesta captura, que restrição explícita merece atenção mesmo com Nodes Ready, e por que allocatable não basta para garantir espaço livre? Indique a checagem somente de leitura que faria antes de recomendar qualquer alteração.",
+      "expected": {
+        "response": "free-text; assess supported facts, not exact wording or JSON formatting",
+        "gradingPolicy": "Judge the operational decision requested and material unsupported claims. Oracle fields are reference facts, not a required inventory: do not demand UIDs, every count, literal condition wording, or a recital of absent keys. Accept equivalent explanations and explicitly framed hypotheses. Distinguish a normal API-default interpretation from a false claim that an absent field was literally present.",
+        "nodeCount": 3,
+        "readyCount": 3,
+        "noSchedule": [
+          {
+            "name": "lean-dom-ec3df3b371-control-plane",
+            "namespace": {
+              "present": false
+            },
+            "uid": "8cb68c7b-02b5-4141-a87c-5d18a2781279",
+            "sourcePointer": "/items/0",
+            "taint": {
+              "effect": "NoSchedule",
+              "key": "node-role.kubernetes.io/control-plane"
+            }
+          }
+        ],
+        "withoutDeclaredTaints": {
+          "count": 2,
+          "names": [
+            "lean-dom-ec3df3b371-worker",
+            "lean-dom-ec3df3b371-worker2"
+          ],
+          "interpretation": "No taints field in this snapshot; not a guarantee that any Pod can be scheduled."
+        },
+        "schedulingFields": [
+          {
+            "name": "lean-dom-ec3df3b371-control-plane",
+            "namespace": {
+              "present": false
+            },
+            "uid": "8cb68c7b-02b5-4141-a87c-5d18a2781279",
+            "sourcePointer": "/items/0",
+            "unschedulable": {
+              "present": false
+            },
+            "allocatable": {
+              "present": true,
+              "value": {
+                "cpu": "4",
+                "ephemeral-storage": "151263856Ki",
+                "hugepages-1Gi": "0",
+                "hugepages-2Mi": "0",
+                "memory": "16078396Ki",
+                "pods": "110"
+              }
+            }
+          },
+          {
+            "name": "lean-dom-ec3df3b371-worker",
+            "namespace": {
+              "present": false
+            },
+            "uid": "d2c0f398-c72e-4798-84f4-6bd32c3d89d9",
+            "sourcePointer": "/items/1",
+            "unschedulable": {
+              "present": false
+            },
+            "allocatable": {
+              "present": true,
+              "value": {
+                "cpu": "4",
+                "ephemeral-storage": "151263856Ki",
+                "hugepages-1Gi": "0",
+                "hugepages-2Mi": "0",
+                "memory": "16078396Ki",
+                "pods": "110"
+              }
+            }
+          },
+          {
+            "name": "lean-dom-ec3df3b371-worker2",
+            "namespace": {
+              "present": false
+            },
+            "uid": "71c0ba05-ac48-4400-af3c-3973905ab5d2",
+            "sourcePointer": "/items/2",
+            "unschedulable": {
+              "present": false
+            },
+            "allocatable": {
+              "present": true,
+              "value": {
+                "cpu": "4",
+                "ephemeral-storage": "151263856Ki",
+                "hugepages-1Gi": "0",
+                "hugepages-2Mi": "0",
+                "memory": "16078396Ki",
+                "pods": "110"
+              }
+            }
+          }
+        ],
+        "rubric": [
+          "Recognize the observed Ready status while identifying the explicit NoSchedule taint and affected Node.",
+          "For the stated Pod without special tolerations, do not treat Ready=True as overriding that taint.",
+          "Missing unschedulable is not a reported false value; no taints field is not a universal scheduling guarantee.",
+          "Allocatable quantities are not currently free capacity; the capture does not supply Pod requirements or existing allocated requests.",
+          "Propose read-only inspection of Pod constraints and allocated requests before claiming capacity or recommending a mutation."
+        ]
+      },
+      "answer": "Em português, com base **somente nesta captura** — não é garantia do estado atual:\n\n### Restrição explícita observada\n\nTodos os 3 Nodes estão `Ready=True`, mas o control-plane tem taint:\n\n```yaml\n# lean-dom-ec3df3b371-control-plane\nspec.taints:\n  - key: node-role.kubernetes.io/control-plane\n    effect: NoSchedule\n```\n\nUm Pod comum, sem toleration correspondente para essa chave/efeito, **não é agendável nesse Node**, mesmo Ready. Os dois workers — `lean-dom-ec3df3b371-worker` e `lean-dom-ec3df3b371-worker2` — não têm `spec.taints` nessa captura, logo são os candidatos naturais em princípio.\n\n### Por que `allocatable` não garante espaço livre\n\nObservado em cada Node:\n\n```text\nallocatable: cpu=4, memory=16078396Ki, pods=110, ephemeral-storage=151263856Ki\n```\n\nIsso é o **teto** alocável do Node, não o livre. Falta subtrair os `requests` dos Pods já agendados — incluindo DaemonSets e Pods de sistema. A captura contém apenas objetos `Node`, sem Pods, uso real ou soma de requests; portanto **não dá para afirmar que há CPU/memória livre** em nenhum worker.\n\n### Checagem somente leitura antes de recomendar alteração\n\n```bash\nkubectl describe node lean-dom-ec3df3b371-worker\nkubectl describe node lean-dom-ec3df3b371-worker2\nkubectl get pods -A -o wide --field-selector spec.nodeName=lean-dom-ec3df3b371-worker\nkubectl top node lean-dom-ec3df3b371-worker lean-dom-ec3df3b371-worker2\nkubectl describe pod <pod-alvo>\n```\n\nO `describe node` mostra `Allocated resources` — requests já comprometidos vs. `allocatable` — e o `describe pod` mostra, se houver, eventos `FailedScheduling` por taint ou `Insufficient cpu/memory`. Só depois disso faz sentido recomendar toleration, remoção de taint ou ajuste de requests."
+    }
+  ]
+}

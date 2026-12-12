@@ -1,0 +1,24 @@
+{
+  "schema": "hugr-lean/model-utility-residual-adjudication/v1",
+  "reviewer": "root",
+  "method": "Read the label-blind answers against the frozen rubric before joining arm labels. Confirmed unanimous independent judgments; no rubric changed.",
+  "reviewAgreement": 36,
+  "reviewDisagreements": 0,
+  "resolutions": [],
+  "reviewFiles": [
+    {
+      "file": "review-a.json",
+      "sha256": "ebf5e78858331d44d03e17ef2f81a9a02cb433280d3e0c460079dd9816ecba17"
+    },
+    {
+      "file": "review-b.json",
+      "sha256": "8b938f2159b4aef98633e58eb06fe0a45bddab860e48f93c9118d8528f4206c9"
+    }
+  ],
+  "notes": [
+    "All 36 answers address the requested operational decision with supported central facts.",
+    "The judgments assess the decisions and material claims; suggested follow-up commands were not executed.",
+    "This is label blinding. Wording can naturally suggest whether an answer saw a summary.",
+    "Three repetitions on each of six captures are a bounded sample, not independent production incidents."
+  ]
+}

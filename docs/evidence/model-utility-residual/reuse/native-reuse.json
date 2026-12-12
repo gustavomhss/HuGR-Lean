@@ -1,0 +1,946 @@
+{
+  "schema": "hugr-lean/existing-native-utility-evidence-reuse/1",
+  "audited_on": "2026-12-12",
+  "source_commit": "fc5f8ef87497d207f5458a29c9f3e93afc1b9744",
+  "runtime_reference_commit": "82e8ebe9b763cfa26883ec0556d19e00593c1dd2",
+  "scope": "Historical or parallel evidence for Docker, Turbo, HTTP JSON, Pod JSON v2, GraphQL, GH logs, Deployment/ReplicaSet/Node, research TAP #253; supplemental Bun separate-pipe install/build check. Excludes the separate comprehensive #248 audit.",
+  "execution": {
+    "new_tests": 0,
+    "new_ci_dispatches": 0,
+    "new_model_requests": 0,
+    "new_native_captures": 0,
+    "repository_edits": 0,
+    "method": "Read pinned Git files and existing GitHub PR metadata/comments; compare Git blob identities and inspect small diffs. No executable behavior was run. Original artifact audits are cited as historical audits, not repeated here."
+  },
+  "denominator_note": "Records below are evidence lanes, not a census denominator: GH foreground and generic capture share a presentation; TAP #253 is excluded research; Bun variants are supplemental. Do not turn this list into a global 90%+ model-validation claim.",
+  "current_identity": {
+    "runtime_changed_since_reference": false,
+    "observed_changes": "Between 82e8ebe9 and fc5f8ef, src changes are four module manuals/README files and tests/documentation-current.test.ts. No runtime, script, workflow or dependency change in the inspected scope.",
+    "static_comparisons": {
+      "docker": {
+        "reference_commit": "df7382864222cf09604b50511c9700d74f389965",
+        "equal_count": 3,
+        "file_count": 3,
+        "files": [
+          {
+            "path": "src/profiles/docker-ps.ts",
+            "reference_blob": "c08c63122f50a57b30314fed722387b13c934fc9",
+            "current_blob": "c08c63122f50a57b30314fed722387b13c934fc9",
+            "equal": true
+          },
+          {
+            "path": "src/cli/docker-ps.ts",
+            "reference_blob": "f1f04c52bc57b2917ac3b865639f60292ab721e9",
+            "current_blob": "f1f04c52bc57b2917ac3b865639f60292ab721e9",
+            "equal": true
+          },
+          {
+            "path": "src/cli/docker-context.ts",
+            "reference_blob": "db6f35c975ea28b9c0d5506d26125ee62c28986d",
+            "current_blob": "db6f35c975ea28b9c0d5506d26125ee62c28986d",
+            "equal": true
+          }
+        ]
+      },
+      "turbo": {
+        "reference_commit": "b00ac0eeca21c3abc3b535e4b5ddcc32f43adc9f",
+        "equal_count": 3,
+        "file_count": 3,
+        "files": [
+          {
+            "path": "src/profiles/turbo-preamble.ts",
+            "reference_blob": "a2710a13a5db09ab36da796e593471a39a58ab1e",
+            "current_blob": "a2710a13a5db09ab36da796e593471a39a58ab1e",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/turbo-warnings.ts",
+            "reference_blob": "90a06b6e536144031c821c86f6ada0cacc656ab9",
+            "current_blob": "90a06b6e536144031c821c86f6ada0cacc656ab9",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/turbo.ts",
+            "reference_blob": "81ac434a9dfc669fdb9fcb5306c7f33299dbc9a1",
+            "current_blob": "81ac434a9dfc669fdb9fcb5306c7f33299dbc9a1",
+            "equal": true
+          }
+        ]
+      },
+      "http_json": {
+        "reference_commit": "39eee518d18a17a0d25833d79fac64482fb2058f",
+        "equal_count": 2,
+        "file_count": 3,
+        "files": [
+          {
+            "path": "src/core/structured-json.ts",
+            "reference_blob": "a2e81053b6f18f0221da18c5179a7a6150c3a443",
+            "current_blob": "a2e81053b6f18f0221da18c5179a7a6150c3a443",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/structured-json.ts",
+            "reference_blob": "90b614df0011196bc6231a0877f0b9cae41bbe4a",
+            "current_blob": "90b614df0011196bc6231a0877f0b9cae41bbe4a",
+            "equal": true
+          },
+          {
+            "path": "src/cli/curl-json.ts",
+            "reference_blob": "e97d582cc2e71c7227d912c06bd7ad44982ea27a",
+            "current_blob": "b7aa15d403f2c3b7bd92258cb0de9141642e8d4c",
+            "equal": false
+          }
+        ]
+      },
+      "pod_json_v2": {
+        "reference_commit": "c22a8a5e069d823ee47fdcfbc66530f8d3a5a09b",
+        "equal_count": 12,
+        "file_count": 12,
+        "files": [
+          {
+            "path": "src/cli/kubectl-pods-json-recover.ts",
+            "reference_blob": "d870309d95b0678e1a8a142526b571afe1ece201",
+            "current_blob": "d870309d95b0678e1a8a142526b571afe1ece201",
+            "equal": true
+          },
+          {
+            "path": "src/cli/kubectl-pods-json-v2-recover.ts",
+            "reference_blob": "bdf30fd0f1e04b76a569948c37b948002a7a7596",
+            "current_blob": "bdf30fd0f1e04b76a569948c37b948002a7a7596",
+            "equal": true
+          },
+          {
+            "path": "src/core/structured-json.ts",
+            "reference_blob": "a2e81053b6f18f0221da18c5179a7a6150c3a443",
+            "current_blob": "a2e81053b6f18f0221da18c5179a7a6150c3a443",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/kubectl-pods-json-codec.ts",
+            "reference_blob": "6eceb90a132e5f80df54f25e38a728e88d184bde",
+            "current_blob": "6eceb90a132e5f80df54f25e38a728e88d184bde",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/kubectl-pods-json-model.ts",
+            "reference_blob": "e7ac389b47b38ea88cb50bb8e11d2afaf5029669",
+            "current_blob": "e7ac389b47b38ea88cb50bb8e11d2afaf5029669",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/kubectl-pods-json-recovery.ts",
+            "reference_blob": "446b8f4cd33589ea9164ad018d53f4a1c40bcd5b",
+            "current_blob": "446b8f4cd33589ea9164ad018d53f4a1c40bcd5b",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/kubectl-pods-json-v2-codec.ts",
+            "reference_blob": "eb620676d1a217011e9bae4cdad3eaca81949e35",
+            "current_blob": "eb620676d1a217011e9bae4cdad3eaca81949e35",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/kubectl-pods-json-v2-layout.ts",
+            "reference_blob": "2db22400ce0252948a6f1fbe1f8403eccc7a0fe3",
+            "current_blob": "2db22400ce0252948a6f1fbe1f8403eccc7a0fe3",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/kubectl-pods-json-v2-view.ts",
+            "reference_blob": "2edb53f9b8bc65d5bc6beb37dc8e0fb6f17a0198",
+            "current_blob": "2edb53f9b8bc65d5bc6beb37dc8e0fb6f17a0198",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/kubectl-pods-json-v2.ts",
+            "reference_blob": "b150dce228b4d50ffcb74d7d2b44087583ce1290",
+            "current_blob": "b150dce228b4d50ffcb74d7d2b44087583ce1290",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/kubectl-pods-json-view.ts",
+            "reference_blob": "dd094f5a9ef8f51f8fca4daf7c6f69fd7426bfb6",
+            "current_blob": "dd094f5a9ef8f51f8fca4daf7c6f69fd7426bfb6",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/kubectl-pods-json.ts",
+            "reference_blob": "51f3c098148ed90519785fffaa0838066091993a",
+            "current_blob": "51f3c098148ed90519785fffaa0838066091993a",
+            "equal": true
+          }
+        ]
+      },
+      "gh_foreground": {
+        "reference_commit": "adbecc3223dd37e6a0d61d11bacf6dfe7e661bbb",
+        "equal_count": 6,
+        "file_count": 8,
+        "files": [
+          {
+            "path": "src/cli/gh-actions-recovery.ts",
+            "reference_blob": "20b568a1f3e465ab52322a6b447c1660505b905f",
+            "current_blob": "20b568a1f3e465ab52322a6b447c1660505b905f",
+            "equal": true
+          },
+          {
+            "path": "src/cli/gh-actions.ts",
+            "reference_blob": "63402806ceacb2652f199899ec1096c5bf5e7dd2",
+            "current_blob": "8e780eaecfc040c82002f39c935ece9c22d32d47",
+            "equal": false
+          },
+          {
+            "path": "src/profiles/gh-actions-failure.ts",
+            "reference_blob": "9b70c50ad3c197cec7e62c95db75d994738d9ce9",
+            "current_blob": "9b70c50ad3c197cec7e62c95db75d994738d9ce9",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/gh-actions-parser.ts",
+            "reference_blob": "eeaf1ce0cd6dfa43e9379fac620fb692b69cb736",
+            "current_blob": "eeaf1ce0cd6dfa43e9379fac620fb692b69cb736",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/gh-actions-preamble.ts",
+            "reference_blob": "a1346205901f5edcc66fb6447c0bddb6459a0caf",
+            "current_blob": "a1346205901f5edcc66fb6447c0bddb6459a0caf",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/gh-actions-scope.ts",
+            "reference_blob": "91fd0a934120915660b1e1e48bc19632566d83a7",
+            "current_blob": "91fd0a934120915660b1e1e48bc19632566d83a7",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/gh-actions-view.ts",
+            "reference_blob": "2f7ae094ebf9c2738a6628c5ab287818662b2d5a",
+            "current_blob": "2f7ae094ebf9c2738a6628c5ab287818662b2d5a",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/gh-actions.ts",
+            "reference_blob": "34e1118d450ad00d37759d50ee56c6a2d7ae1b96",
+            "current_blob": "2fd4ae1500c7dd61d3e42e0af93fe2c01a716ad2",
+            "equal": false
+          }
+        ]
+      },
+      "gh_generic": {
+        "reference_commit": "1b7fbb0e83cbdc049e5fc37c3d40f2113582809d",
+        "equal_count": 7,
+        "file_count": 8,
+        "files": [
+          {
+            "path": "src/cli/gh-actions-recovery.ts",
+            "reference_blob": "20b568a1f3e465ab52322a6b447c1660505b905f",
+            "current_blob": "20b568a1f3e465ab52322a6b447c1660505b905f",
+            "equal": true
+          },
+          {
+            "path": "src/cli/gh-actions.ts",
+            "reference_blob": "522ef6ebb924b22bd1f2a2492704fbfb1a6ae4d9",
+            "current_blob": "8e780eaecfc040c82002f39c935ece9c22d32d47",
+            "equal": false
+          },
+          {
+            "path": "src/profiles/gh-actions-failure.ts",
+            "reference_blob": "9b70c50ad3c197cec7e62c95db75d994738d9ce9",
+            "current_blob": "9b70c50ad3c197cec7e62c95db75d994738d9ce9",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/gh-actions-parser.ts",
+            "reference_blob": "eeaf1ce0cd6dfa43e9379fac620fb692b69cb736",
+            "current_blob": "eeaf1ce0cd6dfa43e9379fac620fb692b69cb736",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/gh-actions-preamble.ts",
+            "reference_blob": "a1346205901f5edcc66fb6447c0bddb6459a0caf",
+            "current_blob": "a1346205901f5edcc66fb6447c0bddb6459a0caf",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/gh-actions-scope.ts",
+            "reference_blob": "91fd0a934120915660b1e1e48bc19632566d83a7",
+            "current_blob": "91fd0a934120915660b1e1e48bc19632566d83a7",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/gh-actions-view.ts",
+            "reference_blob": "2f7ae094ebf9c2738a6628c5ab287818662b2d5a",
+            "current_blob": "2f7ae094ebf9c2738a6628c5ab287818662b2d5a",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/gh-actions.ts",
+            "reference_blob": "2fd4ae1500c7dd61d3e42e0af93fe2c01a716ad2",
+            "current_blob": "2fd4ae1500c7dd61d3e42e0af93fe2c01a716ad2",
+            "equal": true
+          }
+        ]
+      },
+      "graphql": {
+        "reference_commit": "e27719dc352e56bd78217698eecbbbf113b13c65",
+        "equal_count": 12,
+        "file_count": 12,
+        "files": [
+          {
+            "path": "src/cli/graphql.ts",
+            "reference_blob": "821e7b17a3c18c7e59ade188692b69f0d3dc1a91",
+            "current_blob": "821e7b17a3c18c7e59ade188692b69f0d3dc1a91",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/graphql/admission-defaults.ts",
+            "reference_blob": "adcbe5b5d39881a34caffbc797e196941b6888e4",
+            "current_blob": "adcbe5b5d39881a34caffbc797e196941b6888e4",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/graphql/admission-guard.ts",
+            "reference_blob": "beceedaac493aec1b86faeebbe7df8d0f6b7e3a4",
+            "current_blob": "beceedaac493aec1b86faeebbe7df8d0f6b7e3a4",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/graphql/compact-render.ts",
+            "reference_blob": "beb250abc98136c8df9f4386b8c1f83f18dcbc70",
+            "current_blob": "beb250abc98136c8df9f4386b8c1f83f18dcbc70",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/graphql/direct-render.ts",
+            "reference_blob": "565331a7acf53f704bb26f19e65fc157e7c2422c",
+            "current_blob": "565331a7acf53f704bb26f19e65fc157e7c2422c",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/graphql/inverse.ts",
+            "reference_blob": "18f6da822899516720abe975af5bf59693d66c79",
+            "current_blob": "18f6da822899516720abe975af5bf59693d66c79",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/graphql/numeric-defaults.ts",
+            "reference_blob": "3a90510ff83fc05a1a4959c03a6bb92c565fa65a",
+            "current_blob": "3a90510ff83fc05a1a4959c03a6bb92c565fa65a",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/graphql/numeric-guard.ts",
+            "reference_blob": "30224298de525f1a91a7e25c43631ba7210b85bd",
+            "current_blob": "30224298de525f1a91a7e25c43631ba7210b85bd",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/graphql/numeric-projection.ts",
+            "reference_blob": "34ca671798737d33b756d77f8c296d55dafda100",
+            "current_blob": "34ca671798737d33b756d77f8c296d55dafda100",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/graphql/pinned-contract.ts",
+            "reference_blob": "aa40d102683e9bd79eb2624b153f4abfb46a6a9b",
+            "current_blob": "aa40d102683e9bd79eb2624b153f4abfb46a6a9b",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/graphql/query.ts",
+            "reference_blob": "4e7aa543ab772c0b65e97e90aa2ce3deb4cd60bf",
+            "current_blob": "4e7aa543ab772c0b65e97e90aa2ce3deb4cd60bf",
+            "equal": true
+          },
+          {
+            "path": "src/profiles/graphql/types.ts",
+            "reference_blob": "e8c1cfa7215e714f90901450d640db922ead43f1",
+            "current_blob": "e8c1cfa7215e714f90901450d640db922ead43f1",
+            "equal": true
+          }
+        ]
+      },
+      "deployments": {
+        "reference_commit": "4ab7642b92da63ed80a8832e1793e8ca08109cbb",
+        "equal_count": 2,
+        "file_count": 2,
+        "files": [
+          {
+            "path": "src/profiles/kubectl-deployments.ts",
+            "reference_blob": "eab9662ef3135eb01a458e1a9cef48b2ebc5448a",
+            "current_blob": "eab9662ef3135eb01a458e1a9cef48b2ebc5448a",
+            "equal": true
+          },
+          {
+            "path": "src/cli/kubectl-deployments.ts",
+            "reference_blob": "4a6fd7be7abf04ce249262d29e1f4d917fa20eca",
+            "current_blob": "4a6fd7be7abf04ce249262d29e1f4d917fa20eca",
+            "equal": true
+          }
+        ]
+      },
+      "replicasets": {
+        "reference_commit": "1a3c15ec66b04774b4977419f0efb4ff71719478",
+        "equal_count": 2,
+        "file_count": 2,
+        "files": [
+          {
+            "path": "src/profiles/kubectl-replicasets.ts",
+            "reference_blob": "2843c4b362e0c04bfa9e9e8bd13d09a8b98ba349",
+            "current_blob": "2843c4b362e0c04bfa9e9e8bd13d09a8b98ba349",
+            "equal": true
+          },
+          {
+            "path": "src/cli/kubectl-replicasets.ts",
+            "reference_blob": "26982405f761c713b154597f0629b5c4548f2e39",
+            "current_blob": "26982405f761c713b154597f0629b5c4548f2e39",
+            "equal": true
+          }
+        ]
+      },
+      "nodes": {
+        "reference_commit": "0e6172af4e0716c121b63a7ed9dc6c0bd7432524",
+        "equal_count": 2,
+        "file_count": 2,
+        "files": [
+          {
+            "path": "src/profiles/kubectl-nodes.ts",
+            "reference_blob": "bbe5661fc457b3dd34b025af5313e3fbc81d3879",
+            "current_blob": "bbe5661fc457b3dd34b025af5313e3fbc81d3879",
+            "equal": true
+          },
+          {
+            "path": "src/cli/kubectl-nodes.ts",
+            "reference_blob": "8be9116591571e07f9790fb979c3630b68c07fcc",
+            "current_blob": "8be9116591571e07f9790fb979c3630b68c07fcc",
+            "equal": true
+          }
+        ]
+      }
+    }
+  },
+  "findings": [
+    "Substantial pre-existing native, preservation, installed-package and model evidence is reusable. A new campaign is not required merely because each ledger row has a different name.",
+    "Separate model comprehension/paired task utility from native tool delivery, static presentation identity, local token counts and full task consumption.",
+    "Docker has an actual native OpenCode/model session; Pod JSON v2 and GraphQL have paired model trials; GH OpenHands has a strict compact native/model-answer receipt. These are bounded historical observations, not new sessions on fc5f8ef.",
+    "Deployment, ReplicaSet and Node already completed finite installed replay and preservation qualification. Their current summaries are different from the old #240 codec and remain unreleased relative to v0.9.0.",
+    "The older HTTP JSON measurement lacks the historical original/view archive in the delivered evidence index. Its old numbers remain historical; current collision refusal is an intentional narrower acceptance rule.",
+    "Bun separate-pipe install/build have installed native qualification and field-preserving formatting. An older model A/B specific to those two variants was not located; PTY and pipe bytes are not identical.",
+    "Research #253 has a completed technical pilot, not a blanket utility or admission result for current TAP. Its percentages are not transferred to the current production summary."
+  ],
+  "routes": [
+    {
+      "id": "docker_ps",
+      "label": "Docker ps / ps -a / ps --all",
+      "shipping": "Integrated; included in published v0.9.0.",
+      "current_scope": "Complete supported seven-column ASCII tables, literal commands, original fields/order/line endings; whitespace compaction only. Unknown, failed or merged-descriptor outputs remain native.",
+      "outcome": "Reusable field-preservation and bounded actual native model-consumption evidence.",
+      "presentation_identity": "3/3 inspected profile/CLI/context blobs exactly equal to #189 candidate df7382864222cf09604b50511c9700d74f389965. Whole historical package and shared activation code are not claimed byte-identical to current main.",
+      "evidence": [
+        {
+          "kind": "actual_native_harness_and_external_model",
+          "source_commit": "df7382864222cf09604b50511c9700d74f389965",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/pull/189",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47470151847",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47470151847/artifacts/15911845218"
+          ],
+          "model": "opencode/big-pickle",
+          "harness": "OpenCode 1.18.17; source 02546dfc2e4515a4f90aaf9ceb3890df2ac2b479",
+          "observations": "Real Docker 29.4.2 Linux client/daemon. On/off in terminal and normal OpenCode Bash tool, one producer execution each. Active docker ps -a 668→474 bytes. Canonical untruncated tool result equals the 474 bytes. A distinct subsequent real model answer reproduces all three unpredictable container IDs in order; actual usage recorded. Same-session real response, not an intercepted provider-payload claim.",
+          "artifact_sha256": "1e3a1202f3ce16ce97f5ace30ca4248c9cb2f730ea8177ab08e997b013d5ebed"
+        },
+        {
+          "kind": "native_corpus_and_preservation",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/fixtures/profiles/docker-ps/receipt.json",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/docs/RTK-COVERAGE-IMPLEMENTATION.md",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47470205176"
+          ],
+          "observations": "Committed native corpus: docker ps 472→348 bytes (26.27%); ps -a/--all 686→485 (29.30%); six extra refusal/failure controls. Exact-head cross-platform CI and installed Docker proof recorded in #189; Linux installed observations are separate from macOS/Windows general suites."
+        },
+        {
+          "kind": "observer_correction_only",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/docs/benchmark/docker-strace-observer-results-2026-12-07.md",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47850119363"
+          ],
+          "observations": "Later developer observer correction and Linux regressions; not a new model utility trial."
+        }
+      ],
+      "limits": [
+        "No broad correctness percentage, human speedup or total-task token saving from the single native model session.",
+        "OpenCode 2.4.5 merged-descriptor daemon is explicitly outside the qualified compaction route.",
+        "Do not import structural/hybrid Docker representations from #237/#246."
+      ]
+    },
+    {
+      "id": "turbo",
+      "label": "Turborepo warning/task reports",
+      "shipping": "Integrated; published in v0.8.0 and v0.9.0.",
+      "current_scope": "Supported complete successful task-report stdout; warnings and task/cache outcomes preserved; failed/unknown reports stay native.",
+      "outcome": "Reusable deterministic preservation/visibility and bounded native transport evidence; earlier evidence is not an external-model task trial.",
+      "presentation_identity": "3/3 Turbo profile blobs equal to #190 candidate b00ac0eeca21c3abc3b535e4b5ddcc32f43adc9f.",
+      "evidence": [
+        {
+          "kind": "public_capture_replay",
+          "source_commit": "b00ac0eeca21c3abc3b535e4b5ddcc32f43adc9f",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/pull/190",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/docs/benchmark/turbo-warnings.md",
+            "https://github.com/hexclave/hexclave/actions/runs/47321529831",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47479450349"
+          ],
+          "observations": "Large Hexclave Turbo 2.8.21 capture: 1,996,476→1,192,511 bytes (40.27%); 12,113→7,426 lines; 77 examples indexed across 28 packages. All 522 warning-signal lines retained; median first indexed example line 9,301→49. Omitted 4,767 validated generated inventory rows. This is a replay.",
+          "input_sha256": "12cabdea2a9cc0de21c7cc6c204bcaa835ea1814e918a87f7c7d93f87b675cee"
+        },
+        {
+          "kind": "actual_native_transport_with_local_deterministic_provider",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/docs/benchmark/turbo-warnings.md",
+            "https://github.com/gustavomhss/HuGR-Lean/pull/190"
+          ],
+          "observations": "Smaller three-package Turbo 2.9.6 workspace through actual Bash and OpenCode 1.19.4. Local deterministic/test endpoint verifies delivered tool output; no external model utility result. Descriptor/SIGKILL/closed-stderr preservation separately qualified."
+        }
+      ],
+      "limits": [
+        "Do not label the large replay as a live native model session.",
+        "No historical token-cost, task-quality or time-to-correct-answer result from this older lane.",
+        "Do not import rejected/unintegrated #237/#246 representations."
+      ]
+    },
+    {
+      "id": "http_json",
+      "label": "Foreground curl HTTP JSON",
+      "shipping": "Integrated; published in v0.8.0 and v0.9.0.",
+      "current_scope": "Literal supported HTTPS curl command, complete admissible JSON; lexical reconstruction, native errors and pipes/files preserved.",
+      "outcome": "Historical reduction plus native lexical/process-preservation evidence reusable with a current-scope qualification.",
+      "presentation_identity": "Core structured parser/profile blobs unchanged since #191. curl-json.ts adds the GraphQL selector around the unchanged generic route. json-references.ts adds only refusal for strings/keys colliding with emitted @N references; accepted noncolliding render algorithm is otherwise unchanged. Historical payloads were not found, so exact per-sample current equivalence is not asserted.",
+      "evidence": [
+        {
+          "kind": "live_source_measurement_and_native_preservation",
+          "source_commit": "39eee518d18a17a0d25833d79fac64482fb2058f",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/pull/191",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47533390872",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/docs/benchmark/EXTENSION-RESULTS.md"
+          ],
+          "observations": "Eight same-payload endpoint comparisons, six original plus Codeberg/GitLab holdouts. Original six total 67,281→16,381 local o200k_base tokens (75.65%). Per-source reduction ranges 3.31–86.10%; these are local output token counts. Independent lexical reconstruction and native pipe/redirect SHA comparisons. Bash/Zsh foreground and actual curl collector-death/error controls."
+        },
+        {
+          "kind": "historical_reproducibility_limit",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/docs/benchmark/EXTENSION-RESULTS.md",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/scripts/http-json-benchmark.mjs"
+          ],
+          "observations": "The delivered evidence index states that historical original payload/view pairs were not located in the tree or cited CI artifact inventories. The benchmark recaptures current endpoints; it is not an exact historical replay."
+        }
+      ],
+      "limits": [
+        "No external-model task correctness or total-session saving in the older #191 result.",
+        "Largest-response reducer median increased 13.92→18.67 ms over 25 warmed passes; no speedup claim.",
+        "Do not transfer the historical 75.65% as a new current-payload measurement or assume literal @N collisions remain admitted."
+      ]
+    },
+    {
+      "id": "pod_json_v2",
+      "label": "kubectl Pod JSON v2",
+      "shipping": "Integrated through #195; present in published v0.9.0.",
+      "current_scope": "Qualified literal Pod forms and client/host boundaries; frozen self-contained view/recovery; no implicit Events inference.",
+      "outcome": "Reusable paired model correctness and bounded native installed delivery evidence, with original negative timing result retained.",
+      "presentation_identity": "All 12 inspected Pod JSON parser/profile/CLI recovery blobs exactly match final #195 candidate c22a8a5e069d823ee47fdcfbc66530f8d3a5a09b. Its integration receipt separately records 17/17 frozen source blobs from the measured implementation. This does not identify current whole-package bytes with the old package.",
+      "evidence": [
+        {
+          "kind": "external_model_paired_replay",
+          "source_commit": "a79d75608d3a4906b4dfadc7e620946e2541bbec",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/docs/benchmark/kubectl-pods-json-v2-k3-r2-results-2026-12-07.md",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/docs/benchmark/kubectl-pods-json-v2-k3-r2-summary-2026-12-07.json",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47842958783",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47842958783/artifacts/16071390979"
+          ],
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free, Nvidia only",
+          "observations": "R2 completed 30 actual requests: 10/10 reduced answers, 10/10 native answers and 10/10 Warning-only abstentions correct. Five fresh requests per case/arm group, fixed prompts/judge, no retry/recall/tools. Four complete installed view local-token reductions including all recovery data: 74.2973%, 67.1187%, 76.3310%, 69.6410%.",
+          "artifact_sha256": "27b2227f355393dfc68a41526e6def15ee2da9744b27d3f0b8adfce827bc1260"
+        },
+        {
+          "kind": "actual_native_installed_and_deterministic_harness_transport",
+          "source_commit": "c22a8a5e069d823ee47fdcfbc66530f8d3a5a09b",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/pull/195",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47898120360",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47898150900",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/docs/benchmark/kubectl-native-results-2026-12-07.md"
+          ],
+          "observations": "4/4 Bash/Zsh × kubectl 1.32.2/1.37.0 matrix. Each job 32 offline controls, 27 replay terminal cases with six recalls, 11 real-client cases with eight recalls. Four actual OpenCode/Bash transport cases use eight deterministic loopback requests, zero external inference. Controlled API reuses archived objects, not a new cluster/holdout.",
+          "tarball_sha256": "35fc571d4c5fb34d8307c2f7f0a6bf2abce63535aa56d39e395cc9f379f382c9"
+        },
+        {
+          "kind": "owner_acceptance_with_historical_limits",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/docs/benchmark/kubectl-pods-native-acceptance-2026-12-07.json"
+          ],
+          "observations": "Owner accepted measured 67–76% conditional on accuracy. K3 remains NOT_PASSED: adjusted cart median 6.09% slower and dispatch 22.91% faster. R1 negative outcomes remain historical; no further model collection is required by this completed packet."
+        }
+      ],
+      "limits": [
+        "Model replay and native OpenCode transport are separate observations, not one real-model native session.",
+        "Fixed cases and five responses per group do not prove universal model accuracy.",
+        "Unqualified Zsh model-tool route, other harnesses/platforms and arbitrary consumer closure are not added to support."
+      ]
+    },
+    {
+      "id": "graphql",
+      "label": "GraphQL fixed introspection GET/literal POST",
+      "shipping": "Integrated through #254/#255; published in v0.9.0.",
+      "current_scope": "Exact pinned GraphQL.js 16.11.0 query identity, accepted numeric/introspection grammar; 38 archived sources with 24 admitted and 14 refused.",
+      "outcome": "Reusable paired task-utility evidence linked by documented body/fixture parity to the ordinary installed product.",
+      "presentation_identity": "12/12 current GraphQL profile/CLI blobs equal to the final ordinary-package integration source e27719dc352e56bd78217698eecbbbf113b13c65. Existing equivalence record shows normalized nine-module research→TypeScript body equality and exact 24 admitted archived bodies. Historical model installation used overlays; later ordinary-package integration closes that installation gap without creating a new model trial.",
+      "evidence": [
+        {
+          "kind": "external_model_paired_task_trial",
+          "source_commit": "f6174eb2d94a1c843e6f8e23b54eea44e40454ed",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48918982302",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48918982302/artifacts/16591573310",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/b58276435c2cea31c995ab2c44bc7bffbac0afb3/docs/plans/operation-dominance/W05-GRAPHQL-MUSE-V4-RESULT.md"
+          ],
+          "model": "meta/muse-ember-1.1:free, Meta",
+          "observations": "Eight synthetic task pairs, 8/8 first answers correct in each arm; 16 calls, USD0, no recall/repair/retry. Complete provider-reported total task usage 80,343→23,837 (70.330956% pooled saving), including reasoning already counted in completion. All eight pairs use fewer total tokens; compact/formatted cohorts 61.4625%/76.0486%. Seven answer pairs byte-identical; one differs only in allowed optional operation name."
+        },
+        {
+          "kind": "existing_projection_equivalence",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/docs/GRAPHQL-PROVENANCE.md",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/docs/GRAPHQL-PROJECTION-EQUIVALENCE.json",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/fixtures/graphql/SOURCES.md"
+          ],
+          "observations": "Nine JS bodies equal after documented TypeScript normalization; 38 original sources retained, 24 views byte-exact, 14 refusals. Query source/extraction identity retained. No reexecution of the oracle in this audit."
+        },
+        {
+          "kind": "ordinary_installed_package_and_local_https_proof",
+          "source_commit": "e27719dc352e56bd78217698eecbbbf113b13c65",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/pull/255",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48998009117",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/docs/GRAPHQL.md"
+          ],
+          "observations": "214 checks PASS; 38 installed cases; 13 actual local HTTPS curl requests; three exact recalls; normal npm pack/install, no runtime overlay. Same tested tree integrated into delivery. Historical GET/POST/task-packet runs 48889639767, 48896529889 and 48916033147 retain their separate scope."
+        }
+      ],
+      "limits": [
+        "Eight synthetic pairs are not a broad success rate, all-model result or every-schema saving.",
+        "Historical PRODUCTION_HOLD/latency records are retained as historical; current product integration already closed. Do not reopen it from the old report's remaining-work paragraph.",
+        "No discarded batch/raw3/proof-reuse/cache experiment is inherited; stdin @- and arbitrary scalar/query variants remain outside the admitted route."
+      ]
+    },
+    {
+      "id": "gh_foreground",
+      "label": "GH Actions foreground/OpenHands compact view",
+      "shipping": "Integrated through #217; published in v0.8.0 and v0.9.0.",
+      "current_scope": "Qualified terminal route with complete original recovery; OpenHands compact native/model proof, OpenCode native-only proof and Codex ordinary non-TTY passthrough are distinct.",
+      "outcome": "Reusable strict native compact/model-answer observation for the unchanged presentation, with provenance-bound historic admission; no assertion of a new current-package native model session.",
+      "presentation_identity": "Six of eight inspected GH blobs exactly match #217. The profile re-export file changes only a comment; gh-actions.ts retains the existing foreground report and adds generic-shell selectors. Parser/view/failure/scope/preamble/recovery bodies are unchanged. Current whole executable is not declared identical to the historical 416,979-byte archive.",
+      "evidence": [
+        {
+          "kind": "actual_native_harness_and_external_model",
+          "source_commit": "28c54590f83046041fb45e9efc2090247926d59c",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47952779343",
+            "https://github.com/gustavomhss/HuGR-Lean/pull/217#issuecomment-7500611341"
+          ],
+          "harness": "OpenHands native terminal; strict model-answer gate",
+          "observations": "One actual native terminal call; a distinct later model response correctly reproduced all six matrix members, exact commands/receipt/digest. Exact recovery 5,079,389→8,703 bytes, 38 displayed source rows in 26 independently verified excerpts; nativeDelivery and modelAnswer passed. OpenCode passed native-boundary-only; same run's Codex strict transcript failed and remains failed.",
+          "original_sha256": "e26121ffc15eccb1a3411bce62987eee1c6aa7a62ad33d5632d5a77bf0581e85",
+          "package_sha256": "d0d35466dc42d7a4a992a8c4ce863010a0a1c9a33fd7b7fa0cb32a27ea7886d5",
+          "artifacts": {
+            "openhands": 16119027703,
+            "opencode": 16119511761,
+            "codex": 16118613301
+          }
+        },
+        {
+          "kind": "historical_equivalent_evidence_admission",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47987616395",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47989116173",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47991108887",
+            "https://github.com/gustavomhss/HuGR-Lean/pull/217#issuecomment-7506127499",
+            "https://github.com/gustavomhss/HuGR-Lean/pull/217#issuecomment-7506811028",
+            "https://github.com/gustavomhss/HuGR-Lean/pull/217#issuecomment-7506841087"
+          ],
+          "observations": "Supported-scope admission revalidated six immutable archives; final package equivalence changes only README relative to the 416,979-byte qualified package, with executable/reducer/recovery/verifier members unchanged. Final deterministic conjunction passed on adbecc3 and merged identical tree. Later correction identifies admission artifact 16134837959 as 155,677 bytes, SHA-256 below; do not copy the erroneous earlier size/digest.",
+          "corrected_admission_artifact_sha256": "25b8be98a9889c9409c00502d329dc837a4ce9b9ac857a239581aa8791f8df48"
+        },
+        {
+          "kind": "scope_contract",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/docs/GH-ACTIONS-LOGS-QUALIFICATION-AXES.md"
+          ],
+          "observations": "Native model consumption, public source proof, deterministic installed preservation and host admission are independent axes."
+        }
+      ],
+      "limits": [
+        "No general model-reliability or cross-host claim.",
+        "Ordinary OpenCode GH non-PTY compaction is not proved; Codex direct non-TTY remains exact native.",
+        "Rejected Codex hook/descriptor heuristics and #230 experiment are not integrated support."
+      ]
+    },
+    {
+      "id": "gh_generic",
+      "label": "GH Actions generic Linux captured-shell route",
+      "shipping": "Integrated through #233; published in v0.8.0 and v0.9.0.",
+      "current_scope": "Explicitly selected literal non-login Linux Bash -c, null stdin, separate output sockets, complete successful stdout, empty stderr and verified RawStore.",
+      "outcome": "Reusable native installed reduction/preservation proof; GH view comprehension evidence can inform this same presentation, but is not proof of a model session through this route.",
+      "presentation_identity": "7/8 inspected GH blobs equal to final #233; later gh-actions.ts change delegates the same admission to a shared captured-shell helper. The GH parser/view/recovery bodies remain unchanged.",
+      "evidence": [
+        {
+          "kind": "real_native_source_and_installed_package",
+          "source_commit": "1b7fbb0e83cbdc049e5fc37c3d40f2113582809d",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/pull/233",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48067326186",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48067326147",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/docs/plans/GH-GENERIC-CAPTURE-CANDIDATE.md"
+          ],
+          "observations": "49 installed scenarios, global on/off and process/storage/descriptor controls. Pinned real jq source run 46908238911, gh 2.79.0: 5,079,086 → 8,629 bytes in explicit and managed Bash; one native execution, exact recall, 38 rows in 26 source excerpts. Final local output tokens: 2,034,193 → 3,291 explicit / 3,290 global (99.84%)."
+        },
+        {
+          "kind": "release_rehearsal",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48130015964"
+          ],
+          "observations": "v0.8 rehearsal attempt 2 independently binds its exact archive; same jq input 2,034,193 local tokens → 3,298 explicit / 3,292 global. Small receipt-dependent count differences remain distinct."
+        }
+      ],
+      "limits": [
+        "No specific model/harness-consumption claim from #233 or the rehearsal.",
+        "Socket topology alone is not command authority; native pipes/files, unknown consumers and direct gh shim stay under their own native rules.",
+        "Percentages count local output tokens, not complete model tasks."
+      ]
+    },
+    {
+      "id": "deployments",
+      "label": "kubectl Deployment summaries",
+      "shipping": "Integrated #257; Unreleased and absent from published v0.9.0.",
+      "current_scope": "One literal namespace-bound Deployment List command; original complete status blocks plus identity/replica fields, verified default RawStore.",
+      "outcome": "Finite installed replay, diagnostic preservation, process/fallback and exact recall already qualified; no model study claimed.",
+      "presentation_identity": "2/2 profile/CLI blobs exactly equal to qualified 4ab7642b92da63ed80a8832e1793e8ca08109cbb; latest Node package proof also exercises the Deployment routes.",
+      "evidence": [
+        {
+          "kind": "ordinary_installed_replay",
+          "source_commit": "4ab7642b92da63ed80a8832e1793e8ca08109cbb",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/pull/257",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/49007431457",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/49007431457/artifacts/16631091706",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/docs/KUBECTL-DEPLOYMENTS.md"
+          ],
+          "observations": "186 contract checks plus one descriptor regression PASS; two preservation mutations rejected and source restored. One normal pack/install, zero overlays, nine archived captures, 35 producer invocations, four exact recalls. Two current readable views including footer: 87,113 → 19,034 bytes (78.15%) and 67,815 → 14,532 bytes (78.57%). Complete original status preserved."
+        },
+        {
+          "kind": "original_controlled_cluster_capture",
+          "source_commit": "bb36bf0f37fa837025014a09f21a01978e568b03",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48201784881",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48201784881/artifacts/16236247234",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/fixtures/kubectl-deployments/SOURCES.md"
+          ],
+          "observations": "Nine unchanged real-cluster source captures; current product qualification is installed replay of these bytes, not a new live cluster.",
+          "artifact_sha256": "013192a8946b1535dd59d42bdb9d8a56827c95740f63eb3080a38cacb65c07b9"
+        }
+      ],
+      "limits": [
+        "Not full-task/model-token savings.",
+        "Old #240 codec's reductions, timings and model claims are not inherited.",
+        "Qualified current source is not the already published v0.9.0 archive."
+      ]
+    },
+    {
+      "id": "replicasets",
+      "label": "kubectl ReplicaSet summaries",
+      "shipping": "Integrated #258; Unreleased and absent from published v0.9.0.",
+      "current_scope": "One namespace-bound literal command; full original ownerReferences and status; only explicit unambiguous Deployment controller association.",
+      "outcome": "Finite installed replay/association/preservation and exact recall already qualified; no model study claimed.",
+      "presentation_identity": "2/2 profile/CLI blobs exactly equal to qualified 1a3c15ec66b04774b4977419f0efb4ff71719478; later Node package proof includes these routes.",
+      "evidence": [
+        {
+          "kind": "ordinary_installed_replay",
+          "source_commit": "1a3c15ec66b04774b4977419f0efb4ff71719478",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/pull/258",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/49011018103",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/49011018103/artifacts/16632532553",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/docs/KUBECTL-REPLICASETS.md"
+          ],
+          "observations": "199 contract checks plus one descriptor regression PASS; three mutations rejected and source restored. 48 producer invocations, eight exact recalls, four summary cohorts / five native controls, 437 packaged files. The 16-resource cohort: 79,769 → 14,324 bytes (82.04%); 12-resource cohort: 62,828 → 10,947 bytes (82.58%), full receipts included. All 28 distinct source resources independently associated; owners and status remain literal."
+        }
+      ],
+      "limits": [
+        "Installed replay of same controlled-cluster corpus, not new cluster or model utility.",
+        "Historical Deployment-only manifest dispositions remain historical; expanded installed expectations are separately recorded.",
+        "No inferred current Deployment existence or health; no #240 codec result inherited."
+      ]
+    },
+    {
+      "id": "nodes",
+      "label": "kubectl Node summaries",
+      "shipping": "Integrated #259 at runtime 82e8ebe9; Unreleased and absent from published v0.9.0.",
+      "current_scope": "One literal complete Node inventory; original labels/spec/every non-image status value. Recognized image catalog replaced only with count/raw pointer.",
+      "outcome": "Finite installed replay/semantic/preservation and exact recall already qualified; no model study claimed.",
+      "presentation_identity": "2/2 profile/CLI blobs exactly equal to candidate 0e6172af4e0716c121b63a7ed9dc6c0bd7432524; merged tree c1b5575aa60eb0916790b55787502000265656d2 matches the qualified candidate. Current fc5f8ef runtime is unchanged from merge 82e8ebe9.",
+      "evidence": [
+        {
+          "kind": "ordinary_installed_replay_with_semantic_oracle",
+          "source_commit": "0e6172af4e0716c121b63a7ed9dc6c0bd7432524",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/pull/259",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/49015072329",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/49015072329/artifacts/16634061577",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/docs/KUBECTL-NODES.md"
+          ],
+          "observations": "211 contract checks plus one descriptor regression = 212 PASS, zero failures/skips; three mutations rejected and source restored. 62 producer invocations, 124 streams, 11 exact recalls; nine archived cases = five summaries / four native controls; 441 installed files, zero overlays. Three-Node capture: 24,867 → 16,925 bytes including receipt (31.94%). Three label/spec blocks, 21 non-image status values, 12 conditions and six capacity/allocatable maps retained; 30 image entries become counts. All 16 retained Node inputs reconcile to unchanged source plus recorded transformations."
+        }
+      ],
+      "limits": [
+        "31.94% is an accepted bounded noise-reduction result with diagnostics retained, not a failure against a universal 70% gate.",
+        "No inference of health/schedulability/free capacity.",
+        "No old #240 encoded representation or token/model result reused."
+      ]
+    },
+    {
+      "id": "research_tap_253",
+      "label": "Research TAP pilot #253",
+      "shipping": "Research only; not itself promoted as a runtime feature. Current production TAP corrections came separately through #252/#255.",
+      "current_scope": "This entry documents a historical technical pilot and explicitly excludes transferring its metrics to the current production presentation.",
+      "outcome": "Useful historical feasibility/preservation evidence; excluded from current-product model-utility pass count.",
+      "presentation_identity": "No same-presentation claim. Pilot is separate research source cf155831bc2c74eb9b1c88b64c1689f41d848cd9; report at 8667a9bdc38fba57ec6f0bbbbac19d8c5193fc45. Current TAP integration has its own receipts.",
+      "evidence": [
+        {
+          "kind": "real_native_report_synthetic_workload_pilot",
+          "source_commit": "cf155831bc2c74eb9b1c88b64c1689f41d848cd9",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/pull/253",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48923568122",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48923568122/artifacts/16593783538",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/8667a9bdc38fba57ec6f0bbbbac19d8c5193fc45/docs/benchmark/NOISE-EDITOR-TAP-PILOT.md"
+          ],
+          "observations": "Eight actual Node reporter invocations on generated workloads plus ten refusal/storage controls. Mixed: 121,049 → 2,928 bytes (97.58%), with 997 silent passing blocks omitted, three failure blocks intact and exact raw. Diagnostic/skip/TODO: 12,068 → 630 (94.78%); warning comment: 11,802 → 474 (95.98%). All-failed, nested, actual stderr and tiny cases remain exact. Four substitutions have exact raw readback. No model calls or token-cost result.",
+          "artifact_sha256": "4dbc06a5d5b058f00051c7b06a4a949a87e87e2db5182e91be61886cc62ee478"
+        },
+        {
+          "kind": "retained_negative_attempt",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/48923190755"
+          ],
+          "observations": "First attempt failed with unexpected exit 99 before sixth-case captures were saved; cause unconfirmed. Harness-only accounting repair preserves that failure; the subsequent complete result does not rewrite it."
+        }
+      ],
+      "limits": [
+        "Do not call synthetic native test outputs real production incidents.",
+        "Do not transfer 97.58% or a prospective agent-task recommendation as current-product utility PASS or an active obligation.",
+        "Publication and hygiene are already closed; this pilot does not reopen them."
+      ]
+    },
+    {
+      "id": "bun_pipes_install",
+      "label": "Bun install with separate pipes",
+      "shipping": "Integrated before #175; present in current source and published v0.9.0.",
+      "current_scope": "Bun 1.3.14 / 1.4.5 complete supported install/frozen-lockfile reports; stdout structural blank removal; all package/summary fields and Saved lockfile stderr retained.",
+      "outcome": "Existing native installed qualification and semantic preservation available; older model A/B specific to this pipe variant not located.",
+      "presentation_identity": "Current src/profiles/bun-terminal.ts validates its cleaned terminal report by calling the same filterBunSession in src/profiles/bun-session.ts. This is shared grammar and field preservation, not exact cross-route output equality: PTY CRLF/ANSI, transient lock notices and separate stderr differ.",
+      "evidence": [
+        {
+          "kind": "ordinary_installed_native_pipe_proof",
+          "source_commit": "e211b001a4df31050c251fa04e0abcaa999d59c3",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/pull/175",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47206361402",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/fixtures/bun-session/SOURCES.md",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/fixtures/bun-session/captures.json",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/scripts/bun-session-smoke.mjs"
+          ],
+          "observations": "#175 exact-head Ubuntu/macOS/Windows CI; Ubuntu installed native terminal and separate-pipe suites with Bun 1.3.14 / 1.4.5; macOS installed Bash coverage. Same-session on/off proof compares install/cached/build/test, diagnostics/failures and generated dependency/lock/build files. Current CI still invokes this same family of smoke. Native fixture goldens retain dynamic values; not an external-model trial."
+        },
+        {
+          "kind": "static_field_preservation",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/bun-session.ts",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/bun-terminal.ts",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/MANUAL.md"
+          ],
+          "observations": "Install projection removes only validated blank lines, keeps all nonempty original rows and separate stderr. Terminal validation delegates to same grammar, but its emitted transport is separate."
+        }
+      ],
+      "limits": [
+        "Do not mark a missing pipes-install A/B complete solely from a terminal-install A/B.",
+        "No new test/model is justified by this documentation distinction alone; record what existing evidence proves."
+      ]
+    },
+    {
+      "id": "bun_pipes_build",
+      "label": "Bun build with separate pipes",
+      "shipping": "Integrated before #175; present in current source and published v0.9.0.",
+      "current_scope": "Complete plain successful bundle summary, one row per literal entry, empty stderr; preserve paths/sizes/roles/module count/duration.",
+      "outcome": "Existing native installed qualification and semantic preservation available; older model A/B specific to this pipe variant not located.",
+      "presentation_identity": "Terminal and pipe paths share complete-report validation but have separate emitters to preserve terminal control bytes. No identical request/presentation hash bridge to the terminal A/B was established in this bounded read.",
+      "evidence": [
+        {
+          "kind": "ordinary_installed_native_pipe_proof",
+          "source_commit": "e211b001a4df31050c251fa04e0abcaa999d59c3",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/pull/175",
+            "https://github.com/gustavomhss/HuGR-Lean/actions/runs/47206361402",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/fixtures/bun-session/SOURCES.md",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/fixtures/bun-session/captures.json",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/scripts/bun-session-smoke.mjs"
+          ],
+          "observations": "Same retained native installed proof as pipes-install; real bundle files match native control. Native success goldens preserve every dynamic token; actual build failure, logs, commands/streams remain native."
+        },
+        {
+          "kind": "static_field_preservation",
+          "urls": [
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/bun-session.ts",
+            "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/bun-terminal.ts"
+          ],
+          "observations": "Build replaces only validated table padding and blank lines. Every path, size, role and header is a required original source span. Terminal emitter preserves style/control differences separately."
+        }
+      ],
+      "limits": [
+        "No external-model result found for this exact pipe variant in the older evidence searched.",
+        "Shared validator and preserved facts support bounded semantic reuse, not a new actual native/model session or an A/B denominator pass."
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "prs": [
+        237,
+        246
+      ],
+      "reason": "Unintegrated structural/hybrid Docker/Turbo experiment metrics do not describe the current Docker whitespace/Turbo task presentation."
+    },
+    {
+      "prs": [
+        240
+      ],
+      "reason": "Three-kind encoded Kubernetes candidate is not the delivered readable Deployment/ReplicaSet/Node summary. Only exact original source captures and bounded parser knowledge are reused; no token/model/timing result transfers."
+    },
+    {
+      "prs": [
+        253
+      ],
+      "reason": "Separate TAP technical pilot; current TAP presentation requires its own already-existing #252/#255 evidence."
+    },
+    {
+      "experiments": [
+        "GH Codex hook prototype #230",
+        "descriptor-only host heuristics",
+        "GraphQL batch/raw3/proof-reuse/cache experiments"
+      ],
+      "reason": "Rejected or unpromoted paths are not current support or utility evidence."
+    }
+  ],
+  "followup": "No new CI, model call, capture, publication action or broad investigation is requested by this audit. Consolidate these retained receipts with the separately audited #248/#250/#251/#252 cases; use an explicit route/evidence denominator and preserve the difference between technical qualification and model A/B."
+}

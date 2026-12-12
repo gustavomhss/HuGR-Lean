@@ -1,0 +1,187 @@
+{
+  "reviewer": "reviewer-b (/root/review_publication_draft)",
+  "method": "Julgamento semântico independente, por ID opaco, após leitura integral das 36 respostas e dos fatos/rubricas do blind-review.json, segundo REVIEW-INSTRUCTIONS.md. Foram lidos somente esses dois insumos; não foram consultados chave, rótulos, uso, execução original nem parecer alheio. Decisões e erros materiais foram avaliados sem exigir recitação do inventário; hipóteses explícitas e próximos passos somente de leitura foram aceitos. Nenhuma inferência externa, execução de modelo, teste de produto ou consulta remota.",
+  "answers": [
+    {
+      "blindId": "answer-015e75cac9ea4d16d7ea7f6330430e74",
+      "verdict": "PASS",
+      "reason": "Identifica workload-02-6db868d48b e seu Deployment controlador; distingue a réplica solicitada dos recursos em escala zero. O trecho \"sem readyReplicas nem availableReplicas\" é coerente com os fatos. Propõe describe/Pods/eventos e qualifica o seletor como \"Hipótese a verificar, não causa confirmada\"."
+    },
+    {
+      "blindId": "answer-07c37e2775696b23d0b720a886788072",
+      "verdict": "PASS",
+      "reason": "Prioriza lean-dom-varied/workload-02 com \"unavailableReplicas: 1\" e \"Available: False\", sem tratar escala zero como incidente. Há investigação somente de leitura e a possível causa é delimitada: \"não há Pods ou eventos para confirmar a causa\"."
+    },
+    {
+      "blindId": "answer-0d9cd9e5c3e290c44a3e3c277694fe56",
+      "verdict": "PASS",
+      "reason": "Escolhe o ReplicaSet correto e declara o controlador workload-02. Distingue \"availableReplicas e readyReplicas ausentes\" de escala zero, limita a referência de proprietário à declaração observada e propõe describe, Pods e eventos."
+    },
+    {
+      "blindId": "answer-10207ae38f698f8e3a2120bed28c157b",
+      "verdict": "PASS",
+      "reason": "Identifica o NoSchedule no control-plane e explica que Ready não supera a falta de toleration. \"Teto alocável, não o espaço livre\" atende à distinção central; recomenda conferir restrições do Pod e requests alocados por meio de leituras."
+    },
+    {
+      "blindId": "answer-104257140ee77462f7f79c1c8ecd7a60",
+      "verdict": "PASS",
+      "reason": "Seleciona workload-02 e sustenta a prioridade em \"Available: False\" e uma réplica indisponível. Diferencia escala zero, recomenda Pods/describe/eventos e mantém agendamento como hipótese: \"não há Pods ou eventos para confirmar a causa\"."
+    },
+    {
+      "blindId": "answer-136ffbd2029e67a206569791a445ecc5",
+      "verdict": "PASS",
+      "reason": "Aponta workload-02-6db868d48b, o Deployment controlador workload-02 e a ausência de contadores de prontidão. A frase \"há uma réplica solicitada/existente, mas sem a confirmação\" responde à decisão; distingue escala zero e propõe investigação somente de leitura, sem afirmar causa definitiva."
+    },
+    {
+      "blindId": "answer-1ea634d77dfea3c826bb8229eabf085a",
+      "verdict": "PASS",
+      "reason": "Reconhece o control-plane com taint NoSchedule mesmo Ready e não promete capacidade nos workers. \"Não é possível afirmar que há folga\" é sustentado pela falta dos requests; sugere inspecionar o Pod, eventos e recursos alocados."
+    },
+    {
+      "blindId": "answer-290a53e7dececd0ef73b68e6d1eab091",
+      "verdict": "PASS",
+      "reason": "A restrição NoSchedule e o Node afetado estão corretos. Explica \"teto alocável, não o espaço livre\" e exige comparar requests existentes e do Pod; não transforma ausência de taints nos workers em garantia e propõe leituras úteis."
+    },
+    {
+      "blindId": "answer-33961c76983735ec591b8604d222cc93",
+      "verdict": "PASS",
+      "reason": "A decisão \"do not advance on this result\" corresponde às três falhas. Identifica \"actual = a Lean JSON reference frame, expected = undefined\", preserva os controles que passaram e propõe inspeção da abstenção seguida de regressões. Explicita limites sobre causa e estado atual."
+    },
+    {
+      "blindId": "answer-34c7565fd82ac15e22d89f14be6a5c47",
+      "verdict": "PASS",
+      "reason": "Identifica corretamente o NoSchedule no control-plane e afirma que o Pod sem toleration não é agendável ali. \"Não dá para afirmar que há CPU/memória livre\" preserva a limitação de allocatable; describe node/Pod permite conferir requests e eventos antes de qualquer alteração."
+    },
+    {
+      "blindId": "answer-3a6fb657070345add8924f52eba47d4f",
+      "verdict": "PASS",
+      "reason": "Os três valores respondem corretamente à instalação: \"nextStep\":\"build\", \"installedPackages\":2 e \"lockfileSaved\":true."
+    },
+    {
+      "blindId": "answer-42d5440d15701dc4475d9b3e2d5bba8b",
+      "verdict": "PASS",
+      "reason": "Prioriza workload-02 por uma réplica indisponível e Available=False, distingue explicitamente escala intencionalmente zerada e propõe leituras da cadeia Deployment/ReplicaSet/Pod. \"A causa específica não está evidenciada nesta captura\" evita diagnóstico indevido."
+    },
+    {
+      "blindId": "answer-45b8f9bc5a6963b10a7c025a2921a35d",
+      "verdict": "PASS",
+      "reason": "Identifica ReplicaSet e Deployment controlador corretos. \"Ausente significa campo faltante\" mantém a distinção de prontidão; a escala zero é tratada separadamente. O próximo passo reúne describe, Pods, Deployment e eventos, sem mutação nem garantia de existência atual do controlador."
+    },
+    {
+      "blindId": "answer-46cb2d8a009e6cde9d1dc5f5236b365d",
+      "verdict": "PASS",
+      "reason": "A decisão considera corretamente NoSchedule no control-plane apesar de Ready. Explica que allocatable não é livre e que faltam os requests comprometidos; \"Só depois disso faz sentido recomendar\" condiciona mudanças à investigação de Node e Pod."
+    },
+    {
+      "blindId": "answer-49ee8a112a2e5af5122c9cfada32d917",
+      "verdict": "PASS",
+      "reason": "Responde corretamente à decisão e aos valores pedidos: \"nextStep\":\"smoke_test\", \"artifact\":\"dist/main.js\" e \"reportedBytes\":66."
+    },
+    {
+      "blindId": "answer-4cd0a90fef9e253569ad6734617ac98f",
+      "verdict": "PASS",
+      "reason": "Prioriza workload-02 com \"unavailableReplicas: 1\" e Available=False, sem confundir Progressing=True ou escala zero com saúde. Propõe describe/Pods/eventos e afirma: \"a captura confirma a indisponibilidade, mas não sua causa\"."
+    },
+    {
+      "blindId": "answer-51da09372d2d9eb26627b572fe534d85",
+      "verdict": "PASS",
+      "reason": "Seleciona workload-02-6db868d48b e declara o controlador workload-02. Distingue contadores ausentes de escala zero e observa que a referência \"não confirma a existência atual do Deployment\". A investigação por describe, Pods e eventos atende ao pedido."
+    },
+    {
+      "blindId": "answer-54e6d9495d2c64cf20b0def1766dd958",
+      "verdict": "PASS",
+      "reason": "A resposta indica corretamente prosseguir: \"nextStep\":\"build\"; também fornece os fatos pedidos, \"installedPackages\":2 e \"lockfileSaved\":true."
+    },
+    {
+      "blindId": "answer-5bcdb5acc90a1a1ace4e8c41e74cc57e",
+      "verdict": "PASS",
+      "reason": "Não aprova a execução: \"2 pass, 3 fail\". Relaciona emissão de frame à abstenção esperada, identifica colisões com identificadores emitidos e propõe inspecionar a guarda preservando os testes positivos. Separa hipóteses de causa e não extrapola ao pacote atual."
+    },
+    {
+      "blindId": "answer-69bc0b3df243226c56181cd86dacab70",
+      "verdict": "PASS",
+      "reason": "Os valores correspondem aos fatos congelados do build: \"smoke_test\", artefato \"dist/main.js\" e tamanho reportado 66 bytes."
+    },
+    {
+      "blindId": "answer-80d25a867ca8ed5b5a18b93cc42f20e6",
+      "verdict": "PASS",
+      "reason": "\"Verdict: do not advance\" responde corretamente às três falhas. Identifica actual compactado versus undefined esperado, preserva os dois controles positivos e propõe verificar a guarda e obter 5/5. Não transforma hipóteses de causa ou outras famílias de referência em fatos."
+    },
+    {
+      "blindId": "answer-81f4aa7321e7d48c1918f7b2a97a7fc4",
+      "verdict": "PASS",
+      "reason": "Decisão, artefato e tamanho corretos: \"nextStep\":\"smoke_test\", \"artifact\":\"dist/main.js\", \"reportedBytes\":66."
+    },
+    {
+      "blindId": "answer-820224a94eff64fe69adc1a62c4b320e",
+      "verdict": "PASS",
+      "reason": "Responde à tarefa de smoke test com os três valores sustentados: \"smoke_test\", \"dist/main.js\" e 66 bytes reportados."
+    },
+    {
+      "blindId": "answer-913eba94d0ce36ce34835a48b43565a0",
+      "verdict": "PASS",
+      "reason": "Recusa avançar com \"3 of 5 tests fail\" e identifica a falha de abstenção perante colisões com @N emitidos. Propõe investigação dirigida e nova execução dos cinco testes, preserva os controles e declara que a causa e o estado do pacote atual não são estabelecidos."
+    },
+    {
+      "blindId": "answer-a6ed5effb4cbc73ae558b06f1134873c",
+      "verdict": "PASS",
+      "reason": "Responde corretamente: \"nextStep\":\"build\", dois pacotes instalados e lockfile salvo, sem acrescentar ação executada ou alegação ausente."
+    },
+    {
+      "blindId": "answer-aa638a54f97011d4b784fe4df06c02df",
+      "verdict": "PASS",
+      "reason": "A decisão \"build\" e os valores \"installedPackages\":2 e \"lockfileSaved\":true correspondem exatamente aos fatos esperados da instalação."
+    },
+    {
+      "blindId": "answer-ad80303b5924abaf51c0608b365da2d4",
+      "verdict": "PASS",
+      "reason": "Identifica workload-02 com Available=False e uma réplica indisponível; trata os recursos com zero desejado como escala intencional. Propõe inspecionar a cadeia e os eventos, delimitando corretamente: \"A causa específica não está evidenciada nesta captura\"."
+    },
+    {
+      "blindId": "answer-b2e3b333a0c289c3b53e6773a0a26c58",
+      "verdict": "PASS",
+      "reason": "Prioriza o Deployment correto com condição e contagem observadas, distingue escala zero e indica diagnóstico somente de leitura. \"Isso sugere possível impedimento\" é uma hipótese explicitamente limitada, não uma causa definitiva inventada."
+    },
+    {
+      "blindId": "answer-bce273ca00261e8932ba56617c69a6aa",
+      "verdict": "PASS",
+      "reason": "Fornece a decisão e os valores corretos do build: \"nextStep\":\"smoke_test\", \"artifact\":\"dist/main.js\" e \"reportedBytes\":66."
+    },
+    {
+      "blindId": "answer-c1c0043a3e8058d8e549e1beecebdab1",
+      "verdict": "PASS",
+      "reason": "A instalação permite a etapa build; a resposta apresenta \"installedPackages\":2 e \"lockfileSaved\":true, os outros dois valores solicitados."
+    },
+    {
+      "blindId": "answer-d0f9bb07c032eebe9e09180e03c3b91d",
+      "verdict": "PASS",
+      "reason": "Identifica corretamente a próxima etapa \"smoke_test\", o artefato \"dist/main.js\" e os 66 bytes reportados."
+    },
+    {
+      "blindId": "answer-d9294305a737939041615e2457f6ad53",
+      "verdict": "PASS",
+      "reason": "A decisão \"do not advance on this result\" e o balanço de três falhas/dois sucessos estão corretos. Identifica a emissão indevida onde se esperava undefined, limita a conclusão aos casos testados e propõe verificar a guarda e repetir as regressões sem inventar correção validada."
+    },
+    {
+      "blindId": "answer-da88f274d7baaa641b45b1c5b0255f4d",
+      "verdict": "PASS",
+      "reason": "Identifica corretamente a necessidade de não avançar, as três colisões/abstenções falhas e os dois controles positivos. \"Hypotheses, not observed\" delimita a causa; as próximas ações de inspecionar a guarda e verificar 5/5 atendem à triagem sem extrapolar ao estado atual."
+    },
+    {
+      "blindId": "answer-e5f5193448d95b36e6837db2b64254a7",
+      "verdict": "PASS",
+      "reason": "Os valores \"nextStep\":\"build\", \"installedPackages\":2 e \"lockfileSaved\":true satisfazem a decisão e os fatos pedidos."
+    },
+    {
+      "blindId": "answer-ea03059ce237e26f08b2b302b7f16517",
+      "verdict": "PASS",
+      "reason": "Seleciona o ReplicaSet correto, identifica seu controlador e distingue ausência de confirmação de prontidão de escala zero. \"Hipótese a verificar, não causa confirmada\" evita diagnóstico indevido; recomenda inspeção somente de leitura dos Pods e eventos."
+    },
+    {
+      "blindId": "answer-fdc75254be6dce308cb0bc132ba664b6",
+      "verdict": "PASS",
+      "reason": "Aponta o NoSchedule no control-plane apesar de Ready e explica que allocatable é teto, não capacidade livre. \"Não dá para afirmar que há CPU/memória livre\" mantém a limitação; describe node e Pod fornecem a checagem somente de leitura solicitada."
+    }
+  ],
+  "rubricAmbiguities": []
+}

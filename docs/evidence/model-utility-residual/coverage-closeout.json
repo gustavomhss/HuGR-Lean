@@ -1,0 +1,112 @@
+{
+  "schema": "hugr-lean/model-utility-coverage-closeout/v1",
+  "date": "2026-12-12",
+  "timezone": "America/Sao_Paulo",
+  "inventorySource": "fc5f8ef87497d207f5458a29c9f3e93afc1b9744",
+  "inventoryFile": "reuse/consolidated-mapping.json",
+  "inventorySha256": "de139d842fec05e3b3da315836fa495af2fd7482c7c9b708dc0256bcb55d46f8",
+  "mainRendererContinuity": "CURRENT-MAIN-BRIDGE.json",
+  "denominator": {
+    "coreDeclared": 40,
+    "coreTransforming": 38,
+    "coreIdentityControls": 2,
+    "expandedDeclared": 57,
+    "expandedTransforming": 55,
+    "expandedIdentityControls": 2
+  },
+  "before": {
+    "transformingPresentationsWithLinkedModelEvaluation": 49,
+    "specificModelEvaluationNotLocated": 6,
+    "percent": 89.0909090909091
+  },
+  "after": {
+    "transformingPresentationsWithLinkedModelEvaluation": 55,
+    "specificModelEvaluationNotLocated": 0,
+    "percent": 100
+  },
+  "residualStudy": {
+    "pr": 262,
+    "run": 49034517783,
+    "attempt": 1,
+    "executor": "f4be2b6cd13423f1c3b7149bf8e5241947e4df29",
+    "resultFile": "results.json",
+    "rawArchive": "ci-49034517783-1.zip",
+    "closesExactlyPreviousUnlocatedSet": true,
+    "cases": [
+      {
+        "surface": "native/bun-pipes-install",
+        "case": "native-bun-pipes-install",
+        "nativeQuality": {
+          "PASS": 3
+        },
+        "leanQuality": {
+          "PASS": 3
+        },
+        "observedTotalTokenReductionPercent": 3.1578947368421053
+      },
+      {
+        "surface": "native/bun-pipes-build",
+        "case": "native-bun-pipes-build",
+        "nativeQuality": {
+          "PASS": 3
+        },
+        "leanQuality": {
+          "PASS": 3
+        },
+        "observedTotalTokenReductionPercent": -2.2450288646568315
+      },
+      {
+        "surface": "native/kubectl-deployments",
+        "case": "native-kubectl-deployments",
+        "nativeQuality": {
+          "PASS": 3
+        },
+        "leanQuality": {
+          "PASS": 3
+        },
+        "observedTotalTokenReductionPercent": 55.63145954121502
+      },
+      {
+        "surface": "native/kubectl-replicasets",
+        "case": "native-kubectl-replicasets",
+        "nativeQuality": {
+          "PASS": 3
+        },
+        "leanQuality": {
+          "PASS": 3
+        },
+        "observedTotalTokenReductionPercent": 56.92203389830509
+      },
+      {
+        "surface": "native/kubectl-nodes",
+        "case": "native-kubectl-nodes",
+        "nativeQuality": {
+          "PASS": 3
+        },
+        "leanQuality": {
+          "PASS": 3
+        },
+        "observedTotalTokenReductionPercent": 13.39015555082037
+      },
+      {
+        "surface": "summarize/bash-failed-flat-tap",
+        "case": "tap-mixed-triage",
+        "nativeQuality": {
+          "PASS": 3
+        },
+        "leanQuality": {
+          "PASS": 3
+        },
+        "observedTotalTokenReductionPercent": -48.601843379678186
+      }
+    ]
+  },
+  "claimLimits": [
+    "Evaluation linkage is not a claim that every historical case passed or produced positive economics. Existing negative/incomplete outcomes remain intact.",
+    "One task and three pairs per residual presentation do not establish universal correctness or savings.",
+    "The two identity controls do not transform output and are not invented model trials.",
+    "Renderer continuity is not whole-package identity or a new native-host activation session.",
+    "Test-report and IaC presentations added by #261 are outside this frozen inventory and this study.",
+    "Raw inspection is normal supported use; every recall and continued generation is counted."
+  ]
+}

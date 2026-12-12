@@ -1,0 +1,412 @@
+{
+  "schema": "hugr-lean/latest-main-presentation-bridge-review/v1",
+  "reviewer": "/root/review_publication_draft",
+  "verdict": "PASS",
+  "scope": "Static continuity of the six already collected presentations and their retained input/recovery contract.",
+  "repository": "gustavomhss/HuGR-Lean",
+  "reviewedDate": "2026-12-12",
+  "collectedProductSource": "fc5f8ef87497d207f5458a29c9f3e93afc1b9744",
+  "reusedBridge": {
+    "from": "fc5f8ef87497d207f5458a29c9f3e93afc1b9744",
+    "to": "23329b9890beb21ecde10a4a35831fb016bfa965",
+    "method": "Reuse prior direct Git-object review of renderers/core/raw; retained fixture object equality confirmed without replay.",
+    "newFeatureQualification": false
+  },
+  "latestBridge": {
+    "from": "23329b9890beb21ecde10a4a35831fb016bfa965",
+    "to": "9783beef56602a31e0baa075327457d492039c28",
+    "mergePullRequest": 263,
+    "firstParent": "23329b9890beb21ecde10a4a35831fb016bfa965",
+    "secondParent": "f6d5f56602c3571a6135a67d6cafb975983ac0d1",
+    "headTree": "d7d717d0025538ac1d7f17f9c55c1822c0e020cc",
+    "commitUrl": "https://github.com/gustavomhss/HuGR-Lean/commit/9783beef56602a31e0baa075327457d492039c28",
+    "method": "Read-only GitHub MCP: pinned commit, compare and complete all-pages PR file list; latest commit was unavailable in the local object store.",
+    "compareStatus": "ahead",
+    "mergeBase": "23329b9890beb21ecde10a4a35831fb016bfa965",
+    "changedFileCount": 24,
+    "fileListsAgree": true,
+    "changedFiles": [
+      {
+        "filename": "CHANGELOG.md",
+        "status": "modified",
+        "additions": 21,
+        "deletions": 1,
+        "changes": 22,
+        "previous_filename": null
+      },
+      {
+        "filename": "README.md",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "changes": 4,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/COVERAGE.md",
+        "status": "modified",
+        "additions": 6,
+        "deletions": 6,
+        "changes": 12,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/DELIVERY.md",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "changes": 4,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/DISTRIBUTION.md",
+        "status": "modified",
+        "additions": 20,
+        "deletions": 2,
+        "changes": 22,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/FEATURES.md",
+        "status": "modified",
+        "additions": 7,
+        "deletions": 7,
+        "changes": 14,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/IAC-PLAN-EVENTS.md",
+        "status": "modified",
+        "additions": 10,
+        "deletions": 6,
+        "changes": 16,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/KUBECTL-DEPLOYMENTS.md",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 2,
+        "changes": 5,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/KUBECTL-NODES.md",
+        "status": "modified",
+        "additions": 4,
+        "deletions": 4,
+        "changes": 8,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/KUBECTL-REPLICASETS.md",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 2,
+        "changes": 5,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/RELEASE.md",
+        "status": "modified",
+        "additions": 23,
+        "deletions": 3,
+        "changes": 26,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/RESEARCH.md",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 3,
+        "changes": 6,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/TEST-REPORTS.md",
+        "status": "modified",
+        "additions": 10,
+        "deletions": 7,
+        "changes": 17,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/plans/operation-dominance/CLOSEOUT-2026-12.md",
+        "status": "modified",
+        "additions": 31,
+        "deletions": 10,
+        "changes": 41,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/plans/operation-dominance/W03-TEST-REPORTS-DELIVERY.md",
+        "status": "modified",
+        "additions": 26,
+        "deletions": 19,
+        "changes": 45,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/plans/operation-dominance/W04-IAC-DELIVERY.md",
+        "status": "modified",
+        "additions": 26,
+        "deletions": 18,
+        "changes": 44,
+        "previous_filename": null
+      },
+      {
+        "filename": "package-lock.json",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "changes": 4,
+        "previous_filename": null
+      },
+      {
+        "filename": "package.json",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "scripts/gh-actions-generic-mutation-probe.mjs",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/cli/MAINTENANCE.md",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 2,
+        "changes": 5,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/cli/MANUAL.md",
+        "status": "modified",
+        "additions": 8,
+        "deletions": 7,
+        "changes": 15,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/cli/README.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/profiles/MANUAL.md",
+        "status": "modified",
+        "additions": 6,
+        "deletions": 5,
+        "changes": 11,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/profiles/README.md",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 2,
+        "changes": 5,
+        "previous_filename": null
+      }
+    ],
+    "typescriptChanges": [],
+    "coreChanges": [],
+    "rawChanges": [],
+    "fixtureChanges": []
+  },
+  "preservedPresentationModules": [
+    {
+      "path": "src/profiles/bun-session.ts",
+      "objectType": "blob",
+      "objectAtPreviousAndBase": "97a4d72c769494cf3293b761507c833d9e4b0b5e",
+      "presentations": [
+        "Bun install",
+        "Bun build"
+      ],
+      "unchangedThroughHead": true,
+      "headIdentityBasis": "Complete first-parent comparison and matching all-pages PR file list omit this path; previous-to-base object equality reused from the prior static review."
+    },
+    {
+      "path": "src/profiles/kubectl-deployments.ts",
+      "objectType": "blob",
+      "objectAtPreviousAndBase": "eab9662ef3135eb01a458e1a9cef48b2ebc5448a",
+      "presentations": [
+        "Kubernetes Deployments"
+      ],
+      "unchangedThroughHead": true,
+      "headIdentityBasis": "Complete first-parent comparison and matching all-pages PR file list omit this path; previous-to-base object equality reused from the prior static review."
+    },
+    {
+      "path": "src/profiles/kubectl-replicasets.ts",
+      "objectType": "blob",
+      "objectAtPreviousAndBase": "2843c4b362e0c04bfa9e9e8bd13d09a8b98ba349",
+      "presentations": [
+        "Kubernetes ReplicaSets"
+      ],
+      "unchangedThroughHead": true,
+      "headIdentityBasis": "Complete first-parent comparison and matching all-pages PR file list omit this path; previous-to-base object equality reused from the prior static review."
+    },
+    {
+      "path": "src/profiles/kubectl-nodes.ts",
+      "objectType": "blob",
+      "objectAtPreviousAndBase": "bbe5661fc457b3dd34b025af5313e3fbc81d3879",
+      "presentations": [
+        "Kubernetes Nodes"
+      ],
+      "unchangedThroughHead": true,
+      "headIdentityBasis": "Complete first-parent comparison and matching all-pages PR file list omit this path; previous-to-base object equality reused from the prior static review."
+    },
+    {
+      "path": "src/core/summarize.ts",
+      "objectType": "blob",
+      "objectAtPreviousAndBase": "8fc880f2c85036c3b734fcc6d8fa012527a6d650",
+      "presentations": [
+        "Mixed failed flat TAP"
+      ],
+      "unchangedThroughHead": true,
+      "headIdentityBasis": "Complete first-parent comparison and matching all-pages PR file list omit this path; previous-to-base object equality reused from the prior static review."
+    },
+    {
+      "path": "src/core/tap-summary.ts",
+      "objectType": "blob",
+      "objectAtPreviousAndBase": "45a801cb501a78cd89f05e7f54d6a244934590f9",
+      "presentations": [
+        "Mixed failed flat TAP"
+      ],
+      "unchangedThroughHead": true,
+      "headIdentityBasis": "Complete first-parent comparison and matching all-pages PR file list omit this path; previous-to-base object equality reused from the prior static review."
+    }
+  ],
+  "preservedTrees": [
+    {
+      "path": "src/core",
+      "objectType": "tree",
+      "objectAtPreviousAndBase": "4fb1bd0297fb733d66e96dab51eac019c55ed4a4",
+      "unchangedThroughHead": true,
+      "headIdentityBasis": "No src/core/ changes in the complete comparison."
+    },
+    {
+      "path": "src/raw",
+      "objectType": "tree",
+      "objectAtPreviousAndBase": "0ab468c1c7cf534d43510e164220422fc10d5134",
+      "unchangedThroughHead": true,
+      "headIdentityBasis": "No src/raw/ changes in the complete comparison."
+    }
+  ],
+  "preservedRetainedInputs": [
+    {
+      "path": "fixtures/bun-session/captures.json",
+      "objectType": "blob",
+      "objectAtPreviousAndBase": "1685c9415a771aebace2a03c227f5573a1d9cd8c",
+      "previousToBaseEquality": "confirmed with local git rev-parse, without reading fixture contents",
+      "unchangedThroughHead": true,
+      "headIdentityBasis": "No fixtures/ paths changed in the complete comparison."
+    },
+    {
+      "path": "fixtures/summarize/node-tap-real-failure.txt",
+      "objectType": "blob",
+      "objectAtPreviousAndBase": "1ee9cffcaf19d2d92b00c5a4fde46df3904e3176",
+      "previousToBaseEquality": "confirmed with local git rev-parse, without reading fixture contents",
+      "unchangedThroughHead": true,
+      "headIdentityBasis": "No fixtures/ paths changed in the complete comparison."
+    },
+    {
+      "path": "fixtures/kubectl-deployments/Deployment-varied.json",
+      "objectType": "blob",
+      "objectAtPreviousAndBase": "c725e79b6e21b82bdc990329e9c3f023d2ca9fef",
+      "previousToBaseEquality": "confirmed with local git rev-parse, without reading fixture contents",
+      "unchangedThroughHead": true,
+      "headIdentityBasis": "No fixtures/ paths changed in the complete comparison."
+    },
+    {
+      "path": "fixtures/kubectl-deployments/ReplicaSet-varied.json",
+      "objectType": "blob",
+      "objectAtPreviousAndBase": "36b8de402a51f9db5e586a8a9dc5c5533f478270",
+      "previousToBaseEquality": "confirmed with local git rev-parse, without reading fixture contents",
+      "unchangedThroughHead": true,
+      "headIdentityBasis": "No fixtures/ paths changed in the complete comparison."
+    },
+    {
+      "path": "fixtures/kubectl-deployments/Node-all.json",
+      "objectType": "blob",
+      "objectAtPreviousAndBase": "6d38467259cdbb37ce51dfa888f38d87eaeafaa9",
+      "previousToBaseEquality": "confirmed with local git rev-parse, without reading fixture contents",
+      "unchangedThroughHead": true,
+      "headIdentityBasis": "No fixtures/ paths changed in the complete comparison."
+    }
+  ],
+  "unchangedCliForLatestBridge": [
+    "src/cli/index.ts",
+    "src/cli/runner.ts",
+    "src/cli/captured-document.ts",
+    "src/cli/captured-shell.ts",
+    "src/cli/kubectl-deployments.ts",
+    "src/cli/kubectl-replicasets.ts",
+    "src/cli/kubectl-nodes.ts"
+  ],
+  "nonDocumentationChanges": [
+    {
+      "path": "package-lock.json",
+      "patch": "@@ -1,12 +1,12 @@\n {\n   \"name\": \"hugr-lean\",\n-  \"version\": \"0.10.0\",\n+  \"version\": \"0.10.1\",\n   \"lockfileVersion\": 3,\n   \"requires\": true,\n   \"packages\": {\n     \"\": {\n       \"name\": \"hugr-lean\",\n-      \"version\": \"0.10.0\",\n+      \"version\": \"0.10.1\",\n       \"license\": \"MIT\",\n       \"bin\": {\n         \"hugr-lean\": \"dist/cli/index.js\","
+    },
+    {
+      "path": "package.json",
+      "patch": "@@ -1,6 +1,6 @@\n {\n   \"name\": \"hugr-lean\",\n-  \"version\": \"0.10.0\",\n+  \"version\": \"0.10.1\",\n   \"description\": \"Deterministic tool-output summaries with local recovery, plus a standalone CLI and library\",\n   \"keywords\": [\n     \"opencode\","
+    },
+    {
+      "path": "scripts/gh-actions-generic-mutation-probe.mjs",
+      "patch": "@@ -13,7 +13,7 @@ const sha=bytes=>createHash(\"sha256\").update(bytes).digest(\"hex\");\n cpSync(INSTALLED_PACKAGE,installed,{recursive:true});\n try{\n   const probes=[\n-    {name:\"outer-fifo-must-stay-native\",file:\"dist/cli/gh-actions.js\",\n+    {name:\"outer-fifo-must-stay-native\",file:\"dist/cli/captured-shell.js\",\n       before:\"!out.isSocket() || !err.isSocket() ||\",\n       after:\"!(out.isSocket() || out.isFIFO()) || !(err.isSocket() || err.isFIFO()) ||\",\n       expected:/explicit-collector-outer-pipe stdout length/u},"
+    }
+  ],
+  "interpretation": "The exact retained inputs, six presentation implementations, and core/raw source contract used at fc5 remain applicable through the pinned 9783 commit. The newest delta has 21 Markdown files, two version-only manifest changes (0.10.0 to 0.10.1), and the one-line developer mutation-probe target repair; no product TypeScript or retained fixture changes.",
+  "limits": [
+    "Static source/input identity bridge only; no new model, producer, native-host activation, test suite, CI or installed-package replay was performed.",
+    "The collection remains attributed to the installed fc5 source. This review does not relabel it as an execution of 23329 or 9783.",
+    "The changed manifests prevent a claim of complete package/archive byte identity; no npm publication or release qualification is established here.",
+    "New #261 test-report/IaC features are outside this review and receive no utility or native-activation qualification from it.",
+    "The existing census of 55 is unchanged; no new registry, activation or coverage IDs are added.",
+    "The conclusion is pinned to 9783beef56602a31e0baa075327457d492039c28 and does not assert continuity for later branch movement.",
+    "review-b.json and all product/review inputs were left unchanged."
+  ],
+  "sources": [
+    {
+      "kind": "github_git_commit_GET",
+      "url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/git/commits/9783beef56602a31e0baa075327457d492039c28",
+      "evidence": "Parent ordering and root tree."
+    },
+    {
+      "kind": "github_compare_commits",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/compare/23329b9890beb21ecde10a4a35831fb016bfa965...9783beef56602a31e0baa075327457d492039c28",
+      "evidence": "Pinned comparison, 24 changed paths; merge base equals bridge base."
+    },
+    {
+      "kind": "github_commit_diff",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/commit/9783beef56602a31e0baa075327457d492039c28",
+      "evidence": "Same 24 filenames and exact non-documentation patches."
+    },
+    {
+      "kind": "github_list_pr_changed_filenames_all_pages",
+      "url": "https://github.com/gustavomhss/HuGR-Lean/pull/263/files",
+      "evidence": "All paginated file-list pages; 24 filenames exactly match commit and comparison."
+    },
+    {
+      "kind": "local_git_objects",
+      "repositoryPath": "/workspace/scratch/5cb01328cfa5/lean-release-close",
+      "refs": [
+        "fc5f8ef87497d207f5458a29c9f3e93afc1b9744",
+        "23329b9890beb21ecde10a4a35831fb016bfa965"
+      ],
+      "evidence": "Previously reviewed renderer blob identities and freshly checked core/raw/retained-input object equality; no fixture replay."
+    }
+  ]
+}

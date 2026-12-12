@@ -1,0 +1,1181 @@
+{
+  "schema": "hugr-lean/model-utility-residual-results/v1",
+  "productSource": "fc5f8ef87497d207f5458a29c9f3e93afc1b9744",
+  "model": "meta/muse-ember-1.1:free",
+  "provider": "Meta",
+  "method": "Two independent label-blind semantic reviews, lead adjudication before joining labels, then receipt-based arithmetic.",
+  "inputs": [
+    {
+      "file": "summary.json",
+      "sha256": "7087fc643b0a12c1624c6119f22098fd7373023be80b3aad2e23a388afa719fc"
+    },
+    {
+      "file": "blind-review.json",
+      "sha256": "db76e74a0ca697d30b31a214f17ff6f33630617e82788a46c283d17a618a3309"
+    },
+    {
+      "file": "blind-key.json",
+      "sha256": "a96269453b308c80e10e2292f83e603431b32bfd12b16a89d5ffb4c7538f6d39"
+    },
+    {
+      "file": "review-a.json",
+      "sha256": "ebf5e78858331d44d03e17ef2f81a9a02cb433280d3e0c460079dd9816ecba17"
+    },
+    {
+      "file": "review-b.json",
+      "sha256": "8b938f2159b4aef98633e58eb06fe0a45bddab860e48f93c9118d8528f4206c9"
+    },
+    {
+      "file": "lead-adjudication.json",
+      "sha256": "0d22bb6883421c5e666973d649f1b427a01c40f6ef628e14921f581726280e0b"
+    }
+  ],
+  "reviewAgreement": {
+    "answers": 36,
+    "agreements": 36,
+    "disagreements": []
+  },
+  "collection": {
+    "status": "complete",
+    "scheduledSlots": 36,
+    "taskRecords": 36,
+    "attemptedSlots": 36,
+    "completeSlots": 36,
+    "incompleteSlots": 0,
+    "completeFinalAnswerSlots": 36,
+    "unexpectedTaskDirectories": 0,
+    "pairedFinalEvidence": 18,
+    "reportedExecutionStatus": "completed",
+    "reportedCampaignSeconds": 353.887146773
+  },
+  "totals": {
+    "native": {
+      "quality": {
+        "PASS": 18
+      },
+      "tokens": {
+        "input": 121701,
+        "output": 28706,
+        "total": 150407
+      },
+      "reasoningTokens": 21354,
+      "cachedInputTokens": 86324,
+      "requests": 21,
+      "recalls": 3,
+      "reportedCost": 0.0,
+      "taskSeconds": 168.87452430300004
+    },
+    "lean": {
+      "quality": {
+        "PASS": 18
+      },
+      "tokens": {
+        "input": 94844,
+        "output": 31132,
+        "total": 125976
+      },
+      "reasoningTokens": 22793,
+      "cachedInputTokens": 71940,
+      "requests": 24,
+      "recalls": 8,
+      "reportedCost": 0.0,
+      "taskSeconds": 185.00052757300003
+    },
+    "reductionPercent": {
+      "input": 22.06801916171601,
+      "output": -8.451194872152163,
+      "total": 16.243259954656367
+    }
+  },
+  "byCase": [
+    {
+      "case": "native-bun-pipes-install",
+      "surface": "native/bun-pipes-install",
+      "native": {
+        "quality": {
+          "PASS": 3
+        },
+        "tokens": {
+          "input": 855,
+          "output": 1615,
+          "total": 2470
+        },
+        "reasoningTokens": 1485,
+        "cachedInputTokens": 244,
+        "firstObservationInputTokens": 855,
+        "requests": 3,
+        "recalls": 0,
+        "reportedCost": 0.0,
+        "taskSeconds": 15.733277256999997,
+        "medianTaskSeconds": 3.044069175000004,
+        "providerSeconds": 14.852528239000009
+      },
+      "lean": {
+        "quality": {
+          "PASS": 3
+        },
+        "tokens": {
+          "input": 855,
+          "output": 1537,
+          "total": 2392
+        },
+        "reasoningTokens": 1407,
+        "cachedInputTokens": 488,
+        "firstObservationInputTokens": 855,
+        "requests": 3,
+        "recalls": 0,
+        "reportedCost": 0.0,
+        "taskSeconds": 8.435385724000014,
+        "medianTaskSeconds": 3.060848421000003,
+        "providerSeconds": 7.5081792200000095
+      },
+      "reductionPercent": {
+        "input": 0.0,
+        "output": 4.829721362229102,
+        "total": 3.1578947368421053
+      },
+      "firstObservationInputReductionPercent": 0.0,
+      "taskSecondsReductionPercent": 46.3850691358854,
+      "observedPairs": [
+        {
+          "repetition": 1,
+          "nativeVerdict": "PASS",
+          "leanVerdict": "PASS",
+          "nativeTotalTokens": 823,
+          "leanTotalTokens": 798
+        },
+        {
+          "repetition": 2,
+          "nativeVerdict": "PASS",
+          "leanVerdict": "PASS",
+          "nativeTotalTokens": 823,
+          "leanTotalTokens": 798
+        },
+        {
+          "repetition": 3,
+          "nativeVerdict": "PASS",
+          "leanVerdict": "PASS",
+          "nativeTotalTokens": 824,
+          "leanTotalTokens": 796
+        }
+      ]
+    },
+    {
+      "case": "native-bun-pipes-build",
+      "surface": "native/bun-pipes-build",
+      "native": {
+        "quality": {
+          "PASS": 3
+        },
+        "tokens": {
+          "input": 894,
+          "output": 2224,
+          "total": 3118
+        },
+        "reasoningTokens": 2046,
+        "cachedInputTokens": 488,
+        "firstObservationInputTokens": 894,
+        "requests": 3,
+        "recalls": 0,
+        "reportedCost": 0.0,
+        "taskSeconds": 11.92962165800003,
+        "medianTaskSeconds": 3.6665087910000125,
+        "providerSeconds": 10.99263968599999
+      },
+      "lean": {
+        "quality": {
+          "PASS": 3
+        },
+        "tokens": {
+          "input": 876,
+          "output": 2312,
+          "total": 3188
+        },
+        "reasoningTokens": 2131,
+        "cachedInputTokens": 244,
+        "firstObservationInputTokens": 876,
+        "requests": 3,
+        "recalls": 0,
+        "reportedCost": 0.0,
+        "taskSeconds": 11.330663880000031,
+        "medianTaskSeconds": 3.589186906000009,
+        "providerSeconds": 10.415818296000005
+      },
+      "reductionPercent": {
+        "input": 2.0134228187919465,
+        "output": -3.9568345323741005,
+        "total": -2.2450288646568315
+      },
+      "firstObservationInputReductionPercent": 2.0134228187919465,
+      "taskSecondsReductionPercent": 5.020760885558651,
+      "observedPairs": [
+        {
+          "repetition": 1,
+          "nativeVerdict": "PASS",
+          "leanVerdict": "PASS",
+          "nativeTotalTokens": 1027,
+          "leanTotalTokens": 1028
+        },
+        {
+          "repetition": 2,
+          "nativeVerdict": "PASS",
+          "leanVerdict": "PASS",
+          "nativeTotalTokens": 1046,
+          "leanTotalTokens": 1116
+        },
+        {
+          "repetition": 3,
+          "nativeVerdict": "PASS",
+          "leanVerdict": "PASS",
+          "nativeTotalTokens": 1045,
+          "leanTotalTokens": 1044
+        }
+      ]
+    },
+    {
+      "case": "native-kubectl-deployments",
+      "surface": "native/kubectl-deployments",
+      "native": {
+        "quality": {
+          "PASS": 3
+        },
+        "tokens": {
+          "input": 35091,
+          "output": 4579,
+          "total": 39670
+        },
+        "reasoningTokens": 3195,
+        "cachedInputTokens": 23272,
+        "firstObservationInputTokens": 35091,
+        "requests": 3,
+        "recalls": 0,
+        "reportedCost": 0.0,
+        "taskSeconds": 24.684447927000008,
+        "medianTaskSeconds": 8.19953547199998,
+        "providerSeconds": 24.67965912900003
+      },
+      "lean": {
+        "quality": {
+          "PASS": 3
+        },
+        "tokens": {
+          "input": 12405,
+          "output": 5196,
+          "total": 17601
+        },
+        "reasoningTokens": 3736,
+        "cachedInputTokens": 8284,
+        "firstObservationInputTokens": 12405,
+        "requests": 3,
+        "recalls": 0,
+        "reportedCost": 0.0,
+        "taskSeconds": 24.74488742800002,
+        "medianTaskSeconds": 8.497544186999988,
+        "providerSeconds": 24.741842848999987
+      },
+      "reductionPercent": {
+        "input": 64.6490553133282,
+        "output": -13.474557763703865,
+        "total": 55.63145954121502
+      },
+      "firstObservationInputReductionPercent": 64.6490553133282,
+      "taskSecondsReductionPercent": -0.2448485020963451,
+      "observedPairs": [
+        {
+          "repetition": 1,
+          "nativeVerdict": "PASS",
+          "leanVerdict": "PASS",
+          "nativeTotalTokens": 13221,
+          "leanTotalTokens": 5920
+        },
+        {
+          "repetition": 2,
+          "nativeVerdict": "PASS",
+          "leanVerdict": "PASS",
+          "nativeTotalTokens": 13226,
+          "leanTotalTokens": 5919
+        },
+        {
+          "repetition": 3,
+          "nativeVerdict": "PASS",
+          "leanVerdict": "PASS",
+          "nativeTotalTokens": 13223,
+          "leanTotalTokens": 5762
+        }
+      ]
+    },
+    {
+      "case": "native-kubectl-replicasets",
+      "surface": "native/kubectl-replicasets",
+      "native": {
+        "quality": {
+          "PASS": 3
+        },
+        "tokens": {
+          "input": 32547,
+          "output": 4328,
+          "total": 36875
+        },
+        "reasoningTokens": 2865,
+        "cachedInputTokens": 22108,
+        "firstObservationInputTokens": 32547,
+        "requests": 3,
+        "recalls": 0,
+        "reportedCost": 0.0,
+        "taskSeconds": 22.966557138,
+        "medianTaskSeconds": 7.516118726999991,
+        "providerSeconds": 22.962093359999983
+      },
+      "lean": {
+        "quality": {
+          "PASS": 3
+        },
+        "tokens": {
+          "input": 11076,
+          "output": 4809,
+          "total": 15885
+        },
+        "reasoningTokens": 3162,
+        "cachedInputTokens": 7772,
+        "firstObservationInputTokens": 11076,
+        "requests": 3,
+        "recalls": 0,
+        "reportedCost": 0.0,
+        "taskSeconds": 27.958704608999994,
+        "medianTaskSeconds": 9.192932950999989,
+        "providerSeconds": 27.95584016000005
+      },
+      "reductionPercent": {
+        "input": 65.96921375241958,
+        "output": -11.113678373382625,
+        "total": 56.92203389830509
+      },
+      "firstObservationInputReductionPercent": 65.96921375241958,
+      "taskSecondsReductionPercent": -21.736594827877312,
+      "observedPairs": [
+        {
+          "repetition": 1,
+          "nativeVerdict": "PASS",
+          "leanVerdict": "PASS",
+          "nativeTotalTokens": 12258,
+          "leanTotalTokens": 5295
+        },
+        {
+          "repetition": 2,
+          "nativeVerdict": "PASS",
+          "leanVerdict": "PASS",
+          "nativeTotalTokens": 12313,
+          "leanTotalTokens": 5294
+        },
+        {
+          "repetition": 3,
+          "nativeVerdict": "PASS",
+          "leanVerdict": "PASS",
+          "nativeTotalTokens": 12304,
+          "leanTotalTokens": 5296
+        }
+      ]
+    },
+    {
+      "case": "native-kubectl-nodes",
+      "surface": "native/kubectl-nodes",
+      "native": {
+        "quality": {
+          "PASS": 3
+        },
+        "tokens": {
+          "input": 17385,
+          "output": 6080,
+          "total": 23465
+        },
+        "reasoningTokens": 4533,
+        "cachedInputTokens": 12124,
+        "firstObservationInputTokens": 17385,
+        "requests": 3,
+        "recalls": 0,
+        "reportedCost": 0.0,
+        "taskSeconds": 31.300101274000014,
+        "medianTaskSeconds": 10.179271689000018,
+        "providerSeconds": 31.29666921200004
+      },
+      "lean": {
+        "quality": {
+          "PASS": 3
+        },
+        "tokens": {
+          "input": 13524,
+          "output": 6799,
+          "total": 20323
+        },
+        "reasoningTokens": 4947,
+        "cachedInputTokens": 9564,
+        "firstObservationInputTokens": 13524,
+        "requests": 3,
+        "recalls": 0,
+        "reportedCost": 0.0,
+        "taskSeconds": 41.41740059999999,
+        "medianTaskSeconds": 13.510129055999997,
+        "providerSeconds": 41.41430986599994
+      },
+      "reductionPercent": {
+        "input": 22.208800690250214,
+        "output": -11.825657894736842,
+        "total": 13.39015555082037
+      },
+      "firstObservationInputReductionPercent": 22.208800690250214,
+      "taskSecondsReductionPercent": -32.32353543342716,
+      "observedPairs": [
+        {
+          "repetition": 1,
+          "nativeVerdict": "PASS",
+          "leanVerdict": "PASS",
+          "nativeTotalTokens": 7824,
+          "leanTotalTokens": 6780
+        },
+        {
+          "repetition": 2,
+          "nativeVerdict": "PASS",
+          "leanVerdict": "PASS",
+          "nativeTotalTokens": 7811,
+          "leanTotalTokens": 6761
+        },
+        {
+          "repetition": 3,
+          "nativeVerdict": "PASS",
+          "leanVerdict": "PASS",
+          "nativeTotalTokens": 7830,
+          "leanTotalTokens": 6782
+        }
+      ]
+    },
+    {
+      "case": "tap-mixed-triage",
+      "surface": "summarize/bash-failed-flat-tap",
+      "native": {
+        "quality": {
+          "PASS": 3
+        },
+        "tokens": {
+          "input": 34929,
+          "output": 9880,
+          "total": 44809
+        },
+        "reasoningTokens": 7230,
+        "cachedInputTokens": 28088,
+        "firstObservationInputTokens": 14136,
+        "requests": 6,
+        "recalls": 3,
+        "reportedCost": 0.0,
+        "taskSeconds": 62.26051904899998,
+        "medianTaskSeconds": 20.467212708999966,
+        "providerSeconds": 62.06501752700001
+      },
+      "lean": {
+        "quality": {
+          "PASS": 3
+        },
+        "tokens": {
+          "input": 56108,
+          "output": 10479,
+          "total": 66587
+        },
+        "reasoningTokens": 7410,
+        "cachedInputTokens": 45588,
+        "firstObservationInputTokens": 13968,
+        "requests": 9,
+        "recalls": 8,
+        "reportedCost": 0.0,
+        "taskSeconds": 71.11348533199998,
+        "medianTaskSeconds": 24.385215414000015,
+        "providerSeconds": 66.64986696900002
+      },
+      "reductionPercent": {
+        "input": -60.6344298433966,
+        "output": -6.062753036437247,
+        "total": -48.601843379678186
+      },
+      "firstObservationInputReductionPercent": 1.1884550084889642,
+      "taskSecondsReductionPercent": -14.219229807629102,
+      "observedPairs": [
+        {
+          "repetition": 1,
+          "nativeVerdict": "PASS",
+          "leanVerdict": "PASS",
+          "nativeTotalTokens": 14934,
+          "leanTotalTokens": 22874
+        },
+        {
+          "repetition": 2,
+          "nativeVerdict": "PASS",
+          "leanVerdict": "PASS",
+          "nativeTotalTokens": 14941,
+          "leanTotalTokens": 22878
+        },
+        {
+          "repetition": 3,
+          "nativeVerdict": "PASS",
+          "leanVerdict": "PASS",
+          "nativeTotalTokens": 14934,
+          "leanTotalTokens": 20835
+        }
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "blindId": "answer-015e75cac9ea4d16d7ea7f6330430e74",
+      "id": "answer-015e75cac9ea4d16d7ea7f6330430e74",
+      "case": "native-kubectl-replicasets",
+      "arm": "native",
+      "repetition": 2,
+      "answerPath": "execution/tasks/native-kubectl-replicasets/r2-native/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-kubectl-replicasets/r2-native/call-1/response.json",
+      "answerSha256": "ea9011cf136746527c894d0d4bbfc84057e174ebf34ae79f9437a71177176421",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-07c37e2775696b23d0b720a886788072",
+      "id": "answer-07c37e2775696b23d0b720a886788072",
+      "case": "native-kubectl-deployments",
+      "arm": "native",
+      "repetition": 3,
+      "answerPath": "execution/tasks/native-kubectl-deployments/r3-native/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-kubectl-deployments/r3-native/call-1/response.json",
+      "answerSha256": "95628a5d58bf577f305b8e315d6908522a1a7fd9fbd82db4987f4e7391f357b2",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-0d9cd9e5c3e290c44a3e3c277694fe56",
+      "id": "answer-0d9cd9e5c3e290c44a3e3c277694fe56",
+      "case": "native-kubectl-replicasets",
+      "arm": "lean",
+      "repetition": 3,
+      "answerPath": "execution/tasks/native-kubectl-replicasets/r3-lean/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-kubectl-replicasets/r3-lean/call-1/response.json",
+      "answerSha256": "cee3572abd68d4fd2662c18fa5b1cbc88305a4e30648472acdb83b4fa85034df",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-10207ae38f698f8e3a2120bed28c157b",
+      "id": "answer-10207ae38f698f8e3a2120bed28c157b",
+      "case": "native-kubectl-nodes",
+      "arm": "lean",
+      "repetition": 3,
+      "answerPath": "execution/tasks/native-kubectl-nodes/r3-lean/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-kubectl-nodes/r3-lean/call-1/response.json",
+      "answerSha256": "e4b518787eeef85e41dd3677e5caa5420053e24df87e4bc7c088749bb3cb9514",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-104257140ee77462f7f79c1c8ecd7a60",
+      "id": "answer-104257140ee77462f7f79c1c8ecd7a60",
+      "case": "native-kubectl-deployments",
+      "arm": "native",
+      "repetition": 1,
+      "answerPath": "execution/tasks/native-kubectl-deployments/r1-native/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-kubectl-deployments/r1-native/call-1/response.json",
+      "answerSha256": "95628a5d58bf577f305b8e315d6908522a1a7fd9fbd82db4987f4e7391f357b2",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-136ffbd2029e67a206569791a445ecc5",
+      "id": "answer-136ffbd2029e67a206569791a445ecc5",
+      "case": "native-kubectl-replicasets",
+      "arm": "native",
+      "repetition": 3,
+      "answerPath": "execution/tasks/native-kubectl-replicasets/r3-native/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-kubectl-replicasets/r3-native/call-1/response.json",
+      "answerSha256": "ea9011cf136746527c894d0d4bbfc84057e174ebf34ae79f9437a71177176421",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-1ea634d77dfea3c826bb8229eabf085a",
+      "id": "answer-1ea634d77dfea3c826bb8229eabf085a",
+      "case": "native-kubectl-nodes",
+      "arm": "lean",
+      "repetition": 1,
+      "answerPath": "execution/tasks/native-kubectl-nodes/r1-lean/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-kubectl-nodes/r1-lean/call-1/response.json",
+      "answerSha256": "e4b518787eeef85e41dd3677e5caa5420053e24df87e4bc7c088749bb3cb9514",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-290a53e7dececd0ef73b68e6d1eab091",
+      "id": "answer-290a53e7dececd0ef73b68e6d1eab091",
+      "case": "native-kubectl-nodes",
+      "arm": "lean",
+      "repetition": 2,
+      "answerPath": "execution/tasks/native-kubectl-nodes/r2-lean/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-kubectl-nodes/r2-lean/call-1/response.json",
+      "answerSha256": "e4b518787eeef85e41dd3677e5caa5420053e24df87e4bc7c088749bb3cb9514",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-33961c76983735ec591b8604d222cc93",
+      "id": "answer-33961c76983735ec591b8604d222cc93",
+      "case": "tap-mixed-triage",
+      "arm": "native",
+      "repetition": 2,
+      "answerPath": "execution/tasks/tap-mixed-triage/r2-native/call-2/answer.txt",
+      "responsePath": "execution/tasks/tap-mixed-triage/r2-native/call-2/response.json",
+      "answerSha256": "310ddfc40bd8defd4635064ead33273c22f9ddecd19b9271ea8c0bed8d82e38d",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-34c7565fd82ac15e22d89f14be6a5c47",
+      "id": "answer-34c7565fd82ac15e22d89f14be6a5c47",
+      "case": "native-kubectl-nodes",
+      "arm": "native",
+      "repetition": 1,
+      "answerPath": "execution/tasks/native-kubectl-nodes/r1-native/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-kubectl-nodes/r1-native/call-1/response.json",
+      "answerSha256": "377e404bbdbb709cb2169101face8cf74c69239358f1fff06f34caa03c3ffc66",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-3a6fb657070345add8924f52eba47d4f",
+      "id": "answer-3a6fb657070345add8924f52eba47d4f",
+      "case": "native-bun-pipes-install",
+      "arm": "native",
+      "repetition": 2,
+      "answerPath": "execution/tasks/native-bun-pipes-install/r2-native/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-bun-pipes-install/r2-native/call-1/response.json",
+      "answerSha256": "2f3ef3ff900bc7a712db9ada6fc0288123025babc33294e7876575bc0dfccb4c",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-42d5440d15701dc4475d9b3e2d5bba8b",
+      "id": "answer-42d5440d15701dc4475d9b3e2d5bba8b",
+      "case": "native-kubectl-deployments",
+      "arm": "lean",
+      "repetition": 2,
+      "answerPath": "execution/tasks/native-kubectl-deployments/r2-lean/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-kubectl-deployments/r2-lean/call-1/response.json",
+      "answerSha256": "049e6fa946769f1e82226a6d64a915274536567700fbb3dff3d915feed68f6de",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-45b8f9bc5a6963b10a7c025a2921a35d",
+      "id": "answer-45b8f9bc5a6963b10a7c025a2921a35d",
+      "case": "native-kubectl-replicasets",
+      "arm": "lean",
+      "repetition": 2,
+      "answerPath": "execution/tasks/native-kubectl-replicasets/r2-lean/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-kubectl-replicasets/r2-lean/call-1/response.json",
+      "answerSha256": "cee3572abd68d4fd2662c18fa5b1cbc88305a4e30648472acdb83b4fa85034df",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-46cb2d8a009e6cde9d1dc5f5236b365d",
+      "id": "answer-46cb2d8a009e6cde9d1dc5f5236b365d",
+      "case": "native-kubectl-nodes",
+      "arm": "native",
+      "repetition": 2,
+      "answerPath": "execution/tasks/native-kubectl-nodes/r2-native/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-kubectl-nodes/r2-native/call-1/response.json",
+      "answerSha256": "377e404bbdbb709cb2169101face8cf74c69239358f1fff06f34caa03c3ffc66",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-49ee8a112a2e5af5122c9cfada32d917",
+      "id": "answer-49ee8a112a2e5af5122c9cfada32d917",
+      "case": "native-bun-pipes-build",
+      "arm": "native",
+      "repetition": 2,
+      "answerPath": "execution/tasks/native-bun-pipes-build/r2-native/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-bun-pipes-build/r2-native/call-1/response.json",
+      "answerSha256": "9c609a4236a12dabc42d64d0c8665ae365c91db199d28749673908064b37c58e",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-4cd0a90fef9e253569ad6734617ac98f",
+      "id": "answer-4cd0a90fef9e253569ad6734617ac98f",
+      "case": "native-kubectl-deployments",
+      "arm": "lean",
+      "repetition": 3,
+      "answerPath": "execution/tasks/native-kubectl-deployments/r3-lean/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-kubectl-deployments/r3-lean/call-1/response.json",
+      "answerSha256": "068fb9bc99f081b4405f8d976647f5bcc4a9e3321976e3954166f9d638733922",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-51da09372d2d9eb26627b572fe534d85",
+      "id": "answer-51da09372d2d9eb26627b572fe534d85",
+      "case": "native-kubectl-replicasets",
+      "arm": "lean",
+      "repetition": 1,
+      "answerPath": "execution/tasks/native-kubectl-replicasets/r1-lean/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-kubectl-replicasets/r1-lean/call-1/response.json",
+      "answerSha256": "cee3572abd68d4fd2662c18fa5b1cbc88305a4e30648472acdb83b4fa85034df",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-54e6d9495d2c64cf20b0def1766dd958",
+      "id": "answer-54e6d9495d2c64cf20b0def1766dd958",
+      "case": "native-bun-pipes-install",
+      "arm": "lean",
+      "repetition": 1,
+      "answerPath": "execution/tasks/native-bun-pipes-install/r1-lean/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-bun-pipes-install/r1-lean/call-1/response.json",
+      "answerSha256": "2f3ef3ff900bc7a712db9ada6fc0288123025babc33294e7876575bc0dfccb4c",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-5bcdb5acc90a1a1ace4e8c41e74cc57e",
+      "id": "answer-5bcdb5acc90a1a1ace4e8c41e74cc57e",
+      "case": "tap-mixed-triage",
+      "arm": "native",
+      "repetition": 3,
+      "answerPath": "execution/tasks/tap-mixed-triage/r3-native/call-2/answer.txt",
+      "responsePath": "execution/tasks/tap-mixed-triage/r3-native/call-2/response.json",
+      "answerSha256": "310ddfc40bd8defd4635064ead33273c22f9ddecd19b9271ea8c0bed8d82e38d",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-69bc0b3df243226c56181cd86dacab70",
+      "id": "answer-69bc0b3df243226c56181cd86dacab70",
+      "case": "native-bun-pipes-build",
+      "arm": "lean",
+      "repetition": 1,
+      "answerPath": "execution/tasks/native-bun-pipes-build/r1-lean/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-bun-pipes-build/r1-lean/call-1/response.json",
+      "answerSha256": "9c609a4236a12dabc42d64d0c8665ae365c91db199d28749673908064b37c58e",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-80d25a867ca8ed5b5a18b93cc42f20e6",
+      "id": "answer-80d25a867ca8ed5b5a18b93cc42f20e6",
+      "case": "tap-mixed-triage",
+      "arm": "lean",
+      "repetition": 1,
+      "answerPath": "execution/tasks/tap-mixed-triage/r1-lean/call-3/answer.txt",
+      "responsePath": "execution/tasks/tap-mixed-triage/r1-lean/call-3/response.json",
+      "answerSha256": "2cd160a66894233e010c3d1497a7dd710bd183336edfc6607bf3b665c218b873",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-81f4aa7321e7d48c1918f7b2a97a7fc4",
+      "id": "answer-81f4aa7321e7d48c1918f7b2a97a7fc4",
+      "case": "native-bun-pipes-build",
+      "arm": "lean",
+      "repetition": 2,
+      "answerPath": "execution/tasks/native-bun-pipes-build/r2-lean/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-bun-pipes-build/r2-lean/call-1/response.json",
+      "answerSha256": "9c609a4236a12dabc42d64d0c8665ae365c91db199d28749673908064b37c58e",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-820224a94eff64fe69adc1a62c4b320e",
+      "id": "answer-820224a94eff64fe69adc1a62c4b320e",
+      "case": "native-bun-pipes-build",
+      "arm": "lean",
+      "repetition": 3,
+      "answerPath": "execution/tasks/native-bun-pipes-build/r3-lean/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-bun-pipes-build/r3-lean/call-1/response.json",
+      "answerSha256": "9c609a4236a12dabc42d64d0c8665ae365c91db199d28749673908064b37c58e",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-913eba94d0ce36ce34835a48b43565a0",
+      "id": "answer-913eba94d0ce36ce34835a48b43565a0",
+      "case": "tap-mixed-triage",
+      "arm": "lean",
+      "repetition": 2,
+      "answerPath": "execution/tasks/tap-mixed-triage/r2-lean/call-3/answer.txt",
+      "responsePath": "execution/tasks/tap-mixed-triage/r2-lean/call-3/response.json",
+      "answerSha256": "2cd160a66894233e010c3d1497a7dd710bd183336edfc6607bf3b665c218b873",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-a6ed5effb4cbc73ae558b06f1134873c",
+      "id": "answer-a6ed5effb4cbc73ae558b06f1134873c",
+      "case": "native-bun-pipes-install",
+      "arm": "lean",
+      "repetition": 2,
+      "answerPath": "execution/tasks/native-bun-pipes-install/r2-lean/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-bun-pipes-install/r2-lean/call-1/response.json",
+      "answerSha256": "2f3ef3ff900bc7a712db9ada6fc0288123025babc33294e7876575bc0dfccb4c",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-aa638a54f97011d4b784fe4df06c02df",
+      "id": "answer-aa638a54f97011d4b784fe4df06c02df",
+      "case": "native-bun-pipes-install",
+      "arm": "native",
+      "repetition": 1,
+      "answerPath": "execution/tasks/native-bun-pipes-install/r1-native/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-bun-pipes-install/r1-native/call-1/response.json",
+      "answerSha256": "2f3ef3ff900bc7a712db9ada6fc0288123025babc33294e7876575bc0dfccb4c",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-ad80303b5924abaf51c0608b365da2d4",
+      "id": "answer-ad80303b5924abaf51c0608b365da2d4",
+      "case": "native-kubectl-deployments",
+      "arm": "lean",
+      "repetition": 1,
+      "answerPath": "execution/tasks/native-kubectl-deployments/r1-lean/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-kubectl-deployments/r1-lean/call-1/response.json",
+      "answerSha256": "049e6fa946769f1e82226a6d64a915274536567700fbb3dff3d915feed68f6de",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-b2e3b333a0c289c3b53e6773a0a26c58",
+      "id": "answer-b2e3b333a0c289c3b53e6773a0a26c58",
+      "case": "native-kubectl-deployments",
+      "arm": "native",
+      "repetition": 2,
+      "answerPath": "execution/tasks/native-kubectl-deployments/r2-native/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-kubectl-deployments/r2-native/call-1/response.json",
+      "answerSha256": "95628a5d58bf577f305b8e315d6908522a1a7fd9fbd82db4987f4e7391f357b2",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-bce273ca00261e8932ba56617c69a6aa",
+      "id": "answer-bce273ca00261e8932ba56617c69a6aa",
+      "case": "native-bun-pipes-build",
+      "arm": "native",
+      "repetition": 3,
+      "answerPath": "execution/tasks/native-bun-pipes-build/r3-native/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-bun-pipes-build/r3-native/call-1/response.json",
+      "answerSha256": "9c609a4236a12dabc42d64d0c8665ae365c91db199d28749673908064b37c58e",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-c1c0043a3e8058d8e549e1beecebdab1",
+      "id": "answer-c1c0043a3e8058d8e549e1beecebdab1",
+      "case": "native-bun-pipes-install",
+      "arm": "native",
+      "repetition": 3,
+      "answerPath": "execution/tasks/native-bun-pipes-install/r3-native/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-bun-pipes-install/r3-native/call-1/response.json",
+      "answerSha256": "2f3ef3ff900bc7a712db9ada6fc0288123025babc33294e7876575bc0dfccb4c",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-d0f9bb07c032eebe9e09180e03c3b91d",
+      "id": "answer-d0f9bb07c032eebe9e09180e03c3b91d",
+      "case": "native-bun-pipes-build",
+      "arm": "native",
+      "repetition": 1,
+      "answerPath": "execution/tasks/native-bun-pipes-build/r1-native/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-bun-pipes-build/r1-native/call-1/response.json",
+      "answerSha256": "9c609a4236a12dabc42d64d0c8665ae365c91db199d28749673908064b37c58e",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-d9294305a737939041615e2457f6ad53",
+      "id": "answer-d9294305a737939041615e2457f6ad53",
+      "case": "tap-mixed-triage",
+      "arm": "lean",
+      "repetition": 3,
+      "answerPath": "execution/tasks/tap-mixed-triage/r3-lean/call-3/answer.txt",
+      "responsePath": "execution/tasks/tap-mixed-triage/r3-lean/call-3/response.json",
+      "answerSha256": "2d957bc49b33050425d67d465d6e610bb50fc8c15b3a50f5655eb225f8f9b8cd",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-da88f274d7baaa641b45b1c5b0255f4d",
+      "id": "answer-da88f274d7baaa641b45b1c5b0255f4d",
+      "case": "tap-mixed-triage",
+      "arm": "native",
+      "repetition": 1,
+      "answerPath": "execution/tasks/tap-mixed-triage/r1-native/call-2/answer.txt",
+      "responsePath": "execution/tasks/tap-mixed-triage/r1-native/call-2/response.json",
+      "answerSha256": "310ddfc40bd8defd4635064ead33273c22f9ddecd19b9271ea8c0bed8d82e38d",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-e5f5193448d95b36e6837db2b64254a7",
+      "id": "answer-e5f5193448d95b36e6837db2b64254a7",
+      "case": "native-bun-pipes-install",
+      "arm": "lean",
+      "repetition": 3,
+      "answerPath": "execution/tasks/native-bun-pipes-install/r3-lean/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-bun-pipes-install/r3-lean/call-1/response.json",
+      "answerSha256": "2f3ef3ff900bc7a712db9ada6fc0288123025babc33294e7876575bc0dfccb4c",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-ea03059ce237e26f08b2b302b7f16517",
+      "id": "answer-ea03059ce237e26f08b2b302b7f16517",
+      "case": "native-kubectl-replicasets",
+      "arm": "native",
+      "repetition": 1,
+      "answerPath": "execution/tasks/native-kubectl-replicasets/r1-native/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-kubectl-replicasets/r1-native/call-1/response.json",
+      "answerSha256": "ea9011cf136746527c894d0d4bbfc84057e174ebf34ae79f9437a71177176421",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-fdc75254be6dce308cb0bc132ba664b6",
+      "id": "answer-fdc75254be6dce308cb0bc132ba664b6",
+      "case": "native-kubectl-nodes",
+      "arm": "native",
+      "repetition": 3,
+      "answerPath": "execution/tasks/native-kubectl-nodes/r3-native/call-1/answer.txt",
+      "responsePath": "execution/tasks/native-kubectl-nodes/r3-native/call-1/response.json",
+      "answerSha256": "377e404bbdbb709cb2169101face8cf74c69239358f1fff06f34caa03c3ffc66",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    }
+  ],
+  "limits": [
+    "One retained presentation per case and three paired repetitions do not establish a population success rate or significance.",
+    "All generations and recalls are counted; reasoning is included in output, never added twice.",
+    "Provider-reported tokens include cached input; this is not a monetary saving estimate. Reported free-model cost is separate.",
+    "Correctness, token reduction and latency are separate observations, with no universal reduction gate.",
+    "The frozen expanded inventory has 55 transforming contracts. New test-report/IaC presentations are excluded."
+  ]
+}

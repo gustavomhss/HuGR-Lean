@@ -1,0 +1,46 @@
+{
+  "sourceCommit": "fc19ab2459ccaf0d40ac6f663a9174f25298563b",
+  "sourcePath": "docs/evidence/model-utility-080/model-results.json",
+  "sourceSha256": "74be2befa69c7773618d6cbbc3a37e0d88f9a313720401b94ade8f8691a7d53c",
+  "sourceUrl": "https://github.com/gustavomhss/HuGR-Lean/blob/fc19ab2459ccaf0d40ac6f663a9174f25298563b/docs/evidence/model-utility-080/model-results.json",
+  "method": "Read retained results and recompute sums only. No model call, no product test, no new execution. Historical cohorts remain separate; no cross-model economic aggregation.",
+  "currentMain": "fc5f8ef87497d207f5458a29c9f3e93afc1b9744",
+  "cohorts": [
+    {
+      "cohort": "muse",
+      "cases": 62,
+      "finalDispositions": {
+        "FAIL_ECONOMICO": 25,
+        "PASS_DELIMITADO": 30,
+        "INCONCLUSIVO": 7
+      },
+      "qualityDispositions": {
+        "PASS_DELIMITADO": 60,
+        "INCONCLUSIVO": 2
+      },
+      "nativeFinalCorrect": 181,
+      "nativeTasks": 186,
+      "leanFinalCorrect": 183,
+      "leanTasks": 186,
+      "qualityRegressionCases": []
+    },
+    {
+      "cohort": "nemotron",
+      "cases": 2,
+      "finalDispositions": {
+        "FAIL_QUALIDADE": 2
+      },
+      "qualityDispositions": {
+        "FAIL": 2
+      },
+      "nativeFinalCorrect": 2,
+      "nativeTasks": 2,
+      "leanFinalCorrect": 0,
+      "leanTasks": 2,
+      "qualityRegressionCases": [
+        "structured-events",
+        "native-curl-json-lexemes"
+      ]
+    }
+  ]
+}

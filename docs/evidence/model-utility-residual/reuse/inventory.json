@@ -1,0 +1,2228 @@
+{
+  "schema": "hugr-lean/current-utility-contract-inventory/1",
+  "targetPin": "fc5f8ef87497d207f5458a29c9f3e93afc1b9744",
+  "runtimeInspectedPin": "82e8ebe9b763cfa26883ec0556d19e00593c1dd2",
+  "runtimeSourceUnchanged": true,
+  "repository": "gustavomhss/HuGR-Lean",
+  "createdDate": "2026-12-12",
+  "unitDefinition": "One declared current transformation contract: a registered profile, automatic family, explicit structured format, summary mode, or independently implemented native presentation/renderer. This is a contract-row census, not the count of distinct algorithms, command names, corpus families, platforms, or flags.",
+  "freezingRule": "Select units from current source registries and renderer dispatch before joining model outcomes. Reuse the historical 40 declared core contracts for direct comparability. Add native presentations only where a distinct renderer/grammar is selected. No denominator changes in response to PASS/FAIL or a 90% target.",
+  "aliasRule": "Multiple command spellings, APIs, client routes, package managers, shells, OSes, or aliases that invoke the same renderer are attached to its row and not summed.",
+  "scopeRule": "Core overlapping APIs remain separate declared contracts, as in the existing 40-row matrix. Within the expanded source model, generic bash excludes the separately counted failed-flat-TAP renderer. Overlapping admitted inputs do not justify claiming unique algorithm coverage.",
+  "identityRule": "Jest/Vitest plaintext are the two historical core identity controls. They require byte-identity evidence rather than new model A/B. Extra inactive or identity-only compatibility rows are outside the 57 declared census.",
+  "denominator": {
+    "historicalCoreDeclaredRows": 40,
+    "historicalCoreChangingRows": 38,
+    "historicalCoreIdentityRows": 2,
+    "additionalNativeRendererRows": 16,
+    "additionalCurrentFailedTapRendererRows": 1,
+    "fullCurrentChangingContracts": 55,
+    "fullCurrentDeclaredIncludingTwoCoreIdentityControls": 57,
+    "extraExcludedRows": 5,
+    "modelOutcomeJoinPerformed": false,
+    "numeratorRules": [
+      "Evaluated is separate from passed, beneficial, economically beneficial, and current native activation.",
+      "Known case IDs are pointers to already existing evidence, not a new adjudication of compatibility.",
+      "A family case does not prove all its variants; preserve the bounded evaluated scope.",
+      "Identity controls can be technically qualified but must not be represented as model A/B trials."
+    ]
+  },
+  "excludedAliases": [
+    {
+      "route": "Native/captured Docker",
+      "canonical": "profile/docker-ps",
+      "reason": "The native adapter calls the same core profile."
+    },
+    {
+      "route": "Captured Turbo",
+      "canonical": "profile/turbo",
+      "reason": "The admitted route uses the same Turbo report renderer."
+    },
+    {
+      "route": "Native rg",
+      "canonical": "profile/rg",
+      "reason": "Admission plus the same core profile."
+    },
+    {
+      "route": "npm/pnpm/yarn/bun run wrappers",
+      "canonical": "delegated child renderer",
+      "reason": "Framing/spinner preservation and child dispatch are not four additional transformation algorithms."
+    },
+    {
+      "route": "summarize grep/glob/directory-read",
+      "canonical": "automatic/auto-files",
+      "reason": "Fallback delegates to automatic filtering."
+    }
+  ],
+  "excludedSupport": [
+    {
+      "id": "shared-sgr-normalization",
+      "source": "src/core/normalize.ts",
+      "reason": "Conditional shared normalization stage, not independently selected presentation."
+    },
+    {
+      "id": "raw-store-recall",
+      "reason": "Full/range/find retrieval and compatibility decoding support recovery; they are not first-view reduction capabilities."
+    },
+    {
+      "id": "17-global-programs",
+      "source": "src/cli/global.ts",
+      "reason": "Activation/program count is neither transformer count nor model-evaluation denominator."
+    }
+  ],
+  "exactCorpusControls": {
+    "source": "fixtures/profiles/index.json",
+    "families": 43,
+    "exactFamilies": 25,
+    "nonExactOnlyFamilies": 18,
+    "exactFamilyIds": [
+      "bun-install",
+      "bun-test",
+      "cargo-bench",
+      "cargo-doc",
+      "cargo-fetch",
+      "cargo-fmt",
+      "cargo-nextest",
+      "esbuild",
+      "go-bench",
+      "go-build",
+      "golangci-lint",
+      "markdownlint",
+      "mypy",
+      "next",
+      "npm-install",
+      "pip-install",
+      "playwright",
+      "prettier",
+      "rollup",
+      "shellcheck",
+      "stylelint",
+      "uv-install",
+      "vite",
+      "webpack",
+      "yarn-install"
+    ],
+    "note": "Exact corpus families characterize core fixture controls. They are not additional active transformers; native Bun/Vite renderers can be distinct from these core identity fixtures."
+  },
+  "rows": [
+    {
+      "id": "profile/cargo-test",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/cargo-test.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/cargo-test.ts"
+      ],
+      "aliases": [
+        "cargo test"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/profile-cargo-test.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "profile-cargo-test"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "perfil-cargo-test"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "profile/cargo-build",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/cargo-build.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/cargo-build.ts"
+      ],
+      "aliases": [
+        "cargo build"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/profile-cargo-build.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "profile-cargo-build"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "perfil-cargo-build"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "profile/cargo-check",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/cargo-build.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/cargo-build.ts"
+      ],
+      "aliases": [
+        "cargo check"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/profile-cargo-build.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "profile-cargo-check"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "Shares cargo-build source but remains a distinct registered command contract; preserved as a historical core registry row.",
+      "knownModelMatrixRows": [
+        "perfil-cargo-check"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "profile/pytest",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/pytest.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/pytest.ts"
+      ],
+      "aliases": [
+        "pytest",
+        "python -m pytest"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/runners.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "profile-pytest"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "perfil-pytest"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "profile/go-test-verbose",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/go-test-text.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/go-test-text.ts"
+      ],
+      "aliases": [
+        "go test -v"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/profile-go-test-text.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "profile-go-test-verbose"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "perfil-go-test-verbose"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "profile/jest",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/formats.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/formats.ts"
+      ],
+      "aliases": [
+        "Jest plaintext"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": false,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": false,
+      "technicalEvidencePaths": [
+        "tests/formats.test.ts"
+      ],
+      "knownModelCaseIds": [],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "identityControl": true,
+      "notes": "The current plaintext reducer is an identity control. No new utility A/B is required to prove unchanged bytes. Native terminal Vitest is a different renderer and has its own row.",
+      "knownModelMatrixRows": [
+        "perfil-jest"
+      ]
+    },
+    {
+      "id": "profile/vitest",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/formats.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/formats.ts"
+      ],
+      "aliases": [
+        "Vitest plaintext"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": false,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": false,
+      "technicalEvidencePaths": [
+        "tests/formats.test.ts",
+        "tests/vitest-preservation.test.ts"
+      ],
+      "knownModelCaseIds": [],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "identityControl": true,
+      "notes": "The current plaintext reducer is an identity control. No new utility A/B is required to prove unchanged bytes. Native terminal Vitest is a different renderer and has its own row.",
+      "knownModelMatrixRows": [
+        "perfil-vitest"
+      ]
+    },
+    {
+      "id": "profile/git-status",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/formats.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/formats.ts"
+      ],
+      "aliases": [
+        "git status"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/formats.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "profile-git-status"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "perfil-git-status"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "profile/rg",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/formats.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/formats.ts"
+      ],
+      "aliases": [
+        "rg",
+        "admitted native rg output"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/formats.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "profile-rg"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "perfil-rg"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "profile/tsc",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/tsc.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/tsc.ts"
+      ],
+      "aliases": [
+        "plain tsc report",
+        "plain tsgo report"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/profile-tsc.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "profile-tsc"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "perfil-tsc"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "profile/node-test",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/node-test.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/node-test.ts"
+      ],
+      "aliases": [
+        "successful node --test TAP"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/core.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "profile-node-test"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "perfil-node-test"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "profile/go-test-json",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/go-test-json.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/go-test-json.ts"
+      ],
+      "aliases": [
+        "go test -json"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/profile-go-test-json.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "profile-go-test-json"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "perfil-go-test-json"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "profile/pnpm-install",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/pnpm-install.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/pnpm-install.ts"
+      ],
+      "aliases": [
+        "pnpm install"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/profile-pnpm-install.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "profile-pnpm-install"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "perfil-pnpm-install"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "profile/cargo-clippy",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/cargo-clippy.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/cargo-clippy.ts"
+      ],
+      "aliases": [
+        "cargo clippy"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/profile-cargo-clippy.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "profile-cargo-clippy"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "perfil-cargo-clippy"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "profile/eslint",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/eslint.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/eslint.ts"
+      ],
+      "aliases": [
+        "explicit ESLint warning profile"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/profile-eslint.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "profile-eslint"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "This explicit profile trims admitted outer padding. The foreground ESLint terminal path is separately recorded as identity and is not counted again.",
+      "knownModelMatrixRows": [
+        "perfil-eslint"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "profile/biome",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/biome.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/biome.ts"
+      ],
+      "aliases": [
+        "biome"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/profile-biome.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "profile-biome"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "perfil-biome"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "profile/ruff",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/ruff.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/ruff.ts"
+      ],
+      "aliases": [
+        "ruff"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/profile-ruff.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "profile-ruff"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "perfil-ruff"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "profile/go-mod",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/go-mod.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/go-mod.ts"
+      ],
+      "aliases": [
+        "go mod"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/profile-go-mod.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "profile-go-mod"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "perfil-go-mod"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "profile/pyright",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/pyright.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/pyright.ts"
+      ],
+      "aliases": [
+        "pyright"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/profile-pyright.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "profile-pyright"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "perfil-pyright"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "profile/pylint",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/pylint.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/pylint.ts"
+      ],
+      "aliases": [
+        "pylint"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/profile-pylint.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "profile-pylint"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "perfil-pylint"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "profile/docker-ps",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/docker-ps.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/docker-ps.ts"
+      ],
+      "aliases": [
+        "docker ps",
+        "native Docker terminal route",
+        "captured Docker route"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/profile-docker-ps.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "profile-docker-ps",
+        "profile-docker-ps-running"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "perfil-docker-ps"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "profile/turbo",
+      "kind": "profile",
+      "source": [
+        "src/profiles/index.ts",
+        "src/profiles/turbo.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/index.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/turbo.ts"
+      ],
+      "aliases": [
+        "turbo profile",
+        "captured Turbo route"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/profile-turbo.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "profile-turbo",
+        "profile-turbo-direct"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "perfil-turbo",
+        "turbo-direto"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "automatic/auto-cli",
+      "kind": "automatic",
+      "source": [
+        "src/core/automatic-registry.ts",
+        "src/profiles/auto-cli.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/automatic-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/auto-cli.ts"
+      ],
+      "aliases": [
+        "ps native fixed-width",
+        "ls -l",
+        "completed ffmpeg progress"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/auto-cli.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "auto-cli-ps",
+        "auto-cli-ls",
+        "auto-cli-ffmpeg"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "variants": [
+        "ps native fixed-width",
+        "ls -l",
+        "completed ffmpeg progress"
+      ],
+      "notes": "Counted once as the declared automatic family. Individual subgrammars are retained as variants; one case does not establish every variant.",
+      "knownModelMatrixRows": [
+        "auto-cli"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "automatic/auto-files",
+      "kind": "automatic",
+      "source": [
+        "src/core/automatic-registry.ts",
+        "src/profiles/auto-files.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/automatic-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/auto-files.ts"
+      ],
+      "aliases": [
+        "glob",
+        "grep",
+        "directory-read",
+        "automatic fallback from summarize"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/auto-files.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "auto-files-glob",
+        "auto-files-directory",
+        "auto-files-grep"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "variants": [
+        "glob",
+        "grep",
+        "directory-read",
+        "automatic fallback from summarize"
+      ],
+      "notes": "Counted once as the declared automatic family. Individual subgrammars are retained as variants; one case does not establish every variant.",
+      "knownModelMatrixRows": [
+        "auto-files"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "automatic/auto-snapshot",
+      "kind": "automatic",
+      "source": [
+        "src/core/automatic-registry.ts",
+        "src/profiles/auto-snapshot.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/automatic-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/auto-snapshot.ts"
+      ],
+      "aliases": [
+        "Playwright text snapshot",
+        "DevTools text snapshot"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/auto-snapshot.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "auto-snapshot-playwright-before",
+        "auto-snapshot-playwright-modal",
+        "auto-snapshot-devtools-before",
+        "auto-snapshot-devtools-modal"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "variants": [
+        "Playwright text snapshot",
+        "DevTools text snapshot"
+      ],
+      "notes": "Counted once as the declared automatic family. Individual subgrammars are retained as variants; one case does not establish every variant.",
+      "knownModelMatrixRows": [
+        "auto-snapshot"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "automatic/auto-cdp",
+      "kind": "automatic",
+      "source": [
+        "src/core/automatic-registry.ts",
+        "src/profiles/auto-cdp.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/automatic-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/auto-cdp.ts"
+      ],
+      "aliases": [
+        "CDP accessibility nodes"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/auto-cdp.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "auto-cdp-modal"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "variants": [
+        "CDP accessibility nodes"
+      ],
+      "notes": "Counted once as the declared automatic family. Individual subgrammars are retained as variants; one case does not establish every variant.",
+      "knownModelMatrixRows": [
+        "auto-cdp"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "automatic/auto-json",
+      "kind": "automatic",
+      "source": [
+        "src/core/automatic-registry.ts",
+        "src/profiles/auto-json.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/automatic-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/auto-json.ts"
+      ],
+      "aliases": [
+        "lexical JSON",
+        "NDJSON",
+        "browser result wrapper"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/auto-json.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "auto-json-playwright-dom",
+        "auto-json-mcp-json",
+        "auto-json-mcp-ndjson"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "variants": [
+        "lexical JSON",
+        "NDJSON",
+        "browser result wrapper"
+      ],
+      "notes": "Counted once as the declared automatic family. Individual subgrammars are retained as variants; one case does not establish every variant.",
+      "knownModelMatrixRows": [
+        "auto-json"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "structured/json",
+      "kind": "structured",
+      "source": [
+        "src/core/structured-registry.ts",
+        "src/profiles/structured-json.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/structured-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/structured-json.ts"
+      ],
+      "aliases": [
+        "filterStructured(json)",
+        "CLI --format json",
+        "explicit adapter binding json"
+      ],
+      "active": true,
+      "default": false,
+      "opt_in": true,
+      "defaultScope": "Explicit structured-format binding.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/structured-json.test.ts",
+        "tests/structured-public.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "structured-json"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "Distinct explicit structured API contract. Conceptual overlap with automatic/auto-json does not create an additional alias row.",
+      "knownModelMatrixRows": [
+        "estruturado-json"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "structured/table",
+      "kind": "structured",
+      "source": [
+        "src/core/structured-registry.ts",
+        "src/profiles/structured-table.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/structured-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/structured-table.ts"
+      ],
+      "aliases": [
+        "filterStructured(table)",
+        "CLI --format table",
+        "explicit adapter binding table"
+      ],
+      "active": true,
+      "default": false,
+      "opt_in": true,
+      "defaultScope": "Explicit structured-format binding.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/structured-table.test.ts",
+        "tests/structured-public.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "structured-table"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "estruturado-table"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "structured/progress",
+      "kind": "structured",
+      "source": [
+        "src/core/structured-registry.ts",
+        "src/profiles/structured-progress.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/structured-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/structured-progress.ts"
+      ],
+      "aliases": [
+        "filterStructured(progress)",
+        "CLI --format progress",
+        "explicit adapter binding progress"
+      ],
+      "active": true,
+      "default": false,
+      "opt_in": true,
+      "defaultScope": "Explicit structured-format binding.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/structured-progress.test.ts",
+        "tests/structured-public.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "structured-progress"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "estruturado-progress"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "structured/processes",
+      "kind": "structured",
+      "source": [
+        "src/core/structured-registry.ts",
+        "src/profiles/structured-processes.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/structured-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/structured-processes.ts"
+      ],
+      "aliases": [
+        "filterStructured(processes)",
+        "CLI --format processes",
+        "explicit adapter binding processes"
+      ],
+      "active": true,
+      "default": false,
+      "opt_in": true,
+      "defaultScope": "Explicit structured-format binding.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/structured-processes.test.ts",
+        "tests/structured-public.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "structured-processes"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "Explicit process JSON/native Darwin process view. Conceptual overlap with automatic/auto-cli is recorded; this denominator counts declared contracts, not unique algorithms.",
+      "knownModelMatrixRows": [
+        "estruturado-processes"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "structured/files",
+      "kind": "structured",
+      "source": [
+        "src/core/structured-registry.ts",
+        "src/profiles/structured-files.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/structured-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/structured-files.ts"
+      ],
+      "aliases": [
+        "filterStructured(files)",
+        "CLI --format files",
+        "explicit adapter binding files"
+      ],
+      "active": true,
+      "default": false,
+      "opt_in": true,
+      "defaultScope": "Explicit structured-format binding.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/structured-files.test.ts",
+        "tests/structured-public.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "structured-files"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "estruturado-files"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "structured/windows",
+      "kind": "structured",
+      "source": [
+        "src/core/structured-registry.ts",
+        "src/profiles/structured-windows.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/structured-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/structured-windows.ts"
+      ],
+      "aliases": [
+        "filterStructured(windows)",
+        "CLI --format windows",
+        "explicit adapter binding windows"
+      ],
+      "active": true,
+      "default": false,
+      "opt_in": true,
+      "defaultScope": "Explicit structured-format binding.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/structured-windows.test.ts",
+        "tests/structured-public.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "structured-windows"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "estruturado-windows"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "structured/events",
+      "kind": "structured",
+      "source": [
+        "src/core/structured-registry.ts",
+        "src/profiles/structured-events.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/structured-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/structured-events.ts"
+      ],
+      "aliases": [
+        "filterStructured(events)",
+        "CLI --format events",
+        "explicit adapter binding events"
+      ],
+      "active": true,
+      "default": false,
+      "opt_in": true,
+      "defaultScope": "Explicit structured-format binding.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/structured-events.test.ts",
+        "tests/structured-public.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "structured-events"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "estruturado-events"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "structured/accessibility",
+      "kind": "structured",
+      "source": [
+        "src/core/structured-registry.ts",
+        "src/profiles/structured-accessibility.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/structured-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/structured-accessibility.ts"
+      ],
+      "aliases": [
+        "filterStructured(accessibility)",
+        "CLI --format accessibility",
+        "explicit adapter binding accessibility"
+      ],
+      "active": true,
+      "default": false,
+      "opt_in": true,
+      "defaultScope": "Explicit structured-format binding.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/structured-accessibility.test.ts",
+        "tests/structured-public.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "structured-accessibility"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "estruturado-accessibility"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "structured/accessibility-properties",
+      "kind": "structured",
+      "source": [
+        "src/core/structured-registry.ts",
+        "src/profiles/structured-accessibility-properties.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/structured-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/structured-accessibility-properties.ts"
+      ],
+      "aliases": [
+        "filterStructured(accessibility-properties)",
+        "CLI --format accessibility-properties",
+        "explicit adapter binding accessibility-properties"
+      ],
+      "active": true,
+      "default": false,
+      "opt_in": true,
+      "defaultScope": "Explicit structured-format binding.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/structured-accessibility-properties.test.ts",
+        "tests/structured-public.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "structured-accessibility-properties"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownModelMatrixRows": [
+        "estruturado-accessibility-properties"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "structured/accessibility-scope",
+      "kind": "structured",
+      "source": [
+        "src/core/structured-registry.ts",
+        "src/profiles/structured-accessibility-scope.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/structured-registry.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/structured-accessibility-scope.ts"
+      ],
+      "aliases": [
+        "filterStructured(accessibility-scope)",
+        "CLI --format accessibility-scope",
+        "explicit adapter binding accessibility-scope"
+      ],
+      "active": true,
+      "default": false,
+      "opt_in": true,
+      "defaultScope": "Explicit structured-format binding.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/structured-accessibility-scope.test.ts",
+        "tests/structured-public.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "structured-accessibility-scope"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "Explicit scope selection has its own contract and is not a blanket lossless claim.",
+      "knownModelMatrixRows": [
+        "estruturado-accessibility-scope"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "summarize/bash",
+      "kind": "summary",
+      "source": [
+        "src/core/summarize.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/summarize.ts"
+      ],
+      "aliases": [
+        "generic shell cleanup/error/head-tail view"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Conditional default in adapters configured to summarize; caller/tool/metadata/length guards apply.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/summarize.test.ts",
+        "tests/summarize-preservation.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "summarize-shell-recall"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "In the expanded current-source denominator this row is the generic non-TAP summarizer only. The newer failed-flat-TAP source-span renderer has a separate row. Generic lossiness is not attributed to conservative profiles.",
+      "knownModelMatrixRows": [
+        "summarize-bash"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "summarize/read",
+      "kind": "summary",
+      "source": [
+        "src/core/summarize.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/summarize.ts"
+      ],
+      "aliases": [
+        "file content budget",
+        "optional source line numbers"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Conditional default in adapters configured to summarize; caller/tool/metadata/length guards apply.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/summarize.test.ts",
+        "tests/summarize-preservation.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "summarize-read-recall"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "Length-budgeted summarizer; a utility case is not a lossless preservation guarantee.",
+      "knownModelMatrixRows": [
+        "summarize-read"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "summarize/webfetch",
+      "kind": "summary",
+      "source": [
+        "src/core/summarize.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/summarize.ts"
+      ],
+      "aliases": [
+        "web fetch prefix budget"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Conditional default in adapters configured to summarize; caller/tool/metadata/length guards apply.",
+      "changesPresentation": true,
+      "denominatorCore40": true,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/summarize.test.ts",
+        "tests/summarize-preservation.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "summarize-webfetch-recall"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "Length-budgeted summarizer; a utility case is not a lossless preservation guarantee.",
+      "knownModelMatrixRows": [
+        "summarize-webfetch"
+      ],
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "native/bun-pipes-install",
+      "kind": "native",
+      "source": [
+        "src/profiles/bun-session.ts",
+        "src/cli/shell-relay.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/bun-session.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/shell-relay.ts"
+      ],
+      "aliases": [
+        "bun install",
+        "separated stdout/stderr"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default reducer after the native/global integration and supported command/layout are admitted.",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/bun-session.test.ts",
+        "tests/cli-bun-session.test.ts"
+      ],
+      "knownModelCaseIds": [],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "family": "bun-install",
+      "presentation": "separated-streams",
+      "notes": "Same producer family as the terminal row, but independent separated-stream presentation/renderer. The terminal case is not automatically transferred.",
+      "relatedFamilyCaseIdsNotTransferred": [
+        "native-bun-install"
+      ]
+    },
+    {
+      "id": "native/bun-pipes-build",
+      "kind": "native",
+      "source": [
+        "src/profiles/bun-session.ts",
+        "src/cli/shell-relay.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/bun-session.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/shell-relay.ts"
+      ],
+      "aliases": [
+        "bun build",
+        "separated stdout/stderr"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default reducer after the native/global integration and supported command/layout are admitted.",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/bun-session.test.ts",
+        "tests/cli-bun-session.test.ts"
+      ],
+      "knownModelCaseIds": [],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "family": "bun-build",
+      "presentation": "separated-streams",
+      "notes": "Same producer family as the terminal row, but independent separated-stream presentation/renderer. The terminal case is not automatically transferred.",
+      "relatedFamilyCaseIdsNotTransferred": [
+        "native-bun-build"
+      ]
+    },
+    {
+      "id": "native/bun-pipes-test",
+      "kind": "native",
+      "source": [
+        "src/profiles/bun-session.ts",
+        "src/cli/shell-relay.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/bun-session.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/shell-relay.ts"
+      ],
+      "aliases": [
+        "bun test",
+        "separated stdout/stderr"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default reducer after the native/global integration and supported command/layout are admitted.",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/bun-session.test.ts",
+        "tests/cli-bun-session.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "native-bun-pipes-test"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "family": "bun-test",
+      "presentation": "separated-streams",
+      "notes": "Versions, package managers, and shells are aliases/admission variants, not new units.",
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "native/bun-terminal-install",
+      "kind": "native",
+      "source": [
+        "src/profiles/bun-terminal.ts",
+        "src/cli/session-output.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/bun-terminal.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/session-output.ts"
+      ],
+      "aliases": [
+        "bun install",
+        "combined PTY/terminal report"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default reducer after the native/global integration and supported command/layout are admitted.",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/bun-terminal.test.ts",
+        "tests/cli-bun-session.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "native-bun-install"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "family": "bun-install",
+      "presentation": "terminal",
+      "notes": "Versions, package managers, and shells are aliases/admission variants, not new units.",
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "native/bun-terminal-build",
+      "kind": "native",
+      "source": [
+        "src/profiles/bun-terminal.ts",
+        "src/cli/session-output.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/bun-terminal.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/session-output.ts"
+      ],
+      "aliases": [
+        "bun build",
+        "combined PTY/terminal report"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default reducer after the native/global integration and supported command/layout are admitted.",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/bun-terminal.test.ts",
+        "tests/cli-bun-session.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "native-bun-build"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "family": "bun-build",
+      "presentation": "terminal",
+      "notes": "Versions, package managers, and shells are aliases/admission variants, not new units.",
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "native/bun-terminal-test",
+      "kind": "native",
+      "source": [
+        "src/profiles/bun-terminal.ts",
+        "src/cli/session-output.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/bun-terminal.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/session-output.ts"
+      ],
+      "aliases": [
+        "bun test",
+        "combined PTY/terminal report"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default reducer after the native/global integration and supported command/layout are admitted.",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/bun-terminal.test.ts",
+        "tests/cli-bun-session.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "native-bun-test"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "family": "bun-test",
+      "presentation": "terminal",
+      "notes": "Versions, package managers, and shells are aliases/admission variants, not new units.",
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "native/typescript-terminal",
+      "kind": "native",
+      "source": [
+        "src/profiles/tsc.ts",
+        "src/cli/session-output.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/tsc.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/session-output.ts"
+      ],
+      "aliases": [
+        "terminal tsc",
+        "terminal tsgo"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default reducer after the native/global integration and supported command/layout are admitted.",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/profile-ts-terminal.test.ts",
+        "tests/profile-ts-native.test.ts"
+      ],
+      "knownModelCaseIds": [],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "Separate terminal parser/layout branch from profile/tsc. The plain profile case is not automatically transferred."
+    },
+    {
+      "id": "native/vite-terminal",
+      "kind": "native",
+      "source": [
+        "src/profiles/vite-terminal.ts",
+        "src/cli/vite-vitest.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/vite-terminal.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/vite-vitest.ts"
+      ],
+      "aliases": [
+        "native Vite",
+        "Vite through admitted package script"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default reducer after the native/global integration and supported command/layout are admitted.",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/cli-vite-vitest.test.ts",
+        "tests/cli-vite-vitest-scripts.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "native-vite-build"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "native/vitest-terminal",
+      "kind": "native",
+      "source": [
+        "src/profiles/vitest-terminal.ts",
+        "src/cli/vite-vitest.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/vitest-terminal.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/vite-vitest.ts"
+      ],
+      "aliases": [
+        "native Vitest",
+        "Vitest through admitted package script"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default reducer after the native/global integration and supported command/layout are admitted.",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/cli-vite-vitest.test.ts",
+        "tests/cli-vite-vitest-scripts.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "native-vitest-run"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "Distinct from the core plaintext Vitest identity. Only admitted final summary layout is reduced.",
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "native/curl-json-references",
+      "kind": "native",
+      "source": [
+        "src/cli/curl-json.ts",
+        "src/profiles/json-references.ts",
+        "src/profiles/json-reference-rows.ts",
+        "src/profiles/json-reference-layout.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/curl-json.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/json-references.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/json-reference-rows.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/json-reference-layout.ts"
+      ],
+      "aliases": [
+        "native foreground curl JSON references"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default reducer after the native/global integration and supported command/layout are admitted.",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/json-references.test.ts",
+        "tests/profile-json-layout.test.ts"
+      ],
+      "knownModelCaseIds": [
+        "native-curl-json-lexemes"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "Reference renderer is distinct from lexical automatic/structured JSON.",
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "native/graphql-introspection",
+      "kind": "native",
+      "source": [
+        "src/cli/graphql.ts",
+        "src/profiles/graphql/numeric-projection.ts",
+        "src/profiles/graphql/compact-render.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/graphql.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/graphql/numeric-projection.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/graphql/compact-render.ts"
+      ],
+      "aliases": [
+        "canonical introspection GET",
+        "admitted literal introspection POST"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default reducer after the native/global integration and supported command/layout are admitted.",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/graphql-projection.test.ts",
+        "tests/graphql-cli.test.ts",
+        "docs/GRAPHQL.md",
+        "docs/GRAPHQL-PROVENANCE.md"
+      ],
+      "knownModelCaseIds": [],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "GET and POST share the projection/renderer contract and are one unit. Dedicated historical model evidence exists outside the core matrix; root joins its exact scope."
+    },
+    {
+      "id": "native/kubectl-pods-json-v2",
+      "kind": "native",
+      "source": [
+        "src/cli/kubectl-native.ts",
+        "src/profiles/kubectl-pods-json-v2.ts",
+        "src/profiles/kubectl-pods-json-v2-view.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/kubectl-native.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/kubectl-pods-json-v2.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/kubectl-pods-json-v2-view.ts"
+      ],
+      "aliases": [
+        "kubectl get pods -o json",
+        "pods/pod/po command aliases",
+        "foreground/captured admitted PodList"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default reducer after the native/global integration and supported command/layout are admitted.",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/kubectl-pods-json-v2-view.test.ts",
+        "tests/kubectl-pods-json-v2-codec.test.ts",
+        "tests/cli-kubectl-native-admission.test.ts"
+      ],
+      "knownModelCaseIds": [],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "Dedicated historical model evidence is separate from core case IDs. v1 encoders/describe prototypes are not active compression routes."
+    },
+    {
+      "id": "native/gh-actions-matrix",
+      "kind": "native",
+      "source": [
+        "src/cli/gh-actions.ts",
+        "src/profiles/gh-actions.ts",
+        "src/profiles/gh-actions-view.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/gh-actions.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/gh-actions.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/gh-actions-view.ts"
+      ],
+      "aliases": [
+        "gh run view --log",
+        "gh run view --log-failed",
+        "foreground/captured admitted report"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default reducer after the native/global integration and supported command/layout are admitted.",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/profile-gh-actions.test.ts",
+        "tests/gh-actions-first-view.test.ts",
+        "docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md"
+      ],
+      "knownModelCaseIds": [
+        "gh-log-named",
+        "gh-log-unknown",
+        "gh-log-failed-unknown"
+      ],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "One parser/renderer contract with log/log-failed variants. Native activation and model-visible boundary are distinct qualification axes.",
+      "knownCaseIdSource": "model-mapping.json (existing #248/#252 evidence; identifier linkage only)"
+    },
+    {
+      "id": "native/kubectl-deployments",
+      "kind": "native",
+      "source": [
+        "src/cli/kubectl-deployments.ts",
+        "src/profiles/kubectl-deployments.ts",
+        "src/cli/captured-document.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/kubectl-deployments.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/kubectl-deployments.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/captured-document.ts"
+      ],
+      "aliases": [
+        "kubectl get deployments -o json",
+        "resource aliases admitted by the selector"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default reducer after the native/global integration and supported command/layout are admitted.",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/kubectl-deployments.test.ts",
+        "tests/kubectl-deployments-cli.test.ts",
+        "docs/KUBECTL-DEPLOYMENTS.md"
+      ],
+      "knownModelCaseIds": [],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "Current main source capability added after the frozen published v0.9.0 artifact. Technical qualification does not by itself establish model utility."
+    },
+    {
+      "id": "native/kubectl-replicasets",
+      "kind": "native",
+      "source": [
+        "src/cli/kubectl-replicasets.ts",
+        "src/profiles/kubectl-replicasets.ts",
+        "src/cli/captured-document.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/kubectl-replicasets.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/kubectl-replicasets.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/captured-document.ts"
+      ],
+      "aliases": [
+        "kubectl get replicasets -o json",
+        "resource aliases admitted by the selector"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default reducer after the native/global integration and supported command/layout are admitted.",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/kubectl-replicasets.test.ts",
+        "tests/kubectl-replicasets-cli.test.ts",
+        "docs/KUBECTL-REPLICASETS.md"
+      ],
+      "knownModelCaseIds": [],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "Current main source capability added after the frozen published v0.9.0 artifact. Technical qualification does not by itself establish model utility."
+    },
+    {
+      "id": "native/kubectl-nodes",
+      "kind": "native",
+      "source": [
+        "src/cli/kubectl-nodes.ts",
+        "src/profiles/kubectl-nodes.ts",
+        "src/cli/captured-document.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/kubectl-nodes.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/kubectl-nodes.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/captured-document.ts"
+      ],
+      "aliases": [
+        "kubectl get nodes -o json",
+        "resource aliases admitted by the selector"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default reducer after the native/global integration and supported command/layout are admitted.",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/kubectl-nodes.test.ts",
+        "tests/kubectl-nodes-cli.test.ts",
+        "docs/KUBECTL-NODES.md"
+      ],
+      "knownModelCaseIds": [],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "Current main source capability added after the frozen published v0.9.0 artifact. Technical qualification does not by itself establish model utility."
+    },
+    {
+      "id": "summarize/bash-failed-flat-tap",
+      "kind": "specialized-summary",
+      "source": [
+        "src/core/summarize.ts",
+        "src/core/tap-summary.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/summarize.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/core/tap-summary.ts"
+      ],
+      "aliases": [
+        "shell_tap_successes",
+        "admitted flat TAP with exit=1 and complete capture"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Selected before generic bash summarization only for admitted failed flat TAP; uncertain TAP is preserved.",
+      "changesPresentation": true,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": true,
+      "technicalEvidencePaths": [
+        "tests/tap-summary.test.ts",
+        "tests/summarize-preservation.test.ts"
+      ],
+      "knownModelCaseIds": [],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "Independent grammar/source-span renderer introduced after historical generic-summary evidence. Counted before joining outcomes; generic summarize/bash in the expanded inventory excludes this subdomain."
+    },
+    {
+      "id": "control/eslint-foreground-identity",
+      "kind": "identity-control",
+      "source": [
+        "src/profiles/eslint.ts",
+        "src/cli/session-output.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/eslint.ts",
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/cli/session-output.ts"
+      ],
+      "aliases": [
+        "native foreground ESLint terminal"
+      ],
+      "active": true,
+      "default": true,
+      "opt_in": false,
+      "defaultScope": "Default within the corresponding enabled filter or summarizer surface.",
+      "changesPresentation": false,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": false,
+      "technicalEvidencePaths": [
+        "tests/profile-eslint.test.ts"
+      ],
+      "knownModelCaseIds": [],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "identityControl": true,
+      "notes": "Terminal report reduce returns undefined. Control only; explicit core ESLint remains counted."
+    },
+    {
+      "id": "inactive/auto-kafka-search",
+      "kind": "inactive-candidate",
+      "source": [
+        "src/profiles/auto-kafka-search.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/auto-kafka-search.ts"
+      ],
+      "aliases": [
+        "research-only explicit reducer injection"
+      ],
+      "active": false,
+      "default": false,
+      "opt_in": false,
+      "defaultScope": "Not selected by the current default/explicit supported production registry.",
+      "changesPresentation": false,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": false,
+      "technicalEvidencePaths": [
+        "tests/auto-kafka-search.test.ts"
+      ],
+      "knownModelCaseIds": [],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "Source/research presence is not an active current compression capability."
+    },
+    {
+      "id": "inactive/auto-kafka-copy",
+      "kind": "inactive-candidate",
+      "source": [
+        "src/profiles/auto-kafka-copy.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/auto-kafka-copy.ts"
+      ],
+      "aliases": [
+        "research-only explicit reducer injection"
+      ],
+      "active": false,
+      "default": false,
+      "opt_in": false,
+      "defaultScope": "Not selected by the current default/explicit supported production registry.",
+      "changesPresentation": false,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": false,
+      "technicalEvidencePaths": [
+        "tests/auto-kafka-copy.test.ts"
+      ],
+      "knownModelCaseIds": [],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "Source/research presence is not an active current compression capability."
+    },
+    {
+      "id": "inactive/kubectl-describe-prototype",
+      "kind": "inactive-candidate",
+      "source": [
+        "src/profiles/kubectl-pods.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/kubectl-pods.ts"
+      ],
+      "aliases": [
+        "retained describe prototype/recovery compatibility"
+      ],
+      "active": false,
+      "default": false,
+      "opt_in": false,
+      "defaultScope": "Not selected by the current default/explicit supported production registry.",
+      "changesPresentation": false,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": false,
+      "technicalEvidencePaths": [
+        "tests/kubectl-pods.test.ts"
+      ],
+      "knownModelCaseIds": [],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "Source/research presence is not an active current compression capability."
+    },
+    {
+      "id": "inactive/kubectl-pods-json-v1",
+      "kind": "inactive-candidate",
+      "source": [
+        "src/profiles/kubectl-pods-json.ts"
+      ],
+      "sourceUrls": [
+        "https://github.com/gustavomhss/HuGR-Lean/blob/fc5f8ef87497d207f5458a29c9f3e93afc1b9744/src/profiles/kubectl-pods-json.ts"
+      ],
+      "aliases": [
+        "retained v1 decoder/compatibility"
+      ],
+      "active": false,
+      "default": false,
+      "opt_in": false,
+      "defaultScope": "Not selected by the current default/explicit supported production registry.",
+      "changesPresentation": false,
+      "denominatorCore40": false,
+      "denominatorWholeProduct": false,
+      "technicalEvidencePaths": [
+        "tests/kubectl-pods-json.test.ts"
+      ],
+      "knownModelCaseIds": [],
+      "modelEvidenceStatus": "Join only already recorded case identifiers; current-scope utility conclusions belong to the separate model mapping.",
+      "notes": "Source/research presence is not an active current compression capability."
+    }
+  ]
+}

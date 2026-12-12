@@ -1,0 +1,127 @@
+{
+  "run": {
+    "id": 49034517783,
+    "head_sha": "f4be2b6cd13423f1c3b7149bf8e5241947e4df29",
+    "head_branch": "ci/musember-residual-six-live-20261212",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "created_at": "2026-12-12T22:28:49Z",
+    "updated_at": "2026-12-12T22:35:44Z",
+    "html_url": "https://github.com/gustavomhss/HuGR-Lean/actions/runs/49034517783"
+  },
+  "jobs": [
+    {
+      "id": 150826085168,
+      "name": "paired-observations",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49034517783,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Initialize paths after the runner exists",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build the frozen product source without a model credential",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Verify the six reviewed observations and real optional recovery",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Execute the bounded Muse paired tasks once",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Retain all requests, responses, usage and recovery receipts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    }
+  ],
+  "artifact": {
+    "id": 16642174202,
+    "name": "lean-current-residual-six-f4be2b6cd13423f1c3b7149bf8e5241947e4df29-49034517783-1",
+    "size_in_bytes": 1449054,
+    "url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/artifacts/16642174202",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/HuGR-Lean/actions/artifacts/16642174202/zip",
+    "expired": false,
+    "created_at": "2026-12-12T22:35:41Z",
+    "expires_at": "2027-03-12T22:28:50Z",
+    "updated_at": "2026-12-12T22:35:41Z",
+    "digest": "sha256:ef1ee65b70a3bdeee6713a54f0f96ec5099a127712e5c7932034a4b0a552c789",
+    "workflow_run": {
+      "id": 49034517783,
+      "repository_id": 1409168048,
+      "head_repository_id": 1409168048,
+      "head_branch": "ci/musember-residual-six-live-20261212",
+      "head_sha": "f4be2b6cd13423f1c3b7149bf8e5241947e4df29"
+    }
+  },
+  "installedArchiveSha256": "b46238c5f2fee220ec49a130334ff3b30c00463768a6b64bbbe33bb89bfcccb8",
+  "archiveBytes": 462939,
+  "sourceManifestVersion": "0.9.0",
+  "notPublishedNpmArchive": true
+}

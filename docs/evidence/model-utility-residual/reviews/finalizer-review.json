@@ -1,0 +1,126 @@
+{
+  "reviewer": "lean_current_state / independent finalizer review",
+  "verdict": "PASS",
+  "method": "Leitura de finalize.py e results.json; conferência aritmética independente dos IDs/slots, qualidade, composição e somas de tokens, subcontagens, percentuais, requests, recalls e tempos. Não executei o finalizador nem reli dados raw; a auditoria das receipts originais pertence ao outro revisor. Nenhum modelo, CI, consulta remota ou alteração de código.",
+  "reviewedFiles": [
+    {
+      "path": "/workspace/scratch/5cb01328cfa5/lean-residual-six/scripts/model-utility-residual/finalize.py",
+      "sha256": "fdab337ea4d519e05c222002dca3c214037bdbfa97b0c9a9f4caa5cea32f8852"
+    },
+    {
+      "path": "/workspace/scratch/5cb01328cfa5/residual-six-collected/results.json",
+      "sha256": "e4a1a11467bf2ad8466d068be97dddb1ca5ffaf08e30ae204b49854ce2156df6"
+    }
+  ],
+  "blockers": [],
+  "checks": [
+    {
+      "item": "binding_36_answers",
+      "status": "PASS",
+      "details": "36 blindIds únicos, id igual a blindId, 36 slots caso/braço/repetição únicos, cobertura exata de seis casos por dois braços e três repetições; dois PASS por resposta e nenhuma discordância. O código verifica o digest do pacote cego e o hash de cada resposta antes do join."
+    },
+    {
+      "item": "input_plus_output",
+      "status": "PASS",
+      "details": "Em todos os casos e totais, total = input + output. Reasoning é mantido como subcontagem separada de output e não é somado novamente."
+    },
+    {
+      "item": "all_generations_and_recalls",
+      "status": "PASS",
+      "details": "O finalizador usa knownTokens cumulativos, e não apenas firstObservationInputTokens. Há 21 requests/3 recalls no braço native e 24 requests/8 recalls no Lean. Todos os recalls reportados estão no TAP; seus totais cumulativos excedem a primeira observação e entram no agregado."
+    },
+    {
+      "item": "percentages",
+      "status": "PASS",
+      "details": "As seis reduções por caso e os percentuais agregados conferem com 100 * (native - lean) / native; valores negativos correspondem a aumento. A redução agregada usa as somas, não a média dos percentuais por caso."
+    },
+    {
+      "item": "timing",
+      "status": "PASS",
+      "details": "As somas por caso conferem com native 168.874524303 s e Lean 185.000527573 s; são tempos somados das tarefas medidas, não desempenho do produtor."
+    },
+    {
+      "item": "scope",
+      "status": "PASS",
+      "details": "As limitações distinguem correção, tokens e latência, não afirmam efeito populacional ou economia monetária, e excluem as novas apresentações de test-report/IaC."
+    }
+  ],
+  "verifiedFigures": {
+    "productSource": "fc5f8ef87497d207f5458a29c9f3e93afc1b9744",
+    "quality": {
+      "native": {
+        "PASS": 18
+      },
+      "lean": {
+        "PASS": 18
+      }
+    },
+    "nativeTokens": {
+      "input": 121701,
+      "output": 28706,
+      "total": 150407
+    },
+    "leanTokens": {
+      "input": 94844,
+      "output": 31132,
+      "total": 125976
+    },
+    "aggregateReductionPercent": {
+      "input": 22.06801916171601,
+      "output": -8.451194872152163,
+      "total": 16.243259954656367
+    },
+    "nativeTaskSeconds": 168.87452430300004,
+    "leanTaskSeconds": 185.00052757300003,
+    "nativeRequests": 21,
+    "leanRequests": 24,
+    "nativeRecalls": 3,
+    "leanRecalls": 8,
+    "byCase": [
+      {
+        "case": "native-bun-pipes-install",
+        "nativeTotal": 2470,
+        "leanTotal": 2392,
+        "totalReductionPercent": 3.1578947368421053
+      },
+      {
+        "case": "native-bun-pipes-build",
+        "nativeTotal": 3118,
+        "leanTotal": 3188,
+        "totalReductionPercent": -2.2450288646568315
+      },
+      {
+        "case": "native-kubectl-deployments",
+        "nativeTotal": 39670,
+        "leanTotal": 17601,
+        "totalReductionPercent": 55.63145954121502
+      },
+      {
+        "case": "native-kubectl-replicasets",
+        "nativeTotal": 36875,
+        "leanTotal": 15885,
+        "totalReductionPercent": 56.92203389830509
+      },
+      {
+        "case": "native-kubectl-nodes",
+        "nativeTotal": 23465,
+        "leanTotal": 20323,
+        "totalReductionPercent": 13.39015555082037
+      },
+      {
+        "case": "tap-mixed-triage",
+        "nativeTotal": 44809,
+        "leanTotal": 66587,
+        "totalReductionPercent": -48.601843379678186
+      }
+    ]
+  },
+  "reportingQualifications": [
+    "18/18 corretas em cada braço descreve estas respostas de seis apresentações e três repetições; não é uma taxa geral de sucesso.",
+    "Bun install teve os mesmos 855 tokens de input em cada braço. Seus 3.16% menores tokens totais são uma diferença observada de output, não demonstração de redução de input tokenizado.",
+    "O Lean usou 16.24% menos tokens totais agregados, mas teve aumentos observados em Bun build e TAP e maior soma de tempo das tarefas. Não concluir benefício universal ou ganho causal de latência.",
+    "55/55 significa ligação de avaliação aos contratos transformadores do inventário congelado em fc5f8ef87497d207f5458a29c9f3e93afc1b9744; não significa 55 benefícios positivos nem cobre as novas features de #261."
+  ],
+  "reviewARecordedSha256": "ebf5e78858331d44d03e17ef2f81a9a02cb433280d3e0c460079dd9816ecba17",
+  "reviewAUnchangedKnownHash": "ebf5e78858331d44d03e17ef2f81a9a02cb433280d3e0c460079dd9816ecba17"
+}
