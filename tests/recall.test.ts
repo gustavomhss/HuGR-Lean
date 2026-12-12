@@ -7,6 +7,7 @@ import { test, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import plugin, { createAfterHook, createRecallTool } from "../src/opencode/index.js";
+import { recoveryLine } from "../src/core/summarize.js";
 import { RawStore, recallLines } from "../src/raw/index.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -99,15 +100,32 @@ test("opt-in eviction admits new records by removing the oldest; default still r
   assert.throws(() => new RawStore({ evict: "yes" as never }), TypeError);
 });
 
-test("recall returns the pre-rewrite original even when a lossless profile reduced the output first", async (t) => {
+test("recall returns the pre-rewrite original when normalization precedes a summary", async (t) => {
   const store = new RawStore({ directory: await directory(t) });
-  const reduced = original.split("\n").slice(5).join("\n");
-  const filter = () => ({ status: "reduced" as const, profile: "controlled", reason: "controlled", replacement: reduced,
-    inputBytes: Buffer.byteLength(original), outputBytes: Buffer.byteLength(reduced) });
+  const normalized = original.replace(/\x1b\[[0-9;]*m/g, "").replace(/\r\n/g, "\n");
+  const filter = () => ({ status: "normalized" as const, reason: "safe_presentation", replacement: normalized,
+    inputBytes: Buffer.byteLength(original), outputBytes: Buffer.byteLength(normalized) });
   const output = { output: original, metadata: { exit: 1, truncated: false } };
   await createAfterHook({}, { raw: store, filter })({ tool: "bash", args: { command: "make" } }, output);
   const id = RECOVERY.exec(output.output)?.[1];
   assert.ok(id);
+  assert.equal(await store.get(id), original);
+});
+
+test("accepted profile presentation stays whole and recall returns the exact pre-reduction original", async (t) => {
+  const store = new RawStore({ directory: await directory(t) });
+  const presentation = original.split("\n").slice(20).join("\n");
+  const filter = () => ({ status: "reduced" as const, profile: "controlled", reason: "controlled", replacement: presentation,
+    inputBytes: Buffer.byteLength(original), outputBytes: Buffer.byteLength(presentation) });
+  const output = { output: original, metadata: { exit: 1, truncated: false } };
+  await createAfterHook({}, { raw: store, filter })({ tool: "bash", args: { command: "make" } }, output);
+  const id = RECOVERY.exec(output.output)?.[1];
+  assert.ok(id);
+  assert.equal(output.output, presentation + recoveryLine(id));
+  assert.ok(Buffer.byteLength(output.output) < Buffer.byteLength(original));
+  const recalled = await createRecallTool(store).execute({ id, lines: "" });
+  assert.equal(recalled, original);
+  assert.ok(Buffer.from(recalled, "utf8").equals(Buffer.from(original, "utf8")));
   assert.equal(await store.get(id), original);
 });
 

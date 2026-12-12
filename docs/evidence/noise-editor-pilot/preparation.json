@@ -1,0 +1,94 @@
+{
+  "schema": "hugr-lean/noise-editor-offline-preparation/v1",
+  "status": "prepared-no-model",
+  "baseSource": "624da70d48e601b9e602790db987ecf7e57284d3",
+  "referenceSource": "5364aa31ce0e8c52f0d0954b01f58408fc327458",
+  "sourceTree": "3444e4a0dde3371fbb1009eb3efe3ab3d283d11e",
+  "workspaceRoot": "/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline",
+  "dependencyDirectory": "/workspace/scratch/8843521056d0/muse250/economy/node_modules",
+  "baselineArchiveSha256": "c62b1e6a1b9fec003320fe9cad41d4c836aae15222d40136dd331fffaca7e55c",
+  "baselineArchiveBytes": 102328320,
+  "dependencyMode": "Existing same-lockfile dependencies reused through a symlink; no install command. This is not a read-only filesystem enforcement claim.",
+  "baseFiles": {
+    "package.json": "0cc7750953325b24bf820fa64b276fc58c05374b13f2fefbdc5cfa3c6d2b2555",
+    "package-lock.json": "7a06690ecd3ef436d99abcfc1d9bd05bff3dbbdd84a71383a7dd74b22e3e3f6b",
+    "tsconfig.json": "b16975abcf953e6b736c5dbc1a4ba4aa959e62505c3d5798f868079810afb586",
+    "tsconfig.build.json": "82de95b66ac822ef69ccb6b2235a702528f531d4e3fac4edf468d4a312e31f16",
+    "scripts/build.mjs": "31b8c54749b1fc05b4db1d5eb2bd5943272807169a12e4db7d1382c3b8706dac",
+    "src/profiles/json-references.ts": "3d5224ad15dfad61b405dbe067a6049fbb2dda64d47ed9674e0fa57c33edfa34",
+    "tests/json-references.test.ts": "8a24410017f0870fe044bd015ab19b4ddf8b21d21f1e1a96633fefd95e2cb4d1",
+    "tests/json-reference-proof.ts": "4e213759e98a7f4ff3e2ee34e032301d7406494572b68f64d678289b1ff760f3",
+    "LICENSE": "f90e197430bd7cadc103298057009987a6806575c012f0c1729e3600b7642092"
+  },
+  "referenceFiles": {
+    "src/profiles/json-references.ts": "4e11c11a2ed621da6ea0ffa77e52b8c9b8d4b944d4a34640883a5e7963437100",
+    "tests/json-references.test.ts": "dcff510fed93e53027c554def4433c9f9dbdb2dbb7791bbe845e6728f2d961fa",
+    "tests/json-reference-proof.ts": "4e213759e98a7f4ff3e2ee34e032301d7406494572b68f64d678289b1ff760f3"
+  },
+  "acceptance": {
+    "testNames": [
+      "reference frames abstain when a decoded string equals an emitted @N label",
+      "reference collisions include nested definitions, array values and JSON keys",
+      "reference collisions match complete emitted identifiers including multiple digits",
+      "noncolliding reference-shaped strings keep lossless compaction",
+      "row-only and derived frames ignore references that are not emitted"
+    ],
+    "expectedTests": 5,
+    "expectedSkips": 0,
+    "files": {
+      "tests/noise-editor-collision.test.ts": "cb9ee6fc2daee90bba28ecfb5fc151eb77b09cbaca5f8962a17704359d6d6907",
+      "tests/noise-editor-json-reference-proof.ts": "4e213759e98a7f4ff3e2ee34e032301d7406494572b68f64d678289b1ff760f3"
+    },
+    "modifications": "Five existing test bodies selected verbatim; imports and shared constants isolated; helper copied byte-for-byte. No percentage reduction threshold, new expected solution, or synthetic always-failing assertion added."
+  },
+  "referencePatchSha256": "338661c23b6fdfc158bce1cccfc0e8cafd25923554be971201886faad96334c3",
+  "referencePatchPaths": [
+    "src/profiles/json-references.ts"
+  ],
+  "setupActions": [
+    {
+      "argv": [
+        "git",
+        "archive",
+        "--format=tar",
+        "624da70d48e601b9e602790db987ecf7e57284d3"
+      ],
+      "cwd": "/workspace/scratch/8843521056d0/muse250/noise-editor-pilot",
+      "archive": "/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/baseline.tar"
+    },
+    {
+      "action": "extract exact archive twice",
+      "destinations": [
+        "/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/red",
+        "/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/green"
+      ]
+    },
+    {
+      "action": "copy frozen acceptance files",
+      "destinations": [
+        "red/tests",
+        "green/tests"
+      ]
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--check",
+        "/workspace/scratch/8843521056d0/muse250/noise-editor-pilot/docs/evidence/noise-editor-pilot/reference/historical-fix.patch"
+      ],
+      "cwd": "/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/green"
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "/workspace/scratch/8843521056d0/muse250/noise-editor-pilot/docs/evidence/noise-editor-pilot/reference/historical-fix.patch"
+      ],
+      "cwd": "/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/green"
+    }
+  ],
+  "modelCalls": 0,
+  "abExperiment": false,
+  "heldout": false
+}

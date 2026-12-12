@@ -60,13 +60,27 @@ in place of the package specifier. A local build can use the absolute `file:` UR
 - `mode` is `"summarize"` (default) or `"lossless"`. The conservative admission rules above do not
   gate summarization: failed/unknown and host-truncated shell output can also be summarized.
   Recovery contains only what the host captured. Failure detection is text-pattern based.
-- In summarize mode the conservative pipeline above runs first; then `bash`, `read` and
-  `webfetch` text goes through `summarize()` with the `summarize` options (unknown keys or
-  negative numbers disable hook creation). Current source passes observation `automatic: false`
+- In summarize mode the conservative pipeline above runs first. An accepted `reduced` result
+  keeps its complete profile presentation: the adapter does not shorten it again, even above a generic
+  summarizer budget. Acceptance still requires a profile ID, nonempty smaller text and exact
+  UTF-8 metrics, plus any required raw save. This preserves the evidence selected by the profile.
+  A `normalized` result alone, a refused/invalid replacement or passthrough remains eligible for
+  the existing `bash`, `read` or `webfetch` fallback through `summarize()`. Its options reject
+  unknown keys and negative numbers. Current source passes observation `automatic: false`
   because its automatic pipeline has already run. Structured-tool bindings are never summarized.
+- The adapter still analyzes an accepted profile presentation with the existing summarizer. If
+  that analysis would have emitted a lossy summary and storage is enabled, it instead keeps the
+  full profile presentation and appends a recovery suffix for the complete original. It reuses
+  any ID saved by the opt-in material-save path. If presentation plus suffix is not strictly
+  smaller in UTF-8 bytes, or the required save fails, the original stays visible. `raw: false`
+  keeps the profile presentation without storage or suffix. Profiles that would not need a lossy
+  summary retain only the previous opt-in raw behavior, with no additional save or suffix.
+  This ordering applies only to the explicit legacy adapter API; it does not change native
+  process activation or standalone core calls.
 - A result classified as a lossy summary first stores the complete original (before any rewrite)
   in a `RawStore` (`evict: true` unless overridden), then appends `recoveryLine(id)`. If storage
-  fails, the previous text stays. `raw: false` disables storage and lossy summaries. Published
+  fails, the previous text stays on the ordinary fallback path; accepted profile presentations
+  use the original-preserving rule above. `raw: false` disables storage and lossy summaries. Published
   0.4.0 incorrectly classifies destructive CR cleanup as `rewritten`, with no required recovery.
   Its footer names `lean recall`; the current package emits
   `[full output: hugr-lean recall <id>]` and requires recovery for overwrite collapse. The actual

@@ -19,7 +19,7 @@ fixture directory or decoder is not an assertion of universal compaction.
 | --- | --- | --- |
 | `hugr-lean/core` | [core](../src/core/MANUAL.md) | Pure filter, automatic and structured APIs; no command execution or persistence. Source-backed evidence and strict smaller-byte acceptance. |
 | `summarize()` | [core](../src/core/MANUAL.md) | Separate lossy/recovery contract for bounded eligible text; callers must save before exposing material summaries. The unreleased candidate adds literal navigation to partial JS/TS file views with distinct source and original-output coordinates. Not the conservative API. |
-| Root / `hugr-lean/server` | [OpenCode adapter](../src/opencode/MANUAL.md) | Native after-hook and bounded MCP text blocks; host owns execution and metadata; default summarize mode, configurable lossless mode and recall. |
+| Root / `hugr-lean/server` | [OpenCode adapter](../src/opencode/MANUAL.md) | Native after-hook and bounded MCP text blocks; host owns execution and metadata; default summarize mode, configurable lossless mode and recall. The unreleased composition correction preserves accepted profile presentations while retaining recovery where the previous second summary required it. |
 | `hugr-lean/raw` | [raw](../src/raw/MANUAL.md) | Local exact-string store, capacity/TTL/lock bounds, optional eviction and caller-managed access control. |
 | `hugr-lean filter` | [CLI](../src/cli/MANUAL.md) | Captured stdin, actual exit/completeness, explicit command or structured format; exact passthrough on refusal; never executes the command. |
 | `raw list/get/purge`, `recall` | [CLI and raw](../src/cli/MANUAL.md) | Record ID or line-range recovery, bounded literal search, explicit missing/expired status; not an archive service. |

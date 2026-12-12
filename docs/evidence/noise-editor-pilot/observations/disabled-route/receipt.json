@@ -1,0 +1,51 @@
+{
+  "schema": "hugr-lean/offline-command-receipt/v1",
+  "variant": "disabled-route",
+  "state": "finished",
+  "argv": [
+    "node",
+    "--import",
+    "tsx",
+    "--test",
+    "--test-reporter=tap",
+    "tests/noise-editor-collision.test.ts"
+  ],
+  "cwd": "/workspace/scratch/8843521056d0/muse250/noise-editor-pilot-offline/green",
+  "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+  "startedAt": "2026-12-12T02:22:39.348430+00:00",
+  "timeoutSeconds": 60,
+  "streamPolicy": "Exact stdout/stderr recorded separately; arrival ordering not asserted.",
+  "modelCalls": 0,
+  "finishedAt": "2026-12-12T02:22:39.715845+00:00",
+  "durationSeconds": 0.3673392760028946,
+  "exitCode": 1,
+  "timedOut": false,
+  "signal": null,
+  "streams": {
+    "stdout": {
+      "path": "stdout.log",
+      "bytes": 3757,
+      "sha256": "0254c761fb8ced02cfdcf78970caa57cb26f41f23376073b3ff2271e5b897467",
+      "utf8RoundTrip": true
+    },
+    "stderr": {
+      "path": "stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8RoundTrip": true
+    }
+  },
+  "testStats": {
+    "tests": 5,
+    "pass": 2,
+    "fail": 3,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "control": "Always returning undefined must not qualify as a repair.",
+  "sourceBeforeSha256": "4e11c11a2ed621da6ea0ffa77e52b8c9b8d4b944d4a34640883a5e7963437100",
+  "sourceMutationSha256": "5a66cf282776da3bbae3c4237b2e8db833635828179fa7f2cf7f7b2f72e80ff9",
+  "sourceRestoredSha256": "4e11c11a2ed621da6ea0ffa77e52b8c9b8d4b944d4a34640883a5e7963437100",
+  "sourceRestored": true
+}

@@ -1,5 +1,15 @@
 # HuGR-Lean: completion plan
 
+## Current product direction
+
+The owner's 11 December 2026 [noise-editor direction](docs/plans/LEAN-NOISE-EDITOR.md)
+governs new product and utility work. Optimize useful, readable information and
+verified task completion; retain the original for normal investigation. A 70–90%
+reduction is a goal for sufficiently noisy workloads, not a universal admission
+rule. Historical protocols and results retain their original criteria and dates.
+The contextual v2 collection is complete; its next grammar-refinement round is
+suspended. Existing native execution, evidence and recovery contracts still apply.
+
 ## Scope of this plan
 The frozen profile and exact-evidence rules below describe the conservative filtering pipeline.
 Default summarize mode has a separate lossy/recovery contract in the [core manual](src/core/MANUAL.md)

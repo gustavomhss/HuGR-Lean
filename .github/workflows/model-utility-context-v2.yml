@@ -1,4 +1,4 @@
-name: model utility contextual product follow-up
+name: model utility preservation (contextual collection closed)
 
 on:
   push:
@@ -55,7 +55,7 @@ jobs:
             tests/summarize.test.ts tests/summarize-preservation.test.ts tests/read-navigation.test.ts \
             tests/json-references.test.ts tests/json-reference-constants.test.ts tests/json-reference-prefixes.test.ts \
             tests/recall.test.ts tests/recall-find.test.ts tests/cli-recall-find.test.ts \
-            tests/raw.test.ts tests/api-surface.test.ts tests/plugin.test.ts tests/cli.test.ts \
+            tests/raw.test.ts tests/api-surface.test.ts tests/plugin.test.ts tests/plugin-summary-composition.test.ts tests/cli.test.ts \
             tests/architecture-ledger.test.ts tests/documentation-current.test.ts \
             | tee "$RUNNER_TEMP/utility-context-v2/evidence/product-tests.log"
           python3 scripts/model-utility-context-v2/test_context.py --audit-root "$GITHUB_WORKSPACE/audit" \
@@ -86,9 +86,12 @@ jobs:
             --plan "$RUNNER_TEMP/utility-context-v2/evidence/fixtures/plan.json" \
             --package "$RUNNER_TEMP/utility-context-v2/candidate/node_modules/hugr-lean" \
             --check-only
-      - name: Collect the 54 frozen contextual Muse tasks once
+      - name: Historical contextual Muse collection (closed)
         id: inference
-        if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[lean-utility-context-v2-muse]')
+        # The completed collection and its original workflow remain pinned at bcf4b1f.
+        # Owner direction: docs/plans/LEAN-NOISE-EDITOR.md. New work needs task execution,
+        # not another iteration of this document-question campaign.
+        if: ${{ false }}
         env:
           OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
         run: |

@@ -70,22 +70,31 @@ export function createAfterHook(options: PluginOptions = {}, dependencies: Depen
         const literal = args.command.trimStart();
         if (options.excludeCommands?.some((prefix) => literal === prefix || (literal.startsWith(prefix) && /^[ \t]/.test(literal.slice(prefix.length))))) return;
       }
-      let text = original, stored: string | undefined;
+      let text = original, stored: string | undefined, acceptedReduction = false;
       const result = lossless();
       if (isRecord(result) && (result.status === "reduced" || result.status === "normalized") && typeof result.replacement === "string") {
         const after = Buffer.byteLength(result.replacement, "utf8");
         if (before === result.inputBytes && after === result.outputBytes && after < before && result.replacement.length && (result.status !== "reduced" || (typeof result.profile === "string" && result.profile.length))) {
-          // Opt-in `raw` persists material lossless changes; the ID is reused if a summary follows.
+          // Opt-in `raw` persists material changes; reuse this ID if summary analysis needs recall.
           if (options.raw && store && before - after >= 1024 && (before - after) / before >= 0.1) stored = await store.put(original);
           text = result.replacement;
+          acceptedReduction = result.status === "reduced";
         }
       }
       if (summarizing && typeof tool === "string" && SUMMARIZED.includes(tool) && !options.structuredTools?.some((entry) => entry.tool === tool)) {
         const summary = summarize({ tool, output: text, ...(args ? { args } : {}), metadata, automatic: false }, options.summarize);
-        if (summary.status === "rewritten") text = summary.replacement;
+        // Keep an accepted profile's whole presentation; analysis still owns the existing recall trigger.
+        if (summary.status === "rewritten" && !acceptedReduction) text = summary.replacement;
         else if (summary.status === "summarized" && store) {
-          // The complete original, before any rewrite, is what recall returns. Storage failure keeps `text`.
-          try { text = summary.replacement + recoveryLine(stored ?? await store.put(original)); } catch { /* keep text */ }
+          // Recall always returns the complete original, before either pipeline changed it.
+          try {
+            const presentation = acceptedReduction ? text : summary.replacement;
+            const recovered = presentation + recoveryLine(stored ?? await store.put(original));
+            text = Buffer.byteLength(recovered, "utf8") < before ? recovered : original;
+          } catch {
+            // A profile that needs the old recovery path cannot silently lose its original.
+            if (acceptedReduction) text = original;
+          }
         }
       }
       if (text !== original && Buffer.byteLength(text, "utf8") < before && output.output === original) output.output = text;

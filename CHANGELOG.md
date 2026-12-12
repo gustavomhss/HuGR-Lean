@@ -10,6 +10,8 @@
 - Add bounded literal navigation to partial JavaScript/TypeScript read views. Each entry separates original-output recall coordinates from source-file coordinates; a sampled index declares its coverage. Original retention and storage-failure fallback remain mandatory.
 - Extend exact JSON row factoring with bounded compound constants, timestamp prefixes, original integer lexemes in string recipes, and identical retained string fields. Mixed-type rows decline string-copy factoring; no date or numeric conversion is performed.
 - Evaluate these candidates using contextual developer decisions, preserving the earlier negative results, all recovery costs and first final answers. The [contextual product follow-up](https://github.com/gustavomhss/HuGR-Lean/pull/252) is unreleased; neither smaller first views nor a green integrity check establishes general token savings.
+- Adopt the [noise-editor direction](docs/plans/LEAN-NOISE-EDITOR.md): readable evidence and verified work take priority over a universal reduction percentage. Close further contextual v2 inference while retaining its results and offline validation.
+- Preserve an accepted profile presentation in the existing explicit compatibility adapter instead of cutting it again with the generic summarizer. Retain the original and its receipt where the preceding composition required recovery; normalization and unsupported-output fallback remain separate. This is a preservation correction, not a new model-cost result or native activation route.
 
 ## 0.8.0 — 2026-12-08
 
