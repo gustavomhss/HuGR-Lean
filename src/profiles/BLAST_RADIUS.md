@@ -5,6 +5,12 @@
 - Outbound: core command/lines/types, family delegates and runner-utils/go-mode/json-layout helpers; no runtime filesystem/network dependencies. Developer corpus/fixture I/O stays outside this module.
 
 ## Change impact
+
+- `graphql/` affects only the foreground curl GraphQL candidate. Query binding,
+  semantic guards, compact view and inverse must retain archived byte equality
+  and refusals. Its pure equality/hash helpers do no filesystem/network work;
+  CLI delays loading the inverse until reduction. Run projection parity plus
+  CLI/package integration when changing this composition.
 - `gh-actions-parser.ts`, `gh-actions-scope.ts` and `gh-actions-view.ts` feed only the verified terminal receipt route, not core/plugin profile selection. Recheck exact spans, complete command sequences, malformed/repeated headers, scope boundaries, duplicate labels, absent timestamps, UNKNOWN STEP and safe control rendering with the focused/adversarial GH tests and pinned public captures. Expanded script comparisons must show both full identities within the view budget; the independent jq gate requires all six jobs. Byte reduction is not readability evidence; compare fresh readers on the same first-screen task separately.
 - Identity or registry edits change command admission, overlap behavior, result profile IDs, and model-visible output through the adapter; CLI filters through core and doctor reads registry IDs directly.
 - Grammar/helper edits affect summaries, skips, paths, Unicode, ordering, canonical JSON/EOF and refusals. Routing changes affect unique matching IDs, especially Go JSON+bench precedence. Use changed named family/routing/corpus tests under [maintenance](MAINTENANCE.md), not unchanged full-suite replay.

@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Integrate the qualified GraphQL introspection view into the normal package's
+  foreground curl route: canonical GET and literal JSON POST, complete-schema
+  checks, compact readable output and exact original recovery. Other POST forms
+  and unsupported process boundaries remain native; see [scope](docs/GRAPHQL.md).
+- Add `RawStore.putVerified()` to verify the published original under the same
+  lock before returning its ID or evicting an older record. Existing `put()`,
+  raw/2 format, serial scanning, capacity and TTL behavior remain unchanged.
+
 ## 0.8.0 — 2026-12-08
 
 This release adds conservative native extensions, exact recovery where the route supports it,

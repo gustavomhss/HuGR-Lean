@@ -1,0 +1,82 @@
+{
+  "sourceCommit": "b58276435c2cea31c995ab2c44bc7bffbac0afb3",
+  "typescript": "5.9.3",
+  "normalization": "ES2022/ESNext TypeScript emit, comments removed, identical parser/printer with arrow-function parameter parentheses normalized; original relative imports relocated; only inverse query.ts extraction re-inlined before comparison.",
+  "queryPortSha256": "93aef29adc020485851c0f489b3e119740ddb4fff09bb8ea7908160d60b1ff5e",
+  "typesOnlySha256": "67728d274297d9316c656409d3d8208d513e3b0213907557175ea1c99e7bea16",
+  "rows": [
+    {
+      "name": "direct-render",
+      "sourcePath": "scripts/dominance/w05-graphql-direct-render.mjs",
+      "sourceSha256": "5fddccabf8448320810453673ded21f1ddfaaeda2cb07561ba6ec5e72c7ca01c",
+      "portSha256": "d371714da58fd931db8b2a6c05d451f60b713d58d4b8628bcfde74c3b0d08863",
+      "normalizedSha256": "afd615353735f953e0a9d6161756b7d96930c83490b953d72bb65b0a483ea9de",
+      "equal": true
+    },
+    {
+      "name": "inverse",
+      "sourcePath": "scripts/dominance/w05-graphql-inverse.mjs",
+      "sourceSha256": "4bf33941290202118c858dbca738934e19927798c6c1374153b07f749fa88935",
+      "portSha256": "de9aec63d677909e93774b4208bf081f82e71d830747e9bcf9ffc40fa581037e",
+      "normalizedSha256": "25fb34ea0a9397be2f10afe882a614b392446fb46c8afc3dfa62ac5bb59065c1",
+      "equal": true
+    },
+    {
+      "name": "admission-defaults",
+      "sourcePath": "scripts/dominance/w05-graphql-admission-defaults.mjs",
+      "sourceSha256": "9ee5e4cdbf6027ad26061c7fdb077b896095da8a774f8246c9458a59648f87a3",
+      "portSha256": "089c9741c32929fcb4ebd4bc8b793bb068448dd5a59759e9b0b012f8ebfd5e74",
+      "normalizedSha256": "08ab38e4b0f0e3be12d531bda24fba41c9635273bd794a5edcf2eedae9fe54d7",
+      "equal": true
+    },
+    {
+      "name": "admission-guard",
+      "sourcePath": "scripts/dominance/w05-graphql-admission-guard.mjs",
+      "sourceSha256": "7eb6e7aad63fb09a725d76d883830ba93ba3181c17b93da1acdb5525454dafa7",
+      "portSha256": "d6442c0af59f9ad5370933a2f1823dfa02e271c43afba82fe195d9245c9814be",
+      "normalizedSha256": "fdd1619cbb36b144b0832f0ebd076b606a953d7397d73f740f17537474733099",
+      "equal": true
+    },
+    {
+      "name": "compact-render",
+      "sourcePath": "scripts/dominance/w05-graphql-compact-render.mjs",
+      "sourceSha256": "f6b56ad32ddfe3a53e0c2c42f780bbcc55d875dc40f8dd877e5449a0598dfafd",
+      "portSha256": "b71b0e0f7fb473d8cbcf85b3bef132752dda51ebf5f94f32ab7cb3d4fc83b031",
+      "normalizedSha256": "007ce3368d146dce683a294f78bc6e8389a5a9532ddbc2d905db0691249771f8",
+      "equal": true
+    },
+    {
+      "name": "pinned-contract",
+      "sourcePath": "scripts/dominance/w05-graphql-pinned-contract.mjs",
+      "sourceSha256": "e0de7e05b91adc6893c0644df4a7c2e789002b39cb172fa181a788812a2de6b8",
+      "portSha256": "5f62ea34d82d6483d61386a277b28ac5b2d4f0d6e921c9b06b9712d9eadc7ad7",
+      "normalizedSha256": "ed6d69f19e714ecf62609e2bc60d244d565a1eaf08d6339985b87c66864904ec",
+      "equal": true
+    },
+    {
+      "name": "numeric-defaults",
+      "sourcePath": "scripts/dominance/w05-graphql-numeric-defaults.mjs",
+      "sourceSha256": "d62549c4b5c3455680d1c6e1d4cb27ca11f88f5419f5d138654282554f811bb5",
+      "portSha256": "f36ade3864ee78302edca8c75e78a20354cf86cf3452f63802961fab1e058e98",
+      "normalizedSha256": "c6595d32368b88ff1c8dceb11b356c88309a051805a972e5a7e2b7557b410853",
+      "equal": true
+    },
+    {
+      "name": "numeric-guard",
+      "sourcePath": "scripts/dominance/w05-graphql-numeric-guard.mjs",
+      "sourceSha256": "c696b89a65a201ae50430ee48f47407d9219ff2a185591674ef46137115c03aa",
+      "portSha256": "c922f4c24ace91b1bf3c84e519d263021777c09ccf97ecc9cbafc716cfa32487",
+      "normalizedSha256": "df6937edac49a80141b4d0aa82694d90a277609fbd60335cd61b6414ee84e5c9",
+      "equal": true
+    },
+    {
+      "name": "numeric-projection",
+      "sourcePath": "scripts/dominance/w05-graphql-numeric-projection.mjs",
+      "sourceSha256": "2ee24ec5d62cf08b69e38cbfa4985f90ad59507c21421e3e73a2bbdfb4891e78",
+      "portSha256": "f818cf27436e89cd9f1791edb6bd5175802e8011862faaac5040b21476b304f6",
+      "normalizedSha256": "c8db20b78cb4502e6b53c888d778167b1e4b2b943516ebb02868aef1eaf647c7",
+      "equal": true
+    }
+  ],
+  "postVerificationEdit": "Removed the final empty source line from compact-render.ts; no tokens or emitted JavaScript changed."
+}

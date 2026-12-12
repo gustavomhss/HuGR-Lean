@@ -13,6 +13,14 @@ npm run typecheck && npm run build
 
 6. For GH logs, run the exact installed Linux generic capture proof and full deterministic integration. Retain one native execution, original argv, independent source/recall hashes, output-token counts, global on/off, pipe and file refusal, extra descriptors, late writers and native signal/recovery semantics. No host-specific setup or weakened preserving bootstrap. See [generic qualification](../../docs/plans/GH-GENERIC-CAPTURE-CANDIDATE.md). Mutation-probe new capture admission and EOF gates on a disposable installed package and restore its original bytes.
 
+7. For GraphQL, run `tests/graphql-cli.test.ts` and the archived projection tests,
+   then build and execute `node --import tsx scripts/graphql-package-smoke.mjs <evidence-dir>`.
+   It installs the ordinary tarball, checks all 38 archived cases, sends actual
+   local HTTPS requests and recovers originals through the installed CLI. Keep
+   the projection import deferred until `reduce`: its `node:util` inverse must
+   not be loaded before native fallback. The canonical JSON mutation probe is
+   `node scripts/graphql-preservation-mutation.mjs <evidence-dir>`.
+
 Keep the activation compiler's `node:util` import inside `buildPreservingEntry`.
 In Node 22.17.1, loading it initializes stderr and can change a shared pipe's
 `O_NONBLOCK` flag before native fallback. Descriptor controls must cover separate

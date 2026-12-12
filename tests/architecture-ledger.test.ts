@@ -83,10 +83,10 @@ function fixture(t: TestContext, contents: Record<string, string>): string {
   }
   return root;
 }
-test("type-only reverse edge and pure named IP/hash utilities do not create runtime cycles", t => {
+test("type-only reverse edge and pure named IP/hash/equality utilities do not create runtime cycles", t => {
   const dir = fixture(t, {
     "src/core/automatic-registry.ts": 'import { p } from "../profiles/p.js"; export type T = string; export const x = p;',
-    "src/profiles/p.ts": 'import type { T } from "../core/automatic-registry.js"; import { isIP } from "node:net"; import { createHash } from "node:crypto"; export const p: T = String(isIP("127.0.0.1")) + createHash("sha256").digest("hex");',
+    "src/profiles/p.ts": 'import type { T } from "../core/automatic-registry.js"; import { isIP } from "node:net"; import { createHash } from "node:crypto"; import { isDeepStrictEqual } from "node:util"; export const p: T = String(isIP("127.0.0.1")) + createHash("sha256").digest("hex") + String(isDeepStrictEqual({}, {}));',
   });
   assert.deepEqual(checkArchitecture(dir).cycles, []);
 });
@@ -98,6 +98,8 @@ test("architecture guard catches cycles, hidden imports and boundary mutations",
     { files: { "src/profiles/p.ts": 'import { readFileSync } from "node:fs";' }, error: /Pure-layer external runtime dependency/ },
     { files: { "src/profiles/p.ts": 'import { connect } from "node:net";' }, error: /Pure-layer external runtime dependency/ },
     { files: { "src/profiles/p.ts": 'import * as net from "node:net";' }, error: /Pure-layer external runtime dependency/ },
+    { files: { "src/profiles/p.ts": 'import * as util from "node:util";' }, error: /Pure-layer external runtime dependency/ },
+    { files: { "src/profiles/p.ts": 'import { parseArgs } from "node:util";' }, error: /Pure-layer external runtime dependency/ },
     { files: { "src/profiles/p.ts": 'void import("./missing.js");' }, error: /Unresolved\/out-of-source/ },
     { files: { "src/cli/index.ts": 'const name = "./other.js"; void import(name);' }, error: /Nonliteral dynamic/ },
     { files: { "src/core/p.ts": 'globalThis.fetch("https://example.invalid");' }, error: /Pure-layer dynamic/ },
