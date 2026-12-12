@@ -36,12 +36,12 @@ test("Deployment admission retains one literal command and rejects alternate she
   assert.equal(admitKubectlDeploymentJson([...argv, "extra"]), undefined);
 });
 
-test("document selection composes Deployment with existing GH without registering other Kubernetes kinds", () => {
+test("document selection retains Deployment and GH while admitting only separately registered Kubernetes reports", () => {
   assert.deepEqual(capturedDocumentReport(command)?.document, { maxBytes: 1024 * 1024, idleMs: 2000, replyMs: 2000 });
   assert.equal(capturedDocumentReport("gh run view 123 --log")?.document?.maxBytes, 16 * 1024 * 1024);
   assert.equal(capturedDocumentReport("gh run view 123 --log")?.document?.replyMs, 12000);
   for (const refused of ["gh run view --log", "gh run view 123 --json jobs", "echo native",
-    command.replace("deployments", "replicasets"), command.replace("deployments", "services"),
+    command.replace("deployments", "services"),
     "kubectl get nodes --chunk-size=0 -o json", "kubectl get pods -n x -l app=x -o json"]) {
     assert.equal(capturedDocumentReport(refused), undefined, refused);
   }

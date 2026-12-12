@@ -27,8 +27,10 @@ function observe(source = command, shell = "/bin/bash", mode = "-c", extra: Part
 test("shared capture guard requires explicit Bash selection and preserves GH admission", { skip: process.platform !== "linux" }, () => {
   assert.equal(observe(), command);
   const gh = "gh run view 123 --log";
+  const replicasets = command.replace("deployments", "replicasets");
   assert.equal(observe(gh), gh);
-  for (const source of [command, gh]) {
+  assert.equal(observe(replicasets), replicasets);
+  for (const source of [command, replicasets, gh]) {
     assert.equal(observe(source, ""), null);
     assert.equal(observe(source, "/bin/sh"), null);
     assert.equal(observe(source, "/bin/bash", "-lc"), null);
@@ -39,7 +41,7 @@ test("shared capture guard requires explicit Bash selection and preserves GH adm
       assert.equal(observe(source, "/bin/bash", "-c", { env: { ...env, [key]: "" } }), null, key);
     }
   }
-  for (const source of ["echo hello", "gh run view --log", command.replace("deployments", "replicasets")]) assert.equal(observe(source), null);
+  for (const source of ["echo hello", "gh run view --log", command.replace("deployments", "services")]) assert.equal(observe(source), null);
 });
 
 test("shared capture guard refuses a regular output file", { skip: process.platform !== "linux" }, t => {

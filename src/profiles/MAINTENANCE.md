@@ -1,5 +1,12 @@
 # Profile maintenance
 
+`kubectl-replicasets.ts` has a separate source grammar from Deployment. Preserve
+every original owner-reference/status span and reject ambiguous controllers;
+an absent controller flag never becomes a positive association. Use the retained
+ReplicaSet-to-Deployment namespace/name/UID oracle and lexical/missing-value
+tests in `tests/kubectl-replicasets.test.ts`. All resource lookup and I/O stay out
+of the pure layer; CLI supplies verified original recovery.
+
 `kubectl-deployments.ts` is a pure Deployment summary outside the default
 registry. Preserve complete status source spans, absent/zero distinctions and
 finite List/identity/pagination guards. Use `tests/kubectl-deployments.test.ts`

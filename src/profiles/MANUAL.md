@@ -1,5 +1,12 @@
 # Profile manual
 
+`kubectl-replicasets.ts` supports the separate unreleased
+[ReplicaSet capture route](../../docs/KUBECTL-REPLICASETS.md). It preserves every
+identity, full original owner-reference array and status object. A displayed
+Deployment controller reference requires an explicit, unique `controller: true`
+entry in the supported owner grammar; absent/false flags never imply control.
+The profile performs no resource lookup and remains outside the default registry.
+
 `kubectl-deployments.ts` supports the unreleased
 [Deployment capture route](../../docs/KUBECTL-DEPLOYMENTS.md). It validates a
 complete bounded inventory, emits every identity in source order and copies

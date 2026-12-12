@@ -6,6 +6,11 @@
 
 ## Change impact
 
+- `kubectl-replicasets.ts` affects only the ReplicaSet document route. Changes
+  can misattribute controller ownership or lose original owner/status details;
+  recheck explicit/absent/false flags, duplicate/self/multiple owners, preserved
+  source spans and the independent namespace/name/UID fixture association.
+
 - `kubectl-deployments.ts` affects only the explicit Deployment document route.
   A status-span edit can lose original diagnostics; a source-shape edit can
   admit partial lists. Check the pinned corpus, exact-status and pagination
