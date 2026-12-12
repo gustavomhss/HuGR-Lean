@@ -78,6 +78,11 @@ const goldens: Readonly<Record<string, Golden>> = {
       "   Duration  1.28s (transform 26ms, setup 0ms, collect 10ms, tests 5ms, environment 0ms, prepare 324ms)\n\n",
   },
   "formats/lint_tsc_errors.txt": { command: "tsc --pretty false", profile: "tsc" },
+  // Replay the summary capture through the existing conservative Node route;
+  // this route must preserve the complete failed report, without summarizing it.
+  "summarize/node-tap-real-failure.txt": {
+    command: "node --test --test-reporter=tap", profile: "node-test",
+  },
 };
 
 // Independent native semantic anchors, not an extraction of parser-declared
