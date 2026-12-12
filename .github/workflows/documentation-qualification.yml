@@ -4,6 +4,8 @@ on:
     branches: [docs/lean-agent-usage-20261207]
   pull_request:
     paths:
+      - 'PLAN.md'
+      - 'docs/plans/LEAN-NOISE-EDITOR-DELIVERY.md'
       - 'skills/**'
       - 'docs/EXTENSIONS.md'
       - 'docs/DISTRIBUTION.md'

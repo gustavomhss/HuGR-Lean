@@ -7,12 +7,14 @@ failure text and its diagnostic details as originally produced, and retain the
 original for normal investigation. Full or partial raw access is expected use.
 A 70–90% reduction is a goal for sufficiently noisy output, not a universal gate.
 
-The [bounded product integration](docs/plans/LEAN-NOISE-EDITOR-DELIVERY.md) brings
-the validated preservation, recall, composition and TAP corrections directly onto
-the delivery branch. The historical model campaigns and unpromoted JSON/read
-experiments remain on their own branches. Completion is a reviewed product diff,
-focused and installed recovery checks, and Linux CI on this candidate; no further
-model collection is part of this step. Publication remains a separate action.
+The [bounded product integration](docs/plans/LEAN-NOISE-EDITOR-DELIVERY.md)
+was completed by [PR #255](https://github.com/gustavomhss/HuGR-Lean/pull/255)
+and published in [v0.9.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.9.0).
+The reviewed product diff, focused and installed recovery checks, and Linux CI
+qualified the final integration candidate. The historical model campaigns and
+unpromoted JSON/read experiments remain on their own branches. No further model
+collection is part of this completed step. The [delivery record](docs/DELIVERY.md)
+links the integration evidence and separate versioned publication receipts.
 
 The subsequent [bounded December closeout](docs/plans/operation-dominance/CLOSEOUT-2026-12.md)
 sets the remaining delivery boundary: readable structured test reports, a finite
