@@ -19,13 +19,23 @@ That [six-attempt collection is complete](docs/benchmark/MODEL-UTILITY-WORK-RESU
 one independently verified source repair, no complete final responses, and
 40.10% higher observed consumption with Lean under the frozen limits. The model
 settings are not qualified for a broad economic comparison. Preserve the raw
-records and close inference for this pilot; future work first qualifies the
-settings and tools on a real operational task with the original output.
+records and close inference for this pilot. The owner's subsequent clarification
+puts concrete output presentation before any further model-setting qualification
+or economic experiment.
 
 The subsequent trace audit also found omitted TAP failure names in the generic
 fallback. A separate conservative correction now preserves failed or uncertain
 TAP exactly, with focused and installed-package regressions. It does not change
 the measured candidate, pilot outcomes or economic conclusions.
+
+The next bounded product step is a real before/after for test output: consolidate
+recognized silent successes, keep each failure and its diagnostics verbatim, and
+verify recovery of the original through the receipt actually emitted by the
+package. The candidate adds this for complete, consistent flat Node TAP failures;
+the conservative guard still preserves unsupported or uncertain TAP intact.
+Finish with focused preservation tests, installed recovery, and Linux CI. No new
+Muse collection, percentage floor, or generic benchmark executor is part of this
+step. See the [current direction](docs/plans/LEAN-NOISE-EDITOR.md#current-product-step).
 
 ## Scope of this plan
 The frozen profile and exact-evidence rules below describe the conservative filtering pipeline.

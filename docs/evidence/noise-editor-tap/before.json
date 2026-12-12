@@ -1,0 +1,63 @@
+{
+  "label": "before",
+  "runtime": "v24.24.0",
+  "platform": "linux",
+  "route": "installed public default factory",
+  "cases": [
+    {
+      "name": "all-pass",
+      "command": "node --import tsx --test tests/summarize.test.ts tests/summarize-preservation.test.ts tests/read-navigation.test.ts tests/json-references.test.ts tests/json-reference-constants.test.ts tests/json-reference-prefixes.test.ts tests/recall.test.ts tests/recall-find.test.ts tests/cli-recall-find.test.ts tests/raw.test.ts tests/api-surface.test.ts tests/plugin.test.ts tests/cli.test.ts tests/architecture-ledger.test.ts tests/documentation-current.test.ts",
+      "metadata": {
+        "exit": 0,
+        "truncated": false
+      },
+      "original": {
+        "bytes": 38561,
+        "lines": 1052,
+        "sha256": "abf75c3b07a4cf9d113f6816fa5b7281ba03e4a1b2a832a403f4e5008191ffd3"
+      },
+      "view": {
+        "file": "before.all-pass.txt",
+        "bytes": 7623,
+        "sha256": "e049030446f2e0236ad34e665a7383215b216342bc9eb08aa5a13a4f2e5fb81d",
+        "changed": true
+      },
+      "summary": {
+        "status": "summarized",
+        "reason": "shell_summary"
+      },
+      "recovery": {
+        "id": "d98cae27f1154eaf93c0478e5837cb50",
+        "sha256": "abf75c3b07a4cf9d113f6816fa5b7281ba03e4a1b2a832a403f4e5008191ffd3",
+        "bytes": 38561,
+        "exact": true
+      },
+      "reductionPercent": 80.2313218018205
+    },
+    {
+      "name": "mixed",
+      "command": "node --import tsx --test --test-reporter=tap tests/noise-editor-collision.test.ts",
+      "metadata": {
+        "exit": 1,
+        "truncated": false
+      },
+      "original": {
+        "bytes": 10895,
+        "lines": 243,
+        "sha256": "4c590a20881ca871fc798547801eec593c79a50acb97d726da6faf33ed9f254b"
+      },
+      "view": {
+        "file": "before.mixed.txt",
+        "bytes": 10895,
+        "sha256": "4c590a20881ca871fc798547801eec593c79a50acb97d726da6faf33ed9f254b",
+        "changed": false
+      },
+      "summary": {
+        "status": "unchanged",
+        "reason": "shell_tap_evidence"
+      },
+      "recovery": null,
+      "reductionPercent": 0
+    }
+  ]
+}

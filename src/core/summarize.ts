@@ -1,5 +1,6 @@
 import { filterAutomatic } from "./automatic.js";
 import { readLocators, readNavigation } from "./read-navigation.js";
+import { summarizeFailedTap } from "./tap-summary.js";
 
 /** Byte budgets are UTF-8; cuts never split a UTF-16 surrogate pair. */
 export interface SummarizeOptions {
@@ -250,6 +251,10 @@ export function summarize(observation: SummarizeObservation, value?: SummarizeOp
     if (tool === "bash") {
       const exit = metadata.exit;
       const failed = !(typeof exit === "number" && exit === 0);
+      // Complete flat TAP can omit silent successes while keeping each failure
+      // byte-for-byte. This lossy view requires original storage by the caller.
+      const tap = exit === 1 && metadata.truncated === false ? summarizeFailedTap(output) : undefined;
+      if (tap !== undefined) return done("summarized", tap, "shell_tap_successes");
       // Generic head/tail blocks cannot bind TAP names to their YAML diagnostics.
       // Preserve failures and uncertain TAP observations exactly, before cleanup.
       const evidence = output.replace(ANSI, "");

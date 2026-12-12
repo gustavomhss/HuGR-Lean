@@ -2,10 +2,10 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, readdir, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join, resolve, sep } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { test } from "node:test";
 import { createPresenter } from "./presentation.mjs";
 
@@ -15,6 +15,26 @@ const script = fileURLToPath(new URL("presentation.mjs", import.meta.url));
 const describe = text => ({ sha256: createHash("sha256").update(text, "utf8").digest("hex"), bytes: Buffer.byteLength(text) });
 const metadata = { exit: 0, truncated: false, completeness: "complete", signal: null };
 const request = (arm, streams, patch = {}) => ({ op: "present", arm, tool: "bash", args: { command: "make test" }, metadata, streams, ...patch });
+const tapCommand = "node --import tsx --test --test-reporter=tap tests/noise-editor-collision.test.ts";
+const tapMetadata = { exit: 1, truncated: false, completeness: "complete", signal: null };
+async function tapFixture() {
+  const original = await readFile(new URL("../../fixtures/summarize/node-tap-real-failure.txt", import.meta.url), "utf8");
+  assert.deepEqual(describe(original), { bytes: 10895, sha256: "4c590a20881ca871fc798547801eec593c79a50acb97d726da6faf33ed9f254b" });
+  return original;
+}
+async function publicFactory(t) {
+  const directory = await mkdtemp(join(tmpdir(), "hugr-public-tap-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const root = await realpath(packageDir), manifest = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
+  assert.equal(manifest.name, "hugr-lean");
+  const target = manifest.exports?.["."]?.import;
+  assert.ok(typeof target === "string" && target.startsWith("./dist/") && !target.split("/").includes(".."));
+  const entry = await realpath(resolve(root, target));
+  assert.ok(entry.startsWith(root + sep), "public entry stays inside the installed artifact");
+  const { default: plugin } = await import(pathToFileURL(entry).href);
+  assert.equal(typeof plugin, "function");
+  return { directory, plugin };
+}
 async function setup(t) {
   const rawDir = await mkdtemp(join(tmpdir(), "hugr-work-presentation-"));
   t.after(() => rm(rawDir, { recursive: true, force: true }));
@@ -135,12 +155,12 @@ test("failed and incomplete captures retain actual facts and separate diagnostic
   }
 });
 
-test("installed fallback preserves the complete real TAP failure capture and its original", async t => {
+test("installed fallback preserves the real TAP capture when completeness is uncertain", async t => {
   const { present } = await setup(t);
-  const original = await readFile(new URL("../../fixtures/summarize/node-tap-real-failure.txt", import.meta.url), "utf8");
+  const original = await tapFixture();
   const source = request("lean", { stdout: original, stderr: "" }, {
-    args: { command: "node --import tsx --test --test-reporter=tap tests/noise-editor-collision.test.ts" },
-    metadata: { exit: 1, truncated: false, complete: true, signal: null },
+    args: { command: tapCommand },
+    metadata: { exit: 1, truncated: true, completeness: "truncated", signal: null },
   });
   const result = await present(source);
   assert.deepEqual(result.args, source.args);
@@ -152,6 +172,73 @@ test("installed fallback preserves the complete real TAP failure capture and its
   assert.equal(recalled.available, true);
   assert.equal(recalled.text, original);
   assert.equal(recalled.raw.sha256, describe(original).sha256);
+});
+
+test("installed public TAP summary creates its own receipt and recalls exact original, omitted lines and search", async t => {
+  const { directory, plugin } = await publicFactory(t), original = await tapFixture();
+  const hooks = await plugin({}, { raw: { directory } });
+  const after = hooks["tool.execute.after"], recall = hooks.tool?.lean_recall;
+  assert.equal(typeof after, "function");
+  assert.equal(typeof recall?.execute, "function");
+  assert.deepEqual(await readdir(directory), [], "no common capture or prior RawStore.put supplies this proof");
+  const input = { tool: "bash", args: { command: tapCommand } };
+  const output = { output: original, metadata: { ...tapMetadata } }, inputBefore = structuredClone(input);
+  await after(input, output);
+  assert.deepEqual(input, inputBefore);
+  assert.deepEqual(output.metadata, tapMetadata);
+  assert.ok(Buffer.byteLength(output.output) < Buffer.byteLength(original), "complete mixed TAP should produce a smaller public presentation");
+  const receipt = /\n\[full output: hugr-lean recall ([a-f0-9]{32})\]$/.exec(output.output);
+  assert.ok(receipt, "the package itself must emit the recovery identifier");
+  const id = receipt[1], shown = output.output.slice(0, receipt.index);
+  // Independent ranges in the hash-pinned native capture: failures 2-58/59-117/118-222;
+  // silent successes 223-234; original plan and totals 235-243. No parser under test is reused.
+  const rows = original.match(/[^\n]*\n|[^\n]+$/g);
+  assert.equal(rows.length, 243);
+  for (const [first, end] of [[1, 58], [58, 117], [117, 222]]) {
+    const block = rows.slice(first, end).join("");
+    assert.ok(shown.includes(block), "each complete failing test, YAML and stack remain literal");
+  }
+  assert.equal(shown, rows[0] + "# lean: 2 passing tests without diagnostics omitted.\n" +
+    rows.slice(1, 222).join("") + rows.slice(234).join(""), "only the two silent passing blocks are omitted, with one explicit notice");
+  const success = "noncolliding reference-shaped strings keep lossless compaction";
+  assert.ok(!shown.includes(success));
+  assert.ok(!shown.includes("row-only and derived frames ignore references that are not emitted"));
+  const restored = await recall.execute({ id });
+  assert.equal(restored, original);
+  assert.ok(Buffer.from(restored, "utf8").equals(Buffer.from(original, "utf8")));
+  assert.deepEqual(describe(restored), describe(original));
+  const selected = await recall.execute({ id, lines: "223-228" });
+  assert.equal(selected, original.split("\n").slice(222, 228).join("\n"));
+  assert.ok(selected.includes(success));
+  const found = JSON.parse(await recall.execute({ id, find: success }));
+  assert.equal(found.status, "complete");
+  assert.equal(found.truncated, false);
+  assert.equal(found.totalLines, 243);
+  assert.equal(found.matchedLines, 2);
+  assert.equal(found.returnedMatchedLines, 2);
+  assert.equal(found.ranges.length, 1);
+  assert.deepEqual(found.ranges[0], { startLine: 221, endLine: 226, text: rows.slice(220, 226).join("") });
+});
+
+test("installed public TAP summary keeps the original when raw is disabled or unavailable", async t => {
+  const { directory, plugin } = await publicFactory(t), original = await tapFixture();
+  const blocked = join(directory, "file-not-directory");
+  await writeFile(blocked, "occupied");
+  for (const [label, raw] of [["raw:false", false], ["unavailable store", { directory: blocked }]]) {
+    await t.test(label, async () => {
+      const hooks = await plugin({}, { raw }), after = hooks["tool.execute.after"];
+      assert.equal(typeof after, "function");
+      if (raw === false) assert.equal(hooks.tool?.lean_recall, undefined);
+      const input = { tool: "bash", args: { command: tapCommand } }, inputBefore = structuredClone(input);
+      const output = { output: original, metadata: { ...tapMetadata } };
+      await after(input, output);
+      assert.deepEqual(input, inputBefore);
+      assert.deepEqual(output.metadata, tapMetadata);
+      assert.equal(output.output, original);
+      assert.doesNotMatch(output.output, /\n\[full output: hugr-lean recall [a-f0-9]{32}\]$/);
+      assert.equal(await readFile(blocked, "utf8"), "occupied");
+    });
+  }
 });
 
 test("strict requests reject extra fields and malformed streams before any capture is saved", async t => {

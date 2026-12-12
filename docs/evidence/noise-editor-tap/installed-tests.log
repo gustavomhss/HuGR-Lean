@@ -1,0 +1,89 @@
+TAP version 13
+# Subtest: native channels and execution facts stay exact, with common real raw capture and public recall
+ok 1 - native channels and execution facts stay exact, with common real raw capture and public recall
+  ---
+  duration_ms: 64.291797
+  type: 'test'
+  ...
+# Subtest: installed default pipeline preserves the full compiler profile and verifies its own receipt
+ok 2 - installed default pipeline preserves the full compiler profile and verifies its own receipt
+  ---
+  duration_ms: 24.565352
+  type: 'test'
+  ...
+# Subtest: read presentation uses existing defaults and both common and package IDs recall the exact capture
+ok 3 - read presentation uses existing defaults and both common and package IDs recall the exact capture
+  ---
+  duration_ms: 16.070033
+  type: 'test'
+  ...
+# Subtest: an original literal receipt is not mistaken for a new package storage claim
+ok 4 - an original literal receipt is not mistaken for a new package storage claim
+  ---
+  duration_ms: 6.359885
+  type: 'test'
+  ...
+# Subtest: failed and incomplete captures retain actual facts and separate diagnostic streams
+ok 5 - failed and incomplete captures retain actual facts and separate diagnostic streams
+  ---
+  duration_ms: 60.38262
+  type: 'test'
+  ...
+# Subtest: installed fallback preserves the real TAP capture when completeness is uncertain
+ok 6 - installed fallback preserves the real TAP capture when completeness is uncertain
+  ---
+  duration_ms: 8.6693
+  type: 'test'
+  ...
+# Subtest: installed public TAP summary creates its own receipt and recalls exact original, omitted lines and search
+ok 7 - installed public TAP summary creates its own receipt and recalls exact original, omitted lines and search
+  ---
+  duration_ms: 7.034308
+  type: 'test'
+  ...
+# Subtest: installed public TAP summary keeps the original when raw is disabled or unavailable
+    # Subtest: raw:false
+    ok 1 - raw:false
+      ---
+      duration_ms: 0.776555
+      type: 'test'
+      ...
+    # Subtest: unavailable store
+    ok 2 - unavailable store
+      ---
+      duration_ms: 0.776705
+      type: 'test'
+      ...
+    1..2
+ok 8 - installed public TAP summary keeps the original when raw is disabled or unavailable
+  ---
+  duration_ms: 3.627814
+  type: 'test'
+  ...
+# Subtest: strict requests reject extra fields and malformed streams before any capture is saved
+ok 9 - strict requests reject extra fields and malformed streams before any capture is saved
+  ---
+  duration_ms: 1.706978
+  type: 'test'
+  ...
+# Subtest: unavailable and invalid recall use the installed raw contract
+ok 10 - unavailable and invalid recall use the installed raw contract
+  ---
+  duration_ms: 2.861344
+  type: 'test'
+  ...
+# Subtest: CLI emits one JSON response, rejects malformed requests and does not hide storage failures
+ok 11 - CLI emits one JSON response, rejects malformed requests and does not hide storage failures
+  ---
+  duration_ms: 568.21799
+  type: 'test'
+  ...
+1..11
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 896.331677

@@ -52,7 +52,7 @@ jobs:
           npm run structure
           npm run typecheck
           node --import tsx --test \
-            tests/summarize.test.ts tests/summarize-preservation.test.ts tests/read-navigation.test.ts \
+            tests/summarize.test.ts tests/summarize-preservation.test.ts tests/tap-summary.test.ts tests/read-navigation.test.ts \
             tests/json-references.test.ts tests/json-reference-constants.test.ts tests/json-reference-prefixes.test.ts \
             tests/recall.test.ts tests/recall-find.test.ts tests/cli-recall-find.test.ts \
             tests/raw.test.ts tests/api-surface.test.ts tests/plugin.test.ts tests/plugin-summary-composition.test.ts tests/cli.test.ts \

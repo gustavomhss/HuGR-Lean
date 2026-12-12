@@ -1,0 +1,69 @@
+{
+  "label": "after",
+  "runtime": "v24.24.0",
+  "platform": "linux",
+  "route": "installed public default factory",
+  "cases": [
+    {
+      "name": "all-pass",
+      "command": "node --import tsx --test tests/summarize.test.ts tests/summarize-preservation.test.ts tests/read-navigation.test.ts tests/json-references.test.ts tests/json-reference-constants.test.ts tests/json-reference-prefixes.test.ts tests/recall.test.ts tests/recall-find.test.ts tests/cli-recall-find.test.ts tests/raw.test.ts tests/api-surface.test.ts tests/plugin.test.ts tests/cli.test.ts tests/architecture-ledger.test.ts tests/documentation-current.test.ts",
+      "metadata": {
+        "exit": 0,
+        "truncated": false
+      },
+      "original": {
+        "bytes": 38561,
+        "lines": 1052,
+        "sha256": "abf75c3b07a4cf9d113f6816fa5b7281ba03e4a1b2a832a403f4e5008191ffd3"
+      },
+      "view": {
+        "file": "after.all-pass.txt",
+        "bytes": 7623,
+        "sha256": "b13119b27d83e9ecc927b489362c2ebad9df22f1b12bff9c597665a5c85e7c6f",
+        "changed": true
+      },
+      "summary": {
+        "status": "summarized",
+        "reason": "shell_summary"
+      },
+      "recovery": {
+        "id": "9355ae9c83ca475c62355397e3716457",
+        "sha256": "abf75c3b07a4cf9d113f6816fa5b7281ba03e4a1b2a832a403f4e5008191ffd3",
+        "bytes": 38561,
+        "exact": true
+      },
+      "reductionPercent": 80.2313218018205
+    },
+    {
+      "name": "mixed",
+      "command": "node --import tsx --test --test-reporter=tap tests/noise-editor-collision.test.ts",
+      "metadata": {
+        "exit": 1,
+        "truncated": false
+      },
+      "original": {
+        "bytes": 10895,
+        "lines": 243,
+        "sha256": "4c590a20881ca871fc798547801eec593c79a50acb97d726da6faf33ed9f254b"
+      },
+      "view": {
+        "file": "after.mixed.txt",
+        "bytes": 10615,
+        "sha256": "f875b67f0bed579c40230e2be3a9501f87cc4fce8ca743f089b70297deb2bd10",
+        "changed": true
+      },
+      "summary": {
+        "status": "summarized",
+        "reason": "shell_tap_successes"
+      },
+      "recovery": {
+        "id": "fccefd296662177a1a680e6204176f5e",
+        "sha256": "4c590a20881ca871fc798547801eec593c79a50acb97d726da6faf33ed9f254b",
+        "bytes": 10895,
+        "exact": true,
+        "omittedSuccessFound": true
+      },
+      "reductionPercent": 2.569986232216613
+    }
+  ]
+}

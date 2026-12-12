@@ -1,6 +1,7 @@
 # Lean as an editor of information for agents
 
 **Current owner direction: 11 December 2026, America/Sao_Paulo.**
+Clarified on 12 December: show concrete useful output before further model experiments.
 This governs new work after the completed contextual v2 experiment. It supersedes
 the universal 70% observation-reduction criterion for future work; it does not
 rewrite historical protocols, receipts or results.
@@ -17,7 +18,7 @@ failure, a resource or a file.
 | Input property | Presentation policy |
 | --- | --- |
 | Repeated routine progress or successful test output | Consolidate only within a recognized producer grammar; retain truthful scope and counts. |
-| Errors, warnings, exceptions and differences | Give them priority with the details and identifiers needed to investigate. |
+| Errors, warnings, exceptions and differences | Preserve their original text and associated diagnostic details in new views; do not paraphrase or shorten them to reach a reduction target. |
 | Singular or complex useful content | Keep it directly readable; size alone is not evidence that it is noise. |
 | Unknown grammar, ambiguous scope or unavailable data | Preserve the applicable original/fallback and state uncertainty; never invent a successful outcome. |
 | Details omitted from a supported view | Say what is omitted; expose the verified original where the route retains it, including bounded lookup, and state any unavailability. |
@@ -77,6 +78,32 @@ binding. This direction does not add a harness hook, proxy or activation route.
 The draft remains unmerged. These decisions do not qualify the whole package,
 publish a release or retroactively change the measured candidate.
 
+## Current product step
+
+The owner confirmed that the full log remains a normal, often preferable source
+of information. First demonstrate what the product presents on actual captured
+test output. Do not restart model collection or make the agent reconstruct the
+log from compressed notation.
+
+The bounded correction recognizes complete flat Node TAP with both failures and
+silent passes. It removes only fully recognized passing blocks, keeps the
+original failure blocks and final counts verbatim, and emits a plain omission
+notice. Its lossy presentation is exposed only after saving the complete original;
+the package's own displayed receipt must recover that original. Disabled or failed
+storage, uncertain execution facts, unsupported grammar and a non-smaller result
+keep the original. The existing conservative TAP guard remains the fallback.
+This changes the explicit summary API, not native activation or the conservative
+profiles' exit-zero contract.
+
+Completion for this step is a before/after on retained real output, exact failure
+block comparisons, public installed receipt recovery (including omitted successes),
+focused negative controls and Linux validation. The existing real all-pass suite
+capture is context for noisy output; the mixed failure capture is a preservation
+case whose diagnostics dominate its size. No output is padded to meet a percentage.
+Further families and model economics require their own concrete remaining need.
+The [retained before/after and public recovery proof](../evidence/noise-editor-tap/README.md)
+record this bounded step without changing either historical model collection.
+
 ## Evidence that motivates the change
 
 The [contextual v2 report](../benchmark/MODEL-UTILITY-CONTEXT-V2-RESULTS.md), measured
@@ -93,7 +120,11 @@ The historical nine cases remain useful regressions about reading and decisions.
 They did not execute repairs, builds or deployments after the answer and must
 not be relabeled as successful end-to-end work.
 
-## The next utility evaluation
+## Utility evaluation protocol (historical pilot completed)
+
+The [six-attempt repair pilot](../benchmark/MODEL-UTILITY-WORK-RESULTS.md) used the
+protocol below and is closed. It is retained for provenance, not as an instruction
+to start another collection before the current product step is complete.
 
 Start with one reproducible repair task, not a new matrix of compression puzzles.
 The task must have a real project, an initial failing check, a user goal and a

@@ -1,0 +1,223 @@
+TAP version 13
+# Subtest: public package entrypoints and their complete runtime export lists are pinned
+ok 1 - public package entrypoints and their complete runtime export lists are pinned
+  ---
+  duration_ms: 1.322501
+  type: 'test'
+  ...
+# Subtest: canonical feature ledger exactly matches delivery registries, activation and corpus
+ok 2 - canonical feature ledger exactly matches delivery registries, activation and corpus
+  ---
+  duration_ms: 3.852881
+  type: 'test'
+  ...
+# Subtest: ledger rejects extra or malformed inventory rows
+ok 3 - ledger rejects extra or malformed inventory rows
+  ---
+  duration_ms: 4.868214
+  type: 'test'
+  ...
+# Subtest: feature ledger local link targets exist
+ok 4 - feature ledger local link targets exist
+  ---
+  duration_ms: 0.921684
+  type: 'test'
+  ...
+# Subtest: production source respects layer boundaries and has no runtime import cycles
+ok 5 - production source respects layer boundaries and has no runtime import cycles
+  ---
+  duration_ms: 525.764225
+  type: 'test'
+  ...
+# Subtest: type-only reverse edge and pure named IP/hash utilities do not create runtime cycles
+ok 6 - type-only reverse edge and pure named IP/hash utilities do not create runtime cycles
+  ---
+  duration_ms: 2.369391
+  type: 'test'
+  ...
+# Subtest: architecture guard catches cycles, hidden imports and boundary mutations
+ok 7 - architecture guard catches cycles, hidden imports and boundary mutations
+  ---
+  duration_ms: 14.991257
+  type: 'test'
+  ...
+… [lean: 41 lines omitted] …
+  ...
+# Subtest: launch activates both inherited SHELL and PATH shell lookup while retaining failures
+ok 15 - launch activates both inherited SHELL and PATH shell lookup while retaining failures
+  ---
+  duration_ms: 2040.880175
+  type: 'test'
+  ...
+… [lean: 5 lines omitted] …
+  ...
+# Subtest: PATH aliases still run the native shell when launch metadata is missing or Node cannot load the collector
+ok 17 - PATH aliases still run the native shell when launch metadata is missing or Node cannot load the collector
+  ---
+  duration_ms: 251.286817
+  type: 'test'
+  ...
+… [lean: 23 lines omitted] …
+  ...
+# Subtest: missing execution metadata and failed exit never infer success
+ok 22 - missing execution metadata and failed exit never infer success
+  ---
+  duration_ms: 569.917061
+  type: 'test'
+  ...
+… [lean: 35 lines omitted] …
+  ...
+# Subtest: raw bad identifiers and corrupt record errors preserve files
+ok 29 - raw bad identifiers and corrupt record errors preserve files
+  ---
+  duration_ms: 280.755135
+  type: 'test'
+  ...
+# Subtest: raw unsafe POSIX permissions fail loudly without modifying records
+ok 30 - raw unsafe POSIX permissions fail loudly without modifying records
+  ---
+  duration_ms: 111.70744
+  type: 'test'
+  ...
+… [lean: 197 lines omitted] …
+  ...
+# Subtest: lean on compacts the same interactive curl and bypasses pipes, files, errors and unsupported calls
+ok 64 - lean on compacts the same interactive curl and bypasses pipes, files, errors and unsupported calls
+  ---
+  duration_ms: 9241.586998
+  type: 'test'
+  ...
+# {"bytes": 324501, "sha256": "0b20c70e67a495849655f98445fda240ced078380c1fb745cdd010da70afdffe", "normal_status": 0, "native_error_status": 22, "killed_collector_status": 137, "exact": ["kill-during-transfer", "kill-after-curl-exit", "pipe", "redirect"]}
+… [lean: 17 lines omitted] …
+  ...
+# Subtest: native failed, missing, truncated and unknown facts keep original
+ok 68 - native failed, missing, truncated and unknown facts keep original
+  ---
+  duration_ms: 3.623486
+  type: 'test'
+  ...
+… [lean: 5 lines omitted] …
+  ...
+# Subtest: exceptions and inconsistent engine replacements fail open
+ok 70 - exceptions and inconsistent engine replacements fail open
+  ---
+  duration_ms: 0.384843
+  type: 'test'
+  ...
+# Subtest: raw is off by default, material changes store exact text, storage error preserves original
+ok 71 - raw is off by default, material changes store exact text, storage error preserves original
+  ---
+  duration_ms: 1.210492
+  type: 'test'
+  ...
+… [lean: 41 lines omitted] …
+  ...
+# Subtest: publication failure preserves unexpired records and removes its own temporary
+ok 79 - publication failure preserves unexpired records and removes its own temporary
+  ---
+  duration_ms: 6.257654
+  type: 'test'
+  ...
+… [lean: 47 lines omitted] …
+  ...
+# Subtest: POSIX directory/file modes are 0700/0600; unsafe existing modes fail
+ok 88 - POSIX directory/file modes are 0700/0600; unsafe existing modes fail
+  ---
+  duration_ms: 13.353785
+  type: 'test'
+  ...
+# Subtest: corruption is explicit and scan failures preserve every entry
+ok 89 - corruption is explicit and scan failures preserve every entry
+  ---
+  duration_ms: 22.323888
+  type: 'test'
+  ...
+… [lean: 5 lines omitted] …
+  ...
+# Subtest: oversized disk records and filesystem failures throw, rather than report missing
+ok 91 - oversized disk records and filesystem failures throw, rather than report missing
+  ---
+  duration_ms: 6.51437
+  type: 'test'
+  ...
+… [lean: 17 lines omitted] …
+  ...
+# Subtest: scan work is bounded and failure leaves records and unrelated files intact
+ok 95 - scan work is bounded and failure leaves records and unrelated files intact
+  ---
+  duration_ms: 7.506488
+  type: 'test'
+  ...
+… [lean: 86 lines omitted] …
+  ...
+# Subtest: lock-acquisition EPERM follows platform bounds and preserves real errors
+ok 102 - lock-acquisition EPERM follows platform bounds and preserves real errors
+  ---
+  duration_ms: 10.503967
+  type: 'test'
+  ...
+… [lean: 101 lines omitted] …
+  ...
+# Subtest: literal recall does not mask record access failures
+ok 120 - literal recall does not mask record access failures
+  ---
+  duration_ms: 0.387156
+  type: 'test'
+  ...
+… [lean: 17 lines omitted] …
+  ...
+# Subtest: lossless mode, raw:false and storage failure never emit a lossy summary
+ok 124 - lossless mode, raw:false and storage failure never emit a lossy summary
+  ---
+  duration_ms: 4.94905
+  type: 'test'
+  ...
+… [lean: 209 lines omitted] …
+  ...
+# Subtest: read line-number prefixes compact losslessly; large reads cap with an offset continuation
+ok 160 - read line-number prefixes compact losslessly; large reads cap with an offset continuation
+  ---
+  duration_ms: 1.776025
+  type: 'test'
+  ...
+# Subtest: read views that fit the configured cap remain complete beyond the partial preview budget
+ok 161 - read views that fit the configured cap remain complete beyond the partial preview budget
+  ---
+  duration_ms: 0.282521
+  type: 'test'
+  ...
+# Subtest: webfetch caps at 8 KB; grep and glob pass through existing automatic views
+ok 162 - webfetch caps at 8 KB; grep and glob pass through existing automatic views
+  ---
+  duration_ms: 2.00798
+  type: 'test'
+  ...
+# Subtest: huge failure lines at the head or tail of a failed command are never cut
+ok 163 - huge failure lines at the head or tail of a failed command are never cut
+  ---
+  duration_ms: 0.601005
+  type: 'test'
+  ...
+# Subtest: an unknown exit status keeps every failure beyond the budget, like a failed command
+ok 164 - an unknown exit status keeps every failure beyond the budget, like a failed command
+  ---
+  duration_ms: 8.682579
+  type: 'test'
+  ...
+# Subtest: older host read layout with a blank line before the footer compacts and caps too
+ok 165 - older host read layout with a blank line before the footer compacts and caps too
+  ---
+  duration_ms: 2.300445
+  type: 'test'
+  ...
+1..165
+# tests 173
+# suites 0
+# pass 173
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20182.988219
+
+[full output: hugr-lean recall d98cae27f1154eaf93c0478e5837cb50]

@@ -74,6 +74,16 @@ OpenCode adapter's input ceiling does not automatically apply to standalone core
   continuation is retained, even if it resembles test-success output. This may leave larger summaries or no reduction.
   Exit 0 still budgets failure blocks and remaining warnings. Unrecognized diagnostic text is
   not guaranteed to survive, and this is not byte-exact output preservation.
+- Node TAP failures: before generic shell cleanup, a complete flat report with
+  numeric `exit: 1` and `truncated: false` can omit fully recognized silent passing
+  blocks. It keeps every failed block and the final counts as literal original
+  spans, adds a passing-progress omission notice, and returns `summarized`. The
+  caller must store the original and append recovery, as for other lossy views.
+  Generic head/tail/error budgets never cut this accepted view. Unknown forms,
+  nested failures, skips/TODOs, bailouts, inconsistent counts or incomplete facts
+  retain the exact TAP through the conservative guard. A report containing only
+  failures has no removable success progress. This is not a new conservative
+  profile or a guarantee for arbitrary non-TAP diagnostics.
 - Shell cleanup: after ANSI normalization, failed/unknown commands or recognized failure terms
   anywhere in the output prevent CR frame collapse. Other exit-0 overwrite collapse requires
   recovery even below `shellThresholdBytes`; that threshold controls head/tail shortening only.
