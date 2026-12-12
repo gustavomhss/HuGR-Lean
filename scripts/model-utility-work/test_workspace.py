@@ -4,6 +4,7 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 import sys
@@ -143,6 +144,30 @@ class WorkspaceTests(unittest.TestCase):
         self.assertIsNone(result["exitCode"])
         self.assertTrue(Path(result["receiptPath"]).is_file())
         self.assertTrue(Path(result["stdoutPath"]).is_file())
+
+    def test_dependency_import_resolves_from_the_mounted_real_path(self):
+        # Node follows the workspace symlink before resolving dependencies of tsx.
+        # Exercise that behavior with inert packages, without Docker or project code.
+        argv = self.ws._argv(["docker"], self.project, "resolution", ["node"])
+        mounts = [argv[index + 1] for index, item in enumerate(argv) if item == "--mount"]
+        mount = next(item for item in mounts if f"src={self.ws.deps_root}," in item)
+        destination = dict(part.split("=", 1) for part in mount.split(",") if "=" in part)["dst"]
+        container = self.root / "container"
+        modules = container / destination.lstrip("/")
+        for name, body in (("tsx", "import { sentinel } from 'esbuild'; export default sentinel;\n"),
+                           ("esbuild", "export const sentinel = 'resolved';\n")):
+            package = modules / name
+            package.mkdir(parents=True)
+            (package / "package.json").write_text(json.dumps({"type": "module", "exports": "./index.mjs"}))
+            (package / "index.mjs").write_text(body)
+        project = container / "workspace"
+        project.mkdir(parents=True)
+        link = shlex.split(next(line for line in w.LAUNCH.splitlines() if line.startswith("ln -s ")))
+        (container / link[3].lstrip("/")).symlink_to(container / link[2].lstrip("/"))
+        result = subprocess.run(["node", "--input-type=module", "-e",
+                                 "import value from 'tsx'; if (value !== 'resolved') process.exit(1);"],
+                                cwd=project, capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_capture_limit_and_timeout_preserve_partial_bytes_and_cleanup(self):
         # These are synthetic capture clients, not project code or isolation proof.

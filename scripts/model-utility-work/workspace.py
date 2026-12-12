@@ -29,7 +29,7 @@ CHECK_SECONDS = 120
 CONTROL_ENV = {"PATH": "/usr/local/bin:/usr/bin:/bin", "LC_ALL": "C.UTF-8"}
 LAUNCH = """set -eu
 cp -R /input/. /workspace/
-ln -s /deps /workspace/node_modules
+ln -s /deps/node_modules /workspace/node_modules
 cp /acceptance/noise-editor-collision.test.ts /workspace/tests/noise-editor-collision.test.ts
 cp /acceptance/noise-editor-json-reference-proof.ts /workspace/tests/noise-editor-json-reference-proof.ts
 cd /workspace
@@ -290,7 +290,7 @@ class Workspace:
                 "--memory", "2g", "--cpus", "2", "--user", "1000:1000", "--log-driver", "none",
                 "--tmpfs", "/tmp:rw,nosuid,nodev,size=256m,mode=1777", "--tmpfs", "/workspace:rw,nosuid,nodev,size=1g,mode=1777",
                 "--mount", f"type=bind,src={project},dst=/input,readonly",
-                "--mount", f"type=bind,src={self.deps_root},dst=/deps,readonly",
+                "--mount", f"type=bind,src={self.deps_root},dst=/deps/node_modules,readonly",
                 "--mount", f"type=bind,src={self.authority / 'acceptance'},dst=/acceptance,readonly",
                 "--workdir", "/workspace", "--entrypoint", "/usr/bin/env", self.image,
                 "-i", "PATH=/usr/local/bin:/usr/bin:/bin", "TMPDIR=/tmp", "npm_config_cache=/tmp/npm-cache",
