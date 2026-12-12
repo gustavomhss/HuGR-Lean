@@ -1,8 +1,8 @@
 # W03 readable test-report delivery — 12 December 2026
 
 Status: integration completed by [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261)
-in the **0.10.0** source. The unchanged view is carried into the unpublished
-**0.10.1** candidate; its own archive qualification remains pending. Combined installed-package recovery, focused
+in the **0.10.0** source. The unchanged view is now published in **0.10.1**,
+with separate archive qualification and verified registry readback. Combined installed-package recovery, focused
 Linux CI and documentation CI passed. The common
 [December closeout](CLOSEOUT-2026-12.md) records the merge and evidence identities.
 The published 0.9.0 archive is a separate artifact and does not include this addition.
@@ -126,5 +126,5 @@ Merge `23329b9890beb21ecde10a4a35831fb016bfa965` records tree
 
 The [closeout receipt](CLOSEOUT-2026-12.md#finite-work-ledger) pins artifact
 16641321089 and the normal installed-proof tarball. That tarball is not the
-closed release archive. Publication and the final versioned archive's own
-qualification/readback remain pending.
+closed release archive. The [published archive and byte readback](../../DISTRIBUTION.md#published-0101--artifact-identity)
+complete the separate versioned qualification and publication.

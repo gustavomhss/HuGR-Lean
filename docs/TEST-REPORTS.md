@@ -1,11 +1,11 @@
 # Readable JSON test reports
 
 Status: integrated by [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261)
-in the **0.10.0** source. The unchanged view is carried into the **0.10.1**
-candidate, not yet published; its own archive qualification remains pending.
+in the **0.10.0** source. The unchanged view is now published in **0.10.1**
+with separate archive qualification and verified registry readback.
 Focused Linux CI, installed-package recovery and documentation CI passed.
 The [December closeout](plans/operation-dominance/CLOSEOUT-2026-12.md) records the
-confirmed receipts and the still-pending publication. The published 0.9.0
+confirmed integration and publication receipts. The published 0.9.0
 archive does not contain this addition.
 
 This view shortens routine reported passes while keeping diagnostic test
@@ -134,7 +134,7 @@ across the five summary cases.
 These source dispositions were confirmed by the completed installed replay.
 The [W03 delivery record](plans/operation-dominance/W03-TEST-REPORTS-DELIVERY.md)
 links the passing CI and ordinary pack/install receipts. Its tarball is not the
-closed release archive, and publication remains pending. Historical encoded representations and
+closed release archive. The [distribution ledger](DISTRIBUTION.md#published-0101--artifact-identity) records the final publication. Historical encoded representations and
 their token scores are described in the pinned
 [third holdout](https://github.com/gustavomhss/HuGR-Lean/blob/cc15cd65dddce92e35d68240273332b06010d893/docs/plans/operation-dominance/W03-TEST-REPORTS-THIRD-HOLDOUT.md);
 they are not this readable presentation or evidence of a published feature.

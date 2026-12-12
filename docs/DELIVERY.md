@@ -1,33 +1,41 @@
 # Delivery status
 
-## Next 0.10.1 candidate — 2026-12-12
+## Current 0.10.1 publication
 
-- **Not yet published:** 0.9.0 remains the versioned npm/GitHub baseline below.
-  The 0.10.1 candidate has no publication receipt or qualified release digest yet.
-- **Candidate scope:** [Deployment](KUBECTL-DEPLOYMENTS.md) #257,
-  [ReplicaSet](KUBECTL-REPLICASETS.md) #258 and [Node](KUBECTL-NODES.md) #259
-  inventories, plus readable [Vitest/Playwright reports](TEST-REPORTS.md) and
-  completed [Terraform/OpenTofu plan events](IAC-PLAN-EVENTS.md). The latter two
-  source integrations are pending final CI and installed qualification. The
-  reviewed #260 setup/uninstall documentation remains part of the integration base.
-- **Process and recovery contract:** the five additions select documents on the
-  existing explicit Linux Bash capture, with complete exit-zero stdout, empty
-  process stderr and verified original raw before replacement. Registry arrays,
-  activation programs, native arguments, process status and unsupported-boundary
-  behavior do not expand.
-- **Finite closeout:** the [delivery ledger](plans/operation-dominance/CLOSEOUT-2026-12.md)
-  binds the accepted scope and pending evidence. SQL #243 is archived unmerged
-  at its unchanged HOLD head; no SQL runtime route is promoted. Historical
-  research codecs, scores and broader W00–W09 candidates remain separate.
-- **Pending qualification:** final integrated Linux CI, ordinary installed-package
-  original/recall evidence and installed byte results are still open. Publication
-  requires the canonical general Linux/macOS/Windows checks and seven native
-  Linux lanes over one exact closed archive: the six existing lanes plus
-  `readable-reports`. A candidate source check is not that release receipt.
+- **Published:** [v0.10.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.1) and npm `hugr-lean@0.10.1` are verified.
+  The source is [`9783beef56602a31e0baa075327457d492039c28`](https://github.com/gustavomhss/HuGR-Lean/commit/9783beef56602a31e0baa075327457d492039c28), tree `d7d717d0025538ac1d7f17f9c55c1822c0e020cc`.
+- **Integrated scope:** PR [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261), at merge
+  `23329b9890beb21ecde10a4a35831fb016bfa965`, integrated the three
+  [Kubernetes inventories](COVERAGE.md#activation-and-integration-routes),
+  [test reports](TEST-REPORTS.md) and [IaC plan events](IAC-PLAN-EVENTS.md),
+  retaining setup/uninstall hygiene #260 and the existing capture/raw contract.
+  [Source CI 49031304707](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49031304707/attempts/1) and
+  [documentation CI 49031360159](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49031360159) passed
+  for original candidate `0400212a467b4156ff93dd2dc8a9400a3b58d463`. These are 0.10.0
+  integration receipts, separate from the 0.10.1 release.
+- **Release correction:** PR [#263](https://github.com/gustavomhss/HuGR-Lean/pull/263) changes the
+  developer mutation probe target to the shared capture guard.
+  [Documentation CI 49035215432](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49035215432) passed.
+- **Qualification and npm publication:** [run 49035463340, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49035463340/attempts/1)
+  passed 13 gates before publication: resolve, three general OS checks,
+  retained research, pack and seven native Linux lanes over one exact archive.
+  npm publication succeeded; immediate registry readback returned E404,
+  so the GitHub Release step was skipped. That failure remains in the record.
+- **Readback and GitHub Release:** [recovery run 49037465929, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49037465929)
+  verified identical npm archive bytes and created the GitHub Release
+  without publishing to npm again. Both executions retain the same source,
+  tag and closed archive; see the [publication receipt](DISTRIBUTION.md#published-0101--artifact-identity).
+- **Separate installed proof:** the normal 475,916-byte tarball,
+  SHA-256 `96cacc4c1424e8e20e5d66d5632ca0edd7820ec38ea7506b754b4a22a5e30428`, belongs to the earlier 0.10.0 integration
+  proof, not the new source or the closed
+  release archive `hugr-lean-0.10.1.tgz` / SHA-256 `93aec43106665125cec1ed14ae2070276c44957ebbb06a278033da056c5d2f5a`.
+- **Research disposition:** the [finite closeout](plans/operation-dominance/CLOSEOUT-2026-12.md)
+  preserves historical heads and SQL #243 on HOLD; no historical codec score,
+  broader W00–W09 operation or new SQL runtime route is promoted.
 
-## Current 0.9.0 publication — 2026-12-12
+## Historical 0.9.0 publication — 2026-12-12
 
-- **Published:** [v0.9.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.9.0) is the latest GitHub release and npm registry version, confirmed on 12 December 2026. The tag identifies `493d56c78123c182305ed09e36a02ac6ed3a61e5`.
+- **Published:** [v0.9.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.9.0) was the published baseline confirmed on 12 December 2026; the following bullets preserve that closeout's status. The tag identifies `493d56c78123c182305ed09e36a02ac6ed3a61e5`.
 - **Integrated product:** [PR #255](https://github.com/gustavomhss/HuGR-Lean/pull/255) merged at [`0a686567`](https://github.com/gustavomhss/HuGR-Lean/commit/0a6865678e1b5d314089933b9a00f47ab4391d2f), retaining the GraphQL delivery, readable-output corrections and full/line/literal-search recall. Its tree exactly matches the tested `e27719d` candidate.
 - **Reused product evidence:** [Linux verify](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48997861263) passed 3,118 general tests with zero failures and five conditional skips; [GraphQL package integration](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48998009117) passed 214 checks and three exact original recalls. These results qualify that product tree, not the new versioned release archive.
 - **Qualification and npm publication:** the [original release run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49009085268) passed its 12 qualification gates for the frozen [`493d56c7`](https://github.com/gustavomhss/HuGR-Lean/commit/493d56c78123c182305ed09e36a02ac6ed3a61e5) source and completed npm publication of one closed archive. Its immediate registry readback returned E404, so the GitHub Release step was skipped. The error alone does not establish its cause.

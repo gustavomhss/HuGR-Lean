@@ -2,23 +2,55 @@
 
 ## Current version and delivery source
 
-The latest versioned publication is [v0.9.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.9.0), confirmed in GitHub and the npm registry on 12 December 2026. Its frozen source [`493d56c7`](https://github.com/gustavomhss/HuGR-Lean/commit/493d56c78123c182305ed09e36a02ac6ed3a61e5) includes the integrated GraphQL and readable-output corrections. The [original release run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49009085268) qualified the closed archive and completed npm publication. A separate recovery subsequently verified the registry bytes and created the GitHub Release; both execution receipts are recorded below. See [delivery status](DELIVERY.md), [release gate](RELEASE.md), [extension guide](EXTENSIONS.md) and the historical [0.8.0 showcase claim sheet](SHOWCASE-0.8.0.md).
+The latest verified npm/GitHub publication is [v0.10.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.1), from source
+[`9783beef56602a31e0baa075327457d492039c28`](https://github.com/gustavomhss/HuGR-Lean/commit/9783beef56602a31e0baa075327457d492039c28). It includes the [three Kubernetes inventories](COVERAGE.md#activation-and-integration-routes),
+readable [test reports](TEST-REPORTS.md) and completed [IaC plan events](IAC-PLAN-EVENTS.md).
+The [finite closeout](plans/operation-dominance/CLOSEOUT-2026-12.md) retains
+the source integration separately from the versioned release receipts below.
 
-The next development candidate is **0.10.1, not yet published**. It includes the
-[Deployment](KUBECTL-DEPLOYMENTS.md) #257, [ReplicaSet](KUBECTL-REPLICASETS.md) #258
-and [Node](KUBECTL-NODES.md) #259 inventories, readable
-[Vitest/Playwright reports](TEST-REPORTS.md) and completed
-[Terraform/OpenTofu plan events](IAC-PLAN-EVENTS.md). All five additions are outside
-the frozen 0.9.0 archive. The [finite closeout](plans/operation-dominance/CLOSEOUT-2026-12.md)
-tracks final integrated CI, installed byte/recovery evidence and publication;
-those results remain pending, with no 0.10.1 archive digest or registry receipt
-claimed here.
+## Published 0.10.1 — artifact identity
 
-The prospective release uses the unchanged canonical general checks on Linux,
-macOS and Windows and seven native Linux lanes over the same checked archive:
-the six existing lanes plus `readable-reports`. The new lane must consume the
-exact archive from the release pack job; a separate local pack or the published
-0.9.0 digest cannot substitute for that identity. See the [release gate](RELEASE.md).
+- Tag and source: `v0.10.1` at [`9783beef56602a31e0baa075327457d492039c28`](https://github.com/gustavomhss/HuGR-Lean/commit/9783beef56602a31e0baa075327457d492039c28); tree `d7d717d0025538ac1d7f17f9c55c1822c0e020cc`.
+- Qualification and npm publication: [original run 49035463340, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49035463340/attempts/1).
+- Final registry byte readback and GitHub Release: [recovery run 49037465929, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49037465929).
+- Exact closed archive: `hugr-lean-0.10.1.tgz`, **436,454 bytes / 421 files**.
+- Archive SHA-256: `93aec43106665125cec1ed14ae2070276c44957ebbb06a278033da056c5d2f5a`.
+- npm version: [hugr-lean@0.10.1](https://www.npmjs.com/package/hugr-lean/v/0.10.1).
+- Registry SHA-1: `4637b933fbee77cd73a59e00dad009e9da0f2190`; integrity `sha512-7ktMrnnfUac2H+dgSJK/+TJ3aee3O6K6Y8aCsBm64bbMxH9CQox9Hxs4QH7oCqE0y5Pw1+2GUCJJcDwmdzZuLw==`.
+- GitHub Release and archive/checksum assets: [v0.10.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.1).
+
+The original run passed **13 gates before publication**: resolve, three general
+checks on Linux/macOS/Windows, retained research, pack and seven native Linux
+lanes (the six existing lanes plus `readable-reports`). The native lanes used
+the exact closed archive from the pack job. npm publication succeeded in
+[job 150834863933](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49035463340/job/150834863933).
+The immediate registry readback returned E404, so GitHub Release creation
+was skipped and the original run retained that failure. This observation
+does not establish the cause of the registry response.
+
+The separate recovery verified the identical published npm bytes and
+created the GitHub Release without another npm publication, rebuild or
+retag. Both executions bind the same source, tag and closed archive.
+The original readback failure remains part of the evidence; final readback
+and GitHub Release creation belong to the recovery run. This does not
+widen native-route support.
+
+Original integration PR [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261), candidate
+`0400212a467b4156ff93dd2dc8a9400a3b58d463` and merge `23329b9890beb21ecde10a4a35831fb016bfa965`,
+[source CI 49031304707](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49031304707/attempts/1) and
+[documentation CI 49031360159](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49031360159) are separate
+receipts for the earlier 0.10.0 source, not the 0.10.1 release source.
+The normal installed-proof tarball was **475,916 bytes**,
+SHA-256 `96cacc4c1424e8e20e5d66d5632ca0edd7820ec38ea7506b754b4a22a5e30428`. It is **not the closed release archive** and does
+not supply the publication digest above. The installed replay retained
+44 captures, 111 invocations and 28 original recalls.
+
+This status update records the verified result without replacing the frozen
+source, tag or archive. Release correction [#263](https://github.com/gustavomhss/HuGR-Lean/pull/263)
+passed [documentation CI 49035215432](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49035215432)
+before the separate canonical publication run above. The failed,
+unpublished 0.10.0 attempt and published 0.9.0/0.8.0 records below
+retain their own identities.
 
 ## Unpublished 0.10.0 — blocked before publication
 

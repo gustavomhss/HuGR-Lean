@@ -17,10 +17,10 @@ collection is part of this completed step. The [delivery record](docs/DELIVERY.m
 links the integration evidence and separate versioned publication receipts.
 
 The subsequent [bounded December closeout](docs/plans/operation-dominance/CLOSEOUT-2026-12.md)
-sets the remaining delivery boundary: readable structured test reports, a finite
-completed IaC event operation, archived SQL research, integrated qualification
-and publication. It separates that delivery from later W00–W09 expansion and
-does not reopen completed GraphQL or Kubernetes research.
+records completed delivery and the published 0.10.1 release: readable structured
+test reports, a finite completed IaC event operation, archived SQL research,
+integrated qualification and verified publication. The later W00–W09 expansion
+remains separate from this completed scope.
 
 ## Scope of this plan
 The frozen profile and exact-evidence rules below describe the conservative filtering pipeline.

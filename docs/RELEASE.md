@@ -5,9 +5,9 @@ Each `## X.Y.Z — date` section is the GitHub release body for tag `vX.Y.Z`
 not publication evidence; the distribution ledger records actual release receipts.
 Published sections retain their release-time claims, not verification of later changes.
 
-The next version is 0.10.1, not yet published. Final integrated CI and versioned
-archive qualification remain pending in the
-[December closeout](plans/operation-dominance/CLOSEOUT-2026-12.md).
+Version [v0.10.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.1) is published and verified. Its closed archive and
+publication receipts are in the [publication receipt](DISTRIBUTION.md#published-0101--artifact-identity); the
+[December closeout](plans/operation-dominance/CLOSEOUT-2026-12.md) retains the separate integration proof.
 
 [0.4.0 is published](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.4.0).
 The later audit found that its absolute failure-preservation and strict cap claims below do
@@ -19,9 +19,29 @@ In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavo
 repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
 environment name blank. The workflow publishes the verified tag with npm provenance.
 
-## Current publication — 0.9.0
+## Current publication — 0.10.1
 
-The latest published npm/GitHub version is [0.9.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.9.0), confirmed on 12 December 2026. It adds the integrated GraphQL route, verified original storage, literal recall search and readable-output preservation fixes. [PR #255](https://github.com/gustavomhss/HuGR-Lean/pull/255) closed the product integration; its evidence is retained in [delivery status](DELIVERY.md). The [original release run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49009085268) passed its 12 qualification gates and completed npm publication. Its immediate registry readback returned E404, so the GitHub Release step was skipped; this observation does not establish the cause of the registry response. The [separate recovery run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49012807508) verified exact npm bytes and created the GitHub Release without publishing to npm again. The [distribution ledger](DISTRIBUTION.md#published-090--artifact-identity) records the artifact identity and both receipts.
+[v0.10.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.1) is published from [`9783beef56602a31e0baa075327457d492039c28`](https://github.com/gustavomhss/HuGR-Lean/commit/9783beef56602a31e0baa075327457d492039c28), tree `d7d717d0025538ac1d7f17f9c55c1822c0e020cc`.
+[Release run 49035463340, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49035463340/attempts/1) qualified
+one closed archive through 13 gates before publication: resolve, three
+general OS checks, retained research, pack and seven native Linux lanes.
+npm publication succeeded. Immediate registry readback returned E404,
+so GitHub Release creation was skipped and the original run retained
+that failure; its cause is not inferred from the response.
+[Recovery run 49037465929, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49037465929)
+verified identical npm bytes and created the GitHub Release without
+another npm publication. Source, tag and archive remained unchanged.
+Both receipts are retained in the [publication receipt](DISTRIBUTION.md#published-0101--artifact-identity).
+The source integration and its normal installed-proof tarball have separate
+[receipts](plans/operation-dominance/CLOSEOUT-2026-12.md).
+
+The canonical tag-triggered `release.yml` path retains general Linux, macOS
+and Windows checks and seven native Linux lanes over the same archive.
+The legacy `scripts/release.sh` is not this staged-archive publication path.
+
+## Historical 0.9.0 publication
+
+The historical npm/GitHub publication is [0.9.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.9.0), confirmed on 12 December 2026. It adds the integrated GraphQL route, verified original storage, literal recall search and readable-output preservation fixes. [PR #255](https://github.com/gustavomhss/HuGR-Lean/pull/255) closed the product integration; its evidence is retained in [delivery status](DELIVERY.md). The [original release run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49009085268) passed its 12 qualification gates and completed npm publication. Its immediate registry readback returned E404, so the GitHub Release step was skipped; this observation does not establish the cause of the registry response. The [separate recovery run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49012807508) verified exact npm bytes and created the GitHub Release without publishing to npm again. The [distribution ledger](DISTRIBUTION.md#published-090--artifact-identity) records the artifact identity and both receipts.
 
 The approved 0.9.0 release cut is
 [`493d56c78123c182305ed09e36a02ac6ed3a61e5`](https://github.com/gustavomhss/HuGR-Lean/commit/493d56c78123c182305ed09e36a02ac6ed3a61e5).
@@ -30,17 +50,10 @@ registry readback and GitHub Release creation belong to the recovery run. Both
 executions bind this same source and archive; the original workflow's readback
 failure remains part of the record.
 The later Deployment #257, ReplicaSet #258 and Node #259 summaries, together
-with the readable test-report and IaC additions, belong to the unpublished
-0.10.1 candidate and are excluded from this cut. The
-[finite closeout](plans/operation-dominance/CLOSEOUT-2026-12.md) tracks their final
-qualification. Reconciling branch documentation does not move the release tag
+with the readable test-report and IaC additions, were delivered separately
+in 0.10.1 and are excluded from this cut. Their integration is recorded in the
+[finite closeout](plans/operation-dominance/CLOSEOUT-2026-12.md). Reconciling branch documentation does not move the release tag
 or qualify a replacement archive.
-
-Use the tag-triggered `release.yml` workflow with npm Trusted Publishing. The
-legacy `scripts/release.sh` is not this canonical staged-archive publication path.
-For 0.10.1, the publication gate retains general Linux, macOS and Windows checks
-and requires seven native Linux lanes over one exact archive: the six existing
-lanes plus `readable-reports`. A Linux-only result does not satisfy that matrix.
 
 ## Historical 0.8.0 candidate closeout (before publication)
 

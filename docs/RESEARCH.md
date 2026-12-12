@@ -2,18 +2,22 @@
 
 Status overlay, 8 December 2026. **Merged research is not automatically enabled product functionality.** This index preserves historical reports while identifying later bounded promotions. It neither widens admission policy nor opens a new model campaign.
 
-## December closeout — 0.10.1 candidate
+## December closeout — 0.10.1 published
 
-The [finite delivery ledger](plans/operation-dominance/CLOSEOUT-2026-12.md), dated
-12 December 2026, records the owner's bounded closeout. The latest published
-artifact remains 0.9.0; the 0.10.1 candidate is not yet published. The following
-source integrations are pending final integrated CI and installed qualification,
-with no installed byte results claimed in this overlay.
+The [finite delivery ledger](plans/operation-dominance/CLOSEOUT-2026-12.md)
+records the bounded closeout integrated by PR #261 at merge
+`23329b9890beb21ecde10a4a35831fb016bfa965`, with its original source/documentation CI.
+PR #263 repairs the release probe; verified [v0.10.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.1) publication
+binds its own source `9783beef56602a31e0baa075327457d492039c28` and versioned archive. The failed
+0.10.0 attempt remains in the distribution history.
+The [distribution receipt](DISTRIBUTION.md#published-0101--artifact-identity)
+distinguishes the normal installed proof from the closed release archive.
+Historical codec scores and broader W00–W09 candidates remain separate.
 
 | Research lane | Current finite disposition |
 | --- | --- |
-| W03 test reports / #241 | Readable Vitest/Playwright source integration in the 0.10.1 candidate, using retained reporter captures. Diagnostics, retries and skips remain original; Jest stays native. [Delivery](plans/operation-dominance/W03-TEST-REPORTS-DELIVERY.md) · [source pins](../fixtures/test-reports/SOURCES.md). |
-| W04 IaC events / #242 | Readable completed Terraform/OpenTofu plan events in the candidate, with original resource/action/reason/order evidence and literal other events. State, saved plans, apply and live streaming remain outside this scope. [Delivery](plans/operation-dominance/W04-IAC-DELIVERY.md) · [source pins](../fixtures/iac-events/SOURCES.md). |
+| W03 test reports / #241 | Readable Vitest/Playwright reports published in 0.10.1, using retained reporter captures. Diagnostics, retries and skips remain original; Jest stays native. [Delivery](plans/operation-dominance/W03-TEST-REPORTS-DELIVERY.md) · [source pins](../fixtures/test-reports/SOURCES.md). |
+| W04 IaC events / #242 | Readable completed Terraform/OpenTofu plan events published in 0.10.1, with original resource/action/reason/order evidence and literal other events. State, saved plans, apply and live streaming remain outside this scope. [Delivery](plans/operation-dominance/W04-IAC-DELIVERY.md) · [source pins](../fixtures/iac-events/SOURCES.md). |
 | SQL / #243 | Archived unmerged on 12 December 2026 at unchanged head `fa77d868ca8c44add9fc87fe32abb28e778ecea1`. The historical HOLD decision and all negative/incomplete evidence remain intact; no SQL runtime route is enabled. |
 
 The [SQL decision](https://github.com/gustavomhss/HuGR-Lean/blob/fa77d868ca8c44add9fc87fe32abb28e778ecea1/docs/plans/operation-dominance/W05-SQLITE-DECISION.md)
@@ -21,8 +25,8 @@ and [archived PR #243](https://github.com/gustavomhss/HuGR-Lean/pull/243) close 
 tested research scope. No additional minor encoding/model campaign is a gate
 for this release. A future SQL operation needs its own useful product case.
 
-The three readable Kubernetes inventories are already source-integrated after
-the 0.9.0 cut and join the same unpublished candidate. Historical test-report and
+The three readable Kubernetes inventories integrated after the 0.9.0 cut
+are also published in 0.10.1. Historical test-report and
 IaC codecs, token scores and inverse proofs remain research evidence for their
 named candidates; they are not reclassified as measurements of these new views.
 Broader W00–W09 operations remain future expansion. The original 8 December

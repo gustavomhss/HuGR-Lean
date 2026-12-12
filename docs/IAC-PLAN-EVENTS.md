@@ -1,11 +1,11 @@
 # Readable Terraform and OpenTofu plan events
 
 Status: integrated by [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261)
-in the **0.10.0** source. The unchanged view is carried into the **0.10.1**
-candidate, not yet published; its own archive qualification remains pending.
+in the **0.10.0** source. The unchanged view is now published in **0.10.1**
+with separate archive qualification and verified registry readback.
 Focused Linux CI, installed original-byte recovery and documentation CI passed.
 The [December closeout](plans/operation-dominance/CLOSEOUT-2026-12.md) records the
-confirmed receipts and the still-pending publication. The published 0.9.0
+confirmed integration and publication receipts. The published 0.9.0
 archive does not contain this addition.
 
 This view summarizes known resource-change events from a complete plan output.
@@ -131,8 +131,8 @@ not establish cloud/provider coverage or apply behavior.
 
 The [W04 delivery record](plans/operation-dominance/W04-IAC-DELIVERY.md) separates
 these source checks from the completed installed replay and passing CI. Its
-ordinary proof tarball is not the closed release archive; publication remains
-pending. The pinned
+ordinary proof tarball is not the closed release archive. The [distribution
+ledger](DISTRIBUTION.md#published-0101--artifact-identity) records final publication. The pinned
 [historical event candidate](https://github.com/gustavomhss/HuGR-Lean/blob/d98b191790772d858ed0b6a5b6249aa7496663ce/docs/plans/operation-dominance/W04-IAC-EVENT-CANDIDATE.md)
 describes different encoded representations. Its token scores and recovery
 codecs are not promoted as results for this readable view.
