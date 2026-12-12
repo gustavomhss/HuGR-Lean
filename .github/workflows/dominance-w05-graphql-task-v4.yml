@@ -1,0 +1,71 @@
+name: dominance W05 current-display task V4 preparation
+on:
+  push:
+    branches:
+      - dominance/w05-graphql-introspection
+    paths:
+      - .github/workflows/dominance-w05-graphql-task-v4.yml
+      - scripts/dominance/w05-graphql-task-v4-*
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dominance-w05-graphql-task-v4-preparation
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+      - name: Freeze qualified runtime, display, recovery and historical trials
+        run: |
+          git diff --exit-code be2bf03213d6dffc58a182546f2b643b47c1eed1 HEAD -- . ':!scripts/dominance/w05-graphql-task-v4-*' ':!.github/workflows/dominance-w05-graphql-task-v4.yml' ':!docs/plans/operation-dominance/W05-GRAPHQL-TASK-V4*' ':!scripts/dominance/w05-raw-scan-proof-reuse*.mjs' ':!docs/plans/operation-dominance/W05-RAW-SCAN-PROOF-REUSE*'
+          for f in scripts/dominance/w05-graphql-task-v4-*.mjs; do node --check "$f"; done
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          npm run structure
+          node scripts/check-architecture.mjs
+          node scripts/check-documentation.mjs
+          node --import tsx --test tests/architecture-ledger.test.ts tests/documentation-current.test.ts
+      - name: Build immutable runtime and pinned offline oracles
+        run: |
+          npm run build
+          git worktree add --detach "$RUNNER_TEMP/v4-package-base" ff7cb68c7c93f34333799517f0421d96b6913ece
+          git worktree add --detach "$RUNNER_TEMP/v4-control" 2a0d1b6648cd1f349827177f2febccacbfe6e104
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/v4-package-base/node_modules"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/v4-control/node_modules"
+          npm --prefix "$RUNNER_TEMP/v4-package-base" run build
+          npm --prefix "$RUNNER_TEMP/v4-control" run build
+          npm install --prefix "$RUNNER_TEMP/v4-oracles" --save-exact --ignore-scripts --no-audit --no-fund graphql@16.11.0 @dqbd/tiktoken@1.0.22
+          mkdir -p "$RUNNER_TEMP/v4-evidence/controls"
+      - uses: actions/download-artifact@v4
+        with:
+          name: dominance-w05-graphql-numeric-18420f6eef7b05e0e2dcedb413d806ea015ff90e
+          run-id: 48889639767
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/numeric-evidence
+      - name: Verify offline model-cycle accounting without provider access
+        run: node scripts/dominance/w05-graphql-task-v4-provider-controls.mjs > "$RUNNER_TEMP/v4-evidence/controls/provider-policy.json"
+      - name: Verify application-query grading and intended preservation mutations
+        run: node scripts/dominance/w05-graphql-task-v4-controls.mjs "$RUNNER_TEMP/v4-oracles" "$RUNNER_TEMP/v4-evidence/controls/grader"
+      - name: Capture the eight task pairs through the qualified installed POST route
+        run: node --import tsx scripts/dominance/w05-graphql-task-v4-installed.mjs "$RUNNER_TEMP/numeric-evidence" "$RUNNER_TEMP/v4-package-base" "$RUNNER_TEMP/v4-control" "$RUNNER_TEMP/v4-oracles" "$RUNNER_TEMP/v4-evidence/installed"
+      - name: Verify semantic tasks and freeze concrete prompts and recovery records
+        run: node scripts/dominance/w05-graphql-task-v4-prepare.mjs "$RUNNER_TEMP/v4-evidence/installed" "$RUNNER_TEMP/v4-oracles" "$RUNNER_TEMP/v4-evidence/prepared"
+      - name: Validate exact future payloads and recovery bindings without credentials or requests
+        run: node scripts/dominance/w05-graphql-task-v4-execute.mjs "$RUNNER_TEMP/v4-evidence/prepared" "$RUNNER_TEMP/numeric-evidence" "$RUNNER_TEMP/v4-package-base" "$RUNNER_TEMP/v4-control" "$RUNNER_TEMP/v4-oracles" "$RUNNER_TEMP/v4-evidence/executor-preflight" --validate-only
+      - name: Reject altered packet bindings and missing credentials without external effects
+        run: node scripts/dominance/w05-graphql-task-v4-executor-controls.mjs "$RUNNER_TEMP/v4-evidence/prepared" "$RUNNER_TEMP/v4-oracles" "$RUNNER_TEMP/v4-evidence/controls/executor"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dominance-w05-graphql-task-v4-${{ github.sha }}
+          path: ${{ runner.temp }}/v4-evidence/
+          if-no-files-found: warn
