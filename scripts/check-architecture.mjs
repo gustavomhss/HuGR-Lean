@@ -12,7 +12,7 @@ const cross = Object.freeze({
 const composition = new Set(["automatic-registry.ts", "automatic.ts", "engine.ts", "profile-selection.ts", "structured-registry.ts"].map(name => "src/core/" + name));
 // Parsers may use pure core helpers, not public orchestration or registries.
 const profileHelpers = new Set(["automatic-command.ts", "command.ts", "lines.ts", "normalize.ts", "structured-json.ts", "structured-render.ts"].map(name => "src/core/" + name));
-const pureImports = new Map([["node:crypto", "createHash"], ["node:net", "isIP"]]);
+const pureImports = new Map([["node:crypto", "createHash"], ["node:net", "isIP"], ["node:util", "isDeepStrictEqual"]]);
 // Native CLI may not introduce agent-harness-specific interception or rewrite
 // protocols. Historical public adapter lives outside this native layer.
 const nativeHostEntry = /(?:^|[\/._-])(?:codex|opencode|openhands|claude(?:-code)?|cursor|aider|cline|windsurf)(?:[\/._-]|$)/i;

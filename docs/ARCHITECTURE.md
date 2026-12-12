@@ -54,6 +54,13 @@ Profiles depend back on core types, command and span/JSON helpers. This is a
 Do not introduce registry imports from a parser or move process/storage logic
 into core. Type-only imports are tracked separately from runtime imports.
 
+The GraphQL candidate composes `cli/curl-json.ts` with `cli/graphql.ts`. Its pure
+query identity helper can load during selection; the projection/inverse in
+`profiles/graphql/` loads only inside reduction after native success. This avoids
+early `node:util` initialization affecting inherited stderr flags on Node 22.17.1.
+RawStore owns verified publication; neither profiles nor core open storage.
+See [scope and evidence](GRAPHQL.md).
+
 ## Evidence and developer tree
 
 | Location | Purpose |

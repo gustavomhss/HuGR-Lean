@@ -1,0 +1,71 @@
+name: GraphQL package integration
+on:
+  push:
+    branches: [delivery/graphql-qualified]
+    paths:
+      - src/**
+      - tests/**
+      - fixtures/graphql/**
+      - scripts/graphql-*.mjs
+      - scripts/check-architecture.mjs
+      - package*.json
+      - tsconfig*.json
+      - .github/workflows/graphql-delivery.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: graphql-delivery-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  installed-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Record exact checked-out candidate
+        env:
+          CANDIDATE_SHA: ${{ github.sha }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/graphql-evidence"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$WORKFLOW_SHA" = "$CANDIDATE_SHA"
+          node -e 'const fs=require("node:fs");fs.writeFileSync(process.env.RUNNER_TEMP+"/graphql-evidence/candidate.json",JSON.stringify({candidate:process.env.CANDIDATE_SHA,workflow:process.env.WORKFLOW_SHA,node:process.version,platform:process.platform,event:process.env.GITHUB_EVENT_NAME,run:process.env.GITHUB_RUN_ID},null,2)+"\n")'
+      - name: Install Linux foreground proof prerequisites
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby curl openssl python3 gcc
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run structure
+      - run: npm run typecheck
+      - name: Verify changed contracts and existing raw and curl preservation
+        run: |
+          set -o pipefail
+          node --import tsx --test --test-reporter=tap tests/graphql-projection.test.ts tests/graphql-cli.test.ts tests/raw*.test.ts tests/json-references.test.ts tests/architecture-ledger.test.ts tests/foreground-document-protocol.test.ts tests/foreground-handled-signals.test.ts 2>&1 | tee "$RUNNER_TEMP/graphql-evidence/contracts.tap"
+      - name: Mutation probe the canonical POST boundary
+        run: node scripts/graphql-preservation-mutation.mjs "$RUNNER_TEMP/graphql-evidence/mutation"
+      - name: Preserve native descriptor flags before GraphQL admission
+        run: |
+          set -o pipefail
+          test -x /usr/bin/cc
+          node --import tsx --test --test-reporter=tap --test-name-pattern='native fallback keeps original blocking flags' tests/global-kubectl-native.test.ts 2>&1 | tee "$RUNNER_TEMP/graphql-evidence/descriptor-preservation.tap"
+      - run: npm run build
+      - name: Verify normal pack, installed parity, actual curl and exact recall
+        run: node --import tsx scripts/graphql-package-smoke.mjs "$RUNNER_TEMP/graphql-evidence/package"
+      - name: Retain candidate, package and complete integration evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: graphql-delivery-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/graphql-evidence
+          if-no-files-found: error

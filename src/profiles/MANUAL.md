@@ -1,5 +1,12 @@
 # Profile manual
 
+The pure `graphql/` modules support the [qualified introspection route](../../docs/GRAPHQL.md)
+after v0.8.0. They validate the frozen query, bounded schema and complete source
+facts, then produce the archived compact schema view. Unsupported input returns
+no replacement. This helper is composed by the foreground curl CLI, outside the
+core profile and automatic registries; the CLI owns exact original persistence.
+See [provenance](../../docs/GRAPHQL-PROVENANCE.md) and `tests/graphql-projection.test.ts`.
+
 The internal `gh-actions*` parser/view is separate from the conservative registry
 below. Its bounded first view omits bytes and is eligible only behind the CLI's
 verified whole-output receipt. It exposes exact UTF-16 source spans and original

@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2022", "module": "NodeNext", "moduleResolution": "NodeNext",
+    "lib": ["ES2022", "DOM", "WebWorker.ImportScripts", "ScriptHost", "DOM.Iterable", "DOM.AsyncIterable", "ES2024.String"],
     "strict": true, "noUncheckedIndexedAccess": true, "exactOptionalPropertyTypes": true,
     "skipLibCheck": true, "noEmit": true, "types": ["node"]
   },

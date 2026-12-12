@@ -1,0 +1,1017 @@
+{
+  "candidate": "18420f6eef7b05e0e2dcedb413d806ea015ff90e",
+  "protocol": "W05_NUMERIC_DEFAULTS_V1",
+  "query": "\n    query IntrospectionQuery {\n      __schema {\n        description\n        queryType { name kind }\n        mutationType { name kind }\n        subscriptionType { name kind }\n        types {\n          ...FullType\n        }\n        directives {\n          name\n          description\n          isRepeatable\n          locations\n          args(includeDeprecated: true) {\n            ...InputValue\n          }\n        }\n      }\n    }\n\n    fragment FullType on __Type {\n      kind\n      name\n      description\n      specifiedByURL\n      isOneOf\n      fields(includeDeprecated: true) {\n        name\n        description\n        args(includeDeprecated: true) {\n          ...InputValue\n        }\n        type {\n          ...TypeRef\n        }\n        isDeprecated\n        deprecationReason\n      }\n      inputFields(includeDeprecated: true) {\n        ...InputValue\n      }\n      interfaces {\n        ...TypeRef\n      }\n      enumValues(includeDeprecated: true) {\n        name\n        description\n        isDeprecated\n        deprecationReason\n      }\n      possibleTypes {\n        ...TypeRef\n      }\n    }\n\n    fragment InputValue on __InputValue {\n      name\n      description\n      type { ...TypeRef }\n      defaultValue\n      isDeprecated\n      deprecationReason\n    }\n\n    fragment TypeRef on __Type {\n      kind\n      name\n      ofType {\n        kind\n        name\n        ofType {\n          kind\n          name\n          ofType {\n            kind\n            name\n            ofType {\n              kind\n              name\n              ofType {\n                kind\n                name\n                ofType {\n                  kind\n                  name\n                  ofType {\n                    kind\n                    name\n                    ofType {\n                      kind\n                      name\n                      ofType {\n                        kind\n                        name\n                      }\n                    }\n                  }\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n  ",
+  "querySha256": "5734100704c67c9132dcb506b454d99a042aed6b6b77faffa0b8e44d06d1a663",
+  "sourceEvidence": {
+    "sizedRun": 48875948288,
+    "sizedArtifact": 16568264596,
+    "sizedCandidate": "1ebbb5aadb623570d3aee897a7d0600db1affe84",
+    "baselineReportSha256": "d6f084f9f31b39da0fd7f6b99bff86667a663275abe8a186d25618ae2fa34671",
+    "validityRun": 48693643035,
+    "validityArtifact": 16478236994,
+    "validityCandidate": "56390a0ce0006b10c8022e8ecb3f66239932d99d",
+    "validityReportSha256": "786ee523e6b6d136d3fd854210a9a27e9b0f04b1647f47ad47742dbc78cb4b1e",
+    "querySha256": "5734100704c67c9132dcb506b454d99a042aed6b6b77faffa0b8e44d06d1a663"
+  },
+  "cases": [
+    {
+      "index": 0,
+      "identity": "development/tiny-compact",
+      "corpus": "development",
+      "id": "tiny-compact",
+      "layout": "compact",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/0.json",
+      "bodyPath": "bodies/0.txt",
+      "sourceSha": "4e5402647187d0bfd38b93c5763e722bdf09b4d08981bae228febd338930d364",
+      "sourceBytes": 18693,
+      "bodySha": "bb10de04733f4d06e46918f796c1ab1034024a4234c15cc8726db1c8f22a32b9",
+      "oldBodySha": "bb10de04733f4d06e46918f796c1ab1034024a4234c15cc8726db1c8f22a32b9",
+      "nativeTokens": 4498,
+      "bodyTokens": 1437,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 1,
+      "identity": "development/tiny-pretty",
+      "corpus": "development",
+      "id": "tiny-pretty",
+      "layout": "pretty",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/1.json",
+      "bodyPath": "bodies/1.txt",
+      "sourceSha": "fbde1fe0e37a0bdcfea72c44c197254270e7da2c1987d4b14c81aaf14f4c8147",
+      "sourceBytes": 36484,
+      "bodySha": "bb10de04733f4d06e46918f796c1ab1034024a4234c15cc8726db1c8f22a32b9",
+      "oldBodySha": "bb10de04733f4d06e46918f796c1ab1034024a4234c15cc8726db1c8f22a32b9",
+      "nativeTokens": 7077,
+      "bodyTokens": 1437,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 2,
+      "identity": "development/commerce-compact",
+      "corpus": "development",
+      "id": "commerce-compact",
+      "layout": "compact",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/2.json",
+      "bodyPath": "bodies/2.txt",
+      "sourceSha": "5d54c22d878f71b0bb4564b2a3f874eb4a9f970be9c4ed4b5e8e52f982611f64",
+      "sourceBytes": 36180,
+      "bodySha": "3b5d02ea8bcfb3794846b5e653ad1f241ea7aa8d01764985d0b0b771826ccf50",
+      "oldBodySha": "3b5d02ea8bcfb3794846b5e653ad1f241ea7aa8d01764985d0b0b771826ccf50",
+      "nativeTokens": 9133,
+      "bodyTokens": 2003,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 3,
+      "identity": "development/commerce-pretty",
+      "corpus": "development",
+      "id": "commerce-pretty",
+      "layout": "pretty",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/3.json",
+      "bodyPath": "bodies/3.txt",
+      "sourceSha": "f70c9cfc26513066f47108bcaa51707a4339a5a4977fd1478c9cfadbbfc466ee",
+      "sourceBytes": 75915,
+      "bodySha": "3b5d02ea8bcfb3794846b5e653ad1f241ea7aa8d01764985d0b0b771826ccf50",
+      "oldBodySha": "3b5d02ea8bcfb3794846b5e653ad1f241ea7aa8d01764985d0b0b771826ccf50",
+      "nativeTokens": 14830,
+      "bodyTokens": 2003,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 4,
+      "identity": "development/workflow-compact",
+      "corpus": "development",
+      "id": "workflow-compact",
+      "layout": "compact",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/4.json",
+      "bodyPath": "bodies/4.txt",
+      "sourceSha": "6552980ee5bff70d2cdc53c4b951653cd429d10b3818624228e267e3e290099e",
+      "sourceBytes": 37896,
+      "bodySha": "5d83400729c63062a2850a9e825cac503b72794849c06af08db2ebefd32a1862",
+      "oldBodySha": "5d83400729c63062a2850a9e825cac503b72794849c06af08db2ebefd32a1862",
+      "nativeTokens": 9619,
+      "bodyTokens": 2005,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 5,
+      "identity": "development/workflow-pretty",
+      "corpus": "development",
+      "id": "workflow-pretty",
+      "layout": "pretty",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/5.json",
+      "bodyPath": "bodies/5.txt",
+      "sourceSha": "1f737fe1945e70dae3ff17956ed0a3eaa27a5150f931c48cc70825275051be1b",
+      "sourceBytes": 80355,
+      "bodySha": "5d83400729c63062a2850a9e825cac503b72794849c06af08db2ebefd32a1862",
+      "oldBodySha": "5d83400729c63062a2850a9e825cac503b72794849c06af08db2ebefd32a1862",
+      "nativeTokens": 15666,
+      "bodyTokens": 2005,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 6,
+      "identity": "development/logistics-compact",
+      "corpus": "development",
+      "id": "logistics-compact",
+      "layout": "compact",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/6.json",
+      "bodyPath": "bodies/6.txt",
+      "sourceSha": "b53e08e3822d07173ee7c4afc14de3465cde9aecc13aabf089ff02dd52903a2b",
+      "sourceBytes": 34134,
+      "bodySha": "e495a894b6ed53f65416765e793131d402225babaa79a7df52328e7ba901c86c",
+      "oldBodySha": "e495a894b6ed53f65416765e793131d402225babaa79a7df52328e7ba901c86c",
+      "nativeTokens": 8604,
+      "bodyTokens": 1956,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 7,
+      "identity": "development/logistics-pretty",
+      "corpus": "development",
+      "id": "logistics-pretty",
+      "layout": "pretty",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/7.json",
+      "bodyPath": "bodies/7.txt",
+      "sourceSha": "b2768a5e27e2454720ceba07939d904e3e45965f30c1afda71ac23a7c33bbab2",
+      "sourceBytes": 71027,
+      "bodySha": "e495a894b6ed53f65416765e793131d402225babaa79a7df52328e7ba901c86c",
+      "oldBodySha": "e495a894b6ed53f65416765e793131d402225babaa79a7df52328e7ba901c86c",
+      "nativeTokens": 13907,
+      "bodyTokens": 1956,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 8,
+      "identity": "development/partial-compact",
+      "corpus": "development",
+      "id": "partial-compact",
+      "layout": "compact",
+      "eligible": false,
+      "oldAccepted": false,
+      "accepted": false,
+      "refusal": "CLOSED_GRAMMAR",
+      "sourcePath": "sources/8.json",
+      "bodyPath": null,
+      "sourceSha": "a2d5f3672b19770ddfbab336f40f2bf2055e0a8ae3b32d7c888f2cb542440815",
+      "sourceBytes": 53,
+      "bodySha": null,
+      "oldBodySha": null,
+      "nativeTokens": 14,
+      "bodyTokens": null,
+      "sourceOracle": {
+        "accepted": false,
+        "phase": "strict-json",
+        "reason": "false == true"
+      },
+      "displayOracle": null
+    },
+    {
+      "index": 9,
+      "identity": "development/partial-pretty",
+      "corpus": "development",
+      "id": "partial-pretty",
+      "layout": "pretty",
+      "eligible": false,
+      "oldAccepted": false,
+      "accepted": false,
+      "refusal": "CLOSED_GRAMMAR",
+      "sourcePath": "sources/9.json",
+      "bodyPath": null,
+      "sourceSha": "c759317854cc39b909fc92521a796657b61bad6514ba43b0f707bf3dd3b282e8",
+      "sourceBytes": 97,
+      "bodySha": null,
+      "oldBodySha": null,
+      "nativeTokens": 31,
+      "bodyTokens": null,
+      "sourceOracle": {
+        "accepted": false,
+        "phase": "strict-json",
+        "reason": "false == true"
+      },
+      "displayOracle": null
+    },
+    {
+      "index": 10,
+      "identity": "development/error-compact",
+      "corpus": "development",
+      "id": "error-compact",
+      "layout": "compact",
+      "eligible": false,
+      "oldAccepted": false,
+      "accepted": false,
+      "refusal": "CLOSED_GRAMMAR",
+      "sourcePath": "sources/10.json",
+      "bodyPath": null,
+      "sourceSha": "edec01d3a05037fde52ba45d4ccf52114ef3a38e15c98b5f25b36783d4b447c4",
+      "sourceBytes": 125,
+      "bodySha": null,
+      "oldBodySha": null,
+      "nativeTokens": 33,
+      "bodyTokens": null,
+      "sourceOracle": {
+        "accepted": false,
+        "phase": "strict-json",
+        "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'errors'\n-   'data'\n  ]\n"
+      },
+      "displayOracle": null
+    },
+    {
+      "index": 11,
+      "identity": "development/error-pretty",
+      "corpus": "development",
+      "id": "error-pretty",
+      "layout": "pretty",
+      "eligible": false,
+      "oldAccepted": false,
+      "accepted": false,
+      "refusal": "CLOSED_GRAMMAR",
+      "sourcePath": "sources/11.json",
+      "bodyPath": null,
+      "sourceSha": "dcaef655976f95293af843b0ebf2bbb33961e86812502264d995c46ffe72988b",
+      "sourceBytes": 208,
+      "bodySha": null,
+      "oldBodySha": null,
+      "nativeTokens": 57,
+      "bodyTokens": null,
+      "sourceOracle": {
+        "accepted": false,
+        "phase": "strict-json",
+        "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'errors'\n-   'data'\n  ]\n"
+      },
+      "displayOracle": null
+    },
+    {
+      "index": 12,
+      "identity": "development/extensions-compact",
+      "corpus": "development",
+      "id": "extensions-compact",
+      "layout": "compact",
+      "eligible": false,
+      "oldAccepted": false,
+      "accepted": false,
+      "refusal": "CLOSED_GRAMMAR",
+      "sourcePath": "sources/12.json",
+      "bodyPath": null,
+      "sourceSha": "eb044af7d4e7463a7a9eb4b18bf6da9b9e65c1f5d122b80347c200b7ecbd626e",
+      "sourceBytes": 36264,
+      "bodySha": null,
+      "oldBodySha": null,
+      "nativeTokens": 9150,
+      "bodyTokens": null,
+      "sourceOracle": {
+        "accepted": false,
+        "phase": "strict-json",
+        "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'data',\n+   'extensions'\n  ]\n"
+      },
+      "displayOracle": null
+    },
+    {
+      "index": 13,
+      "identity": "development/extensions-pretty",
+      "corpus": "development",
+      "id": "extensions-pretty",
+      "layout": "pretty",
+      "eligible": false,
+      "oldAccepted": false,
+      "accepted": false,
+      "refusal": "CLOSED_GRAMMAR",
+      "sourcePath": "sources/13.json",
+      "bodyPath": null,
+      "sourceSha": "875b80b2a02a9eef40e2121d4013100547d7cc6b1c75e5193a2ab233eb6532a6",
+      "sourceBytes": 76030,
+      "bodySha": null,
+      "oldBodySha": null,
+      "nativeTokens": 14861,
+      "bodyTokens": null,
+      "sourceOracle": {
+        "accepted": false,
+        "phase": "strict-json",
+        "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'data',\n+   'extensions'\n  ]\n"
+      },
+      "displayOracle": null
+    },
+    {
+      "index": 14,
+      "identity": "holdout/library-compact",
+      "corpus": "holdout",
+      "id": "library-compact",
+      "layout": "compact",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/14.json",
+      "bodyPath": "bodies/14.txt",
+      "sourceSha": "0c8aeaab66cca82ef888bd97eb2aa61875b9d72c9a75f4c5b57c146634c0059d",
+      "sourceBytes": 33886,
+      "bodySha": "42f0f1b59e779ae612f3113091248314b690782b18ce2f831ca47a9e5cac4a32",
+      "oldBodySha": "42f0f1b59e779ae612f3113091248314b690782b18ce2f831ca47a9e5cac4a32",
+      "nativeTokens": 8543,
+      "bodyTokens": 1943,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 15,
+      "identity": "holdout/library-pretty",
+      "corpus": "holdout",
+      "id": "library-pretty",
+      "layout": "pretty",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/15.json",
+      "bodyPath": "bodies/15.txt",
+      "sourceSha": "f5f15404241b405ab051bd3b09d0afa18346ce6f5021b5cc492cfc166d7d55e9",
+      "sourceBytes": 70970,
+      "bodySha": "42f0f1b59e779ae612f3113091248314b690782b18ce2f831ca47a9e5cac4a32",
+      "oldBodySha": "42f0f1b59e779ae612f3113091248314b690782b18ce2f831ca47a9e5cac4a32",
+      "nativeTokens": 13848,
+      "bodyTokens": 1943,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 16,
+      "identity": "holdout/telemetry-compact",
+      "corpus": "holdout",
+      "id": "telemetry-compact",
+      "layout": "compact",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/16.json",
+      "bodyPath": "bodies/16.txt",
+      "sourceSha": "cc2096df961d17ea23ea466603376ad8d181616c15fb492e7130296f5b7be381",
+      "sourceBytes": 31961,
+      "bodySha": "8c7e21f476b89dd124f6c357825a497b0b152b6d3baf1f30008e3590a8be6ee6",
+      "oldBodySha": "8c7e21f476b89dd124f6c357825a497b0b152b6d3baf1f30008e3590a8be6ee6",
+      "nativeTokens": 8033,
+      "bodyTokens": 1909,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 17,
+      "identity": "holdout/telemetry-pretty",
+      "corpus": "holdout",
+      "id": "telemetry-pretty",
+      "layout": "pretty",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/17.json",
+      "bodyPath": "bodies/17.txt",
+      "sourceSha": "950e0273b23fd87ed4b8558cfef78508f5ffa784b50f7a885e6d9adcebb2db76",
+      "sourceBytes": 66309,
+      "bodySha": "8c7e21f476b89dd124f6c357825a497b0b152b6d3baf1f30008e3590a8be6ee6",
+      "oldBodySha": "8c7e21f476b89dd124f6c357825a497b0b152b6d3baf1f30008e3590a8be6ee6",
+      "nativeTokens": 12942,
+      "bodyTokens": 1909,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 18,
+      "identity": "holdout/laboratory-compact",
+      "corpus": "holdout",
+      "id": "laboratory-compact",
+      "layout": "compact",
+      "eligible": true,
+      "oldAccepted": false,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/18.json",
+      "bodyPath": "bodies/18.txt",
+      "sourceSha": "8dc5fc62e4ababa6ad28f2276c2f7fc43514daa1b37bd55a89cb16091d8194c3",
+      "sourceBytes": 32892,
+      "bodySha": "e5d3106941d40dfc405be7813e9811bbf0da949f12efe784e3d914411b321ff2",
+      "oldBodySha": null,
+      "nativeTokens": 8269,
+      "bodyTokens": 1965,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 19,
+      "identity": "holdout/laboratory-pretty",
+      "corpus": "holdout",
+      "id": "laboratory-pretty",
+      "layout": "pretty",
+      "eligible": true,
+      "oldAccepted": false,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/19.json",
+      "bodyPath": "bodies/19.txt",
+      "sourceSha": "fc6aa64b2e0e667307282a75dca5b7d62fbf30d14959f413815bd8c978a263cb",
+      "sourceBytes": 68221,
+      "bodySha": "e5d3106941d40dfc405be7813e9811bbf0da949f12efe784e3d914411b321ff2",
+      "oldBodySha": null,
+      "nativeTokens": 13327,
+      "bodyTokens": 1965,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 20,
+      "identity": "holdout/finance-compact",
+      "corpus": "holdout",
+      "id": "finance-compact",
+      "layout": "compact",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/20.json",
+      "bodyPath": "bodies/20.txt",
+      "sourceSha": "c087f06261a67e16d4b60b7324debc6b815b5fb7b55d346c48f1e6555c1e36a4",
+      "sourceBytes": 32999,
+      "bodySha": "b1220fd02c4f14da13a3315ba3a49ad40dac60e38343ffab755cfb6d08f65f6c",
+      "oldBodySha": "b1220fd02c4f14da13a3315ba3a49ad40dac60e38343ffab755cfb6d08f65f6c",
+      "nativeTokens": 8309,
+      "bodyTokens": 1919,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 21,
+      "identity": "holdout/finance-pretty",
+      "corpus": "holdout",
+      "id": "finance-pretty",
+      "layout": "pretty",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/21.json",
+      "bodyPath": "bodies/21.txt",
+      "sourceSha": "ab5b17dad1670a7b00968f9f25fb90f27ab5b896c405f0fbde046238e8e57dcc",
+      "sourceBytes": 68900,
+      "bodySha": "b1220fd02c4f14da13a3315ba3a49ad40dac60e38343ffab755cfb6d08f65f6c",
+      "oldBodySha": "b1220fd02c4f14da13a3315ba3a49ad40dac60e38343ffab755cfb6d08f65f6c",
+      "nativeTokens": 13431,
+      "bodyTokens": 1919,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 22,
+      "identity": "holdout/partial-compact",
+      "corpus": "holdout",
+      "id": "partial-compact",
+      "layout": "compact",
+      "eligible": false,
+      "oldAccepted": false,
+      "accepted": false,
+      "refusal": "CLOSED_GRAMMAR",
+      "sourcePath": "sources/22.json",
+      "bodyPath": null,
+      "sourceSha": "e0ec0d09d56c333fbbadd64f287e7a74fabfce0eebc03253677cc74194d9b518",
+      "sourceBytes": 59,
+      "bodySha": null,
+      "oldBodySha": null,
+      "nativeTokens": 15,
+      "bodyTokens": null,
+      "sourceOracle": {
+        "accepted": false,
+        "phase": "strict-json",
+        "reason": "false == true"
+      },
+      "displayOracle": null
+    },
+    {
+      "index": 23,
+      "identity": "holdout/partial-pretty",
+      "corpus": "holdout",
+      "id": "partial-pretty",
+      "layout": "pretty",
+      "eligible": false,
+      "oldAccepted": false,
+      "accepted": false,
+      "refusal": "CLOSED_GRAMMAR",
+      "sourcePath": "sources/23.json",
+      "bodyPath": null,
+      "sourceSha": "6b32bfb804437489a26ea7b9e45e52ed2fdaad86dedbcdb1e0881b5bcf313af2",
+      "sourceBytes": 103,
+      "bodySha": null,
+      "oldBodySha": null,
+      "nativeTokens": 32,
+      "bodyTokens": null,
+      "sourceOracle": {
+        "accepted": false,
+        "phase": "strict-json",
+        "reason": "false == true"
+      },
+      "displayOracle": null
+    },
+    {
+      "index": 24,
+      "identity": "holdout/error-compact",
+      "corpus": "holdout",
+      "id": "error-compact",
+      "layout": "compact",
+      "eligible": false,
+      "oldAccepted": false,
+      "accepted": false,
+      "refusal": "CLOSED_GRAMMAR",
+      "sourcePath": "sources/24.json",
+      "bodyPath": null,
+      "sourceSha": "e872bce37d27b3f49c40753bf79faa1c42bac881da958308f5f6b731c9e1f9c0",
+      "sourceBytes": 131,
+      "bodySha": null,
+      "oldBodySha": null,
+      "nativeTokens": 34,
+      "bodyTokens": null,
+      "sourceOracle": {
+        "accepted": false,
+        "phase": "strict-json",
+        "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'errors'\n-   'data'\n  ]\n"
+      },
+      "displayOracle": null
+    },
+    {
+      "index": 25,
+      "identity": "holdout/error-pretty",
+      "corpus": "holdout",
+      "id": "error-pretty",
+      "layout": "pretty",
+      "eligible": false,
+      "oldAccepted": false,
+      "accepted": false,
+      "refusal": "CLOSED_GRAMMAR",
+      "sourcePath": "sources/25.json",
+      "bodyPath": null,
+      "sourceSha": "28a04d602452b70ac57a6b05e9accd120982a3922fed10897cce4a4ab8214dc8",
+      "sourceBytes": 214,
+      "bodySha": null,
+      "oldBodySha": null,
+      "nativeTokens": 58,
+      "bodyTokens": null,
+      "sourceOracle": {
+        "accepted": false,
+        "phase": "strict-json",
+        "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'errors'\n-   'data'\n  ]\n"
+      },
+      "displayOracle": null
+    },
+    {
+      "index": 26,
+      "identity": "holdout/extensions-compact",
+      "corpus": "holdout",
+      "id": "extensions-compact",
+      "layout": "compact",
+      "eligible": false,
+      "oldAccepted": false,
+      "accepted": false,
+      "refusal": "CLOSED_GRAMMAR",
+      "sourcePath": "sources/26.json",
+      "bodyPath": null,
+      "sourceSha": "9cd13e6775c94260357841b538b947a3d2f4d79d4494fd163122ae06f29bac27",
+      "sourceBytes": 33970,
+      "bodySha": null,
+      "oldBodySha": null,
+      "nativeTokens": 8560,
+      "bodyTokens": null,
+      "sourceOracle": {
+        "accepted": false,
+        "phase": "strict-json",
+        "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'data',\n+   'extensions'\n  ]\n"
+      },
+      "displayOracle": null
+    },
+    {
+      "index": 27,
+      "identity": "holdout/extensions-pretty",
+      "corpus": "holdout",
+      "id": "extensions-pretty",
+      "layout": "pretty",
+      "eligible": false,
+      "oldAccepted": false,
+      "accepted": false,
+      "refusal": "CLOSED_GRAMMAR",
+      "sourcePath": "sources/27.json",
+      "bodyPath": null,
+      "sourceSha": "b5fbd8d97815faefc19de8adeb79abd2307ec63d71bec4e76d35809d24454316",
+      "sourceBytes": 71085,
+      "bodySha": null,
+      "oldBodySha": null,
+      "nativeTokens": 13879,
+      "bodyTokens": null,
+      "sourceOracle": {
+        "accepted": false,
+        "phase": "strict-json",
+        "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'data',\n+   'extensions'\n  ]\n"
+      },
+      "displayOracle": null
+    },
+    {
+      "index": 28,
+      "identity": "holdout/depth-limit-compact",
+      "corpus": "holdout",
+      "id": "depth-limit-compact",
+      "layout": "compact",
+      "eligible": false,
+      "oldAccepted": false,
+      "accepted": false,
+      "refusal": "CLOSED_GRAMMAR",
+      "sourcePath": "sources/28.json",
+      "bodyPath": null,
+      "sourceSha": "ea9b76ed57008bd12c6aeaa91702a277b74481c49c5f09cd39c4783ff955ddb7",
+      "sourceBytes": 18800,
+      "bodySha": null,
+      "oldBodySha": null,
+      "nativeTokens": 4545,
+      "bodyTokens": null,
+      "sourceOracle": {
+        "accepted": false,
+        "phase": "build-client",
+        "reason": "Decorated type deeper than introspection query."
+      },
+      "displayOracle": null
+    },
+    {
+      "index": 29,
+      "identity": "holdout/depth-limit-pretty",
+      "corpus": "holdout",
+      "id": "depth-limit-pretty",
+      "layout": "pretty",
+      "eligible": false,
+      "oldAccepted": false,
+      "accepted": false,
+      "refusal": "CLOSED_GRAMMAR",
+      "sourcePath": "sources/29.json",
+      "bodyPath": null,
+      "sourceSha": "d0d3aa01c30a724cce918d1ff508cd7ef805ec42c4ad9c9e123775d01539e7e7",
+      "sourceBytes": 37268,
+      "bodySha": null,
+      "oldBodySha": null,
+      "nativeTokens": 7168,
+      "bodyTokens": null,
+      "sourceOracle": {
+        "accepted": false,
+        "phase": "build-client",
+        "reason": "Decorated type deeper than introspection query."
+      },
+      "displayOracle": null
+    },
+    {
+      "index": 30,
+      "identity": "v3/gallery-exhibits",
+      "corpus": "v3",
+      "id": "gallery-exhibits",
+      "layout": "compact",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/30.json",
+      "bodyPath": "bodies/30.txt",
+      "sourceSha": "d7a1be41c2e8477e2ee0e6086db2226f63281a1453aeff2a6c1a85083289156f",
+      "sourceBytes": 26464,
+      "bodySha": "18e94dc84e4c562db5525d167443dd815a02d3641fef0f6617c73b970587c32c",
+      "oldBodySha": "18e94dc84e4c562db5525d167443dd815a02d3641fef0f6617c73b970587c32c",
+      "nativeTokens": 6581,
+      "bodyTokens": 1753,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 31,
+      "identity": "v3/gallery-room",
+      "corpus": "v3",
+      "id": "gallery-room",
+      "layout": "pretty",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/31.json",
+      "bodyPath": "bodies/31.txt",
+      "sourceSha": "a7c4b7ef8e078bcc3f0a0bcb591481df2deae1fd57929dc13ab4705cb263f18c",
+      "sourceBytes": 53590,
+      "bodySha": "18e94dc84e4c562db5525d167443dd815a02d3641fef0f6617c73b970587c32c",
+      "oldBodySha": "18e94dc84e4c562db5525d167443dd815a02d3641fef0f6617c73b970587c32c",
+      "nativeTokens": 10503,
+      "bodyTokens": 1753,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 32,
+      "identity": "v3/orchard-harvest",
+      "corpus": "v3",
+      "id": "orchard-harvest",
+      "layout": "compact",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/32.json",
+      "bodyPath": "bodies/32.txt",
+      "sourceSha": "e12539a7753c6ea3fb10bd86ac4fb8d5cb697422c8df1ee64b8f63822a631dae",
+      "sourceBytes": 28638,
+      "bodySha": "2c6419e7e3eff547b1e34d07fa030884c7d385dd4cb3bac8e96849cffafe57b7",
+      "oldBodySha": "2c6419e7e3eff547b1e34d07fa030884c7d385dd4cb3bac8e96849cffafe57b7",
+      "nativeTokens": 7176,
+      "bodyTokens": 1792,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 33,
+      "identity": "v3/orchard-plot",
+      "corpus": "v3",
+      "id": "orchard-plot",
+      "layout": "pretty",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/33.json",
+      "bodyPath": "bodies/33.txt",
+      "sourceSha": "dd3fcf69e696f2f720468724a02b202b6ba9aac4b0b5ff50fe8ef78b268d233d",
+      "sourceBytes": 58691,
+      "bodySha": "2c6419e7e3eff547b1e34d07fa030884c7d385dd4cb3bac8e96849cffafe57b7",
+      "oldBodySha": "2c6419e7e3eff547b1e34d07fa030884c7d385dd4cb3bac8e96849cffafe57b7",
+      "nativeTokens": 11501,
+      "bodyTokens": 1792,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 34,
+      "identity": "v3/festival-program",
+      "corpus": "v3",
+      "id": "festival-program",
+      "layout": "pretty",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/34.json",
+      "bodyPath": "bodies/34.txt",
+      "sourceSha": "b086c66616de70865cc8ebbc7485ff6b24f90334ed0dabf8a413967057e5cbc4",
+      "sourceBytes": 51959,
+      "bodySha": "436371fa707c2c1f83b2a7955044e7a7048a484f07664bddd5b9b6a0e87f235c",
+      "oldBodySha": "436371fa707c2c1f83b2a7955044e7a7048a484f07664bddd5b9b6a0e87f235c",
+      "nativeTokens": 10173,
+      "bodyTokens": 1712,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 35,
+      "identity": "v3/festival-venue",
+      "corpus": "v3",
+      "id": "festival-venue",
+      "layout": "compact",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/35.json",
+      "bodyPath": "bodies/35.txt",
+      "sourceSha": "f116d4331ac8df9bd2ba34bd9289ee7aca60d2baae78d08d01272688e5229c5e",
+      "sourceBytes": 25740,
+      "bodySha": "436371fa707c2c1f83b2a7955044e7a7048a484f07664bddd5b9b6a0e87f235c",
+      "oldBodySha": "436371fa707c2c1f83b2a7955044e7a7048a484f07664bddd5b9b6a0e87f235c",
+      "nativeTokens": 6384,
+      "bodyTokens": 1712,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 36,
+      "identity": "v3/workshop-jobs",
+      "corpus": "v3",
+      "id": "workshop-jobs",
+      "layout": "pretty",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/36.json",
+      "bodyPath": "bodies/36.txt",
+      "sourceSha": "a3b58e83c243cd579a25c0937de5afaec929a4311d159221e96305cd06f3b110",
+      "sourceBytes": 53094,
+      "bodySha": "e6f415b31be786672b424beb5fe0d3f9aa4a1d60dbf592870a269282cc798ff1",
+      "oldBodySha": "e6f415b31be786672b424beb5fe0d3f9aa4a1d60dbf592870a269282cc798ff1",
+      "nativeTokens": 10391,
+      "bodyTokens": 1738,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    },
+    {
+      "index": 37,
+      "identity": "v3/workshop-machine",
+      "corpus": "v3",
+      "id": "workshop-machine",
+      "layout": "compact",
+      "eligible": true,
+      "oldAccepted": true,
+      "accepted": true,
+      "refusal": null,
+      "sourcePath": "sources/37.json",
+      "bodyPath": "bodies/37.txt",
+      "sourceSha": "a6042a4c692602939ec32f446b12f17298907815c244e1719895c0ccf38c59a0",
+      "sourceBytes": 26132,
+      "bodySha": "e6f415b31be786672b424beb5fe0d3f9aa4a1d60dbf592870a269282cc798ff1",
+      "oldBodySha": "e6f415b31be786672b424beb5fe0d3f9aa4a1d60dbf592870a269282cc798ff1",
+      "nativeTokens": 6505,
+      "bodyTokens": 1738,
+      "sourceOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_SOURCE"
+      },
+      "displayOracle": {
+        "accepted": true,
+        "phase": "EXACT_VALID_DISPLAY"
+      }
+    }
+  ]
+}

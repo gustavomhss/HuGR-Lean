@@ -1,5 +1,12 @@
 # CLI blast radius
 
+- `graphql.ts` composes only the existing foreground curl document route. Query
+  binding, original verification and refusal affect `curl-json.ts`; generic GET
+  composition must remain unchanged. Keep projection loading inside reduction,
+  after native success, to avoid eager `node:util` descriptor side effects.
+  Run archived projection parity, CLI admission, canonical-body mutation and
+  normal installed-package smoke. No global activation or broker change is needed.
+
 ## Dependency edges
 - Inbound: package `bin` points to `dist/cli/index.js`; `tests/cli.test.ts` spawns the compiled entry. Clean-installed bin discovery remains a separate proof.
 - Harness shell selection invokes `dist/cli/shell.js`. Its POSIX relay owns the pipes that remain readable after the command group dies. Recheck real shell argv, exit metadata and both streams when changing the relay.

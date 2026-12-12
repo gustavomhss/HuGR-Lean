@@ -1,5 +1,11 @@
 # Profile maintenance
 
+For `graphql/`, preserve the archived 38-case admission/output contract in
+`tests/graphql-projection.test.ts`. Source pins and relocation rules are in
+[GRAPHQL-PROVENANCE.md](../../docs/GRAPHQL-PROVENANCE.md). Keep filesystem,
+process and raw-store work in CLI. Query identity remains separately loadable
+without `node:util`; the schema inverse is loaded only after native capture.
+
 During the native campaign, follow [scoped verification policy](../../docs/NATIVE-COVERAGE-CAMPAIGN.md#work-and-checks). Run only changed acceptance names during iteration:
 ```sh
 npx --no-install tsx --test --test-name-pattern='<exact affected names>' tests/profile-<family>.test.ts

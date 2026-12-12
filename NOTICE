@@ -28,6 +28,12 @@ ShellCheck LICENSE at aac0823e6b58f8a499e856e93738082691cbf212 and golangci-lint
 LICENSE at 8f3b0c7ed018e57905fbd873c697e0b1ede605a5 are GPL-3.0 archives.
 No GPL runtime implementation was copied into HuGR-Lean.
 
+GraphQL candidate: the projection/inverse are original HuGR-Lean MIT material
+ported from the pinned W05 research sources. fixtures/graphql/SOURCES.md records
+all archived fixture hashes and the GraphQL.js 16.11.0 MIT notice for the generated
+full query and standard schema descriptions. No GraphQL.js executable or runtime
+dependency is included. The fixture source note and its notice ship in the package.
+
 The canonical release pack stages the package.json allowlist into a closed tree:
 dist, README, CHANGELOG, SECURITY, docs/BENCHMARK_REAL.md and fixture SOURCES.md,
 not raw fixtures, CASES, receipts, producer assets, fixture license archives or
