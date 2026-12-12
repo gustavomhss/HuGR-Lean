@@ -1,0 +1,3784 @@
+{
+  "schema": "hugr-lean/utility-campaign-current/v1",
+  "date": "2026-12-12",
+  "timezone": "America/Sao_Paulo",
+  "purpose": "Reconcile the whole historical campaign and close candidate disposition; this is not a new model benchmark or package-wide PASS.",
+  "integrationProductSource": "cf8b675d7537a1420b3560463bd4381052ecc404",
+  "sourceTree": "b513a1874180e37b68862fc1708361b6ab75e066",
+  "publishedProductSource": "624da70d48e601b9e602790db987ecf7e57284d3",
+  "historicalAuditPin": "fc19ab2459ccaf0d40ac6f663a9174f25298563b",
+  "historicalMatrixSha256": "8970b6a98209fb67ffcc37f42688dac571691271a6ce3729d40f7d64b68b08ad",
+  "historicalSnapshot": "campaign-matrix-review.json.gz",
+  "historicalSnapshotOriginalSha256": "836cf34cf3582ae7168035cf78d13a20e0815997d088d6c87e527cd21a49ab62",
+  "entryPoints": [
+    {
+      "id": "E-CORE",
+      "category": "api",
+      "mode": "conservador",
+      "surface": "hugr-lean/core: filter; getProfiles().reduce quando explicitamente indicado",
+      "admission": "Observação shell, terminação/completude/apresentação explícitas; menor saída em bytes, gramática registrada. Não executa comandos.",
+      "nativeDelivery": "NÃO APLICÁVEL: o chamador entrega o resultado ao modelo.",
+      "proofs": [
+        "PUBLICADO",
+        "CORPUS-PASS"
+      ]
+    },
+    {
+      "id": "E-AUTO",
+      "category": "api",
+      "mode": "automatic",
+      "surface": "hugr-lean/core: filterAutomatic",
+      "admission": "source native ou mcp com metadados válidos; perfil legado bash tem prioridade; recusa de perfil não abre fallback genérico indiscriminado.",
+      "nativeDelivery": "NÃO APLICÁVEL: função pura.",
+      "proofs": [
+        "PUBLICADO",
+        "AUTO-HOST",
+        "CASOS-INSTALADOS"
+      ]
+    },
+    {
+      "id": "E-STRUCT",
+      "category": "api",
+      "mode": "formato explícito",
+      "surface": "hugr-lean/core: filterStructured",
+      "admission": "Dez IDs publicados, schema/exatidão/escopo/completude explícitos.",
+      "nativeDelivery": "NÃO APLICÁVEL: função pura.",
+      "proofs": [
+        "PUBLICADO",
+        "ESTRUTURADO",
+        "CASOS-INSTALADOS"
+      ]
+    },
+    {
+      "id": "E-SUMMARY",
+      "category": "api",
+      "mode": "summarize / recoveryLine",
+      "surface": "hugr-lean/core: summarize, defaultSummarizeOptions, recoveryLine",
+      "admission": "Contrato separado de resumo; o chamador deve armazenar o original antes de expor uma vista destrutiva e seu receipt.",
+      "nativeDelivery": "NÃO APLICÁVEL: API pura, persistência/entrega são responsabilidade do chamador.",
+      "proofs": [
+        "PUBLICADO",
+        "CORPUS-PASS",
+        "CASOS-INSTALADOS"
+      ]
+    },
+    {
+      "id": "E-CLI-COMMAND",
+      "category": "cli",
+      "mode": "filter --command; --terminal-rendered separado",
+      "surface": "hugr-lean filter <captured stdin>",
+      "admission": "Com --command normal chama filterAutomatic como bash nativo; --terminal-rendered chama filter. --complete e --exit-code são fatos fornecidos pelo chamador.",
+      "nativeDelivery": "Não executa o produtor; stdout é a apresentação ou o original. Não presume host.",
+      "proofs": [
+        "PUBLICADO",
+        "CORPUS-PASS"
+      ]
+    },
+    {
+      "id": "E-CLI-FORMAT",
+      "category": "cli",
+      "mode": "filter --format",
+      "surface": "hugr-lean filter --format <ID> [--scope-ref]",
+      "admission": "Formato explícito; incompatível com --command e --terminal-rendered.",
+      "nativeDelivery": "Captura prévia do chamador; igualdade verificada nos dez casos estruturados.",
+      "proofs": [
+        "PUBLICADO",
+        "ESTRUTURADO",
+        "CASOS-INSTALADOS"
+      ]
+    },
+    {
+      "id": "E-OC-LOSSLESS",
+      "category": "adapter",
+      "mode": "lossless; raw=false padrão",
+      "surface": "root/hugr-lean/server → tool.execute.after",
+      "admission": "Bash legado→automático; glob/grep/read nativos com metadados completos; structuredTools tem prioridade. Configuração inválida/incompletude/falha de save mantém original.",
+      "nativeDelivery": "Provas históricas de OpenCode delimitadas; igualdade de hook direto no instalado não é uma nova execução de OpenCode.",
+      "proofs": [
+        "AUTO-HOST",
+        "ESTRUTURADO",
+        "CASOS-INSTALADOS"
+      ]
+    },
+    {
+      "id": "E-OC-SUMMARY",
+      "category": "adapter",
+      "mode": "summarize padrão; RawStore padrão",
+      "surface": "root/hugr-lean/server → after-hook + lean_recall",
+      "admission": "Pipeline conservador primeiro; summarize depois somente em bash/read/webfetch; structuredTools nunca sumarizado. raw=false impede resumo destrutivo.",
+      "nativeDelivery": "Histórico #163 inconclusivo/versão antiga. Novos casos exercitam o contrato via replay, sem provar sessão nativa atual.",
+      "proofs": [
+        "SUMMARY-163",
+        "CASOS-INSTALADOS"
+      ]
+    },
+    {
+      "id": "E-MCP",
+      "category": "adapter",
+      "mode": "pipeline automático em lossless e summarize",
+      "surface": "content[] textual MCP do hook OpenCode",
+      "admission": "1–64 blocos válidos, teto agregado, sem erro/truncamento; preserva structuredContent/anexos/anotações; cada bloco textual independente. Não há sumarização MCP genérica por cap.",
+      "nativeDelivery": "AUTO-HOST histórico, equivalência direta por caso; não qualifica todo servidor MCP.",
+      "proofs": [
+        "AUTO-HOST",
+        "CASOS-INSTALADOS"
+      ]
+    },
+    {
+      "id": "E-SHELL",
+      "category": "native",
+      "mode": "captura literal Bash/sh; Bash Linux qualificado para K8s/GH",
+      "surface": "on/off/status; SHELL configurado; launch; hugr-lean-shell; lookup bash/sh",
+      "admission": "Contrato de argv/ambiente/sinais/descritores, stdout/stderr separados, EOF e saída bem-sucedida. Não equivale ao shim direto de todo produtor.",
+      "nativeDelivery": "Provas por rota; K8s/GH publicado têm recibos próprios. Outros hosts/configurações exigem vínculo específico.",
+      "proofs": [
+        "PUBLICADO",
+        "NATIVO-CONTRATO",
+        "K8S-R2",
+        "GH-CAPTURA"
+      ]
+    },
+    {
+      "id": "E-FOREGROUND",
+      "category": "native",
+      "mode": "terminal foreground Bash/Zsh",
+      "surface": "on; shims globais; broker de terminal",
+      "admission": "Processo/session/terminal/descritores e contexto literal; Ruby quando exigido; restrições do produtor e configuração. Zsh não é um perfil nem um 18º globalProgram.",
+      "nativeDelivery": "Prova por combinação de programa, shell, produtor, configuração e pacote; não se transfere de replay puro.",
+      "proofs": [
+        "NATIVO-CONTRATO",
+        "DOCKER-PARCIAL",
+        "GH-PARCIAL"
+      ]
+    },
+    {
+      "id": "E-BUN-PIPES",
+      "category": "native",
+      "mode": "Bun com pipes separados",
+      "surface": "shim Bun instalado",
+      "admission": "Sem TTY, stdout/stderr separados, comando admitido e captura completa limitada; TTY direto, streams mesclados, arquivos e falhas ficam nativos.",
+      "nativeDelivery": "Qualificação histórica específica de processo; três replays de terminal novos não são esta topologia.",
+      "proofs": [
+        "NATIVO-CONTRATO"
+      ]
+    },
+    {
+      "id": "E-TERMINAL",
+      "category": "native",
+      "mode": "terminal gerenciado",
+      "surface": "on --terminal; hugr-lean terminal",
+      "admission": "Sessão login gerenciada, Bun real foreground observado externamente; aliases, funções, redirecionamento e jobs fora da sessão não entram.",
+      "nativeDelivery": "Nova campanha só invoca renderers de payloads capturados; não repete sinais/PID/sessão.",
+      "proofs": [
+        "NATIVO-CONTRATO",
+        "CASOS-INSTALADOS"
+      ]
+    },
+    {
+      "id": "E-RAW",
+      "category": "support",
+      "mode": "armazenamento e recuperação",
+      "surface": "hugr-lean/raw; raw list/get/purge; recall; lean_recall",
+      "admission": "Texto original exato, ID/linhas, TTL/capacidade/locks; unavailable explícito; perda de host não é recuperável pelo store.",
+      "nativeDelivery": "Recuperação instalada por caso, contrato de transporte do host separado.",
+      "proofs": [
+        "PUBLICADO",
+        "CASOS-INSTALADOS",
+        "GH-CAPTURA"
+      ]
+    },
+    {
+      "id": "E-RECOVER",
+      "category": "support",
+      "mode": "decoder v2 e compatibilidade v1",
+      "surface": "recover kubectl-pods-json-v2; recover kubectl-pods-json",
+      "admission": "V2 reconstrói o original autocontido; v1 é decoder retido, sem compactor nativo ativo.",
+      "nativeDelivery": "V2 conferido LF/CRLF em oito originais; v1 não recebe crédito de economia.",
+      "proofs": [
+        "K8S-R2"
+      ]
+    }
+  ],
+  "counts": {
+    "rows": 89,
+    "inventoryEntries": 112,
+    "mappedInventoryEntries": 107,
+    "excludedInventoryEntries": 5,
+    "primaryCases": 64,
+    "entryPoints": 15,
+    "historicalRowDispositions": {
+      "FAIL_ECONOMICO": 23,
+      "PASS_DELIMITADO": 25,
+      "FORA_DO_CRIVO_DE_ECONOMIA": 31,
+      "INCONCLUSIVO": 4,
+      "FAIL_QUALIDADE": 2,
+      "PASS_DELIMITADO_REAPROVEITADO": 1,
+      "PARCIAL": 3
+    },
+    "currentNamedRouteStatuses": {
+      "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED": 78,
+      "PRESENTATION_CHANGED": 4,
+      "RENDERER_STABLE_RECOVERY_CAPABILITY_CHANGED": 2,
+      "AGGREGATE_OR_RECOVERY_SURFACE_CHANGED": 5
+    },
+    "defaultSummaryOverlayRows": 25,
+    "scriptChildOverlayRows": 5
+  },
+  "rows": [
+    {
+      "id": "perfil-cargo-test",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "abec52868f4e2619f672a2f1ddd4b49b8c22a38631604529ccfcdaf3d9bf6fd0",
+      "historicalCaseIds": [
+        "profile-cargo-test"
+      ],
+      "historicalInventoryKeys": [
+        "profile/cargo-test"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-cargo-build",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "21df63d8444d081974d83508b6415e38671671c267013daa9998bd5f7724932b",
+      "historicalCaseIds": [
+        "profile-cargo-build"
+      ],
+      "historicalInventoryKeys": [
+        "profile/cargo-build"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-cargo-check",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "8317b9556eba7c5a32ebc433decef7ddf6a0d5582daa23f4eaad1ca740fa3c55",
+      "historicalCaseIds": [
+        "profile-cargo-check"
+      ],
+      "historicalInventoryKeys": [
+        "profile/cargo-check"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-pytest",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "d584120c81dae9818dc6061440b2bdd06cdbe5f21430089e72880d6f1db7e46c",
+      "historicalCaseIds": [
+        "profile-pytest"
+      ],
+      "historicalInventoryKeys": [
+        "profile/pytest"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-go-test-verbose",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "a6b5e529a2f295831557ea540d562895062e137848b0a4d05bd4d085c3f647d2",
+      "historicalCaseIds": [
+        "profile-go-test-verbose"
+      ],
+      "historicalInventoryKeys": [
+        "profile/go-test-verbose"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-jest",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "74ebefe07880c846a1836806bbae3ea13c4ce004a2c5a2991cb46bdbf7aa7d04",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "profile/jest"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-vitest",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "30b8f70d78a8d8ab5b9305d5e311906a6bab06276cc21b4e629000c277ac38e7",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "profile/vitest"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-git-status",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "849fea97475c408cc854c90295e1fff42a5649deecb0e6ae4616c90f7b3bc49d",
+      "historicalCaseIds": [
+        "profile-git-status"
+      ],
+      "historicalInventoryKeys": [
+        "profile/git-status"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-rg",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "54ff3f7e78b042a3e55852e5472cedb9b2b93a638beff1b59a0ac2b7cda493da",
+      "historicalCaseIds": [
+        "profile-rg"
+      ],
+      "historicalInventoryKeys": [
+        "profile/rg"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-tsc",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "8c3b423a499cb13b6806e0626dd459ed8c656bdb2a49c85b1ce2028a234481c3",
+      "historicalCaseIds": [
+        "profile-tsc"
+      ],
+      "historicalInventoryKeys": [
+        "profile/tsc"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-node-test",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "f7581d37210e3211b701710d600993de5f40151c61d105eb3ef6b55977b2395b",
+      "historicalCaseIds": [
+        "profile-node-test"
+      ],
+      "historicalInventoryKeys": [
+        "profile/node-test"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-go-test-json",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "fd18b554abfd73cf367e4ab4f2e6795938bdf6f935de48541d6fc2a307930d1e",
+      "historicalCaseIds": [
+        "profile-go-test-json"
+      ],
+      "historicalInventoryKeys": [
+        "profile/go-test-json"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-pnpm-install",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "319af2e1803f9bb3f015ee0d0c7e7289da7b79f74aa1a01b74c05bdf349f22f1",
+      "historicalCaseIds": [
+        "profile-pnpm-install"
+      ],
+      "historicalInventoryKeys": [
+        "profile/pnpm-install"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-cargo-clippy",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "3dea890d1159440002994ccab5baab8b041bb2d4e038fd22d7c82017c87d0a38",
+      "historicalCaseIds": [
+        "profile-cargo-clippy"
+      ],
+      "historicalInventoryKeys": [
+        "profile/cargo-clippy"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-eslint",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "9dc7088516d213ade344ae736b1c8bb71cf3ba978285355ce74140bdca057681",
+      "historicalCaseIds": [
+        "profile-eslint"
+      ],
+      "historicalInventoryKeys": [
+        "profile/eslint"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [
+        {
+          "evidenceId": "FIXES-250",
+          "caseIds": [
+            "profile-eslint"
+          ],
+          "historicalStateReplacementAllowed": false
+        }
+      ],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-biome",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "e6da9768683e678c94d356e848d62bbcdd4ce68fcd8c1c718a959f80f9ac4dc9",
+      "historicalCaseIds": [
+        "profile-biome"
+      ],
+      "historicalInventoryKeys": [
+        "profile/biome"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-ruff",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "822e8bfac1495a9e8d69c79663f7deba4ec299741132d2b04d6a658519f6ea35",
+      "historicalCaseIds": [
+        "profile-ruff"
+      ],
+      "historicalInventoryKeys": [
+        "profile/ruff"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-go-mod",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "bf946b60090c4fe6798d4ce4c4cd0ce0e4f82bc76a61baf7ed70cfd93e823d7a",
+      "historicalCaseIds": [
+        "profile-go-mod"
+      ],
+      "historicalInventoryKeys": [
+        "profile/go-mod"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-pyright",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "afacad33c4a67e8d0bd7322f0d15cc8aadec1bc1c0ec5fb7bcc5e405710d8c2a",
+      "historicalCaseIds": [
+        "profile-pyright"
+      ],
+      "historicalInventoryKeys": [
+        "profile/pyright"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-pylint",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "ae21bbc2d2f53fe1a29cfb7d7fab4f221b2ea64e21fedcd0ccb7391a87af453a",
+      "historicalCaseIds": [
+        "profile-pylint"
+      ],
+      "historicalInventoryKeys": [
+        "profile/pylint"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-docker-ps",
+      "historicalDisposition": "INCONCLUSIVO",
+      "historicalCanonicalSha256": "2e764e1a6a870fe7211083f5c98569ebf604a04cd612feb970118ca136af1c74",
+      "historicalCaseIds": [
+        "profile-docker-ps",
+        "profile-docker-ps-running"
+      ],
+      "historicalInventoryKeys": [
+        "profile/docker-ps",
+        "activation/docker"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "perfil-turbo",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "75d57cb25be144d61c7f7a582cbda973de020f4d00d33d286afe5d00e66e553e",
+      "historicalCaseIds": [
+        "profile-turbo"
+      ],
+      "historicalInventoryKeys": [
+        "profile/turbo",
+        "activation/turbo"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "turbo-direto",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "67d13c24a1aef3c3cc97d8b76b47c9e4f372fd3bdeafdd9bd88454baae1464b0",
+      "historicalCaseIds": [
+        "profile-turbo-direct"
+      ],
+      "historicalInventoryKeys": [
+        "profile/turbo"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "auto-cli",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "c9706c9138e25361a785e3d717854f2d9c91b0ecfb7c60cf113b177f879dbe22",
+      "historicalCaseIds": [
+        "auto-cli-ps",
+        "auto-cli-ls",
+        "auto-cli-ffmpeg"
+      ],
+      "historicalInventoryKeys": [
+        "automatic/auto-cli"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "auto-files",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "b09c806df9e58edff6319cb3fe8d7a1b08057f8441a589923ea2a038e3f30a4b",
+      "historicalCaseIds": [
+        "auto-files-glob",
+        "auto-files-directory",
+        "auto-files-grep"
+      ],
+      "historicalInventoryKeys": [
+        "automatic/auto-files"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "auto-snapshot",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "8fad17aba7577e233e8ab59c0631382cfbaca039cbbfcb3a5dce4738adcc2ec4",
+      "historicalCaseIds": [
+        "auto-snapshot-playwright-before",
+        "auto-snapshot-playwright-modal",
+        "auto-snapshot-devtools-before",
+        "auto-snapshot-devtools-modal"
+      ],
+      "historicalInventoryKeys": [
+        "automatic/auto-snapshot"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "auto-cdp",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "7ec919cfd6d7a02a8cdcd78935d052fae0227549400cae94e1147d145ea5a5ee",
+      "historicalCaseIds": [
+        "auto-cdp-modal"
+      ],
+      "historicalInventoryKeys": [
+        "automatic/auto-cdp"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "auto-json",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "ed44d596b2bc62257b6f84ce2db04a7358baf2aeb85e3b1575079eb5f8f8eb19",
+      "historicalCaseIds": [
+        "auto-json-playwright-dom",
+        "auto-json-mcp-json",
+        "auto-json-mcp-ndjson"
+      ],
+      "historicalInventoryKeys": [
+        "automatic/auto-json"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": true,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Composição default afetada condicionalmente; não transferir prova lossless/direta.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "estruturado-json",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "57558451f2ee1bca3a494fe57c2d8f61d1eb01c6912a53c17462c98024f6bdd4",
+      "historicalCaseIds": [
+        "structured-json"
+      ],
+      "historicalInventoryKeys": [
+        "structured/json"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "estruturado-table",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "e5d0ff751a5e9a9cbcf2e90a2143e38de82ae35a4d75491d40dae70ab7c1eb83",
+      "historicalCaseIds": [
+        "structured-table"
+      ],
+      "historicalInventoryKeys": [
+        "structured/table"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [
+        {
+          "evidenceId": "FIXES-250",
+          "caseIds": [
+            "structured-table"
+          ],
+          "historicalStateReplacementAllowed": false
+        }
+      ],
+      "preservedLimitGroups": [
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "estruturado-progress",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "6c88c7bec3d6436eaf8b720223ac913dfd7b953b529bacce93baf1d1286084e5",
+      "historicalCaseIds": [
+        "structured-progress"
+      ],
+      "historicalInventoryKeys": [
+        "structured/progress"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "estruturado-processes",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "d1caa1043dd8a4703253841088154155021e52ba5ccec7c1f26615b64f8adc1a",
+      "historicalCaseIds": [
+        "structured-processes"
+      ],
+      "historicalInventoryKeys": [
+        "structured/processes"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "estruturado-files",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "aec906f08c9d012ec6b5cb98e0b4ad96bfff971c2fdadeaf038ee330b4749b17",
+      "historicalCaseIds": [
+        "structured-files"
+      ],
+      "historicalInventoryKeys": [
+        "structured/files"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "estruturado-windows",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "269244bb8df1177e707e09a173e6206fe84aeeb0da4502569b00d5df88eab63a",
+      "historicalCaseIds": [
+        "structured-windows"
+      ],
+      "historicalInventoryKeys": [
+        "structured/windows"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "estruturado-events",
+      "historicalDisposition": "FAIL_QUALIDADE",
+      "historicalCanonicalSha256": "c4ef8517f2ede4ad8efc043e1368b802e665fc2ad88e6c0aa773b9e3b6c2a5f0",
+      "historicalCaseIds": [
+        "structured-events"
+      ],
+      "historicalInventoryKeys": [
+        "structured/events"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "PRESENTATION_CHANGED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Correção #250 mantida: cada ocorrência completa; sem ampliação de semântica ou custo nativo.",
+      "laterEvidence": [
+        {
+          "evidenceId": "FIXES-250",
+          "caseIds": [
+            "structured-events",
+            "structured-events-published"
+          ],
+          "historicalStateReplacementAllowed": false
+        }
+      ],
+      "preservedLimitGroups": [
+        "G-CHANGED-FAMILIES",
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "estruturado-accessibility",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "431fc52f9e88057809ffae2ff0f81d91f49b1c9d4e550715800e430c38023a12",
+      "historicalCaseIds": [
+        "structured-accessibility"
+      ],
+      "historicalInventoryKeys": [
+        "structured/accessibility"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "estruturado-accessibility-properties",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "57c23810df566b151b2b796fd62c9ee9e7af827f4f91385bd13edc1f977ce62e",
+      "historicalCaseIds": [
+        "structured-accessibility-properties"
+      ],
+      "historicalInventoryKeys": [
+        "structured/accessibility-properties"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "estruturado-accessibility-scope",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "d8691187516c60558f2edd9eed139193443d82d1e9f93cac80dfb47a1c6b4927",
+      "historicalCaseIds": [
+        "structured-accessibility-scope"
+      ],
+      "historicalInventoryKeys": [
+        "structured/accessibility-scope"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "summarize-bash",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "b174a22a49ed79388ba5d7beb85c1f614323e975eb91fa353f7df6b165f52cb6",
+      "historicalCaseIds": [
+        "summarize-shell-recall"
+      ],
+      "historicalInventoryKeys": [
+        "surface/summarize()",
+        "surface/Root / hugr-lean/server"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "PRESENTATION_CHANGED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "TAP/composição mantidos com falhas literais e armazenamento antes da apresentação; replay não TAP delimitado; nenhuma nova conclusão econômica.",
+      "laterEvidence": [
+        {
+          "evidenceId": "FIXES-250",
+          "caseIds": [
+            "summarize-shell-recall"
+          ],
+          "historicalStateReplacementAllowed": false
+        },
+        {
+          "evidenceId": "CONTEXT-251",
+          "caseIds": [
+            "shell-resume"
+          ]
+        },
+        {
+          "evidenceId": "CONTEXT-V2-252",
+          "caseIds": [
+            "shell-resume"
+          ]
+        },
+        {
+          "evidenceId": "TAP-EC87-AFTER",
+          "caseIds": [
+            "all-pass",
+            "mixed"
+          ]
+        },
+        {
+          "evidenceId": "WORK-PILOT-252",
+          "scope": "Same one repair task repeated six attempts, measured ef9ce87, all censored; no independent row PASS and no current ec87 economic estimate."
+        }
+      ],
+      "preservedLimitGroups": [
+        "G-CENSORED-PILOT",
+        "G-CHANGED-FAMILIES",
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "summarize-read",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "efc11acd61e44c1e5438ea39652856fea5ca89415cfd24f2abc1131643cb6487",
+      "historicalCaseIds": [
+        "summarize-read-recall"
+      ],
+      "historicalInventoryKeys": [
+        "surface/summarize()",
+        "surface/Root / hugr-lean/server"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "RENDERER_STABLE_RECOVERY_CAPABILITY_CHANGED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Renderer restaurado ao publicado/#250; half-cap e navegação retirados. Busca e composição continuam separadas; #251/#252 são observações históricas.",
+      "laterEvidence": [
+        {
+          "evidenceId": "FIXES-250",
+          "caseIds": [
+            "summarize-read-recall"
+          ],
+          "historicalStateReplacementAllowed": false
+        },
+        {
+          "evidenceId": "ECONOMY-251",
+          "caseIds": [
+            "summarize-read-recall",
+            "read-prefix-visible",
+            "read-prefix-omitted"
+          ]
+        },
+        {
+          "evidenceId": "CONTEXT-251",
+          "caseIds": [
+            "read-retention"
+          ]
+        },
+        {
+          "evidenceId": "CONTEXT-V2-252",
+          "caseIds": [
+            "read-retention",
+            "read-curl-admission",
+            "read-cli-completeness",
+            "read-turbo-warning-index"
+          ]
+        },
+        {
+          "evidenceId": "WORK-PILOT-252",
+          "scope": "Same one repair task repeated six attempts, measured ef9ce87, all censored; no independent row PASS and no current ec87 economic estimate."
+        }
+      ],
+      "preservedLimitGroups": [
+        "G-CENSORED-PILOT",
+        "G-CHANGED-FAMILIES",
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "summarize-webfetch",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "0da1a01b20bc27f5d99ff8255cc5dcde97c200abb849e664c18a809149de60e7",
+      "historicalCaseIds": [
+        "summarize-webfetch-recall"
+      ],
+      "historicalInventoryKeys": [
+        "surface/summarize()",
+        "surface/Root / hugr-lean/server"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "RENDERER_STABLE_RECOVERY_CAPABILITY_CHANGED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Renderer preservado; busca literal ampliada nas entradas de recall. Nenhuma nova medição de tarefa ou host.",
+      "laterEvidence": [
+        {
+          "evidenceId": "FIXES-250",
+          "caseIds": [
+            "summarize-webfetch-recall"
+          ],
+          "historicalStateReplacementAllowed": false
+        }
+      ],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "nativo-bun-terminal",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "4f38813583e292ce99fc359bc4cbfaaa38ddbf57ce91f9f9df475ad57c5bb204",
+      "historicalCaseIds": [
+        "native-bun-install",
+        "native-bun-build",
+        "native-bun-test"
+      ],
+      "historicalInventoryKeys": [
+        "activation/bun"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "nativo-bun-pipes",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "37305865f37c976347887924f6dc5062690219576b33c57049907cef0103af64",
+      "historicalCaseIds": [
+        "native-bun-pipes-test"
+      ],
+      "historicalInventoryKeys": [
+        "activation/bun"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "nativo-compiladores",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "67d3591c8b6e1f435b759fb83c0662c8a40ad7a257396e3bff7362060c3a4d79",
+      "historicalCaseIds": [
+        "native-tsgo-warm"
+      ],
+      "historicalInventoryKeys": [
+        "activation/tsc",
+        "activation/tsgo"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "nativo-npm-run",
+      "historicalDisposition": "INCONCLUSIVO",
+      "historicalCanonicalSha256": "a33b36fb568eea8b1998cb1be05dd60b6e0d6bd378f5b14020c98ccbe8735ab5",
+      "historicalCaseIds": [
+        "native-npm-run"
+      ],
+      "historicalInventoryKeys": [
+        "activation/npm"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": true,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Seleção de filho ESLint exige o limite específico do helper.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "nativo-pnpm-run",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "246a6d6910953600ef701d13395f534870c1652ca53cba762155d497935b1e70",
+      "historicalCaseIds": [
+        "native-pnpm-run"
+      ],
+      "historicalInventoryKeys": [
+        "activation/pnpm"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": true,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Seleção de filho ESLint exige o limite específico do helper.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "nativo-yarn-classic-run",
+      "historicalDisposition": "INCONCLUSIVO",
+      "historicalCanonicalSha256": "e01d9afc511ca511012122d08c1f21960f50a4625dfdf2ee090a41d4a04bc013",
+      "historicalCaseIds": [
+        "native-yarn-run"
+      ],
+      "historicalInventoryKeys": [
+        "activation/yarn"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": true,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Seleção de filho ESLint exige o limite específico do helper.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "nativo-bun-run",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "78bd7d9b36b311fdf203a996ef14785b83db0f78e4be8973ef533ae422d5cfff",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "activation/bun"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": true,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Seleção de filho ESLint exige o limite específico do helper.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "nativo-yarn-modern",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "c76d2f13adefad90238ab03083d88589d485393ab56187cfc34b05349db96df3",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "activation/yarn"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": true,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão. Seleção de filho ESLint exige o limite específico do helper.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "nativo-vite",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "3ec5a0aff0a14b1bb687b99a2817738fb960a836cca8eec447f5a285191dc493",
+      "historicalCaseIds": [
+        "native-vite-build"
+      ],
+      "historicalInventoryKeys": [
+        "activation/vite"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "nativo-vitest",
+      "historicalDisposition": "INCONCLUSIVO",
+      "historicalCanonicalSha256": "15628e227e4c3e6e50f976528b7d1afc498f52694575fa4df52ee3f4a49ef5c2",
+      "historicalCaseIds": [
+        "native-vitest-run"
+      ],
+      "historicalInventoryKeys": [
+        "activation/vitest"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "nativo-eslint",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "8b3e593c82012e481713c1a96816be397ec0febcc04fdaa4334e5bd8571d7715",
+      "historicalCaseIds": [
+        "native-eslint-foreground"
+      ],
+      "historicalInventoryKeys": [
+        "activation/eslint"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "PRESENTATION_CHANGED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Contenção #250 mantida: transcrição completa por identidade, incluindo LF final; limites nativos originais.",
+      "laterEvidence": [
+        {
+          "evidenceId": "FIXES-250",
+          "caseIds": [
+            "native-eslint-foreground"
+          ],
+          "historicalStateReplacementAllowed": false
+        }
+      ],
+      "preservedLimitGroups": [
+        "G-CHANGED-FAMILIES",
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "nativo-rg",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "0e289136c9c49fbec6befbf8f0cad7643387a38d09a698737db912382ba01574",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "activation/rg"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "nativo-curl",
+      "historicalDisposition": "FAIL_QUALIDADE",
+      "historicalCanonicalSha256": "d596aa3b0b22b5b8c1d7c16a2fff36ab689e4850c9c676f9cf9e651fd79bf65b",
+      "historicalCaseIds": [
+        "native-curl-json-lexemes"
+      ],
+      "historicalInventoryKeys": [
+        "activation/curl"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "PRESENTATION_CHANGED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Três fontes restauradas a #250 com guard de colisão; dois grupos de factoring retirados. Gramática nativa estabelecida, sem arquivo raw dos espaços.",
+      "laterEvidence": [
+        {
+          "evidenceId": "FIXES-250",
+          "caseIds": [
+            "native-curl-json-lexemes",
+            "native-curl-json-no-collision",
+            "native-curl-json-lexemes-published"
+          ],
+          "historicalStateReplacementAllowed": false
+        },
+        {
+          "evidenceId": "ECONOMY-251",
+          "caseIds": [
+            "native-curl-json-lexemes",
+            "native-curl-json-no-collision"
+          ]
+        },
+        {
+          "evidenceId": "CONTEXT-251",
+          "caseIds": [
+            "read-curl-admission",
+            "json-qualification",
+            "json-artifact"
+          ]
+        },
+        {
+          "evidenceId": "CONTEXT-V2-252",
+          "caseIds": [
+            "read-curl-admission",
+            "json-qualification",
+            "json-artifact",
+            "json-browser-dialog",
+            "json-next-compatibility"
+          ]
+        }
+      ],
+      "preservedLimitGroups": [
+        "G-CHANGED-FAMILIES",
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "kubectl-pods-json-v2",
+      "historicalDisposition": "PASS_DELIMITADO_REAPROVEITADO",
+      "historicalCanonicalSha256": "140d96c60f794207900af660681f4f7140a29b506cbf55bed000577a513f376d",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "activation/kubectl",
+        "surface/recover kubectl-pods-json[-v2]"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "gh-log",
+      "historicalDisposition": "FAIL_ECONOMICO",
+      "historicalCanonicalSha256": "67cc218e6112598a72d8036413b26eca440d68282f5fae27f6f18f236d9bb79d",
+      "historicalCaseIds": [
+        "gh-log-named",
+        "gh-log-unknown"
+      ],
+      "historicalInventoryKeys": [
+        "activation/gh",
+        "research/GitHub Actions matrix logs"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-HISTORICAL-RESULT-BOUNDARY",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "gh-log-failed",
+      "historicalDisposition": "PASS_DELIMITADO",
+      "historicalCanonicalSha256": "a486ee1a1aa2294f6d8be8c16b3867edf7ba8a71a98c7bdacad7bcc670d2cbac",
+      "historicalCaseIds": [
+        "gh-log-failed-unknown"
+      ],
+      "historicalInventoryKeys": [
+        "activation/gh",
+        "research/GitHub Actions matrix logs"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-bun-install",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "379059a1081c1803f01459e9807887268f41ecdcf850149870a824e0e5261eae",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/bun-install"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-bun-test",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "90aab9be23f9d0b6efeabb1096c59589c3ae2fed51ea39d0569b48287ccec943",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/bun-test"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-cargo-bench",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "19ca5d1ea83703ac984488018d0bfbc5230ee28d95c2c1a5ef2064ebd52ba98b",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/cargo-bench"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-cargo-doc",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "2381d86e6cf79cc7e80a03a3164bb79db2fa52612b164523a2b8a2b8c2508974",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/cargo-doc"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-cargo-fetch",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "1d4bc1a51c53b05a679b32e13024f668636370da489c4feecdaace83da922b05",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/cargo-fetch"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-cargo-fmt",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "777e8a192dd85109e05555145584732dfabade0e91f4675efb17eb3ea502505f",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/cargo-fmt"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-cargo-nextest",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "cd93d44a5205f53a2014ded0d941210c483ab9599b9fe8fa5e19c34e27bd7faf",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/cargo-nextest"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-esbuild",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "83ee3a84b2632cb64cc74a21e512a9f073d8589ebf551bd5209eea9f7986b5f6",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/esbuild"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-go-bench",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "a78866074e945d6365842f7fa03884b69c0da7af78dae7d515f68c5ddb0dadc2",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/go-bench"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-go-build",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "7165b5e1a5a1427fe9e2e087ac64bd50ff3fbd407bfb4b9e53e4f9d39a8fa75e",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/go-build"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-golangci-lint",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "9bae446c1adf39bf28dac2f5dc27855556f6a9b079b394a5f9a1ed1edc965f5f",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/golangci-lint"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-markdownlint",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "d1ef6d6ce76c7ace66c9a0876e4ee19f4e433470ece0f07e3f7cc82eb724e03e",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/markdownlint"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-mypy",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "0ca09e04a03cebc66c15c3b93342888c411eaa4b36783381ff0659783e2690b9",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/mypy"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-next",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "30f62cc9063be1de6f57e34de73f5ad34d35b200189152c1b742aac1a9b86d47",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/next"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-npm-install",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "4ad2631fdaf999d1d1d5d328bc0d925d462202651265e2c80e484c76f4ff7d3e",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/npm-install"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-pip-install",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "44e2c039e3cdc4fc4039c65bc79a396604a5d0103baf3ffabe42f2fb4d07d7a2",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/pip-install"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-playwright",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "a1db6604206c5072edfea8245f6e54d6525eede4842bbbff4eb34f796b7b8f5c",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/playwright"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-prettier",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "31364c811661cbf52c302331bbaec9ebd7f10056526be421cde3226f53e44ea3",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/prettier"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-rollup",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "1ab60e877c0548a04f6716161d493b5521ca51b43003c015ca65ea9942fb9c32",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/rollup"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-shellcheck",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "59ed661e0d85c252da3e97a38e36f6b81107e9c1a99010b721eccb7a8e25e092",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/shellcheck"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-stylelint",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "74a6fbb4360cabe525831fd326bf5912cd81cc2aef8967b354715a18f4a90b9a",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/stylelint"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-uv-install",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "f964c289a8fad6e704067954c603e7abf2ab9ee65944f7955a09b88cf0182924",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/uv-install"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-vite",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "59be6351a76efec46297ca4fefda4bd2cb9bdc92c6a735feca46ce4ffac8700e",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/vite"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-webpack",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "aa638232738ff71243009b1d0132b20abfe19899fd8a9d124c0405182566b778",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/webpack"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "identidade-yarn-install",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "d51cab266a48ebeb251d252ac823e4dfeab1d8cb73644fa4c7f0436323e0da49",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "corpus-identity/yarn-install"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "apoio-core",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "328ae3a0ed80500922c3a5aa7e6f9cb928d4fba858087690a7389228a9889c82",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "surface/hugr-lean/core"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "AGGREGATE_OR_RECOVERY_SURFACE_CHANGED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Superfície agregada: mudanças de events/TAP e renderer read restaurado. Provas são por rota, sem aprovação econômica agregada.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "apoio-raw",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "33f09704cfe6b5db86e93a053954ba696d4f10a3e726f85d7f7f795e46c693af",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "surface/hugr-lean/raw",
+        "surface/raw list/get/purge, recall"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "AGGREGATE_OR_RECOVERY_SURFACE_CHANGED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Armazenamento/full/range preservados; find mantido. Disponibilidade e custo dependem da rota e do registro real.",
+      "laterEvidence": [
+        {
+          "evidenceId": "WORK-PILOT-252",
+          "scope": "Same one repair task repeated six attempts, measured ef9ce87, all censored; no independent row PASS and no current ec87 economic estimate."
+        }
+      ],
+      "preservedLimitGroups": [
+        "G-CENSORED-PILOT",
+        "G-DELIVERY-AND-COMPOSITION"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "apoio-doctor-version",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "7596b4913a5efb39cc700e9dda9879fbab622116371288ebec88953eb86926c1",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "surface/doctor, version"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "apoio-recuperacao-v1",
+      "historicalDisposition": "FORA_DO_CRIVO_DE_ECONOMIA",
+      "historicalCanonicalSha256": "d712e23b4b0336d77b46d56b8ad8d8546aec6e8a85b1f8b25fd8a073622e1dc8",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "surface/recover kubectl-pods-json[-v2]"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "NO_SELECTED_BRANCH_BEHAVIOR_CHANGE_IDENTIFIED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Resultado histórico conservado em seu recorte; sem nova qualificação de host ou economia de sessão.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "entrada-cli-filter",
+      "historicalDisposition": "PARCIAL",
+      "historicalCanonicalSha256": "1eb84dec05437faa3885deb505e84f0d87d8597e12bbd0ab76b6f23a1443700a",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "surface/hugr-lean filter"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "AGGREGATE_OR_RECOVERY_SURFACE_CHANGED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Agregação de rotas conservadoras; eventos corrigidos e utilitário recall ampliado, sem atribuir a TAP uma nova ativação CLI.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "entrada-opencode",
+      "historicalDisposition": "PARCIAL",
+      "historicalCanonicalSha256": "c2e869833d254e1785c42d9edb5b221033578e57ecd12b85d7a86c5e3dec390d",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "surface/Root / hugr-lean/server"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "AGGREGATE_OR_RECOVERY_SURFACE_CHANGED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Composição corrigida e TAP na fábrica pública existente; API instalada não qualifica novo deployment nativo.",
+      "laterEvidence": [
+        {
+          "evidenceId": "WORK-PILOT-252",
+          "scope": "Same one repair task repeated six attempts, measured ef9ce87, all censored; no independent row PASS and no current ec87 economic estimate."
+        }
+      ],
+      "preservedLimitGroups": [
+        "G-CENSORED-PILOT",
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    },
+    {
+      "id": "entrada-ativacao",
+      "historicalDisposition": "PARCIAL",
+      "historicalCanonicalSha256": "739e5867ff652df6c314522fe93deb160d3b91cf2cddfffcc7ca7b69a697fdee",
+      "historicalCaseIds": [],
+      "historicalInventoryKeys": [
+        "surface/on/off/status, launch, terminal, hugr-lean-shell",
+        "activation/bash",
+        "activation/sh"
+      ],
+      "currentDisposition": "RECONCILIADO_COM_LIMITES",
+      "currentNamedRouteStatus": "AGGREGATE_OR_RECOVERY_SURFACE_CHANGED",
+      "defaultSummaryOverlayChanged": false,
+      "scriptChildOverlayChanged": false,
+      "currentDecision": "Entry points e ativação preservados; curl/ESLint mantêm correções delimitadas #250. Nenhum novo host qualificado.",
+      "laterEvidence": [],
+      "preservedLimitGroups": [
+        "G-DELIVERY-AND-COMPOSITION",
+        "G-NATIVE-SCOPE-LIMIT"
+      ],
+      "historicalStatusReplaced": false,
+      "newModelOrNativeHostRun": false
+    }
+  ],
+  "inventory": [
+    {
+      "key": "surface/hugr-lean/core",
+      "historicalCoverage": [
+        "apoio-core"
+      ],
+      "linkedRowIds": [
+        "apoio-core"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "surface/summarize()",
+      "historicalCoverage": [
+        "summarize-bash",
+        "summarize-read",
+        "summarize-webfetch"
+      ],
+      "linkedRowIds": [
+        "summarize-bash",
+        "summarize-read",
+        "summarize-webfetch"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "surface/Root / hugr-lean/server",
+      "historicalCoverage": [
+        "summarize-bash",
+        "summarize-read",
+        "summarize-webfetch",
+        "entrada-opencode"
+      ],
+      "linkedRowIds": [
+        "summarize-bash",
+        "summarize-read",
+        "summarize-webfetch",
+        "entrada-opencode"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "surface/hugr-lean/raw",
+      "historicalCoverage": [
+        "apoio-raw"
+      ],
+      "linkedRowIds": [
+        "apoio-raw"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "surface/hugr-lean filter",
+      "historicalCoverage": [
+        "entrada-cli-filter"
+      ],
+      "linkedRowIds": [
+        "entrada-cli-filter"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "surface/raw list/get/purge, recall",
+      "historicalCoverage": [
+        "apoio-raw"
+      ],
+      "linkedRowIds": [
+        "apoio-raw"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "surface/doctor, version",
+      "historicalCoverage": [
+        "apoio-doctor-version"
+      ],
+      "linkedRowIds": [
+        "apoio-doctor-version"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "surface/on/off/status, launch, terminal, hugr-lean-shell",
+      "historicalCoverage": [
+        "entrada-ativacao"
+      ],
+      "linkedRowIds": [
+        "entrada-ativacao"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "surface/recover kubectl-pods-json[-v2]",
+      "historicalCoverage": [
+        "kubectl-pods-json-v2",
+        "apoio-recuperacao-v1"
+      ],
+      "linkedRowIds": [
+        "kubectl-pods-json-v2",
+        "apoio-recuperacao-v1"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/cargo-test",
+      "historicalCoverage": [
+        "perfil-cargo-test"
+      ],
+      "linkedRowIds": [
+        "perfil-cargo-test"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/cargo-build",
+      "historicalCoverage": [
+        "perfil-cargo-build"
+      ],
+      "linkedRowIds": [
+        "perfil-cargo-build"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/cargo-check",
+      "historicalCoverage": [
+        "perfil-cargo-check"
+      ],
+      "linkedRowIds": [
+        "perfil-cargo-check"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/pytest",
+      "historicalCoverage": [
+        "perfil-pytest"
+      ],
+      "linkedRowIds": [
+        "perfil-pytest"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/go-test-verbose",
+      "historicalCoverage": [
+        "perfil-go-test-verbose"
+      ],
+      "linkedRowIds": [
+        "perfil-go-test-verbose"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/jest",
+      "historicalCoverage": [
+        "perfil-jest"
+      ],
+      "linkedRowIds": [
+        "perfil-jest"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/vitest",
+      "historicalCoverage": [
+        "perfil-vitest"
+      ],
+      "linkedRowIds": [
+        "perfil-vitest"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/git-status",
+      "historicalCoverage": [
+        "perfil-git-status"
+      ],
+      "linkedRowIds": [
+        "perfil-git-status"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/rg",
+      "historicalCoverage": [
+        "perfil-rg"
+      ],
+      "linkedRowIds": [
+        "perfil-rg"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/tsc",
+      "historicalCoverage": [
+        "perfil-tsc"
+      ],
+      "linkedRowIds": [
+        "perfil-tsc"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/node-test",
+      "historicalCoverage": [
+        "perfil-node-test"
+      ],
+      "linkedRowIds": [
+        "perfil-node-test"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/go-test-json",
+      "historicalCoverage": [
+        "perfil-go-test-json"
+      ],
+      "linkedRowIds": [
+        "perfil-go-test-json"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/pnpm-install",
+      "historicalCoverage": [
+        "perfil-pnpm-install"
+      ],
+      "linkedRowIds": [
+        "perfil-pnpm-install"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/cargo-clippy",
+      "historicalCoverage": [
+        "perfil-cargo-clippy"
+      ],
+      "linkedRowIds": [
+        "perfil-cargo-clippy"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/eslint",
+      "historicalCoverage": [
+        "perfil-eslint"
+      ],
+      "linkedRowIds": [
+        "perfil-eslint"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/biome",
+      "historicalCoverage": [
+        "perfil-biome"
+      ],
+      "linkedRowIds": [
+        "perfil-biome"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/ruff",
+      "historicalCoverage": [
+        "perfil-ruff"
+      ],
+      "linkedRowIds": [
+        "perfil-ruff"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/go-mod",
+      "historicalCoverage": [
+        "perfil-go-mod"
+      ],
+      "linkedRowIds": [
+        "perfil-go-mod"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/pyright",
+      "historicalCoverage": [
+        "perfil-pyright"
+      ],
+      "linkedRowIds": [
+        "perfil-pyright"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/pylint",
+      "historicalCoverage": [
+        "perfil-pylint"
+      ],
+      "linkedRowIds": [
+        "perfil-pylint"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/docker-ps",
+      "historicalCoverage": [
+        "perfil-docker-ps"
+      ],
+      "linkedRowIds": [
+        "perfil-docker-ps"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "profile/turbo",
+      "historicalCoverage": [
+        "perfil-turbo",
+        "turbo-direto"
+      ],
+      "linkedRowIds": [
+        "perfil-turbo",
+        "turbo-direto"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "automatic/auto-cli",
+      "historicalCoverage": [
+        "auto-cli"
+      ],
+      "linkedRowIds": [
+        "auto-cli"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "automatic/auto-files",
+      "historicalCoverage": [
+        "auto-files"
+      ],
+      "linkedRowIds": [
+        "auto-files"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "automatic/auto-snapshot",
+      "historicalCoverage": [
+        "auto-snapshot"
+      ],
+      "linkedRowIds": [
+        "auto-snapshot"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "automatic/auto-cdp",
+      "historicalCoverage": [
+        "auto-cdp"
+      ],
+      "linkedRowIds": [
+        "auto-cdp"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "automatic/auto-json",
+      "historicalCoverage": [
+        "auto-json"
+      ],
+      "linkedRowIds": [
+        "auto-json"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "structured/json",
+      "historicalCoverage": [
+        "estruturado-json"
+      ],
+      "linkedRowIds": [
+        "estruturado-json"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "structured/table",
+      "historicalCoverage": [
+        "estruturado-table"
+      ],
+      "linkedRowIds": [
+        "estruturado-table"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "structured/progress",
+      "historicalCoverage": [
+        "estruturado-progress"
+      ],
+      "linkedRowIds": [
+        "estruturado-progress"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "structured/processes",
+      "historicalCoverage": [
+        "estruturado-processes"
+      ],
+      "linkedRowIds": [
+        "estruturado-processes"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "structured/files",
+      "historicalCoverage": [
+        "estruturado-files"
+      ],
+      "linkedRowIds": [
+        "estruturado-files"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "structured/windows",
+      "historicalCoverage": [
+        "estruturado-windows"
+      ],
+      "linkedRowIds": [
+        "estruturado-windows"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "structured/events",
+      "historicalCoverage": [
+        "estruturado-events"
+      ],
+      "linkedRowIds": [
+        "estruturado-events"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "structured/accessibility",
+      "historicalCoverage": [
+        "estruturado-accessibility"
+      ],
+      "linkedRowIds": [
+        "estruturado-accessibility"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "structured/accessibility-properties",
+      "historicalCoverage": [
+        "estruturado-accessibility-properties"
+      ],
+      "linkedRowIds": [
+        "estruturado-accessibility-properties"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "structured/accessibility-scope",
+      "historicalCoverage": [
+        "estruturado-accessibility-scope"
+      ],
+      "linkedRowIds": [
+        "estruturado-accessibility-scope"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "activation/bash",
+      "historicalCoverage": [
+        "entrada-ativacao"
+      ],
+      "linkedRowIds": [
+        "entrada-ativacao"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "activation/sh",
+      "historicalCoverage": [
+        "entrada-ativacao"
+      ],
+      "linkedRowIds": [
+        "entrada-ativacao"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "activation/rg",
+      "historicalCoverage": [
+        "nativo-rg"
+      ],
+      "linkedRowIds": [
+        "nativo-rg"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "activation/bun",
+      "historicalCoverage": [
+        "nativo-bun-terminal",
+        "nativo-bun-pipes",
+        "nativo-bun-run"
+      ],
+      "linkedRowIds": [
+        "nativo-bun-terminal",
+        "nativo-bun-pipes",
+        "nativo-bun-run"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "activation/tsc",
+      "historicalCoverage": [
+        "nativo-compiladores"
+      ],
+      "linkedRowIds": [
+        "nativo-compiladores"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "activation/tsgo",
+      "historicalCoverage": [
+        "nativo-compiladores"
+      ],
+      "linkedRowIds": [
+        "nativo-compiladores"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "activation/npm",
+      "historicalCoverage": [
+        "nativo-npm-run"
+      ],
+      "linkedRowIds": [
+        "nativo-npm-run"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "activation/pnpm",
+      "historicalCoverage": [
+        "nativo-pnpm-run"
+      ],
+      "linkedRowIds": [
+        "nativo-pnpm-run"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "activation/yarn",
+      "historicalCoverage": [
+        "nativo-yarn-classic-run",
+        "nativo-yarn-modern"
+      ],
+      "linkedRowIds": [
+        "nativo-yarn-classic-run",
+        "nativo-yarn-modern"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "activation/vite",
+      "historicalCoverage": [
+        "nativo-vite"
+      ],
+      "linkedRowIds": [
+        "nativo-vite"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "activation/vitest",
+      "historicalCoverage": [
+        "nativo-vitest"
+      ],
+      "linkedRowIds": [
+        "nativo-vitest"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "activation/eslint",
+      "historicalCoverage": [
+        "nativo-eslint"
+      ],
+      "linkedRowIds": [
+        "nativo-eslint"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "activation/docker",
+      "historicalCoverage": [
+        "perfil-docker-ps"
+      ],
+      "linkedRowIds": [
+        "perfil-docker-ps"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "activation/turbo",
+      "historicalCoverage": [
+        "perfil-turbo"
+      ],
+      "linkedRowIds": [
+        "perfil-turbo"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "activation/curl",
+      "historicalCoverage": [
+        "nativo-curl"
+      ],
+      "linkedRowIds": [
+        "nativo-curl"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "activation/kubectl",
+      "historicalCoverage": [
+        "kubectl-pods-json-v2"
+      ],
+      "linkedRowIds": [
+        "kubectl-pods-json-v2"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "activation/gh",
+      "historicalCoverage": [
+        "gh-log",
+        "gh-log-failed"
+      ],
+      "linkedRowIds": [
+        "gh-log",
+        "gh-log-failed"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus/biome",
+      "historicalCoverage": [
+        "perfil-biome"
+      ],
+      "linkedRowIds": [
+        "perfil-biome"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus/cargo-build",
+      "historicalCoverage": [
+        "perfil-cargo-build"
+      ],
+      "linkedRowIds": [
+        "perfil-cargo-build"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus/cargo-clippy",
+      "historicalCoverage": [
+        "perfil-cargo-clippy"
+      ],
+      "linkedRowIds": [
+        "perfil-cargo-clippy"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus/cargo-test",
+      "historicalCoverage": [
+        "perfil-cargo-test"
+      ],
+      "linkedRowIds": [
+        "perfil-cargo-test"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus/docker-ps",
+      "historicalCoverage": [
+        "perfil-docker-ps"
+      ],
+      "linkedRowIds": [
+        "perfil-docker-ps"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus/eslint",
+      "historicalCoverage": [
+        "perfil-eslint"
+      ],
+      "linkedRowIds": [
+        "perfil-eslint"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus/go-mod",
+      "historicalCoverage": [
+        "perfil-go-mod"
+      ],
+      "linkedRowIds": [
+        "perfil-go-mod"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus/go-test-json",
+      "historicalCoverage": [
+        "perfil-go-test-json"
+      ],
+      "linkedRowIds": [
+        "perfil-go-test-json"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus/go-test-text",
+      "historicalCoverage": [
+        "perfil-go-test-verbose"
+      ],
+      "linkedRowIds": [
+        "perfil-go-test-verbose"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus/jest",
+      "historicalCoverage": [
+        "perfil-jest"
+      ],
+      "linkedRowIds": [
+        "perfil-jest"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus/pnpm-install",
+      "historicalCoverage": [
+        "perfil-pnpm-install"
+      ],
+      "linkedRowIds": [
+        "perfil-pnpm-install"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus/pylint",
+      "historicalCoverage": [
+        "perfil-pylint"
+      ],
+      "linkedRowIds": [
+        "perfil-pylint"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus/pyright",
+      "historicalCoverage": [
+        "perfil-pyright"
+      ],
+      "linkedRowIds": [
+        "perfil-pyright"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus/pytest",
+      "historicalCoverage": [
+        "perfil-pytest"
+      ],
+      "linkedRowIds": [
+        "perfil-pytest"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus/ruff",
+      "historicalCoverage": [
+        "perfil-ruff"
+      ],
+      "linkedRowIds": [
+        "perfil-ruff"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus/tsc",
+      "historicalCoverage": [
+        "perfil-tsc"
+      ],
+      "linkedRowIds": [
+        "perfil-tsc"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus/turbo",
+      "historicalCoverage": [
+        "perfil-turbo"
+      ],
+      "linkedRowIds": [
+        "perfil-turbo"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus/vitest",
+      "historicalCoverage": [
+        "perfil-vitest"
+      ],
+      "linkedRowIds": [
+        "perfil-vitest"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/bun-install",
+      "historicalCoverage": [
+        "identidade-bun-install"
+      ],
+      "linkedRowIds": [
+        "identidade-bun-install"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/bun-test",
+      "historicalCoverage": [
+        "identidade-bun-test"
+      ],
+      "linkedRowIds": [
+        "identidade-bun-test"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/cargo-bench",
+      "historicalCoverage": [
+        "identidade-cargo-bench"
+      ],
+      "linkedRowIds": [
+        "identidade-cargo-bench"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/cargo-doc",
+      "historicalCoverage": [
+        "identidade-cargo-doc"
+      ],
+      "linkedRowIds": [
+        "identidade-cargo-doc"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/cargo-fetch",
+      "historicalCoverage": [
+        "identidade-cargo-fetch"
+      ],
+      "linkedRowIds": [
+        "identidade-cargo-fetch"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/cargo-fmt",
+      "historicalCoverage": [
+        "identidade-cargo-fmt"
+      ],
+      "linkedRowIds": [
+        "identidade-cargo-fmt"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/cargo-nextest",
+      "historicalCoverage": [
+        "identidade-cargo-nextest"
+      ],
+      "linkedRowIds": [
+        "identidade-cargo-nextest"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/esbuild",
+      "historicalCoverage": [
+        "identidade-esbuild"
+      ],
+      "linkedRowIds": [
+        "identidade-esbuild"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/go-bench",
+      "historicalCoverage": [
+        "identidade-go-bench"
+      ],
+      "linkedRowIds": [
+        "identidade-go-bench"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/go-build",
+      "historicalCoverage": [
+        "identidade-go-build"
+      ],
+      "linkedRowIds": [
+        "identidade-go-build"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/golangci-lint",
+      "historicalCoverage": [
+        "identidade-golangci-lint"
+      ],
+      "linkedRowIds": [
+        "identidade-golangci-lint"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/markdownlint",
+      "historicalCoverage": [
+        "identidade-markdownlint"
+      ],
+      "linkedRowIds": [
+        "identidade-markdownlint"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/mypy",
+      "historicalCoverage": [
+        "identidade-mypy"
+      ],
+      "linkedRowIds": [
+        "identidade-mypy"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/next",
+      "historicalCoverage": [
+        "identidade-next"
+      ],
+      "linkedRowIds": [
+        "identidade-next"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/npm-install",
+      "historicalCoverage": [
+        "identidade-npm-install"
+      ],
+      "linkedRowIds": [
+        "identidade-npm-install"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/pip-install",
+      "historicalCoverage": [
+        "identidade-pip-install"
+      ],
+      "linkedRowIds": [
+        "identidade-pip-install"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/playwright",
+      "historicalCoverage": [
+        "identidade-playwright"
+      ],
+      "linkedRowIds": [
+        "identidade-playwright"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/prettier",
+      "historicalCoverage": [
+        "identidade-prettier"
+      ],
+      "linkedRowIds": [
+        "identidade-prettier"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/rollup",
+      "historicalCoverage": [
+        "identidade-rollup"
+      ],
+      "linkedRowIds": [
+        "identidade-rollup"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/shellcheck",
+      "historicalCoverage": [
+        "identidade-shellcheck"
+      ],
+      "linkedRowIds": [
+        "identidade-shellcheck"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/stylelint",
+      "historicalCoverage": [
+        "identidade-stylelint"
+      ],
+      "linkedRowIds": [
+        "identidade-stylelint"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/uv-install",
+      "historicalCoverage": [
+        "identidade-uv-install"
+      ],
+      "linkedRowIds": [
+        "identidade-uv-install"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/vite",
+      "historicalCoverage": [
+        "identidade-vite"
+      ],
+      "linkedRowIds": [
+        "identidade-vite"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/webpack",
+      "historicalCoverage": [
+        "identidade-webpack"
+      ],
+      "linkedRowIds": [
+        "identidade-webpack"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "corpus-identity/yarn-install",
+      "historicalCoverage": [
+        "identidade-yarn-install"
+      ],
+      "linkedRowIds": [
+        "identidade-yarn-install"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "research/GitHub Actions matrix logs",
+      "historicalCoverage": [
+        "gh-log",
+        "gh-log-failed"
+      ],
+      "linkedRowIds": [
+        "gh-log",
+        "gh-log-failed"
+      ],
+      "excludedDispositions": [],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "research/Kafka search and multi-hop copy",
+      "historicalCoverage": [
+        "FORA_DO_ESCOPO:kafka-hold"
+      ],
+      "linkedRowIds": [],
+      "excludedDispositions": [
+        "FORA_DO_ESCOPO:kafka-hold"
+      ],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "research/Named-field and JSON packing",
+      "historicalCoverage": [
+        "FORA_DO_ESCOPO:request-packing"
+      ],
+      "linkedRowIds": [],
+      "excludedDispositions": [
+        "FORA_DO_ESCOPO:request-packing"
+      ],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "research/Guarded request transport / Git context",
+      "historicalCoverage": [
+        "FORA_DO_ESCOPO:git-guardado"
+      ],
+      "linkedRowIds": [],
+      "excludedDispositions": [
+        "FORA_DO_ESCOPO:git-guardado"
+      ],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "research/CDP continuous events / WebSocket / SSE",
+      "historicalCoverage": [
+        "FORA_DO_ESCOPO:streams"
+      ],
+      "linkedRowIds": [],
+      "excludedDispositions": [
+        "FORA_DO_ESCOPO:streams"
+      ],
+      "promotedFromResearch": false
+    },
+    {
+      "key": "research/Kubernetes describe and v1 JSON",
+      "historicalCoverage": [
+        "FORA_DO_ESCOPO:k8s-alternativas"
+      ],
+      "linkedRowIds": [],
+      "excludedDispositions": [
+        "FORA_DO_ESCOPO:k8s-alternativas"
+      ],
+      "promotedFromResearch": false
+    }
+  ],
+  "withdrawnExperiments": [
+    {
+      "id": "read-half-cap",
+      "disposition": "RETIRADO_DO_CANDIDATO",
+      "scope": "Restore the prior read prefix budget behavior from #250.",
+      "historicalRowIds": [
+        "summarize-read"
+      ],
+      "integrationSource": "cf8b675d7537a1420b3560463bd4381052ecc404"
+    },
+    {
+      "id": "read-navigation",
+      "disposition": "RETIRADO_DO_CANDIDATO",
+      "scope": "Remove the contextual-v2 literal navigation presentation from the candidate; retain all measured historical results.",
+      "historicalRowIds": [
+        "summarize-read"
+      ],
+      "integrationSource": "cf8b675d7537a1420b3560463bd4381052ecc404"
+    },
+    {
+      "id": "json-compound-factoring",
+      "disposition": "RETIRADO_DO_CANDIDATO",
+      "scope": "Restore post-#250 changes to complex constant row factoring in the three JSON representation files.",
+      "historicalRowIds": [
+        "nativo-curl"
+      ],
+      "integrationSource": "cf8b675d7537a1420b3560463bd4381052ecc404"
+    },
+    {
+      "id": "json-timestamp-integer-copy-factoring",
+      "disposition": "RETIRADO_DO_CANDIDATO",
+      "scope": "Withdraw contextual-v2 timestamp prefixes, integer anchors and copied string-column factoring by restoring the three JSON files to #250.",
+      "historicalRowIds": [
+        "nativo-curl"
+      ],
+      "integrationSource": "cf8b675d7537a1420b3560463bd4381052ecc404"
+    }
+  ],
+  "gapGroupDispositions": [
+    {
+      "id": "G-CHANGED-FAMILIES",
+      "disposition": "RECONCILIADO_COM_LIMITES",
+      "closureCriterion": "Current ledger identifies the changed branch, latest applicable bounded proof and still-open limitation. A negative or identity-only outcome is an acceptable closed audit state; no blanket recollection required.",
+      "rowIds": [
+        "estruturado-events",
+        "summarize-bash",
+        "summarize-read",
+        "nativo-eslint",
+        "nativo-curl"
+      ],
+      "futureExecutionAutomaticallyRequired": false
+    },
+    {
+      "id": "G-DELIVERY-AND-COMPOSITION",
+      "disposition": "RECONCILIADO_COM_LIMITES",
+      "closureCriterion": "State lossless/default-summary/structured/MCP separately; attach already retained composition/package controls for the candidate and make no unsupported host/economic extension. Extra execution only for a concrete newly claimed unsupported route.",
+      "rowIds": [
+        "perfil-cargo-test",
+        "perfil-cargo-build",
+        "perfil-cargo-check",
+        "perfil-pytest",
+        "perfil-go-test-verbose",
+        "perfil-jest",
+        "perfil-vitest",
+        "perfil-git-status",
+        "perfil-rg",
+        "perfil-tsc",
+        "perfil-node-test",
+        "perfil-go-test-json",
+        "perfil-pnpm-install",
+        "perfil-cargo-clippy",
+        "perfil-eslint",
+        "perfil-biome",
+        "perfil-ruff",
+        "perfil-go-mod",
+        "perfil-pyright",
+        "perfil-pylint",
+        "perfil-docker-ps",
+        "perfil-turbo",
+        "auto-cli",
+        "auto-files",
+        "auto-json",
+        "summarize-webfetch",
+        "nativo-npm-run",
+        "nativo-pnpm-run",
+        "nativo-yarn-classic-run",
+        "nativo-bun-run",
+        "nativo-yarn-modern",
+        "apoio-core",
+        "apoio-raw",
+        "entrada-cli-filter",
+        "entrada-opencode",
+        "entrada-ativacao"
+      ],
+      "futureExecutionAutomaticallyRequired": false
+    },
+    {
+      "id": "G-HISTORICAL-RESULT-BOUNDARY",
+      "disposition": "RECONCILIADO_COM_LIMITES",
+      "closureCriterion": "Preserve the original status; add a source-qualified later observation only where it exists. New owner direction removes a future universal 70% gate without rewriting old protocols.",
+      "rowIds": [
+        "perfil-cargo-test",
+        "perfil-pytest",
+        "perfil-rg",
+        "perfil-tsc",
+        "perfil-pnpm-install",
+        "perfil-cargo-clippy",
+        "perfil-docker-ps",
+        "auto-cli",
+        "auto-files",
+        "auto-snapshot",
+        "auto-json",
+        "estruturado-json",
+        "estruturado-processes",
+        "estruturado-windows",
+        "estruturado-events",
+        "estruturado-accessibility-scope",
+        "summarize-bash",
+        "summarize-read",
+        "summarize-webfetch",
+        "nativo-bun-terminal",
+        "nativo-bun-pipes",
+        "nativo-npm-run",
+        "nativo-yarn-classic-run",
+        "nativo-yarn-modern",
+        "nativo-vitest",
+        "nativo-eslint",
+        "nativo-rg",
+        "nativo-curl",
+        "gh-log"
+      ],
+      "futureExecutionAutomaticallyRequired": false
+    },
+    {
+      "id": "G-NATIVE-SCOPE-LIMIT",
+      "disposition": "RECONCILIADO_COM_LIMITES",
+      "closureCriterion": "Either keep the claim explicitly limited to replay/qualified native configuration, or supply only the particular real-host proof required for an expanded claim. Do not rerun all 89 rows merely because the package head changed.",
+      "rowIds": [
+        "perfil-cargo-test",
+        "perfil-cargo-build",
+        "perfil-cargo-check",
+        "perfil-pytest",
+        "perfil-go-test-verbose",
+        "perfil-git-status",
+        "perfil-rg",
+        "perfil-tsc",
+        "perfil-node-test",
+        "perfil-go-test-json",
+        "perfil-pnpm-install",
+        "perfil-cargo-clippy",
+        "perfil-eslint",
+        "perfil-biome",
+        "perfil-ruff",
+        "perfil-go-mod",
+        "perfil-pyright",
+        "perfil-pylint",
+        "perfil-docker-ps",
+        "perfil-turbo",
+        "turbo-direto",
+        "auto-cli",
+        "auto-files",
+        "auto-snapshot",
+        "auto-cdp",
+        "auto-json",
+        "estruturado-json",
+        "estruturado-table",
+        "estruturado-progress",
+        "estruturado-processes",
+        "estruturado-files",
+        "estruturado-windows",
+        "estruturado-events",
+        "estruturado-accessibility",
+        "estruturado-accessibility-properties",
+        "estruturado-accessibility-scope",
+        "summarize-bash",
+        "summarize-read",
+        "summarize-webfetch",
+        "nativo-bun-terminal",
+        "nativo-bun-pipes",
+        "nativo-compiladores",
+        "nativo-npm-run",
+        "nativo-pnpm-run",
+        "nativo-yarn-classic-run",
+        "nativo-bun-run",
+        "nativo-yarn-modern",
+        "nativo-vite",
+        "nativo-vitest",
+        "nativo-eslint",
+        "nativo-rg",
+        "nativo-curl",
+        "kubectl-pods-json-v2",
+        "gh-log",
+        "gh-log-failed",
+        "entrada-cli-filter",
+        "entrada-opencode",
+        "entrada-ativacao"
+      ],
+      "futureExecutionAutomaticallyRequired": false
+    },
+    {
+      "id": "G-CENSORED-PILOT",
+      "disposition": "RECONCILIADO_COM_LIMITES",
+      "closureCriterion": "Use the pilot for executor/accounting/observed preservation failure and repair facts; leave model economics unqualified. Do not schedule another model campaign merely to force a conclusive number.",
+      "rowIds": [
+        "summarize-bash",
+        "summarize-read",
+        "apoio-raw",
+        "entrada-opencode"
+      ],
+      "futureExecutionAutomaticallyRequired": false
+    }
+  ],
+  "claimLimits": {
+    "historicalStatesModified": false,
+    "fullMatrixRetained": true,
+    "allProductOrHostRoutesQualified": false,
+    "currentGeneralEconomicApproval": false,
+    "newUniversalReductionFloor": null,
+    "currentBoundedTapStepAlreadyImplemented": true,
+    "newModelCollectionRequiredByThisCoverageAudit": false,
+    "remainingWorkIs": "Candidate source and evidence assembled for the existing Linux gates and lead review. No new model collection, merge or release."
+  }
+}

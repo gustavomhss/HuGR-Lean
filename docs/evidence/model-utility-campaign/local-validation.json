@@ -1,0 +1,94 @@
+{
+  "schema": "hugr-lean/utility-campaign-local-validation/v1",
+  "status": "PASS_WITH_ONE_PLATFORM_SKIP",
+  "date": "2026-12-12",
+  "integrationProductCommit": "cf8b675d7537a1420b3560463bd4381052ecc404",
+  "sourceTree": "b513a1874180e37b68862fc1708361b6ab75e066",
+  "environment": {
+    "platform": "linux",
+    "node": "v24.24.0"
+  },
+  "commands": [
+    {
+      "argv": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "tests/summarize.test.ts",
+        "tests/summarize-preservation.test.ts",
+        "tests/tap-summary.test.ts",
+        "tests/json-references.test.ts",
+        "tests/recall.test.ts",
+        "tests/recall-find.test.ts",
+        "tests/cli-recall-find.test.ts",
+        "tests/raw.test.ts",
+        "tests/api-surface.test.ts",
+        "tests/plugin.test.ts",
+        "tests/plugin-summary-composition.test.ts",
+        "tests/cli.test.ts",
+        "tests/architecture-ledger.test.ts",
+        "tests/documentation-current.test.ts"
+      ],
+      "exitCode": 0,
+      "logPath": "product-tests.log",
+      "logSha256": "98cf3fc05347e62a70b5e812395684f30564a8634e5a3fe7e3723c0beef30a88",
+      "summary": [
+        "ℹ tests 181",
+        "ℹ suites 0",
+        "ℹ pass 180",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 1",
+        "ℹ todo 0",
+        "ℹ duration_ms 16754.230479"
+      ]
+    },
+    {
+      "argv": [
+        "npm",
+        "run",
+        "structure"
+      ],
+      "exitCode": 0,
+      "logPath": "structure.log",
+      "logSha256": "08fbd483afcdbbdb4ef9c0f6cc2a500d7a5b745bd12e3d8914977a479509af22",
+      "summary": []
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "logPath": "diff-check.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    }
+  ],
+  "counts": {
+    "tests": 181,
+    "suites": 0,
+    "pass": 180,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 1,
+    "todo": 0
+  },
+  "skip": {
+    "case": "interactive curl admission",
+    "reason": "/usr/bin/ruby is unavailable locally; the existing Linux workflow installs Ruby and must exercise this case."
+  },
+  "rootTypecheck": {
+    "argv": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "exitCode": 0,
+    "evidence": "Observed command completion before creating the public product commit."
+  },
+  "modelCalls": 0,
+  "ciOutcomeClaimedHere": false
+}

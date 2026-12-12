@@ -1,0 +1,191 @@
+{
+  "schema": "hugr-lean/campaign-failure-preservation-review/1",
+  "date": "2026-12-12",
+  "reviewedCommit": "ec87ed8b9418d63dfebc65ba379e3149038aef30",
+  "status": "sem achado",
+  "scope": "Read-only review of current TAP behavior and generic shell fallback for retained non-TAP failures. No source/read/JSON view review.",
+  "conclusion": "No error or associated blocker/accounting detail was omitted or rewritten in the single real shell-resume replay. The full 4759-byte blocked record and the final error line remain literal. The result is bounded to this capture.",
+  "productionFiles": [
+    {
+      "path": "src/core/summarize.ts",
+      "sha256": "e5b4ebf4873160672aa8e654145ec0d947309739e7b6530fb1afc66f8594b8de"
+    },
+    {
+      "path": "src/core/tap-summary.ts",
+      "sha256": "09a914e68c2aa82d980dad5c35f9f9129a6e7fe567ecf39e8f71a5ebecafd801"
+    },
+    {
+      "path": "src/opencode/index.ts",
+      "sha256": "ce646097b87b8fcbaea70021378d8dc66cec5e4a612cd30b825f37b0f396440b"
+    }
+  ],
+  "tapReview": {
+    "source": "docs/evidence/noise-editor-tap/README.md and manifest.json at the reviewed commit",
+    "observation": "Complete flat mixed TAP has a separate helper that copies failed source spans and footer verbatim. Unsupported or uncertain failed TAP still falls back to exact preservation.",
+    "documentedEvidence": {
+      "mixedInputBytes": 10895,
+      "mixedPresentationBytes": 10615,
+      "allPassInputBytes": 38561,
+      "allPassPresentationBytes": 7623
+    },
+    "productionHashesMatchEvidenceManifest": true,
+    "newTAPReplayExecuted": false
+  },
+  "focusedReplay": {
+    "count": 1,
+    "argv": [
+      "node",
+      "--input-type=module"
+    ],
+    "stdin": "import assert from 'node:assert/strict';\nimport { createHash } from 'node:crypto';\nimport { execFileSync } from 'node:child_process';\nimport { readFileSync } from 'node:fs';\nimport { join, resolve } from 'node:path';\nimport { pathToFileURL } from 'node:url';\nconst repo = '/workspace/scratch/474540d12264/work-pilot-final';\nconst commit = 'ec87ed8b9418d63dfebc65ba379e3149038aef30';\nconst packageDir = '/workspace/scratch/474540d12264/campaign-installed/node_modules/hugr-lean';\nconst sha = value => createHash('sha256').update(value).digest('hex');\nconst gitFile = (revision, path) => execFileSync('git', ['-C', repo, 'show', revision + ':' + path], { maxBuffer: 16 * 1024 * 1024 });\nconst catalog = JSON.parse(gitFile(commit, 'scripts/model-utility-context/catalog.json'));\nconst item = catalog.cases.find(entry => entry.id === 'shell-resume');\nconst source = gitFile(item.source.commit, item.source.path);\nassert.equal(sha(source), item.source.sha256);\nconst sourceRows = source.toString('utf8').match(/[^\\n]*\\n|[^\\n]+$/gu) ?? [];\nconst starts = sourceRows.flatMap((row, index) => row.includes(item.source.selection.begin) ? [index] : []);\nassert.equal(starts.length, 1);\nconst start = starts[0];\nconst end = sourceRows.findIndex((row, index) => index >= start && row.includes(item.source.selection.end));\nassert(end >= start);\nconst rows = sourceRows.slice(start, end + 1), original = rows.join('');\nassert.equal(Buffer.byteLength(original), 7074);\nassert.equal(sha(original), '31d7d3b87c7305ee9a1f46d48275f2da3091a3169a936fa47d874b6d883dcfcf');\nconst manifest = JSON.parse(readFileSync(join(packageDir, 'package.json'), 'utf8'));\nconst { summarize } = await import(pathToFileURL(resolve(packageDir, manifest.exports['./core'].import)).href);\nconst input = { tool: 'bash', output: original, metadata: { exit: 2, truncated: false } };\nconst result = summarize(input);\nconst shown = result.status === 'unchanged' ? original : result.replacement;\nconst ansi = /\\x1b\\[[0-?]*[ -/]*[@-~]|\\x1b\\][^\\x07\\x1b]*(?:\\x07|\\x1b\\\\)|\\x1b[@-Z\\\\-_]/g;\nconst diagnostic = rows.flatMap((row, index) => row.includes('\"status\": \"blocked\"') || row.includes('##[error]') ? [{\n  selectedLine: index + 1, physicalLine: start + index + 1, originalBytes: Buffer.byteLength(row),\n  originalSha256: sha(row), preservedExactly: shown.includes(row),\n}] : []);\nconst omissions = rows.flatMap((row, index) => !shown.includes(row) && !shown.includes(row.replace(ansi, '')) ? [{\n  selectedLine: index + 1, physicalLine: start + index + 1, text: row,\n}] : []);\nconst displayNormalization = rows.flatMap((row, index) => !shown.includes(row) && shown.includes(row.replace(ansi, '')) ? [index + 1] : []);\nconst blockedLine = rows.find(row => row.includes('\"status\": \"blocked\"'));\nconst blocked = JSON.parse(blockedLine.slice(blockedLine.indexOf('{')));\nconsole.log(JSON.stringify({\n  runtime: process.version, packageDir, packageVersion: manifest.version,\n  compiledSummarizerSha256: sha(readFileSync(join(packageDir, 'dist/core/summarize.js'))),\n  packageTarballSha256: sha(readFileSync('/workspace/scratch/474540d12264/campaign-package-ec87/hugr-lean-0.8.0.tgz')),\n  entry: 'public ./core.summarize', options: 'default', metadata: input.metadata,\n  source: { path: item.source.path, commit: item.source.commit, sha256: sha(source),\n    physicalLines: [start + 1, end + 1], selectedBytes: Buffer.byteLength(original), selectedSha256: sha(original) },\n  result: { status: result.status, reason: result.reason, inputBytes: result.inputBytes,\n    outputBytesIncludingRecallReserve: result.outputBytes, presentationBytes: Buffer.byteLength(shown), presentationSha256: sha(shown) },\n  diagnostic, allDiagnosticEvidenceLiteral: diagnostic.length === 2 && diagnostic.every(entry => entry.preservedExactly),\n  preservedRecordedFacts: { status: blocked.status, reason: blocked.reason, knownUsage: blocked.knownUsage,\n    requestsAttempted: blocked.requestsAttempted, knownTotalTokens: blocked.knownTotalTokens,\n    attemptsWithUnknownUsage: blocked.attemptsWithUnknownUsage, unexecutedTaskCount: blocked.unexecutedTasks.length },\n  omittedOriginalLines: omissions, ansiNormalizedSelectedLines: displayNormalization,\n  originalCRCount: (original.match(/\\r/g) ?? []).length,\n  fullPresentationText: shown,\n}, null, 2));\n",
+    "exitCode": 0,
+    "routeJustification": "The historical shell-resume preparer calls the installed public summarize API with tool bash, exit2 and truncatedfalse. This replay keeps that route and its default options, with no command execution, model call, producer rerun or fabricated filler.",
+    "runtime": "v24.24.0",
+    "packageDir": "/workspace/scratch/474540d12264/campaign-installed/node_modules/hugr-lean",
+    "packageVersion": "0.8.0",
+    "compiledSummarizerSha256": "84778511abbc6e7b48ad63844b2b35a6cf6676ee836ebcc4a534f6b9ca7baacd",
+    "packageTarballSha256": "3db2843845d832118b752760ed8f9a1ab238521be445e9d926738270a1341790",
+    "entry": "public ./core.summarize",
+    "options": "default",
+    "metadata": {
+      "exit": 2,
+      "truncated": false
+    },
+    "source": {
+      "path": "docs/evidence/model-utility-fixes/raw/run-48881161840-job.log",
+      "commit": "215750db5e37893fa8c94079f6ced98116991acc",
+      "sha256": "d0593132cbaa16e3da237bf685faf8fa061a53d3eb2fe1ff5bb385b510215c6e",
+      "physicalLines": [
+        1459,
+        1478
+      ],
+      "selectedBytes": 7074,
+      "selectedSha256": "31d7d3b87c7305ee9a1f46d48275f2da3091a3169a936fa47d874b6d883dcfcf"
+    },
+    "result": {
+      "status": "summarized",
+      "reason": "shell_summary_failed_command",
+      "inputBytes": 7074,
+      "outputBytesIncludingRecallReserve": 6458,
+      "presentationBytes": 6393,
+      "presentationSha256": "ea02b22ec28b178e2f0ae6bb7bfd31148071bacc096df8062d4c8e18557738e9"
+    },
+    "diagnostic": [
+      {
+        "selectedLine": 19,
+        "physicalLine": 1477,
+        "originalBytes": 4759,
+        "originalSha256": "8b7ce83f9de466bca7b715b7584366531c4e367bfe6149daa5f0f6a1fc9c4846",
+        "preservedExactly": true
+      },
+      {
+        "selectedLine": 20,
+        "physicalLine": 1478,
+        "originalBytes": 74,
+        "originalSha256": "a483a1438c19422982857d1e9c25e3735fd41a3a9ac2b7a0063547a7c8abe02f",
+        "preservedExactly": true
+      }
+    ],
+    "allDiagnosticEvidenceLiteral": true,
+    "preservedRecordedFacts": {
+      "status": "blocked",
+      "reason": "tool_calls_exceed_two_per_generation",
+      "knownUsage": {
+        "input": 6403,
+        "output": 7827,
+        "total": 14230
+      },
+      "requestsAttempted": 7,
+      "knownTotalTokens": 14230,
+      "attemptsWithUnknownUsage": 0,
+      "unexecutedTaskCount": 59
+    },
+    "omittedOriginalLines": [
+      {
+        "selectedLine": 16,
+        "physicalLine": 1474,
+        "text": "2026-12-11T21:40:00.6342506Z {\"case\": \"native-curl-json-lexemes\", \"arm\": \"native\", \"repetition\": 1, \"status\": \"correct\", \"knownUsage\": {\"input\": 1842, \"output\": 1067, \"total\": 2909}, \"recalls\": 0, \"answerRetries\": 0}\n"
+      },
+      {
+        "selectedLine": 17,
+        "physicalLine": 1475,
+        "text": "2026-12-11T21:40:09.8812743Z {\"case\": \"native-eslint-foreground\", \"arm\": \"native\", \"repetition\": 1, \"status\": \"correct\", \"knownUsage\": {\"input\": 358, \"output\": 1986, \"total\": 2344}, \"recalls\": 0, \"answerRetries\": 0}\n"
+      },
+      {
+        "selectedLine": 18,
+        "physicalLine": 1476,
+        "text": "2026-12-11T21:40:17.4067786Z {\"case\": \"native-eslint-foreground\", \"arm\": \"lean\", \"repetition\": 1, \"status\": \"correct\", \"knownUsage\": {\"input\": 358, \"output\": 1492, \"total\": 1850}, \"recalls\": 0, \"answerRetries\": 0}\n"
+      }
+    ],
+    "ansiNormalizedSelectedLines": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "originalCRCount": 0,
+    "fullPresentationText": "2026-12-11T21:39:44.5435792Z ##[group]Run python3 scripts/model-utility-fixes/run.py \\\n2026-12-11T21:39:44.5436117Z python3 scripts/model-utility-fixes/run.py \\\n2026-12-11T21:39:44.5436381Z   --audit-root \"$GITHUB_WORKSPACE/audit\" \\\n2026-12-11T21:39:44.5436684Z   --cases \"$RUNNER_TEMP/utility-fixes/evidence/fixtures/cases.json\" \\\n2026-12-11T21:39:44.5437026Z   --plan \"$RUNNER_TEMP/utility-fixes/evidence/fixtures/plan.json\" \\\n2026-12-11T21:39:44.5437376Z   --package \"$RUNNER_TEMP/utility-fixes/candidate/node_modules/hugr-lean\" \\\n2026-12-11T21:39:44.5437822Z   --output \"$RUNNER_TEMP/utility-fixes/evidence/execution\"\n2026-12-11T21:39:44.5467358Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}\n2026-12-11T21:39:44.5467623Z env:\n2026-12-11T21:39:44.5467789Z   PYTHONDONTWRITEBYTECODE: 1\n2026-12-11T21:39:44.5468496Z   OPENROUTER_API_KEY: ***\n2026-12-11T21:39:44.5468678Z ##[endgroup]\n2026-12-11T21:39:47.6824437Z {\"case\": \"structured-events\", \"arm\": \"native\", \"repetition\": 1, \"status\": \"correct\", \"knownUsage\": {\"input\": 424, \"output\": 747, \"total\": 1171}, \"recalls\": 0, \"answerRetries\": 0}\n2026-12-11T21:39:51.5399071Z {\"case\": \"structured-events\", \"arm\": \"lean\", \"repetition\": 1, \"status\": \"correct\", \"knownUsage\": {\"input\": 315, \"output\": 823, \"total\": 1138}, \"recalls\": 0, \"answerRetries\": 0}\n2026-12-11T21:39:56.0961842Z {\"case\": \"native-curl-json-lexemes\", \"arm\": \"lean\", \"repetition\": 1, \"status\": \"correct\", \"knownUsage\": {\"input\": 1842, \"output\": 1029, \"total\": 2871}, \"recalls\": 0, \"answerRetries\": 0}\n… [lean: 3 lines omitted] …\n2026-12-11T21:40:20.5912151Z {\"status\": \"blocked\", \"harness\": \"frozen-observation-fixes-v1\", \"nativeActivationClaim\": false, \"model\": \"meta/muse-ember-1.1:free\", \"provider\": \"Meta\", \"casesSha256\": \"559d3a635cbe3bc3446a38f7971aea99c2bcc670a88e8fbe897ec2cf04c49865\", \"source\": \"5364aa31ce0e8c52f0d0954b01f58408fc327458\", \"run\": \"48881161840\", \"clientHTTPRetries\": 0, \"reason\": \"tool_calls_exceed_two_per_generation\", \"unexecutedTasks\": [{\"case\": \"summarize-shell-recall\", \"arm\": \"native\", \"repetition\": 1}, {\"case\": \"summarize-read-recall\", \"arm\": \"native\", \"repetition\": 1}, {\"case\": \"summarize-read-recall\", \"arm\": \"lean\", \"repetition\": 1}, {\"case\": \"summarize-webfetch-recall\", \"arm\": \"lean\", \"repetition\": 1}, {\"case\": \"summarize-webfetch-recall\", \"arm\": \"native\", \"repetition\": 1}, {\"case\": \"profile-eslint\", \"arm\": \"native\", \"repetition\": 1}, {\"case\": \"profile-eslint\", \"arm\": \"lean\", \"repetition\": 1}, {\"case\": \"structured-table\", \"arm\": \"lean\", \"repetition\": 1}, {\"case\": \"structured-table\", \"arm\": \"native\", \"repetition\": 1}, {\"case\": \"native-curl-json-no-collision\", \"arm\": \"native\", \"repetition\": 1}, {\"case\": \"native-curl-json-no-collision\", \"arm\": \"lean\", \"repetition\": 1}, {\"case\": \"structured-events-published\", \"arm\": \"lean\", \"repetition\": 1}, {\"case\": \"structured-events-published\", \"arm\": \"native\", \"repetition\": 1}, {\"case\": \"native-curl-json-lexemes-published\", \"arm\": \"native\", \"repetition\": 1}, {\"case\": \"native-curl-json-lexemes-published\", \"arm\": \"lean\", \"repetition\": 1}, {\"case\": \"structured-table\", \"arm\": \"native\", \"repetition\": 2}, {\"case\": \"structured-table\", \"arm\": \"lean\", \"repetition\": 2}, {\"case\": \"native-curl-json-no-collision\", \"arm\": \"lean\", \"repetition\": 2}, {\"case\": \"native-curl-json-no-collision\", \"arm\": \"native\", \"repetition\": 2}, {\"case\": \"structured-events-published\", \"arm\": \"native\", \"repetition\": 2}, {\"case\": \"structured-events-published\", \"arm\": \"lean\", \"repetition\": 2}, {\"case\": \"native-curl-json-lexemes-published\", \"arm\": \"lean\", \"repetition\": 2}, {\"case\": \"native-curl-json-lexemes-published\", \"arm\": \"native\", \"repetition\": 2}, {\"case\": \"structured-events\", \"arm\": \"lean\", \"repetition\": 2}, {\"case\": \"structured-events\", \"arm\": \"native\", \"repetition\": 2}, {\"case\": \"native-curl-json-lexemes\", \"arm\": \"native\", \"repetition\": 2}, {\"case\": \"native-curl-json-lexemes\", \"arm\": \"lean\", \"repetition\": 2}, {\"case\": \"native-eslint-foreground\", \"arm\": \"lean\", \"repetition\": 2}, {\"case\": \"native-eslint-foreground\", \"arm\": \"native\", \"repetition\": 2}, {\"case\": \"summarize-shell-recall\", \"arm\": \"native\", \"repetition\": 2}, {\"case\": \"summarize-shell-recall\", \"arm\": \"lean\", \"repetition\": 2}, {\"case\": \"summarize-read-recall\", \"arm\": \"lean\", \"repetition\": 2}, {\"case\": \"summarize-read-recall\", \"arm\": \"native\", \"repetition\": 2}, {\"case\": \"summarize-webfetch-recall\", \"arm\": \"native\", \"repetition\": 2}, {\"case\": \"summarize-webfetch-recall\", \"arm\": \"lean\", \"repetition\": 2}, {\"case\": \"profile-eslint\", \"arm\": \"lean\", \"repetition\": 2}, {\"case\": \"profile-eslint\", \"arm\": \"native\", \"repetition\": 2}, {\"case\": \"summarize-shell-recall\", \"arm\": \"lean\", \"repetition\": 3}, {\"case\": \"summarize-shell-recall\", \"arm\": \"native\", \"repetition\": 3}, {\"case\": \"summarize-read-recall\", \"arm\": \"native\", \"repetition\": 3}, {\"case\": \"summarize-read-recall\", \"arm\": \"lean\", \"repetition\": 3}, {\"case\": \"summarize-webfetch-recall\", \"arm\": \"lean\", \"repetition\": 3}, {\"case\": \"summarize-webfetch-recall\", \"arm\": \"native\", \"repetition\": 3}, {\"case\": \"profile-eslint\", \"arm\": \"native\", \"repetition\": 3}, {\"case\": \"profile-eslint\", \"arm\": \"lean\", \"repetition\": 3}, {\"case\": \"structured-table\", \"arm\": \"lean\", \"repetition\": 3}, {\"case\": \"structured-table\", \"arm\": \"native\", \"repetition\": 3}, {\"case\": \"native-curl-json-no-collision\", \"arm\": \"native\", \"repetition\": 3}, {\"case\": \"native-curl-json-no-collision\", \"arm\": \"lean\", \"repetition\": 3}, {\"case\": \"structured-events-published\", \"arm\": \"lean\", \"repetition\": 3}, {\"case\": \"structured-events-published\", \"arm\": \"native\", \"repetition\": 3}, {\"case\": \"native-curl-json-lexemes-published\", \"arm\": \"native\", \"repetition\": 3}, {\"case\": \"native-curl-json-lexemes-published\", \"arm\": \"lean\", \"repetition\": 3}, {\"case\": \"structured-events\", \"arm\": \"native\", \"repetition\": 3}, {\"case\": \"structured-events\", \"arm\": \"lean\", \"repetition\": 3}, {\"case\": \"native-curl-json-lexemes\", \"arm\": \"lean\", \"repetition\": 3}, {\"case\": \"native-curl-json-lexemes\", \"arm\": \"native\", \"repetition\": 3}, {\"case\": \"native-eslint-foreground\", \"arm\": \"native\", \"repetition\": 3}, {\"case\": \"native-eslint-foreground\", \"arm\": \"lean\", \"repetition\": 3}], \"knownUsage\": {\"input\": 6403, \"output\": 7827, \"total\": 14230}, \"requestsAttempted\": 7, \"knownTotalTokens\": 14230, \"attemptsWithUnknownUsage\": 0, \"elapsedSeconds\": 35.968431089000006}\n2026-12-11T21:40:20.6027092Z ##[error]Process completed with exit code 2.\n"
+  },
+  "historicalCrosscheck": {
+    "zip": "docs/evidence/model-utility-context-v2/raw/run-48913354610.zip",
+    "member": "execution/tasks/shell-resume/r1-native/call-1/tool-0/stdout.bin",
+    "selectedSourceByteExactMatch": true,
+    "verifiedBeforeReplay": true
+  },
+  "nonDiagnosticChanges": {
+    "ansi": "Only the six shell command echo lines are ANSI-normalized; the actual blocked and error records contain no ANSI.",
+    "omissions": "The generic head/tail view omits three completed-success records, with an explicit line-omission marker. These are not the blocker/error record; the full blocked record still retains recorded aggregate usage and the complete unexecutedTasks list.",
+    "recoveryClaim": "This review does not revalidate current RawStore or a current emitted receipt. The replay uses the standalone public core API, whose summarized outputBytes reserves receipt bytes. Historical exact recall was independently matched above."
+  },
+  "otherRetainedControls": [
+    {
+      "path": "fixtures/utility/cargo/failure/original.log",
+      "bytes": 642,
+      "sha256": "d58e0b3e09316da82c38cb4a26e50234aaea8a7bd386f7bb87f303c040d1f685",
+      "method": "read-only source and capture inspection, not replayed",
+      "note": "642 bytes, exit101 complete; no shortening threshold reached; no consecutive repeated diagnostic lines."
+    },
+    {
+      "path": "fixtures/utility/go/captures/failure/original.log",
+      "bytes": 270,
+      "sha256": "3dfec663bb89598afb9a270557f2e80c46f53bc251cef940a83fc3f67a172e2c",
+      "method": "read-only source and capture inspection, not replayed",
+      "note": "270 bytes, exit1 complete; no shortening threshold reached; no consecutive repeated diagnostic lines."
+    },
+    {
+      "path": "fixtures/utility/pytest/assertion-failure/original.log",
+      "bytes": 1202,
+      "sha256": "5d5bb83b6c3015faa7af02f6bc0f8ee0f609482cede4483259c2aafbddb133fd",
+      "method": "read-only source and capture inspection, not replayed",
+      "note": "1202 bytes, exit1 complete; assertion and diff are below the default shortening threshold."
+    },
+    {
+      "path": "fixtures/profiles/pylint/L06-invalid-format.txt",
+      "bytes": 6275,
+      "sha256": "5c570343fd10d40a330f7672a641a4dd8355357d0d422644a118ccb73d671874",
+      "method": "read-only source and capture inspection, not replayed",
+      "note": "6275 bytes; static read found complete indented traceback continuations bounded by recognized exception/error lines."
+    },
+    {
+      "path": "fixtures/profiles/pytest/failed-captures/plugin-failure.txt",
+      "bytes": 4561,
+      "sha256": "ac6f01709a5951a79e863e32da535bc46f669b2b362ea254806652c0f2e1d94b",
+      "method": "read-only source and capture inspection, not replayed",
+      "note": "4561 bytes; static read found complete indented traceback continuations. Three other plugin captures have the same diagnostic shape."
+    }
+  ],
+  "pilotInventory": "All eight retained nonzero-exit acceptance receipts in run48925411826 are TAP; no non-TAP defect can be derived from that pilot alone.",
+  "smallestCorrection": {
+    "recommended": false,
+    "productionFiles": [],
+    "reason": "No code change is justified by the observed case. Preserve current errors literally and require a real counterexample before broadening the generic fallback or adding a producer grammar."
+  },
+  "limitations": [
+    "One real non-TAP capture was replayed; this is not proof that every generic shell failure retains all details.",
+    "The reviewed generic fallback still uses keyword and indentation heuristics and performs display cleanup; a theoretical risk is not reported as an observed defect.",
+    "The larger retained pytest/pylint controls were read, not replayed. JSON diagnostics, source/read views and native activation were outside scope.",
+    "No new tests, production edits, model calls, network requests, CI runs or benchmark changes were made."
+  ]
+}

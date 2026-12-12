@@ -1,5 +1,7 @@
 # Contextual work replay: correct decisions, mixed task costs
 
+> Campaign disposition, 12 December 2026: this completed experiment retains its original candidate, criteria and results. The [current campaign ledger](../plans/LEAN-UTILITY-CAMPAIGN.md) withdraws the later read/JSON experiments from the integration candidate. Historical next-step suggestions below are not an active collection queue; no model collection or universal reduction floor is reopened.
+
 ## Decision
 
 **Both blinded reviewers approved all 30 first final answers. The unchanged

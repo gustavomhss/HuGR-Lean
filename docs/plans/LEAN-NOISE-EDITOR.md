@@ -66,10 +66,13 @@ binding. This direction does not add a harness hook, proxy or activation route.
    32 KiB read-default proposal and compact-JSON selector remain unadopted proposals;
    neither is a substitute for the new objective.
 4. Preserve all previous negative results, raw receipts, exact-recovery proofs and
-   provider usage. The extra JSON factoring introduced in this draft remains
-   unpromoted. Version 0.8.0 already has a specialized native curl representation;
-   changing that existing route's default needs its own compatibility review. Do
-   not extend its grammar to chase a percentage.
+   provider usage. The integration candidate removes the half-cap read, literal
+   read-navigation and two post-#250 JSON factoring experiments. It restores the
+   published read renderer and the #250 JSON representation with its collision
+   guard. Their historical implementations and measurements remain pinned in the
+   [campaign ledger](LEAN-UTILITY-CAMPAIGN.md). Version 0.8.0 already has a specialized
+   native curl representation; this closeout does not redesign that published
+   grammar or extend it to chase a percentage.
 5. Correct one concrete composition problem: an accepted specialized profile view
    should not be cut again by the generic summarizer. This is limited to the
    existing explicit compatibility API; it does not establish a new native route
@@ -79,6 +82,10 @@ The draft remains unmerged. These decisions do not qualify the whole package,
 publish a release or retroactively change the measured candidate.
 
 ## Current product step
+
+**Completed and retained.** The [mother campaign](LEAN-UTILITY-CAMPAIGN.md) now owns
+the integration disposition and complete inventory; this section is not a queue
+for another model round or a replacement for that campaign.
 
 The owner confirmed that the full log remains a normal, often preferable source
 of information. First demonstrate what the product presents on actual captured
@@ -95,7 +102,7 @@ keep the original. The existing conservative TAP guard remains the fallback.
 This changes the explicit summary API, not native activation or the conservative
 profiles' exit-zero contract.
 
-Completion for this step is a before/after on retained real output, exact failure
+The completed evidence includes a before/after on retained real output, exact failure
 block comparisons, public installed receipt recovery (including omitted successes),
 focused negative controls and Linux validation. The existing real all-pass suite
 capture is context for noisy output; the mixed failure capture is a preservation

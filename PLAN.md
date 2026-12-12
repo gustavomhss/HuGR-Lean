@@ -28,14 +28,17 @@ fallback. A separate conservative correction now preserves failed or uncertain
 TAP exactly, with focused and installed-package regressions. It does not change
 the measured candidate, pilot outcomes or economic conclusions.
 
-The next bounded product step is a real before/after for test output: consolidate
-recognized silent successes, keep each failure and its diagnostics verbatim, and
-verify recovery of the original through the receipt actually emitted by the
-package. The candidate adds this for complete, consistent flat Node TAP failures;
-the conservative guard still preserves unsupported or uncertain TAP intact.
-Finish with focused preservation tests, installed recovery, and Linux CI. No new
-Muse collection, percentage floor, or generic benchmark executor is part of this
-step. See the [current direction](docs/plans/LEAN-NOISE-EDITOR.md#current-product-step).
+The bounded TAP step is complete: retained real before/after captures, literal
+failure preservation and installed receipt recovery are recorded in its
+[evidence](docs/evidence/noise-editor-tap/README.md). The conservative guard still
+preserves unsupported or uncertain TAP intact. This step is part of the existing
+[model-utility campaign](docs/plans/LEAN-UTILITY-CAMPAIGN.md), whose full 89-row /
+112-entry inventory is now reconciled with later corrections and limitations.
+The integration candidate withdraws the half-cap read, read-navigation and two
+post-#250 JSON factoring experiments; their measured results remain historical.
+Completion is the scoped candidate, consolidated evidence and Linux validation
+for lead review. No new model collection, universal floor, merge or release is
+part of this closeout.
 
 ## Scope of this plan
 The frozen profile and exact-evidence rules below describe the conservative filtering pipeline.
