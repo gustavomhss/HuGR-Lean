@@ -5,7 +5,9 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 sys.dont_write_bytecode = True
 m = importlib.import_module("kubectl-native-release-manifest")
 ROOT = Path(__file__).resolve().parents[1]
@@ -89,6 +91,19 @@ class CLIAdmission(unittest.TestCase):
         cls.qualified = m.expected_gh_recall_cli(cls.historical)
         cls.helper = "import { dirname, join } from \"node:path\";\nimport { defaultRawDirectory } from \"../raw/index.js\";\n\n/** Keep verified gh receipts outside stores whose writers opt into eviction. */\nexport function ghActionsRawDirectory(): string {\n  return join(dirname(defaultRawDirectory()), \"gh-actions\");\n}\n\n/** Only this exact CLI namespace selects the isolated store. */\nexport function ghActionsRecallId(receipt: string): string | undefined {\n  return /^gh-actions:([a-f0-9]{32})$/u.exec(receipt)?.[1];\n}\n".encode()
         assert m.git_blob(cls.helper) == m.GH_RECALL_HELPER_BLOB
+        # Independent immutable objects from the reviewed 84aea245 candidate,
+        # not expectations copied from whichever checkout runs these tests.
+        cls.find_qualified = subprocess.check_output(["git","show","885e0c1d7a9bb0c87a4b1f33764cbc53654d2736"],cwd=ROOT)
+        cls.raw_entry = subprocess.check_output(["git","show","2e81ff88ba1ad74b87fb613ff60dc22f9d0542a4"],cwd=ROOT)
+        cls.find_helper = subprocess.check_output(["git","show","9129d03260bbe6fdf8b16b3c3d52036a1a04da78"],cwd=ROOT)
+        # Reviewed GraphQL composition, independently pinned from the checkout.
+        cls.graphql_raw_entry = subprocess.check_output(["git","show","cb99a43f7a73fc5d2fc8ada0a3858b4d7682dc74"],cwd=ROOT)
+        cls.graphql_raw_base = subprocess.check_output(["git","show","81995cfec5d834f6c752f3d977c7949ccc12aa83:src/raw/index.ts"],cwd=ROOT)
+
+    def compare_find(self,current=None,**changes):
+        dependencies = {"recovery_helper":self.helper,"raw_entry":self.raw_entry,"find_helper":self.find_helper}
+        dependencies.update(changes)
+        return m.compare_cli(self.historical,self.find_qualified if current is None else current,**dependencies)
 
     def test_historical_cli(self):
         self.assertEqual(m.compare_cli(self.historical,self.historical,None)["mode"],"historical-exact")
@@ -96,6 +111,97 @@ class CLIAdmission(unittest.TestCase):
     def test_only_reviewed_gh_recall(self):
         self.assertEqual(m.git_blob(self.qualified),m.GH_RECALL_ENTRY_BLOB)
         self.assertEqual(m.compare_cli(self.historical,self.qualified,self.helper)["mode"],"gh-actions-recall-only")
+
+    def test_only_reviewed_recall_find(self):
+        self.assertEqual(m.expected_recall_find_cli(self.historical),self.find_qualified)
+        receipt = self.compare_find()
+        self.assertEqual(receipt["mode"],"gh-actions-recall-and-find-only")
+        self.assertEqual(receipt["rawEntryMode"],"recall-find-only")
+        self.assertEqual(receipt["candidateSha256"],"8e2934c52e63e46c883ca64a7014588dd3fb08513874881b1f5ea2f74f9ab4b3")
+        self.assertEqual(receipt["rawEntrySha256"],"cb5401429907750d480908aac0b6d5c3257fa5eb3a93636596c1504902853649")
+        self.assertEqual(receipt["recallFindHelperSha256"],"00119f0dd51b3917e6d8088eba48d6c91e27009a8fc3e6ec45eb8dd7a50f50ec")
+
+    def test_current_candidate_cli(self):
+        freeze = json.loads((ROOT/"docs/benchmark/kubectl-pods-json-v2-k3-freeze.json").read_text())
+        receipt = m.verify_release_cli(ROOT,freeze)
+        self.assertEqual(receipt["mode"],"gh-actions-recall-and-find-only")
+        self.assertEqual(receipt["rawEntryMode"],"graphql-verified-publication-and-recall-find")
+
+    def test_only_reviewed_graphql_recall_entry(self):
+        export = b'export { recallFind, type RecallFindRange, type RecallFindResult } from "./recall-find.js";\n\n'
+        self.assertEqual(self.graphql_raw_entry.count(export),1)
+        self.assertEqual(self.graphql_raw_entry.replace(export,b""),self.graphql_raw_base)
+        self.assertEqual(m.git_blob(self.graphql_raw_entry),m.RAW_GRAPHQL_RECALL_ENTRY_BLOB)
+        receipt = self.compare_find(raw_entry=self.graphql_raw_entry)
+        self.assertEqual(receipt["mode"],"gh-actions-recall-and-find-only")
+        self.assertEqual(receipt["rawEntryMode"],"graphql-verified-publication-and-recall-find")
+        self.assertEqual(receipt["rawEntrySha256"],m.digest(self.graphql_raw_entry))
+        self.assertIn("no historical model evidence transfer",receipt["scope"])
+
+    def test_graphql_recall_entry_rejects_unreviewed_bytes(self):
+        for before,after in (
+            (b'this.publish(root, id, text, true)',b'this.publish(root, id, text, false)'),
+            (b'if (record.text !== text)',b'if (false)'),
+            (b'from "./recall-find.js"',b'from "./other-recall-find.js"'),
+        ):
+            with self.subTest(change=before):
+                self.assertEqual(self.graphql_raw_entry.count(before),1)
+                with self.assertRaisesRegex(AssertionError,"reviewed raw recall export differs"):
+                    self.compare_find(raw_entry=self.graphql_raw_entry.replace(before,after))
+        for raw_entry in (self.graphql_raw_base,self.graphql_raw_entry+b"\n",
+                          self.graphql_raw_entry.replace(b"\n",b"\r\n")):
+            with self.assertRaisesRegex(AssertionError,"reviewed raw recall export differs"):
+                self.compare_find(raw_entry=raw_entry)
+
+    def test_recall_find_requires_the_complete_reviewed_delta(self):
+        for before,after in (
+            (b", recallFind, recallLines }",b", recallLines }"),
+            (b'(name !== "--find" && value.startsWith("--"))',b'value.startsWith("--")'),
+            (b'flags(args, ["--lines", "--find", "--directory"])',b'flags(args, ["--lines", "--directory"])'),
+            (b'|recall ID [--lines A-B | --find TEXT]',b'|recall ID [--lines A-B]'),
+        ):
+            with self.subTest(hunk=before):
+                self.assertEqual(self.find_qualified.count(before),1)
+                with self.assertRaisesRegex(AssertionError,"unreviewed frozen CLI delta"):
+                    self.compare_find(self.find_qualified.replace(before,after))
+
+    def test_recall_find_does_not_admit_other_cli_bytes(self):
+        edits = (
+            ("input limit",b"const INPUT_LIMIT = 4",b"const INPUT_LIMIT = 5"),
+            ("argv",b"process.argv.slice(2)",b"process.argv.slice(3)"),
+            ("launch arguments",b'.launch(args)',b'.launch(args.slice(1))'),
+            ("launch executable",b'import("./launch.js")',b'import("./other-launch.js")'),
+            ("stdout descriptor",b'if (command !== "launch") process.stdout.on',b'if (true) process.stdout.on'),
+            ("stdin descriptor",b'of process.stdin',b'of process.stderr'),
+            ("kubectl dispatch",b'args[0] === "kubectl-pods-json-v2"',b'args[0] === "kubectl-pods-json"'),
+            ("kubectl arguments",b'.recoverKubectlPodsJsonV2(args)',b'.recoverKubectlPodsJsonV2([])'),
+            ("missing record status",b'process.exitCode = 2;',b'process.exitCode = 0;'),
+            ("GH record identity",b'get(ghId ?? id)',b'get(id)'),
+            ("option namespace",b'name !== "--find"',b'name !== "--directory"'),
+            ("raw purge",b'else if (action === "purge") await store.purge();',b'else if (action === "get") await store.purge();'),
+        )
+        for name,before,after in edits:
+            with self.subTest(change=name):
+                self.assertIn(before,self.find_qualified)
+                with self.assertRaisesRegex(AssertionError,"unreviewed frozen CLI delta"):
+                    self.compare_find(self.find_qualified.replace(before,after))
+        for current in (self.find_qualified+b"\n",self.find_qualified.replace(b"\n",b"\r\n")):
+            with self.assertRaisesRegex(AssertionError,"unreviewed frozen CLI delta"):
+                self.compare_find(current)
+
+    def test_recall_find_requires_exact_dependencies(self):
+        for name,body,error in (
+            ("recovery_helper",self.helper,"reviewed GH recall helper differs"),
+            ("raw_entry",self.raw_entry,"reviewed raw recall export differs"),
+            ("find_helper",self.find_helper,"reviewed recall-find helper differs"),
+        ):
+            for changed in (None,body+b"\n"):
+                with self.subTest(dependency=name,missing=changed is None):
+                    with self.assertRaisesRegex(AssertionError,error):
+                        self.compare_find(**{name:changed})
+        self.assertIn(b"MAX_RANGES = 10",self.find_helper)
+        with self.assertRaisesRegex(AssertionError,"reviewed recall-find helper differs"):
+            self.compare_find(find_helper=self.find_helper.replace(b"MAX_RANGES = 10",b"MAX_RANGES = 11"))
 
     def test_unreviewed_delta(self):
         for current in (self.historical+b"\n",self.qualified+b"\n",
@@ -108,6 +214,46 @@ class CLIAdmission(unittest.TestCase):
         for helper in (None,self.helper+b"\n"):
             with self.assertRaisesRegex(AssertionError,"reviewed GH recall helper differs"):
                 m.compare_cli(self.historical,self.qualified,helper)
+
+class FrozenSourceAdmission(unittest.TestCase):
+    def test_prospective_entry_keeps_the_historical_source_gate(self):
+        proof = importlib.import_module("kubectl-native-proof")
+        record = ROOT/"docs/benchmark/kubectl-pods-json-v2-k3-freeze.json"
+        original = record.read_bytes()
+        freeze = json.loads(original)
+        self.assertEqual(len(freeze["sourceHashes"]),17)
+        for name,expected in freeze["sourceHashes"].items():
+            historical = subprocess.check_output(["git","show",m.HISTORICAL+":"+name],cwd=ROOT)
+            self.assertEqual(m.digest(historical),expected,name)
+        with tempfile.TemporaryDirectory(prefix="lean-source-admission-") as temporary:
+            package = Path(temporary)
+            (package/"package.json").write_bytes((ROOT/"package.json").read_bytes())
+            # Source-gate unit test only: these hashes are not executable proof.
+            # A separate preflight checks frozen_sources against the actual build.
+            for name in freeze["sourceHashes"]:
+                if name.startswith("src/") and name.endswith(".ts"):
+                    compiled = package/"dist"/Path(name).relative_to("src").with_suffix(".js")
+                    compiled.parent.mkdir(parents=True,exist_ok=True)
+                    compiled.write_bytes(b"// source-admission test placeholder\n")
+            lean = package/"dist/cli/index.js"
+            receipt = proof.frozen_sources(lean,True)
+            self.assertEqual(receipt["releaseCLIComparison"]["mode"],"gh-actions-recall-and-find-only")
+            self.assertEqual(receipt["releaseCLIComparison"]["rawEntryMode"],"graphql-verified-publication-and-recall-find")
+            self.assertTrue(receipt["allFrozenNonManifestAndNonEntrySourceHashesMatch"])
+            with self.assertRaisesRegex(AssertionError,"historical frozen source differs: src/cli/index.ts"):
+                proof.frozen_sources(lean,False)
+            original_read = Path.read_bytes
+            guarded = set(freeze["sourceHashes"])-m.MANIFESTS-{m.CLI_ENTRY}
+            self.assertEqual(len(guarded),14)
+            for name in sorted(guarded):
+                target = ROOT/name
+                def changed(path):
+                    body = original_read(path)
+                    return body+b"\n" if path == target else body
+                with self.subTest(frozen_source=name), patch.object(Path,"read_bytes",changed):
+                    with self.assertRaisesRegex(AssertionError,"historical frozen source differs"):
+                        proof.frozen_sources(lean,True)
+        self.assertEqual(record.read_bytes(),original)
 
 if __name__ == "__main__":
     unittest.main()

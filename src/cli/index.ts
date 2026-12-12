@@ -5,7 +5,7 @@ import { filterStructured } from "../core/structured.js";
 import { filterAutomatic } from "../core/automatic.js";
 import { structuredFormats, type StructuredFormat } from "../core/structured-types.js";
 import { profiles } from "../profiles/index.js";
-import { RawStore, defaultRawDirectory, recallLines } from "../raw/index.js";
+import { RawStore, defaultRawDirectory, recallFind, recallLines } from "../raw/index.js";
 import { ghActionsRawDirectory, ghActionsRecallId } from "./gh-actions-recovery.js";
 
 // Match the core's default admission limit; larger streams retain every byte.
@@ -20,7 +20,7 @@ function flags(args: string[], values: readonly string[], switches: readonly str
     if (switches.includes(name)) result.set(name, true);
     else if (values.includes(name)) {
       const value = args[++i];
-      if (value === undefined || value === "" || value.startsWith("--")) throw new Error(`Missing value for ${name}`);
+      if (value === undefined || value === "" || (name !== "--find" && value.startsWith("--"))) throw new Error(`Missing value for ${name}`);
       result.set(name, value);
     } else throw new Error(`Unknown option: ${name}`);
   }
@@ -118,17 +118,18 @@ async function raw(args: string[]): Promise<void> {
   }
 }
 
-/** Prints the exact original behind `[full output: hugr-lean recall <id>]`, optionally one line range. */
+/** Exact original/line range, or bounded literal-search JSON over the same authorized record. */
 async function recall(args: string[]): Promise<void> {
   const id = args.shift();
-  if (id === undefined || id.startsWith("--")) throw new Error("Usage: hugr-lean recall ID [--lines A-B] [--directory path]");
-  const options = flags(args, ["--lines", "--directory"]);
-  const directory = options.get("--directory"), lines = options.get("--lines");
+  if (id === undefined || id.startsWith("--")) throw new Error("Usage: hugr-lean recall ID [--lines A-B | --find TEXT] [--directory path]; find: literal, case-sensitive, 2 context lines, 10 ranges, 8192-byte JSON");
+  const options = flags(args, ["--lines", "--find", "--directory"]);
+  const directory = options.get("--directory"), lines = options.get("--lines"), find = options.get("--find");
+  if (lines !== undefined && find !== undefined) throw new Error("--find and --lines are mutually exclusive");
   const ghId = ghActionsRecallId(id);
   const selectedDirectory = typeof directory === "string" ? directory : ghId ? ghActionsRawDirectory() : undefined;
   const text = await new RawStore(selectedDirectory === undefined ? {} : { directory: selectedDirectory }).get(ghId ?? id);
   if (text === undefined) { process.exitCode = 2; process.stderr.write("unavailable\n"); }
-  else await write(recallLines(text, typeof lines === "string" ? lines : undefined));
+  else await write(typeof find === "string" ? recallFind(text, find) : recallLines(text, typeof lines === "string" ? lines : undefined));
 }
 
 async function main(): Promise<void> {
@@ -158,7 +159,7 @@ async function main(): Promise<void> {
     const { globalActivation } = await import("./global.js");
     await write(`${await globalActivation(command, args)}\n`);
   }
-  else throw new Error("Usage: hugr-lean --version|version|doctor|on [--terminal]|off|status|terminal|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|recover kubectl-pods-json < view.txt|raw list|get ID|purge [--directory path]|recall ID [--lines A-B] [--directory path]");
+  else throw new Error("Usage: hugr-lean --version|version|doctor|on [--terminal]|off|status|terminal|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|recover kubectl-pods-json < view.txt|raw list|get ID|purge [--directory path]|recall ID [--lines A-B | --find TEXT] [--directory path]");
 }
 
 main().catch((error: unknown) => {

@@ -12,11 +12,8 @@ import tempfile
 
 sys.dont_write_bytecode = True
 terminal = runpy.run_path(str(pathlib.Path(__file__).with_name("typescript-terminal-smoke.py")))
-SGR = re.compile(rb"\x1b\[[0-9;]*m")
 NPM_PROGRESS = re.compile(rb"(?:[|/\\-]?\x1b\[1G\x1b\[0K)+")
 YARN_DONE = re.compile(rb"(Done in )\d+\.\d{2}(s\.\r\n)")
-WARNING = "✖ 2 problems (0 errors, 2 warnings)".encode()
-FIXES = b"  0 errors and 1 warning potentially fixable"
 LIVE = b"custom ESLint output with  spaces"
 REDIRECTED = b"diagnostic from a sibling interpreter"
 COMMANDS = {
@@ -82,20 +79,6 @@ def normalized(report, label):
     if label == "yarn-classic":
         return YARN_DONE.sub(rb"\g<1><time>\2", report)
     return report
-
-
-def without_final_blank(output):
-    rows = output.split(b"\r\n")
-    candidates = [idx for idx, row in enumerate(rows) if SGR.sub(b"", row) == WARNING]
-    assert len(candidates) == 1, output
-    after = candidates[0] + 1
-    assert SGR.sub(b"", rows[after]).startswith(FIXES), output
-    after += 1
-    assert not SGR.sub(b"", rows[after]), output
-    if b"\x1b[" in output:
-        assert rows[after], output
-    rows[after:after + 2] = [rows[after] + rows[after + 1]]
-    return b"\r\n".join(rows)
 
 
 def main():
@@ -178,7 +161,7 @@ printf '\n/alternate/file.js\n  1:2  warning  diagnostic from a sibling interpre
 
         captured = terminal["capture"](shell, env, "\n".join(commands), observe=release, timeout=420)
         base_direct, direct_status = captured["native-pnpm-direct"]
-        assert direct_status == 0 and captured["active-pnpm-direct"] == (without_final_blank(base_direct), 0)
+        assert direct_status == 0 and captured["active-pnpm-direct"] == (base_direct, 0)
         base_interpreter, interpreter_status = captured["native-pnpm-interpreter"]
         assert REDIRECTED in base_interpreter and interpreter_status == 0
         assert captured["active-pnpm-interpreter"] == (base_interpreter, interpreter_status)
@@ -192,8 +175,7 @@ printf '\n/alternate/file.js\n  1:2  warning  diagnostic from a sibling interpre
                 baseline, active = normalized(baseline, label), normalized(active, label)
                 if case == "live":
                     assert LIVE in baseline and LIVE in active, (label, baseline, active)
-                expected = without_final_blank(baseline) if case == "warnings" else baseline
-                assert active == expected, (label, case, expected, active)
+                assert active == baseline, (label, case, baseline, active)
             print(f"{shell}: ESLint {label} preserved diagnostics, color, live output and status")
 
 

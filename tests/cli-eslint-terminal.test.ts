@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
@@ -15,7 +15,7 @@ const rows = [
   "\x1b[0m",
 ];
 
-test("ESLint forwards diagnostics and only drops the final blank newline", () => {
+test("ESLint forwards diagnostics and refuses cosmetic terminal newline edits", () => {
   for (const newline of ["\n", "\r\n"]) {
     const report = eslintWarningTerminalReport();
     const raw = rows.join(newline) + newline;
@@ -24,12 +24,22 @@ test("ESLint forwards diagnostics and only drops the final blank newline", () =>
       assert.equal(report.forwardLine(row), true, row);
     }
     assert.equal(report.forwardLine(rows.at(-1)!), false);
-    assert.equal(report.reduce(raw), raw.slice(0, -newline.length));
+    assert.equal(report.reduce(raw), undefined, "native suffix must reach the terminal unchanged");
     assert.equal(report.reduce(raw.replace("1 problem", "2 problems")), undefined);
     assert.equal(report.reduce(raw.replace("preserve this message", "\x1b[2Kunexpected control")), undefined);
     assert.equal(report.reduce("custom log" + newline + raw), undefined);
     assert.equal(report.reduce(raw + "late diagnostic" + newline), undefined);
     assert.equal(report.reduce(raw.slice(0, -newline.length)), undefined);
+  }
+});
+
+test("ESLint foreground keeps the captured Unicode and multiline reports exact", () => {
+  for (const file of ["ascii-stylish.txt", "fix-before.txt", "ignored-warning.txt", "stylish-error.txt"]) {
+    const native = readFileSync(new URL(`../fixtures/profiles/eslint/${file}`, import.meta.url), "utf8");
+    for (const newline of ["\n", "\r\n"]) {
+      const output = native.replaceAll("\n", newline);
+      assert.equal(eslintWarningTerminalReport().reduce(output), undefined, `${file}: ${JSON.stringify(newline)}`);
+    }
   }
 });
 

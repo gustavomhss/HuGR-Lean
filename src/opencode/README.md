@@ -14,15 +14,23 @@ The package root and `hugr-lean/server` expose the default OpenCode plugin.
 - `mode: "lossless"` uses conservative profile/automatic/structured filtering. Failed, unknown,
   timed-out or incomplete native shell observations retain the original. Storage is off unless
   explicitly configured, and material-save thresholds apply.
-- Default `mode: "summarize"` runs that pipeline first, then summarizes eligible `bash`, `read`
-  and `webfetch` text. It can process failed/unknown and host-truncated shell observations; this
-  is not the conservative filter contract. Explicit structured-tool bindings are not summarized.
+- Default `mode: "summarize"` runs that pipeline first. An accepted `reduced` profile result stays
+  intact, including above generic summarizer budgets. Normalization alone or a declined result
+  leaves eligible `bash`, `read` and `webfetch` text on the existing summary path. That fallback
+  can process failed/unknown and host-truncated shell observations; this is not the conservative
+  filter contract. Explicit structured-tool bindings are not summarized.
 - Current delivery source checks `maxInputBytes` before every native string path, including
   summarization and raw saves. Oversized text stays exact; MCP retains its aggregate text cap.
   Summarizer automatic fallback is disabled after the adapter's own pipeline.
 - Summarize mode stores originals before emitting lossy summaries and registers `lean_recall`.
   `raw: false` disables storage and lossy summaries, but not other rewrites. Published 0.4.0 has
   known destructive-cleanup/continuation defects; see [delivery limitations](../../docs/DELIVERY.md).
+- Profile reductions keep the existing retention trigger: when summary analysis would require
+  recovery, the complete profile view receives the original's receipt instead of another cut.
+  A required save failure or a final view that is not smaller returns the original. Without that
+  trigger, only the previous opt-in material raw saves apply; `raw: false` keeps the full profile
+  view without storage. This belongs to the explicit legacy adapter, not native process activation
+  or standalone core calls.
 - Automatic native/MCP views and explicit `structuredTools` bindings have their own producer and
   metadata requirements. See [manual](MANUAL.md) and [structured schemas](../../docs/STRUCTURED-TOOLS.md).
 

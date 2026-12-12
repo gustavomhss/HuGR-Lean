@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import { inverseCompact, verifyCompactView } from "../src/profiles/graphql/compact-render.js";
 import { FROZEN_QUERY_SHA, isFrozenQuery, verifiedProjection } from "../src/profiles/graphql/inverse.js";
@@ -87,6 +87,18 @@ test("GraphQL fixture provenance retains the exact 38-case manifest, query, sour
   assert.equal(manifest.cases.filter(row => row.accepted).length, 24);
   assert.equal(manifest.cases.filter(row => row.eligible).length, 24);
   assert.equal(manifest.cases.filter(row => row.oldAccepted).length, 22);
+  const inventories: [string, string[]][] = [
+    ["", ["SOURCES.md", "bodies/", "manifest.json", "query.graphql", "sources/"]],
+    ["sources/", manifest.cases.map(row => row.sourcePath.slice("sources/".length))],
+    ["bodies/", manifest.cases.flatMap(row => row.bodyPath === null ? [] : [row.bodyPath.slice("bodies/".length)])],
+  ];
+  for (const [directory, expected] of inventories) {
+    const entries = readdirSync(new URL(directory, root), { withFileTypes: true }).map(entry => {
+      assert.ok(entry.isFile() || entry.isDirectory(), `Unsupported GraphQL fixture entry: ${directory}${entry.name}`);
+      return entry.name + (entry.isDirectory() ? "/" : "");
+    });
+    assert.deepEqual(entries.sort(), expected.sort(), `Unexpected GraphQL fixture inventory: ${directory || "."}`);
+  }
   let sourceBytes = 0, bodyBytes = 0;
   for (const [index, row] of manifest.cases.entries()) {
     assert.equal(row.index, index);

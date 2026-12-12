@@ -16,7 +16,7 @@ clean-installed package/bin smoke is separate. This manual also describes delive
 hugr-lean filter --command 'cargo build' [--exit-code 0] [--complete] [--terminal-rendered]
 hugr-lean filter --format json --exit-code 0 --complete
 hugr-lean filter --format accessibility-scope --scope-ref REF --exit-code 0 --complete
-hugr-lean recall ID [--lines A-B] [--directory PATH]
+hugr-lean recall ID [--lines A-B | --find TEXT] [--directory PATH]
 hugr-lean raw list [--directory PATH]
 hugr-lean raw get ID [--directory PATH]
 hugr-lean raw purge [--directory PATH]
@@ -40,6 +40,7 @@ hugr-lean --version
 - Raw defaults are 64 MiB serialized records and seven-day lazy TTL. Callers must restrict ACLs on every OS; see [raw manual](../raw/MANUAL.md) and [coverage](../../docs/COVERAGE.md) for the implemented-versus-installed evidence boundary.
 
 - `recall ID` prints the stored original, or a 1-based inclusive `A-B`, `A-` or `A` line range.
+- `recall ID --find TEXT` searches a case-sensitive literal and returns a bounded JSON view with original line numbers and two context lines on either side. It is mutually exclusive with `--lines`; no regex or shell interpretation is used. See the [raw search contract](../raw/MANUAL.md#recall-and-privacy). A valid search with zero matches is different from an unavailable record; it does not establish that semantically related content is absent.
   A `gh-actions:ID` receipt selects `~/.cache/hugr-lean/gh-actions` automatically;
   ordinary IDs retain the default raw directory. An explicit `--directory` overrides
   the directory for either form.
@@ -269,6 +270,10 @@ descriptors are not admitted. A recognized complete successful JSON document may
 use shared lexical values, row schemas, string prefixes and exact URL recipes
 when the result is smaller. This is a display notation, not valid ordinary JSON.
 Failures, malformed/unsupported responses and unhelpful views remain native.
+The current candidate also preserves the original when a decoded JSON string
+(including an object key) equals an `@N` reference actually emitted in the
+selected view. This prevents literal/reference collisions; no model-specific
+configuration is required.
 
 If exact original bytes are needed, use native redirection or a pipe at capture
 time. The display itself is not a byte-exact whitespace archive, and there is no
@@ -389,8 +394,9 @@ native reports and build artifacts and verify progress before exit.
 
 ESLint 9.37.0 uses the same foreground activation for direct `eslint` commands
 and literal lint scripts under Bun, npm, pnpm, Yarn Classic, and Yarn 4 with the
-`node-modules` linker. Lean forwards diagnostics and removes only the closing
-blank newline of a complete warning-only Stylish report on exit zero. Colors,
+`node-modules` linker. The foreground report retains the exact native transcript,
+including its closing newline; removing that newline showed no input-token gain
+in the model-utility audit. The separate explicit ESLint profile is unchanged. Colors,
 warning paths, messages, rule names, and fix counts stay in their original
 order. Failures, custom output, other formatters, and ambiguous launchers keep
 their native transcript. The direct `eslint` shim is staged when `hugr-lean on`

@@ -3,7 +3,7 @@ import { filterStructured } from "../core/structured.js";
 import { filterAutomatic } from "../core/automatic.js";
 import { filterMcpResult } from "./automatic-mcp.js";
 import type { FilterResult, Observation } from "../core/types.js";
-import { RawStore, recallLines } from "../raw/index.js";
+import { RawStore, recallFind, recallLines } from "../raw/index.js";
 import { recoveryLine, summarize } from "../core/summarize.js";
 import { parseOptions, type PluginOptions } from "./config.js";
 
@@ -70,22 +70,31 @@ export function createAfterHook(options: PluginOptions = {}, dependencies: Depen
         const literal = args.command.trimStart();
         if (options.excludeCommands?.some((prefix) => literal === prefix || (literal.startsWith(prefix) && /^[ \t]/.test(literal.slice(prefix.length))))) return;
       }
-      let text = original, stored: string | undefined;
+      let text = original, stored: string | undefined, acceptedReduction = false;
       const result = lossless();
       if (isRecord(result) && (result.status === "reduced" || result.status === "normalized") && typeof result.replacement === "string") {
         const after = Buffer.byteLength(result.replacement, "utf8");
         if (before === result.inputBytes && after === result.outputBytes && after < before && result.replacement.length && (result.status !== "reduced" || (typeof result.profile === "string" && result.profile.length))) {
-          // Opt-in `raw` persists material lossless changes; the ID is reused if a summary follows.
+          // Opt-in `raw` persists material changes; reuse this ID if summary analysis needs recall.
           if (options.raw && store && before - after >= 1024 && (before - after) / before >= 0.1) stored = await store.put(original);
           text = result.replacement;
+          acceptedReduction = result.status === "reduced";
         }
       }
       if (summarizing && typeof tool === "string" && SUMMARIZED.includes(tool) && !options.structuredTools?.some((entry) => entry.tool === tool)) {
         const summary = summarize({ tool, output: text, ...(args ? { args } : {}), metadata, automatic: false }, options.summarize);
-        if (summary.status === "rewritten") text = summary.replacement;
+        // Keep an accepted profile's whole presentation; analysis still owns the existing recall trigger.
+        if (summary.status === "rewritten" && !acceptedReduction) text = summary.replacement;
         else if (summary.status === "summarized" && store) {
-          // The complete original, before any rewrite, is what recall returns. Storage failure keeps `text`.
-          try { text = summary.replacement + recoveryLine(stored ?? await store.put(original)); } catch { /* keep text */ }
+          // Recall always returns the complete original, before either pipeline changed it.
+          try {
+            const presentation = acceptedReduction ? text : summary.replacement;
+            const recovered = presentation + recoveryLine(stored ?? await store.put(original));
+            text = Buffer.byteLength(recovered, "utf8") < before ? recovered : original;
+          } catch {
+            // A profile that needs the old recovery path cannot silently lose its original.
+            if (acceptedReduction) text = original;
+          }
         }
       }
       if (text !== original && Buffer.byteLength(text, "utf8") < before && output.output === original) output.output = text;
@@ -106,18 +115,21 @@ function summaryStore(options: PluginOptions, injected?: Pick<RawStore, "put">):
 /** OpenCode plugin tool; legacy JSON-schema args keep this package free of a zod dependency. */
 export function createRecallTool(store: Pick<RawStore, "get">) {
   return {
-    description: "Fetch the complete original output of a tool call that HuGR-Lean summarized. Use this lean_recall tool with the id from its last line `[full output: hugr-lean recall <id>]`, or run `hugr-lean recall <id>` in a shell. Optionally pass lines as a 1-based inclusive range like \"120-240\" (empty string for everything).",
+    description: "Fetch the complete original output of a tool call that HuGR-Lean summarized. Use this lean_recall tool with the id from its last line `[full output: hugr-lean recall <id>]`, or run `hugr-lean recall <id>` in a shell. Optionally pass lines as a 1-based inclusive range like \"120-240\" (empty string for everything). Alternatively, find searches a case-sensitive literal from the task or visible output, returning JSON with original line numbers and 2 context lines, at most 10 ranges and 8192 bytes. Check status/truncated before treating results as complete; find and lines are mutually exclusive.",
     args: {
       id: { type: "string", description: "32 hex characters from the recovery line" },
       lines: { type: "string", description: "Optional line range such as 120-240, 120- or 120; empty for the whole output" },
+      find: { type: "string", description: "Optional literal text, 1-256 UTF-8 bytes without CR/LF; case-sensitive, not a regex. Cannot combine with lines." },
     },
     async execute(args: unknown): Promise<string> {
-      const { id, lines } = isRecord(args) ? args : {};
+      const { id, lines, find } = isRecord(args) ? args : {};
       if (typeof id !== "string") throw new TypeError("id is required");
       if (lines !== undefined && typeof lines !== "string") throw new TypeError("lines must be a string");
+      if (find !== undefined && typeof find !== "string") throw new TypeError("find must be a string");
+      if (lines !== undefined && find !== undefined) throw new Error("find and lines are mutually exclusive");
       const text = await store.get(id.trim());
       if (text === undefined) return "unavailable: the original expired or was evicted from the local store";
-      return recallLines(text, lines);
+      return find === undefined ? recallLines(text, lines) : recallFind(text, find);
     },
   };
 }

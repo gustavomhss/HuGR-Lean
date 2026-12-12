@@ -1,5 +1,19 @@
 # HuGR-Lean: completion plan
 
+## Current product direction — 12 December 2026
+
+The owner's direction is to remove routine noise from the presentation, keep
+failure text and its diagnostic details as originally produced, and retain the
+original for normal investigation. Full or partial raw access is expected use.
+A 70–90% reduction is a goal for sufficiently noisy output, not a universal gate.
+
+The [bounded product integration](docs/plans/LEAN-NOISE-EDITOR-DELIVERY.md) brings
+the validated preservation, recall, composition and TAP corrections directly onto
+the delivery branch. The historical model campaigns and unpromoted JSON/read
+experiments remain on their own branches. Completion is a reviewed product diff,
+focused and installed recovery checks, and Linux CI on this candidate; no further
+model collection is part of this step. Publication remains a separate action.
+
 ## Scope of this plan
 The frozen profile and exact-evidence rules below describe the conservative filtering pipeline.
 Default summarize mode has a separate lossy/recovery contract in the [core manual](src/core/MANUAL.md)

@@ -15,5 +15,5 @@ test("public package entrypoints and their complete runtime export lists are pin
   });
   assert.deepEqual(Object.keys(root), ["default"]);
   assert.deepEqual(Object.keys(core), ["defaultSummarizeOptions", "filter", "filterAutomatic", "filterStructured", "getProfiles", "recoveryLine", "structuredFormats", "summarize", "tokenizeCommand"]);
-  assert.deepEqual(Object.keys(raw), ["RawStore", "defaultRawDirectory", "recallLines"]);
+  assert.deepEqual(Object.keys(raw), ["RawStore", "defaultRawDirectory", "recallFind", "recallLines"]);
 });
