@@ -109,9 +109,10 @@ jobs:
             --published-tarball "$RUNNER_TEMP/utility-fixes/evidence/packages/published/hugr-lean-0.8.0.tgz" \
             --candidate-tarball "$RUNNER_TEMP/utility-fixes/evidence/packages/candidate/hugr-lean-0.8.0.tgz" \
             --output "$RUNNER_TEMP/utility-fixes/evidence/fixtures"
-      - name: Measure only the frozen affected cases with Muse
+      - name: Historical affected-case Muse collection (closed)
         id: inference
-        if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[lean-utility-fixes-muse]')
+        # Preserve the frozen experiment; the campaign needs no further collection.
+        if: ${{ false }}
         env:
           OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
         run: |
@@ -139,7 +140,8 @@ jobs:
           retention-days: 90
 
   continue-measurement:
-    if: contains(github.event.head_commit.message, '[lean-utility-fixes-resume]')
+    # All scheduled slots were accounted for; retain this historical executor only.
+    if: ${{ false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     env:
@@ -208,9 +210,9 @@ jobs:
             --package "$RUNNER_TEMP/utility-fixes-continuation/candidate/node_modules/hugr-lean" \
             --freeze-plan
           cmp docs/evidence/model-utility-fixes/continuation-plan.json "$RUNNER_TEMP/utility-fixes-continuation/evidence/continuation-plan.json"
-      - name: Collect only the 60 unfinished slots with Muse
+      - name: Historical continuation Muse collection (closed)
         id: continuation
-        if: github.run_attempt == 1
+        if: ${{ false }}
         env:
           OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
         run: |

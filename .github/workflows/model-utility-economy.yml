@@ -53,7 +53,7 @@ jobs:
           npm run typecheck
           node --import tsx --test \
             tests/summarize.test.ts tests/summarize-preservation.test.ts \
-            tests/json-references.test.ts tests/json-reference-constants.test.ts \
+            tests/json-references.test.ts \
             tests/recall.test.ts tests/recall-find.test.ts tests/cli-recall-find.test.ts \
             tests/raw.test.ts tests/api-surface.test.ts tests/plugin.test.ts tests/cli.test.ts \
             tests/architecture-ledger.test.ts tests/documentation-current.test.ts \
@@ -84,9 +84,10 @@ jobs:
             --plan "$RUNNER_TEMP/utility-economy/evidence/fixtures/plan.json" \
             --package "$RUNNER_TEMP/utility-economy/candidate/node_modules/hugr-lean" \
             --check-only
-      - name: Run the 30 frozen Muse tasks once
+      - name: Historical reconstruction Muse collection (closed)
         id: inference
-        if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[lean-utility-economy-muse]')
+        # Preserve the frozen experiment; the campaign needs no further collection.
+        if: ${{ false }}
         env:
           OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
         run: |

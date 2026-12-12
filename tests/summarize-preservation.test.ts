@@ -251,12 +251,12 @@ test("a partial read keeps a whole first Unicode row even when it exceeds half t
     assert.ok(bytes(result.replacement) > cap / 2 && bytes(result.replacement) <= cap);
     assert.ok(result.replacement.includes(first));
     assert.doesNotMatch(result.replacement, /\ufffd/);
-    assert.match(result.replacement, /Showing lines 9999998-9999998\. Use offset=9999999 to continue/);
-    assert.ok(!result.replacement.includes("\nnext\n"));
+    assert.match(result.replacement, /Showing lines 9999998-9999999\. Use offset=10000000 to continue/);
+    assert.ok(result.replacement.includes(readLineNumbers ? "\n9999999: next\n" : "\nnext\n"));
   }
 });
 
-test("a smaller partial read stores the entire original and recalls both near and distant omissions", async () => {
+test("a partial read stores the entire original and recalls both visible and distant source rows", async () => {
   const rows = Array.from({ length: 220 }, (_, i) => `const item_${i + 1} = "${"🧭é".repeat(12)}";`);
   rows[64] = 'const formerPreview = "keep-original-line-65";';
   rows[176] = 'const distant = "keep-original-line-177";';
@@ -268,8 +268,9 @@ test("a smaller partial read stores the entire original and recalls both near an
   assert.equal(saved, original);
   assert.equal(output.metadata, metadata);
   assert.ok(output.output.endsWith(recoveryLine(id)));
-  assert.ok(bytes(output.output) <= 4096 + bytes(recoveryLine(id)));
-  assert.doesNotMatch(output.output, /keep-original-line-(65|177)/);
+  assert.ok(bytes(output.output) <= 8192 + bytes(recoveryLine(id)));
+  assert.match(output.output, /keep-original-line-65/);
+  assert.doesNotMatch(output.output, /keep-original-line-177/);
   const recall = createRecallTool({ get: async () => saved });
   assert.equal(await recall.execute({ id }), original);
   for (const line of [65, 177]) {

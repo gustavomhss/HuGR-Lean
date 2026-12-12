@@ -1,5 +1,4 @@
 import { filterAutomatic } from "./automatic.js";
-import { readLocators, readNavigation } from "./read-navigation.js";
 import { summarizeFailedTap } from "./tap-summary.js";
 
 /** Byte budgets are UTF-8; cuts never split a UTF-16 surrogate pair. */
@@ -10,7 +9,7 @@ export interface SummarizeOptions {
   readonly tailBytes?: number;
   /** Budget for warning lines, and for failure lines of a command that exited 0. */
   readonly errorBytes?: number;
-  /** Maximum read replacement budget, including wrapper/suffix but excluding recall; partial views target half. */
+  /** Read replacement budget, including wrapper/suffix but excluding recall; refuses if no whole row fits. */
   readonly readCapBytes?: number;
   readonly webfetchCapBytes?: number;
   /** Keep the host's `N: ` read prefixes instead of compacting them into one header line. */
@@ -191,38 +190,11 @@ function summarizeRead(text: string, o: Required<SummarizeOptions>): { text: str
   };
   // The cap excludes the recovery line, but includes the full wrapper and mandatory suffix.
   // If not even one intact source row fits, leave the original rather than inventing a partial row.
-  const minimum = bytes(partial(1));
-  if (content.length < 2 || minimum > o.readCapBytes) return { reason: "read_cap_unsatisfiable" };
-  // A partial view can be repeated with the next recovery call. Keep its prefix
-  // smaller, while admitting one intact row whenever it fits the configured cap.
-  const partialCap = Math.max(minimum, Math.floor(o.readCapBytes / 2));
-  // Navigation uses literal lines and original observation coordinates, not a syntax tree
-  // or the task's question. Host read offsets and raw recall line ranges are different.
-  const path = /^<path>([^\n]*)<\/path>/.exec(prefix)?.[1] ?? "";
-  if (/\.(?:[cm]?[jt]s|[jt]sx)$/iu.test(path)) {
-    const source = rows.map((row, index) => row.slice(`${start + index}: `.length));
-    const locators = readLocators(source, start, prefix.split("\n").length);
-    const navigationFooter = (count: number) => `(PARTIAL view. Prefix source lines ${start}-${start + count - 1}. Host read offset=${start + count} continues the source file.)`;
-    const prefixCount = (budget: number) => {
-      let low = 1, high = content.length - 1;
-      while (low < high) {
-        const middle = Math.ceil((low + high) / 2);
-        if (bytes(render(middle, navigationFooter(middle))) <= budget) low = middle; else high = middle - 1;
-      }
-      return low;
-    };
-    // Prefer all matching lines over a larger prefix. Only sample the index when even
-    // a one-row prefix cannot coexist with it; the sample then spans the entire capture.
-    for (const [ratio, completeOnly] of [[1 / 2, true], [1 / 4, true], [0, true], [1 / 4, false]] as const) {
-      const count = prefixCount(partialCap * ratio), base = render(count, navigationFooter(count));
-      const navigation = readNavigation(locators, count, partialCap - bytes(base) - 1, completeOnly);
-      if (navigation) return { text: render(count, `${navigation}\n${navigationFooter(count)}`), lossy: true };
-    }
-  }
+  if (content.length < 2 || bytes(partial(1)) > o.readCapBytes) return { reason: "read_cap_unsatisfiable" };
   let low = 1, high = content.length - 1;
   while (low < high) {
     const middle = Math.ceil((low + high) / 2);
-    if (bytes(partial(middle)) <= partialCap) low = middle; else high = middle - 1;
+    if (bytes(partial(middle)) <= o.readCapBytes) low = middle; else high = middle - 1;
   }
   return { text: partial(low), lossy: true };
 }

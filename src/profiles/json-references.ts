@@ -109,7 +109,7 @@ export function jsonReferences(output: string): string | undefined {
     const baseline = replacement === undefined ? size : Buffer.byteLength(replacement);
     if (baseline - Buffer.byteLength(candidate) >= minimumLayoutSavings) replacement = candidate;
     if (layout.derivedDefinitions.size) {
-      const derivedHeading = heading + ' In %N, [key,value] fixes a field and [key,prefix,anchor,suffix] builds a string from the named field.';
+      const derivedHeading = heading + ' In %N, [key,value] fixes a field and [key,prefix,anchor,suffix] builds a URL from the named field.';
       const rows = layout.definitions.map((definition, index) => layout.derivedDefinitions.get(index) ?? definition);
       const body = render(root, "derived");
       const reachable = [...definitions.slice(1), ...rows]
