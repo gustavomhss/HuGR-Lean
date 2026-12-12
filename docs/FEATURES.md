@@ -9,24 +9,13 @@ with archive qualification and registry readback recorded in the
 [distribution ledger](DISTRIBUTION.md#published-090--artifact-identity). The tables
 describe current delivery source, with later unreleased additions marked separately.
 
-**Unreleased delivery addition after the 0.9.0 cut:** the source adds a
-[readable Deployment inventory](KUBECTL-DEPLOYMENTS.md) on one existing generic
-Linux Bash capture route. Complete original status blocks and verified full-output
-recall are retained. This does not add an automatic registry entry or qualify
-arbitrary Kubernetes commands. This implementation is absent from the published
-0.9.0 release.
-
-The subsequent [ReplicaSet summary](KUBECTL-REPLICASETS.md) uses that same explicit
-capture with its own command/source grammar. It preserves the complete original
-owner-reference array and status, displays only a declared Deployment controller
-reference and provides verified default raw recall. It is also unreleased and
-absent from the published 0.9.0 archive.
-
-The separate unreleased [Node summary](KUBECTL-NODES.md) retains original
-labels/spec and every non-image status value. Known image catalogs become
-entry counts; their details remain in verified full JSON. One literal
-cluster-wide command is admitted without health or scheduling inference. This
-implementation is also absent from the published 0.9.0 archive.
+**Next 0.10.0 candidate, not yet published:** the source adds readable Deployment,
+ReplicaSet and Node inventories, Vitest/Playwright JSON reports and completed
+Terraform/OpenTofu plan events on the existing explicit Linux Bash capture.
+These are separate captured-document selectors with verified original recall,
+not new registry or activation IDs. Final integrated CI and installed byte results
+remain pending in the [finite closeout](plans/operation-dominance/CLOSEOUT-2026-12.md).
+All five additions are absent from the published 0.9.0 archive.
 
 **Historical delivery closeout, 8 December 2026.** The delivery manifest was
 **v0.8.0**; [#232 merged after exact-artifact qualification](DISTRIBUTION.md#qualified-080-candidate--immutable-rehearsal-evidence).
@@ -41,7 +30,8 @@ and [research history](RESEARCH.md).
 **Status vocabulary:** published = versioned release evidence; integrated = committed source,
 not necessarily published; registered = actual default runtime registration in delivery source;
 identity = recognized grammar with no approved plaintext reduction; research PASS = qualified
-named experiment only; HOLD/STOP = not promoted; pending = not integrated. A command name,
+named experiment only; HOLD/STOP = not promoted; pending = the named integration,
+qualification or publication step is still open. A command name,
 fixture directory or decoder is not an assertion of universal compaction.
 
 ## Product surfaces
@@ -58,6 +48,23 @@ fixture directory or decoder is not an assertion of universal compaction.
 | `on/off/status`, `launch`, `terminal`, `hugr-lean-shell` | [activation and execution](../src/cli/MANUAL.md#global-activation) | Managed shell/terminal boundaries; literal executable/argv, native fallback, descriptor and process checks. |
 | `recover kubectl-pods-json[-v2]` | [CLI recovery](../src/cli/MANUAL.md#candidate-pod-json-recovery) | Integrated standalone decoders; only v2 native compaction enabled, v1 decoder is retained compatibility/research. |
 
+## Captured document reports — 0.10.0 candidate
+
+The following source integrations compose in
+[`captured-document.ts`](../src/cli/captured-document.ts), separately from the six
+mechanical inventories below. The existing explicit Linux Bash capture requires
+complete exit-zero stdout, empty process stderr and verified default raw recovery.
+Each literal command and bounded source grammar is documented in its scope guide.
+Final candidate qualification is pending; source registration is not publication.
+
+| Report | Preserved evidence and scope |
+| --- | --- |
+| [Deployments](KUBECTL-DEPLOYMENTS.md) | Resource identity and complete original status, including conditions and unknown fields. |
+| [ReplicaSets](KUBECTL-REPLICASETS.md) | Declared Deployment controller reference, complete owner-reference array and status. |
+| [Nodes](KUBECTL-NODES.md) | Original labels/spec and every non-image status value; known image-catalog entry counts with details in raw, without health/scheduling inference. |
+| [Vitest / Playwright JSON](TEST-REPORTS.md) | Known passes may shorten; original retry/flaky/skip/diagnostic/unknown records and reporter metadata remain. No inferred missing attempt history; Jest remains native. |
+| [Terraform / OpenTofu plan events](IAC-PLAN-EVENTS.md) | Original timestamp/address/action/reason/provider lexemes, replacement/count reconciliation and all other event lines literal. No state/saved-plan/apply or streaming expansion. |
+
 ## Default profile registry
 
 Exact order in [profiles/index.ts](../src/profiles/index.ts) (22 IDs).
@@ -73,7 +80,7 @@ profile needs complete exit-zero observations; the ordinary core does not run a 
 | `pytest` | Recognized wrapped passing progress; preserve skips/warnings/summary. |
 | `go-test-verbose` | Bounded Go text test grammar; retain nested/parallel evidence. |
 | `jest` | Identity for admitted plaintext; safe presentation normalization separate. |
-| `vitest` | Identity for admitted plaintext; separate terminal route is not this profile. |
+| `vitest` | Identity for admitted plaintext; separate terminal and candidate JSON capture routes are not this profile. |
 | `git-status` | English human status, enumerated advice only; conflicts and associations remain. |
 | `rg` | Unambiguous numbered matches, consecutive same-path grouping. |
 | `tsc` | Bounded verbose reference builds, repeated timestamp prefixes. |
@@ -145,12 +152,12 @@ is the executable/argv/configuration contract, not this inventory.
 | `pnpm` | Admitted local run scripts; configuration restrictions. |
 | `yarn` | Admitted local run scripts; configuration restrictions. |
 | `vite` | Narrow producer-aware foreground reports; fixture exact-only status is separate. |
-| `vitest` | Narrow foreground report route, not plain profile reduction. |
+| `vitest` | Narrow foreground report route; the 0.10.0 candidate JSON report uses separate captured-document selection, not a new shim. |
 | `eslint` | Version 0.9.0 preserves the complete foreground transcript; the explicit profile remains separate. |
 | `docker` | Published in v0.8.0: literal default ps tables, prompt/descriptor guards. |
 | `turbo` | Published in v0.8.0: complete captured stdout; direct interactive stays native. |
 | `curl` | Literal foreground HTTPS JSON in v0.8.0; v0.9.0 adds [canonical GraphQL GET and literal POST](GRAPHQL.md) with verified original recall. Ordinary pipes/files and unsupported POST stay native. |
-| `kubectl` | Published in v0.8.0: bounded Linux Pod JSON v2 and exact self-contained recovery. Unreleased after the 0.9.0 cut: [Deployment](KUBECTL-DEPLOYMENTS.md), [ReplicaSet](KUBECTL-REPLICASETS.md) and [Node](KUBECTL-NODES.md) summaries on explicit generic Bash capture with original diagnostic evidence and verified raw recall. Node image catalogs are counted; other Node status values remain original. |
+| `kubectl` | Published in v0.8.0: bounded Linux Pod JSON v2 and exact self-contained recovery. The unpublished 0.10.0 candidate adds [Deployment](KUBECTL-DEPLOYMENTS.md), [ReplicaSet](KUBECTL-REPLICASETS.md) and [Node](KUBECTL-NODES.md) summaries on explicit generic Bash capture with original diagnostic evidence and verified raw recall. Node image catalogs are counted; other Node status values remain original. |
 | `gh` | Published in v0.8.0: bounded foreground-terminal matrix-log view, verified local receipt and exact recovery. #233 integrated the additional qualified Linux Bash captured-shell entry (including global activation). Ordinary non-TTY producer shim and unqualified hosts stay native; see the [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). |
 
 Configured Zsh shell selection and managed terminal are separate entry paths, not extra
@@ -219,7 +226,9 @@ links each finite case, producer pin and limitation.
 | `webpack` | Identity-only corpus |
 | `yarn-install` | Identity-only corpus |
 
-Corpus classification is not the same as separately qualified native Bun/Vite/etc. routes.
+Corpus classification is not the same as separately qualified native Bun/Vite/etc.
+routes or the candidate Playwright JSON captured-document view. The original
+identity-only corpus and all registry/activation arrays remain unchanged.
 
 ## Research and pending integration
 
@@ -231,6 +240,9 @@ Corpus classification is not the same as separately qualified native Bun/Vite/et
 | Guarded request transport / Git context | Research PASS: #218, 18 real receipts, 71.89% complete tokens, all 288 facts and nine answer pairs exact; not enabled | [terminal report](plans/observed-output/GIT-GUARDED-MATCHED-RESULTS.md) |
 | CDP continuous events / WebSocket / SSE | Unqualified and inactive | [research](RESEARCH.md#cdp-websocket-and-sse-events) |
 | Kubernetes describe and v1 JSON | Historical research; v1 decoder retained; no native compaction | [research](RESEARCH.md#historical-kubernetes-alternatives) |
+| W03 readable test reports | Integrated in the unpublished 0.10.0 candidate; final CI/installed qualification pending; historical codecs remain research | [delivery](plans/operation-dominance/W03-TEST-REPORTS-DELIVERY.md) |
+| W04 completed IaC plan events | Integrated in the unpublished 0.10.0 candidate; final CI/installed qualification pending; state/saved plans and streaming excluded | [delivery](plans/operation-dominance/W04-IAC-DELIVERY.md) |
+| SQL #243 | Archived unmerged at `fa77d868ca8c44add9fc87fe32abb28e778ecea1`; HOLD, no SQL runtime route | [finite disposition](RESEARCH.md#december-closeout--0100-candidate) |
 
 Update the ledger in the same change that modifies a registry, activation program, corpus
 classification, delivery/release boundary or research decision. The inventory regression test

@@ -2,9 +2,34 @@
 
 ## Dependency edges
 - Inbound: [core engine](../core/engine.ts) imports the registry; [runner](../../tests/runners.test.ts)/[format](../../tests/formats.test.ts) tests exercise individual parsers; [plugin tests](../../tests/plugin.test.ts) exercise production composition.
+- Separate inbound edge: the CLI `test-report-summary.ts` and
+  `iac-event-summary.ts` selectors defer loading their pure helpers until
+  successful document reduction. Their source grammars do not change core,
+  plugin or default automatic selection; the CLI owns capture and full raw.
 - Outbound: core command/lines/types, family delegates and runner-utils/go-mode/json-layout helpers; no runtime filesystem/network dependencies. Developer corpus/fixture I/O stays outside this module.
 
 ## Change impact
+
+- `test-report-summary.ts` can misclassify a final pass as silent, discard an
+  earlier failure or attach a diagnostic to the wrong suite/test. Preserve whole
+  critical/unknown record spans and source pointers, plus original root/suite
+  values. Keep counts reporter-owned, distinguish Vitest suite counts from file
+  counts, and test retries, skips/todo, logs, annotations and attachments with
+  the independent retained-source oracle and meaningful mutations. Legacy plain
+  Jest/Vitest whole-row retention remains unchanged.
+
+- `iac-event-summary.ts` can hide diagnostic/unknown events, change planned
+  actions or misattribute a resource address. Keep every literal event in order
+  and every displayed change field as its original lexeme; malformed changes
+  must not disappear from summary accounting. Recheck version/summary closure,
+  counts, output tails, missing reasons and the literal-event deletion mutant.
+  Changing the pure grammar does not admit apply/destroy or widen capture.
+
+- Both new helpers depend on CLI-verified full recovery and the smaller complete
+  view including its footer. Changes crossing the selector/raw boundary require
+  the readable-report installed proof as well as pure preservation tests. A
+  unit test or historical codec result does not establish installed transport,
+  publication or CI qualification for a new candidate.
 
 - `kubectl-nodes.ts` affects only the Node document route. Losing unknown status
   values, labels/spec or condition text can remove diagnostic/scheduling evidence.

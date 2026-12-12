@@ -1,6 +1,36 @@
 # Changelog
 
-## Unreleased
+The next version is 0.10.0, not yet published. Final integrated CI and versioned
+archive qualification remain pending; dated sections below describe version scope.
+
+## 0.10.0 — 2026-12-12
+
+### Readable JSON test reports
+
+- Add the exact captured commands `vitest run --reporter=json --config vitest.config.mjs`
+  and `playwright test --reporter=json --config playwright.config.cjs`, using
+  retained Vitest 3.2.4 and Playwright 1.56.1 sources.
+- Abbreviate only known passes without reported diagnostics. Preserve complete
+  retry/flaky/skip records, prior failure messages, logs, attachments and unknown
+  fields with their source association; do not infer missing attempt history.
+- Keep reporter counts and metadata as original JSON values. Jest, failed
+  commands, process stderr and unsupported reports remain native. Publish a
+  smaller view only after verified full-original storage and default recall.
+
+### Readable IaC plan events
+
+- Add two literal Terraform/OpenTofu plan commands with the archived
+  `-input=false -refresh=false -lock=false -json -out=change.plan` arguments and
+  matching Terraform 1.11.4 / OpenTofu 1.9.1 event identities.
+- Preserve each known change's original timestamp, address, action, reason and
+  provider lexemes. Keep all other events literal, including diagnostics,
+  unknown events, output/sensitivity metadata and tails, in original order.
+- Reconcile native plan counts, counting a replacement as one event that
+  contributes to both add/remove totals. Unknown or contradictory changes
+  preserve the whole source. State, saved-plan and apply routes remain outside
+  this completed-event addition.
+- Reuse the existing captured-document boundary and verified default raw
+  recovery. No new producer collection, external model or codec dependency.
 
 ### Node inventory summaries
 
@@ -40,6 +70,15 @@
   storage and nonprofitable views retain their original output.
 - Reuse the existing GH capture guard and document lifecycle through shared
   CLI selectors. No new activation, foreground route, raw namespace or decoder.
+
+### Qualification and research disposition
+
+- Add a `readable-reports` native Linux release lane over the exact checked
+  archive alongside the six existing lanes; retain the canonical general
+  Linux/macOS/Windows matrix and registry byte-readback publication gate.
+- Close the bounded W03/W04 delivery scope without importing historical codec
+  scores. Archive SQL research #243 unmerged on its unchanged HOLD head;
+  no SQL runtime route is activated.
 
 ## 0.9.0 — 2026-12-12
 

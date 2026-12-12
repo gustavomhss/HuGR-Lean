@@ -1,5 +1,30 @@
 # Delivery status
 
+## Next 0.10.0 candidate — 2026-12-12
+
+- **Not yet published:** 0.9.0 remains the versioned npm/GitHub baseline below.
+  The 0.10.0 candidate has no publication receipt or qualified release digest yet.
+- **Candidate scope:** [Deployment](KUBECTL-DEPLOYMENTS.md) #257,
+  [ReplicaSet](KUBECTL-REPLICASETS.md) #258 and [Node](KUBECTL-NODES.md) #259
+  inventories, plus readable [Vitest/Playwright reports](TEST-REPORTS.md) and
+  completed [Terraform/OpenTofu plan events](IAC-PLAN-EVENTS.md). The latter two
+  source integrations are pending final CI and installed qualification. The
+  reviewed #260 setup/uninstall documentation remains part of the integration base.
+- **Process and recovery contract:** the five additions select documents on the
+  existing explicit Linux Bash capture, with complete exit-zero stdout, empty
+  process stderr and verified original raw before replacement. Registry arrays,
+  activation programs, native arguments, process status and unsupported-boundary
+  behavior do not expand.
+- **Finite closeout:** the [delivery ledger](plans/operation-dominance/CLOSEOUT-2026-12.md)
+  binds the accepted scope and pending evidence. SQL #243 is archived unmerged
+  at its unchanged HOLD head; no SQL runtime route is promoted. Historical
+  research codecs, scores and broader W00–W09 candidates remain separate.
+- **Pending qualification:** final integrated Linux CI, ordinary installed-package
+  original/recall evidence and installed byte results are still open. Publication
+  requires the canonical general Linux/macOS/Windows checks and seven native
+  Linux lanes over one exact closed archive: the six existing lanes plus
+  `readable-reports`. A candidate source check is not that release receipt.
+
 ## Current 0.9.0 publication — 2026-12-12
 
 - **Published:** [v0.9.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.9.0) is the latest GitHub release and npm registry version, confirmed on 12 December 2026. The tag identifies `493d56c78123c182305ed09e36a02ac6ed3a61e5`.

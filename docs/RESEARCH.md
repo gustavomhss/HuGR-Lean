@@ -2,6 +2,32 @@
 
 Status overlay, 8 December 2026. **Merged research is not automatically enabled product functionality.** This index preserves historical reports while identifying later bounded promotions. It neither widens admission policy nor opens a new model campaign.
 
+## December closeout — 0.10.0 candidate
+
+The [finite delivery ledger](plans/operation-dominance/CLOSEOUT-2026-12.md), dated
+12 December 2026, records the owner's bounded closeout. The latest published
+artifact remains 0.9.0; the 0.10.0 candidate is not yet published. The following
+source integrations are pending final integrated CI and installed qualification,
+with no installed byte results claimed in this overlay.
+
+| Research lane | Current finite disposition |
+| --- | --- |
+| W03 test reports / #241 | Readable Vitest/Playwright source integration in the 0.10.0 candidate, using retained reporter captures. Diagnostics, retries and skips remain original; Jest stays native. [Delivery](plans/operation-dominance/W03-TEST-REPORTS-DELIVERY.md) · [source pins](../fixtures/test-reports/SOURCES.md). |
+| W04 IaC events / #242 | Readable completed Terraform/OpenTofu plan events in the candidate, with original resource/action/reason/order evidence and literal other events. State, saved plans, apply and live streaming remain outside this scope. [Delivery](plans/operation-dominance/W04-IAC-DELIVERY.md) · [source pins](../fixtures/iac-events/SOURCES.md). |
+| SQL / #243 | Archived unmerged on 12 December 2026 at unchanged head `fa77d868ca8c44add9fc87fe32abb28e778ecea1`. The historical HOLD decision and all negative/incomplete evidence remain intact; no SQL runtime route is enabled. |
+
+The [SQL decision](https://github.com/gustavomhss/HuGR-Lean/blob/fa77d868ca8c44add9fc87fe32abb28e778ecea1/docs/plans/operation-dominance/W05-SQLITE-DECISION.md)
+and [archived PR #243](https://github.com/gustavomhss/HuGR-Lean/pull/243) close that
+tested research scope. No additional minor encoding/model campaign is a gate
+for this release. A future SQL operation needs its own useful product case.
+
+The three readable Kubernetes inventories are already source-integrated after
+the 0.9.0 cut and join the same unpublished candidate. Historical test-report and
+IaC codecs, token scores and inverse proofs remain research evidence for their
+named candidates; they are not reclassified as measurements of these new views.
+Broader W00–W09 operations remain future expansion. The original 8 December
+records below retain their scope and outcomes.
+
 ## GitHub Actions matrix logs
 
 Version 0.8.0 ships the foreground Bash/Zsh terminal route from [#217](https://github.com/gustavomhss/HuGR-Lean/pull/217) and the separately qualified generic Linux Bash captured-shell entry from #233 ([qualification](plans/GH-GENERIC-CAPTURE-CANDIDATE.md)); ordinary non-TTY direct Codex, OpenCode and other unqualified routes remain native. Supported use after global activation:

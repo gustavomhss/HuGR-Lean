@@ -1,0 +1,433 @@
+{
+  "schema": "hugr-lean/readable-test-report-fixtures/1",
+  "source": {
+    "repository": "https://github.com/gustavomhss/HuGR-Lean",
+    "commit": "cc15cd65dddce92e35d68240273332b06010d893",
+    "run": 48213436840,
+    "artifact": 16240893953,
+    "artifactSha256": "f18425e589e721c53ade29891ef8427c78cb5fb83d00a4dead08e72501f85926",
+    "reportFile": "source-report.json",
+    "reportSha256": "880c85cc585e1813065342e6901afdd0514704d13238885b8f24035a01198406",
+    "runnerLockSha256": "5900a3193cfd2125915079ebcef57b1faf7ac020a8bb2160b3212e1471846fa3",
+    "generator": "scripts/dominance/w03-third-holdout.mjs",
+    "scope": "Controlled historical runner workload captures; no new producer runs, production-distribution or current runner-version claim."
+  },
+  "cases": [
+    {
+      "id": "jest-small",
+      "family": "jest",
+      "argv": [
+        "jest",
+        "--runInBand",
+        "--json",
+        "--silent",
+        "--config",
+        "jest.config.cjs"
+      ],
+      "command": "jest --runInBand --json --silent --config jest.config.cjs",
+      "stdout": "captures/jest-small.stdout",
+      "stdoutBytes": 2822,
+      "stdoutSha256": "8fb26e2a474d3f2b75041426707437e34b83dc37f6064b2da1461fcab8fb22fc",
+      "stderr": "captures/jest-small.stderr",
+      "stderrBytes": 133,
+      "stderrSha256": "2c20ad65a27b7a5add812a41ff3224def1cade635054f2e03690fbf166bf42b7",
+      "status": 0,
+      "expected": "native",
+      "sourceReceipt": {
+        "file": "source-report.json",
+        "pointer": "/captures/0"
+      },
+      "producer": {
+        "version": "30.2.0",
+        "argv": [
+          "--runInBand",
+          "--json",
+          "--silent",
+          "--config",
+          "jest.config.cjs"
+        ],
+        "invocations": 1
+      }
+    },
+    {
+      "id": "jest-mixed",
+      "family": "jest",
+      "argv": [
+        "jest",
+        "--runInBand",
+        "--json",
+        "--silent",
+        "--config",
+        "jest.config.cjs"
+      ],
+      "command": "jest --runInBand --json --silent --config jest.config.cjs",
+      "stdout": "captures/jest-mixed.stdout",
+      "stdoutBytes": 44355,
+      "stdoutSha256": "bae9060d0f80d6eedbbe5ac665e57bcca539232ab11357e682c6052243afdb29",
+      "stderr": "captures/jest-mixed.stderr",
+      "stderrBytes": 259,
+      "stderrSha256": "807726b6c7ab1b1c723cb01f3071a6ffc5fc4d657794638b3313da993338c548",
+      "status": 0,
+      "expected": "native",
+      "sourceReceipt": {
+        "file": "source-report.json",
+        "pointer": "/captures/1"
+      },
+      "producer": {
+        "version": "30.2.0",
+        "argv": [
+          "--runInBand",
+          "--json",
+          "--silent",
+          "--config",
+          "jest.config.cjs"
+        ],
+        "invocations": 1
+      }
+    },
+    {
+      "id": "jest-retry-dense",
+      "family": "jest",
+      "argv": [
+        "jest",
+        "--runInBand",
+        "--json",
+        "--silent",
+        "--config",
+        "jest.config.cjs"
+      ],
+      "command": "jest --runInBand --json --silent --config jest.config.cjs",
+      "stdout": "captures/jest-retry-dense.stdout",
+      "stdoutBytes": 43502,
+      "stdoutSha256": "bdc73aae6c08c0993d0e82f7a0c6303037dc74b1b8c5b74bd17d838ba87a0c22",
+      "stderr": "captures/jest-retry-dense.stderr",
+      "stderrBytes": 16644,
+      "stderrSha256": "b554885d23dd7be68bf42301e5dd4b1529ab1a9d82e6664ba8dc6ba410a602fa",
+      "status": 0,
+      "expected": "native",
+      "sourceReceipt": {
+        "file": "source-report.json",
+        "pointer": "/captures/2"
+      },
+      "producer": {
+        "version": "30.2.0",
+        "argv": [
+          "--runInBand",
+          "--json",
+          "--silent",
+          "--config",
+          "jest.config.cjs"
+        ],
+        "invocations": 1
+      }
+    },
+    {
+      "id": "jest-failure",
+      "family": "jest",
+      "argv": [
+        "jest",
+        "--runInBand",
+        "--json",
+        "--silent",
+        "--config",
+        "jest.config.cjs"
+      ],
+      "command": "jest --runInBand --json --silent --config jest.config.cjs",
+      "stdout": "captures/jest-failure.stdout",
+      "stdoutBytes": 7067,
+      "stdoutSha256": "1a66638d358d4ca72db44997329e9f8220ff00ddf55a1111f493f398ec415855",
+      "stderr": "captures/jest-failure.stderr",
+      "stderrBytes": 1759,
+      "stderrSha256": "1fbcf73dcbaf11a4b6313ed8912f0a2929c657c3fafb9124b0817bf3824f1362",
+      "status": 1,
+      "expected": "native",
+      "sourceReceipt": {
+        "file": "source-report.json",
+        "pointer": "/captures/3"
+      },
+      "producer": {
+        "version": "30.2.0",
+        "argv": [
+          "--runInBand",
+          "--json",
+          "--silent",
+          "--config",
+          "jest.config.cjs"
+        ],
+        "invocations": 1
+      }
+    },
+    {
+      "id": "vitest-small",
+      "family": "vitest",
+      "argv": [
+        "vitest",
+        "run",
+        "--reporter=json",
+        "--config",
+        "vitest.config.mjs"
+      ],
+      "command": "vitest run --reporter=json --config vitest.config.mjs",
+      "stdout": "captures/vitest-small.stdout",
+      "stdoutBytes": 2223,
+      "stdoutSha256": "cd8fe26859b0b3875ebf52edb604d59beb190db9838bdb3b2ab3cfcff7d074f2",
+      "stderr": "captures/vitest-small.stderr",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 0,
+      "expected": "native",
+      "sourceReceipt": {
+        "file": "source-report.json",
+        "pointer": "/captures/4"
+      },
+      "producer": {
+        "version": "3.2.4",
+        "argv": [
+          "run",
+          "--reporter=json",
+          "--config",
+          "vitest.config.mjs"
+        ],
+        "invocations": 1
+      }
+    },
+    {
+      "id": "vitest-mixed",
+      "family": "vitest",
+      "argv": [
+        "vitest",
+        "run",
+        "--reporter=json",
+        "--config",
+        "vitest.config.mjs"
+      ],
+      "command": "vitest run --reporter=json --config vitest.config.mjs",
+      "stdout": "captures/vitest-mixed.stdout",
+      "stdoutBytes": 33471,
+      "stdoutSha256": "86c24992e9d86583e824aaf5b9d6ce74c3fc5987938336eeb54b7c3aec165d45",
+      "stderr": "captures/vitest-mixed.stderr",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 0,
+      "expected": "summary",
+      "sourceReceipt": {
+        "file": "source-report.json",
+        "pointer": "/captures/5"
+      },
+      "producer": {
+        "version": "3.2.4",
+        "argv": [
+          "run",
+          "--reporter=json",
+          "--config",
+          "vitest.config.mjs"
+        ],
+        "invocations": 1
+      }
+    },
+    {
+      "id": "vitest-retry-dense",
+      "family": "vitest",
+      "argv": [
+        "vitest",
+        "run",
+        "--reporter=json",
+        "--config",
+        "vitest.config.mjs"
+      ],
+      "command": "vitest run --reporter=json --config vitest.config.mjs",
+      "stdout": "captures/vitest-retry-dense.stdout",
+      "stdoutBytes": 30606,
+      "stdoutSha256": "b1218ffaf6354809c3f7aec4b7540b9a176feca8a6995931a83e6004fbf25558",
+      "stderr": "captures/vitest-retry-dense.stderr",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 0,
+      "expected": "summary",
+      "sourceReceipt": {
+        "file": "source-report.json",
+        "pointer": "/captures/6"
+      },
+      "producer": {
+        "version": "3.2.4",
+        "argv": [
+          "run",
+          "--reporter=json",
+          "--config",
+          "vitest.config.mjs"
+        ],
+        "invocations": 1
+      }
+    },
+    {
+      "id": "vitest-failure",
+      "family": "vitest",
+      "argv": [
+        "vitest",
+        "run",
+        "--reporter=json",
+        "--config",
+        "vitest.config.mjs"
+      ],
+      "command": "vitest run --reporter=json --config vitest.config.mjs",
+      "stdout": "captures/vitest-failure.stdout",
+      "stdoutBytes": 3331,
+      "stdoutSha256": "80bc166dcf6fbfcc273bdf875a9d5c4f549ab1298a1738a0f983a3dd87956d5d",
+      "stderr": "captures/vitest-failure.stderr",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 1,
+      "expected": "native",
+      "sourceReceipt": {
+        "file": "source-report.json",
+        "pointer": "/captures/7"
+      },
+      "producer": {
+        "version": "3.2.4",
+        "argv": [
+          "run",
+          "--reporter=json",
+          "--config",
+          "vitest.config.mjs"
+        ],
+        "invocations": 1
+      }
+    },
+    {
+      "id": "playwright-small",
+      "family": "playwright",
+      "argv": [
+        "playwright",
+        "test",
+        "--reporter=json",
+        "--config",
+        "playwright.config.cjs"
+      ],
+      "command": "playwright test --reporter=json --config playwright.config.cjs",
+      "stdout": "captures/playwright-small.stdout",
+      "stdoutBytes": 9367,
+      "stdoutSha256": "1ddaac16f8262df1287514ea19a11f591ee59b199a29c9018bab603bebf9b8a8",
+      "stderr": "captures/playwright-small.stderr",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 0,
+      "expected": "summary",
+      "sourceReceipt": {
+        "file": "source-report.json",
+        "pointer": "/captures/8"
+      },
+      "producer": {
+        "version": "1.56.1",
+        "argv": [
+          "test",
+          "--reporter=json",
+          "--config",
+          "playwright.config.cjs"
+        ],
+        "invocations": 1
+      }
+    },
+    {
+      "id": "playwright-mixed",
+      "family": "playwright",
+      "argv": [
+        "playwright",
+        "test",
+        "--reporter=json",
+        "--config",
+        "playwright.config.cjs"
+      ],
+      "command": "playwright test --reporter=json --config playwright.config.cjs",
+      "stdout": "captures/playwright-mixed.stdout",
+      "stdoutBytes": 144873,
+      "stdoutSha256": "a066f1d6999ed30385fc5a57de244ada751b2fe48be919c47990305ceaca3c04",
+      "stderr": "captures/playwright-mixed.stderr",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 0,
+      "expected": "summary",
+      "sourceReceipt": {
+        "file": "source-report.json",
+        "pointer": "/captures/9"
+      },
+      "producer": {
+        "version": "1.56.1",
+        "argv": [
+          "test",
+          "--reporter=json",
+          "--config",
+          "playwright.config.cjs"
+        ],
+        "invocations": 1
+      }
+    },
+    {
+      "id": "playwright-retry-dense",
+      "family": "playwright",
+      "argv": [
+        "playwright",
+        "test",
+        "--reporter=json",
+        "--config",
+        "playwright.config.cjs"
+      ],
+      "command": "playwright test --reporter=json --config playwright.config.cjs",
+      "stdout": "captures/playwright-retry-dense.stdout",
+      "stdoutBytes": 140029,
+      "stdoutSha256": "0cd1187cd5dae02698af35e18e0008df29a42b644942489e722ef84d12192d90",
+      "stderr": "captures/playwright-retry-dense.stderr",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 0,
+      "expected": "summary",
+      "sourceReceipt": {
+        "file": "source-report.json",
+        "pointer": "/captures/10"
+      },
+      "producer": {
+        "version": "1.56.1",
+        "argv": [
+          "test",
+          "--reporter=json",
+          "--config",
+          "playwright.config.cjs"
+        ],
+        "invocations": 1
+      }
+    },
+    {
+      "id": "playwright-failure",
+      "family": "playwright",
+      "argv": [
+        "playwright",
+        "test",
+        "--reporter=json",
+        "--config",
+        "playwright.config.cjs"
+      ],
+      "command": "playwright test --reporter=json --config playwright.config.cjs",
+      "stdout": "captures/playwright-failure.stdout",
+      "stdoutBytes": 15107,
+      "stdoutSha256": "6eb87feab86cb08a2b4a180d906ec1e9f8d6d51844e3594eca7a6be53383945a",
+      "stderr": "captures/playwright-failure.stderr",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 1,
+      "expected": "native",
+      "sourceReceipt": {
+        "file": "source-report.json",
+        "pointer": "/captures/11"
+      },
+      "producer": {
+        "version": "1.56.1",
+        "argv": [
+          "test",
+          "--reporter=json",
+          "--config",
+          "playwright.config.cjs"
+        ],
+        "invocations": 1
+      }
+    }
+  ]
+}

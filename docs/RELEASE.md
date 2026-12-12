@@ -1,8 +1,13 @@
 # HuGR-Lean releases
 
 Each `## X.Y.Z — date` section is the GitHub release body for tag `vX.Y.Z`
-(extracted by `scripts/release-tag.mjs`). Dated sections record release-time claims, not
-verification of later changes.
+(extracted by `scripts/release-tag.mjs`). A candidate section is prepared notes,
+not publication evidence; the distribution ledger records actual release receipts.
+Published sections retain their release-time claims, not verification of later changes.
+
+The next version is 0.10.0, not yet published. Final integrated CI and versioned
+archive qualification remain pending in the
+[December closeout](plans/operation-dominance/CLOSEOUT-2026-12.md).
 
 [0.4.0 is published](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.4.0).
 The later audit found that its absolute failure-preservation and strict cap claims below do
@@ -24,15 +29,18 @@ Archive qualification and npm publication belong to the original run; final
 registry readback and GitHub Release creation belong to the recovery run. Both
 executions bind this same source and archive; the original workflow's readback
 failure remains part of the record.
-The later Deployment inventory implementation in [PR #257](https://github.com/gustavomhss/HuGR-Lean/pull/257)
-and ReplicaSet ownership/status summary in [PR #258](https://github.com/gustavomhss/HuGR-Lean/pull/258)
-remain unreleased and are excluded from this cut. Reconciling branch documentation
-does not move the release tag or qualify a replacement archive.
+The later Deployment #257, ReplicaSet #258 and Node #259 summaries, together
+with the readable test-report and IaC additions, belong to the unpublished
+0.10.0 candidate and are excluded from this cut. The
+[finite closeout](plans/operation-dominance/CLOSEOUT-2026-12.md) tracks their final
+qualification. Reconciling branch documentation does not move the release tag
+or qualify a replacement archive.
 
 Use the tag-triggered `release.yml` workflow with npm Trusted Publishing. The
 legacy `scripts/release.sh` is not this canonical staged-archive publication path.
-The existing publication gate includes Linux, macOS and Windows general checks
-and six native Linux lanes; a Linux-only result does not satisfy that matrix.
+For 0.10.0, the publication gate retains general Linux, macOS and Windows checks
+and requires seven native Linux lanes over one exact archive: the six existing
+lanes plus `readable-reports`. A Linux-only result does not satisfy that matrix.
 
 ## Historical 0.8.0 candidate closeout (before publication)
 
@@ -57,7 +65,7 @@ not active product capabilities. See the [0.8.0 changelog](../CHANGELOG.md#080--
 
 The owner's merge authorization for #232 did not authorize a tag, npm publication or GitHub Release.
 
-### Final publication gate
+## Current publication gate
 
 The release workflow resolves the requested tag to a single commit and requires
 that the triggering GitHub ref and SHA match that tag/commit for provenance.
@@ -91,12 +99,15 @@ to the checked source/build, checks inline local links in the four shipped publi
 the existing installed corpus/API/plugin/raw/CLI smoke against a byte-identical
 copy of that exact archive. It retains the tarball, npm pack metadata, checksum
 and source identity. The required [native release gate](../.github/workflows/release-native-checks.yml)
-installs that same archive on six Linux lanes: Docker/controlled curl faults,
+installs that same archive on seven Linux lanes: Docker/controlled curl faults,
 both pinned kubectl versions across Bash and Zsh (including deterministic
 local OpenCode transport on Bash), and the qualified GitHub Actions generic
 captured-shell route (explicit/global, adverse process boundaries, restored
-mutation controls and pinned real log recovery). It verifies the archive digest before and
-after the native proof. The publication job cannot run unless all six lanes
+mutation controls and pinned real log recovery), plus `readable-reports` for
+the new readable resource/test/IaC reports and verified original recall.
+The new lane consumes the exact archive emitted by the release pack job; it
+must not substitute a fresh pack. Each lane verifies the archive digest before and
+after the native proof. The publication job cannot run unless all seven lanes
 and the general/retained checks succeed. This gate has no external model
 inference; it is not a replacement for the feature-specific empirical
 acceptance evidence. The historical kubectl fixture downloads must still
@@ -131,6 +142,47 @@ separately authorized recovery action. The archive is retained for 30 days by
 this workflow; maintain an independent release evidence record before it expires.
 Tag checks reduce accidental drift but cannot make two registries atomic or
 prevent a later authorized tag move.
+
+## 0.10.0 — 2026-12-12
+
+This version adds readable JSON test reports for the evidenced literal Vitest
+and Playwright commands. Known passes without reported diagnostics may shorten;
+complete retry/flaky/skip records, prior failure messages, logs, attachments and
+unknown material keep their original source association. Missing attempt history
+is not inferred. Jest, permanent failures and original process stderr remain
+native. See the [test-report scope](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/TEST-REPORTS.md).
+
+Completed Terraform/OpenTofu plan-event reports retain original timestamps,
+resource addresses, actions, reasons and provider declarations. Native plan
+counts reconcile, including replacement contributions, while diagnostics,
+outputs, unknown events and tails remain literal and ordered. Only the exact
+archived plan commands and event identities are admitted; state, saved plans,
+apply and live streaming remain outside this scope. See
+[IaC plan events](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/IAC-PLAN-EVENTS.md).
+
+The version also adds three Kubernetes inventory views. Deployments retain
+complete original status. ReplicaSets retain owner references/status and display
+declared Deployment controller references. Nodes retain labels/spec and every
+non-image status value; known image catalogs become entry counts with full
+details in raw. No health or scheduling conclusions are inferred. The
+[coverage inventory](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/COVERAGE.md)
+links each literal command and source grammar.
+
+These additions reuse the existing explicitly selected Linux Bash completed
+capture and default verified original store. A smaller view appears only after
+the original has been saved and read back. Full, line-range and literal-search
+recall are ordinary use. Unsupported commands, native failures, process stderr,
+uncertain capture, cancellation and unavailable storage keep native results.
+There are no new activation programs, registry IDs, model calls or codec dependencies.
+
+The release gate adds `readable-reports` to the six existing native Linux lanes,
+all consuming the same checked archive. General checks remain on Linux, macOS
+and Windows, followed by exact npm byte readback before GitHub Release creation.
+SQL #243 is archived unmerged on HOLD; no SQL runtime route is promoted.
+Historical research scores remain attached to their original experiments.
+Candidate, qualification and archive receipts are recorded in the
+[delivery closeout](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/plans/operation-dominance/CLOSEOUT-2026-12.md)
+and [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md).
 
 ## 0.9.0 — 2026-12-12
 
