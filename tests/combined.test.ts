@@ -130,6 +130,8 @@ function listFixtures(path = ""): string[] {
     if (path === "" && item.name === "automatic") continue;
     // MCP captures have their own frozen inventory and default-route checks in observed-output-corpus.test.ts.
     if (path === "" && item.name === "observed-output") continue;
+    // GraphQL sources and expected views have a closed inventory in graphql-projection.test.ts.
+    if (path === "" && item.name === "graphql") continue;
     const name = path ? `${path}/${item.name}` : item.name;
     assert.ok(item.isDirectory() || item.isFile(), `Cannot enumerate fixture entry: ${name}`);
     if (item.isDirectory()) files.push(...listFixtures(name));
