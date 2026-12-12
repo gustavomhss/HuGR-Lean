@@ -5,7 +5,7 @@ Each `## X.Y.Z — date` section is the GitHub release body for tag `vX.Y.Z`
 not publication evidence; the distribution ledger records actual release receipts.
 Published sections retain their release-time claims, not verification of later changes.
 
-The next version is 0.10.0, not yet published. Final integrated CI and versioned
+The next version is 0.10.1, not yet published. Final integrated CI and versioned
 archive qualification remain pending in the
 [December closeout](plans/operation-dominance/CLOSEOUT-2026-12.md).
 
@@ -31,14 +31,14 @@ executions bind this same source and archive; the original workflow's readback
 failure remains part of the record.
 The later Deployment #257, ReplicaSet #258 and Node #259 summaries, together
 with the readable test-report and IaC additions, belong to the unpublished
-0.10.0 candidate and are excluded from this cut. The
+0.10.1 candidate and are excluded from this cut. The
 [finite closeout](plans/operation-dominance/CLOSEOUT-2026-12.md) tracks their final
 qualification. Reconciling branch documentation does not move the release tag
 or qualify a replacement archive.
 
 Use the tag-triggered `release.yml` workflow with npm Trusted Publishing. The
 legacy `scripts/release.sh` is not this canonical staged-archive publication path.
-For 0.10.0, the publication gate retains general Linux, macOS and Windows checks
+For 0.10.1, the publication gate retains general Linux, macOS and Windows checks
 and requires seven native Linux lanes over one exact archive: the six existing
 lanes plus `readable-reports`. A Linux-only result does not satisfy that matrix.
 
@@ -142,6 +142,26 @@ separately authorized recovery action. The archive is retained for 30 days by
 this workflow; maintain an independent release evidence record before it expires.
 Tag checks reduce accidental drift but cannot make two registries atomic or
 prevent a later authorized tag move.
+
+## 0.10.1 — 2026-12-12
+
+### Release qualification repair
+
+- Target the existing outer-FIFO preservation mutation at the shared
+  `captured-shell` module, where its unchanged admission guard now lives.
+  Keep both mutation assertions, expected failures, exact source restoration
+  and the final restored-green replay unchanged.
+- Retain the failed, unpublished `v0.10.0` tag and its release evidence. Its
+  native GH lane stopped before publication because the mutation probe still
+  targeted the former module; this version does not move that tag or reuse
+  its archive as a published 0.10.1 package.
+- Carry the five bounded report families documented in the 0.10.0 candidate
+  notes below: Deployment, ReplicaSet and Node inventories; readable
+  Vitest/Playwright JSON; and completed Terraform/OpenTofu plan events.
+  Original diagnostics and verified full raw recall keep the same contract.
+- Qualify the new versioned archive through the unchanged canonical release
+  matrix and exact npm byte readback. This repair adds no product route,
+  producer campaign, external model call or new registry/activation ID.
 
 ## 0.10.0 — 2026-12-12
 

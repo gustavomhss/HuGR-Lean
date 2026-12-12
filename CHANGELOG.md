@@ -1,7 +1,27 @@
 # Changelog
 
-The next version is 0.10.0, not yet published. Final integrated CI and versioned
+The next version is 0.10.1, not yet published. Final integrated CI and versioned
 archive qualification remain pending; dated sections below describe version scope.
+
+## 0.10.1 — 2026-12-12
+
+### Release qualification repair
+
+- Target the existing outer-FIFO preservation mutation at the shared
+  `captured-shell` module, where its unchanged admission guard now lives.
+  Keep both mutation assertions, expected failures, exact source restoration
+  and the final restored-green replay unchanged.
+- Retain the failed, unpublished `v0.10.0` tag and its release evidence. Its
+  native GH lane stopped before publication because the mutation probe still
+  targeted the former module; this version does not move that tag or reuse
+  its archive as a published 0.10.1 package.
+- Carry the five bounded report families documented in the 0.10.0 candidate
+  notes below: Deployment, ReplicaSet and Node inventories; readable
+  Vitest/Playwright JSON; and completed Terraform/OpenTofu plan events.
+  Original diagnostics and verified full raw recall keep the same contract.
+- Qualify the new versioned archive through the unchanged canonical release
+  matrix and exact npm byte readback. This repair adds no product route,
+  producer campaign, external model call or new registry/activation ID.
 
 ## 0.10.0 — 2026-12-12
 

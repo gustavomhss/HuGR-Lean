@@ -1,13 +1,12 @@
 # Readable Node inventories
 
-This addition is unreleased and absent from the published 0.9.0 archive. It
-summarizes one complete Node inventory on the existing
+The 0.10.1 route summarizes one complete Node inventory on the existing
 explicitly selected Linux Bash capture route. Every Node keeps its name, full
 UID, source ordinal, generation and deletion timestamp. Full original labels,
 spec and every status property except the image catalog stay visible as source
 spans. This includes conditions and their reasons, messages and timestamps;
 taints, scheduling fields, quantities and units; addresses, runtime information
-and unknown status/spec properties.
+and unknown status/spec properties. The 0.9.0 archive does not contain this route.
 
 The view makes no health or schedulability inference. A Node can declare
 `Ready=True` while carrying a `NoSchedule` taint. Missing `unschedulable` does
@@ -88,4 +87,5 @@ cancellation and global activation alongside the existing resource/GH checks.
 
 This is installed replay of retained controlled-cluster bytes. The finite
 [delivery record](plans/operation-dominance/W04-NODES-DELIVERY.md) identifies the
-pins, review and completion criteria; publication remains separate.
+pins, review and completion criteria. Publication receipts are tracked in
+[distribution status](DISTRIBUTION.md).

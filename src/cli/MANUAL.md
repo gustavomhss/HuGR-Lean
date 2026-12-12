@@ -58,7 +58,7 @@ hugr-lean --version
 
 ### Readable test reports
 
-The unreleased `test-report-summary.ts` route selects these literal commands
+The 0.10.1 `test-report-summary.ts` route selects these literal commands
 through `captured-document.ts`:
 
 ```text
@@ -92,7 +92,7 @@ profiles and `filter` command retain their existing contracts.
 
 ### Readable IaC plan events
 
-The unreleased `iac-event-summary.ts` route selects only these existing
+The 0.10.1 `iac-event-summary.ts` route selects only these existing
 literal command spellings, without adding or rewriting any producer argument:
 
 ```text
@@ -113,12 +113,13 @@ Apply/destroy, `show -json`, alternate argv, other version envelopes,
 nonzero outcomes, stderr, incomplete events and ambiguous planned changes
 remain native. The summary describes the observed plan; it does not execute
 or approve an infrastructure change. These selectors are outside the core
-profile and automatic reducer registries. Current publication and integrated
-qualification status remain in [delivery status](../../docs/DELIVERY.md).
+profile and automatic reducer registries. Publication receipts are tracked in
+[distribution status](../../docs/DISTRIBUTION.md); integrated qualification
+remains in [delivery status](../../docs/DELIVERY.md).
 
 ### Readable Node inventories
 
-The unreleased [Node summary](../../docs/KUBECTL-NODES.md) accepts only
+The 0.10.1 [Node summary](../../docs/KUBECTL-NODES.md) accepts only
 `kubectl get nodes --chunk-size=0 -o json` on the existing configured Linux
 Bash capture. It keeps complete original labels/spec and every non-image
 status value, with image catalog counts and verified full JSON recall. It
@@ -127,7 +128,7 @@ flags, single-item inventories and unsupported sources remain native.
 
 ### Readable ReplicaSet inventories
 
-The unreleased [ReplicaSet summary](../../docs/KUBECTL-REPLICASETS.md) accepts
+The 0.10.1 [ReplicaSet summary](../../docs/KUBECTL-REPLICASETS.md) accepts
 one literal `kubectl get replicasets -n <namespace> --chunk-size=0 -o json`
 command through the existing explicitly selected Linux Bash capture. It shows
 every ReplicaSet, its declared Deployment controller reference and the complete
@@ -136,7 +137,7 @@ recovers the exact full JSON. No health or live-controller lookup is inferred.
 
 ### Readable Deployment inventories
 
-The unreleased [Deployment summary](../../docs/KUBECTL-DEPLOYMENTS.md) accepts
+The 0.10.1 [Deployment summary](../../docs/KUBECTL-DEPLOYMENTS.md) accepts
 one literal `kubectl get deployments -n <namespace> --chunk-size=0 -o json`
 command through the existing explicitly selected Linux Bash capture. It shows
 every Deployment and its complete original status, then a normal default-store

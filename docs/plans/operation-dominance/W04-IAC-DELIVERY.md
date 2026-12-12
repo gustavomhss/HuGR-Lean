@@ -1,10 +1,11 @@
 # W04 readable IaC plan-event delivery — 12 December 2026
 
-Status: integrated source for the next **0.10.0 candidate**, not yet published.
-The final installed-package byte/recovery result, integrated Linux CI and
-release identity remain pending in the common
-[December closeout](CLOSEOUT-2026-12.md). The published 0.9.0 archive does not
-contain this addition.
+Status: integration completed by [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261)
+in the **0.10.0** source. The unchanged view is carried into the unpublished
+**0.10.1** candidate; its own archive qualification remains pending. Installed original-byte recovery, focused
+Linux CI and documentation CI passed. The common
+[December closeout](CLOSEOUT-2026-12.md) records the merge and evidence identities.
+The published 0.9.0 archive does not contain this addition.
 
 ## Approved finite scope
 
@@ -129,18 +130,25 @@ removed `rendered.push(event.raw + "\n")`; the literal-diagnostic preservation
 test failed at its independent original-event assertion. The source was then
 restored and the same test passed. These are local source checks, not final CI.
 
-## Pending integrated completion
+## Completed integration and pending publication
 
-The combined installed proof must use one ordinary pack/install, retain its
-inventory, and label archived replay honestly. It must check both engines and
-all 32 source dispositions, full raw recall by bytes/SHA-256, independent
+The combined installed proof used one ordinary pack/install, retained its
+inventory, and labeled archived replay explicitly. Both engines and all 32
+source dispositions passed with full raw recall by bytes/SHA-256, independent
 event-field association, literal diagnostic/tail preservation, unchanged argv
-and single invocation, native failure/stderr, malformed/unknown sources,
-unsupported transport, unavailable storage and cancellation while raw recovery
-is pending. Global configured-shell activation, direct native execution and
-existing feature regressions remain in the finite integrated proof.
+and single invocation. Native failure/stderr, malformed/unknown sources,
+unsupported transport, unavailable storage and pending-recovery cancellation
+controls passed with configured-shell activation and direct native execution.
 
-Actual installed byte results and exact-candidate Linux CI are pending. The
-common closeout must record those receipts and the final archive identity before
-publication. No historical numerical score or newly written summary text is a
-substitute for installed original-byte recovery.
+[Linux CI 49031304707, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49031304707/attempts/1)
+passed the combined delivery: 243 + 1 checks, zero skips, four mutation controls,
+44 retained captures, 111 invocations and 28 original recalls. Documentation CI
+[49031360159](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49031360159) passed.
+Merge `23329b9890beb21ecde10a4a35831fb016bfa965` records tree
+`b342287116203644ac8082e36d9df9e182bf7f02`.
+
+The [closeout receipt](CLOSEOUT-2026-12.md#finite-work-ledger) pins artifact
+16641321089 and the normal installed-proof tarball. That tarball is not the
+closed release archive. Publication and the versioned archive's own
+qualification/readback remain pending; historical scores do not substitute
+for either installed recovery or publication evidence.

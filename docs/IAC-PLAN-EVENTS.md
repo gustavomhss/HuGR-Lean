@@ -1,10 +1,12 @@
 # Readable Terraform and OpenTofu plan events
 
-Status: part of the next **0.10.0 candidate**, not yet published. The published
-0.9.0 archive does not contain this addition. Final integrated Linux CI,
-installed-package recovery checks and installed byte results remain pending.
-The [December closeout](plans/operation-dominance/CLOSEOUT-2026-12.md) records
-the final candidate and publication disposition.
+Status: integrated by [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261)
+in the **0.10.0** source. The unchanged view is carried into the **0.10.1**
+candidate, not yet published; its own archive qualification remains pending.
+Focused Linux CI, installed original-byte recovery and documentation CI passed.
+The [December closeout](plans/operation-dominance/CLOSEOUT-2026-12.md) records the
+confirmed receipts and the still-pending publication. The published 0.9.0
+archive does not contain this addition.
 
 This view summarizes known resource-change events from a complete plan output.
 Each resource keeps its original timestamp, address, action, optional reason
@@ -128,7 +130,9 @@ create this delivery's fixture set. The historical environments used built-in
 not establish cloud/provider coverage or apply behavior.
 
 The [W04 delivery record](plans/operation-dominance/W04-IAC-DELIVERY.md) separates
-these source checks from the pending installed result. The pinned
+these source checks from the completed installed replay and passing CI. Its
+ordinary proof tarball is not the closed release archive; publication remains
+pending. The pinned
 [historical event candidate](https://github.com/gustavomhss/HuGR-Lean/blob/d98b191790772d858ed0b6a5b6249aa7496663ce/docs/plans/operation-dominance/W04-IAC-EVENT-CANDIDATE.md)
 describes different encoded representations. Its token scores and recovery
 codecs are not promoted as results for this readable view.

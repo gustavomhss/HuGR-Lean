@@ -1,6 +1,6 @@
 # Readable Deployment inventories
 
-This unreleased addition summarizes a successful, complete Deployment inventory
+The 0.10.1 route summarizes a successful, complete Deployment inventory
 on the existing explicitly selected Linux Bash capture route. It lists every
 Deployment in source order, retains its namespace/name, full UID, generation,
 deletion timestamp and requested replicas, and shows its complete original
@@ -84,4 +84,5 @@ refactor. No package overlays or external model calls are part of this proof.
 
 These are finite engineering checks, not a universal coverage or model-token
 savings claim. See the [delivery and campaign record](plans/operation-dominance/W04-DEPLOYMENTS-DELIVERY.md)
-for source pins, ownership and historical results.
+for source pins, ownership and historical results. Publication receipts are
+tracked in [distribution status](DISTRIBUTION.md).

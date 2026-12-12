@@ -6,8 +6,9 @@ The following pure helpers have separate CLI selection and original-output
 recovery. Their presence does not add a `Profile` or an automatic reducer to
 the default registries. The CLI owns native capture authority and accepts the
 complete view, including its verified raw footer, only when it is smaller.
+Publication receipts are tracked in [distribution status](../../docs/DISTRIBUTION.md).
 
-`test-report-summary.ts` supports the unreleased
+`test-report-summary.ts` supports the 0.10.1
 [Vitest/Playwright JSON route](../cli/MANUAL.md#readable-test-reports). It admits
 bounded complete report objects, reconciles test counts and abbreviates only
 known passed records without populated diagnostic fields. Skips, todo records,
@@ -28,7 +29,7 @@ unknown material in retained records stays literal. The
 [source manifest](../../fixtures/test-reports/SOURCES.md) records the observed
 Vitest 3.2.4/Playwright 1.56.1 captures and the native Jest controls.
 
-`iac-event-summary.ts` supports the unreleased
+`iac-event-summary.ts` supports the 0.10.1
 [Terraform/OpenTofu plan-event route](../cli/MANUAL.md#readable-iac-plan-events).
 It requires complete LF-delimited JSON events, at most 1 MiB and 4,096 records,
 the pinned Terraform 1.11.4/OpenTofu 1.9.1 UI 1.2 version envelope, and one
@@ -45,21 +46,21 @@ planned-change fields refuse the whole summary. These
 destroy, import, `show -json` or a different command/version envelope. Both
 new helpers keep I/O, raw storage and process completion in the CLI layer.
 
-`kubectl-nodes.ts` supports the separate unreleased
+`kubectl-nodes.ts` supports the separate 0.10.1
 [Node capture route](../../docs/KUBECTL-NODES.md). It preserves complete original
 labels/spec and every non-image status value, using original quoted keys and
 source paths. Only a validated image catalog is replaced with an entry count;
 its full original remains in CLI-verified raw. Missing fields remain absent,
 with no health, scheduling or quantity inference. No core registry is changed.
 
-`kubectl-replicasets.ts` supports the separate unreleased
+`kubectl-replicasets.ts` supports the separate 0.10.1
 [ReplicaSet capture route](../../docs/KUBECTL-REPLICASETS.md). It preserves every
 identity, full original owner-reference array and status object. A displayed
 Deployment controller reference requires an explicit, unique `controller: true`
 entry in the supported owner grammar; absent/false flags never imply control.
 The profile performs no resource lookup and remains outside the default registry.
 
-`kubectl-deployments.ts` supports the unreleased
+`kubectl-deployments.ts` supports the 0.10.1
 [Deployment capture route](../../docs/KUBECTL-DEPLOYMENTS.md). It validates a
 complete bounded inventory, emits every identity in source order and copies
 each complete status object from its original source span. Desired replicas,

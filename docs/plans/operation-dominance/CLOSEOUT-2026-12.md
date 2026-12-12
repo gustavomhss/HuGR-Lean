@@ -9,7 +9,7 @@ The owner then directed continuation and faster completion after the proposed
 bounded closeout: readable test reports, a finite IaC operation, formal SQL
 disposition, integrated qualification and publication.
 
-Integration starts from `fc5f8ef87497d207f5458a29c9f3e93afc1b9744`, including
+Integration started from `fc5f8ef87497d207f5458a29c9f3e93afc1b9744`, including
 the concurrent #260 setup/uninstall documentation hygiene. GraphQL #254 is
 published in the frozen v0.9.0 archive. Deployment #257, ReplicaSet #258 and
 Node #259 are integrated additions after that cut; they need the new archive's
@@ -24,11 +24,26 @@ those broad waves has been implemented.
 
 | Item | Current state | Completion evidence |
 | --- | --- | --- |
-| Readable structured test reports | Implementing from #241 retained captures | A finite runner/command/source matrix, original diagnostic/retry/skip preservation, installed capture and exact raw recovery |
-| Readable completed IaC plan events | Implementing from #242 retained captures | A finite Terraform/OpenTofu event grammar, address/action/reason/order evidence, installed capture and exact raw recovery |
+| Readable structured test reports | Integrated by #261 from #241 retained captures | Finite runner/command/source matrix, original diagnostic/retry/skip preservation, installed capture and exact raw recovery passed |
+| Readable completed IaC plan events | Integrated by #261 from #242 retained captures | Finite Terraform/OpenTofu event grammar, address/action/reason/order evidence, installed capture and exact raw recovery passed |
 | SQL research #243 | Archived unmerged on 12 December 2026 | Unchanged head `fa77d868ca8c44add9fc87fe32abb28e778ecea1`, historical HOLD decision and receipts preserved; no SQL runtime route promoted |
-| Integrated delivery | Pending combined candidate | Independent source/evidence review, focused Linux CI, ordinary package installation, native refusal and recovery controls, identical qualified/merged tree |
+| Integrated delivery | Completed in merge `23329b9890beb21ecde10a4a35831fb016bfa965` | Focused Linux CI and documentation CI passed; installed replay, native refusal, recovery and mutation controls passed; merged tree `b342287116203644ac8082e36d9df9e182bf7f02` |
 | Publication | Pending final versioned archive | Release gates on the frozen source, one archive identity, npm byte readback and GitHub Release receipt |
+
+[PR #261](https://github.com/gustavomhss/HuGR-Lean/pull/261) completed integration.
+[Linux CI 49031304707, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49031304707/attempts/1)
+passed 243 + 1 checks with zero skips and four mutation controls. The combined
+installed replay reconciled all 44 retained captures, 111 invocations and 28
+original recalls. [Documentation CI 49031360159](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49031360159)
+also passed.
+
+The retained [evidence artifact 16641321089](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49031304707/artifacts/16641321089)
+has SHA-256 `c9bbda079835f4cb027732341c08d212aa47b30453229e607937e5f992e9cc91`.
+The ordinary installed-proof tarball has SHA-256
+`96cacc4c1424e8e20e5d66d5632ca0edd7820ec38ea7506b754b4a22a5e30428`.
+This is the normal pack/install proof archive, **not the closed release archive**.
+Integration evidence does not establish npm/GitHub publication; the 0.10.1
+versioned release and its own archive receipts remain pending.
 
 The profile workers use separate worktrees and own separate source/CLI/test and
 fixture paths. The lead owns selector composition, package proof, this ledger,
@@ -67,7 +82,7 @@ and native outcomes. Independent source oracles, focused refusal/preservation
 tests and a small set of meaningful killed/restored mutations protect the new
 behavior. One ordinary installed package proof reconciles every invocation,
 stream and promised recall, including failure, storage and cancellation cases.
-Finish with the exact-candidate Linux run and independent artifact review.
+The completed Linux run and retained artifact above record that integration proof.
 
 ## Research disposition and future expansion
 
@@ -77,15 +92,21 @@ is archived, preserving every negative/incomplete result and the exact recovery
 work. Another round of minor encodings or the same model matrices is not part
 of this closeout. A future SQL operation needs a separate useful product case.
 
+Historical research PRs [#238](https://github.com/gustavomhss/HuGR-Lean/pull/238),
+[#239](https://github.com/gustavomhss/HuGR-Lean/pull/239),
+[#241](https://github.com/gustavomhss/HuGR-Lean/pull/241) and
+[#242](https://github.com/gustavomhss/HuGR-Lean/pull/242) are also archived unmerged,
+preserving their heads and evidence. Their closure does not merge the historical
+encoders or overwrite their results; the readable delivery is #261.
+
 Remaining Git/search/filesystem and ecosystem candidates, IaC state/saved plans,
 additional infrastructure/data operations, W06 observability, W08 browser and
 streaming, broad W07 host compatibility and W09 competitor measurement remain
 future expansion. They are not silently counted as delivered or added as new
-gates while closing these two finite operations. W01 Docker/Turbo and other
-concurrent sessions retain their ownership. No claims transfer from their
-research results into this release.
+gates for the two completed finite operations. No claims transfer from other
+campaigns' research results into this release.
 
-The final delivery PR records candidate, CI, artifact and merge identities;
-the release ledger records the final archive and publication readback. A merged
+The delivery PR records candidate, CI, artifact and merge identities;
+the release ledger will record the final archive and publication readback. A merged
 source is complete integration evidence, while the release receipt establishes
 what users can actually install from the published version.

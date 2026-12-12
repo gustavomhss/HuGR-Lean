@@ -2,7 +2,7 @@
 
 Internal, pure full-stream parsers for narrow native success grammars and explicit structured interchange formats. Core owns final size acceptance for registered reductions; separate captured-document helpers return a candidate body, and CLI owns verified raw publication and the full view's size decision.
 
-The unreleased [test-report-summary.ts](test-report-summary.ts) and
+The 0.10.1 [test-report-summary.ts](test-report-summary.ts) and
 [iac-event-summary.ts](iac-event-summary.ts) helpers provide readable
 [test reports](../cli/MANUAL.md#readable-test-reports) and
 [IaC plan events](../cli/MANUAL.md#readable-iac-plan-events) through the existing
@@ -12,7 +12,8 @@ associations. The second renders recognized planned changes and keeps every
 other event literal, including diagnostics and output tails. Both keep original
 lexemes and require CLI-verified full recovery; neither joins the default
 profile or automatic registry. Their retained sources and maintenance oracles
-are separate from the historical W03/W04 research codecs.
+are separate from the historical W03/W04 research codecs. Publication receipts
+are tracked in [distribution status](../../docs/DISTRIBUTION.md).
 
 The v1 `kubectl-pods-json.ts` and its view/codec files are a **pure, unregistered prototype** for the
 explicit native `kubectl get pods ... -o json` command. They validate a complete

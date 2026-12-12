@@ -17,7 +17,7 @@ keeps the original bytes. See the [native process contract](https://github.com/g
 ## Install
 
 This README covers the published 0.9.0 release and the explicitly marked,
-unpublished 0.10.0 candidate. The unversioned npm install command below selects the
+unpublished 0.10.1 candidate. The unversioned npm install command below selects the
 latest published registry version; this development checkout can contain
 additional features.
 Check `hugr-lean --version` and the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
@@ -210,7 +210,7 @@ range or by literal search; looking up the original is normal use. Required stor
 failure or an unhelpful final size keeps the original presentation. See the
 [summary and recovery contract](https://github.com/gustavomhss/HuGR-Lean/blob/0a6865678e1b5d314089933b9a00f47ab4391d2f/src/core/MANUAL.md).
 
-### Version 0.10.0 candidate — not yet published
+### Version 0.10.1 candidate — not yet published
 
 The next candidate adds five bounded report families on the existing explicitly
 selected Linux Bash captured-shell route. These additions are absent from the

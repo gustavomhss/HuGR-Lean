@@ -2,17 +2,17 @@
 
 Status overlay, 8 December 2026. **Merged research is not automatically enabled product functionality.** This index preserves historical reports while identifying later bounded promotions. It neither widens admission policy nor opens a new model campaign.
 
-## December closeout — 0.10.0 candidate
+## December closeout — 0.10.1 candidate
 
 The [finite delivery ledger](plans/operation-dominance/CLOSEOUT-2026-12.md), dated
 12 December 2026, records the owner's bounded closeout. The latest published
-artifact remains 0.9.0; the 0.10.0 candidate is not yet published. The following
+artifact remains 0.9.0; the 0.10.1 candidate is not yet published. The following
 source integrations are pending final integrated CI and installed qualification,
 with no installed byte results claimed in this overlay.
 
 | Research lane | Current finite disposition |
 | --- | --- |
-| W03 test reports / #241 | Readable Vitest/Playwright source integration in the 0.10.0 candidate, using retained reporter captures. Diagnostics, retries and skips remain original; Jest stays native. [Delivery](plans/operation-dominance/W03-TEST-REPORTS-DELIVERY.md) · [source pins](../fixtures/test-reports/SOURCES.md). |
+| W03 test reports / #241 | Readable Vitest/Playwright source integration in the 0.10.1 candidate, using retained reporter captures. Diagnostics, retries and skips remain original; Jest stays native. [Delivery](plans/operation-dominance/W03-TEST-REPORTS-DELIVERY.md) · [source pins](../fixtures/test-reports/SOURCES.md). |
 | W04 IaC events / #242 | Readable completed Terraform/OpenTofu plan events in the candidate, with original resource/action/reason/order evidence and literal other events. State, saved plans, apply and live streaming remain outside this scope. [Delivery](plans/operation-dominance/W04-IAC-DELIVERY.md) · [source pins](../fixtures/iac-events/SOURCES.md). |
 | SQL / #243 | Archived unmerged on 12 December 2026 at unchanged head `fa77d868ca8c44add9fc87fe32abb28e778ecea1`. The historical HOLD decision and all negative/incomplete evidence remain intact; no SQL runtime route is enabled. |
 

@@ -9,7 +9,7 @@ with archive qualification and registry readback recorded in the
 [distribution ledger](DISTRIBUTION.md#published-090--artifact-identity). The tables
 describe current delivery source, with later unreleased additions marked separately.
 
-**Next 0.10.0 candidate, not yet published:** the source adds readable Deployment,
+**Next 0.10.1 candidate, not yet published:** the source adds readable Deployment,
 ReplicaSet and Node inventories, Vitest/Playwright JSON reports and completed
 Terraform/OpenTofu plan events on the existing explicit Linux Bash capture.
 These are separate captured-document selectors with verified original recall,
@@ -48,7 +48,7 @@ fixture directory or decoder is not an assertion of universal compaction.
 | `on/off/status`, `launch`, `terminal`, `hugr-lean-shell` | [activation and execution](../src/cli/MANUAL.md#global-activation) | Managed shell/terminal boundaries; literal executable/argv, native fallback, descriptor and process checks. |
 | `recover kubectl-pods-json[-v2]` | [CLI recovery](../src/cli/MANUAL.md#candidate-pod-json-recovery) | Integrated standalone decoders; only v2 native compaction enabled, v1 decoder is retained compatibility/research. |
 
-## Captured document reports — 0.10.0 candidate
+## Captured document reports — 0.10.1 candidate
 
 The following source integrations compose in
 [`captured-document.ts`](../src/cli/captured-document.ts), separately from the six
@@ -152,12 +152,12 @@ is the executable/argv/configuration contract, not this inventory.
 | `pnpm` | Admitted local run scripts; configuration restrictions. |
 | `yarn` | Admitted local run scripts; configuration restrictions. |
 | `vite` | Narrow producer-aware foreground reports; fixture exact-only status is separate. |
-| `vitest` | Narrow foreground report route; the 0.10.0 candidate JSON report uses separate captured-document selection, not a new shim. |
+| `vitest` | Narrow foreground report route; the 0.10.1 candidate JSON report uses separate captured-document selection, not a new shim. |
 | `eslint` | Version 0.9.0 preserves the complete foreground transcript; the explicit profile remains separate. |
 | `docker` | Published in v0.8.0: literal default ps tables, prompt/descriptor guards. |
 | `turbo` | Published in v0.8.0: complete captured stdout; direct interactive stays native. |
 | `curl` | Literal foreground HTTPS JSON in v0.8.0; v0.9.0 adds [canonical GraphQL GET and literal POST](GRAPHQL.md) with verified original recall. Ordinary pipes/files and unsupported POST stay native. |
-| `kubectl` | Published in v0.8.0: bounded Linux Pod JSON v2 and exact self-contained recovery. The unpublished 0.10.0 candidate adds [Deployment](KUBECTL-DEPLOYMENTS.md), [ReplicaSet](KUBECTL-REPLICASETS.md) and [Node](KUBECTL-NODES.md) summaries on explicit generic Bash capture with original diagnostic evidence and verified raw recall. Node image catalogs are counted; other Node status values remain original. |
+| `kubectl` | Published in v0.8.0: bounded Linux Pod JSON v2 and exact self-contained recovery. The unpublished 0.10.1 candidate adds [Deployment](KUBECTL-DEPLOYMENTS.md), [ReplicaSet](KUBECTL-REPLICASETS.md) and [Node](KUBECTL-NODES.md) summaries on explicit generic Bash capture with original diagnostic evidence and verified raw recall. Node image catalogs are counted; other Node status values remain original. |
 | `gh` | Published in v0.8.0: bounded foreground-terminal matrix-log view, verified local receipt and exact recovery. #233 integrated the additional qualified Linux Bash captured-shell entry (including global activation). Ordinary non-TTY producer shim and unqualified hosts stay native; see the [supported scope](GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md). |
 
 Configured Zsh shell selection and managed terminal are separate entry paths, not extra
@@ -240,9 +240,9 @@ identity-only corpus and all registry/activation arrays remain unchanged.
 | Guarded request transport / Git context | Research PASS: #218, 18 real receipts, 71.89% complete tokens, all 288 facts and nine answer pairs exact; not enabled | [terminal report](plans/observed-output/GIT-GUARDED-MATCHED-RESULTS.md) |
 | CDP continuous events / WebSocket / SSE | Unqualified and inactive | [research](RESEARCH.md#cdp-websocket-and-sse-events) |
 | Kubernetes describe and v1 JSON | Historical research; v1 decoder retained; no native compaction | [research](RESEARCH.md#historical-kubernetes-alternatives) |
-| W03 readable test reports | Integrated in the unpublished 0.10.0 candidate; final CI/installed qualification pending; historical codecs remain research | [delivery](plans/operation-dominance/W03-TEST-REPORTS-DELIVERY.md) |
-| W04 completed IaC plan events | Integrated in the unpublished 0.10.0 candidate; final CI/installed qualification pending; state/saved plans and streaming excluded | [delivery](plans/operation-dominance/W04-IAC-DELIVERY.md) |
-| SQL #243 | Archived unmerged at `fa77d868ca8c44add9fc87fe32abb28e778ecea1`; HOLD, no SQL runtime route | [finite disposition](RESEARCH.md#december-closeout--0100-candidate) |
+| W03 readable test reports | Integrated in the unpublished 0.10.1 candidate; final CI/installed qualification pending; historical codecs remain research | [delivery](plans/operation-dominance/W03-TEST-REPORTS-DELIVERY.md) |
+| W04 completed IaC plan events | Integrated in the unpublished 0.10.1 candidate; final CI/installed qualification pending; state/saved plans and streaming excluded | [delivery](plans/operation-dominance/W04-IAC-DELIVERY.md) |
+| SQL #243 | Archived unmerged at `fa77d868ca8c44add9fc87fe32abb28e778ecea1`; HOLD, no SQL runtime route | [finite disposition](RESEARCH.md#december-closeout--0101-candidate) |
 
 Update the ledger in the same change that modifies a registry, activation program, corpus
 classification, delivery/release boundary or research decision. The inventory regression test
