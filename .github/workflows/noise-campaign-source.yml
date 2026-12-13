@@ -1,47 +1,44 @@
-name: Inventory Lean remote branch graph
+name: Deduplicate verified Lean branch refs
 on:
   push:
     branches: [codex/noise-campaign-source-20261213]
     paths:
       - .github/workflows/noise-campaign-source.yml
-      - scripts/branch-census-maintenance.py
+      - scripts/branch-census-cleanup.py
 permissions:
-  contents: read
+  contents: write
   pull-requests: read
   actions: read
+concurrency:
+  group: lean-verified-branch-cleanup-20261213
+  cancel-in-progress: false
 jobs:
-  inventory:
+  cleanup:
+    if: github.repository == 'gustavomhss/HuGR-Lean'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
-          persist-credentials: false
-      - name: Inventory exact remote tips and archive their reachable history
+          persist-credentials: true
+      - name: Reconcile exact snapshot, archive Git objects, delete only proven redundant refs
         env:
           GH_TOKEN: ${{ github.token }}
+          GIT_AUTHOR_NAME: HuGR branch archive
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: HuGR branch archive
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: |
           set -euo pipefail
-          test "$GITHUB_REPOSITORY" = gustavomhss/HuGR-Lean
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p "$RUNNER_TEMP/lean-branch-cleanup"
           git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*'
-          mkdir -p "$RUNNER_TEMP/lean-branch-census" "$RUNNER_TEMP/lean-branch-backup"
-          python3 scripts/branch-census-maintenance.py "$RUNNER_TEMP/lean-branch-census"
-          git bundle create "$RUNNER_TEMP/lean-branch-backup/all-refs.bundle" --all
-          git bundle verify "$RUNNER_TEMP/lean-branch-backup/all-refs.bundle"
-          cp "$RUNNER_TEMP/lean-branch-census/"*.json "$RUNNER_TEMP/lean-branch-backup/"
-          cd "$RUNNER_TEMP/lean-branch-backup"
-          sha256sum all-refs.bundle *.json > SHA256SUMS
+          python3 scripts/branch-census-cleanup.py "$RUNNER_TEMP/lean-branch-cleanup"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
         with:
-          name: lean-branch-census
-          path: ${{ runner.temp }}/lean-branch-census
-          if-no-files-found: error
-          retention-days: 30
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: lean-branch-backup
-          path: ${{ runner.temp }}/lean-branch-backup
+          name: lean-branch-cleanup-receipts
+          path: ${{ runner.temp }}/lean-branch-cleanup
           if-no-files-found: error
           retention-days: 90
