@@ -5,6 +5,8 @@ on:
     paths:
       - .github/workflows/noise-campaign-source.yml
       - scripts/branch-census-phase3.py
+      - scripts/branch-census-phase3.tsv
+      - scripts/branch-census-work-register.md
 permissions:
   contents: write
   pull-requests: read
