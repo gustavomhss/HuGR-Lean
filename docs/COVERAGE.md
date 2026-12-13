@@ -15,12 +15,15 @@ One MIT TypeScript package: root default plugin only, library `hugr-lean/core`, 
 
 ## Activation and integration routes
 
-Published [v0.10.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.1) adds Deployment, ReplicaSet and Node inventories,
-[test-report JSON](TEST-REPORTS.md) and [IaC plan events](IAC-PLAN-EVENTS.md)
-through captured-document selectors. Integration and installed replay passed;
-the [publication receipt](DISTRIBUTION.md#published-0101--artifact-identity) binds the separately qualified closed release archive.
-Version 0.9.0 introduced [GraphQL](GRAPHQL.md), literal original-output search
-and [summary-preservation corrections](plans/LEAN-NOISE-EDITOR-DELIVERY.md).
+Published [v0.10.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.2) corrects the
+readable [test-report](TEST-REPORTS.md) and [IaC plan-event](IAC-PLAN-EVENTS.md)
+presentations. Their original fixed cohorts meet the installed 70% weighted-byte
+and strict-majority gate, with full recovery footers; see the
+[comparison](benchmark/READABLE-REPORTS-REDUCTION.md) and
+[publication receipt](DISTRIBUTION.md#published-0102--artifact-identity).
+Version 0.10.1 introduced those routes and the Deployment, ReplicaSet and Node
+inventories. Version 0.9.0 introduced [GraphQL](GRAPHQL.md), literal original-output
+search and [summary-preservation corrections](plans/LEAN-NOISE-EDITOR-DELIVERY.md).
 
 The [extension guide](EXTENSIONS.md) describes current admission; the
 [results index](benchmark/EXTENSION-RESULTS.md) retains the measurements from their named sources.
@@ -36,8 +39,8 @@ A registered profile, direct foreground shim, captured shell collector, automati
 | Published 0.10.1 Deployment capture | `kubectl get deployments -n <namespace> --chunk-size=0 -o json` | Existing explicitly selected Linux Bash captured-shell route; complete original status and verified raw recall; absent from v0.9.0. See [supported scope](KUBECTL-DEPLOYMENTS.md). |
 | Published 0.10.1 ReplicaSet capture | `kubectl get replicasets -n <namespace> --chunk-size=0 -o json` | Complete original owner-reference and status blocks, declared Deployment controller reference and verified raw recall; absent from v0.9.0. See [supported scope](KUBECTL-REPLICASETS.md). |
 | Published 0.10.1 Node capture | `kubectl get nodes --chunk-size=0 -o json` | Original labels/spec/non-image status, image catalog entry counts and verified full raw recall; absent from v0.9.0. See [supported scope](KUBECTL-NODES.md). |
-| Published 0.10.1 test-report capture | `vitest run --reporter=json --config vitest.config.mjs`; `playwright test --reporter=json --config playwright.config.cjs` | Retained Vitest 3.2.4 / Playwright 1.56.1 grammar; only known diagnostic-free passes abbreviated. Complete retry/flaky/skip/unknown records and metadata stay visible. Jest remains native. [Scope](TEST-REPORTS.md) · [source pins](../fixtures/test-reports/SOURCES.md). |
-| Published 0.10.1 IaC event capture | `terraform plan -input=false -refresh=false -lock=false -json -out=change.plan`; same exact arguments for `tofu` | Matching Terraform 1.11.4 / OpenTofu 1.9.1 events; original change fields, reconciled native counts and literal other events. Completed plan output only. [Scope](IAC-PLAN-EVENTS.md) · [source pins](../fixtures/iac-events/SOURCES.md). |
+| Published 0.10.2 test-report capture | `vitest run --reporter=json --config vitest.config.mjs`; `playwright test --reporter=json --config playwright.config.cjs` | Retained Vitest 3.2.4 / Playwright 1.56.1 grammar; known silent passes are counted by suite. Complete diagnostic/retry/flaky/unknown objects and original known-skip values stay visible; validated routine metadata remains in raw. Jest remains native. [Scope](TEST-REPORTS.md) · [source pins](../fixtures/test-reports/SOURCES.md). |
+| Published 0.10.2 IaC event capture | `terraform plan -input=false -refresh=false -lock=false -json -out=change.plan`; same exact arguments for `tofu` | Matching Terraform 1.11.4 / OpenTofu 1.9.1 events; original change fields, reconciled native counts and literal other events. Completed plan output only. [Scope](IAC-PLAN-EVENTS.md) · [source pins](../fixtures/iac-events/SOURCES.md). |
 | Integrated GitHub Actions (#217, #233) | literal gh run view --log / --log-failed | Foreground Bash/Zsh; separately qualified Linux Bash existing generic captured shell, exact RawStore receipt; unqualified direct routes remain native |
 | Standalone filter / pure core | Registered profile and eligible automatic observations | Actual success/completeness facts required; see [core manual](../src/core/MANUAL.md) |
 | Optional OpenCode adapter | Native tool and bounded MCP observations | Conservative and summarize modes have different preservation/recall contracts |

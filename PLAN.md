@@ -16,25 +16,23 @@ unpromoted JSON/read experiments remain on their own branches. No further model
 collection is part of this completed step. The [delivery record](docs/DELIVERY.md)
 links the integration evidence and separate versioned publication receipts.
 
-The subsequent [bounded December closeout](docs/plans/operation-dominance/CLOSEOUT-2026-12.md)
-records completed delivery and the published 0.10.1 release: readable structured
-test reports, a finite completed IaC event operation, archived SQL research,
-integrated qualification and verified publication. Reduction acceptance for the
-two readable report families remains **open**: the published test and IaC
-summaries save 46.06% and 55.93% in UTF-8 bytes respectively, below the owner's
-reasserted 70% floor. Exceptions for individual outputs do not waive the floor
-for these cohorts. These byte measurements do not establish token savings.
-The [acceptance correction](docs/plans/operation-dominance/CLOSEOUT-2026-12.md#reduction-acceptance-correction)
-separates this outstanding performance work from completed integration and
-publication. The later W00–W09 expansion remains separate.
+The [bounded December closeout](docs/plans/operation-dominance/CLOSEOUT-2026-12.md)
+records the readable test reports, finite completed IaC operation, archived SQL
+research and verified publication. Version 0.10.1 completed functional delivery
+but missed the owner's byte-reduction floor: 46.06% for tests and 55.93% for IaC.
+Those results remain in the historical acceptance correction.
 
-The 0.10.2 source correction consolidates routine success records and repeated
-IaC field labels. Its [fixed-cohort measurement](docs/benchmark/READABLE-REPORTS-REDUCTION.md)
-uses the same original inputs and includes complete recovery footers. The
-installed proof now requires 70% weighted byte reduction and a strict majority
-of cases reaching 70% in each cohort, independently of preservation/recovery.
-Local results and review pass; installed qualification and publication remain
-pending until their own receipts are recorded.
+Published **0.10.2** closes the reduction item on the same original cohorts:
+**70.44%** for five test reports and **71.79%** for eighteen IaC reports,
+including recovery footers. The installed gate requires 70% weighted reduction
+and a strict majority of each family's cases reaching 70%, separately from
+preservation and exact recall. The two diagnostic-heavy test cases remain in the
+weighted total; the new Vitest-small summary is outside the fixed baseline.
+These are UTF-8 byte measurements, not token savings. The
+[measurement record](docs/benchmark/READABLE-REPORTS-REDUCTION.md) and
+[publication receipt](docs/DISTRIBUTION.md#published-0102--artifact-identity)
+bind the source, archive, qualification and readback. Broader W00–W09 expansion
+and the unchanged SQL HOLD remain separate.
 
 ## Scope of this plan
 The frozen profile and exact-evidence rules below describe the conservative filtering pipeline.

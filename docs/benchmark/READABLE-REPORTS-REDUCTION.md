@@ -1,8 +1,13 @@
-# Readable reports: 0.10.1 baseline and 0.10.2 candidate
+# Readable reports: 0.10.1 baseline and published 0.10.2
 
-Status: local source/CLI measurements and independent source review are complete.
-Installed-package qualification and the canonical release proof are still
-pending. These candidate figures do not establish publication of 0.10.2.
+Status: source and documentation CI, installed preservation/recovery, the
+fixed-cohort byte gate and canonical archive qualification passed. Version
+**0.10.2** is published with verified npm byte readback and GitHub assets.
+The original publication run retains its failed registry readback; a separate
+readback-only recovery completed verification without republishing.
+The [publication receipt](../DISTRIBUTION.md#published-0102--artifact-identity)
+binds source `b927bbec97ed27642575370bd11f95b45444d574` and the closed archive SHA-256
+`d1303a0dbcc0c19de2b0f468387de41d1025c5dc3af6f908fb9341c7cdde54ec`. The earlier local renderings are a separate source check.
 
 ## Fixed evidence and acceptance
 
@@ -21,11 +26,12 @@ contains the original inputs and final displayed outputs. The
 historical capture identities.
 
 All sizes below are **UTF-8 bytes, including the complete SHA-256/recall footer**.
-They are not model-token measurements or task-time savings. The local CLI proof
-mocks verified storage with a normal-length 32-character receipt ID; it does not
-claim installed persistence or process capture. Independent review compares the
-rendered views with original source bytes without using the production parser
-as its oracle.
+They are not model-token measurements or task-time savings. The earlier local
+CLI check mocked storage with a normal-length 32-character receipt ID. Installed
+qualification then verified actual persistence, process capture and original
+recall on the qualified package; the canonical lane used the closed release
+archive. Independent review compares displays with original source bytes
+without using the production parser as its oracle.
 
 For **each family separately**, acceptance requires:
 
@@ -39,18 +45,18 @@ cannot improve the old denominator. All output headers and recovery footers
 participate in the displayed sizes. Native preservation controls remain in the
 broader retained corpus; they are not newly relabeled as compressible inputs.
 
-| Fixed family | Original bytes | 0.10.1 displayed bytes | 0.10.1 reduction | Candidate displayed bytes | Candidate reduction | Cases reaching 70% |
+| Fixed family | Original bytes | 0.10.1 displayed bytes | 0.10.1 reduction | 0.10.2 displayed bytes | 0.10.2 reduction | Cases reaching 70% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Test reports: 5 | 358,346 | 193,287 | 46.0613% | 105,934 | **70.4381%** | **3 / 5** |
 | IaC events: 18 | 211,690 | 93,294 | 55.9290% | 59,718 | **71.7899%** | **18 / 18** |
 
-No baseline case reached 70%. Both candidate cohorts meet the local byte gate;
-the pending installed and canonical proofs must still qualify the exact shipped
-archive.
+No baseline case reached 70%. Both 0.10.2 cohorts meet the byte gate on the
+qualified installed package and closed release archive, with preservation and
+exact original recall checked separately.
 
 ## Test reports: every original case
 
-| Original case | Input bytes | 0.10.1 displayed bytes | Candidate displayed bytes | Candidate reduction |
+| Original case | Input bytes | 0.10.1 displayed bytes | 0.10.2 displayed bytes | 0.10.2 reduction |
 | --- | ---: | ---: | ---: | ---: |
 | vitest-mixed | 33,471 | 21,457 | 4,758 | 85.78% |
 | vitest-retry-dense | 30,606 | 24,752 | 14,373 | 53.04% |
@@ -87,7 +93,7 @@ literal. The correction does not infer retry history missing from a reporter.
 
 ## IaC events: every original case
 
-| Original case | Input bytes | 0.10.1 displayed bytes | Candidate displayed bytes | Candidate reduction |
+| Original case | Input bytes | 0.10.1 displayed bytes | 0.10.2 displayed bytes | 0.10.2 reduction |
 | --- | ---: | ---: | ---: | ---: |
 | initial-terraform-repeated-events | 10,245 | 4,589 | 2,689 | 73.75% |
 | initial-terraform-varied-events | 7,385 | 3,476 | 2,122 | 71.27% |
@@ -123,17 +129,20 @@ and output metadata. Absent reason stays distinct from an empty or literal
 The [IaC scope guide](../IAC-PLAN-EVENTS.md) specifies the unchanged command,
 grammar and completed-capture boundaries.
 
-## Remaining qualification
+## Completed qualification and publication
 
-Focused tests, preservation mutations and independent source review support
-these local results. They cover grouped counts and context, unknown metadata,
+Focused tests, preservation mutations, independent source review and installed
+qualification support these results. They cover grouped counts and context, unknown metadata,
 exact diagnostic spans, skip annotations, provider sharing and literal events.
 The complete original still uses the existing verified raw store and recall
 interface; process identity, argv, exit/signal behavior and transport admission
 remain unchanged.
 
-The lead must bind installed replay, actual raw recovery, mutation restoration,
-native controls and canonical release gates to one final candidate/archive.
-Until those receipts exist, this document records a measured candidate rather
-than a completed 0.10.2 release. The [campaign ledger](../plans/operation-dominance/CLOSEOUT-2026-12.md)
-and [distribution record](../DISTRIBUTION.md) carry the current status.
+The [source qualification](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49046820827)
+passed 261 contract checks, one descriptor check and seven mutation controls;
+its ordinary installed replay retained 44 sources, 111 invocations and 29 exact
+recalls. The [canonical release](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49047468960)
+and [readback receipt](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49050539566)
+qualify the separate closed archive. The [distribution ledger](../DISTRIBUTION.md#published-0102--artifact-identity)
+keeps those artifact identities distinct. The [campaign ledger](../plans/operation-dominance/CLOSEOUT-2026-12.md)
+records completion of this bounded reduction item; broader operations remain separate.

@@ -1,19 +1,16 @@
 # W04 readable IaC plan-event delivery — 12 December 2026
 
-Status: integration completed by [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261)
-in the **0.10.0** source. The original layout is published in **0.10.1**,
-with separate archive qualification and verified registry readback. Installed original-byte recovery, focused
-Linux CI and documentation CI passed. The common
-[December closeout](CLOSEOUT-2026-12.md) records the merge and evidence identities.
-The published 0.9.0 archive does not contain this addition.
+The original implementation was integrated by [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261)
+in the 0.10.0 source and published in **0.10.1**. Its 18 summaries produced
+93,294 displayed bytes from 211,690 input bytes (55.93%); none reached 70%.
+That shortfall and the original publication receipts remain historical evidence.
 
-Reduction acceptance remains **open** for that published layout. Its 18 summaries reduce
-211,690 input bytes to 93,294 displayed bytes including recovery footers
-(55.93%); none reaches 70%. These are byte measurements, not a token result.
-The [working-tree table correction](#working-tree-table-correction) below reaches
-71.79% on the same sources in local CLI tests; installed qualification and
-publication of that correction remain separate pending steps.
-See the [acceptance correction](CLOSEOUT-2026-12.md#reduction-acceptance-correction).
+The [table correction](#published-0102-table-correction) is published in **0.10.2**
+and meets the fixed-cohort gate: 211,690 → 59,718 bytes, **71.79%**, with full
+recovery footers and all 18 cases individually above 70%. The
+[publication receipt](../../DISTRIBUTION.md#published-0102--artifact-identity)
+binds the installed qualification and closed archive. These are byte results,
+not model-token savings; all 14 native controls retain their disposition.
 
 ## Approved finite scope
 
@@ -47,7 +44,7 @@ They bound presentation rather than imposing a new plan-execution timeout.
 
 Each admitted `planned_change` keeps the original quoted timestamp, resource
 address, action, optional reason and implied provider, together with its
-one-based source line. The working-tree correction uses tab-separated columns
+one-based source line. The 0.10.2 correction uses tab-separated columns
 with one header. Only a provider lexeme identical across every change row may
 move to a named whole-table declaration; mixed values or escaped spellings keep
 a provider column on every row. It does not regroup events or share timestamps,
@@ -144,18 +141,18 @@ removed `rendered.push(event.raw + "\n")`; the literal-diagnostic preservation
 test failed at its independent original-event assertion. The source was then
 restored and the same test passed. These are local source checks, not final CI.
 
-## Working-tree table correction
+## Published 0.10.2 table correction
 
 The same 18 summary sources and 14 native controls remain fixed. No fixture,
-manifest, command, grammar or transport boundary changed. The candidate removes
+manifest, command, grammar or transport boundary changed. Version 0.10.2 removes
 repeated field labels and wide separators; it shares only an identical original
 provider lexeme with explicit scope. Every timestamp, address, action and reason
 stays on its source row, and every other event remains its complete original
 line. It introduces no value dictionary or opaque notation.
 
 Local tests exercise the real CLI reduction and its full SHA-256/recall footer,
-mocking only verified storage with a fixed 32-character record id. They are not
-an installed-storage or publication receipt. All original cases remain in the
+mocking only verified storage with a fixed 32-character record id. They remain source checks, separate from the [installed and published
+archive receipt](../../DISTRIBUTION.md#published-0102--artifact-identity). All original cases remain in the
 denominator; the combined input is 211,690 UTF-8 bytes and displayed output is
 59,718 bytes: **71.7899% reduction**. Every individual case exceeds 70%:
 

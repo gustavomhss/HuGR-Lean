@@ -2,6 +2,19 @@
 
 Status overlay, 8 December 2026. **Merged research is not automatically enabled product functionality.** This index preserves historical reports while identifying later bounded promotions. It neither widens admission policy nor opens a new model campaign.
 
+## Readable report reduction — 0.10.2 published
+
+[Version 0.10.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.2)
+closes the reasserted reduction gate for the two readable report families:
+70.44% for the original five test captures and 71.79% for the original eighteen
+IaC captures, including recovery footers. The two diagnostic-heavy test
+exceptions remain in the weighted total; Vitest-small stays outside the old
+denominator. These are UTF-8 byte results, not new model-token measurements.
+The [comparison](benchmark/READABLE-REPORTS-REDUCTION.md) and
+[publication receipt](DISTRIBUTION.md#published-0102--artifact-identity) retain the
+qualified archive, preserved diagnostics and exact recall. SQL HOLD and every
+other historical campaign remain unchanged.
+
 ## December closeout — 0.10.1 published
 
 The [finite delivery ledger](plans/operation-dominance/CLOSEOUT-2026-12.md)

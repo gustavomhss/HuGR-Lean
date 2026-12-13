@@ -1,18 +1,18 @@
 # Readable JSON test reports
 
 The original view was integrated by [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261)
-and published in **0.10.1**. This page describes the subsequent source correction:
-silent passes are counted by suite, routine metadata stays in the original, and
-known Playwright skips use a compact wrapper while preserving their values.
-The [December closeout](plans/operation-dominance/CLOSEOUT-2026-12.md) records the
-integration and publication status. The published 0.9.0 archive does not contain
-either readable test-report view.
+and published in **0.10.1**. This page describes the correction published in
+**0.10.2**: silent passes are counted by suite, validated routine metadata stays
+in the original, and known Playwright skips retain their original values in a
+compact wrapper. The [publication receipt](DISTRIBUTION.md#published-0102--artifact-identity)
+binds its installed qualification, closed archive and registry readback.
 
-The 0.10.1 baseline saves 46.06% in UTF-8 bytes on five summarized captures; none
-reaches 70%. The source correction measures 70.44% on those same five captures,
-including recovery footers, with three of five individually reaching 70%.
-Its focused proof does not replace installed-package qualification. See the
-[acceptance correction](plans/operation-dominance/CLOSEOUT-2026-12.md#reduction-acceptance-correction).
+The 0.10.1 baseline remains 46.06% on the five original summarized captures.
+Version 0.10.2 reaches **70.44%**, including recovery footers, with **3/5**
+individually reaching 70%. The two retry-dense cases remain at 53.04% and 51.90%
+in the test cohort's input and displayed-byte totals; the additional Vitest-small summary is outside the frozen
+cohort. See the [complete byte comparison](benchmark/READABLE-REPORTS-REDUCTION.md).
+These results establish no token-saving or broader runner/version claim.
 
 This view shortens routine reported passes while keeping diagnostic test
 records visible in their original JSON. Full and partial access to the original
@@ -29,7 +29,7 @@ vitest run --reporter=json --config vitest.config.mjs
 playwright test --reporter=json --config playwright.config.cjs
 ```
 
-| Reporter | Archived version | Candidate disposition |
+| Reporter | Archived version | Published 0.10.2 disposition |
 | --- | --- | --- |
 | Vitest | 3.2.4 | Recognized successful JSON reports may be summarized. |
 | Playwright | 1.56.1 | Recognized successful JSON reports may be summarized. |

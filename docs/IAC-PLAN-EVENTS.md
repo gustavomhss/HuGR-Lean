@@ -1,20 +1,16 @@
 # Readable Terraform and OpenTofu plan events
 
-Status: integrated by [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261)
-in the **0.10.0** source. The original layout is published in **0.10.1**
-with separate archive qualification and verified registry readback.
-Focused Linux CI, installed original-byte recovery and documentation CI passed.
-The [December closeout](plans/operation-dominance/CLOSEOUT-2026-12.md) records the
-confirmed integration and publication receipts. The published 0.9.0
-archive does not contain this addition.
+The original layout was integrated by [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261)
+and published in **0.10.1**. The table correction described below is published
+in **0.10.2**, with separate installed qualification, closed-archive gates and
+verified registry readback. The [publication receipt](DISTRIBUTION.md#published-0102--artifact-identity)
+retains those identities without replacing the older source or archive.
 
-Reduction acceptance remains **open** for the published layout: its 18 summaries
-save 55.93% in UTF-8 bytes including recovery footers, and none reaches 70%.
-The working-tree table correction below saves **71.79%** on the same 18 sources
-in local CLI tests, with every individual case above 70% and all 14 native
-controls unchanged. Its installed qualification and publication are separate
-pending steps. These are byte measurements, not token savings. See the
-[acceptance correction](plans/operation-dominance/CLOSEOUT-2026-12.md#reduction-acceptance-correction).
+The original 18 summaries saved 55.93% in UTF-8 bytes with recovery footers;
+none reached 70%. Version 0.10.2 reaches **71.79%** on the same 18 sources,
+with **18/18** individual cases above 70% and all 14 native controls unchanged.
+These are byte results, not token savings. The
+[comparison](benchmark/READABLE-REPORTS-REDUCTION.md) preserves every case.
 
 This view summarizes known resource-change events from a complete plan output.
 Each resource keeps its original timestamp, address, action, optional reason
@@ -66,7 +62,7 @@ or disables the captured display. Capture invokes the producer only once.
 
 ## Event order, resource identity and counts
 
-The working-tree summary starts with the total number of original records.
+The 0.10.2 summary starts with the total number of original records.
 Recognized `planned_change` rows form a table with tab-separated columns. Each
 cell retains its original quoted JSON lexeme, without decoding it into terminal
 text. When every provider lexeme is identical, one explicit declaration applies
@@ -161,7 +157,7 @@ explicit whole-table declaration. Timestamp, address, action and reason remain
 on each row; all other original JSON records stay intact. The same 211,690
 summary-input bytes produce 59,718 displayed bytes including footers, down from
 93,294 in the published layout. All 18 individual results are listed in the
-[working-tree correction record](plans/operation-dominance/W04-IAC-DELIVERY.md#working-tree-table-correction).
+[published correction record](plans/operation-dominance/W04-IAC-DELIVERY.md#published-0102-table-correction).
 
 The [W04 delivery record](plans/operation-dominance/W04-IAC-DELIVERY.md) separates
 these source checks from the completed installed replay and passing CI. Its
