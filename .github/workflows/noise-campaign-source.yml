@@ -2,7 +2,7 @@ name: Export exact public campaign source
 on:
   push:
     branches: [codex/noise-campaign-source-20261213]
-    paths: [.github/workflows/noise-campaign-source.yml]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
