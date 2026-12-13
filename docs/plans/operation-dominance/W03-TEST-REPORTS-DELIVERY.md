@@ -1,16 +1,16 @@
 # W03 readable test-report delivery — 12 December 2026
 
-Status: integration completed by [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261)
-in the **0.10.0** source. The unchanged view is now published in **0.10.1**,
-with separate archive qualification and verified registry readback. Combined installed-package recovery, focused
-Linux CI and documentation CI passed. The common
-[December closeout](CLOSEOUT-2026-12.md) records the merge and evidence identities.
-The published 0.9.0 archive is a separate artifact and does not include this addition.
+The original implementation was integrated by [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261)
+in the 0.10.0 source and published in **0.10.1**. Its five summarized captures
+produced 193,287 displayed bytes from 358,346 input bytes (46.06%); none reached
+70%. That shortfall and its original receipts remain historical evidence.
 
-Reduction acceptance remains **open**. The five published summaries reduce
-358,346 input bytes to 193,287 displayed bytes including recovery footers
-(46.06%); none reaches 70%. These are byte measurements, not a token result.
-See the [acceptance correction](CLOSEOUT-2026-12.md#reduction-acceptance-correction).
+The correction is published in **0.10.2** and meets the fixed-cohort gate:
+358,346 → 105,934 bytes, **70.44%**, with full recovery footers and 3/5 cases
+at 70%. The two diagnostic-heavy exceptions remain included. The
+[publication receipt](../../DISTRIBUTION.md#published-0102--artifact-identity)
+binds the installed qualification and closed archive; the original 0.9.0 archive
+contains neither readable layout. All results here are bytes, not tokens.
 
 ## Source correction after the floor was reasserted
 
@@ -51,9 +51,9 @@ cases, the complete CLI footer, at least 70% weighted reduction and a majority
 of cases reaching the floor. Additional source assertions bind grouped counts
 to their actual suites, preserve whole diagnostic records, compare all known
 skip lexemes, keep annotation spans exact and prevent unknown/ill-typed metadata
-from disappearing. Installed qualification and final archive identity remain
-the lead integration's responsibility; the historical receipts below do not
-qualify the modified view.
+from disappearing. The [0.10.2 publication receipt](../../DISTRIBUTION.md#published-0102--artifact-identity)
+records the separate installed qualification and final archive identity. The
+historical 0.10.1 receipts below retain their original scope.
 
 ## Bounded product decision
 

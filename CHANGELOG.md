@@ -1,7 +1,7 @@
 # Changelog
 
-Version [v0.10.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.1) is published. Its source, closed archive and verified
-publication receipts are recorded in the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md#published-0101--artifact-identity).
+Version [v0.10.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.2) is published. Its source, closed archive and verified
+publication receipts are recorded in the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md#published-0102--artifact-identity).
 Dated sections below retain each version's scope.
 
 ## 0.10.2 — 2026-12-12

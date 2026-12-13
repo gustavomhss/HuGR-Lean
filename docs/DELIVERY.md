@@ -1,6 +1,14 @@
 # Delivery status
 
-## Current 0.10.1 publication
+## Current 0.10.2 publication
+
+- **Published:** [v0.10.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.2) and npm `hugr-lean@0.10.2` are verified at source `b927bbec97ed27642575370bd11f95b45444d574`, tree `95d998f0e13dd5938c99f838d2849d1f0962e26a`.
+- **Reduction acceptance:** the unchanged original cohorts reach 70.44% for test reports and 71.79% for IaC, with full recovery footers. The strict-majority condition passes at 3/5 and 18/18. The retry-dense test exceptions remain in the weighted total; Vitest-small is reported separately.
+- **Qualification:** [source CI 49046820827](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49046820827) and [documentation CI 49046847737](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49046847737) qualified PR #268. All 13 prepublication jobs in the separate [canonical release run 49047468960](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49047468960) passed; npm publication succeeded, but that run retains its failed registry readback. The separate [recovery 49050539566](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49050539566) verified the published bytes without republishing.
+- **Archive and readback:** `hugr-lean-0.10.2.tgz`, 438,561 bytes / 421 files, SHA-256 `d1303a0dbcc0c19de2b0f468387de41d1025c5dc3af6f908fb9341c7cdde54ec`; the [publication receipt](DISTRIBUTION.md#published-0102--artifact-identity) binds npm/GitHub verification and distinguishes the ordinary installed-proof tarball.
+- **Scope:** presentation and the fixed-cohort performance gate changed. Process admission, diagnostics, original recall, SQL HOLD and other research dispositions retain their declared boundaries. These byte results establish no model-token or task-time claim.
+
+## Historical 0.10.1 publication
 
 - **Published:** [v0.10.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.1) and npm `hugr-lean@0.10.1` are verified.
   The source is [`9783beef56602a31e0baa075327457d492039c28`](https://github.com/gustavomhss/HuGR-Lean/commit/9783beef56602a31e0baa075327457d492039c28), tree `d7d717d0025538ac1d7f17f9c55c1822c0e020cc`.

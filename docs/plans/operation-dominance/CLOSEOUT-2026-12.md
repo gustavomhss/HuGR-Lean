@@ -28,8 +28,8 @@ those broad waves has been implemented.
 | Readable completed IaC plan events | Integrated by #261 from #242 retained captures | Finite Terraform/OpenTofu event grammar, address/action/reason/order evidence, installed capture and exact raw recovery passed |
 | SQL research #243 | Archived unmerged on 12 December 2026 | Unchanged head `fa77d868ca8c44add9fc87fe32abb28e778ecea1`, historical HOLD decision and receipts preserved; no SQL runtime route promoted |
 | Integrated delivery | Completed in merge `23329b9890beb21ecde10a4a35831fb016bfa965` | Focused Linux CI and documentation CI passed; installed replay, native refusal, recovery and mutation controls passed; merged tree `b342287116203644ac8082e36d9df9e182bf7f02` |
-| Publication | Completed — v0.10.1 | Canonical release gates, one closed archive, exact npm byte readback and GitHub Release receipt below |
-| Reduction acceptance for the two readable report families | **Open — below the reasserted 70% floor** | Tests: 46.06%; IaC: 55.93% in UTF-8 bytes, including recovery footer; no token reduction acceptance established |
+| Publication | Completed — v0.10.2 | Canonical release gates, one closed archive, exact npm byte readback and GitHub Release receipt; earlier releases retain their own identities |
+| Reduction acceptance for the two readable report families | **Completed — 0.10.2 fixed-cohort byte gate** | Tests: 70.44%, 3/5 cases at 70%; IaC: 71.79%, 18/18 at 70%; full footers and both retry-dense exceptions included; no token claim |
 
 [PR #261](https://github.com/gustavomhss/HuGR-Lean/pull/261) completed integration.
 [Linux CI 49031304707, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49031304707/attempts/1)
@@ -59,7 +59,8 @@ Use the current [PLAN](../../../PLAN.md): remove routine noise, preserve origina
 diagnostic details and keep full or partial raw access normal. The earlier
 version of this ledger incorrectly removed the percentage floor from completion
 criteria. The owner reasserted the 70% floor after the published reductions were
-reported. Reduction acceptance therefore remains open as recorded below.
+reported. Version 0.10.2 closes that byte-reduction item through the fixed-cohort
+weighted and majority gates below; the original shortfall remains historical evidence.
 An exception for an individual diagnostic-heavy or small output is not a general
 waiver for a cohort. A perfect model answer score or a new provider trial is not
 required merely to correct this status. Existing historical measurements retain
@@ -78,23 +79,23 @@ the recovery footer; reductions are `1 - sum(displayed bytes) / sum(input bytes)
 | Test reports | 5 | 358,346 | 193,287 | 46.06% | 0 / 5 |
 | IaC plan events | 18 | 211,690 | 93,294 | 55.93% | 0 / 18 |
 
-These figures fail a 70% byte target. They are not token measurements and do not
-prove the historical weighted-token gates. The current result cannot be called
-performance acceptance on either basis. Native controls remain in the manifests
+These 0.10.1 figures failed a 70% byte target. They are not token measurements
+and do not prove historical weighted-token gates. The original release did not
+establish reduction acceptance. Native controls remain in the manifests
 but are not added to these summarized-case totals, and no cases were dropped
 from either summarized cohort to improve the percentages.
 
 The functional, preservation, recovery and publication receipts below remain
-valid. They do not close the outstanding reduction work. Improving the readable
-presentation must preserve diagnostic evidence and ordinary raw access; changing
+valid. They did not close the reduction work; the separate 0.10.2 receipts do.
+The correction preserves diagnostic evidence and ordinary raw access; changing
 the denominator, silently excluding weak cases or declaring another general
 floor waiver does not resolve this item.
 
-### 0.10.2 reduction correction candidate
+### Published 0.10.2 reduction correction
 
 The [correction measurements](../../benchmark/READABLE-REPORTS-REDUCTION.md)
-retain the same five test sources and eighteen IaC sources. Local rendering and
-independent source review give 70.44% and 71.79% in bytes respectively, including
+retain the same five test sources and eighteen IaC sources. Installed and exact-archive
+qualification confirm 70.44% and 71.79% in bytes respectively, including
 the complete recovery footer. Both diagnostic-heavy test cases remain in the
 denominator and are reported individually; the additional newly summarized
 Vitest-small case is reported separately.
@@ -102,8 +103,13 @@ Vitest-small case is reported separately.
 The installed package proof now enforces the floor and a strict majority of
 cases reaching it, using fixed source IDs, lengths and hashes. Preservation,
 native refusal and exact original recall remain separate requirements. The
-source correction still requires installed CI and its own versioned archive
-qualification/publication; local renderings do not close that boundary.
+correction passed [source CI 49046820827](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49046820827),
+with 261 contract checks, one descriptor check, seven mutation controls and
+44 retained sources / 111 invocations / 29 exact recalls. The separate
+[0.10.2 publication receipt](../../DISTRIBUTION.md#published-0102--artifact-identity)
+binds the closed archive, canonical gates and verified registry bytes. Its
+source is `b927bbec97ed27642575370bd11f95b45444d574`, tree `95d998f0e13dd5938c99f838d2849d1f0962e26a`, archive
+SHA-256 `d1303a0dbcc0c19de2b0f468387de41d1025c5dc3af6f908fb9341c7cdde54ec`; the ordinary source-proof pack is a different artifact.
 
 The existing configured Linux Bash complete-document capture remains the
 transport authority. Keep executable/argv, environment, cwd, invocation count,
@@ -127,7 +133,8 @@ and native outcomes. Independent source oracles, focused refusal/preservation
 tests and a small set of meaningful killed/restored mutations protect the new
 behavior. One ordinary installed package proof reconciles every invocation,
 stream and promised recall, including failure, storage and cancellation cases.
-The completed Linux run and retained artifact above record that integration proof.
+The corresponding source and release receipts record these separate integration
+and exact-archive proofs; historical 0.10.1 receipts retain their original scope.
 
 ## Research disposition and future expansion
 
@@ -176,6 +183,8 @@ passed before integration. The failed, unpublished 0.10.0 tag and archive remain
 in the [historical record](../../DISTRIBUTION.md#unpublished-0100--blocked-before-publication);
 no tag was moved and no failed gate was counted as successful.
 
-Integration and publication are complete; reduction acceptance for the two
-readable report families remains open. The future expansion listed above remains
-separate, and archived research is preserved rather than counted as delivered.
+At 0.10.1, integration and publication were complete while reduction acceptance
+remained open. Published 0.10.2 completes that bounded byte-reduction item with
+the same original cohorts and all diagnostic-heavy exceptions included. Future
+expansion remains separate, and archived research is preserved rather than
+counted as delivered. No model-token acceptance is inferred from these byte results.

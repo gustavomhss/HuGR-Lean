@@ -2,11 +2,61 @@
 
 ## Current version and delivery source
 
-The latest verified npm/GitHub publication is [v0.10.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.1), from source
-[`9783beef56602a31e0baa075327457d492039c28`](https://github.com/gustavomhss/HuGR-Lean/commit/9783beef56602a31e0baa075327457d492039c28). It includes the [three Kubernetes inventories](COVERAGE.md#activation-and-integration-routes),
-readable [test reports](TEST-REPORTS.md) and completed [IaC plan events](IAC-PLAN-EVENTS.md).
-The [finite closeout](plans/operation-dominance/CLOSEOUT-2026-12.md) retains
-the source integration separately from the versioned release receipts below.
+The latest verified npm/GitHub publication is [v0.10.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.2), from source
+[`b927bbec97ed27642575370bd11f95b45444d574`](https://github.com/gustavomhss/HuGR-Lean/commit/b927bbec97ed27642575370bd11f95b45444d574).
+It corrects the readable test-report and IaC reductions while retaining the
+existing capture, preservation and original-recovery boundaries. The
+[fixed-cohort gate](benchmark/READABLE-REPORTS-REDUCTION.md) passed for both
+families; their earlier 0.10.1 measurements remain historical evidence.
+
+## Published 0.10.2 — artifact identity
+
+- Tag and source: `v0.10.2` at [`b927bbec97ed27642575370bd11f95b45444d574`](https://github.com/gustavomhss/HuGR-Lean/commit/b927bbec97ed27642575370bd11f95b45444d574); tree `95d998f0e13dd5938c99f838d2849d1f0962e26a`.
+- Canonical qualification and npm publication: [run 49047468960, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49047468960/attempts/1).
+- Verified registry readback and GitHub Release: [run 49050539566, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49050539566/attempts/1).
+- Exact closed archive: `hugr-lean-0.10.2.tgz`, **438,561 bytes / 421 files**.
+- Archive SHA-256: `d1303a0dbcc0c19de2b0f468387de41d1025c5dc3af6f908fb9341c7cdde54ec`.
+- npm version: [hugr-lean@0.10.2](https://www.npmjs.com/package/hugr-lean/v/0.10.2).
+- Registry SHA-1: `9920c80f0e1645a82491216c46ce878be88ec43c`; integrity `sha512-D/MVNoE7IQCh2UYmXsAPUaBxnrKUSPfeNFRRVTEWE2i3j4zGmmm/CvYIhaNupifJ8gwE3emkrAcWgxmTNr50+A==`.
+- GitHub Release and archive/checksum assets: [v0.10.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.2), release ID `479988727`.
+
+All 13 prepublication jobs passed and npm publication succeeded. The canonical
+run ended with a failed readback after twelve `npm view` attempts returned E404;
+GitHub Release creation was skipped in that run. The separate
+[readback-only recovery 49050539566, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49050539566/attempts/1)
+fetched the [exact-version registry metadata](https://registry.npmjs.org/hugr-lean/0.10.2)
+on its first acquisition attempt. The unchanged strict verifier confirmed
+version, integrity, SHA-1, SHA-256 and byte-for-byte archive equality before
+GitHub Release creation. Recovery did not republish, rebuild, repack or move the
+tag. The original failed readback remains part of the record; these observations
+do not establish why its `npm view` requests returned E404.
+
+The exact-archive report proof met the frozen-cohort byte gate: **70.4381%**
+for the original five test reports (358,346 → 105,934 bytes, 3/5 individually
+at 70%) and **71.7899%** for the original eighteen IaC reports
+(211,690 → 59,718 bytes, 18/18 at 70%). Every size includes the complete
+recovery footer. The two retry-dense test cases remain in the test cohort's input
+and displayed-byte totals at 53.04% and 51.90%; the newly summarized Vitest-small
+case stays outside the old cohort.
+These are UTF-8 byte results, not token or task-time savings. The
+[full comparison](benchmark/READABLE-REPORTS-REDUCTION.md) retains every case.
+
+The source qualification is a separate receipt: [PR #268](https://github.com/gustavomhss/HuGR-Lean/pull/268),
+head `c1ffb8d17da77de5d9bbe9e877db00d72a199cff`, tree
+`95d998f0e13dd5938c99f838d2849d1f0962e26a`, passed
+[source CI 49046820827](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49046820827)
+with 261 contract checks, one descriptor check and seven preservation and performance mutations;
+[documentation CI 49046847737](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49046847737) passed.
+Its [artifact 16647533501](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49046820827/artifacts/16647533501)
+has ZIP SHA-256 `963576edbf92225304ca8fa113c0596eccc8c65810b1b73bc94ac2f244a84de6`.
+That ordinary pack/install proof retained 44 sources, 111 invocations and 29
+exact recalls. Its 478,434-byte / 451-file tarball has SHA-256
+`c124d739bb5b2b842fee90fcc104464f7ef0ced25cf148285899af1c3a7964c2`;
+it is **not** the closed release archive named above.
+
+Version 0.10.1 remains the historical baseline below, including its 46.06% and
+55.93% reductions, failed immediate registry readback and separate recovery.
+This editorial closeout does not change any published tag or archive.
 
 ## Published 0.10.1 — artifact identity
 

@@ -1,19 +1,21 @@
 # Feature ledger
 
-**Published 0.10.1:** [v0.10.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.1) binds source [`9783beef56602a31e0baa075327457d492039c28`](https://github.com/gustavomhss/HuGR-Lean/commit/9783beef56602a31e0baa075327457d492039c28), with the
-closed archive and verified publication recorded in the [publication receipt](DISTRIBUTION.md#published-0101--artifact-identity).
-Deployment, ReplicaSet and Node inventories, Vitest/Playwright JSON reports
-and completed Terraform/OpenTofu plan events use the existing explicit Linux
-Bash capture and verified original recall. They add no registry or activation IDs.
-Integration and installed evidence are retained in the
-[finite closeout](plans/operation-dominance/CLOSEOUT-2026-12.md).
+**Published 0.10.2:** [v0.10.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.2) binds source [`b927bbec97ed27642575370bd11f95b45444d574`](https://github.com/gustavomhss/HuGR-Lean/commit/b927bbec97ed27642575370bd11f95b45444d574), with the
+closed archive and verified publication in the [distribution receipt](DISTRIBUTION.md#published-0102--artifact-identity).
+The test-report and IaC correction meets the fixed-cohort byte gate at 70.44%
+and 71.79%, with complete recovery footers and declared individual exceptions.
+The [comparison](benchmark/READABLE-REPORTS-REDUCTION.md) preserves the 0.10.1
+baseline and reports the extra Vitest-small summary separately.
+The five bounded families first shipped in 0.10.1; they retain the existing
+explicit Linux Bash capture and verified original recall, without new registry
+or activation IDs.
 
 **Historical 0.9.0 publication, 12 December 2026:** the frozen
 [release source `493d56c7`](https://github.com/gustavomhss/HuGR-Lean/commit/493d56c78123c182305ed09e36a02ac6ed3a61e5)
 includes the [qualified GraphQL foreground view](GRAPHQL.md) and the
 [readable-output and original-recovery corrections](plans/LEAN-NOISE-EDITOR-DELIVERY.md).
 Its [archive qualification and registry readback](DISTRIBUTION.md#published-090--artifact-identity)
-remain separate from 0.10.1. The tables below describe the current source inventory.
+remain separate from later releases. The tables below describe the current source inventory.
 
 **Historical delivery closeout, 8 December 2026.** The delivery manifest was
 **v0.8.0**; [#232 merged after exact-artifact qualification](DISTRIBUTION.md#qualified-080-candidate--immutable-rehearsal-evidence).
@@ -46,21 +48,21 @@ fixture directory or decoder is not an assertion of universal compaction.
 | `on/off/status`, `launch`, `terminal`, `hugr-lean-shell` | [activation and execution](../src/cli/MANUAL.md#global-activation) | Managed shell/terminal boundaries; literal executable/argv, native fallback, descriptor and process checks. |
 | `recover kubectl-pods-json[-v2]` | [CLI recovery](../src/cli/MANUAL.md#candidate-pod-json-recovery) | Integrated standalone decoders; only v2 native compaction enabled, v1 decoder is retained compatibility/research. |
 
-## Published captured document reports — 0.10.1
+## Published captured document reports — 0.10.2
 
 The following source integrations compose in
 [`captured-document.ts`](../src/cli/captured-document.ts), separately from the six
 mechanical inventories below. The existing explicit Linux Bash capture requires
 complete exit-zero stdout, empty process stderr and verified default raw recovery.
 Each literal command and bounded source grammar is documented in its scope guide.
-The published archive and its qualification are recorded in the [distribution ledger](DISTRIBUTION.md#published-0101--artifact-identity).
+The published archive and its qualification are recorded in the [distribution ledger](DISTRIBUTION.md#published-0102--artifact-identity).
 
 | Report | Preserved evidence and scope |
 | --- | --- |
 | [Deployments](KUBECTL-DEPLOYMENTS.md) | Resource identity and complete original status, including conditions and unknown fields. |
 | [ReplicaSets](KUBECTL-REPLICASETS.md) | Declared Deployment controller reference, complete owner-reference array and status. |
 | [Nodes](KUBECTL-NODES.md) | Original labels/spec and every non-image status value; known image-catalog entry counts with details in raw, without health/scheduling inference. |
-| [Vitest / Playwright JSON](TEST-REPORTS.md) | Known passes may shorten; original retry/flaky/skip/diagnostic/unknown records and reporter metadata remain. No inferred missing attempt history; Jest remains native. |
+| [Vitest / Playwright JSON](TEST-REPORTS.md) | Silent passes are counted by suite. Complete diagnostic/retry/flaky/unknown objects and original known-skip values remain visible; only validated routine metadata stays in raw. No inferred missing attempt history; Jest remains native. |
 | [Terraform / OpenTofu plan events](IAC-PLAN-EVENTS.md) | Original timestamp/address/action/reason/provider lexemes, replacement/count reconciliation and all other event lines literal. No state/saved-plan/apply or streaming expansion. |
 
 ## Default profile registry
@@ -238,8 +240,8 @@ identity-only corpus and all registry/activation arrays remain unchanged.
 | Guarded request transport / Git context | Research PASS: #218, 18 real receipts, 71.89% complete tokens, all 288 facts and nine answer pairs exact; not enabled | [terminal report](plans/observed-output/GIT-GUARDED-MATCHED-RESULTS.md) |
 | CDP continuous events / WebSocket / SSE | Unqualified and inactive | [research](RESEARCH.md#cdp-websocket-and-sse-events) |
 | Kubernetes describe and v1 JSON | Historical research; v1 decoder retained; no native compaction | [research](RESEARCH.md#historical-kubernetes-alternatives) |
-| W03 readable test reports | Published in 0.10.1 after integrated and exact-archive qualification; historical codecs remain research | [delivery](plans/operation-dominance/W03-TEST-REPORTS-DELIVERY.md) |
-| W04 completed IaC plan events | Published in 0.10.1 after integrated and exact-archive qualification; state/saved plans and streaming excluded | [delivery](plans/operation-dominance/W04-IAC-DELIVERY.md) |
+| W03 readable test reports | Published in 0.10.1; 0.10.2 meets the fixed-cohort reduction gate after installed and exact-archive qualification; historical codecs remain research | [delivery](plans/operation-dominance/W03-TEST-REPORTS-DELIVERY.md) |
+| W04 completed IaC plan events | Published in 0.10.1; 0.10.2 meets the fixed-cohort reduction gate after installed and exact-archive qualification; state/saved plans and streaming excluded | [delivery](plans/operation-dominance/W04-IAC-DELIVERY.md) |
 | SQL #243 | Archived unmerged at `fa77d868ca8c44add9fc87fe32abb28e778ecea1`; HOLD, no SQL runtime route | [finite disposition](RESEARCH.md#december-closeout--0101-published) |
 
 Update the ledger in the same change that modifies a registry, activation program, corpus

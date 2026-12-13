@@ -5,9 +5,10 @@ Each `## X.Y.Z — date` section is the GitHub release body for tag `vX.Y.Z`
 not publication evidence; the distribution ledger records actual release receipts.
 Published sections retain their release-time claims, not verification of later changes.
 
-Version [v0.10.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.1) is published and verified. Its closed archive and
-publication receipts are in the [publication receipt](DISTRIBUTION.md#published-0101--artifact-identity); the
-[December closeout](plans/operation-dominance/CLOSEOUT-2026-12.md) retains the separate integration proof.
+Version [v0.10.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.2) is published and verified. Its closed archive and
+qualification/readback receipts are in the [distribution ledger](DISTRIBUTION.md#published-0102--artifact-identity).
+The [fixed-cohort comparison](benchmark/READABLE-REPORTS-REDUCTION.md) records the
+70.44% test-report and 71.79% IaC byte reductions with their individual exceptions.
 
 [0.4.0 is published](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.4.0).
 The later audit found that its absolute failure-preservation and strict cap claims below do
@@ -19,7 +20,24 @@ In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavo
 repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
 environment name blank. The workflow publishes the verified tag with npm provenance.
 
-## Current publication — 0.10.1
+## Current publication — 0.10.2
+
+[v0.10.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.2) binds source `b927bbec97ed27642575370bd11f95b45444d574`, tree `95d998f0e13dd5938c99f838d2849d1f0962e26a`.
+The [canonical run 49047468960](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49047468960)
+qualified one closed archive through the existing 13 prepublication gates,
+including the fixed-cohort reduction gate in the readable-reports lane.
+Its npm publication succeeded, but all twelve immediate `npm view` readback
+attempts returned E404; that run retains its failed conclusion and did not
+create the GitHub Release. The separate [readback-only recovery](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49050539566)
+read the exact-version registry endpoint and verified identical published bytes
+with the unchanged strict verifier before GitHub Release creation. It did not
+republish, repack or retag. The cause of the earlier E404 responses is not
+inferred from these observations. Source, tag and
+archive identities are recorded in the [publication ledger](DISTRIBUTION.md#published-0102--artifact-identity).
+The readback may retry bounded exact-version reads; it never repeats npm publish
+and still fails on a readable identity, integrity or byte mismatch.
+
+## Historical 0.10.1 publication
 
 [v0.10.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.1) is published from [`9783beef56602a31e0baa075327457d492039c28`](https://github.com/gustavomhss/HuGR-Lean/commit/9783beef56602a31e0baa075327457d492039c28), tree `d7d717d0025538ac1d7f17f9c55c1822c0e020cc`.
 [Release run 49035463340, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49035463340/attempts/1) qualified
