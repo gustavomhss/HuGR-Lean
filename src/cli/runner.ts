@@ -57,8 +57,10 @@ async function within<T>(value: Promise<T>, timeoutMs: number): Promise<T | unde
 
 async function startRelay(command: string) {
   const argv = tokenizeCommand(command);
-  // Turbo needs the caller's actual stderr so a failed write reaches the producer.
-  const inheritStderr = argv !== undefined && matchTurboCommand(argv);
+  // Turbo and the explicitly selected Jest JSON route inherit actual stderr;
+  // a failed write must reach the producer. All other documents keep the empty-stderr gate.
+  const inheritStderr = (argv !== undefined && matchTurboCommand(argv)) ||
+    capturedDocumentReport(command)?.document?.stderr === "inherit";
   const relay = spawn(process.execPath, [relayEntry, command], {
     detached: true,
     stdio: ["pipe", "inherit", inheritStderr ? "ignore" : "inherit", inheritStderr ? "ignore" : "pipe", "ipc"],

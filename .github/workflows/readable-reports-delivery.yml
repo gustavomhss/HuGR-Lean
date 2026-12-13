@@ -1,7 +1,7 @@
 name: Readable reports package integration
 on:
   push:
-    branches: [delivery/readable-reports-closeout, fix/readable-reports-reduction]
+    branches: [delivery/readable-reports-closeout, fix/readable-reports-reduction, codex/noise-jest-json]
     paths:
       - src/**
       - tests/**
@@ -59,7 +59,7 @@ jobs:
       - name: Verify test reports, IaC and existing capture preservation contracts
         run: |
           set -o pipefail
-          node --import tsx --test --test-concurrency=2 --test-reporter=tap tests/test-report-summary*.test.ts tests/iac-event-summary*.test.ts tests/readable-reports-*.test.ts tests/kubectl-nodes*.test.ts tests/kubectl-replicasets*.test.ts tests/kubectl-deployments*.test.ts tests/captured-shell.test.ts tests/cli-shell.test.ts tests/cli-kubectl-native-admission.test.ts tests/kubectl-native-context.test.ts tests/gh-actions-recovery.test.ts tests/profile-gh-actions.test.ts tests/graphql-cli.test.ts tests/raw*.test.ts tests/architecture-ledger.test.ts tests/documentation-current.test.ts 2>&1 | tee "$RUNNER_TEMP/readable-reports-evidence/contracts.tap"
+          node --import tsx --test --test-concurrency=2 --test-reporter=tap tests/test-report-summary*.test.ts tests/jest-json-summary.test.ts tests/iac-event-summary*.test.ts tests/readable-reports-*.test.ts tests/kubectl-nodes*.test.ts tests/kubectl-replicasets*.test.ts tests/kubectl-deployments*.test.ts tests/captured-shell.test.ts tests/cli-shell.test.ts tests/cli-kubectl-native-admission.test.ts tests/kubectl-native-context.test.ts tests/gh-actions-recovery.test.ts tests/profile-gh-actions.test.ts tests/graphql-cli.test.ts tests/raw*.test.ts tests/architecture-ledger.test.ts tests/documentation-current.test.ts 2>&1 | tee "$RUNNER_TEMP/readable-reports-evidence/contracts.tap"
       - name: Mutation probe original diagnostic, retry and IaC preservation
         env:
           CANDIDATE_SHA: ${{ github.sha }}

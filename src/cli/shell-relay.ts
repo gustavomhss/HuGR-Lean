@@ -71,7 +71,7 @@ async function relay(command: string) {
     process.once("disconnect", cancelDocument);
   }
   const stdout = new Socket({ fd: 0, readable: true, writable: false });
-  const stderr = turbo ? undefined : new Socket({ fd: 3, readable: true, writable: false });
+  const stderr = turbo || document?.document?.stderr === "inherit" ? undefined : new Socket({ fd: 3, readable: true, writable: false });
   const status = new Promise<unknown>((resolve) => {
     process.once("message", (message: unknown) => {
       resolve(message && typeof message === "object" && "code" in message ? message.code : undefined);

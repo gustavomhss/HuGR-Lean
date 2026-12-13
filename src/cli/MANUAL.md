@@ -82,7 +82,10 @@ their original quoted keys and value spans. Vitest's final `passed` status
 does not establish that there was only one attempt; populated
 `failureMessages` always prevent abbreviation. The
 [retained sources](../../fixtures/test-reports/SOURCES.md) record Vitest
-3.2.4 and Playwright 1.56.1; the archived Jest commands remain native.
+3.2.4 and Playwright 1.56.1; the archived Jest commands remain native in
+0.10.2. The unpublished exact Jest JSON candidate inherits native stderr and
+requires complete successful stdout and verified raw recovery; other routes
+retain their empty-stderr gate.
 
 The CLI publishes a view only after `RawStore.putVerified` saves and reads
 back the complete original and the view including its normal `hugr-lean

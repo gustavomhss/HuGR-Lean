@@ -11,7 +11,7 @@ import { basename, dirname, isAbsolute, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
-import { verifyTestReportSource, verifyIacEventSource } from "./readable-reports-source-oracle.mjs";
+import { verifyTestReportSource, verifyIacEventSource, verifyJestReportSource } from "./readable-reports-source-oracle.mjs";
 import { evaluateReportReduction } from "./readable-reports-reduction.mjs";
 
 assert.equal(process.platform, "linux", "The captured-shell proof is Linux only");
@@ -29,7 +29,8 @@ const manifests = ["test-reports", "iac-events"].map(name => ({ name,
   directory: join(root, "fixtures", name),
   manifest: JSON.parse(readFileSync(join(root, "fixtures", name, "manifest.json"), "utf8")) }));
 const cases = manifests.flatMap(group => group.manifest.cases.map(row => ({ ...row,
-  group: group.name, fixtureRoot: group.directory })));
+  group: group.name, fixtureRoot: group.directory,
+  currentExpected: row.family === "jest" && row.status === 0 ? "summary" : row.expected })));
 assert.equal(cases.length, 44);
 assert.equal(new Set(cases.map(row => row.id)).size, cases.length);
 const temporary = mkdtempSync(join(tmpdir(), "lean-readable-reports-"));
@@ -106,17 +107,19 @@ function retainRedirect(label, file, expected) {
   assert.equal(outcomes.at(-1)?.label, label);
   outcomes.at(-1).redirected = { path, bytes: bytes.length, sha256: sha(bytes) };
 }
-function compactCase(label, row, run, raw, evidence = {}) {
-  select(raw);
+function compactCase(label, row, run, raw, evidence = {}, originalStderr = Buffer.alloc(0)) {
+  select(raw, { stderr: originalStderr.toString("utf8") });
   const before = observedCalls().length, result = run();
-  assert.equal(result.signal, null); assert.equal(result.status, 0); assert.equal(result.stderr.length, 0);
+  assert.equal(result.signal, null); assert.equal(result.status, 0);
+  equalBytes(result.stderr, originalStderr, label + " unchanged native stderr");
   const text = result.stdout.toString("utf8");
   const id = /\[full output: hugr-lean recall ([a-f0-9]{32})\]\n$/.exec(text)?.[1];
   assert.ok(id, label + " has no installed recovery receipt");
   assert.ok(result.stdout.length < raw.length, label + " must be smaller including recovery");
   assert.ok(text.includes("# original " + raw.length + " bytes SHA-256 " + sha(raw) + "\n"));
   let oracle;
-  if (row.group === "test-reports") oracle = verifyTestReportSource(raw.toString("utf8"), text, row.family);
+  if (row.family === "jest") oracle = verifyJestReportSource(raw.toString("utf8"), text);
+  else if (row.group === "test-reports") oracle = verifyTestReportSource(raw.toString("utf8"), text, row.family);
   else if (row.group === "iac-events") oracle = verifyIacEventSource(raw.toString("utf8"), text);
   else {
     const items = JSON.parse(raw).items;
@@ -132,7 +135,9 @@ function compactCase(label, row, run, raw, evidence = {}) {
   writeFileSync(join(out, label + ".recall"), recalled.stdout); recalls++;
   record(label, result, { disposition: "summary", argv: row.argv, sourceCase: row.id,
     originalBytes: raw.length, originalSha256: sha(raw), recalledSha256: sha(recalled.stdout),
-    reductionBytesPercent: 100 * (1 - result.stdout.length / raw.length), executions: 1, oracle, ...evidence });
+    reductionBytesPercent: 100 * (1 - result.stdout.length / raw.length),
+    combinedReductionBytesPercent: 100 * (1 - (result.stdout.length + originalStderr.length) / (raw.length + originalStderr.length)),
+    executions: 1, oracle, ...evidence });
 }
 async function until(predicate, label) {
   const deadline = Date.now() + 5000;
@@ -209,14 +214,14 @@ process.stdout.write(fs.readFileSync(${JSON.stringify(dataFile)}), () => fs.writ
     assert.equal(row.command, row.argv.join(" ")); assert.ok(["summary", "native"].includes(row.expected));
     const evidence = { group: row.group, sourceCase: row.id, originalStatus: row.status,
       originalStderrSha256: sha(error), originalExpected: row.expected };
-    if (row.expected === "summary") {
-      assert.equal(row.status, 0); assert.equal(error.length, 0);
-      compactCase(row.id, row, () => invoke(row.command), raw, evidence);
+    if (row.currentExpected === "summary") {
+      assert.equal(row.status, 0); if (row.family !== "jest") assert.equal(error.length, 0);
+      compactCase(row.id, row, () => invoke(row.command), raw, evidence, error);
     } else nativeCase(row.id, row.argv, () => invoke(row.command), raw,
       { status: row.status, stderr: error.toString("utf8"), evidence });
   }
-  const samples = ["vitest", "playwright", "terraform", "tofu"].map(program => {
-    const row = cases.find(row => row.argv[0] === program && row.expected === "summary"); assert.ok(row, program);
+  const samples = ["vitest", "playwright", "terraform", "tofu", "jest"].map(program => {
+    const row = cases.find(row => row.argv[0] === program && row.currentExpected === "summary"); assert.ok(row, program);
     return { row, raw: readFileSync(join(row.fixtureRoot, row.stdout)) };
   });
   const unavailable = join(temporary, "unavailable-home"); writeFileSync(unavailable, "not a directory");
@@ -225,7 +230,8 @@ process.stdout.write(fs.readFileSync(${JSON.stringify(dataFile)}), () => fs.writ
     nativeCase(program + "-native-baseline", row.argv, () => call("/bin/bash", ["-c", row.command]), raw, { evidence });
     nativeCase(program + "-failed-command", row.argv, () => invoke(row.command), raw,
       { status: 27, stderr: "original producer failure\n", evidence });
-    nativeCase(program + "-stderr-warning", row.argv, () => invoke(row.command), raw,
+    if (program === "jest") compactCase(program + "-stderr-warning", row, () => invoke(row.command), raw, evidence, Buffer.from("original producer warning\n"));
+    else nativeCase(program + "-stderr-warning", row.argv, () => invoke(row.command), raw,
       { stderr: "original producer warning\n", evidence });
     for (const [name, bytes] of [["malformed", Buffer.from("original invalid report\n")],
       ["truncated", raw.subarray(0, raw.length - 9)], ["invalid-utf8", Buffer.concat([raw, Buffer.from([255])])]])
@@ -336,8 +342,8 @@ process.stdout.write(fs.readFileSync(${JSON.stringify(dataFile)}), () => fs.writ
     packageSha256: packageSha, packageBytes: packageBytes.length, installedFiles: beforeInventory.length,
     installedInventorySha256: sha(JSON.stringify(beforeInventory)), runtimeOverlays: 0,
     archivedCases: cases.length, archiveCounts: Object.fromEntries(manifests.map(group => [group.name, {
-      total: group.manifest.cases.length, summary: group.manifest.cases.filter(row => row.expected === "summary").length,
-      native: group.manifest.cases.filter(row => row.expected === "native").length }])),
+      total: group.manifest.cases.length, summary: cases.filter(row => row.group === group.name && row.currentExpected === "summary").length,
+      native: cases.filter(row => row.group === group.name && row.currentExpected === "native").length }])),
     verifiedRecalls: recalls, invocations: observedCalls().length, callsSha256: sha(calls), reduction, outcomes,
     scope: "Installed Linux Bash captured-shell replay of retained test and completed IaC reports; no new producer or model campaign" };
   writeFileSync(join(out, "report.json"), JSON.stringify(report, null, 2) + "\n");
