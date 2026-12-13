@@ -36,9 +36,11 @@ const sample = manifest.cases.find(entry => entry.id === "initial-terraform-repe
 const source = read(sample);
 const records = () => source.trimEnd().split("\n").map(line => JSON.parse(line) as NativeEvent);
 const encode = (events: NativeEvent[]) => events.map(event => JSON.stringify(event)).join("\n") + "\n";
-const header = (count: number) => "IaC plan event summary: " + count + " records in source order.\n" +
-  "Recognized planned_change rows keep timestamp, address, action, reason and provider. Other events are unchanged.\n" +
-  "Full JSON: see recovery instruction.\n\n";
+const header = (count: number, shared: string | undefined) =>
+  "IaC plan: " + count + " records in source order; other events are original JSON.\n" +
+  (shared === undefined ? "planned_change rows; absent = no reason.\n" :
+    "All planned_change rows: provider=" + shared + "; absent = no reason.\n") +
+  "line\ttimestamp\taddress\taction\treason" + (shared === undefined ? "\tprovider" : "") + "\n\n";
 
 // Test oracle uses native JSON.parse plus a small string-literal recognizer. It
 // never imports the production parser, source spans or rendering helpers.
@@ -47,18 +49,20 @@ function lexeme(line: string, key: string): string {
   assert.equal(matches.length, 1, "unique source field " + key);
   return matches[0]![1]!;
 }
-function originalRow(line: string, ordinal: number): string {
+function originalRow(line: string, ordinal: number, shared: string | undefined): string {
   const event = JSON.parse(line) as NativeEvent;
   if (event.type !== "planned_change") return line + "\n";
-  return "planned_change line " + ordinal + ": timestamp=" + lexeme(line, "@timestamp") +
-    "; address=" + lexeme(line, "addr") + "; action=" + lexeme(line, "action") +
-    "; reason=" + (Object.hasOwn(event.change!, "reason") ? lexeme(line, "reason") : "absent") +
-    "; provider=" + lexeme(line, "implied_provider") + "\n";
+  return [String(ordinal), lexeme(line, "@timestamp"), lexeme(line, "addr"), lexeme(line, "action"),
+    Object.hasOwn(event.change!, "reason") ? lexeme(line, "reason") : "absent",
+    ...(shared === undefined ? [lexeme(line, "implied_provider")] : [])].join("\t") + "\n";
 }
 function assertOriginalPresentation(raw: string, engine: IacEngine): string {
   const lines = raw.slice(0, -1).split("\n"), summary = createIacEventSummary(raw, engine);
   assert.ok(summary, "complete supported event source is summarized");
-  assert.equal(summary.text, header(lines.length) + lines.map((line, index) => originalRow(line, index + 1)).join(""),
+  const providers = lines.filter(line => (JSON.parse(line) as NativeEvent).type === "planned_change")
+    .map(line => lexeme(line, "implied_provider"));
+  const shared = providers.every(provider => provider === providers[0]) ? providers[0] : undefined;
+  assert.equal(summary.text, header(lines.length, shared) + lines.map((line, index) => originalRow(line, index + 1, shared)).join(""),
     "every source event and original field lexeme keeps its association and order");
   return summary.text;
 }
@@ -137,12 +141,35 @@ test("IaC original quoted lexemes preserve Unicode, escapes and absent versus pr
     .replace('"reason":"delete_because_no_resource_config"', '"reason":"review \\/ café 🚀 \\u202e"')
     .replace('"@timestamp":"2026-12-09T02:58:25.561007Z"', '"@timestamp":"2026-12-09T02:58:25.561007\\u005a"');
   const view = assertOriginalPresentation(raw, "terraform");
-  for (const literal of ['provider="terra\\u0066orm"', 'action="cre\\u0061te"', 'address="terra\\u0066orm_data.unit_034"',
-    'reason="review \\/ café 🚀 \\u202e"', 'timestamp="2026-12-09T02:58:25.561007\\u005a"', 'reason=absent;']) assert.ok(view.includes(literal), literal);
+  for (const literal of ['\t"terra\\u0066orm"\n', '\t"cre\\u0061te"\t', '\t"terra\\u0066orm_data.unit_034"\t',
+    '\t"review \\/ café 🚀 \\u202e"\t', '\t"2026-12-09T02:58:25.561007\\u005a"\t', '\tabsent\t']) assert.ok(view.includes(literal), literal);
   assert.ok(Buffer.byteLength(raw) > raw.length, "byte sizes differ from UTF-16 source indices");
   const data = records(); data[1]!.change!.reason = "";
-  assert.ok(assertOriginalPresentation(encode(data), "terraform").includes('reason="";'), "present empty reason stays present");
+  assert.ok(assertOriginalPresentation(encode(data), "terraform").includes('\t""\n'), "present empty reason stays present");
+  data[1]!.change!.reason = "absent";
+  assert.ok(assertOriginalPresentation(encode(data), "terraform").includes('\t"absent"\n'), "literal absent is distinct from missing reason");
   data[1]!.change!.reason = null; assert.equal(createIacEventSummary(encode(data), "terraform"), undefined, "unknown null reason keeps full source");
+});
+
+test("IaC shared provider requires identical original lexemes and preserves mixed-row association", () => {
+  const shared = assertOriginalPresentation(source, "terraform");
+  assert.ok(shared.includes('All planned_change rows: provider="terraform"; absent = no reason.\n'), "common provider has explicit whole-table scope");
+  assert.ok(shared.includes("line\ttimestamp\taddress\taction\treason\n\n"), "shared provider is named once with five source-bound columns");
+  const escaped = source.replaceAll('"implied_provider":"terraform"', '"implied_provider":"terra\\u0066orm"');
+  assert.ok(assertOriginalPresentation(escaped, "terraform").includes('All planned_change rows: provider="terra\\u0066orm";'),
+    "common provider retains its original escaped spelling");
+  const alias = source.replace('"implied_provider":"terraform"', '"implied_provider":"terra\\u0066orm"');
+  const aliasView = assertOriginalPresentation(alias, "terraform");
+  assert.equal(aliasView.includes("All planned_change rows:"), false, "decoded equality cannot authorize a shared provider");
+  assert.ok(aliasView.includes("line\ttimestamp\taddress\taction\treason\tprovider\n\n"), "mixed lexemes retain a provider column on every row");
+  const data = records(); data[1]!.change!.resource.implied_provider = "other|provider";
+  data[1]!.change!.reason = "review | preserve columns";
+  const mixed = assertOriginalPresentation(encode(data), "terraform");
+  assert.equal(mixed.includes("All planned_change rows:"), false, "different providers cannot share a declaration");
+  const rows = mixed.split("\n").filter(line => /^\d+\t/u.test(line));
+  assert.equal(rows.length, data.filter(event => event.type === "planned_change").length, "no provider group loses or duplicates resources");
+  for (const row of rows) assert.equal(row.split("\t").length, 6, "every mixed row carries all six cells");
+  assert.ok(rows[0]!.endsWith('\t"review | preserve columns"\t"other|provider"'), "literal pipe characters do not change column association");
 });
 
 test("IaC replacement counts remain tied to individual change rows and original native summary", () => {

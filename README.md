@@ -16,11 +16,16 @@ keeps the original bytes. See the [native process contract](https://github.com/g
 
 ## Install
 
-This README covers the published 0.10.1 release. The unversioned npm install
+This README describes version 0.10.2. The unversioned npm install
 command below selects the latest published registry version; later development
 checkouts may contain additional features.
 Check `hugr-lean --version` and the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
 for the exact artifact and its qualification status.
+
+Version 0.10.2 consolidates routine test successes and repeated IaC event fields.
+The [report reduction measurements](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/READABLE-REPORTS-REDUCTION.md)
+keep the original case set, include recovery footers and distinguish byte savings
+from token or task-cost measurements.
 
 On macOS or Linux with Node.js 22.15 or newer, put the direct tools you want filtered on PATH.
 The example below also requires `rg` on PATH.
@@ -33,7 +38,7 @@ hugr-lean --version
 hugr-lean on
 ```
 
-To select the current release explicitly, use `npm install -g hugr-lean@0.10.1`.
+To select this version explicitly, use `npm install -g hugr-lean@0.10.2`.
 Activation adds marked entries to your shell startup files. Open a new normal
 terminal to load them.
 

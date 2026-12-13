@@ -12,7 +12,7 @@ type Action = typeof actions[number];
 type ObjectNode = Extract<JsonNode, { kind: "object" }>;
 export type IacEngine = "terraform" | "tofu";
 interface Event { readonly raw: string; readonly node: ObjectNode; readonly line: number }
-interface PlannedChange { readonly text: string; readonly action: Action }
+interface PlannedChange { readonly cells: readonly string[]; readonly provider: string; readonly action: Action }
 export interface IacEventSummary {
   readonly text: string;
   readonly engine: IacEngine;
@@ -58,10 +58,9 @@ function planned(event: Event, engine: IacEngine): PlannedChange | undefined {
   const fullAddress = (module ? module + "." : "") + resourceAddress;
   if (text(member(resource, "resource")) !== resourceAddress || address !== fullAddress ||
       text(member(node, "@message")) !== address + ": Plan to " + action) return;
-  return { action: action as Action, text: "planned_change line " + event.line +
-    ": timestamp=" + literal(timeNode, event) + "; address=" + literal(addressNode, event) +
-    "; action=" + literal(actionNode, event) + "; reason=" + (reasonNode === undefined ? "absent" : literal(reasonNode, event)) +
-    "; provider=" + literal(providerNode, event) + "\n" };
+  return { action: action as Action, provider: literal(providerNode, event),
+    cells: [String(event.line), literal(timeNode, event), literal(addressNode, event), literal(actionNode, event),
+      reasonNode === undefined ? "absent" : literal(reasonNode, event)] };
 }
 
 function version(event: Event, engine: IacEngine): boolean {
@@ -92,7 +91,8 @@ export function createIacEventSummary(source: string, engine: IacEngine): IacEve
   if (!object(changes) || scalar(member(changes, "operation")) !== "plan" ||
       scalar(member(summary.node, "@level")) !== "info" || scalar(member(summary.node, "@module")) !== engine + ".ui" ||
       !timestamp.test(text(member(summary.node, "@timestamp")) ?? "") || integer(member(changes, "import"), summary.raw) !== 0) return;
-  const totals = { add: 0, change: 0, remove: 0 }, rendered: string[] = [];
+  const totals = { add: 0, change: 0, remove: 0 }, rendered: (string | PlannedChange)[] = [];
+  const providers = new Set<string>();
   let plannedChanges = 0;
   for (const event of events) {
     if (scalar(member(event.node, "type")) !== "planned_change") {
@@ -108,13 +108,20 @@ export function createIacEventSummary(source: string, engine: IacEngine): IacEve
     if (row.action === "create" || row.action === "replace") totals.add++;
     if (row.action === "delete" || row.action === "replace") totals.remove++;
     if (row.action === "update") totals.change++;
-    rendered.push(row.text);
+    providers.add(row.provider);
+    rendered.push(row);
   }
   if (plannedChanges < 2 || Object.entries(totals).some(([key, value]) => integer(member(changes, key), summary.raw) !== value) ||
       scalar(member(summary.node, "@message")) !== `Plan: ${totals.add} to add, ${totals.change} to change, ${totals.remove} to destroy.`) return;
-  const view = "IaC plan event summary: " + events.length + " records in source order.\n" +
-    "Recognized planned_change rows keep timestamp, address, action, reason and provider. Other events are unchanged.\n" +
-    "Full JSON: see recovery instruction.\n\n" + rendered.join("");
+  // A shared value is an original JSON lexeme, never a decoded identity or alias.
+  // Mixed spelling or values keep a provider cell on every planned-change row.
+  const sharedProvider = providers.size === 1 ? [...providers][0] : undefined;
+  const view = "IaC plan: " + events.length + " records in source order; other events are original JSON.\n" +
+    (sharedProvider !== undefined ? "All planned_change rows: provider=" + sharedProvider + "; absent = no reason.\n" :
+      "planned_change rows; absent = no reason.\n") +
+    "line\ttimestamp\taddress\taction\treason" + (sharedProvider === undefined ? "\tprovider" : "") + "\n\n" +
+    rendered.map(row => typeof row === "string" ? row :
+      [...row.cells, ...(sharedProvider === undefined ? [row.provider] : [])].join("\t") + "\n").join("");
   const inputBytes = Buffer.byteLength(source, "utf8"), outputBytes = Buffer.byteLength(view, "utf8");
   if (outputBytes >= inputBytes) return;
   return { text: view, engine, recordCount: events.length, plannedChanges, inputBytes, outputBytes };

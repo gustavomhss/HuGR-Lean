@@ -90,6 +90,21 @@ presentation must preserve diagnostic evidence and ordinary raw access; changing
 the denominator, silently excluding weak cases or declaring another general
 floor waiver does not resolve this item.
 
+### 0.10.2 reduction correction candidate
+
+The [correction measurements](../../benchmark/READABLE-REPORTS-REDUCTION.md)
+retain the same five test sources and eighteen IaC sources. Local rendering and
+independent source review give 70.44% and 71.79% in bytes respectively, including
+the complete recovery footer. Both diagnostic-heavy test cases remain in the
+denominator and are reported individually; the additional newly summarized
+Vitest-small case is reported separately.
+
+The installed package proof now enforces the floor and a strict majority of
+cases reaching it, using fixed source IDs, lengths and hashes. Preservation,
+native refusal and exact original recall remain separate requirements. The
+source correction still requires installed CI and its own versioned archive
+qualification/publication; local renderings do not close that boundary.
+
 The existing configured Linux Bash complete-document capture remains the
 transport authority. Keep executable/argv, environment, cwd, invocation count,
 stdin/stdout/stderr, descriptors, exit status, signals and cancellation intact.

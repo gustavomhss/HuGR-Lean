@@ -12,6 +12,49 @@ Reduction acceptance remains **open**. The five published summaries reduce
 (46.06%); none reaches 70%. These are byte measurements, not a token result.
 See the [acceptance correction](CLOSEOUT-2026-12.md#reduction-acceptance-correction).
 
+## Source correction after the floor was reasserted
+
+The correction groups only known silent passes by suite, removes repeated
+presentation labels and confines routine metadata to full raw after explicit
+schema/value checks. Unknown values, including nested config/snapshot material,
+remain literal. Diagnostics, retries, flaky histories and unknown test records
+still retain whole original objects. Fourteen known Playwright skipped specs
+compact only their wrappers: every key/value lexeme, ordering relationship and
+complete original annotation array remains. Skips never enter the pass count.
+The [scope guide](../../TEST-REPORTS.md#routine-metadata-and-unknown-fields)
+lists the finite routine metadata rules.
+
+The source/CLI proof uses the same original five summarized captures and a
+normal-sized recovery footer containing the original SHA-256 and 32-character
+receipt ID. Local raw-store mocks are explicitly source checks, not an installed
+capture or publication receipt. No producer or external model is executed.
+
+| Original fixed case | Input bytes | Complete displayed bytes | Byte reduction |
+| --- | ---: | ---: | ---: |
+| Vitest mixed | 33,471 | 4,758 | 85.78% |
+| Vitest retry-dense | 30,606 | 14,373 | 53.04% |
+| Playwright small | 9,367 | 1,887 | 79.85% |
+| Playwright mixed | 144,873 | 17,556 | 87.88% |
+| Playwright retry-dense | 140,029 | 67,360 | 51.90% |
+| Fixed five-case total | 358,346 | 105,934 | **70.44%** |
+
+Three of the original five cases reach 70%. The two retry-dense cases remain
+below it because their original diagnostic objects stay visible; both remain in
+the weighted total. The original Vitest small case now produces a smaller view
+too: 2,223 to 643 bytes (71.08%). It is not added to the old cohort to improve
+its denominator. All six currently summarized captures total 360,569 original
+bytes and 106,577 displayed bytes; four of six reach 70% individually.
+These are UTF-8 byte measurements, not model-token or task-time results.
+
+The focused tests require the unchanged 358,346-byte fixed denominator, all five
+cases, the complete CLI footer, at least 70% weighted reduction and a majority
+of cases reaching the floor. Additional source assertions bind grouped counts
+to their actual suites, preserve whole diagnostic records, compare all known
+skip lexemes, keep annotation spans exact and prevent unknown/ill-typed metadata
+from disappearing. Installed qualification and final archive identity remain
+the lead integration's responsibility; the historical receipts below do not
+qualify the modified view.
+
 ## Bounded product decision
 
 The owner approved closing the remaining campaign lanes with readable output,
@@ -61,19 +104,19 @@ the readable delivery's expectations. Historical absolute runner paths and the
 local replay executable names are distinguished; replay does not claim the
 original run exercised the installed shell wrapper.
 
-| Archived cohort | New summary cases | Native cases |
+| Archived cohort | 0.10.1 summary cases | 0.10.1 native cases |
 | --- | --- | --- |
 | Vitest | mixed, retry-dense | small, failure |
 | Playwright | small, mixed, retry-dense | failure |
 | Jest | None | small, mixed, retry-dense, failure |
 | Total | 5 | 7 |
 
-Vitest small grows under the readable view. Playwright small is admitted because
+Vitest small grew under the 0.10.1 readable view. Playwright small was admitted because
 the complete view including its receipt is smaller; historical research
 eligibility is not used as a new percentage gate. The completed installed proof
 records its own original/view/recovery evidence separately from historical scores.
 
-All report/suite fields outside the test arrays retain original quoted keys and
+In 0.10.1, all report/suite fields outside the test arrays retained original quoted keys and
 exact value spans. Test outcomes reconcile with reporter counts. Vitest's nested
 suite totals remain reporter-owned instead of being inferred from file count.
 The five summary cases preserve 44 complete diagnostic/skip records, including

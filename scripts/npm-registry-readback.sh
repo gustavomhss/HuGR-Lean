@@ -10,11 +10,24 @@ archive=$3
 script_dir=$(cd "$(dirname "$0")" && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-# Exact version, fresh cache, public registry. No package install or lifecycle hooks.
-npm view "hugr-lean@$version" --json --registry=https://registry.npmjs.org \
-  --prefer-online --cache "$work/cache" > "$work/registry.json"
-curl --fail --silent --show-error --max-time 120 --max-filesize 67108864 \
-  --proto '=https' "https://registry.npmjs.org/hugr-lean/-/hugr-lean-$version.tgz" \
-  -o "$work/downloaded.tgz"
-python3 "$script_dir/verify-npm-readback.py" "$version" "$digest" "$archive" \
-  "$work/downloaded.tgz" "$work/registry.json"
+# npm may accept publication before exact-version metadata/tarball propagate.
+# Retry reads only, with a fresh cache each time. Never repeat npm publish.
+for attempt in {1..12}; do
+  if npm view "hugr-lean@$version" --json --registry=https://registry.npmjs.org \
+      --prefer-online --fetch-retries=0 --fetch-timeout=20000 --cache "$work/cache-$attempt" > "$work/registry.json" &&
+    curl --fail --silent --show-error --max-time 20 --max-filesize 67108864 \
+      --proto '=https' "https://registry.npmjs.org/hugr-lean/-/hugr-lean-$version.tgz" \
+      -o "$work/downloaded.tgz"; then
+    # A readable but wrong identity, digest or byte stream is a hard failure.
+    # Do not retry validation failures or substitute a different version.
+    python3 "$script_dir/verify-npm-readback.py" "$version" "$digest" "$archive" \
+      "$work/downloaded.tgz" "$work/registry.json"
+    exit 0
+  fi
+  if [[ "$attempt" -eq 12 ]]; then
+    printf 'Exact-version registry readback unavailable after 12 read-only attempts.\n' >&2
+    exit 1
+  fi
+  printf 'Registry readback is not yet available; read-only attempt %s/12.\n' "$attempt" >&2
+  sleep 10
+done

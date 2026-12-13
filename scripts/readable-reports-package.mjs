@@ -12,6 +12,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 import { verifyTestReportSource, verifyIacEventSource } from "./readable-reports-source-oracle.mjs";
+import { evaluateReportReduction } from "./readable-reports-reduction.mjs";
 
 assert.equal(process.platform, "linux", "The captured-shell proof is Linux only");
 const root = fileURLToPath(new URL("../", import.meta.url)), out = process.argv[2], suppliedArchive = process.argv[3];
@@ -323,6 +324,9 @@ process.stdout.write(fs.readFileSync(${JSON.stringify(dataFile)}), () => fs.writ
   writeFileSync(join(out, "calls.jsonl"), calls);
   writeFileSync(join(out, "source-manifests.json"), JSON.stringify(manifests.map(({ name, manifest }) => ({ name, manifest })), null, 2) + "\n");
   assert.equal(sha(readFileSync(tarball)), packageSha, "the installed archive must remain unchanged");
+  const reduction = evaluateReportReduction(outcomes);
+  writeFileSync(join(out, "reduction.json"), JSON.stringify(reduction, null, 2) + "\n");
+  assert.equal(reduction.status, "PASS", "readable report reduction acceptance failed; see reduction.json");
   const report = { schema: "hugr-lean/readable-reports-package/1", status: "PASS",
     candidate: process.env.CANDIDATE_SHA ?? process.env.GITHUB_SHA ?? null, node: process.version, platform: process.platform,
     archiveMode: suppliedArchive ? "supplied-archive" : "ordinary-pack", packageVersion: version,
@@ -334,7 +338,7 @@ process.stdout.write(fs.readFileSync(${JSON.stringify(dataFile)}), () => fs.writ
     archivedCases: cases.length, archiveCounts: Object.fromEntries(manifests.map(group => [group.name, {
       total: group.manifest.cases.length, summary: group.manifest.cases.filter(row => row.expected === "summary").length,
       native: group.manifest.cases.filter(row => row.expected === "native").length }])),
-    verifiedRecalls: recalls, invocations: observedCalls().length, callsSha256: sha(calls), outcomes,
+    verifiedRecalls: recalls, invocations: observedCalls().length, callsSha256: sha(calls), reduction, outcomes,
     scope: "Installed Linux Bash captured-shell replay of retained test and completed IaC reports; no new producer or model campaign" };
   writeFileSync(join(out, "report.json"), JSON.stringify(report, null, 2) + "\n");
   console.log(JSON.stringify({ status: report.status, packageSha256: packageSha, archivedCases: cases.length,

@@ -3,8 +3,11 @@ import base64
 import copy
 import hashlib
 import json
+import os
 import pathlib
 import runpy
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -102,6 +105,64 @@ class ReadbackTest(unittest.TestCase):
         self.downloaded.symlink_to(self.checked)
         with self.assertRaisesRegex(ValueError, "regular file"):
             self.check()
+
+    def run_shell(self, missing=0, corrupt=False):
+        """Exercise the real shell with an exact-version, read-only fake registry."""
+        root = pathlib.Path(self.temp.name)
+        bin_path = root / "bin"
+        bin_path.mkdir()
+        calls = root / "commands.jsonl"
+        fixture = {"missing": missing, "corrupt": corrupt, "metadata": str(self.metadata),
+                   "archive": str(self.checked), "calls": str(calls)}
+        shim = '''import json, pathlib, sys
+config = json.loads(CONFIG)
+log = pathlib.Path(config["calls"])
+commands = [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
+name = pathlib.Path(sys.argv[0]).name
+with log.open("a") as handle: handle.write(json.dumps([name, *sys.argv[1:]]) + "\\n")
+if name == "npm":
+    assert sys.argv[1:3] == ["view", "hugr-lean@0.7.0"], "only exact-version reads allowed"
+    if sum(row[0] == "npm" for row in commands) < config["missing"]: sys.exit(1)
+    print(pathlib.Path(config["metadata"]).read_text())
+elif name == "curl":
+    assert "https://registry.npmjs.org/hugr-lean/-/hugr-lean-0.7.0.tgz" in sys.argv
+    target = pathlib.Path(sys.argv[sys.argv.index("-o") + 1])
+    target.write_bytes(pathlib.Path(config["archive"]).read_bytes() + (b"changed" if config["corrupt"] else b""))
+elif name == "sleep":
+    assert sys.argv[1:] == ["10"]
+else: raise AssertionError("unexpected command")
+'''.replace("CONFIG", repr(json.dumps(fixture)))
+        for name in ["npm", "curl", "sleep"]:
+            executable = bin_path / name
+            executable.write_text("#!" + sys.executable + "\n" + shim)
+            executable.chmod(0o700)
+        script = pathlib.Path(__file__).with_name("npm-registry-readback.sh")
+        result = subprocess.run(["bash", str(script), self.version, self.sha256, str(self.checked)],
+                                env={**os.environ, "PATH": str(bin_path) + os.pathsep + os.environ["PATH"]},
+                                capture_output=True, text=True, timeout=20)
+        return result, [json.loads(line) for line in calls.read_text().splitlines()]
+
+    def test_shell_waits_for_propagation_without_republishing(self):
+        result, calls = self.run_shell(missing=2)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(json.loads(result.stdout)["byteExact"])
+        self.assertEqual([row[0] for row in calls], ["npm", "sleep", "npm", "sleep", "npm", "curl"])
+        caches = [row[row.index("--cache") + 1] for row in calls if row[0] == "npm"]
+        self.assertEqual(len(set(caches)), 3)
+
+    def test_shell_registry_unavailability_is_bounded(self):
+        result, calls = self.run_shell(missing=99)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("12 read-only attempts", result.stderr)
+        self.assertEqual(sum(row[0] == "npm" for row in calls), 12)
+        self.assertEqual(sum(row[0] == "sleep" for row in calls), 11)
+        self.assertFalse(any(row[0] == "curl" for row in calls))
+
+    def test_shell_stops_on_wrong_readable_bytes_without_retry(self):
+        result, calls = self.run_shell(corrupt=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Registry archive bytes differ", result.stderr)
+        self.assertEqual([row[0] for row in calls], ["npm", "curl"])
 
 if __name__ == "__main__":
     unittest.main()

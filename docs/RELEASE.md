@@ -156,6 +156,30 @@ this workflow; maintain an independent release evidence record before it expires
 Tag checks reduce accidental drift but cannot make two registries atomic or
 prevent a later authorized tag move.
 
+## 0.10.2 — 2026-12-12
+This version consolidates routine output in the existing readable test-report
+and completed IaC routes. Silent passes are counted by suite; complete failure,
+retry/flaky and unknown records remain visible with source associations. Known
+Playwright skip wrappers become compact while every original value and complete
+annotation array remains. Validated routine timing/configuration stays in the
+full original, while unknown or diagnostic metadata remains visible.
+
+IaC changes use a table with named columns and original JSON values. A provider
+is shared only when all original lexemes are identical. Every timestamp,
+address, action, reason, source line and non-change event retains its association
+and order. Process admission and verified original recovery keep their existing
+contracts.
+
+The installed proof now requires at least 70% weighted UTF-8 byte reduction and
+a strict majority of cases reaching 70% in each frozen baseline cohort: five
+test reports and eighteen IaC sources. The complete displayed footer counts in
+the measurement. Source identities and hashes are fixed, and individual results
+remain explicit. This is not a token or end-to-end task-cost claim.
+
+Exact-version npm readback retries bounded reads after publication. It never
+repeats publication, and readable but mismatching identity, integrity or archive
+bytes still stop the release immediately.
+
 ## 0.10.1 — 2026-12-12
 
 ### Release qualification repair

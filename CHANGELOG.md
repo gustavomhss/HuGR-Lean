@@ -4,6 +4,29 @@ Version [v0.10.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.1)
 publication receipts are recorded in the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md#published-0101--artifact-identity).
 Dated sections below retain each version's scope.
 
+## 0.10.2 — 2026-12-12
+
+### Reduce routine report repetition
+
+- Count silent passed tests by suite. Keep complete failure, retry/flaky and
+  unknown test records with source associations. Known Playwright skips retain
+  every original value and complete annotation arrays in a compact wrapper.
+- Present reconciled Vitest counts once and leave validated routine timing and
+  runner settings in the recoverable original. Unknown or diagnostic metadata
+  remains visible with original JSON value spans.
+- Present IaC changes as a named table. Share the provider only when every
+  original provider lexeme is identical; otherwise retain a provider column.
+  Keep timestamps, resource addresses, actions, reasons, original line numbers
+  and all other events, including diagnostics, in source order.
+- Require at least 70% weighted byte reduction and a strict majority of cases
+  at or above 70% in each of the original five-test/eighteen-IaC cohorts. The
+  installed proof counts the full displayed stdout, including recall footers,
+  and binds every source ID, byte count and SHA-256. A missing or refused case
+  cannot silently improve the denominator. These measurements are not tokens.
+- Retry exact-version npm readback up to twelve times after publication, without
+  repeating publication. Available bytes still require the same identity,
+  integrity and byte-for-byte checks; a mismatch fails immediately.
+
 ## 0.10.1 — 2026-12-12
 
 ### Release qualification repair
