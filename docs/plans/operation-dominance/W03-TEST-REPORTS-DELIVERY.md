@@ -7,14 +7,21 @@ Linux CI and documentation CI passed. The common
 [December closeout](CLOSEOUT-2026-12.md) records the merge and evidence identities.
 The published 0.9.0 archive is a separate artifact and does not include this addition.
 
+Reduction acceptance remains **open**. The five published summaries reduce
+358,346 input bytes to 193,287 displayed bytes including recovery footers
+(46.06%); none reaches 70%. These are byte measurements, not a token result.
+See the [acceptance correction](CLOSEOUT-2026-12.md#reduction-acceptance-correction).
+
 ## Bounded product decision
 
 The owner approved closing the remaining campaign lanes with readable output,
 preserved diagnostics and ordinary access to the full original. The
 [test-report view](../../TEST-REPORTS.md) abbreviates only known passed records
 that contain no reported diagnostic material. It leaves complete diagnostic,
-retry, skip and unknown records visible. There is no percentage floor and no
-new runner collection, external model trial or codec search in this delivery.
+retry, skip and unknown records visible. Runtime admission currently requires a
+smaller complete view; that check does not establish the campaign's reduction
+floor. The earlier blanket floor waiver was incorrect. No new runner collection,
+external model trial or codec search was used for the published delivery.
 
 The two selected commands are exactly:
 

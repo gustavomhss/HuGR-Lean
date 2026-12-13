@@ -19,8 +19,14 @@ links the integration evidence and separate versioned publication receipts.
 The subsequent [bounded December closeout](docs/plans/operation-dominance/CLOSEOUT-2026-12.md)
 records completed delivery and the published 0.10.1 release: readable structured
 test reports, a finite completed IaC event operation, archived SQL research,
-integrated qualification and verified publication. The later W00–W09 expansion
-remains separate from this completed scope.
+integrated qualification and verified publication. Reduction acceptance for the
+two readable report families remains **open**: the published test and IaC
+summaries save 46.06% and 55.93% in UTF-8 bytes respectively, below the owner's
+reasserted 70% floor. Exceptions for individual outputs do not waive the floor
+for these cohorts. These byte measurements do not establish token savings.
+The [acceptance correction](docs/plans/operation-dominance/CLOSEOUT-2026-12.md#reduction-acceptance-correction)
+separates this outstanding performance work from completed integration and
+publication. The later W00–W09 expansion remains separate.
 
 ## Scope of this plan
 The frozen profile and exact-evidence rules below describe the conservative filtering pipeline.

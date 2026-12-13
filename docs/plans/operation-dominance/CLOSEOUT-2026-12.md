@@ -29,6 +29,7 @@ those broad waves has been implemented.
 | SQL research #243 | Archived unmerged on 12 December 2026 | Unchanged head `fa77d868ca8c44add9fc87fe32abb28e778ecea1`, historical HOLD decision and receipts preserved; no SQL runtime route promoted |
 | Integrated delivery | Completed in merge `23329b9890beb21ecde10a4a35831fb016bfa965` | Focused Linux CI and documentation CI passed; installed replay, native refusal, recovery and mutation controls passed; merged tree `b342287116203644ac8082e36d9df9e182bf7f02` |
 | Publication | Completed — v0.10.1 | Canonical release gates, one closed archive, exact npm byte readback and GitHub Release receipt below |
+| Reduction acceptance for the two readable report families | **Open — below the reasserted 70% floor** | Tests: 46.06%; IaC: 55.93% in UTF-8 bytes, including recovery footer; no token reduction acceptance established |
 
 [PR #261](https://github.com/gustavomhss/HuGR-Lean/pull/261) completed integration.
 [Linux CI 49031304707, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49031304707/attempts/1)
@@ -55,10 +56,39 @@ implementation without overlapping process-boundary changes.
 ## Product acceptance
 
 Use the current [PLAN](../../../PLAN.md): remove routine noise, preserve original
-diagnostic details and keep full or partial raw access normal. A percentage
-floor, a perfect model answer score or a new provider trial is not a completion
-gate for this closeout. Existing historical measurements retain their original
-protocol and candidate identity.
+diagnostic details and keep full or partial raw access normal. The earlier
+version of this ledger incorrectly removed the percentage floor from completion
+criteria. The owner reasserted the 70% floor after the published reductions were
+reported. Reduction acceptance therefore remains open as recorded below.
+An exception for an individual diagnostic-heavy or small output is not a general
+waiver for a cohort. A perfect model answer score or a new provider trial is not
+required merely to correct this status. Existing historical measurements retain
+their original protocol, metric and candidate identity.
+
+### Reduction acceptance correction
+
+Recounting the unchanged original inputs and final stdout files in the
+[0.10.1 installed-report artifact](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49035463340/artifacts/16643282909)
+gives the following results. The case set is every `expected: "summary"` entry
+in the retained test-report and IaC manifests. Each displayed byte count includes
+the recovery footer; reductions are `1 - sum(displayed bytes) / sum(input bytes)`.
+
+| Published presentation | Summary cases | Original UTF-8 bytes | Displayed UTF-8 bytes | Weighted byte reduction | Cases reaching 70% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Test reports | 5 | 358,346 | 193,287 | 46.06% | 0 / 5 |
+| IaC plan events | 18 | 211,690 | 93,294 | 55.93% | 0 / 18 |
+
+These figures fail a 70% byte target. They are not token measurements and do not
+prove the historical weighted-token gates. The current result cannot be called
+performance acceptance on either basis. Native controls remain in the manifests
+but are not added to these summarized-case totals, and no cases were dropped
+from either summarized cohort to improve the percentages.
+
+The functional, preservation, recovery and publication receipts below remain
+valid. They do not close the outstanding reduction work. Improving the readable
+presentation must preserve diagnostic evidence and ordinary raw access; changing
+the denominator, silently excluding weak cases or declaring another general
+floor waiver does not resolve this item.
 
 The existing configured Linux Bash complete-document capture remains the
 transport authority. Keep executable/argv, environment, cwd, invocation count,
@@ -131,5 +161,6 @@ passed before integration. The failed, unpublished 0.10.0 tag and archive remain
 in the [historical record](../../DISTRIBUTION.md#unpublished-0100--blocked-before-publication);
 no tag was moved and no failed gate was counted as successful.
 
-This closes the bounded December work ledger. The future expansion listed above
-remains separate; archived research is preserved rather than counted as delivered.
+Integration and publication are complete; reduction acceptance for the two
+readable report families remains open. The future expansion listed above remains
+separate, and archived research is preserved rather than counted as delivered.

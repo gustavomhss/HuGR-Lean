@@ -8,6 +8,11 @@ The [December closeout](plans/operation-dominance/CLOSEOUT-2026-12.md) records t
 confirmed integration and publication receipts. The published 0.9.0
 archive does not contain this addition.
 
+Reduction acceptance remains **open**: the five published summaries save 46.06%
+in UTF-8 bytes including recovery footers, and none reaches 70%. Integration and
+publication do not establish the reduction floor. See the
+[acceptance correction](plans/operation-dominance/CLOSEOUT-2026-12.md#reduction-acceptance-correction).
+
 This view shortens routine reported passes while keeping diagnostic test
 records visible in their original JSON. Full and partial access to the original
 report remain normal investigation paths. The qualification is a finite set of
@@ -101,7 +106,8 @@ Use `hugr-lean recall <id>` for the complete JSON, or the existing `--lines A-B`
 and `--find TEXT` options for bounded investigation. Recall follows the existing
 local retention and capacity contract in the [raw manual](../src/raw/MANUAL.md).
 It does not rerun the tests. The complete displayed view, including this footer,
-must be smaller than the original; there is no percentage floor.
+must be smaller than the original. This is the current runtime size check;
+meeting the campaign's reduction floor is a separate, still-open requirement.
 
 Unsupported command spellings, executable paths, `npx`/package-script forms,
 different config paths, extra flags, shell expansion and compound commands
