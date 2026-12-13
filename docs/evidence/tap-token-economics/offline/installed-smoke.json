@@ -1,0 +1,7492 @@
+{
+  "schema": "hugr-lean/installed-smoke/1",
+  "recordedAt": "2026-12-13T14:00:54.824Z",
+  "status": "partial proof",
+  "releaseComplete": false,
+  "package": {
+    "name": "hugr-lean",
+    "version": "0.10.2",
+    "tarball": "hugr-lean-0.10.2.tgz"
+  },
+  "pack": "provided exact archive (private byte-identical copy; no repack)",
+  "archiveSha256": "c905bedd60022c7777a23edcb2a4a4b9fbb51383e5122789ab5fb4b1339167dd",
+  "install": "npm install tarball --ignore-scripts",
+  "notices": [
+    {
+      "file": "LICENSE",
+      "bytes": 1066
+    },
+    {
+      "file": "NOTICE",
+      "bytes": 4736
+    },
+    {
+      "file": "licenses/TRS-MIT.txt",
+      "bytes": 1065
+    }
+  ],
+  "rootExports": [
+    "default"
+  ],
+  "serverResolved": "file:///tmp/hugr-installed-fbnBKd/consumer/node_modules/hugr-lean/dist/index.js",
+  "profileIds": [
+    "cargo-test",
+    "cargo-build",
+    "cargo-check",
+    "pytest",
+    "go-test-verbose",
+    "jest",
+    "vitest",
+    "git-status",
+    "rg",
+    "tsc",
+    "node-test",
+    "go-test-json",
+    "pnpm-install",
+    "cargo-clippy",
+    "eslint",
+    "biome",
+    "ruff",
+    "go-mod",
+    "pyright",
+    "pylint",
+    "docker-ps",
+    "turbo"
+  ],
+  "exactFamilies": [
+    "bun-install",
+    "bun-test",
+    "cargo-bench",
+    "cargo-doc",
+    "cargo-fetch",
+    "cargo-fmt",
+    "cargo-nextest",
+    "esbuild",
+    "go-bench",
+    "go-build",
+    "golangci-lint",
+    "markdownlint",
+    "mypy",
+    "next",
+    "npm-install",
+    "pip-install",
+    "playwright",
+    "prettier",
+    "rollup",
+    "shellcheck",
+    "stylelint",
+    "uv-install",
+    "vite",
+    "webpack",
+    "yarn-install"
+  ],
+  "fixtureCount": 856,
+  "fixtures": [
+    {
+      "name": "runners/cargo_test_success.txt",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 517,
+      "outputBytes": 303,
+      "savedBytes": 214
+    },
+    {
+      "name": "runners/cargo_build_success.txt",
+      "family": "cargo-build",
+      "status": "reduced",
+      "inputBytes": 212,
+      "outputBytes": 72,
+      "savedBytes": 140
+    },
+    {
+      "name": "runners/pytest_success.txt",
+      "family": "pytest",
+      "status": "reduced",
+      "inputBytes": 435,
+      "outputBytes": 334,
+      "savedBytes": 101
+    },
+    {
+      "name": "runners/go_test_success.txt",
+      "family": "go-test-verbose",
+      "status": "reduced",
+      "inputBytes": 195,
+      "outputBytes": 89,
+      "savedBytes": 106
+    },
+    {
+      "name": "runners/build_cargo_errors.txt",
+      "family": "cargo-build",
+      "status": "passthrough",
+      "inputBytes": 464,
+      "outputBytes": 464,
+      "savedBytes": 0
+    },
+    {
+      "name": "runners/cargo_test_real_failures.txt",
+      "family": "cargo-test",
+      "status": "passthrough",
+      "inputBytes": 2531,
+      "outputBytes": 2531,
+      "savedBytes": 0
+    },
+    {
+      "name": "runners/pytest_real_default.txt",
+      "family": "pytest",
+      "status": "passthrough",
+      "inputBytes": 1334,
+      "outputBytes": 1334,
+      "savedBytes": 0
+    },
+    {
+      "name": "formats/jest_all_passed.txt",
+      "family": "jest",
+      "status": "passthrough",
+      "inputBytes": 335,
+      "outputBytes": 335,
+      "savedBytes": 0
+    },
+    {
+      "name": "formats/jest_native.txt",
+      "family": "jest",
+      "status": "passthrough",
+      "inputBytes": 242,
+      "outputBytes": 242,
+      "savedBytes": 0
+    },
+    {
+      "name": "formats/vitest_all_passed.txt",
+      "family": "vitest",
+      "status": "passthrough",
+      "inputBytes": 221,
+      "outputBytes": 221,
+      "savedBytes": 0
+    },
+    {
+      "name": "formats/vitest_native.txt",
+      "family": "vitest",
+      "status": "passthrough",
+      "inputBytes": 322,
+      "outputBytes": 322,
+      "savedBytes": 0
+    },
+    {
+      "name": "formats/git_status_mixed.txt",
+      "family": "git-status",
+      "status": "reduced",
+      "inputBytes": 532,
+      "outputBytes": 282,
+      "savedBytes": 250
+    },
+    {
+      "name": "formats/grep_single_file_multiple_matches.txt",
+      "family": "rg",
+      "status": "reduced",
+      "inputBytes": 114,
+      "outputBytes": 79,
+      "savedBytes": 35
+    },
+    {
+      "name": "formats/lint_tsc_errors.txt",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 303,
+      "outputBytes": 303,
+      "savedBytes": 0
+    },
+    {
+      "name": "utility/go/cold",
+      "family": "go-test-verbose",
+      "status": "reduced",
+      "inputBytes": 3228,
+      "outputBytes": 632,
+      "savedBytes": 2596
+    },
+    {
+      "name": "utility/go/cached",
+      "family": "go-test-verbose",
+      "status": "reduced",
+      "inputBytes": 3231,
+      "outputBytes": 635,
+      "savedBytes": 2596
+    },
+    {
+      "name": "utility/go/failure",
+      "family": "go-test-verbose",
+      "status": "passthrough",
+      "inputBytes": 270,
+      "outputBytes": 270,
+      "savedBytes": 0
+    },
+    {
+      "name": "utility/go/diagnostic",
+      "family": "go-test-verbose",
+      "status": "passthrough",
+      "inputBytes": 232,
+      "outputBytes": 232,
+      "savedBytes": 0
+    },
+    {
+      "name": "utility/go/opaque",
+      "family": "go-test-verbose",
+      "status": "passthrough",
+      "inputBytes": 228,
+      "outputBytes": 228,
+      "savedBytes": 0
+    },
+    {
+      "name": "utility/pytest/default",
+      "family": "pytest",
+      "status": "reduced",
+      "inputBytes": 2422,
+      "outputBytes": 1118,
+      "savedBytes": 1304
+    },
+    {
+      "name": "utility/pytest/quiet",
+      "family": "pytest",
+      "status": "reduced",
+      "inputBytes": 2181,
+      "outputBytes": 901,
+      "savedBytes": 1280
+    },
+    {
+      "name": "utility/pytest/assertion-failure",
+      "family": "pytest",
+      "status": "passthrough",
+      "inputBytes": 1202,
+      "outputBytes": 1202,
+      "savedBytes": 0
+    },
+    {
+      "name": "utility/pytest/opaque-summary",
+      "family": "pytest",
+      "status": "passthrough",
+      "inputBytes": 539,
+      "outputBytes": 539,
+      "savedBytes": 0
+    },
+    {
+      "name": "utility/pytest/literal-path",
+      "family": "pytest",
+      "status": "reduced",
+      "inputBytes": 2424,
+      "outputBytes": 1120,
+      "savedBytes": 1304
+    },
+    {
+      "name": "utility/pytest/doctest-path",
+      "family": "pytest",
+      "status": "reduced",
+      "inputBytes": 2424,
+      "outputBytes": 1120,
+      "savedBytes": 1304
+    },
+    {
+      "name": "utility/node/node-flat-default",
+      "family": "node-test",
+      "status": "reduced",
+      "inputBytes": 5132,
+      "outputBytes": 123,
+      "savedBytes": 5009
+    },
+    {
+      "name": "utility/node/tsx-flat-default",
+      "family": "node-test",
+      "status": "reduced",
+      "inputBytes": 5133,
+      "outputBytes": 123,
+      "savedBytes": 5010
+    },
+    {
+      "name": "utility/node/node-nested-default",
+      "family": "node-test",
+      "status": "reduced",
+      "inputBytes": 6197,
+      "outputBytes": 792,
+      "savedBytes": 5405
+    },
+    {
+      "name": "utility/node/tsx-nested-default",
+      "family": "node-test",
+      "status": "reduced",
+      "inputBytes": 6198,
+      "outputBytes": 792,
+      "savedBytes": 5406
+    },
+    {
+      "name": "utility/node/node-failure-default",
+      "family": "node-test",
+      "status": "passthrough",
+      "inputBytes": 1114,
+      "outputBytes": 1114,
+      "savedBytes": 0
+    },
+    {
+      "name": "utility/node/tsx-failure-default",
+      "family": "node-test",
+      "status": "passthrough",
+      "inputBytes": 1114,
+      "outputBytes": 1114,
+      "savedBytes": 0
+    },
+    {
+      "name": "utility/node/node-opaque-default",
+      "family": "node-test",
+      "status": "passthrough",
+      "inputBytes": 349,
+      "outputBytes": 349,
+      "savedBytes": 0
+    },
+    {
+      "name": "utility/node/tsx-opaque-default",
+      "family": "node-test",
+      "status": "passthrough",
+      "inputBytes": 348,
+      "outputBytes": 348,
+      "savedBytes": 0
+    },
+    {
+      "name": "utility/node/node-diagnostic-default",
+      "family": "node-test",
+      "status": "passthrough",
+      "inputBytes": 296,
+      "outputBytes": 296,
+      "savedBytes": 0
+    },
+    {
+      "name": "utility/node/tsx-diagnostic-default",
+      "family": "node-test",
+      "status": "passthrough",
+      "inputBytes": 296,
+      "outputBytes": 296,
+      "savedBytes": 0
+    },
+    {
+      "name": "utility/cargo/full",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 2931,
+      "outputBytes": 914,
+      "savedBytes": 2017
+    },
+    {
+      "name": "utility/cargo/lib",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 1375,
+      "outputBytes": 478,
+      "savedBytes": 897
+    },
+    {
+      "name": "utility/cargo/failure",
+      "family": "cargo-test",
+      "status": "passthrough",
+      "inputBytes": 642,
+      "outputBytes": 642,
+      "savedBytes": 0
+    },
+    {
+      "name": "utility/cargo/warning",
+      "family": "cargo-test",
+      "status": "passthrough",
+      "inputBytes": 1226,
+      "outputBytes": 1226,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L02/check-clean",
+      "family": "biome",
+      "status": "passthrough",
+      "inputBytes": 41,
+      "outputBytes": 41,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L02/lint-clean",
+      "family": "biome",
+      "status": "passthrough",
+      "inputBytes": 41,
+      "outputBytes": 41,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L02/format-clean",
+      "family": "biome",
+      "status": "passthrough",
+      "inputBytes": 45,
+      "outputBytes": 45,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L02/lint-warning-advice",
+      "family": "biome",
+      "status": "reduced",
+      "inputBytes": 1577,
+      "outputBytes": 1292,
+      "savedBytes": 285
+    },
+    {
+      "name": "native/L02/check-warning-advice",
+      "family": "biome",
+      "status": "reduced",
+      "inputBytes": 1577,
+      "outputBytes": 1292,
+      "savedBytes": 285
+    },
+    {
+      "name": "native/L02/lint-warning-failure",
+      "family": "biome",
+      "status": "passthrough",
+      "inputBytes": 1927,
+      "outputBytes": 1927,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L02/check-multifile-failure",
+      "family": "biome",
+      "status": "passthrough",
+      "inputBytes": 2880,
+      "outputBytes": 2880,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L02/lint-error",
+      "family": "biome",
+      "status": "passthrough",
+      "inputBytes": 922,
+      "outputBytes": 922,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L02/format-diff",
+      "family": "biome",
+      "status": "passthrough",
+      "inputBytes": 826,
+      "outputBytes": 826,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L02/check-parse-error",
+      "family": "biome",
+      "status": "passthrough",
+      "inputBytes": 1911,
+      "outputBytes": 1911,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L02/check-write",
+      "family": "biome",
+      "status": "passthrough",
+      "inputBytes": 37,
+      "outputBytes": 37,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L02/format-write",
+      "family": "biome",
+      "status": "passthrough",
+      "inputBytes": 43,
+      "outputBytes": 43,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L02/lint-json-warning",
+      "family": "biome",
+      "status": "passthrough",
+      "inputBytes": 2742,
+      "outputBytes": 2742,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L02/check-json-multifile",
+      "family": "biome",
+      "status": "passthrough",
+      "inputBytes": 4987,
+      "outputBytes": 4987,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L02/format-json-clean",
+      "family": "biome",
+      "status": "passthrough",
+      "inputBytes": 360,
+      "outputBytes": 360,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L02/format-json-diff",
+      "family": "biome",
+      "status": "passthrough",
+      "inputBytes": 1825,
+      "outputBytes": 1825,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L02/lint-write-unsafe",
+      "family": "biome",
+      "status": "passthrough",
+      "inputBytes": 37,
+      "outputBytes": 37,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L02/lint-ansi-warning",
+      "family": "biome",
+      "status": "passthrough",
+      "inputBytes": 7920,
+      "outputBytes": 7920,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/local-install",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 107,
+      "outputBytes": 107,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/local-cached",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 91,
+      "outputBytes": 91,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/local-frozen",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 91,
+      "outputBytes": 91,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/workspace-install",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 107,
+      "outputBytes": 107,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/workspace-frozen",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 91,
+      "outputBytes": 91,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/chalk-cold",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 176,
+      "outputBytes": 176,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/chalk-cached",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 91,
+      "outputBytes": 91,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/chalk-frozen",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 91,
+      "outputBytes": 91,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/blocked-scripts",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 169,
+      "outputBytes": 169,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/blocked-ignore-scripts",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 93,
+      "outputBytes": 93,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/lifecycle-enabled",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 328,
+      "outputBytes": 328,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/lifecycle-ignore-scripts",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 91,
+      "outputBytes": 91,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/install-help",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 3953,
+      "outputBytes": 3953,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/offline-flag-probe",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 91,
+      "outputBytes": 91,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/chalk-warm-offline",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 112,
+      "outputBytes": 112,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/chalk-warm-frozen",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 91,
+      "outputBytes": 91,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/chalk-offline-empty-cache",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 176,
+      "outputBytes": 176,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/frozen-mismatch",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 91,
+      "outputBytes": 91,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/frozen-missing",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 91,
+      "outputBytes": 91,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/chalk-frozen-mismatch",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 91,
+      "outputBytes": 91,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/chalk-frozen-missing",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 97,
+      "outputBytes": 97,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/trusted-dependency-enabled",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 93,
+      "outputBytes": 93,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/chalk-frozen-mismatch-confirmed",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 224,
+      "outputBytes": 224,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/trusted-dependency-confirmed",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 109,
+      "outputBytes": 109,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/registry-blocked-default",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 228,
+      "outputBytes": 228,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/registry-trusted-manifest",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1964,
+      "outputBytes": 1964,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/registry-trusted-flag",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1955,
+      "outputBytes": 1955,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P04/registry-offline-request",
+      "family": "bun-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 228,
+      "outputBytes": 228,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R05-version",
+      "family": "bun-test",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 7,
+      "outputBytes": 7,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R05-help",
+      "family": "bun-test",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 3368,
+      "outputBytes": 3368,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R05-suite",
+      "family": "bun-test",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 392,
+      "outputBytes": 392,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R05-multifile",
+      "family": "bun-test",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 492,
+      "outputBytes": 492,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R05-logs",
+      "family": "bun-test",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 280,
+      "outputBytes": 280,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R05-coverage",
+      "family": "bun-test",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 772,
+      "outputBytes": 772,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R05-failure",
+      "family": "bun-test",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 283,
+      "outputBytes": 283,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R05-retry-success",
+      "family": "bun-test",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 682,
+      "outputBytes": 682,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R05-retry-exhausted",
+      "family": "bun-test",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1056,
+      "outputBytes": 1056,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R05-rerun",
+      "family": "bun-test",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 687,
+      "outputBytes": 687,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R05-dots",
+      "family": "bun-test",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 117,
+      "outputBytes": 117,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R05-unknown-flag",
+      "family": "bun-test",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 392,
+      "outputBytes": 392,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R05-no-match",
+      "family": "bun-test",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 74,
+      "outputBytes": 74,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R05-collision",
+      "family": "bun-test",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 541,
+      "outputBytes": 541,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-bench-default",
+      "family": "cargo-bench",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1023,
+      "outputBytes": 1023,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-bench-cached",
+      "family": "cargo-bench",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 955,
+      "outputBytes": 955,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-bench-workspace",
+      "family": "cargo-bench",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1307,
+      "outputBytes": 1307,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-bench-selector",
+      "family": "cargo-bench",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 354,
+      "outputBytes": 354,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-bench-list",
+      "family": "cargo-bench",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 243,
+      "outputBytes": 243,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-bench-ignored",
+      "family": "cargo-bench",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 352,
+      "outputBytes": 352,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-bench-custom",
+      "family": "cargo-bench",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 298,
+      "outputBytes": 298,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C01/default-build-warning",
+      "family": "cargo-build",
+      "status": "reduced",
+      "inputBytes": 437,
+      "outputBytes": 315,
+      "savedBytes": 122
+    },
+    {
+      "name": "native/C01/default-check-warning",
+      "family": "cargo-check",
+      "status": "reduced",
+      "inputBytes": 437,
+      "outputBytes": 315,
+      "savedBytes": 122
+    },
+    {
+      "name": "native/C01/default-release-build",
+      "family": "cargo-build",
+      "status": "reduced",
+      "inputBytes": 427,
+      "outputBytes": 305,
+      "savedBytes": 122
+    },
+    {
+      "name": "native/C01/default-release-check",
+      "family": "cargo-check",
+      "status": "reduced",
+      "inputBytes": 427,
+      "outputBytes": 305,
+      "savedBytes": 122
+    },
+    {
+      "name": "native/C01/conditional-test-warning",
+      "family": "cargo-check",
+      "status": "reduced",
+      "inputBytes": 460,
+      "outputBytes": 336,
+      "savedBytes": 124
+    },
+    {
+      "name": "native/C01/structural-build",
+      "family": "cargo-build",
+      "status": "reduced",
+      "inputBytes": 870,
+      "outputBytes": 495,
+      "savedBytes": 375
+    },
+    {
+      "name": "native/C01/structural-check",
+      "family": "cargo-check",
+      "status": "reduced",
+      "inputBytes": 804,
+      "outputBytes": 429,
+      "savedBytes": 375
+    },
+    {
+      "name": "native/C01/structural-check-buildscript",
+      "family": "cargo-check",
+      "status": "reduced",
+      "inputBytes": 805,
+      "outputBytes": 430,
+      "savedBytes": 375
+    },
+    {
+      "name": "native/C01/release-workspace",
+      "family": "cargo-build",
+      "status": "reduced",
+      "inputBytes": 282,
+      "outputBytes": 62,
+      "savedBytes": 220
+    },
+    {
+      "name": "native/C01/custom-package-lib",
+      "family": "cargo-build",
+      "status": "reduced",
+      "inputBytes": 181,
+      "outputBytes": 72,
+      "savedBytes": 109
+    },
+    {
+      "name": "native/C01/release-bin-target",
+      "family": "cargo-build",
+      "status": "reduced",
+      "inputBytes": 171,
+      "outputBytes": 62,
+      "savedBytes": 109
+    },
+    {
+      "name": "native/C01/release-example",
+      "family": "cargo-build",
+      "status": "reduced",
+      "inputBytes": 171,
+      "outputBytes": 62,
+      "savedBytes": 109
+    },
+    {
+      "name": "native/C01/check-workspace",
+      "family": "cargo-check",
+      "status": "reduced",
+      "inputBytes": 292,
+      "outputBytes": 72,
+      "savedBytes": 220
+    },
+    {
+      "name": "native/C01/check-custom-all-targets",
+      "family": "cargo-check",
+      "status": "passthrough",
+      "inputBytes": 486,
+      "outputBytes": 486,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C01/check-lib-target",
+      "family": "cargo-check",
+      "status": "reduced",
+      "inputBytes": 181,
+      "outputBytes": 72,
+      "savedBytes": 109
+    },
+    {
+      "name": "native/C01/check-bin-examples",
+      "family": "cargo-check",
+      "status": "reduced",
+      "inputBytes": 171,
+      "outputBytes": 62,
+      "savedBytes": 109
+    },
+    {
+      "name": "native/C01/build-warnings",
+      "family": "cargo-build",
+      "status": "reduced",
+      "inputBytes": 423,
+      "outputBytes": 314,
+      "savedBytes": 109
+    },
+    {
+      "name": "native/C01/check-warnings",
+      "family": "cargo-check",
+      "status": "reduced",
+      "inputBytes": 423,
+      "outputBytes": 314,
+      "savedBytes": 109
+    },
+    {
+      "name": "native/C01/build-collision",
+      "family": "cargo-build",
+      "status": "passthrough",
+      "inputBytes": 442,
+      "outputBytes": 442,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C01/build-cached",
+      "family": "cargo-build",
+      "status": "passthrough",
+      "inputBytes": 314,
+      "outputBytes": 314,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C01/check-cached",
+      "family": "cargo-check",
+      "status": "passthrough",
+      "inputBytes": 314,
+      "outputBytes": 314,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C01/build-failure",
+      "family": "cargo-build",
+      "status": "passthrough",
+      "inputBytes": 357,
+      "outputBytes": 357,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C01/check-custom-targets-success",
+      "family": "cargo-check",
+      "status": "reduced",
+      "inputBytes": 487,
+      "outputBytes": 378,
+      "savedBytes": 109
+    },
+    {
+      "name": "native/C01/build-cached-clean",
+      "family": "cargo-build",
+      "status": "passthrough",
+      "inputBytes": 62,
+      "outputBytes": 62,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C01/check-collision",
+      "family": "cargo-check",
+      "status": "passthrough",
+      "inputBytes": 442,
+      "outputBytes": 442,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C01/build-all-features-targets",
+      "family": "cargo-build",
+      "status": "reduced",
+      "inputBytes": 183,
+      "outputBytes": 72,
+      "savedBytes": 111
+    },
+    {
+      "name": "native/C03/workspace",
+      "family": "cargo-clippy",
+      "status": "reduced",
+      "inputBytes": 2354,
+      "outputBytes": 2217,
+      "savedBytes": 137
+    },
+    {
+      "name": "native/C03/cache",
+      "family": "cargo-clippy",
+      "status": "passthrough",
+      "inputBytes": 2082,
+      "outputBytes": 2082,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C03/package-features-target",
+      "family": "cargo-clippy",
+      "status": "reduced",
+      "inputBytes": 2172,
+      "outputBytes": 2035,
+      "savedBytes": 137
+    },
+    {
+      "name": "native/C03/checking-target",
+      "family": "cargo-clippy",
+      "status": "reduced",
+      "inputBytes": 751,
+      "outputBytes": 616,
+      "savedBytes": 135
+    },
+    {
+      "name": "native/C03/workspace-features-target-cache",
+      "family": "cargo-clippy",
+      "status": "passthrough",
+      "inputBytes": 2413,
+      "outputBytes": 2413,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C03/two-packages",
+      "family": "cargo-clippy",
+      "status": "passthrough",
+      "inputBytes": 1484,
+      "outputBytes": 1484,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C03/deny-warnings",
+      "family": "cargo-clippy",
+      "status": "passthrough",
+      "inputBytes": 1098,
+      "outputBytes": 1098,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C03/collision",
+      "family": "cargo-clippy",
+      "status": "passthrough",
+      "inputBytes": 1936,
+      "outputBytes": 1936,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C03/profile-dev",
+      "family": "cargo-clippy",
+      "status": "reduced",
+      "inputBytes": 2354,
+      "outputBytes": 2217,
+      "savedBytes": 137
+    },
+    {
+      "name": "native/cargo-doc-default",
+      "family": "cargo-doc",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 425,
+      "outputBytes": 425,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-doc-cached",
+      "family": "cargo-doc",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 195,
+      "outputBytes": 195,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-doc-no-deps",
+      "family": "cargo-doc",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 425,
+      "outputBytes": 425,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-doc-workspace",
+      "family": "cargo-doc",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 557,
+      "outputBytes": 557,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-doc-package",
+      "family": "cargo-doc",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 307,
+      "outputBytes": 307,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-doc-features",
+      "family": "cargo-doc",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 857,
+      "outputBytes": 857,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-doc-explicit-target",
+      "family": "cargo-doc",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 453,
+      "outputBytes": 453,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-doc-private-items",
+      "family": "cargo-doc",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 431,
+      "outputBytes": 431,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-doc-workspace-warning",
+      "family": "cargo-doc",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 995,
+      "outputBytes": 995,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-doc-opaque-log",
+      "family": "cargo-doc",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 633,
+      "outputBytes": 633,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-doc-syntax-fail",
+      "family": "cargo-doc",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 489,
+      "outputBytes": 489,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-doc-bins-warning",
+      "family": "cargo-doc",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 2764,
+      "outputBytes": 2764,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-doc-checking-warning",
+      "family": "cargo-doc",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 696,
+      "outputBytes": 696,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-doc-three-warning",
+      "family": "cargo-doc",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1103,
+      "outputBytes": 1103,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-doc-profile-path",
+      "family": "cargo-doc",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 885,
+      "outputBytes": 885,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-doc-actions-default-nooffline",
+      "family": "cargo-doc",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 469,
+      "outputBytes": 469,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-doc-actions-bins-checking",
+      "family": "cargo-doc",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 375,
+      "outputBytes": 375,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-doc-actions-cross-aarch64",
+      "family": "cargo-doc",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 419,
+      "outputBytes": 419,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-doc-actions-config-control",
+      "family": "cargo-doc",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 309,
+      "outputBytes": 309,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-doc-actions-user-config",
+      "family": "cargo-doc",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 306,
+      "outputBytes": 306,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-fetch-fetch-cold",
+      "family": "cargo-fetch",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 190,
+      "outputBytes": 190,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-fetch-fetch-cache",
+      "family": "cargo-fetch",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-fetch-fetch-locked",
+      "family": "cargo-fetch",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-fetch-fetch-offline-cache",
+      "family": "cargo-fetch",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-fetch-fetch-offline-cold-failure",
+      "family": "cargo-fetch",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 387,
+      "outputBytes": 387,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-fetch-fetch-locked-missing-failure",
+      "family": "cargo-fetch",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 333,
+      "outputBytes": 333,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-fetch-fetch-resolution-failure",
+      "family": "cargo-fetch",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 355,
+      "outputBytes": 355,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-fetch-install-cold",
+      "family": "cargo-fetch",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1546,
+      "outputBytes": 1546,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-fetch-install-already-installed",
+      "family": "cargo-fetch",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1540,
+      "outputBytes": 1540,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-fetch-install-cache-force",
+      "family": "cargo-fetch",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1540,
+      "outputBytes": 1540,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-fetch-install-features",
+      "family": "cargo-fetch",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1664,
+      "outputBytes": 1664,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-fetch-install-collision",
+      "family": "cargo-fetch",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1767,
+      "outputBytes": 1767,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-fetch-install-collision-verbose",
+      "family": "cargo-fetch",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 8386,
+      "outputBytes": 8386,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/cargo-fetch-install-list-already-installed",
+      "family": "cargo-fetch",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 130,
+      "outputBytes": 130,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C04/default-clean",
+      "family": "cargo-fmt",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C04/default-diff",
+      "family": "cargo-fmt",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 185,
+      "outputBytes": 185,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C04/package-clean",
+      "family": "cargo-fmt",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C04/package-diff",
+      "family": "cargo-fmt",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 185,
+      "outputBytes": 185,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C04/packages-diff",
+      "family": "cargo-fmt",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 185,
+      "outputBytes": 185,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C04/workspace-failed",
+      "family": "cargo-fmt",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 185,
+      "outputBytes": 185,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C04/verbose-clean",
+      "family": "cargo-fmt",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 264,
+      "outputBytes": 264,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C04/verbose-diff",
+      "family": "cargo-fmt",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 449,
+      "outputBytes": 449,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C04/syntax-failed",
+      "family": "cargo-fmt",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 311,
+      "outputBytes": 311,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C04/help",
+      "family": "cargo-fmt",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 762,
+      "outputBytes": 762,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C04/workspace-clean-all",
+      "family": "cargo-fmt",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-version",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 166,
+      "outputBytes": 166,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-cargo-version",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 36,
+      "outputBytes": 36,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-rustc-version",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 191,
+      "outputBytes": 191,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-run-help",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 16858,
+      "outputBytes": 16858,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-success-default",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1004,
+      "outputBytes": 1004,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-success-logs",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 3094,
+      "outputBytes": 3094,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-logs-final",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1122,
+      "outputBytes": 1122,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-ignored-only",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1420,
+      "outputBytes": 1420,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-ignored-all",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 3357,
+      "outputBytes": 3357,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-failure",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 2762,
+      "outputBytes": 2762,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-package-filter",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1773,
+      "outputBytes": 1773,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-positional-filter",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 406,
+      "outputBytes": 406,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-exclude-name",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 673,
+      "outputBytes": 673,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-no-tests",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 345,
+      "outputBytes": 345,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-list",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 313,
+      "outputBytes": 313,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-list-filter",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 135,
+      "outputBytes": 135,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-invalid-flag",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 256,
+      "outputBytes": 256,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-invalid-filter",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 197,
+      "outputBytes": 197,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-isolated-package",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 890,
+      "outputBytes": 890,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-no-capture-collision",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1265,
+      "outputBytes": 1265,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-status-none",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 345,
+      "outputBytes": 345,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-list-ignored-all",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 2907,
+      "outputBytes": 2907,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C07-list-help",
+      "family": "cargo-nextest",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 11022,
+      "outputBytes": 11022,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C02/default-workspace",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 2185,
+      "outputBytes": 1508,
+      "savedBytes": 677
+    },
+    {
+      "name": "native/C02/workspace-feature-comma",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 1188,
+      "outputBytes": 703,
+      "savedBytes": 485
+    },
+    {
+      "name": "native/C02/workspace-feature-space",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 1065,
+      "outputBytes": 703,
+      "savedBytes": 362
+    },
+    {
+      "name": "native/C02/package-feature-list",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 619,
+      "outputBytes": 453,
+      "savedBytes": 166
+    },
+    {
+      "name": "native/C02/review-main-bin",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 541,
+      "outputBytes": 334,
+      "savedBytes": 207
+    },
+    {
+      "name": "native/C02/review-custom-bin",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 555,
+      "outputBytes": 344,
+      "savedBytes": 211
+    },
+    {
+      "name": "native/C02/review-custom-test",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 533,
+      "outputBytes": 332,
+      "savedBytes": 201
+    },
+    {
+      "name": "native/C02/review-custom-example",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 560,
+      "outputBytes": 347,
+      "savedBytes": 213
+    },
+    {
+      "name": "native/C02/review-renamed-profile",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 580,
+      "outputBytes": 346,
+      "savedBytes": 234
+    },
+    {
+      "name": "native/C02/review-exact-prefix",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 579,
+      "outputBytes": 345,
+      "savedBytes": 234
+    },
+    {
+      "name": "native/C02/review-exact-full",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 418,
+      "outputBytes": 345,
+      "savedBytes": 73
+    },
+    {
+      "name": "native/C02/review-substring-prefix",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 388,
+      "outputBytes": 345,
+      "savedBytes": 43
+    },
+    {
+      "name": "native/C02/doc-target",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 497,
+      "outputBytes": 258,
+      "savedBytes": 239
+    },
+    {
+      "name": "native/C02/all-targets",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 1679,
+      "outputBytes": 1223,
+      "savedBytes": 456
+    },
+    {
+      "name": "native/C02/examples",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 418,
+      "outputBytes": 337,
+      "savedBytes": 81
+    },
+    {
+      "name": "native/C02/example-target",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 418,
+      "outputBytes": 337,
+      "savedBytes": 81
+    },
+    {
+      "name": "native/C02/custom-profile",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 485,
+      "outputBytes": 319,
+      "savedBytes": 166
+    },
+    {
+      "name": "native/C02/multi-package",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 885,
+      "outputBytes": 703,
+      "savedBytes": 182
+    },
+    {
+      "name": "native/C02/workspace",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 1127,
+      "outputBytes": 703,
+      "savedBytes": 424
+    },
+    {
+      "name": "native/C02/workspace-exclude",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 589,
+      "outputBytes": 453,
+      "savedBytes": 136
+    },
+    {
+      "name": "native/C02/package",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 369,
+      "outputBytes": 323,
+      "savedBytes": 46
+    },
+    {
+      "name": "native/C02/features",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 709,
+      "outputBytes": 453,
+      "savedBytes": 256
+    },
+    {
+      "name": "native/C02/all-features",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 744,
+      "outputBytes": 453,
+      "savedBytes": 291
+    },
+    {
+      "name": "native/C02/target-release",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 1160,
+      "outputBytes": 736,
+      "savedBytes": 424
+    },
+    {
+      "name": "native/C02/test-target",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 511,
+      "outputBytes": 320,
+      "savedBytes": 191
+    },
+    {
+      "name": "native/C02/bin-target",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 502,
+      "outputBytes": 332,
+      "savedBytes": 170
+    },
+    {
+      "name": "native/C02/exact-filter",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 371,
+      "outputBytes": 324,
+      "savedBytes": 47
+    },
+    {
+      "name": "native/C02/zero-filter",
+      "family": "cargo-test",
+      "status": "passthrough",
+      "inputBytes": 343,
+      "outputBytes": 343,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C02/ignored",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 370,
+      "outputBytes": 324,
+      "savedBytes": 46
+    },
+    {
+      "name": "native/C02/include-ignored-skip",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 464,
+      "outputBytes": 324,
+      "savedBytes": 140
+    },
+    {
+      "name": "native/C02/quiet",
+      "family": "cargo-test",
+      "status": "passthrough",
+      "inputBytes": 349,
+      "outputBytes": 349,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C02/list",
+      "family": "cargo-test",
+      "status": "passthrough",
+      "inputBytes": 387,
+      "outputBytes": 387,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C02/nocapture-collision",
+      "family": "cargo-test",
+      "status": "passthrough",
+      "inputBytes": 660,
+      "outputBytes": 660,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C02/show-output-collision",
+      "family": "cargo-test",
+      "status": "passthrough",
+      "inputBytes": 731,
+      "outputBytes": 731,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C02/failure",
+      "family": "cargo-test",
+      "status": "passthrough",
+      "inputBytes": 692,
+      "outputBytes": 692,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C02/windows-native-lib",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 1127,
+      "outputBytes": 390,
+      "savedBytes": 737
+    },
+    {
+      "name": "native/C02/windows-default",
+      "family": "cargo-test",
+      "status": "passthrough",
+      "inputBytes": 1284,
+      "outputBytes": 1284,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C02/windows-lib",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 461,
+      "outputBytes": 323,
+      "savedBytes": 138
+    },
+    {
+      "name": "native/C02/windows-test-target",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 351,
+      "outputBytes": 254,
+      "savedBytes": 97
+    },
+    {
+      "name": "native/C02/windows-custom-test",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 314,
+      "outputBytes": 249,
+      "savedBytes": 65
+    },
+    {
+      "name": "native/C02/windows-release-target",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 566,
+      "outputBytes": 337,
+      "savedBytes": 229
+    },
+    {
+      "name": "native/C02/windows-absolute-target",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 618,
+      "outputBytes": 389,
+      "savedBytes": 229
+    },
+    {
+      "name": "native/C02/windows-verbatim-target",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 624,
+      "outputBytes": 395,
+      "savedBytes": 229
+    },
+    {
+      "name": "native/C02/windows-unc-target",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 627,
+      "outputBytes": 398,
+      "savedBytes": 229
+    },
+    {
+      "name": "native/C02/windows-verbatim-unc-target",
+      "family": "cargo-test",
+      "status": "reduced",
+      "inputBytes": 642,
+      "outputBytes": 413,
+      "savedBytes": 229
+    },
+    {
+      "name": "native/C02/windows-renamed-target",
+      "family": "cargo-test",
+      "status": "passthrough",
+      "inputBytes": 618,
+      "outputBytes": 618,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/C02/windows-failure",
+      "family": "cargo-test",
+      "status": "passthrough",
+      "inputBytes": 756,
+      "outputBytes": 756,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/docker-ps/ps",
+      "family": "docker-ps",
+      "status": "reduced",
+      "inputBytes": 472,
+      "outputBytes": 348,
+      "savedBytes": 124
+    },
+    {
+      "name": "native/docker-ps/ps-a",
+      "family": "docker-ps",
+      "status": "reduced",
+      "inputBytes": 686,
+      "outputBytes": 485,
+      "savedBytes": 201
+    },
+    {
+      "name": "native/docker-ps/ps-all",
+      "family": "docker-ps",
+      "status": "reduced",
+      "inputBytes": 686,
+      "outputBytes": 485,
+      "savedBytes": 201
+    },
+    {
+      "name": "native/docker-ps/quiet",
+      "family": "docker-ps",
+      "status": "passthrough",
+      "inputBytes": 26,
+      "outputBytes": 26,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/docker-ps/format",
+      "family": "docker-ps",
+      "status": "passthrough",
+      "inputBytes": 827,
+      "outputBytes": 827,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/docker-ps/no-trunc",
+      "family": "docker-ps",
+      "status": "passthrough",
+      "inputBytes": 628,
+      "outputBytes": 628,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/docker-ps/filter",
+      "family": "docker-ps",
+      "status": "passthrough",
+      "inputBytes": 472,
+      "outputBytes": 472,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/docker-ps/failure",
+      "family": "docker-ps",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/docker-ps/unicode",
+      "family": "docker-ps",
+      "status": "passthrough",
+      "inputBytes": 910,
+      "outputBytes": 910,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B03-file-bundle",
+      "family": "esbuild",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 127,
+      "outputBytes": 127,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B03-multiple-assets-splitting",
+      "family": "esbuild",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 388,
+      "outputBytes": 388,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B03-warning-full-context",
+      "family": "esbuild",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 835,
+      "outputBytes": 835,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B03-failure-full-context",
+      "family": "esbuild",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 204,
+      "outputBytes": 204,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B03-stdout-bundle",
+      "family": "esbuild",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 85,
+      "outputBytes": 85,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B03-silent-file",
+      "family": "esbuild",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L01-version",
+      "family": "eslint",
+      "status": "passthrough",
+      "inputBytes": 8,
+      "outputBytes": 8,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L01-stylish-warnings",
+      "family": "eslint",
+      "status": "passthrough",
+      "inputBytes": 720,
+      "outputBytes": 720,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L01-json-warnings",
+      "family": "eslint",
+      "status": "passthrough",
+      "inputBytes": 2144,
+      "outputBytes": 2144,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L01-stylish-error",
+      "family": "eslint",
+      "status": "passthrough",
+      "inputBytes": 186,
+      "outputBytes": 186,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L01-silent-clean",
+      "family": "eslint",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L01-fix-before",
+      "family": "eslint",
+      "status": "reduced",
+      "inputBytes": 310,
+      "outputBytes": 308,
+      "savedBytes": 2
+    },
+    {
+      "name": "native/L01-fix-applied",
+      "family": "eslint",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L01-ignored-warning",
+      "family": "eslint",
+      "status": "reduced",
+      "inputBytes": 304,
+      "outputBytes": 302,
+      "savedBytes": 2
+    },
+    {
+      "name": "native/L01-empty-config-warning",
+      "family": "eslint",
+      "status": "passthrough",
+      "inputBytes": 389,
+      "outputBytes": 389,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L01-ascii-stylish",
+      "family": "eslint",
+      "status": "reduced",
+      "inputBytes": 724,
+      "outputBytes": 722,
+      "savedBytes": 2
+    },
+    {
+      "name": "native/L01-absolute-stylish",
+      "family": "eslint",
+      "status": "reduced",
+      "inputBytes": 724,
+      "outputBytes": 722,
+      "savedBytes": 2
+    },
+    {
+      "name": "native/L01-npx-stylish",
+      "family": "eslint",
+      "status": "reduced",
+      "inputBytes": 724,
+      "outputBytes": 722,
+      "savedBytes": 2
+    },
+    {
+      "name": "native/L01-npx-no-install-stylish",
+      "family": "eslint",
+      "status": "reduced",
+      "inputBytes": 724,
+      "outputBytes": 722,
+      "savedBytes": 2
+    },
+    {
+      "name": "native/G03-benchmem",
+      "family": "go-bench",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 259,
+      "outputBytes": 259,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G03-all-packages",
+      "family": "go-bench",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 906,
+      "outputBytes": 906,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G03-nested-skip",
+      "family": "go-bench",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 322,
+      "outputBytes": 322,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G03-logs",
+      "family": "go-bench",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 381,
+      "outputBytes": 381,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G03-cover",
+      "family": "go-bench",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 287,
+      "outputBytes": 287,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G03-race",
+      "family": "go-bench",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 256,
+      "outputBytes": 256,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G03-cache-first",
+      "family": "go-bench",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 133,
+      "outputBytes": 133,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G03-cache-repeat",
+      "family": "go-bench",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 133,
+      "outputBytes": 133,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G04/build-verbose",
+      "family": "go-build",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 108,
+      "outputBytes": 108,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G04/build-all",
+      "family": "go-build",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G04/build-packages",
+      "family": "go-build",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G04/build-tag-verbose",
+      "family": "go-build",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 108,
+      "outputBytes": 108,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G04/build-tag",
+      "family": "go-build",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G04/build-target-output",
+      "family": "go-build",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G04/vet-all",
+      "family": "go-build",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G04/vet-packages",
+      "family": "go-build",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G04/vet-tag",
+      "family": "go-build",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G04/build-error",
+      "family": "go-build",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 85,
+      "outputBytes": 85,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G04/vet-error",
+      "family": "go-build",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 94,
+      "outputBytes": 94,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G04/explicit-goos-unsupported",
+      "family": "go-build",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 123,
+      "outputBytes": 123,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G04/run-quiet",
+      "family": "go-build",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G04/run-arbitrary",
+      "family": "go-build",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 2731,
+      "outputBytes": 2731,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G04/run-arbitrary-nonzero",
+      "family": "go-build",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 2746,
+      "outputBytes": 2746,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G04/cross-linux-amd64-success",
+      "family": "go-build",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G05/download-cold",
+      "family": "go-mod",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G05/download-cached",
+      "family": "go-mod",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G05/download-json-cached",
+      "family": "go-mod",
+      "status": "passthrough",
+      "inputBytes": 918,
+      "outputBytes": 918,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G05/download-x-cold",
+      "family": "go-mod",
+      "status": "passthrough",
+      "inputBytes": 1499,
+      "outputBytes": 1499,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G05/download-v-unsupported",
+      "family": "go-mod",
+      "status": "passthrough",
+      "inputBytes": 138,
+      "outputBytes": 138,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G05/tidy-v-cold",
+      "family": "go-mod",
+      "status": "passthrough",
+      "inputBytes": 72,
+      "outputBytes": 72,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G05/tidy-v-cached",
+      "family": "go-mod",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G05/tidy-v-progress-only",
+      "family": "go-mod",
+      "status": "passthrough",
+      "inputBytes": 42,
+      "outputBytes": 42,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G05/get-v-public-cold",
+      "family": "go-mod",
+      "status": "passthrough",
+      "inputBytes": 78,
+      "outputBytes": 78,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G05/get-v-upgrade",
+      "family": "go-mod",
+      "status": "passthrough",
+      "inputBytes": 50,
+      "outputBytes": 50,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G05/get-v-cached",
+      "family": "go-mod",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G05/tidy-v-missing-package",
+      "family": "go-mod",
+      "status": "passthrough",
+      "inputBytes": 275,
+      "outputBytes": 275,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G05/get-v-missing-package",
+      "family": "go-mod",
+      "status": "passthrough",
+      "inputBytes": 131,
+      "outputBytes": 131,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G05/get-v-missing-module",
+      "family": "go-mod",
+      "status": "passthrough",
+      "inputBytes": 73,
+      "outputBytes": 73,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G05/download-offline-failure",
+      "family": "go-mod",
+      "status": "passthrough",
+      "inputBytes": 69,
+      "outputBytes": 69,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G05/tidy-v-offline-failure",
+      "family": "go-mod",
+      "status": "passthrough",
+      "inputBytes": 141,
+      "outputBytes": 141,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G05/get-default-added",
+      "family": "go-mod",
+      "status": "reduced",
+      "inputBytes": 78,
+      "outputBytes": 36,
+      "savedBytes": 42
+    },
+    {
+      "name": "native/G05/get-default-upgraded",
+      "family": "go-mod",
+      "status": "reduced",
+      "inputBytes": 93,
+      "outputBytes": 50,
+      "savedBytes": 43
+    },
+    {
+      "name": "native/G05/get-default-multiple",
+      "family": "go-mod",
+      "status": "reduced",
+      "inputBytes": 164,
+      "outputBytes": 76,
+      "savedBytes": 88
+    },
+    {
+      "name": "native/G02/multi",
+      "family": "go-test-json",
+      "status": "reduced",
+      "inputBytes": 6433,
+      "outputBytes": 5063,
+      "savedBytes": 1370
+    },
+    {
+      "name": "native/G02/cached",
+      "family": "go-test-json",
+      "status": "reduced",
+      "inputBytes": 6438,
+      "outputBytes": 5069,
+      "savedBytes": 1369
+    },
+    {
+      "name": "native/G02/bench",
+      "family": "go-test-json",
+      "status": "passthrough",
+      "inputBytes": 1690,
+      "outputBytes": 1690,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G02/build-failure",
+      "family": "go-test-json",
+      "status": "passthrough",
+      "inputBytes": 710,
+      "outputBytes": 710,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G02/test-failure",
+      "family": "go-test-json",
+      "status": "passthrough",
+      "inputBytes": 1337,
+      "outputBytes": 1337,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G01/default",
+      "family": "go-test-verbose",
+      "status": "passthrough",
+      "inputBytes": 33,
+      "outputBytes": 33,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G01/selector",
+      "family": "go-test-verbose",
+      "status": "passthrough",
+      "inputBytes": 231,
+      "outputBytes": 231,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G01/nested",
+      "family": "go-test-verbose",
+      "status": "passthrough",
+      "inputBytes": 366,
+      "outputBytes": 366,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G01/parallel",
+      "family": "go-test-verbose",
+      "status": "passthrough",
+      "inputBytes": 422,
+      "outputBytes": 422,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G01/race-cover-count-run",
+      "family": "go-test-verbose",
+      "status": "passthrough",
+      "inputBytes": 191,
+      "outputBytes": 191,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G01/count",
+      "family": "go-test-verbose",
+      "status": "passthrough",
+      "inputBytes": 429,
+      "outputBytes": 429,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G01/cover-default",
+      "family": "go-test-verbose",
+      "status": "passthrough",
+      "inputBytes": 59,
+      "outputBytes": 59,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G01/collision",
+      "family": "go-test-verbose",
+      "status": "passthrough",
+      "inputBytes": 318,
+      "outputBytes": 318,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G01/selector-empty",
+      "family": "go-test-verbose",
+      "status": "passthrough",
+      "inputBytes": 85,
+      "outputBytes": 85,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G01/literal-selector",
+      "family": "go-test-verbose",
+      "status": "passthrough",
+      "inputBytes": 231,
+      "outputBytes": 231,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G01/literal-nested",
+      "family": "go-test-verbose",
+      "status": "passthrough",
+      "inputBytes": 367,
+      "outputBytes": 367,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G01/literal-race-cover-count-run",
+      "family": "go-test-verbose",
+      "status": "reduced",
+      "inputBytes": 192,
+      "outputBytes": 96,
+      "savedBytes": 96
+    },
+    {
+      "name": "native/G01/literal-count",
+      "family": "go-test-verbose",
+      "status": "passthrough",
+      "inputBytes": 430,
+      "outputBytes": 430,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G01/literal-collision",
+      "family": "go-test-verbose",
+      "status": "passthrough",
+      "inputBytes": 318,
+      "outputBytes": 318,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G01/quiet-parallel",
+      "family": "go-test-verbose",
+      "status": "passthrough",
+      "inputBytes": 377,
+      "outputBytes": 377,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G01/mixed-parallel",
+      "family": "go-test-verbose",
+      "status": "passthrough",
+      "inputBytes": 766,
+      "outputBytes": 766,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G01/name-switch",
+      "family": "go-test-verbose",
+      "status": "passthrough",
+      "inputBytes": 450,
+      "outputBytes": 450,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/G01/raw-stdout-tree",
+      "family": "go-test-verbose",
+      "status": "reduced",
+      "inputBytes": 215,
+      "outputBytes": 159,
+      "savedBytes": 56
+    },
+    {
+      "name": "native/G01/common-nested-flat",
+      "family": "go-test-verbose",
+      "status": "reduced",
+      "inputBytes": 215,
+      "outputBytes": 159,
+      "savedBytes": 56
+    },
+    {
+      "name": "native/G01/common-local-nested-flat",
+      "family": "go-test-verbose",
+      "status": "reduced",
+      "inputBytes": 215,
+      "outputBytes": 159,
+      "savedBytes": 56
+    },
+    {
+      "name": "native/L04-version",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 90,
+      "outputBytes": 90,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-run-help",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 5502,
+      "outputBytes": 5502,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-linters-json",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 27052,
+      "outputBytes": 27052,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-native-clean",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 10,
+      "outputBytes": 10,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-native-diagnostics",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 336,
+      "outputBytes": 336,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-native-multifile",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 542,
+      "outputBytes": 542,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-native-space-unicode",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 420,
+      "outputBytes": 420,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-native-type-error",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 151,
+      "outputBytes": 151,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-native-syntax-error",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 254,
+      "outputBytes": 254,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-json-clean",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 2634,
+      "outputBytes": 2634,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-json-diagnostics",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 3337,
+      "outputBytes": 3337,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-json-multifile",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 3835,
+      "outputBytes": 3835,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-json-space-unicode",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 3323,
+      "outputBytes": 3323,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-json-type-error",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 2912,
+      "outputBytes": 2912,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-json-syntax-error",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 3150,
+      "outputBytes": 3150,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-json-exit-zero",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 3835,
+      "outputBytes": 3835,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-json-with-stats",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 3390,
+      "outputBytes": 3390,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-native-exit-zero",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 542,
+      "outputBytes": 542,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-json-linter-warning",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 3335,
+      "outputBytes": 3335,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-native-verbose-metrics",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 2618,
+      "outputBytes": 2618,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-native-clean-metrics",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1577,
+      "outputBytes": 1577,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-native-no-context",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 237,
+      "outputBytes": 237,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-native-color",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 336,
+      "outputBytes": 336,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-config-valid",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 542,
+      "outputBytes": 542,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-config-invalid",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 280,
+      "outputBytes": 280,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-config-version",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 350,
+      "outputBytes": 350,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-config-missing",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 226,
+      "outputBytes": 226,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-unknown-linter",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 256,
+      "outputBytes": 256,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-deprecated-linter-warning",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 428,
+      "outputBytes": 428,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-invalid-format-flag",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 104,
+      "outputBytes": 104,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-missing-package",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 196,
+      "outputBytes": 196,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-malformed-space-import",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 141,
+      "outputBytes": 141,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-default-clean",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 10,
+      "outputBytes": 10,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-tab-multifile",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 316,
+      "outputBytes": 316,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-checkstyle-multifile",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 757,
+      "outputBytes": 757,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-sarif-multifile",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1259,
+      "outputBytes": 1259,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-junit-xml-multifile",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1764,
+      "outputBytes": 1764,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-code-climate-multifile",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1030,
+      "outputBytes": 1030,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L04-teamcity-multifile",
+      "family": "golangci-lint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 968,
+      "outputBytes": 968,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R02-snapshot-written",
+      "family": "jest",
+      "status": "passthrough",
+      "inputBytes": 309,
+      "outputBytes": 309,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R02-snapshot-passed",
+      "family": "jest",
+      "status": "passthrough",
+      "inputBytes": 237,
+      "outputBytes": 237,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R02-snapshot-failed",
+      "family": "jest",
+      "status": "passthrough",
+      "inputBytes": 985,
+      "outputBytes": 985,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R02-skip-todo",
+      "family": "jest",
+      "status": "passthrough",
+      "inputBytes": 330,
+      "outputBytes": 330,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R02-log-snapshot-written",
+      "family": "jest",
+      "status": "passthrough",
+      "inputBytes": 970,
+      "outputBytes": 970,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R02-log-snapshot-passed",
+      "family": "jest",
+      "status": "passthrough",
+      "inputBytes": 898,
+      "outputBytes": 898,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R02-coverage-snapshot",
+      "family": "jest",
+      "status": "passthrough",
+      "inputBytes": 654,
+      "outputBytes": 654,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R02-multiproject-coverage-log-skip-snapshot",
+      "family": "jest",
+      "status": "passthrough",
+      "inputBytes": 1250,
+      "outputBytes": 1250,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R02-json-default-log-snapshot",
+      "family": "jest",
+      "status": "passthrough",
+      "inputBytes": 935,
+      "outputBytes": 935,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R02-reporter-collision-default",
+      "family": "jest",
+      "status": "passthrough",
+      "inputBytes": 397,
+      "outputBytes": 397,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R02-reporter-collision-only",
+      "family": "jest",
+      "status": "passthrough",
+      "inputBytes": 160,
+      "outputBytes": 160,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R02-skipped-suite",
+      "family": "jest",
+      "status": "passthrough",
+      "inputBytes": 155,
+      "outputBytes": 155,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R02-config-collision",
+      "family": "jest",
+      "status": "passthrough",
+      "inputBytes": 160,
+      "outputBytes": 160,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R02-config-full-collision",
+      "family": "jest",
+      "status": "passthrough",
+      "inputBytes": 196,
+      "outputBytes": 196,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L11-success",
+      "family": "markdownlint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 112,
+      "outputBytes": 112,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L11-errors",
+      "family": "markdownlint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 427,
+      "outputBytes": 427,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L11-multifile-unicode",
+      "family": "markdownlint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 546,
+      "outputBytes": 546,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L11-custom-rule",
+      "family": "markdownlint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 282,
+      "outputBytes": 282,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L11-config-ignore",
+      "family": "markdownlint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 450,
+      "outputBytes": 450,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L11-glob-ignore",
+      "family": "markdownlint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 521,
+      "outputBytes": 521,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L11-config-invalid",
+      "family": "markdownlint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1917,
+      "outputBytes": 1917,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L11-config-missing",
+      "family": "markdownlint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 2189,
+      "outputBytes": 2189,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L11-literal-missing",
+      "family": "markdownlint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 419,
+      "outputBytes": 419,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L11-json-file",
+      "family": "markdownlint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 140,
+      "outputBytes": 140,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L11-json-stdout-errors",
+      "family": "markdownlint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1769,
+      "outputBytes": 1769,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L11-json-stdout-success",
+      "family": "markdownlint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 2,
+      "outputBytes": 2,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L11-reporter-collision",
+      "family": "markdownlint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 229,
+      "outputBytes": 229,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L07-version",
+      "family": "mypy",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 28,
+      "outputBytes": 28,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L07-summary-success",
+      "family": "mypy",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 42,
+      "outputBytes": 42,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L07-silent-success",
+      "family": "mypy",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L07-errors-notes",
+      "family": "mypy",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 481,
+      "outputBytes": 481,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L07-columns-context",
+      "family": "mypy",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 577,
+      "outputBytes": 577,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L07-function-context",
+      "family": "mypy",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 236,
+      "outputBytes": 236,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L07-multi-file-imports",
+      "family": "mypy",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 542,
+      "outputBytes": 542,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L07-unicode-space",
+      "family": "mypy",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 251,
+      "outputBytes": 251,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L07-config-warning",
+      "family": "mypy",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 110,
+      "outputBytes": 110,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L07-config-failure",
+      "family": "mypy",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 133,
+      "outputBytes": 133,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L07-config-strict",
+      "family": "mypy",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 495,
+      "outputBytes": 495,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L07-config-missing",
+      "family": "mypy",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 171,
+      "outputBytes": 171,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L07-syntax-failure",
+      "family": "mypy",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 105,
+      "outputBytes": 105,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L07-requested-json",
+      "family": "mypy",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 640,
+      "outputBytes": 640,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L07-requested-json-success",
+      "family": "mypy",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1,
+      "outputBytes": 1,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L07-requested-json-unicode",
+      "family": "mypy",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 375,
+      "outputBytes": 375,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L07-module-launcher",
+      "family": "mypy",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 495,
+      "outputBytes": 495,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L07-plugin-collision",
+      "family": "mypy",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 153,
+      "outputBytes": 153,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L07-plugin-verbose-collision",
+      "family": "mypy",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 14759,
+      "outputBytes": 14759,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L07-requested-verbose",
+      "family": "mypy",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 14561,
+      "outputBytes": 14561,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B02-node-version",
+      "family": "next",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 9,
+      "outputBytes": 9,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B02-npm-version",
+      "family": "next",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 7,
+      "outputBytes": 7,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B02-install",
+      "family": "next",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 25,
+      "outputBytes": 25,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B02-next-version",
+      "family": "next",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 16,
+      "outputBytes": 16,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B02-routes-retry",
+      "family": "next",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1337,
+      "outputBytes": 1337,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B02-css-warning",
+      "family": "next",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 2913,
+      "outputBytes": 2913,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B02-config-warning",
+      "family": "next",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1521,
+      "outputBytes": 1521,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B02-typecheck-failure",
+      "family": "next",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 818,
+      "outputBytes": 818,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B02-build-failure",
+      "family": "next",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 486,
+      "outputBytes": 486,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B02-config-collision",
+      "family": "next",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1780,
+      "outputBytes": 1780,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B02-plugin-collision",
+      "family": "next",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1555,
+      "outputBytes": 1555,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/install-disabled",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 86,
+      "outputBytes": 86,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/install-cached",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 81,
+      "outputBytes": 81,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/ci-offline",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 86,
+      "outputBytes": 86,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/lock-only",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 81,
+      "outputBytes": 81,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/ci-audit",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 135,
+      "outputBytes": 135,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/workspaces-install",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 24,
+      "outputBytes": 24,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/workspaces-ci",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 24,
+      "outputBytes": 24,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/lifecycle-install",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 223,
+      "outputBytes": 223,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/lifecycle-ci",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 223,
+      "outputBytes": 223,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/lifecycle-disabled",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 18,
+      "outputBytes": 18,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/deprecated-install",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 117,
+      "outputBytes": 117,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/peer-conflict",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1050,
+      "outputBytes": 1050,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/ci-missing-lock",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1251,
+      "outputBytes": 1251,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/registry-audit-install",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 162,
+      "outputBytes": 162,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/registry-audit-detail",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 856,
+      "outputBytes": 856,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/registry-cold",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 90,
+      "outputBytes": 90,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/registry-warm",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 90,
+      "outputBytes": 90,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/registry-offline",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 90,
+      "outputBytes": 90,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/registry-offline-ci",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 90,
+      "outputBytes": 90,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/registry-offline-miss",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 345,
+      "outputBytes": 345,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/peer-override-attempt",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1268,
+      "outputBytes": 1268,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P01/peer-override-success",
+      "family": "npm-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 787,
+      "outputBytes": 787,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P05/public-fresh",
+      "family": "pip-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 228,
+      "outputBytes": 228,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P05/public-satisfied",
+      "family": "pip-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 94,
+      "outputBytes": 94,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P05/public-cache",
+      "family": "pip-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 390,
+      "outputBytes": 390,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P05/public-binary-progress-off",
+      "family": "pip-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 230,
+      "outputBytes": 230,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P05/local-fresh",
+      "family": "pip-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 243,
+      "outputBytes": 243,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P05/local-satisfied",
+      "family": "pip-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 225,
+      "outputBytes": 225,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P05/requirements-constraints",
+      "family": "pip-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 308,
+      "outputBytes": 308,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P05/resolver-failure",
+      "family": "pip-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 921,
+      "outputBytes": 921,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P05/offline-miss",
+      "family": "pip-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 161,
+      "outputBytes": 161,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P05/offline-warning",
+      "family": "pip-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 502,
+      "outputBytes": 502,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P05/backend-logs",
+      "family": "pip-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1478,
+      "outputBytes": 1478,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P05/binary-satisfied-backend",
+      "family": "pip-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 118,
+      "outputBytes": 118,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P05/binary-reject-backend",
+      "family": "pip-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 186,
+      "outputBytes": 186,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P05/binary-explicit-source",
+      "family": "pip-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1478,
+      "outputBytes": 1478,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R04-api-list",
+      "family": "playwright",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 5650,
+      "outputBytes": 5650,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R04-api-line",
+      "family": "playwright",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 6134,
+      "outputBytes": 6134,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R04-api-json",
+      "family": "playwright",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 21221,
+      "outputBytes": 21221,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R04-failure-list",
+      "family": "playwright",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 13246,
+      "outputBytes": 13246,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R04-failure-line",
+      "family": "playwright",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 13974,
+      "outputBytes": 13974,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R04-failure-json",
+      "family": "playwright",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 37721,
+      "outputBytes": 37721,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R04-browser-list",
+      "family": "playwright",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 7509,
+      "outputBytes": 7509,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R04-browser-line",
+      "family": "playwright",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 7626,
+      "outputBytes": 7626,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R04-browser-json",
+      "family": "playwright",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 20915,
+      "outputBytes": 20915,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R04-custom-collision",
+      "family": "playwright",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1584,
+      "outputBytes": 1584,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R04-browser-success-list",
+      "family": "playwright",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1033,
+      "outputBytes": 1033,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R04-browser-success-line",
+      "family": "playwright",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1286,
+      "outputBytes": 1286,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R04-browser-success-json",
+      "family": "playwright",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 8145,
+      "outputBytes": 8145,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R04-browser-success-launch-debug",
+      "family": "playwright",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 6648,
+      "outputBytes": 6648,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/local-install",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 733,
+      "outputBytes": 733,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/local-cached",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 215,
+      "outputBytes": 215,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/local-frozen",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 215,
+      "outputBytes": 215,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/frozen-mismatch",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 418,
+      "outputBytes": 418,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/frozen-missing",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 249,
+      "outputBytes": 249,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/workspace-peer",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 169,
+      "outputBytes": 169,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/workspace-frozen",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 137,
+      "outputBytes": 137,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/lifecycle-enabled",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 338,
+      "outputBytes": 338,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/lifecycle-disabled",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 54,
+      "outputBytes": 54,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/chalk-cold",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 218,
+      "outputBytes": 218,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/chalk-warm",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 219,
+      "outputBytes": 219,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/chalk-offline",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 219,
+      "outputBytes": 219,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/chalk-offline-miss",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 435,
+      "outputBytes": 435,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/chalk-frozen",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 105,
+      "outputBytes": 105,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/deprecated-local",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 297,
+      "outputBytes": 297,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/peer-warning",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 344,
+      "outputBytes": 344,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/peer-strict",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 419,
+      "outputBytes": 419,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/safe-cold",
+      "family": "pnpm-install",
+      "status": "reduced",
+      "inputBytes": 219,
+      "outputBytes": 105,
+      "savedBytes": 114
+    },
+    {
+      "name": "native/P02/safe-cache",
+      "family": "pnpm-install",
+      "status": "reduced",
+      "inputBytes": 219,
+      "outputBytes": 105,
+      "savedBytes": 114
+    },
+    {
+      "name": "native/P02/safe-offline",
+      "family": "pnpm-install",
+      "status": "reduced",
+      "inputBytes": 219,
+      "outputBytes": 105,
+      "savedBytes": 114
+    },
+    {
+      "name": "native/P02/safe-frozen",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 105,
+      "outputBytes": 105,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/safe-workspace",
+      "family": "pnpm-install",
+      "status": "reduced",
+      "inputBytes": 289,
+      "outputBytes": 175,
+      "savedBytes": 114
+    },
+    {
+      "name": "native/P02/safe-workspace-frozen",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 137,
+      "outputBytes": 137,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/safe-peer",
+      "family": "pnpm-install",
+      "status": "reduced",
+      "inputBytes": 352,
+      "outputBytes": 238,
+      "savedBytes": 114
+    },
+    {
+      "name": "native/P02/safe-deprecated",
+      "family": "pnpm-install",
+      "status": "reduced",
+      "inputBytes": 445,
+      "outputBytes": 331,
+      "savedBytes": 114
+    },
+    {
+      "name": "native/P02/hook-enabled",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 835,
+      "outputBytes": 835,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P02/safe-frozen-fresh",
+      "family": "pnpm-install",
+      "status": "reduced",
+      "inputBytes": 249,
+      "outputBytes": 135,
+      "savedBytes": 114
+    },
+    {
+      "name": "native/P02/install-help",
+      "family": "pnpm-install",
+      "status": "passthrough",
+      "inputBytes": 16744,
+      "outputBytes": 16744,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/version",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 6,
+      "outputBytes": 6,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/check-clean",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 66,
+      "outputBytes": 66,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/check-dirty",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 123,
+      "outputBytes": 123,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/check-multiple",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 145,
+      "outputBytes": 145,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/list-clean",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/list-multiple",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 31,
+      "outputBytes": 31,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/debug-clean",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 9,
+      "outputBytes": 9,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/debug-multiple",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 31,
+      "outputBytes": 31,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/default-source",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 24,
+      "outputBytes": 24,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/syntax-check",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 214,
+      "outputBytes": 214,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/syntax-list",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 132,
+      "outputBytes": 132,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/syntax-debug",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 132,
+      "outputBytes": 132,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/config-failure",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 98,
+      "outputBytes": 98,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/ignored",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 66,
+      "outputBytes": 66,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/no-files",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 132,
+      "outputBytes": 132,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/no-files-allowed",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 66,
+      "outputBytes": 66,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/unknown-option",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 130,
+      "outputBytes": 130,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/plugin-collision",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 132,
+      "outputBytes": 132,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/npx-check",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 66,
+      "outputBytes": 66,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/npx-no-install-check",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 66,
+      "outputBytes": 66,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/config-good",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 66,
+      "outputBytes": 66,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/default-clean",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 17,
+      "outputBytes": 17,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/default-unicode",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 26,
+      "outputBytes": 26,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/syntax-default",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 132,
+      "outputBytes": 132,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/config-list",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 75,
+      "outputBytes": 75,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/config-debug",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 75,
+      "outputBytes": 75,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/config-default",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 75,
+      "outputBytes": 75,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/ignored-list",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/ignored-debug",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/ignored-default",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 20,
+      "outputBytes": 20,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/no-files-list",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 66,
+      "outputBytes": 66,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/no-files-debug",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 66,
+      "outputBytes": 66,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/no-files-default",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 66,
+      "outputBytes": 66,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/plugin-list",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 66,
+      "outputBytes": 66,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/plugin-debug",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 273,
+      "outputBytes": 273,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/plugin-default",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 83,
+      "outputBytes": 83,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/plugin-multiple",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 277,
+      "outputBytes": 277,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L05/default-multiple",
+      "family": "prettier",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 67,
+      "outputBytes": 67,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-version",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 105,
+      "outputBytes": 105,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-help",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 37849,
+      "outputBytes": 37849,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-native-clean",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 76,
+      "outputBytes": 76,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-native-errors",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 181,
+      "outputBytes": 181,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-native-warnings",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 242,
+      "outputBytes": 242,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-native-multifile",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 349,
+      "outputBytes": 349,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-native-unicode-space",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 302,
+      "outputBytes": 302,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-native-syntax",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 116,
+      "outputBytes": 116,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-native-missing-file",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 90,
+      "outputBytes": 90,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-score-disabled",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 168,
+      "outputBytes": 168,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-reports-clean",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 2561,
+      "outputBytes": 2561,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-reports-multifile",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 3518,
+      "outputBytes": 3518,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-reports-exit-zero",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 3518,
+      "outputBytes": 3518,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-config",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 76,
+      "outputBytes": 76,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-config-fail",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 257,
+      "outputBytes": 257,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-config-missing",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 42,
+      "outputBytes": 42,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-invalid-format",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 6275,
+      "outputBytes": 6275,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-native-exit-zero",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 349,
+      "outputBytes": 349,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-plugin-native",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 267,
+      "outputBytes": 267,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-plugin-native-exit-zero",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 267,
+      "outputBytes": 267,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-plugin-missing",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 300,
+      "outputBytes": 300,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-json-clean",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 3,
+      "outputBytes": 3,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-json-errors",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 338,
+      "outputBytes": 338,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-json-warnings",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 668,
+      "outputBytes": 668,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-json-multifile",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 1003,
+      "outputBytes": 1003,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-json-unicode-space",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 753,
+      "outputBytes": 753,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-json-syntax",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 346,
+      "outputBytes": 346,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-json-exit-zero",
+      "family": "pylint",
+      "status": "reduced",
+      "inputBytes": 1003,
+      "outputBytes": 642,
+      "savedBytes": 361
+    },
+    {
+      "name": "native/L06-json-reports",
+      "family": "pylint",
+      "status": "reduced",
+      "inputBytes": 668,
+      "outputBytes": 427,
+      "savedBytes": 241
+    },
+    {
+      "name": "native/L06-json-config-fail",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 184,
+      "outputBytes": 184,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-json-plugin",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 194,
+      "outputBytes": 194,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-json2-clean",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 293,
+      "outputBytes": 293,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-json2-errors",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 854,
+      "outputBytes": 854,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-json2-warnings",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 1432,
+      "outputBytes": 1432,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-json2-multifile",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 1976,
+      "outputBytes": 1976,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-json2-unicode-space",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 1529,
+      "outputBytes": 1529,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-json2-syntax",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 763,
+      "outputBytes": 763,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-json2-exit-zero",
+      "family": "pylint",
+      "status": "reduced",
+      "inputBytes": 1976,
+      "outputBytes": 1230,
+      "savedBytes": 746
+    },
+    {
+      "name": "native/L06-json2-reports",
+      "family": "pylint",
+      "status": "reduced",
+      "inputBytes": 1432,
+      "outputBytes": 886,
+      "savedBytes": 546
+    },
+    {
+      "name": "native/L06-json2-config-fail",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 474,
+      "outputBytes": 474,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L06-json2-plugin",
+      "family": "pylint",
+      "status": "passthrough",
+      "inputBytes": 484,
+      "outputBytes": 484,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L08-plain-success",
+      "family": "pyright",
+      "status": "passthrough",
+      "inputBytes": 37,
+      "outputBytes": 37,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L08-plain-error",
+      "family": "pyright",
+      "status": "passthrough",
+      "inputBytes": 503,
+      "outputBytes": 503,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L08-plain-warning",
+      "family": "pyright",
+      "status": "passthrough",
+      "inputBytes": 368,
+      "outputBytes": 368,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L08-plain-information",
+      "family": "pyright",
+      "status": "passthrough",
+      "inputBytes": 367,
+      "outputBytes": 367,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L08-plain-multi",
+      "family": "pyright",
+      "status": "passthrough",
+      "inputBytes": 1599,
+      "outputBytes": 1599,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L08-json-success",
+      "family": "pyright",
+      "status": "reduced",
+      "inputBytes": 251,
+      "outputBytes": 171,
+      "savedBytes": 80
+    },
+    {
+      "name": "native/L08-json-error",
+      "family": "pyright",
+      "status": "passthrough",
+      "inputBytes": 1639,
+      "outputBytes": 1639,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L08-config-invalid",
+      "family": "pyright",
+      "status": "passthrough",
+      "inputBytes": 123,
+      "outputBytes": 123,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L08-config-missing",
+      "family": "pyright",
+      "status": "passthrough",
+      "inputBytes": 188,
+      "outputBytes": 188,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L08-stats",
+      "family": "pyright",
+      "status": "passthrough",
+      "inputBytes": 1322,
+      "outputBytes": 1322,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L08-verbose",
+      "family": "pyright",
+      "status": "passthrough",
+      "inputBytes": 1325,
+      "outputBytes": 1325,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L08-json-warning",
+      "family": "pyright",
+      "status": "reduced",
+      "inputBytes": 828,
+      "outputBytes": 484,
+      "savedBytes": 344
+    },
+    {
+      "name": "native/L08-json-information",
+      "family": "pyright",
+      "status": "reduced",
+      "inputBytes": 803,
+      "outputBytes": 473,
+      "savedBytes": 330
+    },
+    {
+      "name": "native/L08-json-multi-unicode",
+      "family": "pyright",
+      "status": "reduced",
+      "inputBytes": 2537,
+      "outputBytes": 1444,
+      "savedBytes": 1093
+    },
+    {
+      "name": "native/R01/serial-strict-xpass",
+      "family": "pytest",
+      "status": "passthrough",
+      "inputBytes": 763,
+      "outputBytes": 763,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R01/worker-outcomes",
+      "family": "pytest",
+      "status": "passthrough",
+      "inputBytes": 1373,
+      "outputBytes": 1373,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R01/worker-strict-xpass",
+      "family": "pytest",
+      "status": "passthrough",
+      "inputBytes": 1839,
+      "outputBytes": 1839,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R01/worker-failure-stdout",
+      "family": "pytest",
+      "status": "passthrough",
+      "inputBytes": 3733,
+      "outputBytes": 3733,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R01/test-stdout-success",
+      "family": "pytest",
+      "status": "passthrough",
+      "inputBytes": 546,
+      "outputBytes": 546,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R01/serial-outcomes",
+      "family": "pytest",
+      "status": "passthrough",
+      "inputBytes": 768,
+      "outputBytes": 768,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R01/plugin-success",
+      "family": "pytest",
+      "status": "passthrough",
+      "inputBytes": 1035,
+      "outputBytes": 1035,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R01/plugin-failure",
+      "family": "pytest",
+      "status": "passthrough",
+      "inputBytes": 1030,
+      "outputBytes": 1030,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R01/plugin-test-stdout",
+      "family": "pytest",
+      "status": "passthrough",
+      "inputBytes": 813,
+      "outputBytes": 813,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R01/worker-plugin-collision",
+      "family": "pytest",
+      "status": "passthrough",
+      "inputBytes": 1640,
+      "outputBytes": 1640,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B04-version",
+      "family": "rollup",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 15,
+      "outputBytes": 15,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B04-single",
+      "family": "rollup",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 87,
+      "outputBytes": 87,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B04-multiple-chunks",
+      "family": "rollup",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 77,
+      "outputBytes": 77,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B04-warning",
+      "family": "rollup",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 229,
+      "outputBytes": 229,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B04-circular",
+      "family": "rollup",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 132,
+      "outputBytes": 132,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B04-quiet",
+      "family": "rollup",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B04-quiet-warning",
+      "family": "rollup",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B04-config-failure",
+      "family": "rollup",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1054,
+      "outputBytes": 1054,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B04-config-missing",
+      "family": "rollup",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1487,
+      "outputBytes": 1487,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B04-syntax-failure",
+      "family": "rollup",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 2310,
+      "outputBytes": 2310,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B04-missing-input",
+      "family": "rollup",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 651,
+      "outputBytes": 651,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B04-stdout-bundle",
+      "family": "rollup",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 96,
+      "outputBytes": 96,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B04-plugin-collision",
+      "family": "rollup",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 172,
+      "outputBytes": 172,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B04-quiet-plugin-collision",
+      "family": "rollup",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 111,
+      "outputBytes": 111,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L03-check-clean",
+      "family": "ruff",
+      "status": "passthrough",
+      "inputBytes": 19,
+      "outputBytes": 19,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L03-check-failed",
+      "family": "ruff",
+      "status": "passthrough",
+      "inputBytes": 327,
+      "outputBytes": 327,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L03-check-exit-zero",
+      "family": "ruff",
+      "status": "passthrough",
+      "inputBytes": 327,
+      "outputBytes": 327,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L03-check-full",
+      "family": "ruff",
+      "status": "passthrough",
+      "inputBytes": 327,
+      "outputBytes": 327,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L03-check-json-failed",
+      "family": "ruff",
+      "status": "passthrough",
+      "inputBytes": 1163,
+      "outputBytes": 1163,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L03-check-json-exit-zero",
+      "family": "ruff",
+      "status": "reduced",
+      "inputBytes": 1163,
+      "outputBytes": 790,
+      "savedBytes": 373
+    },
+    {
+      "name": "native/L03-check-fix",
+      "family": "ruff",
+      "status": "passthrough",
+      "inputBytes": 38,
+      "outputBytes": 38,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L03-check-syntax",
+      "family": "ruff",
+      "status": "passthrough",
+      "inputBytes": 283,
+      "outputBytes": 283,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L03-format-check",
+      "family": "ruff",
+      "status": "passthrough",
+      "inputBytes": 80,
+      "outputBytes": 80,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L03-format-diff",
+      "family": "ruff",
+      "status": "passthrough",
+      "inputBytes": 172,
+      "outputBytes": 172,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L03-format-json-preview-check",
+      "family": "ruff",
+      "status": "passthrough",
+      "inputBytes": 731,
+      "outputBytes": 731,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L03-format-write",
+      "family": "ruff",
+      "status": "passthrough",
+      "inputBytes": 42,
+      "outputBytes": 42,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L03-format-json-warning",
+      "family": "ruff",
+      "status": "passthrough",
+      "inputBytes": 120,
+      "outputBytes": 120,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L03-format-json-preview-clean",
+      "family": "ruff",
+      "status": "passthrough",
+      "inputBytes": 2,
+      "outputBytes": 2,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L03-format-clean",
+      "family": "ruff",
+      "status": "passthrough",
+      "inputBytes": 26,
+      "outputBytes": 26,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L03-format-silent",
+      "family": "ruff",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-version",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 139,
+      "outputBytes": 139,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-help",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1617,
+      "outputBytes": 1617,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-optional-checks",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1756,
+      "outputBytes": 1756,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-native-clean",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-native-warnings",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 769,
+      "outputBytes": 769,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-native-error",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 242,
+      "outputBytes": 242,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-native-multifile",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 908,
+      "outputBytes": 908,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-native-unicode-space",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 528,
+      "outputBytes": 528,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-explicit-tty-links",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 850,
+      "outputBytes": 850,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-explicit-tty-color",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 861,
+      "outputBytes": 861,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-directives",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 210,
+      "outputBytes": 210,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-exclude",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 253,
+      "outputBytes": 253,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-exclude-all",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-include",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 242,
+      "outputBytes": 242,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-dialect-sh",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 415,
+      "outputBytes": 415,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-dialect-bash",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-severity-error",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 236,
+      "outputBytes": 236,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-severity-warning",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 429,
+      "outputBytes": 429,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-severity-info",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 656,
+      "outputBytes": 656,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-severity-style",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 805,
+      "outputBytes": 805,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-config",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 630,
+      "outputBytes": 630,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-config-invalid",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-config-syntax",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 276,
+      "outputBytes": 276,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-config-missing",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 44,
+      "outputBytes": 44,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-syntax",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 604,
+      "outputBytes": 604,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-missing-file",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 83,
+      "outputBytes": 83,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-invalid-format",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 102,
+      "outputBytes": 102,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-invalid-dialect",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 27,
+      "outputBytes": 27,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-source-default",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 423,
+      "outputBytes": 423,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-source-external",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 271,
+      "outputBytes": 271,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-json-clean",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 3,
+      "outputBytes": 3,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-json-warnings",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 956,
+      "outputBytes": 956,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-json-error",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 202,
+      "outputBytes": 202,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-json-syntax",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 558,
+      "outputBytes": 558,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-json-multifile",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1156,
+      "outputBytes": 1156,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-json-unicode-space",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 601,
+      "outputBytes": 601,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-json-excluded",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 190,
+      "outputBytes": 190,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-json-style",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 952,
+      "outputBytes": 952,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-json-missing-file",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 86,
+      "outputBytes": 86,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-json1-clean",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 16,
+      "outputBytes": 16,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-json1-warnings",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 969,
+      "outputBytes": 969,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-json1-error",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 215,
+      "outputBytes": 215,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-json1-syntax",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 571,
+      "outputBytes": 571,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-json1-multifile",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1169,
+      "outputBytes": 1169,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-json1-unicode-space",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 614,
+      "outputBytes": 614,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-json1-excluded",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 203,
+      "outputBytes": 203,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-json1-style",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 965,
+      "outputBytes": 965,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L10-json1-missing-file",
+      "family": "shellcheck",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 99,
+      "outputBytes": 99,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-native-success",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-native-errors",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 273,
+      "outputBytes": 273,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-native-warning",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 125,
+      "outputBytes": 125,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-native-multifile-unicode",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 450,
+      "outputBytes": 450,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-native-verbose-warning",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 287,
+      "outputBytes": 287,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-native-syntax",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 93,
+      "outputBytes": 93,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-config-missing",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1477,
+      "outputBytes": 1477,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-config-unknown-rule",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 131,
+      "outputBytes": 131,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-config-syntax",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1012,
+      "outputBytes": 1012,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-json-success",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 203,
+      "outputBytes": 203,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-json-warning",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 378,
+      "outputBytes": 378,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-json-multifile-unicode",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1472,
+      "outputBytes": 1472,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-json-syntax",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 308,
+      "outputBytes": 308,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-native-fix-success",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-native-fix-errors",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 121,
+      "outputBytes": 121,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-json-fix-success",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 207,
+      "outputBytes": 207,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-json-fix-errors",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 371,
+      "outputBytes": 371,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-config-stdout-native",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 36,
+      "outputBytes": 36,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-config-stdout-json",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 239,
+      "outputBytes": 239,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-plugin-stdout-native",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 478,
+      "outputBytes": 478,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/L09-plugin-stdout-json",
+      "family": "stylelint",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 545,
+      "outputBytes": 545,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/success",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/no-emit",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/plain-error",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 137,
+      "outputBytes": 137,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/pretty-error",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 441,
+      "outputBytes": 441,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/build-initial",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 657,
+      "outputBytes": 657,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/build-up-to-date",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 443,
+      "outputBytes": 443,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/diagnostics",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 322,
+      "outputBytes": 322,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/extended-diagnostics",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 952,
+      "outputBytes": 952,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/list-files",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 479,
+      "outputBytes": 479,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/list-emitted-files",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 92,
+      "outputBytes": 92,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/explain-files",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 543,
+      "outputBytes": 543,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/metrics-lists",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 1587,
+      "outputBytes": 1587,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/error-metrics-lists",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 1307,
+      "outputBytes": 1307,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/build-incremental",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 665,
+      "outputBytes": 665,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/build-metrics-lists",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 5832,
+      "outputBytes": 5832,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/build-error",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 951,
+      "outputBytes": 951,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/project-incremental-initial",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/project-incremental-cached",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/direct-build-initial",
+      "family": "tsc",
+      "status": "reduced",
+      "inputBytes": 671,
+      "outputBytes": 645,
+      "savedBytes": 26
+    },
+    {
+      "name": "native/T01/direct-build-up-to-date",
+      "family": "tsc",
+      "status": "reduced",
+      "inputBytes": 443,
+      "outputBytes": 417,
+      "savedBytes": 26
+    },
+    {
+      "name": "native/T01/direct-build-incremental",
+      "family": "tsc",
+      "status": "reduced",
+      "inputBytes": 679,
+      "outputBytes": 653,
+      "savedBytes": 26
+    },
+    {
+      "name": "native/T01/npx-build-up-to-date",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 1307,
+      "outputBytes": 1307,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/npx-no-install-build-up-to-date",
+      "family": "tsc",
+      "status": "passthrough",
+      "inputBytes": 1307,
+      "outputBytes": 1307,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/T01/direct-build-force",
+      "family": "tsc",
+      "status": "reduced",
+      "inputBytes": 551,
+      "outputBytes": 512,
+      "savedBytes": 39
+    },
+    {
+      "name": "native/T01/npx-relative-build-up-to-date",
+      "family": "tsc",
+      "status": "reduced",
+      "inputBytes": 1307,
+      "outputBytes": 1281,
+      "savedBytes": 26
+    },
+    {
+      "name": "native/T01/npx-no-install-relative-build-up-to-date",
+      "family": "tsc",
+      "status": "reduced",
+      "inputBytes": 1307,
+      "outputBytes": 1281,
+      "savedBytes": 26
+    },
+    {
+      "name": "native/turbo-stream",
+      "family": "turbo",
+      "status": "reduced",
+      "inputBytes": 1784,
+      "outputBytes": 1573,
+      "savedBytes": 211
+    },
+    {
+      "name": "native/turbo-grouped",
+      "family": "turbo",
+      "status": "reduced",
+      "inputBytes": 1784,
+      "outputBytes": 1444,
+      "savedBytes": 340
+    },
+    {
+      "name": "native/P06-pip-fresh-no-build",
+      "family": "uv-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 287,
+      "outputBytes": 287,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P06-pip-cache-satisfied",
+      "family": "uv-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 70,
+      "outputBytes": 70,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P06-pip-version-change",
+      "family": "uv-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 431,
+      "outputBytes": 431,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P06-pip-cache-fresh-env",
+      "family": "uv-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 263,
+      "outputBytes": 263,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P06-pip-offline-cache",
+      "family": "uv-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 266,
+      "outputBytes": 266,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P06-pip-offline-miss",
+      "family": "uv-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 429,
+      "outputBytes": 429,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P06-pip-resolver-error",
+      "family": "uv-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 229,
+      "outputBytes": 229,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P06-pip-sync-fresh",
+      "family": "uv-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 262,
+      "outputBytes": 262,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P06-pip-sync-cache",
+      "family": "uv-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 105,
+      "outputBytes": 105,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P06-pip-sync-version-uninstall",
+      "family": "uv-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 429,
+      "outputBytes": 429,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P06-lock-fresh",
+      "family": "uv-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 107,
+      "outputBytes": 107,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P06-sync-fresh",
+      "family": "uv-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 367,
+      "outputBytes": 367,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P06-sync-cache",
+      "family": "uv-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 56,
+      "outputBytes": 56,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P06-sync-locked",
+      "family": "uv-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 56,
+      "outputBytes": 56,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P06-sync-frozen-stale-lock",
+      "family": "uv-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 29,
+      "outputBytes": 29,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P06-sync-locked-stale-error",
+      "family": "uv-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 143,
+      "outputBytes": 143,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P06-sync-version-change",
+      "family": "uv-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 377,
+      "outputBytes": 377,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P06-sync-offline-fresh-env",
+      "family": "uv-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 400,
+      "outputBytes": 400,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P06-pip-backend-collision",
+      "family": "uv-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1263,
+      "outputBytes": 1263,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P06-pip-no-build-backend-refusal",
+      "family": "uv-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 202,
+      "outputBytes": 202,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B01-fresh",
+      "family": "vite",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 434,
+      "outputBytes": 434,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B01-repeat",
+      "family": "vite",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 434,
+      "outputBytes": 434,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B01-outdir",
+      "family": "vite",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 474,
+      "outputBytes": 474,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B01-warnings",
+      "family": "vite",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1151,
+      "outputBytes": 1151,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B01-plugin-collision",
+      "family": "vite",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 599,
+      "outputBytes": 599,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R03-default-projects-resumed",
+      "family": "vitest",
+      "status": "passthrough",
+      "inputBytes": 798,
+      "outputBytes": 798,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R03-verbose-coverage",
+      "family": "vitest",
+      "status": "passthrough",
+      "inputBytes": 1684,
+      "outputBytes": 1684,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R03-dot-projects",
+      "family": "vitest",
+      "status": "passthrough",
+      "inputBytes": 702,
+      "outputBytes": 702,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R03-json-projects",
+      "family": "vitest",
+      "status": "passthrough",
+      "inputBytes": 3651,
+      "outputBytes": 3651,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R03-junit-projects",
+      "family": "vitest",
+      "status": "passthrough",
+      "inputBytes": 1774,
+      "outputBytes": 1774,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R03-multiple-reporters",
+      "family": "vitest",
+      "status": "passthrough",
+      "inputBytes": 4449,
+      "outputBytes": 4449,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R03-retry-exhausted-coverage",
+      "family": "vitest",
+      "status": "passthrough",
+      "inputBytes": 2691,
+      "outputBytes": 2691,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R03-user-reporter-explicit",
+      "family": "vitest",
+      "status": "passthrough",
+      "inputBytes": 136,
+      "outputBytes": 136,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R03-user-reporter-config",
+      "family": "vitest",
+      "status": "passthrough",
+      "inputBytes": 1434,
+      "outputBytes": 1434,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R03-user-reporter-config-valid",
+      "family": "vitest",
+      "status": "passthrough",
+      "inputBytes": 136,
+      "outputBytes": 136,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R03-direct-default-projects",
+      "family": "vitest",
+      "status": "passthrough",
+      "inputBytes": 798,
+      "outputBytes": 798,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R03-direct-reporter-explicit",
+      "family": "vitest",
+      "status": "passthrough",
+      "inputBytes": 136,
+      "outputBytes": 136,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/R03-direct-reporter-config",
+      "family": "vitest",
+      "status": "passthrough",
+      "inputBytes": 136,
+      "outputBytes": 136,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-version",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 330,
+      "outputBytes": 330,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-clean-default",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1052,
+      "outputBytes": 1052,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-clean-normal",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1041,
+      "outputBytes": 1041,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-clean-errors-warnings",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 30,
+      "outputBytes": 30,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-clean-json",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 48461,
+      "outputBytes": 48461,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-warnings-default",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1034,
+      "outputBytes": 1034,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-warnings-normal",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 964,
+      "outputBytes": 964,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-warnings-errors-warnings",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 131,
+      "outputBytes": 131,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-warnings-json",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 36196,
+      "outputBytes": 36196,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-sourcefail-default",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 927,
+      "outputBytes": 927,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-sourcefail-normal",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 937,
+      "outputBytes": 937,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-sourcefail-errors-warnings",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 293,
+      "outputBytes": 293,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-sourcefail-json",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 30253,
+      "outputBytes": 30253,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-configfail-default",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1059,
+      "outputBytes": 1059,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-configfail-normal",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1059,
+      "outputBytes": 1059,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-configfail-errors-warnings",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1059,
+      "outputBytes": 1059,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-configfail-json",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1059,
+      "outputBytes": 1059,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-multi-output-default",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 2220,
+      "outputBytes": 2220,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-multi-output-normal",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 2198,
+      "outputBytes": 2198,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-multi-output-errors-warnings",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 87,
+      "outputBytes": 87,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-multi-output-json",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 97274,
+      "outputBytes": 97274,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-plugin-default",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1247,
+      "outputBytes": 1247,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-plugin-normal",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1247,
+      "outputBytes": 1247,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-plugin-errors-warnings",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1247,
+      "outputBytes": 1247,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-plugin-json",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1247,
+      "outputBytes": 1247,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-clean-detailed",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 6065,
+      "outputBytes": 6065,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-plugin-success-default",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1179,
+      "outputBytes": 1179,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-plugin-success-normal",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 1179,
+      "outputBytes": 1179,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-plugin-success-errors-warnings",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 168,
+      "outputBytes": 168,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/B05-plugin-success-json",
+      "family": "webpack",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 48599,
+      "outputBytes": 48599,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/classic-fresh-peer",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 322,
+      "outputBytes": 322,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/classic-cached",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 93,
+      "outputBytes": 93,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/classic-offline",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 93,
+      "outputBytes": 93,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/classic-frozen",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 93,
+      "outputBytes": 93,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/classic-frozen-mismatch",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 370,
+      "outputBytes": 370,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/classic-frozen-missing",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 298,
+      "outputBytes": 298,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/classic-workspace",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 391,
+      "outputBytes": 391,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/classic-workspace-frozen",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 93,
+      "outputBytes": 93,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/classic-lifecycle-collision",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 327,
+      "outputBytes": 327,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/classic-lifecycle-disabled",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 117,
+      "outputBytes": 117,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/classic-chalk-fresh",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 240,
+      "outputBytes": 240,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/classic-chalk-offline-frozen",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 192,
+      "outputBytes": 192,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/berry-fresh-peer",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 910,
+      "outputBytes": 910,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/berry-cached",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 589,
+      "outputBytes": 589,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/berry-offline",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 589,
+      "outputBytes": 589,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/berry-frozen",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 589,
+      "outputBytes": 589,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/berry-frozen-mismatch",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 278,
+      "outputBytes": 278,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/berry-frozen-missing",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 674,
+      "outputBytes": 674,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/berry-workspace",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 938,
+      "outputBytes": 938,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/berry-workspace-frozen",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 602,
+      "outputBytes": 602,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/berry-lifecycle-collision",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 574,
+      "outputBytes": 574,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/berry-lifecycle-disabled",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 221,
+      "outputBytes": 221,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/berry-chalk-fresh",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 464,
+      "outputBytes": 464,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/berry-chalk-offline-frozen",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 222,
+      "outputBytes": 222,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/berry-plugin-hook-skip-builds",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 304,
+      "outputBytes": 304,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/classic-deprecated-flag",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 93,
+      "outputBytes": 93,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/berry-deprecated-flag",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 327,
+      "outputBytes": 327,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/supplement-classic-dependency-deprecation",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 471,
+      "outputBytes": 471,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/supplement-classic-cold-cache-offline-miss",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 262,
+      "outputBytes": 262,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/supplement-berry-dependency-deprecation",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 373,
+      "outputBytes": 373,
+      "savedBytes": 0
+    },
+    {
+      "name": "native/P03/supplement-berry-cold-cache-offline-miss",
+      "family": "yarn-install",
+      "scope": "exact-corpus",
+      "status": "passthrough",
+      "inputBytes": 447,
+      "outputBytes": 447,
+      "savedBytes": 0
+    }
+  ],
+  "plugin": {
+    "loaded": true,
+    "reduced": true,
+    "nonzeroExitExact": true,
+    "fixtureCount": 856
+  },
+  "raw": {
+    "exact": true,
+    "inputBytes": 44,
+    "tempfile": true,
+    "purged": true
+  },
+  "tap": {
+    "originalSha256": "4c590a20881ca871fc798547801eec593c79a50acb97d726da6faf33ed9f254b",
+    "inputBytes": 10895,
+    "outputBytes": 10895,
+    "unchangedWithoutReceipt": true,
+    "storedRecords": 0,
+    "eligible": {
+      "originalSha256": "f6b1a5ff572543e66358c230850cc23e37433076696b76cc4d3ea464a79accbc",
+      "inputBytes": 23107,
+      "outputBytes": 10623,
+      "failedBlocksExact": 3,
+      "silentPassesOmitted": 102,
+      "fullRecallExact": true,
+      "lineRecallExact": true,
+      "searchRecallExact": true,
+      "recoveryFallbacksExact": true
+    }
+  },
+  "cli": {
+    "status": "proved",
+    "shimVerified": true,
+    "target": "/tmp/hugr-installed-fbnBKd/consumer/node_modules/hugr-lean/dist/cli/index.js",
+    "version": "0.10.2",
+    "doctor": {
+      "version": "0.10.2",
+      "node": "v24.24.0",
+      "profiles": [
+        "cargo-test",
+        "cargo-build",
+        "cargo-check",
+        "pytest",
+        "go-test-verbose",
+        "jest",
+        "vitest",
+        "git-status",
+        "rg",
+        "tsc",
+        "node-test",
+        "go-test-json",
+        "pnpm-install",
+        "cargo-clippy",
+        "eslint",
+        "biome",
+        "ruff",
+        "go-mod",
+        "pyright",
+        "pylint",
+        "docker-ps",
+        "turbo"
+      ],
+      "defaultRawDirectory": "/tmp/hugr-installed-fbnBKd/home/.cache/hugr-lean/raw",
+      "pluginURL": "file:///tmp/hugr-installed-fbnBKd/consumer/node_modules/hugr-lean/dist/index.js"
+    },
+    "releaseComplete": true
+  },
+  "opencode": {
+    "status": "not requested",
+    "releaseComplete": false
+  }
+}

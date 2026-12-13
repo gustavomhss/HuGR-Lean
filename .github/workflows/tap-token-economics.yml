@@ -1,0 +1,90 @@
+name: TAP token economics single A-B-C campaign
+'on':
+  push:
+    branches: [research/tap-token-economics-20261213]
+permissions:
+  contents: read
+concurrency:
+  group: tap-token-economics-20261213-once
+  cancel-in-progress: false
+jobs:
+  frozen-comparison:
+    if: github.event.created == true && github.run_attempt == 1 && contains(github.event.head_commit.message, '[tap-economics-live]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.17.1'
+      - name: Initialize runner paths
+        run: |
+          printf 'TAP_EVIDENCE=%s\n' "$RUNNER_TEMP/tap-token-economics" >> "$GITHUB_ENV"
+          printf 'TAP_PACKAGES=%s\n' "$RUNNER_TEMP/tap-installed-packages" >> "$GITHUB_ENV"
+      - name: Protocol integrity checks without provider credentials
+        run: python3 scripts/tap-token-economics/test_protocol.py
+      - name: Install the exact reviewed archives without provider credentials
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          root=pathlib.Path('docs/evidence/tap-token-economics')
+          frozen=json.loads((root/'freeze.json').read_text())
+          for arm in ('published','candidate'):
+              data=(root/'packages'/(arm+'.tgz')).read_bytes()
+              assert hashlib.sha256(data).hexdigest()==frozen['packages'][arm]['archiveSha256']
+          PY
+          mkdir -p "$TAP_EVIDENCE" "$TAP_PACKAGES"
+          npm install --prefix "$TAP_PACKAGES/published" "$GITHUB_WORKSPACE/docs/evidence/tap-token-economics/packages/published.tgz" --ignore-scripts --no-audit --no-fund --package-lock=false
+          npm install --prefix "$TAP_PACKAGES/candidate" "$GITHUB_WORKSPACE/docs/evidence/tap-token-economics/packages/candidate.tgz" --ignore-scripts --no-audit --no-fund --package-lock=false
+      - name: Verify reviewed observations, archive identities and real recovery
+        run: |
+          node scripts/tap-token-economics/prepare.mjs \
+            --mode verify --source "$GITHUB_WORKSPACE" \
+            --published "$TAP_PACKAGES/published/node_modules/hugr-lean" \
+            --candidate "$TAP_PACKAGES/candidate/node_modules/hugr-lean" \
+            --published-archive docs/evidence/tap-token-economics/packages/published.tgz \
+            --candidate-archive docs/evidence/tap-token-economics/packages/candidate.tgz \
+            --freeze-file docs/evidence/tap-token-economics/freeze.json \
+            --reviewed-file docs/evidence/tap-token-economics/reviewed-cases.json \
+            --output "$TAP_EVIDENCE/prepared"
+          python3 scripts/tap-token-economics/run.py \
+            --cases "$TAP_EVIDENCE/prepared/cases.json" --plan "$TAP_EVIDENCE/prepared/plan.json" \
+            --published "$TAP_PACKAGES/published/node_modules/hugr-lean" \
+            --candidate "$TAP_PACKAGES/candidate/node_modules/hugr-lean" \
+            --published-archive docs/evidence/tap-token-economics/packages/published.tgz \
+            --candidate-archive docs/evidence/tap-token-economics/packages/candidate.tgz \
+            --transport scripts/tap-token-economics/transport-248.py --check-only
+      - name: Execute the one frozen nine-task cohort
+        timeout-minutes: 32
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: |
+          python3 scripts/tap-token-economics/run.py \
+            --cases "$TAP_EVIDENCE/prepared/cases.json" --plan "$TAP_EVIDENCE/prepared/plan.json" \
+            --published "$TAP_PACKAGES/published/node_modules/hugr-lean" \
+            --candidate "$TAP_PACKAGES/candidate/node_modules/hugr-lean" \
+            --published-archive docs/evidence/tap-token-economics/packages/published.tgz \
+            --candidate-archive docs/evidence/tap-token-economics/packages/candidate.tgz \
+            --transport scripts/tap-token-economics/transport-248.py \
+            --output "$TAP_EVIDENCE/execution"
+      - name: Verify accounting and emit a label-blind semantic packet
+        if: always()
+        run: |
+          if test -f "$TAP_EVIDENCE/prepared/plan.json"; then
+            python3 scripts/tap-token-economics/reconcile.py \
+              --prepared "$TAP_EVIDENCE/prepared" --execution "$TAP_EVIDENCE/execution" \
+              --output "$TAP_EVIDENCE/reconciled"
+          fi
+      - name: Preserve every attempted request, response and recovery
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tap-token-economics-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/tap-token-economics
+          if-no-files-found: warn
+          retention-days: 90

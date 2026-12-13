@@ -1,0 +1,1682 @@
+{
+  "schema": "tap-historical-call-audit/v1",
+  "archiveSha256": "ef1ee65b70a3bdeee6713a54f0f96ec5099a127712e5c7932034a4b0a552c789",
+  "evidenceCommit": "20f1208968cfc09f96b6bf7db2b072ff1b1cf26d",
+  "captureSha256": "4c590a20881ca871fc798547801eec593c79a50acb97d726da6faf33ed9f254b",
+  "captureBytes": 10895,
+  "leanDisplayBytes": 10615,
+  "initialDisplaySavedBytes": 280,
+  "allRequestResponseAndRecallHashesVerified": true,
+  "uniqueGenerationIds": 15,
+  "unknownUsage": 0,
+  "httpErrors": 0,
+  "modelCallsPerformedByAudit": 0,
+  "historicalTaskOrder": [
+    {
+      "case": "tap-mixed-triage",
+      "arm": "lean",
+      "repetition": 1
+    },
+    {
+      "case": "tap-mixed-triage",
+      "arm": "native",
+      "repetition": 1
+    },
+    {
+      "case": "tap-mixed-triage",
+      "arm": "native",
+      "repetition": 2
+    },
+    {
+      "case": "tap-mixed-triage",
+      "arm": "lean",
+      "repetition": 2
+    },
+    {
+      "case": "tap-mixed-triage",
+      "arm": "lean",
+      "repetition": 3
+    },
+    {
+      "case": "tap-mixed-triage",
+      "arm": "native",
+      "repetition": 3
+    }
+  ],
+  "tokenAccounting": "Provider input plus output on every turn; cached input is included and reasoning is a subset of output. Neither subset is added again.",
+  "messageSizeAccounting": "Canonical JSON byte counts use sorted keys, no extra whitespace and UTF-8. They describe transport structure, not attribution of provider tokens. Opaque reasoning details are counted as bytes only, not decoded.",
+  "arms": {
+    "native": {
+      "totals": {
+        "input": 34929,
+        "output": 9880,
+        "total": 44809,
+        "cachedInput": 28088,
+        "reasoning": 7230,
+        "cost": 0
+      },
+      "firstInput": 14136,
+      "requests": 6,
+      "recalls": 3,
+      "taskSeconds": 62.26051904899998,
+      "medianTotalTokens": 14934
+    },
+    "lean": {
+      "totals": {
+        "input": 56108,
+        "output": 10479,
+        "total": 66587,
+        "cachedInput": 45588,
+        "reasoning": 7410,
+        "cost": 0
+      },
+      "firstInput": 13968,
+      "requests": 9,
+      "recalls": 8,
+      "taskSeconds": 71.11348533199998,
+      "medianTotalTokens": 22874
+    }
+  },
+  "tasks": [
+    {
+      "id": "r1-native",
+      "arm": "native",
+      "repetition": 1,
+      "calls": 2,
+      "recalls": 1,
+      "firstInput": 4712,
+      "totals": {
+        "input": 11643,
+        "output": 3291,
+        "total": 14934,
+        "cachedInput": 5096,
+        "reasoning": 2410,
+        "cost": 0
+      },
+      "taskSeconds": 21.764179452999997,
+      "providerSeconds": 21.702376304000012,
+      "recallSeconds": 0.059015547000001334
+    },
+    {
+      "id": "r2-native",
+      "arm": "native",
+      "repetition": 2,
+      "calls": 2,
+      "recalls": 1,
+      "firstInput": 4712,
+      "totals": {
+        "input": 11643,
+        "output": 3298,
+        "total": 14941,
+        "cachedInput": 11496,
+        "reasoning": 2410,
+        "cost": 0
+      },
+      "taskSeconds": 20.029126887000018,
+      "providerSeconds": 19.962766351,
+      "recallSeconds": 0.058953398999989304
+    },
+    {
+      "id": "r3-native",
+      "arm": "native",
+      "repetition": 3,
+      "calls": 2,
+      "recalls": 1,
+      "firstInput": 4712,
+      "totals": {
+        "input": 11643,
+        "output": 3291,
+        "total": 14934,
+        "cachedInput": 11496,
+        "reasoning": 2410,
+        "cost": 0
+      },
+      "taskSeconds": 20.467212708999966,
+      "providerSeconds": 20.399874871999998,
+      "recallSeconds": 0.06456140599999571
+    },
+    {
+      "id": "r1-lean",
+      "arm": "lean",
+      "repetition": 1,
+      "calls": 3,
+      "recalls": 3,
+      "firstInput": 4656,
+      "totals": {
+        "input": 19045,
+        "output": 3829,
+        "total": 22874,
+        "cachedInput": 11868,
+        "reasoning": 2767,
+        "cost": 0
+      },
+      "taskSeconds": 24.385215414000015,
+      "providerSeconds": 23.171316805999993,
+      "recallSeconds": 0.18687872000000993
+    },
+    {
+      "id": "r2-lean",
+      "arm": "lean",
+      "repetition": 2,
+      "calls": 3,
+      "recalls": 3,
+      "firstInput": 4656,
+      "totals": {
+        "input": 19045,
+        "output": 3833,
+        "total": 22878,
+        "cachedInput": 18140,
+        "reasoning": 2767,
+        "cost": 0
+      },
+      "taskSeconds": 26.827869539999995,
+      "providerSeconds": 25.455821397000022,
+      "recallSeconds": 0.174504713999994
+    },
+    {
+      "id": "r3-lean",
+      "arm": "lean",
+      "repetition": 3,
+      "calls": 3,
+      "recalls": 2,
+      "firstInput": 4656,
+      "totals": {
+        "input": 18018,
+        "output": 2817,
+        "total": 20835,
+        "cachedInput": 15580,
+        "reasoning": 1876,
+        "cost": 0
+      },
+      "taskSeconds": 19.900400377999972,
+      "providerSeconds": 18.022728766,
+      "recallSeconds": 0.11967050900000231
+    }
+  ],
+  "calls": [
+    {
+      "task": "r1-native",
+      "call": 1,
+      "generationId": "gen-1797114690-wKwrV1dOLzOtb5QvVSrz",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "Meta",
+      "providerUsage": {
+        "input": 4712,
+        "output": 2154,
+        "total": 6866,
+        "reasoning": 1949,
+        "cachedInput": 500,
+        "invalidSubcounts": [],
+        "cost": 0
+      },
+      "requestSha256": "a7475f57500f901a564763924fb51fe0c193d913a264fa060261d363e2a36980",
+      "responseSha256": "6b239e7e0848db519e1e3f2633cf35e7a11381197f641fb166b257ea244b8b7e",
+      "requestFileBytes": 13438,
+      "requestMessages": [
+        {
+          "role": "system",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 442,
+          "contentUtf8Bytes": 412,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "6d9bb2c1c6b8d75419464c35ffb6c6b7a2575c4299f89b48a87ad9fe709517cb"
+        },
+        {
+          "role": "user",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 12260,
+          "contentUtf8Bytes": 11594,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "4f512145dae16f155be2ae3195629d5ca423684ba444956581da075c6fa5acc2"
+        }
+      ],
+      "firstMessagesExactlyRepeated": true,
+      "priorConversationExactlyPreserved": true,
+      "recalls": [
+        {
+          "kind": "find",
+          "arguments": {
+            "id": "2582fc3bce2c44e8b526d37ec2a65a1d",
+            "find": "noncolliding reference-shaped"
+          },
+          "stdoutBytes": 446,
+          "stdoutSha256": "f9a6311a6b2c29297407852fd47b3499372e9ca398a634b2c3a18d0ae5e81111",
+          "sourceRanges": [
+            [
+              221,
+              226
+            ]
+          ],
+          "sourceRowsAlreadyReturnedInTask": 0,
+          "elapsedSeconds": 0.059015547000001334,
+          "exactSourceRanges": true
+        }
+      ],
+      "finishReason": "tool_calls",
+      "providerSeconds": 14.489170333000004
+    },
+    {
+      "task": "r1-native",
+      "call": 2,
+      "generationId": "gen-1797114704-fqJ0PIl9Q1wqMvMyqLjj",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "Meta",
+      "providerUsage": {
+        "input": 6931,
+        "output": 1137,
+        "total": 8068,
+        "reasoning": 461,
+        "cachedInput": 4596,
+        "invalidSubcounts": [],
+        "cost": 0
+      },
+      "requestSha256": "3c3603be791ed34533e8df6c773c6b9742f21928992e0e7bce3e3d3274fde3b4",
+      "responseSha256": "85e12356e9abd956b793c2250cdd8a67747411ac8c5e7bb3adfdc697035f23a3",
+      "requestFileBytes": 37429,
+      "requestMessages": [
+        {
+          "role": "system",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 442,
+          "contentUtf8Bytes": 412,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "6d9bb2c1c6b8d75419464c35ffb6c6b7a2575c4299f89b48a87ad9fe709517cb"
+        },
+        {
+          "role": "user",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 12260,
+          "contentUtf8Bytes": 11594,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "4f512145dae16f155be2ae3195629d5ca423684ba444956581da075c6fa5acc2"
+        },
+        {
+          "role": "assistant",
+          "keys": [
+            "content",
+            "reasoning",
+            "reasoning_details",
+            "refusal",
+            "role",
+            "tool_calls"
+          ],
+          "canonicalJsonBytes": 23426,
+          "contentUtf8Bytes": 192,
+          "reasoningUtf8Bytes": 365,
+          "reasoningDetailsCanonicalJsonBytes": 22563,
+          "reasoningDetailTypes": [
+            "reasoning.summary",
+            "reasoning.encrypted"
+          ],
+          "canonicalSha256": "6485a59f1a5e74b8315a9b4095e083124899ed1a0b0098c7d19cbaf7bd9be632"
+        },
+        {
+          "role": "tool",
+          "keys": [
+            "content",
+            "role",
+            "tool_call_id"
+          ],
+          "canonicalJsonBytes": 563,
+          "contentUtf8Bytes": 446,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "f41bf4d7d088f19047ee0817702d1b17853ea2569af8d3ecf055c07d3a51f34d"
+        }
+      ],
+      "firstMessagesExactlyRepeated": true,
+      "priorConversationExactlyPreserved": true,
+      "recalls": [],
+      "finishReason": "stop",
+      "providerSeconds": 7.213205971000008
+    },
+    {
+      "task": "r2-native",
+      "call": 1,
+      "generationId": "gen-1797114711-MS2zpH7FfyQpvqHvW3RH",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "Meta",
+      "providerUsage": {
+        "input": 4712,
+        "output": 2159,
+        "total": 6871,
+        "reasoning": 1949,
+        "cachedInput": 4596,
+        "invalidSubcounts": [],
+        "cost": 0
+      },
+      "requestSha256": "a7475f57500f901a564763924fb51fe0c193d913a264fa060261d363e2a36980",
+      "responseSha256": "ebe9b8cbcc7ea061c142386913d875b7169b80e9aa275a5ab7bf59e5255e6fd0",
+      "requestFileBytes": 13438,
+      "requestMessages": [
+        {
+          "role": "system",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 442,
+          "contentUtf8Bytes": 412,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "6d9bb2c1c6b8d75419464c35ffb6c6b7a2575c4299f89b48a87ad9fe709517cb"
+        },
+        {
+          "role": "user",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 12260,
+          "contentUtf8Bytes": 11594,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "4f512145dae16f155be2ae3195629d5ca423684ba444956581da075c6fa5acc2"
+        }
+      ],
+      "firstMessagesExactlyRepeated": true,
+      "priorConversationExactlyPreserved": true,
+      "recalls": [
+        {
+          "kind": "find",
+          "arguments": {
+            "id": "2582fc3bce2c44e8b526d37ec2a65a1d",
+            "find": "noncolliding reference-shaped"
+          },
+          "stdoutBytes": 446,
+          "stdoutSha256": "f9a6311a6b2c29297407852fd47b3499372e9ca398a634b2c3a18d0ae5e81111",
+          "sourceRanges": [
+            [
+              221,
+              226
+            ]
+          ],
+          "sourceRowsAlreadyReturnedInTask": 0,
+          "elapsedSeconds": 0.058953398999989304,
+          "exactSourceRanges": true
+        }
+      ],
+      "finishReason": "tool_calls",
+      "providerSeconds": 13.654802533999998
+    },
+    {
+      "task": "r2-native",
+      "call": 2,
+      "generationId": "gen-1797114725-vQVmrEQkW1NbddKFiJuo",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "Meta",
+      "providerUsage": {
+        "input": 6931,
+        "output": 1139,
+        "total": 8070,
+        "reasoning": 461,
+        "cachedInput": 6900,
+        "invalidSubcounts": [],
+        "cost": 0
+      },
+      "requestSha256": "39d575e13b49d530ffb09ab4b6594b4bcf9f61ec529fecdff7f173c119119215",
+      "responseSha256": "fc263275fd780808ae2c58aebccc0c77d64e8e1f068d74d88872bb9f063c7728",
+      "requestFileBytes": 37509,
+      "requestMessages": [
+        {
+          "role": "system",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 442,
+          "contentUtf8Bytes": 412,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "6d9bb2c1c6b8d75419464c35ffb6c6b7a2575c4299f89b48a87ad9fe709517cb"
+        },
+        {
+          "role": "user",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 12260,
+          "contentUtf8Bytes": 11594,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "4f512145dae16f155be2ae3195629d5ca423684ba444956581da075c6fa5acc2"
+        },
+        {
+          "role": "assistant",
+          "keys": [
+            "content",
+            "reasoning",
+            "reasoning_details",
+            "refusal",
+            "role",
+            "tool_calls"
+          ],
+          "canonicalJsonBytes": 23506,
+          "contentUtf8Bytes": 192,
+          "reasoningUtf8Bytes": 405,
+          "reasoningDetailsCanonicalJsonBytes": 22603,
+          "reasoningDetailTypes": [
+            "reasoning.summary",
+            "reasoning.encrypted"
+          ],
+          "canonicalSha256": "fc1e659393229f6006660def03fd4662a318eef052fbdfc95b31ae98ae1214c7"
+        },
+        {
+          "role": "tool",
+          "keys": [
+            "content",
+            "role",
+            "tool_call_id"
+          ],
+          "canonicalJsonBytes": 563,
+          "contentUtf8Bytes": 446,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "db65cf4c31979e23d368902f0187e8ab4134ec83664818589a3d04b14156018d"
+        }
+      ],
+      "firstMessagesExactlyRepeated": true,
+      "priorConversationExactlyPreserved": true,
+      "recalls": [],
+      "finishReason": "stop",
+      "providerSeconds": 6.307963817000001
+    },
+    {
+      "task": "r3-native",
+      "call": 1,
+      "generationId": "gen-1797114874-AwjNz7tUyvmaGsjyErvi",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "Meta",
+      "providerUsage": {
+        "input": 4712,
+        "output": 2154,
+        "total": 6866,
+        "reasoning": 1949,
+        "cachedInput": 4596,
+        "invalidSubcounts": [],
+        "cost": 0
+      },
+      "requestSha256": "a7475f57500f901a564763924fb51fe0c193d913a264fa060261d363e2a36980",
+      "responseSha256": "ee00152cea321f569ee22c34a9d6882bb6b62b0e57b64aa869f01a21f1649a55",
+      "requestFileBytes": 13438,
+      "requestMessages": [
+        {
+          "role": "system",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 442,
+          "contentUtf8Bytes": 412,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "6d9bb2c1c6b8d75419464c35ffb6c6b7a2575c4299f89b48a87ad9fe709517cb"
+        },
+        {
+          "role": "user",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 12260,
+          "contentUtf8Bytes": 11594,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "4f512145dae16f155be2ae3195629d5ca423684ba444956581da075c6fa5acc2"
+        }
+      ],
+      "firstMessagesExactlyRepeated": true,
+      "priorConversationExactlyPreserved": true,
+      "recalls": [
+        {
+          "kind": "find",
+          "arguments": {
+            "id": "2582fc3bce2c44e8b526d37ec2a65a1d",
+            "find": "noncolliding reference-shaped"
+          },
+          "stdoutBytes": 446,
+          "stdoutSha256": "f9a6311a6b2c29297407852fd47b3499372e9ca398a634b2c3a18d0ae5e81111",
+          "sourceRanges": [
+            [
+              221,
+              226
+            ]
+          ],
+          "sourceRowsAlreadyReturnedInTask": 0,
+          "elapsedSeconds": 0.06456140599999571,
+          "exactSourceRanges": true
+        }
+      ],
+      "finishReason": "tool_calls",
+      "providerSeconds": 14.341978734999998
+    },
+    {
+      "task": "r3-native",
+      "call": 2,
+      "generationId": "gen-1797114889-NQcTp8AK9KL1jSTGuj5Z",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "Meta",
+      "providerUsage": {
+        "input": 6931,
+        "output": 1137,
+        "total": 8068,
+        "reasoning": 461,
+        "cachedInput": 6900,
+        "invalidSubcounts": [],
+        "cost": 0
+      },
+      "requestSha256": "8640bc22b8f5c8a7c5f89db3a62fa09575a270b0c1e75f8b57e5d0c829da8c02",
+      "responseSha256": "696ef92924f1aedfeea29be930ffe96d2ac9b5d2e0df0a8460b9d7bdd9a2c362",
+      "requestFileBytes": 37425,
+      "requestMessages": [
+        {
+          "role": "system",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 442,
+          "contentUtf8Bytes": 412,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "6d9bb2c1c6b8d75419464c35ffb6c6b7a2575c4299f89b48a87ad9fe709517cb"
+        },
+        {
+          "role": "user",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 12260,
+          "contentUtf8Bytes": 11594,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "4f512145dae16f155be2ae3195629d5ca423684ba444956581da075c6fa5acc2"
+        },
+        {
+          "role": "assistant",
+          "keys": [
+            "content",
+            "reasoning",
+            "reasoning_details",
+            "refusal",
+            "role",
+            "tool_calls"
+          ],
+          "canonicalJsonBytes": 23422,
+          "contentUtf8Bytes": 192,
+          "reasoningUtf8Bytes": 363,
+          "reasoningDetailsCanonicalJsonBytes": 22561,
+          "reasoningDetailTypes": [
+            "reasoning.summary",
+            "reasoning.encrypted"
+          ],
+          "canonicalSha256": "a016eab6f127f150c43a648cb17a25b301aa24fa90e2f38d68e7788accc69289"
+        },
+        {
+          "role": "tool",
+          "keys": [
+            "content",
+            "role",
+            "tool_call_id"
+          ],
+          "canonicalJsonBytes": 563,
+          "contentUtf8Bytes": 446,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "2649a8475d9d65d41d4f10cc6b89767457d764070b2523a4fc52a3c4f3a82931"
+        }
+      ],
+      "firstMessagesExactlyRepeated": true,
+      "priorConversationExactlyPreserved": true,
+      "recalls": [],
+      "finishReason": "stop",
+      "providerSeconds": 6.057896137
+    },
+    {
+      "task": "r1-lean",
+      "call": 1,
+      "generationId": "gen-1797114665-knFbQyc1aQL04pNdsSEI",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "Meta",
+      "providerUsage": {
+        "input": 4656,
+        "output": 2144,
+        "total": 6800,
+        "reasoning": 1947,
+        "cachedInput": 500,
+        "invalidSubcounts": [],
+        "cost": 0
+      },
+      "requestSha256": "509c507e11db2a89bc547df004ec18aae9fef25b392f445f5a254d6365e7740a",
+      "responseSha256": "636253936f0e684ad2884d45a743efa6888a8906d04aa74fba4520318fcc0562",
+      "requestFileBytes": 13148,
+      "requestMessages": [
+        {
+          "role": "system",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 442,
+          "contentUtf8Bytes": 412,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "6d9bb2c1c6b8d75419464c35ffb6c6b7a2575c4299f89b48a87ad9fe709517cb"
+        },
+        {
+          "role": "user",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 11970,
+          "contentUtf8Bytes": 11314,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "37bfc784793e23b6b53e06e288f54cfc2268e5336fe1dee1d1eca45984bf3f89"
+        }
+      ],
+      "firstMessagesExactlyRepeated": true,
+      "priorConversationExactlyPreserved": true,
+      "recalls": [
+        {
+          "kind": "find",
+          "arguments": {
+            "id": "2582fc3bce2c44e8b526d37ec2a65a1d",
+            "find": "ok 4"
+          },
+          "stdoutBytes": 368,
+          "stdoutSha256": "98e7c5147e198e4ad9ac33a7304aafc3c9f784780d92b27c485f108476b75c83",
+          "sourceRanges": [
+            [
+              222,
+              226
+            ]
+          ],
+          "sourceRowsAlreadyReturnedInTask": 0,
+          "elapsedSeconds": 0.05768780500000048,
+          "exactSourceRanges": true
+        }
+      ],
+      "finishReason": "tool_calls",
+      "providerSeconds": 12.203863042000009
+    },
+    {
+      "task": "r1-lean",
+      "call": 2,
+      "generationId": "gen-1797114678-PHoBC9EkwwlocJ2OmOZe",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "Meta",
+      "providerUsage": {
+        "input": 6851,
+        "output": 179,
+        "total": 7030,
+        "reasoning": 15,
+        "cachedInput": 4596,
+        "invalidSubcounts": [],
+        "cost": 0
+      },
+      "requestSha256": "15534f72e621b54157621842241e4c542b2f0cd65b31b1e36d5057030742b8f0",
+      "responseSha256": "1deec07817457c10754b28cfad360f5203fb4f4b5ab0c6f5198dba029a834b21",
+      "requestFileBytes": 37015,
+      "requestMessages": [
+        {
+          "role": "system",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 442,
+          "contentUtf8Bytes": 412,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "6d9bb2c1c6b8d75419464c35ffb6c6b7a2575c4299f89b48a87ad9fe709517cb"
+        },
+        {
+          "role": "user",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 11970,
+          "contentUtf8Bytes": 11314,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "37bfc784793e23b6b53e06e288f54cfc2268e5336fe1dee1d1eca45984bf3f89"
+        },
+        {
+          "role": "assistant",
+          "keys": [
+            "content",
+            "reasoning",
+            "reasoning_details",
+            "refusal",
+            "role",
+            "tool_calls"
+          ],
+          "canonicalJsonBytes": 23381,
+          "contentUtf8Bytes": 206,
+          "reasoningUtf8Bytes": 348,
+          "reasoningDetailsCanonicalJsonBytes": 22546,
+          "reasoningDetailTypes": [
+            "reasoning.summary",
+            "reasoning.encrypted"
+          ],
+          "canonicalSha256": "506fc5ccb6c4e0c56e7b6e253575aa6e2c6294489c0f40b8e8b00d7c310d234f"
+        },
+        {
+          "role": "tool",
+          "keys": [
+            "content",
+            "role",
+            "tool_call_id"
+          ],
+          "canonicalJsonBytes": 484,
+          "contentUtf8Bytes": 368,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "9236f1a943a6be97f843abd00e06bbff8d2df8b044dc7030f8637ee13e04f205"
+        }
+      ],
+      "firstMessagesExactlyRepeated": true,
+      "priorConversationExactlyPreserved": true,
+      "recalls": [
+        {
+          "kind": "find",
+          "arguments": {
+            "id": "2582fc3bce2c44e8b526d37ec2a65a1d",
+            "find": "ok 5"
+          },
+          "stdoutBytes": 376,
+          "stdoutSha256": "bc3040acb80df2de3c496b5d4753cce06e1a96d98b76dc095e8590e7c91050c6",
+          "sourceRanges": [
+            [
+              228,
+              232
+            ]
+          ],
+          "sourceRowsAlreadyReturnedInTask": 0,
+          "elapsedSeconds": 0.06448812000000714,
+          "exactSourceRanges": true
+        },
+        {
+          "kind": "find",
+          "arguments": {
+            "id": "2582fc3bce2c44e8b526d37ec2a65a1d",
+            "find": "Subtest:"
+          },
+          "stdoutBytes": 1509,
+          "stdoutSha256": "bd5501506fd2cbb0cb5c502766cec6f7dcecdcd357bbe7e64a053a57ff122af2",
+          "sourceRanges": [
+            [
+              1,
+              4
+            ],
+            [
+              57,
+              61
+            ],
+            [
+              116,
+              120
+            ],
+            [
+              221,
+              225
+            ],
+            [
+              227,
+              231
+            ]
+          ],
+          "sourceRowsAlreadyReturnedInTask": 8,
+          "elapsedSeconds": 0.06470279500000231,
+          "exactSourceRanges": true
+        }
+      ],
+      "finishReason": "tool_calls",
+      "providerSeconds": 1.9508277169999957
+    },
+    {
+      "task": "r1-lean",
+      "call": 3,
+      "generationId": "gen-1797114681-kV1frFpgPlOMQvrxwGPK",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "Meta",
+      "providerUsage": {
+        "input": 7538,
+        "output": 1506,
+        "total": 9044,
+        "reasoning": 805,
+        "cachedInput": 6772,
+        "invalidSubcounts": [],
+        "cost": 0
+      },
+      "requestSha256": "4785888e6f83186ee585a8b481e30a14d957e45387ed0f04136976bd27f5f4ec",
+      "responseSha256": "055489728543186eddacf6185d00f253dc55ba7b3708f71f962197e81886b654",
+      "requestFileBytes": 41304,
+      "requestMessages": [
+        {
+          "role": "system",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 442,
+          "contentUtf8Bytes": 412,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "6d9bb2c1c6b8d75419464c35ffb6c6b7a2575c4299f89b48a87ad9fe709517cb"
+        },
+        {
+          "role": "user",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 11970,
+          "contentUtf8Bytes": 11314,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "37bfc784793e23b6b53e06e288f54cfc2268e5336fe1dee1d1eca45984bf3f89"
+        },
+        {
+          "role": "assistant",
+          "keys": [
+            "content",
+            "reasoning",
+            "reasoning_details",
+            "refusal",
+            "role",
+            "tool_calls"
+          ],
+          "canonicalJsonBytes": 23381,
+          "contentUtf8Bytes": 206,
+          "reasoningUtf8Bytes": 348,
+          "reasoningDetailsCanonicalJsonBytes": 22546,
+          "reasoningDetailTypes": [
+            "reasoning.summary",
+            "reasoning.encrypted"
+          ],
+          "canonicalSha256": "506fc5ccb6c4e0c56e7b6e253575aa6e2c6294489c0f40b8e8b00d7c310d234f"
+        },
+        {
+          "role": "tool",
+          "keys": [
+            "content",
+            "role",
+            "tool_call_id"
+          ],
+          "canonicalJsonBytes": 484,
+          "contentUtf8Bytes": 368,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "9236f1a943a6be97f843abd00e06bbff8d2df8b044dc7030f8637ee13e04f205"
+        },
+        {
+          "role": "assistant",
+          "keys": [
+            "content",
+            "reasoning",
+            "reasoning_details",
+            "refusal",
+            "role",
+            "tool_calls"
+          ],
+          "canonicalJsonBytes": 2118,
+          "contentUtf8Bytes": 0,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 1647,
+          "reasoningDetailTypes": [
+            "reasoning.encrypted"
+          ],
+          "canonicalSha256": "a318299dd66d8859f4038602d8e6a5260b5660b178ceeb7661b24b727ffc9210"
+        },
+        {
+          "role": "tool",
+          "keys": [
+            "content",
+            "role",
+            "tool_call_id"
+          ],
+          "canonicalJsonBytes": 492,
+          "contentUtf8Bytes": 376,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "6c2902be19f2bdbf8ca64f5ca9455ba356552faac1688afefaf37286424c0330"
+        },
+        {
+          "role": "tool",
+          "keys": [
+            "content",
+            "role",
+            "tool_call_id"
+          ],
+          "canonicalJsonBytes": 1676,
+          "contentUtf8Bytes": 1509,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "b6cf9dbf3a083cb0a048d10d805eb0f00f82203f45276fd0c8b18d2f26806926"
+        }
+      ],
+      "firstMessagesExactlyRepeated": true,
+      "priorConversationExactlyPreserved": true,
+      "recalls": [],
+      "finishReason": "stop",
+      "providerSeconds": 9.016626046999988
+    },
+    {
+      "task": "r2-lean",
+      "call": 1,
+      "generationId": "gen-1797114732-lcVOcb3W3ZXatCCosf59",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "Meta",
+      "providerUsage": {
+        "input": 4656,
+        "output": 2154,
+        "total": 6810,
+        "reasoning": 1947,
+        "cachedInput": 4596,
+        "invalidSubcounts": [],
+        "cost": 0
+      },
+      "requestSha256": "509c507e11db2a89bc547df004ec18aae9fef25b392f445f5a254d6365e7740a",
+      "responseSha256": "3ba0dff4d491d86dc8a4a2f9cfce64218181944e6fceea3bf2453113216755ec",
+      "requestFileBytes": 13148,
+      "requestMessages": [
+        {
+          "role": "system",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 442,
+          "contentUtf8Bytes": 412,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "6d9bb2c1c6b8d75419464c35ffb6c6b7a2575c4299f89b48a87ad9fe709517cb"
+        },
+        {
+          "role": "user",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 11970,
+          "contentUtf8Bytes": 11314,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "37bfc784793e23b6b53e06e288f54cfc2268e5336fe1dee1d1eca45984bf3f89"
+        }
+      ],
+      "firstMessagesExactlyRepeated": true,
+      "priorConversationExactlyPreserved": true,
+      "recalls": [
+        {
+          "kind": "find",
+          "arguments": {
+            "id": "2582fc3bce2c44e8b526d37ec2a65a1d",
+            "find": "ok 4"
+          },
+          "stdoutBytes": 368,
+          "stdoutSha256": "98e7c5147e198e4ad9ac33a7304aafc3c9f784780d92b27c485f108476b75c83",
+          "sourceRanges": [
+            [
+              222,
+              226
+            ]
+          ],
+          "sourceRowsAlreadyReturnedInTask": 0,
+          "elapsedSeconds": 0.0587903120000135,
+          "exactSourceRanges": true
+        }
+      ],
+      "finishReason": "tool_calls",
+      "providerSeconds": 13.753015760000011
+    },
+    {
+      "task": "r2-lean",
+      "call": 2,
+      "generationId": "gen-1797114745-yyQ5DvrM8MX7nqNH5tO7",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "Meta",
+      "providerUsage": {
+        "input": 6851,
+        "output": 179,
+        "total": 7030,
+        "reasoning": 15,
+        "cachedInput": 6772,
+        "invalidSubcounts": [],
+        "cost": 0
+      },
+      "requestSha256": "103263b27311d7d3d1d4845d6f4fef592cda8b284781f35bebdc1b5f6e624cd3",
+      "responseSha256": "55426f0abc984867c5987f44a68219f4554bb75c504d9b885349e40402dbe6f7",
+      "requestFileBytes": 37093,
+      "requestMessages": [
+        {
+          "role": "system",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 442,
+          "contentUtf8Bytes": 412,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "6d9bb2c1c6b8d75419464c35ffb6c6b7a2575c4299f89b48a87ad9fe709517cb"
+        },
+        {
+          "role": "user",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 11970,
+          "contentUtf8Bytes": 11314,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "37bfc784793e23b6b53e06e288f54cfc2268e5336fe1dee1d1eca45984bf3f89"
+        },
+        {
+          "role": "assistant",
+          "keys": [
+            "content",
+            "reasoning",
+            "reasoning_details",
+            "refusal",
+            "role",
+            "tool_calls"
+          ],
+          "canonicalJsonBytes": 23459,
+          "contentUtf8Bytes": 206,
+          "reasoningUtf8Bytes": 387,
+          "reasoningDetailsCanonicalJsonBytes": 22585,
+          "reasoningDetailTypes": [
+            "reasoning.summary",
+            "reasoning.encrypted"
+          ],
+          "canonicalSha256": "5c39d9c6994ab068972e8d85e50eab9fb1671c2672b8c98af5f7fede2326ebeb"
+        },
+        {
+          "role": "tool",
+          "keys": [
+            "content",
+            "role",
+            "tool_call_id"
+          ],
+          "canonicalJsonBytes": 484,
+          "contentUtf8Bytes": 368,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "e8462d39e5993300c95c45bb988cf49e55f5def13e743e43aef9fac5a650fbf7"
+        }
+      ],
+      "firstMessagesExactlyRepeated": true,
+      "priorConversationExactlyPreserved": true,
+      "recalls": [
+        {
+          "kind": "find",
+          "arguments": {
+            "id": "2582fc3bce2c44e8b526d37ec2a65a1d",
+            "find": "ok 5"
+          },
+          "stdoutBytes": 376,
+          "stdoutSha256": "bc3040acb80df2de3c496b5d4753cce06e1a96d98b76dc095e8590e7c91050c6",
+          "sourceRanges": [
+            [
+              228,
+              232
+            ]
+          ],
+          "sourceRowsAlreadyReturnedInTask": 0,
+          "elapsedSeconds": 0.05860676699998635,
+          "exactSourceRanges": true
+        },
+        {
+          "kind": "find",
+          "arguments": {
+            "id": "2582fc3bce2c44e8b526d37ec2a65a1d",
+            "find": "Subtest:"
+          },
+          "stdoutBytes": 1509,
+          "stdoutSha256": "bd5501506fd2cbb0cb5c502766cec6f7dcecdcd357bbe7e64a053a57ff122af2",
+          "sourceRanges": [
+            [
+              1,
+              4
+            ],
+            [
+              57,
+              61
+            ],
+            [
+              116,
+              120
+            ],
+            [
+              221,
+              225
+            ],
+            [
+              227,
+              231
+            ]
+          ],
+          "sourceRowsAlreadyReturnedInTask": 8,
+          "elapsedSeconds": 0.05710763499999416,
+          "exactSourceRanges": true
+        }
+      ],
+      "finishReason": "tool_calls",
+      "providerSeconds": 1.790528122000012
+    },
+    {
+      "task": "r2-lean",
+      "call": 3,
+      "generationId": "gen-1797114748-8ZcxLFNhjdcOHLdsMxKV",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "Meta",
+      "providerUsage": {
+        "input": 7538,
+        "output": 1500,
+        "total": 9038,
+        "reasoning": 805,
+        "cachedInput": 6772,
+        "invalidSubcounts": [],
+        "cost": 0
+      },
+      "requestSha256": "749ec732517aaf40f26dcc09bbb1b870363f69945f0bee1be1d0729abc32f157",
+      "responseSha256": "fed742da58bc7f31cd3da4842599732dafcbd53ced1caf995c6137b1eba8383a",
+      "requestFileBytes": 41382,
+      "requestMessages": [
+        {
+          "role": "system",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 442,
+          "contentUtf8Bytes": 412,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "6d9bb2c1c6b8d75419464c35ffb6c6b7a2575c4299f89b48a87ad9fe709517cb"
+        },
+        {
+          "role": "user",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 11970,
+          "contentUtf8Bytes": 11314,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "37bfc784793e23b6b53e06e288f54cfc2268e5336fe1dee1d1eca45984bf3f89"
+        },
+        {
+          "role": "assistant",
+          "keys": [
+            "content",
+            "reasoning",
+            "reasoning_details",
+            "refusal",
+            "role",
+            "tool_calls"
+          ],
+          "canonicalJsonBytes": 23459,
+          "contentUtf8Bytes": 206,
+          "reasoningUtf8Bytes": 387,
+          "reasoningDetailsCanonicalJsonBytes": 22585,
+          "reasoningDetailTypes": [
+            "reasoning.summary",
+            "reasoning.encrypted"
+          ],
+          "canonicalSha256": "5c39d9c6994ab068972e8d85e50eab9fb1671c2672b8c98af5f7fede2326ebeb"
+        },
+        {
+          "role": "tool",
+          "keys": [
+            "content",
+            "role",
+            "tool_call_id"
+          ],
+          "canonicalJsonBytes": 484,
+          "contentUtf8Bytes": 368,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "e8462d39e5993300c95c45bb988cf49e55f5def13e743e43aef9fac5a650fbf7"
+        },
+        {
+          "role": "assistant",
+          "keys": [
+            "content",
+            "reasoning",
+            "reasoning_details",
+            "refusal",
+            "role",
+            "tool_calls"
+          ],
+          "canonicalJsonBytes": 2118,
+          "contentUtf8Bytes": 0,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 1647,
+          "reasoningDetailTypes": [
+            "reasoning.encrypted"
+          ],
+          "canonicalSha256": "7e185c941b9d7fe52f67605638f0ae03d1fa4435ed659971208509e6bee93915"
+        },
+        {
+          "role": "tool",
+          "keys": [
+            "content",
+            "role",
+            "tool_call_id"
+          ],
+          "canonicalJsonBytes": 492,
+          "contentUtf8Bytes": 376,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "fc4ca6d31123f0ef37ecf8899383b6d4a5c9b94e42ddb9dcbc4d5f7a847837af"
+        },
+        {
+          "role": "tool",
+          "keys": [
+            "content",
+            "role",
+            "tool_call_id"
+          ],
+          "canonicalJsonBytes": 1676,
+          "contentUtf8Bytes": 1509,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "08ed363728346735acdb59bd3ebeace535ae5212e5ac7001471127ea930a2af6"
+        }
+      ],
+      "firstMessagesExactlyRepeated": true,
+      "priorConversationExactlyPreserved": true,
+      "recalls": [],
+      "finishReason": "stop",
+      "providerSeconds": 9.912277515
+    },
+    {
+      "task": "r3-lean",
+      "call": 1,
+      "generationId": "gen-1797114854-VtN7980VWdlq9ojxeC5p",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "Meta",
+      "providerUsage": {
+        "input": 4656,
+        "output": 1553,
+        "total": 6209,
+        "reasoning": 1373,
+        "cachedInput": 4596,
+        "invalidSubcounts": [],
+        "cost": 0
+      },
+      "requestSha256": "509c507e11db2a89bc547df004ec18aae9fef25b392f445f5a254d6365e7740a",
+      "responseSha256": "10737e92660505d09df369c6aa894bc23210db4885a5286a6b7d8cdb2de5031b",
+      "requestFileBytes": 13148,
+      "requestMessages": [
+        {
+          "role": "system",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 442,
+          "contentUtf8Bytes": 412,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "6d9bb2c1c6b8d75419464c35ffb6c6b7a2575c4299f89b48a87ad9fe709517cb"
+        },
+        {
+          "role": "user",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 11970,
+          "contentUtf8Bytes": 11314,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "37bfc784793e23b6b53e06e288f54cfc2268e5336fe1dee1d1eca45984bf3f89"
+        }
+      ],
+      "firstMessagesExactlyRepeated": true,
+      "priorConversationExactlyPreserved": true,
+      "recalls": [
+        {
+          "kind": "find",
+          "arguments": {
+            "id": "2582fc3bce2c44e8b526d37ec2a65a1d",
+            "find": "ok "
+          },
+          "stdoutBytes": 1385,
+          "stdoutSha256": "23f1b6efe32a617ca639bdea62afa8eec541f24616ebbdeb58a8ef8b432fb77b",
+          "sourceRanges": [
+            [
+              1,
+              5
+            ],
+            [
+              58,
+              62
+            ],
+            [
+              117,
+              121
+            ],
+            [
+              222,
+              226
+            ],
+            [
+              228,
+              232
+            ]
+          ],
+          "sourceRowsAlreadyReturnedInTask": 0,
+          "elapsedSeconds": 0.059412785999995776,
+          "exactSourceRanges": true
+        }
+      ],
+      "finishReason": "tool_calls",
+      "providerSeconds": 9.014106352999988
+    },
+    {
+      "task": "r3-lean",
+      "call": 2,
+      "generationId": "gen-1797114863-9RlGINtOjpuClzLs3IfH",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "Meta",
+      "providerUsage": {
+        "input": 6514,
+        "output": 130,
+        "total": 6644,
+        "reasoning": 46,
+        "cachedInput": 4596,
+        "invalidSubcounts": [],
+        "cost": 0
+      },
+      "requestSha256": "c7d080bf8aed8bdc51415bf0b1a530a2e74785cd79208712f3c9ca98cbf2fa4f",
+      "responseSha256": "5f7a5ec03988168ebbe020881dc3912bb31cea4d093258add257a2f2fef61e79",
+      "requestFileBytes": 38071,
+      "requestMessages": [
+        {
+          "role": "system",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 442,
+          "contentUtf8Bytes": 412,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "6d9bb2c1c6b8d75419464c35ffb6c6b7a2575c4299f89b48a87ad9fe709517cb"
+        },
+        {
+          "role": "user",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 11970,
+          "contentUtf8Bytes": 11314,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "37bfc784793e23b6b53e06e288f54cfc2268e5336fe1dee1d1eca45984bf3f89"
+        },
+        {
+          "role": "assistant",
+          "keys": [
+            "content",
+            "reasoning",
+            "reasoning_details",
+            "refusal",
+            "role",
+            "tool_calls"
+          ],
+          "canonicalJsonBytes": 23368,
+          "contentUtf8Bytes": 116,
+          "reasoningUtf8Bytes": 387,
+          "reasoningDetailsCanonicalJsonBytes": 22585,
+          "reasoningDetailTypes": [
+            "reasoning.summary",
+            "reasoning.encrypted"
+          ],
+          "canonicalSha256": "327860fcf18eb62a785c5123aed3a9c9f0ebd538975ae04f9adea50a7242a880"
+        },
+        {
+          "role": "tool",
+          "keys": [
+            "content",
+            "role",
+            "tool_call_id"
+          ],
+          "canonicalJsonBytes": 1553,
+          "contentUtf8Bytes": 1385,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "f7a69c85803fcbfcee7ae1e78bf3ea13425b6ab231b43eda2c3c577b290d93c7"
+        }
+      ],
+      "firstMessagesExactlyRepeated": true,
+      "priorConversationExactlyPreserved": true,
+      "recalls": [
+        {
+          "kind": "range",
+          "arguments": {
+            "id": "2582fc3bce2c44e8b526d37ec2a65a1d",
+            "lines": "220-243"
+          },
+          "stdoutBytes": 638,
+          "stdoutSha256": "e90cb846926cdc061f358ab99c228eda047210f8701e8b11f2884a1f4a7fe466",
+          "sourceRanges": [
+            [
+              220,
+              243
+            ]
+          ],
+          "sourceRowsAlreadyReturnedInTask": 10,
+          "elapsedSeconds": 0.060257723000006536,
+          "exactSourceRanges": true
+        }
+      ],
+      "finishReason": "tool_calls",
+      "providerSeconds": 1.285824665000007
+    },
+    {
+      "task": "r3-lean",
+      "call": 3,
+      "generationId": "gen-1797114867-QpC65oH7VU2dBJnbq2Bc",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "Meta",
+      "providerUsage": {
+        "input": 6848,
+        "output": 1134,
+        "total": 7982,
+        "reasoning": 457,
+        "cachedInput": 6388,
+        "invalidSubcounts": [],
+        "cost": 0
+      },
+      "requestSha256": "65f4a25a6382d4c487ebf964a1c600b75d3a470183fb6b782a8210c347f4ee60",
+      "responseSha256": "5daecb651401d91c9667a1b28403a56c6ff810f03bf43eea4a1178eac8705707",
+      "requestFileBytes": 40753,
+      "requestMessages": [
+        {
+          "role": "system",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 442,
+          "contentUtf8Bytes": 412,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "6d9bb2c1c6b8d75419464c35ffb6c6b7a2575c4299f89b48a87ad9fe709517cb"
+        },
+        {
+          "role": "user",
+          "keys": [
+            "content",
+            "role"
+          ],
+          "canonicalJsonBytes": 11970,
+          "contentUtf8Bytes": 11314,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "37bfc784793e23b6b53e06e288f54cfc2268e5336fe1dee1d1eca45984bf3f89"
+        },
+        {
+          "role": "assistant",
+          "keys": [
+            "content",
+            "reasoning",
+            "reasoning_details",
+            "refusal",
+            "role",
+            "tool_calls"
+          ],
+          "canonicalJsonBytes": 23368,
+          "contentUtf8Bytes": 116,
+          "reasoningUtf8Bytes": 387,
+          "reasoningDetailsCanonicalJsonBytes": 22585,
+          "reasoningDetailTypes": [
+            "reasoning.summary",
+            "reasoning.encrypted"
+          ],
+          "canonicalSha256": "327860fcf18eb62a785c5123aed3a9c9f0ebd538975ae04f9adea50a7242a880"
+        },
+        {
+          "role": "tool",
+          "keys": [
+            "content",
+            "role",
+            "tool_call_id"
+          ],
+          "canonicalJsonBytes": 1553,
+          "contentUtf8Bytes": 1385,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "f7a69c85803fcbfcee7ae1e78bf3ea13425b6ab231b43eda2c3c577b290d93c7"
+        },
+        {
+          "role": "assistant",
+          "keys": [
+            "content",
+            "reasoning",
+            "reasoning_details",
+            "refusal",
+            "role",
+            "tool_calls"
+          ],
+          "canonicalJsonBytes": 1936,
+          "contentUtf8Bytes": 0,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 1647,
+          "reasoningDetailTypes": [
+            "reasoning.encrypted"
+          ],
+          "canonicalSha256": "24593f722524b8412873d9ed60941c4226add31fa436885b88944910051370bf"
+        },
+        {
+          "role": "tool",
+          "keys": [
+            "content",
+            "role",
+            "tool_call_id"
+          ],
+          "canonicalJsonBytes": 744,
+          "contentUtf8Bytes": 638,
+          "reasoningUtf8Bytes": 0,
+          "reasoningDetailsCanonicalJsonBytes": 0,
+          "reasoningDetailTypes": [],
+          "canonicalSha256": "1df328595ab0c7debb4c4bd6550c0eb2fe24bae49ef8ee4d82a44cd47416d857"
+        }
+      ],
+      "firstMessagesExactlyRepeated": true,
+      "priorConversationExactlyPreserved": true,
+      "recalls": [],
+      "finishReason": "stop",
+      "providerSeconds": 7.722797748000005
+    }
+  ],
+  "decomposition": {
+    "inputDelta": 21179,
+    "outputDelta": 599,
+    "totalDelta": 21778,
+    "firstTwoCallsLeanTotal": 40523,
+    "thirdCallsLeanInput": 21924,
+    "thirdCallsLeanOutput": 4140,
+    "note": "Accounting decomposition only: the Lean tasks had no final answer after two calls. Truncating there is not a valid semantic counterfactual."
+  },
+  "interpretation": "Two silent-pass identities were removed for only 280 net bytes. Lean performed additional voluntary queries about those passes and needed a third generation; every continuation replayed the entire observation and prior conversation. This explains where observed consumption accumulated but does not prove that the presentation alone caused the behavior.",
+  "limits": [
+    "Three paired historical repetitions, one capture and one task.",
+    "Temperature zero does not establish determinism; cache and order differ.",
+    "Transport retains prior assistant reasoning summary and opaque reasoning details. Byte counts do not identify how the provider bills each field.",
+    "This audit verifies accounting and exact source retrieval, not a new blind semantic review."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "hugr-lean/tap-economics-qualification/1",
+  "node": "v24.24.0",
+  "sourceSha": null,
+  "status": "fail",
+  "fixtureSha256": "4c590a20881ca871fc798547801eec593c79a50acb97d726da6faf33ed9f254b",
+  "candidate": null,
+  "published": null,
+  "cases": [],
+  "policy": "Mixed failed TAP requires at least 1024 UTF-8 bytes and 10% net reduction, including the real receipt.",
+  "limitations": [
+    "The material-benefit rule is a presentation heuristic; bytes are not model tokens or task cost.",
+    "Synthetic variants qualify admission and preservation, not population-level model behavior.",
+    "The compact-identity alternative below is an optimistic lower bound without an explanatory notice, not shipped code.",
+    "stderr cases represent diagnostic text combined with stdout; native separate-channel behavior is outside this explicit API change.",
+    "If published is null, this run contains candidate qualification only; it is not an installed A/B model comparison."
+  ],
+  "error": {
+    "name": "Error",
+    "message": "ENOENT: no such file or directory, open '/workspace/scratch/a3535bb796b5/tap-baselines/package/package.json'"
+  }
+}

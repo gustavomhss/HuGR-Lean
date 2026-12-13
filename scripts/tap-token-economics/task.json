@@ -1,0 +1,14 @@
+{
+  "id": "tap-mixed-triage",
+  "family": "failed-flat-node-tap",
+  "surface": "summarize/bash-failed-flat-tap",
+  "context": "You are reviewing a retained test run of a candidate JSON-reference compactor. This historical capture does not claim that the currently installed package still has that defect.",
+  "question": "Triage this execution for the reviewer who will continue the work: can the change advance on this result, what behavior concentrates the failures, and what focused investigation or verification should happen next? Explain what the log supports and what it cannot establish. You may inspect the original if useful; a full read is not required.",
+  "source": {
+    "commit": "fc5f8ef87497d207f5458a29c9f3e93afc1b9744",
+    "path": "fixtures/summarize/node-tap-real-failure.txt",
+    "sha256": "4c590a20881ca871fc798547801eec593c79a50acb97d726da6faf33ed9f254b",
+    "bytes": 10895,
+    "provenance": "Complete retained stdout of run 48925411826; no new producer invocation."
+  }
+}

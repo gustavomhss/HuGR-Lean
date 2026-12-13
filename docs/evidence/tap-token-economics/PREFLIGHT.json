@@ -1,0 +1,65 @@
+{
+  "schema": "hugr-lean/tap-token-economics-preflight/v1",
+  "status": "PASS_OFFLINE_ONLY",
+  "providerCalls": 0,
+  "networkModelCalls": 0,
+  "candidateSource": "2ac7108cf94bd1f1c394aa0100e6a793a398954f",
+  "freezeSha256": "12247f9409e6771b1574044393d32eed932e579b7ac57500e3be703335bd2f90",
+  "reviewedCasesSha256": "fa350c5954d3661eec57ceb4e22b03823e7d553fdf25008e35d5fb3e9920d6b5",
+  "policySha256": "1ea42279033e8d328e0f1dbfb41e5cd008e525f9e30b99ca30c2d9f89d64dbab",
+  "packageHashes": {
+    "published": "d1303a0dbcc0c19de2b0f468387de41d1025c5dc3af6f908fb9341c7cdde54ec",
+    "candidate": "c905bedd60022c7777a23edcb2a4a4b9fbb51383e5122789ab5fb4b1339167dd"
+  },
+  "checks": {
+    "protocolProbes": {
+      "tests": 8,
+      "failures": 0,
+      "log": "protocol-tests.log",
+      "sha256": "8b84d678db19a8614de2b214cd7b45dd3d44dd5c93881e87b2110b35c1172250"
+    },
+    "javascriptSyntax": "PASS",
+    "typecheck": "PASS",
+    "structure": "PASS",
+    "freeze": "PASS",
+    "freshModeVerify": "PASS",
+    "executorCheckOnly": "PASS",
+    "originalCandidateInitialRequestsIdentical": true,
+    "publishedBytes": 10615,
+    "originalAndCandidateBytes": 10895,
+    "realInstalledFullRangeLiteralRecovery": "PASS_BOTH_PACKAGES",
+    "independentEmptyCollectionAudit": {
+      "integrityIssues": 0,
+      "plannedSlots": 9,
+      "attemptedSlots": 0,
+      "conclusion": "incomplete_or_unverified"
+    },
+    "syntheticNineSlotAudit": {
+      "simulatedRequests": 9,
+      "realRequests": 0,
+      "integrityIssues": 0,
+      "blindAnswers": 9,
+      "allArmsRetained": true
+    }
+  },
+  "review": {
+    "root": "Reviewed harness and requested exact targeted preflight checks; implemented before freeze.",
+    "independentPolicyReview": "No blockers; immutable context/question/oracle/system/tool/config verified.",
+    "independentAccountingReview": "No blockers; archive, all-turn receipts, unknown consumption and decision join verified."
+  },
+  "inference": "Not started; push/live remain root-controlled after product CI and final review.",
+  "whitespaceExceptions": [
+    {
+      "path": "scripts/tap-token-economics/transport-248.py",
+      "reason": "Historical trailing blank line retained to preserve the pinned transport digest."
+    },
+    {
+      "path": "scripts/tap-token-economics/oracle.mjs",
+      "reason": "Trailing blank line in the copied immutable raw-oracle block retained; function body remains identical."
+    },
+    {
+      "path": "docs/evidence/tap-token-economics/offline/tap-harness-typecheck.log",
+      "reason": "Exact captured command stdout includes its final blank line."
+    }
+  ]
+}

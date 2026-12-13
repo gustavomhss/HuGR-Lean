@@ -1,0 +1,185 @@
+{
+  "schema": "hugr-lean/tap-economics-qualification/1",
+  "node": "v24.24.0",
+  "sourceSha": null,
+  "status": "fail",
+  "fixtureSha256": "4c590a20881ca871fc798547801eec593c79a50acb97d726da6faf33ed9f254b",
+  "candidate": {
+    "version": "0.10.2",
+    "packageJsonSha256": "af4809dc41bff437022a7107deb5fb484754bfa13d103cdecc361b47c995c284",
+    "modules": {
+      "dist/core/automatic-command.js": "9c339ba5391a4d7db902839079a2fa27770460f46b2852a4b143b82b288efd79",
+      "dist/core/automatic-registry.js": "30cf3b0b5d41c00af9c51187880b5ae7626e9afdee6279c263358b7bad00547a",
+      "dist/core/automatic-types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/core/automatic.js": "958ecda3b4b7d744a354f8a27014b5b899dc9dbecaadd2cb7ff96ba6d51b2386",
+      "dist/core/command.js": "e29d480c5b04cb9adc117c781581ed0da4f0c82d2e25ceaf26a3c0413113f1d6",
+      "dist/core/engine.js": "64114db38aae1da9da6d37b0dd2c7e201bfc682e9535ddb4a1be5e85bc264894",
+      "dist/core/index.js": "e22b844192eb9a9972fec9a273b242aa1d58e7392bfba264fb23e625c57ce9da",
+      "dist/core/lines.js": "6530753a4da7053fd277c596153728bbc61feefe5332da2dbffcca64ac15d580",
+      "dist/core/normalize.js": "5255b027b3366594069dc7e1465e00940dab4a1a8ce40e48523ec89def0b541f",
+      "dist/core/profile-selection.js": "f3b840646a972b347bf7d51079e1edc2ee9028a173a423da1c255df0e7d1dda3",
+      "dist/core/structured-json.js": "a673b2254ffd4e352a307e6aa1e0bea150449c6c3b36ca94fb68f6c0d9405b8b",
+      "dist/core/structured-registry.js": "452936e98984decb15b8adb66422a98ca61cc2345c2ade2c22d233a45e35290e",
+      "dist/core/structured-render.js": "95ba0ba247b3751cba9a06f756389e127c06d5c69b79fd555dec2506f4d8e2ba",
+      "dist/core/structured-types.js": "028c457c1b17510b0edf847821e854bae352a6775af965c9c0bd08a817b92466",
+      "dist/core/structured.js": "da1709ed041242e89da4b3c75e1b7da78160f7d8f8f200bce3b3b61e06be6460",
+      "dist/core/summarize.js": "cf086e20a2a0d9199b9349c1f38b59f5edfd8f9e861b88a6d3662acab7699ab5",
+      "dist/core/tap-summary.js": "36057778571101e11904c0bdbbbb8a643627e3015303189dc947be9332591e4f",
+      "dist/core/types.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "dist/raw/index.js": "6367734de9c8ae10e6dd3e2af19d469bde1fe66a5abb8cac1bb76d80a9dea283",
+      "dist/raw/recall-find.js": "1c9b22dedf479e82eb58d7a29b19bfde3dbeb30fb6bfe0f4163a95718342b060"
+    }
+  },
+  "published": null,
+  "cases": [
+    {
+      "id": "pinned",
+      "originalBytes": 10895,
+      "originalSha256": "4c590a20881ca871fc798547801eec593c79a50acb97d726da6faf33ed9f254b",
+      "expected": "unchanged",
+      "candidate": {
+        "status": "unchanged",
+        "reason": "shell_tap_low_benefit",
+        "displayedBytes": 10895,
+        "savedBytes": 0,
+        "displayedSha256": "4c590a20881ca871fc798547801eec593c79a50acb97d726da6faf33ed9f254b",
+        "receipt": false,
+        "storedRecords": 0,
+        "fullRecovery": "not_applicable",
+        "rangeRecovery": "not_applicable",
+        "literalRecovery": "not_applicable"
+      },
+      "published": null
+    },
+    {
+      "id": "pinned-renamed",
+      "originalBytes": 10947,
+      "originalSha256": "47852e071476e01a182a4baac5ef45d3f3d90418de14d06cb085d74662f728a7",
+      "expected": "unchanged",
+      "candidate": {
+        "status": "unchanged",
+        "reason": "shell_tap_low_benefit",
+        "displayedBytes": 10947,
+        "savedBytes": 0,
+        "displayedSha256": "47852e071476e01a182a4baac5ef45d3f3d90418de14d06cb085d74662f728a7",
+        "receipt": false,
+        "storedRecords": 0,
+        "fullRecovery": "not_applicable",
+        "rangeRecovery": "not_applicable",
+        "literalRecovery": "not_applicable"
+      },
+      "published": null
+    },
+    {
+      "id": "pinned-plus-100-passes",
+      "originalBytes": 23107,
+      "originalSha256": "f6b1a5ff572543e66358c230850cc23e37433076696b76cc4d3ea464a79accbc",
+      "expected": "summarized",
+      "candidate": {
+        "status": "summarized",
+        "reason": "shell_tap_successes",
+        "displayedBytes": 10623,
+        "savedBytes": 12484,
+        "displayedSha256": "14634a5361b4aeb6b8d9d5d926a1e2857f2715912be045e7af66ffc6f179b1ce",
+        "receipt": true,
+        "storedRecords": 1,
+        "fullRecovery": "pass",
+        "rangeRecovery": "pass",
+        "literalRecovery": "pass"
+      },
+      "published": null
+    },
+    {
+      "id": "unseen-small-edge-failures",
+      "originalBytes": 5310,
+      "originalSha256": "c3a0b8b048070bbd419b2b3b060f2fe64ab9db7f20e0dc85774417cf73459c89",
+      "expected": "unchanged",
+      "candidate": {
+        "status": "unchanged",
+        "reason": "shell_tap_low_benefit",
+        "displayedBytes": 5310,
+        "savedBytes": 0,
+        "displayedSha256": "c3a0b8b048070bbd419b2b3b060f2fe64ab9db7f20e0dc85774417cf73459c89",
+        "receipt": false,
+        "storedRecords": 0,
+        "fullRecovery": "not_applicable",
+        "rangeRecovery": "not_applicable",
+        "literalRecovery": "not_applicable"
+      },
+      "published": null
+    },
+    {
+      "id": "unseen-sparse",
+      "originalBytes": 9250,
+      "originalSha256": "ad3062ff11f5f5594c9d82f6b5a3b2bafc67cbbcf37ba77ec32facc4d32c49ae",
+      "expected": "summarized",
+      "candidate": {
+        "status": "summarized",
+        "reason": "shell_tap_successes",
+        "displayedBytes": 972,
+        "savedBytes": 8278,
+        "displayedSha256": "2e860955ad809ed1f78859a74907ce8d5d9d2c12f9ea591a0946501ace55a994",
+        "receipt": true,
+        "storedRecords": 1,
+        "fullRecovery": "pass",
+        "rangeRecovery": "pass",
+        "literalRecovery": "pass"
+      },
+      "published": null
+    },
+    {
+      "id": "unseen-dense",
+      "originalBytes": 49325,
+      "originalSha256": "d987021ac7882de697e4fcda1fdc7431ae73d58afda10a11ca9d41e3a19c9e9d",
+      "expected": "unchanged",
+      "candidate": {
+        "status": "unchanged",
+        "reason": "shell_tap_low_benefit",
+        "displayedBytes": 49325,
+        "savedBytes": 0,
+        "displayedSha256": "d987021ac7882de697e4fcda1fdc7431ae73d58afda10a11ca9d41e3a19c9e9d",
+        "receipt": false,
+        "storedRecords": 0,
+        "fullRecovery": "not_applicable",
+        "rangeRecovery": "not_applicable",
+        "literalRecovery": "not_applicable"
+      },
+      "published": null
+    },
+    {
+      "id": "noisy-mixed-1000",
+      "originalBytes": 110805,
+      "originalSha256": "ca4dcb875593902981c965c1061f2dc3a99806e6c0bc8429370334a39c3c31cb",
+      "expected": "summarized",
+      "candidate": {
+        "status": "summarized",
+        "reason": "shell_tap_successes",
+        "displayedBytes": 2788,
+        "savedBytes": 108017,
+        "displayedSha256": "4c15d0edbeb986b3d81e7604101d58395ca2618905ecb2b8aa060c54fd4aec59",
+        "receipt": true,
+        "storedRecords": 1,
+        "fullRecovery": "pass",
+        "rangeRecovery": "pass",
+        "literalRecovery": "pass"
+      },
+      "published": null
+    }
+  ],
+  "policy": "Mixed failed TAP requires at least 1024 UTF-8 bytes and 10% net reduction, including the real receipt.",
+  "limitations": [
+    "The material-benefit rule is a presentation heuristic; bytes are not model tokens or task cost.",
+    "Synthetic variants qualify admission and preservation, not population-level model behavior.",
+    "The compact-identity alternative below is an optimistic lower bound without an explanatory notice, not shipped code.",
+    "stderr cases represent diagnostic text combined with stdout; native separate-channel behavior is outside this explicit API change.",
+    "If published is null, this run contains candidate qualification only; it is not an installed A/B model comparison."
+  ],
+  "compactIdentitiesLowerBound": {
+    "displayedBytes": 10706,
+    "explanation": "Only pass result lines retained; recovery included; an additional truthful notice would increase size."
+  },
+  "error": {
+    "name": "AssertionError",
+    "message": "pure size must count the actual installed display\n\n120 !== 3159\n"
+  }
+}
