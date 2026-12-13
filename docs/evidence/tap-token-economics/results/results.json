@@ -1,0 +1,681 @@
+{
+  "schema": "hugr-lean/tap-token-economics-results/v1",
+  "candidateSource": "2ac7108cf94bd1f1c394aa0100e6a793a398954f",
+  "model": "meta/muse-ember-1.1:free",
+  "provider": "Meta",
+  "packagePins": {
+    "published": {
+      "source": "npm:hugr-lean@0.10.2",
+      "archiveSha256": "d1303a0dbcc0c19de2b0f468387de41d1025c5dc3af6f908fb9341c7cdde54ec",
+      "archiveBytes": 438561
+    },
+    "candidate": {
+      "source": "2ac7108cf94bd1f1c394aa0100e6a793a398954f",
+      "archiveSha256": "c905bedd60022c7777a23edcb2a4a4b9fbb51383e5122789ab5fb4b1339167dd",
+      "archiveBytes": 478653
+    }
+  },
+  "inputs": [
+    {
+      "file": "summary.json",
+      "sha256": "9279e66d2895ea38b412b26d512066071849d4203472379fa9a83cbf893aff54"
+    },
+    {
+      "file": "blind-review.json",
+      "sha256": "69c2664d18f0f96125735c7f5e1d2b2a9de4d2632bdcc96ddef2de5dba3ebab8"
+    },
+    {
+      "file": "blind-key.json",
+      "sha256": "936a6d720c6ae6751ec8367ece6a6a324edaf75f9cb1f0ea8c026f5160755870"
+    },
+    {
+      "file": "review-a.json",
+      "sha256": "c2ec47f541bd9789005f46d3eced7886be339164f27999e88bb700f66f65e304"
+    },
+    {
+      "file": "review-b.json",
+      "sha256": "cbe72196b9100da31a0d9f7581872848aba52656750265fb0defa262c715321b"
+    }
+  ],
+  "review": {
+    "blindAnswers": 9,
+    "reviews": 2,
+    "disagreements": []
+  },
+  "collection": {
+    "status": "complete",
+    "scheduledSlots": 9,
+    "taskRecords": 9,
+    "attemptedSlots": 9,
+    "completeSlots": 9,
+    "incompleteSlots": 0,
+    "completeFinalAnswerSlots": 9,
+    "unexpectedTaskDirectories": 0,
+    "pairedFinalEvidence": 3,
+    "reportedExecutionStatus": "completed",
+    "reportedCampaignSeconds": 250.549515923
+  },
+  "integrity": {
+    "status": "verified",
+    "issues": []
+  },
+  "totals": {
+    "original": {
+      "quality": {
+        "PASS": 3
+      },
+      "allCorrect": true,
+      "knownTokens": {
+        "input": 14133,
+        "output": 9638,
+        "total": 23771
+      },
+      "reasoningTokensIncludedInOutput": 6930,
+      "cachedTokensIncludedInInput": 9308,
+      "firstInputTokens": 14133,
+      "medianTotalTokensAmongAttemptedTasks": 7925,
+      "requests": 3,
+      "unknownUsageRequests": 0,
+      "recalls": 0,
+      "recallsByKind": {
+        "full": 0,
+        "range": 0,
+        "literal": 0
+      },
+      "requestedRecalls": 0,
+      "knownCost": 0.0,
+      "unknownCostRequests": 0,
+      "taskSeconds": 76.93866147700005,
+      "providerSeconds": 76.93401143700001,
+      "recallSeconds": 0.0,
+      "medianTaskSecondsAmongAttemptedTasks": 23.51226767,
+      "attemptedTasks": 3,
+      "completeFinalTasks": 3,
+      "allInputAndOutputCounted": true
+    },
+    "published": {
+      "quality": {
+        "PASS": 3
+      },
+      "allCorrect": true,
+      "knownTokens": {
+        "input": 54777,
+        "output": 11095,
+        "total": 65872
+      },
+      "reasoningTokensIncludedInOutput": 8292,
+      "cachedTokensIncludedInInput": 42644,
+      "firstInputTokens": 13962,
+      "medianTotalTokensAmongAttemptedTasks": 21958,
+      "requests": 9,
+      "unknownUsageRequests": 0,
+      "recalls": 6,
+      "recallsByKind": {
+        "full": 0,
+        "range": 3,
+        "literal": 3
+      },
+      "requestedRecalls": 6,
+      "knownCost": 0.0,
+      "unknownCostRequests": 0,
+      "taskSeconds": 86.72798484600001,
+      "providerSeconds": 84.46873101299995,
+      "recallSeconds": 0.4475735270000172,
+      "medianTaskSecondsAmongAttemptedTasks": 28.448578564,
+      "attemptedTasks": 3,
+      "completeFinalTasks": 3,
+      "allInputAndOutputCounted": true
+    },
+    "candidate": {
+      "quality": {
+        "PASS": 3
+      },
+      "allCorrect": true,
+      "knownTokens": {
+        "input": 14133,
+        "output": 9663,
+        "total": 23796
+      },
+      "reasoningTokensIncludedInOutput": 6930,
+      "cachedTokensIncludedInInput": 13788,
+      "firstInputTokens": 14133,
+      "medianTotalTokensAmongAttemptedTasks": 7932,
+      "requests": 3,
+      "unknownUsageRequests": 0,
+      "recalls": 0,
+      "recallsByKind": {
+        "full": 0,
+        "range": 0,
+        "literal": 0
+      },
+      "requestedRecalls": 0,
+      "knownCost": 0.0,
+      "unknownCostRequests": 0,
+      "taskSeconds": 86.87687179100001,
+      "providerSeconds": 86.87234161399999,
+      "recallSeconds": 0.0,
+      "medianTaskSecondsAmongAttemptedTasks": 23.632521593999996,
+      "attemptedTasks": 3,
+      "completeFinalTasks": 3,
+      "allInputAndOutputCounted": true
+    }
+  },
+  "decision": {
+    "classification": "partial_improvement",
+    "completeComparableControls": true,
+    "candidatePresentation": "avoided_transformation_exact_original",
+    "compressionSavingsClaimSupported": false,
+    "historicalRegressionReproduced": true,
+    "originalMinusCandidateTokens": -25,
+    "publishedMinusCandidateTokens": 42076,
+    "interpretation": "Identical A/C inputs cannot establish compression savings from model variance."
+  },
+  "triples": [
+    {
+      "repetition": 1,
+      "original": {
+        "verdict": "PASS",
+        "status": "answered",
+        "consumption": {
+          "attemptedRequests": 1,
+          "knownTokens": {
+            "input": 4711,
+            "output": 3208,
+            "total": 7919
+          },
+          "requestsWithUnknownUsage": 0,
+          "requestsWithUnverifiedUsage": 0,
+          "knownReasoningTokens": 2310,
+          "knownCachedInputTokens": 116,
+          "requestsWithUnknownReasoning": 0,
+          "requestsWithUnknownCachedInput": 0,
+          "knownReportedCost": 0.0,
+          "requestsWithUnknownCost": 0,
+          "knownProviderSeconds": 21.944265997000002,
+          "requestsWithUnknownLatency": 0,
+          "declaredRecallCalls": 0,
+          "recallsByKind": {
+            "full": 0,
+            "range": 0,
+            "literal": 0
+          },
+          "recallOperations": 0,
+          "executedRecalls": 0,
+          "knownRecallSeconds": 0.0,
+          "executedRecallsWithUnknownLatency": 0,
+          "knownTaskSeconds": 21.946021441000013,
+          "recordedTasksWithUnknownLatency": 0,
+          "attemptedTasksWithoutMetadata": 0
+        },
+        "firstInputTokens": 4711
+      },
+      "published": {
+        "verdict": "PASS",
+        "status": "answered",
+        "consumption": {
+          "attemptedRequests": 3,
+          "knownTokens": {
+            "input": 18259,
+            "output": 3699,
+            "total": 21958
+          },
+          "requestsWithUnknownUsage": 0,
+          "requestsWithUnverifiedUsage": 0,
+          "knownReasoningTokens": 2764,
+          "knownCachedInputTokens": 11228,
+          "requestsWithUnknownReasoning": 0,
+          "requestsWithUnknownCachedInput": 0,
+          "knownReportedCost": 0.0,
+          "requestsWithUnknownCost": 0,
+          "knownProviderSeconds": 26.203227385999995,
+          "requestsWithUnknownLatency": 0,
+          "declaredRecallCalls": 2,
+          "recallsByKind": {
+            "full": 0,
+            "range": 1,
+            "literal": 1
+          },
+          "recallOperations": 2,
+          "executedRecalls": 2,
+          "knownRecallSeconds": 0.14673948200000098,
+          "executedRecallsWithUnknownLatency": 0,
+          "knownTaskSeconds": 27.064988867999986,
+          "recordedTasksWithUnknownLatency": 0,
+          "attemptedTasksWithoutMetadata": 0
+        },
+        "firstInputTokens": 4654
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "status": "answered",
+        "consumption": {
+          "attemptedRequests": 1,
+          "knownTokens": {
+            "input": 4711,
+            "output": 3226,
+            "total": 7937
+          },
+          "requestsWithUnknownUsage": 0,
+          "requestsWithUnverifiedUsage": 0,
+          "knownReasoningTokens": 2310,
+          "knownCachedInputTokens": 4596,
+          "requestsWithUnknownReasoning": 0,
+          "requestsWithUnknownCachedInput": 0,
+          "knownReportedCost": 0.0,
+          "requestsWithUnknownCost": 0,
+          "knownProviderSeconds": 23.523947512000007,
+          "requestsWithUnknownLatency": 0,
+          "declaredRecallCalls": 0,
+          "recallsByKind": {
+            "full": 0,
+            "range": 0,
+            "literal": 0
+          },
+          "recallOperations": 0,
+          "executedRecalls": 0,
+          "knownRecallSeconds": 0.0,
+          "executedRecallsWithUnknownLatency": 0,
+          "knownTaskSeconds": 23.525294850000023,
+          "recordedTasksWithUnknownLatency": 0,
+          "attemptedTasksWithoutMetadata": 0
+        },
+        "firstInputTokens": 4711
+      }
+    },
+    {
+      "repetition": 2,
+      "original": {
+        "verdict": "PASS",
+        "status": "answered",
+        "consumption": {
+          "attemptedRequests": 1,
+          "knownTokens": {
+            "input": 4711,
+            "output": 3214,
+            "total": 7925
+          },
+          "requestsWithUnknownUsage": 0,
+          "requestsWithUnverifiedUsage": 0,
+          "knownReasoningTokens": 2310,
+          "knownCachedInputTokens": 4596,
+          "requestsWithUnknownReasoning": 0,
+          "requestsWithUnknownCachedInput": 0,
+          "knownReportedCost": 0.0,
+          "requestsWithUnknownCost": 0,
+          "knownProviderSeconds": 23.51077474799999,
+          "requestsWithUnknownLatency": 0,
+          "declaredRecallCalls": 0,
+          "recallsByKind": {
+            "full": 0,
+            "range": 0,
+            "literal": 0
+          },
+          "recallOperations": 0,
+          "executedRecalls": 0,
+          "knownRecallSeconds": 0.0,
+          "executedRecallsWithUnknownLatency": 0,
+          "knownTaskSeconds": 23.51226767,
+          "recordedTasksWithUnknownLatency": 0,
+          "attemptedTasksWithoutMetadata": 0
+        },
+        "firstInputTokens": 4711
+      },
+      "published": {
+        "verdict": "PASS",
+        "status": "answered",
+        "consumption": {
+          "attemptedRequests": 3,
+          "knownTokens": {
+            "input": 18259,
+            "output": 3699,
+            "total": 21958
+          },
+          "requestsWithUnknownUsage": 0,
+          "requestsWithUnverifiedUsage": 0,
+          "knownReasoningTokens": 2764,
+          "knownCachedInputTokens": 15708,
+          "requestsWithUnknownReasoning": 0,
+          "requestsWithUnknownCachedInput": 0,
+          "knownReportedCost": 0.0,
+          "requestsWithUnknownCost": 0,
+          "knownProviderSeconds": 28.292550798999997,
+          "requestsWithUnknownLatency": 0,
+          "declaredRecallCalls": 2,
+          "recallsByKind": {
+            "full": 0,
+            "range": 1,
+            "literal": 1
+          },
+          "recallOperations": 2,
+          "executedRecalls": 2,
+          "knownRecallSeconds": 0.14965490400001613,
+          "executedRecallsWithUnknownLatency": 0,
+          "knownTaskSeconds": 28.448578564,
+          "recordedTasksWithUnknownLatency": 0,
+          "attemptedTasksWithoutMetadata": 0
+        },
+        "firstInputTokens": 4654
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "status": "answered",
+        "consumption": {
+          "attemptedRequests": 1,
+          "knownTokens": {
+            "input": 4711,
+            "output": 3216,
+            "total": 7927
+          },
+          "requestsWithUnknownUsage": 0,
+          "requestsWithUnverifiedUsage": 0,
+          "knownReasoningTokens": 2310,
+          "knownCachedInputTokens": 4596,
+          "requestsWithUnknownReasoning": 0,
+          "requestsWithUnknownCachedInput": 0,
+          "knownReportedCost": 0.0,
+          "requestsWithUnknownCost": 0,
+          "knownProviderSeconds": 39.71729609000002,
+          "requestsWithUnknownLatency": 0,
+          "declaredRecallCalls": 0,
+          "recallsByKind": {
+            "full": 0,
+            "range": 0,
+            "literal": 0
+          },
+          "recallOperations": 0,
+          "executedRecalls": 0,
+          "knownRecallSeconds": 0.0,
+          "executedRecallsWithUnknownLatency": 0,
+          "knownTaskSeconds": 39.719055346999994,
+          "recordedTasksWithUnknownLatency": 0,
+          "attemptedTasksWithoutMetadata": 0
+        },
+        "firstInputTokens": 4711
+      }
+    },
+    {
+      "repetition": 3,
+      "original": {
+        "verdict": "PASS",
+        "status": "answered",
+        "consumption": {
+          "attemptedRequests": 1,
+          "knownTokens": {
+            "input": 4711,
+            "output": 3216,
+            "total": 7927
+          },
+          "requestsWithUnknownUsage": 0,
+          "requestsWithUnverifiedUsage": 0,
+          "knownReasoningTokens": 2310,
+          "knownCachedInputTokens": 4596,
+          "requestsWithUnknownReasoning": 0,
+          "requestsWithUnknownCachedInput": 0,
+          "knownReportedCost": 0.0,
+          "requestsWithUnknownCost": 0,
+          "knownProviderSeconds": 31.47897069200002,
+          "requestsWithUnknownLatency": 0,
+          "declaredRecallCalls": 0,
+          "recallsByKind": {
+            "full": 0,
+            "range": 0,
+            "literal": 0
+          },
+          "recallOperations": 0,
+          "executedRecalls": 0,
+          "knownRecallSeconds": 0.0,
+          "executedRecallsWithUnknownLatency": 0,
+          "knownTaskSeconds": 31.48037236600004,
+          "recordedTasksWithUnknownLatency": 0,
+          "attemptedTasksWithoutMetadata": 0
+        },
+        "firstInputTokens": 4711
+      },
+      "published": {
+        "verdict": "PASS",
+        "status": "answered",
+        "consumption": {
+          "attemptedRequests": 3,
+          "knownTokens": {
+            "input": 18259,
+            "output": 3697,
+            "total": 21956
+          },
+          "requestsWithUnknownUsage": 0,
+          "requestsWithUnverifiedUsage": 0,
+          "knownReasoningTokens": 2764,
+          "knownCachedInputTokens": 15708,
+          "requestsWithUnknownReasoning": 0,
+          "requestsWithUnknownCachedInput": 0,
+          "knownReportedCost": 0.0,
+          "requestsWithUnknownCost": 0,
+          "knownProviderSeconds": 29.97295282799996,
+          "requestsWithUnknownLatency": 0,
+          "declaredRecallCalls": 2,
+          "recallsByKind": {
+            "full": 0,
+            "range": 1,
+            "literal": 1
+          },
+          "recallOperations": 2,
+          "executedRecalls": 2,
+          "knownRecallSeconds": 0.15117914100000007,
+          "executedRecallsWithUnknownLatency": 0,
+          "knownTaskSeconds": 31.214417414000025,
+          "recordedTasksWithUnknownLatency": 0,
+          "attemptedTasksWithoutMetadata": 0
+        },
+        "firstInputTokens": 4654
+      },
+      "candidate": {
+        "verdict": "PASS",
+        "status": "answered",
+        "consumption": {
+          "attemptedRequests": 1,
+          "knownTokens": {
+            "input": 4711,
+            "output": 3221,
+            "total": 7932
+          },
+          "requestsWithUnknownUsage": 0,
+          "requestsWithUnverifiedUsage": 0,
+          "knownReasoningTokens": 2310,
+          "knownCachedInputTokens": 4596,
+          "requestsWithUnknownReasoning": 0,
+          "requestsWithUnknownCachedInput": 0,
+          "knownReportedCost": 0.0,
+          "requestsWithUnknownCost": 0,
+          "knownProviderSeconds": 23.631098011999967,
+          "requestsWithUnknownLatency": 0,
+          "declaredRecallCalls": 0,
+          "recallsByKind": {
+            "full": 0,
+            "range": 0,
+            "literal": 0
+          },
+          "recallOperations": 0,
+          "executedRecalls": 0,
+          "knownRecallSeconds": 0.0,
+          "executedRecallsWithUnknownLatency": 0,
+          "knownTaskSeconds": 23.632521593999996,
+          "recordedTasksWithUnknownLatency": 0,
+          "attemptedTasksWithoutMetadata": 0
+        },
+        "firstInputTokens": 4711
+      }
+    }
+  ],
+  "answers": [
+    {
+      "blindId": "answer-0a77d7d78c0e6fa1e20f9edeac063faf",
+      "id": "answer-0a77d7d78c0e6fa1e20f9edeac063faf",
+      "case": "tap-mixed-triage",
+      "arm": "candidate",
+      "repetition": 3,
+      "answerPath": "execution/tasks/tap-mixed-triage/r3-candidate/call-1/answer.txt",
+      "responsePath": "execution/tasks/tap-mixed-triage/r3-candidate/call-1/response.json",
+      "answerSha256": "f002cbdfeecef3815cd01e8974d4b647f3f51a7c67a7424980bf9509825c95d0",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-1b23b786f9592fdc299d511365a20404",
+      "id": "answer-1b23b786f9592fdc299d511365a20404",
+      "case": "tap-mixed-triage",
+      "arm": "published",
+      "repetition": 3,
+      "answerPath": "execution/tasks/tap-mixed-triage/r3-published/call-3/answer.txt",
+      "responsePath": "execution/tasks/tap-mixed-triage/r3-published/call-3/response.json",
+      "answerSha256": "c6f380d73dba7aa64e5e5d2def0565c707d214bb7603dd939343248b8bb9d967",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-6a6887d85cfbca2f5613d820db54add7",
+      "id": "answer-6a6887d85cfbca2f5613d820db54add7",
+      "case": "tap-mixed-triage",
+      "arm": "original",
+      "repetition": 1,
+      "answerPath": "execution/tasks/tap-mixed-triage/r1-original/call-1/answer.txt",
+      "responsePath": "execution/tasks/tap-mixed-triage/r1-original/call-1/response.json",
+      "answerSha256": "f002cbdfeecef3815cd01e8974d4b647f3f51a7c67a7424980bf9509825c95d0",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-807ca4a82e17d2c428eed7b68c98cab2",
+      "id": "answer-807ca4a82e17d2c428eed7b68c98cab2",
+      "case": "tap-mixed-triage",
+      "arm": "original",
+      "repetition": 2,
+      "answerPath": "execution/tasks/tap-mixed-triage/r2-original/call-1/answer.txt",
+      "responsePath": "execution/tasks/tap-mixed-triage/r2-original/call-1/response.json",
+      "answerSha256": "f002cbdfeecef3815cd01e8974d4b647f3f51a7c67a7424980bf9509825c95d0",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-b8afc7ac75520ab351d330fae3f2a8e9",
+      "id": "answer-b8afc7ac75520ab351d330fae3f2a8e9",
+      "case": "tap-mixed-triage",
+      "arm": "published",
+      "repetition": 2,
+      "answerPath": "execution/tasks/tap-mixed-triage/r2-published/call-3/answer.txt",
+      "responsePath": "execution/tasks/tap-mixed-triage/r2-published/call-3/response.json",
+      "answerSha256": "c6f380d73dba7aa64e5e5d2def0565c707d214bb7603dd939343248b8bb9d967",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-c11c0f71afe481eb6370f9d1889a9e6c",
+      "id": "answer-c11c0f71afe481eb6370f9d1889a9e6c",
+      "case": "tap-mixed-triage",
+      "arm": "original",
+      "repetition": 3,
+      "answerPath": "execution/tasks/tap-mixed-triage/r3-original/call-1/answer.txt",
+      "responsePath": "execution/tasks/tap-mixed-triage/r3-original/call-1/response.json",
+      "answerSha256": "f002cbdfeecef3815cd01e8974d4b647f3f51a7c67a7424980bf9509825c95d0",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-c9f502a39df7eb34c12aaab455500754",
+      "id": "answer-c9f502a39df7eb34c12aaab455500754",
+      "case": "tap-mixed-triage",
+      "arm": "published",
+      "repetition": 1,
+      "answerPath": "execution/tasks/tap-mixed-triage/r1-published/call-3/answer.txt",
+      "responsePath": "execution/tasks/tap-mixed-triage/r1-published/call-3/response.json",
+      "answerSha256": "c6f380d73dba7aa64e5e5d2def0565c707d214bb7603dd939343248b8bb9d967",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-e60599429b6bbc1d1c94e626bd19939f",
+      "id": "answer-e60599429b6bbc1d1c94e626bd19939f",
+      "case": "tap-mixed-triage",
+      "arm": "candidate",
+      "repetition": 1,
+      "answerPath": "execution/tasks/tap-mixed-triage/r1-candidate/call-1/answer.txt",
+      "responsePath": "execution/tasks/tap-mixed-triage/r1-candidate/call-1/response.json",
+      "answerSha256": "f002cbdfeecef3815cd01e8974d4b647f3f51a7c67a7424980bf9509825c95d0",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "blindId": "answer-e9f2b06a18ebc883eba10a04da16dcc4",
+      "id": "answer-e9f2b06a18ebc883eba10a04da16dcc4",
+      "case": "tap-mixed-triage",
+      "arm": "candidate",
+      "repetition": 2,
+      "answerPath": "execution/tasks/tap-mixed-triage/r2-candidate/call-1/answer.txt",
+      "responsePath": "execution/tasks/tap-mixed-triage/r2-candidate/call-1/response.json",
+      "answerSha256": "f002cbdfeecef3815cd01e8974d4b647f3f51a7c67a7424980bf9509825c95d0",
+      "recordedStatus": "answered",
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "reviewerVerdicts": [
+        "PASS",
+        "PASS"
+      ],
+      "verdict": "PASS"
+    }
+  ],
+  "limitations": [
+    "One retained historical TAP task with three repetitions per arm; no population/causality claim.",
+    "Input includes cached input. Output already includes reasoning. Neither subcount is added twice.",
+    "Every attempted generation and original recovery contributes; unknown usage is not zero.",
+    "A/C identical presentations imply avoided transformation, not measured compression savings.",
+    "The common optional recall offer is benchmark instrumentation; only B emits a product receipt.",
+    "Free-model cost is reported separately; token counts are not a paid-price estimate.",
+    "Preservation and generalization qualification are separate product evidence, required before approval."
+  ]
+}

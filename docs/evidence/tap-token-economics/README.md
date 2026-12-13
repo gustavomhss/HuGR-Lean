@@ -5,6 +5,26 @@ This directory is the separate research record for the
 The product implementation belongs to its own PR. Research files, archives and
 receipts are not part of the shipped package.
 
+## Completed collection — partial improvement
+
+The single frozen collection is complete. **A: 23,771 tokens; B: 65,872;
+C: 23,796**, with 3/3 correct answers in every arm. C used 42,076 fewer tokens
+than published B (63.8754%) and 25 more than A (0.1052%). The unchanged frozen
+rule classifies this as **partial improvement**, not regression removed.
+No second collection or tolerance was introduced.
+
+- [Final results, acceptance status, limitations and reproduction](RESULTS.md).
+- [Machine-readable joined results](results/results.json), [all 15 calls](results/calls.csv)
+  and [all six original recoveries](results/recalls.json).
+- [Independent product CI and package identity audit](ci/CI-PRODUCT-VALIDATION.md).
+- [Original live archive](ci/ci-49119891683-1-live.zip) and [artifact manifest](ARTIFACTS.json).
+- [Product PR #271](https://github.com/gustavomhss/HuGR-Lean/pull/271) and
+  [research PR #272](https://github.com/gustavomhss/HuGR-Lean/pull/272).
+
+The commands below document the retained tooling. The completed live cohort must
+not be repeated. Use the final report's **offline** replay instructions to
+reproduce the accounting and decision from the preserved archive.
+
 - [Protocol and frozen decision rule](PROTOCOL.md).
 - [MIT provenance and exact reused paths](PROVENANCE.md).
 - [Historical per-call audit and mechanism](historical/HISTORICAL-AUDIT.md).

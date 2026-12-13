@@ -1,0 +1,1238 @@
+{
+  "schema": "hugr-lean/tap-token-economics-summary/v1",
+  "qualityStatus": "pending_offline_blind",
+  "qualityJudgments": 0,
+  "candidateSource": "2ac7108cf94bd1f1c394aa0100e6a793a398954f",
+  "model": "meta/muse-ember-1.1:free",
+  "provider": "Meta",
+  "candidateOriginalIdentity": true,
+  "packagePins": {
+    "published": {
+      "source": "npm:hugr-lean@0.10.2",
+      "archiveSha256": "d1303a0dbcc0c19de2b0f468387de41d1025c5dc3af6f908fb9341c7cdde54ec",
+      "archiveBytes": 438561
+    },
+    "candidate": {
+      "source": "2ac7108cf94bd1f1c394aa0100e6a793a398954f",
+      "archiveSha256": "c905bedd60022c7777a23edcb2a4a4b9fbb51383e5122789ab5fb4b1339167dd",
+      "archiveBytes": 478653
+    }
+  },
+  "inputs": [
+    {
+      "path": "prepared/cases.json",
+      "sha256": "7d38e715be877d3bc74e4874b5f4b6f13a098768227bab1b21658a9dc62d9e1c"
+    },
+    {
+      "path": "prepared/plan.json",
+      "sha256": "eed1b9c5b595084836c723440689df9a132902bc6ab139e842f74b4e850908a9"
+    },
+    {
+      "path": "prepared/provenance.json",
+      "sha256": "56aa95e8f146331722b89adf7970500cd5fa3b4d253346dc887deac350081409"
+    }
+  ],
+  "collection": {
+    "status": "complete",
+    "scheduledSlots": 9,
+    "taskRecords": 9,
+    "attemptedSlots": 9,
+    "completeSlots": 9,
+    "incompleteSlots": 0,
+    "completeFinalAnswerSlots": 9,
+    "unexpectedTaskDirectories": 0,
+    "pairedFinalEvidence": 3,
+    "reportedExecutionStatus": "completed",
+    "reportedCampaignSeconds": 250.549515923
+  },
+  "integrity": {
+    "status": "verified",
+    "issues": []
+  },
+  "accountingNotes": [
+    "All retained attempts contribute, including blocked, truncated and unpaired attempts.",
+    "Known totals are reported evidence, not proof that unreported consumption was zero.",
+    "Reasoning is a completion subcount; cached input is an input subcount. Neither is added twice.",
+    "Provider and recall latency are components of task latency; do not add them to task seconds.",
+    "Task seconds include observed harness work; campaign elapsed is reported separately.",
+    "A recorded terminal outcome may be truncated, empty or tool-limited; these are not complete answer pairs.",
+    "Paired final evidence and token differences are not judgments of answer quality."
+  ],
+  "consumption": {
+    "attemptedRequests": 15,
+    "knownTokens": {
+      "input": 83043,
+      "output": 30396,
+      "total": 113439
+    },
+    "requestsWithUnknownUsage": 0,
+    "requestsWithUnverifiedUsage": 0,
+    "knownReasoningTokens": 22152,
+    "knownCachedInputTokens": 65740,
+    "requestsWithUnknownReasoning": 0,
+    "requestsWithUnknownCachedInput": 0,
+    "knownReportedCost": 0.0,
+    "requestsWithUnknownCost": 0,
+    "knownProviderSeconds": 248.27508406399994,
+    "requestsWithUnknownLatency": 0,
+    "declaredRecallCalls": 6,
+    "recallsByKind": {
+      "full": 0,
+      "range": 3,
+      "literal": 3
+    },
+    "recallOperations": 6,
+    "executedRecalls": 6,
+    "knownRecallSeconds": 0.4475735270000172,
+    "executedRecallsWithUnknownLatency": 0,
+    "knownTaskSeconds": 250.54351811400008,
+    "recordedTasksWithUnknownLatency": 0,
+    "attemptedTasksWithoutMetadata": 0
+  },
+  "byCase": [
+    {
+      "case": "tap-mixed-triage",
+      "surface": "summarize/bash-failed-flat-tap",
+      "qualityStatus": "pending_offline_blind",
+      "original": {
+        "attemptedRequests": 3,
+        "knownTokens": {
+          "input": 14133,
+          "output": 9638,
+          "total": 23771
+        },
+        "requestsWithUnknownUsage": 0,
+        "requestsWithUnverifiedUsage": 0,
+        "knownReasoningTokens": 6930,
+        "knownCachedInputTokens": 9308,
+        "requestsWithUnknownReasoning": 0,
+        "requestsWithUnknownCachedInput": 0,
+        "knownReportedCost": 0.0,
+        "requestsWithUnknownCost": 0,
+        "knownProviderSeconds": 76.93401143700001,
+        "requestsWithUnknownLatency": 0,
+        "declaredRecallCalls": 0,
+        "recallsByKind": {
+          "full": 0,
+          "range": 0,
+          "literal": 0
+        },
+        "recallOperations": 0,
+        "executedRecalls": 0,
+        "knownRecallSeconds": 0.0,
+        "executedRecallsWithUnknownLatency": 0,
+        "knownTaskSeconds": 76.93866147700005,
+        "recordedTasksWithUnknownLatency": 0,
+        "attemptedTasksWithoutMetadata": 0
+      },
+      "published": {
+        "attemptedRequests": 9,
+        "knownTokens": {
+          "input": 54777,
+          "output": 11095,
+          "total": 65872
+        },
+        "requestsWithUnknownUsage": 0,
+        "requestsWithUnverifiedUsage": 0,
+        "knownReasoningTokens": 8292,
+        "knownCachedInputTokens": 42644,
+        "requestsWithUnknownReasoning": 0,
+        "requestsWithUnknownCachedInput": 0,
+        "knownReportedCost": 0.0,
+        "requestsWithUnknownCost": 0,
+        "knownProviderSeconds": 84.46873101299995,
+        "requestsWithUnknownLatency": 0,
+        "declaredRecallCalls": 6,
+        "recallsByKind": {
+          "full": 0,
+          "range": 3,
+          "literal": 3
+        },
+        "recallOperations": 6,
+        "executedRecalls": 6,
+        "knownRecallSeconds": 0.4475735270000172,
+        "executedRecallsWithUnknownLatency": 0,
+        "knownTaskSeconds": 86.72798484600001,
+        "recordedTasksWithUnknownLatency": 0,
+        "attemptedTasksWithoutMetadata": 0
+      },
+      "candidate": {
+        "attemptedRequests": 3,
+        "knownTokens": {
+          "input": 14133,
+          "output": 9663,
+          "total": 23796
+        },
+        "requestsWithUnknownUsage": 0,
+        "requestsWithUnverifiedUsage": 0,
+        "knownReasoningTokens": 6930,
+        "knownCachedInputTokens": 13788,
+        "requestsWithUnknownReasoning": 0,
+        "requestsWithUnknownCachedInput": 0,
+        "knownReportedCost": 0.0,
+        "requestsWithUnknownCost": 0,
+        "knownProviderSeconds": 86.87234161399999,
+        "requestsWithUnknownLatency": 0,
+        "declaredRecallCalls": 0,
+        "recallsByKind": {
+          "full": 0,
+          "range": 0,
+          "literal": 0
+        },
+        "recallOperations": 0,
+        "executedRecalls": 0,
+        "knownRecallSeconds": 0.0,
+        "executedRecallsWithUnknownLatency": 0,
+        "knownTaskSeconds": 86.87687179100001,
+        "recordedTasksWithUnknownLatency": 0,
+        "attemptedTasksWithoutMetadata": 0
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "case": "tap-mixed-triage",
+      "repetition": 1,
+      "pairedFinalEvidence": true,
+      "qualityStatus": "pending_offline_blind",
+      "statuses": {
+        "original": "answered",
+        "published": "answered",
+        "candidate": "answered"
+      },
+      "observedTotalTokens": {
+        "original": 7919,
+        "published": 21958,
+        "candidate": 7937
+      }
+    },
+    {
+      "case": "tap-mixed-triage",
+      "repetition": 2,
+      "pairedFinalEvidence": true,
+      "qualityStatus": "pending_offline_blind",
+      "statuses": {
+        "original": "answered",
+        "published": "answered",
+        "candidate": "answered"
+      },
+      "observedTotalTokens": {
+        "original": 7925,
+        "published": 21958,
+        "candidate": 7927
+      }
+    },
+    {
+      "case": "tap-mixed-triage",
+      "repetition": 3,
+      "pairedFinalEvidence": true,
+      "qualityStatus": "pending_offline_blind",
+      "statuses": {
+        "original": "answered",
+        "published": "answered",
+        "candidate": "answered"
+      },
+      "observedTotalTokens": {
+        "original": 7927,
+        "published": 21956,
+        "candidate": 7932
+      }
+    }
+  ],
+  "slots": [
+    {
+      "case": "tap-mixed-triage",
+      "arm": "original",
+      "repetition": 1,
+      "path": "execution/tasks/tap-mixed-triage/r1-original",
+      "metadataPresent": true,
+      "recordedStatus": "answered",
+      "finalTextPresent": true,
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "qualityStatus": "pending_offline_blind",
+      "consumption": {
+        "attemptedRequests": 1,
+        "knownTokens": {
+          "input": 4711,
+          "output": 3208,
+          "total": 7919
+        },
+        "requestsWithUnknownUsage": 0,
+        "requestsWithUnverifiedUsage": 0,
+        "knownReasoningTokens": 2310,
+        "knownCachedInputTokens": 116,
+        "requestsWithUnknownReasoning": 0,
+        "requestsWithUnknownCachedInput": 0,
+        "knownReportedCost": 0.0,
+        "requestsWithUnknownCost": 0,
+        "knownProviderSeconds": 21.944265997000002,
+        "requestsWithUnknownLatency": 0,
+        "declaredRecallCalls": 0,
+        "recallsByKind": {
+          "full": 0,
+          "range": 0,
+          "literal": 0
+        },
+        "recallOperations": 0,
+        "executedRecalls": 0,
+        "knownRecallSeconds": 0.0,
+        "executedRecallsWithUnknownLatency": 0,
+        "knownTaskSeconds": 21.946021441000013,
+        "recordedTasksWithUnknownLatency": 0,
+        "attemptedTasksWithoutMetadata": 0
+      },
+      "calls": [
+        {
+          "path": "execution/tasks/tap-mixed-triage/r1-original/call-1",
+          "requestSha256": "76726cad21330b980ea077d56d81e5b2b3929a47ed96379c5d52bdbf2e68d78a",
+          "responseSha256": "846b0b3bec4349b14b875735658386226052c4f040ff688a5cf0316d63be26ad",
+          "requestVerified": true,
+          "responseVerified": true,
+          "receiptStatus": "received",
+          "httpStatus": 200,
+          "errorType": null,
+          "generationId": "gen-1797171131-MeMPDnfcZByR6kPqCUME",
+          "model": "meta/muse-ember-1.1:free",
+          "provider": "Meta",
+          "usage": {
+            "input": 4711,
+            "output": 3208,
+            "total": 7919,
+            "reasoning": 2310,
+            "cachedInput": 116,
+            "invalidSubcounts": [],
+            "cost": 0
+          },
+          "usageSource": "response",
+          "usageVerified": true,
+          "providerSeconds": 21.944265997000002,
+          "declaredRecallCalls": 0,
+          "tools": [],
+          "issues": [],
+          "identityVerified": true,
+          "transportComplete": true,
+          "window": {
+            "startOffsetSeconds": 0.000705404999990833,
+            "finishOffsetSeconds": 21.945492441,
+            "clock": "monotonic-campaign-relative"
+          }
+        }
+      ],
+      "issues": []
+    },
+    {
+      "case": "tap-mixed-triage",
+      "arm": "published",
+      "repetition": 1,
+      "path": "execution/tasks/tap-mixed-triage/r1-published",
+      "metadataPresent": true,
+      "recordedStatus": "answered",
+      "finalTextPresent": true,
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "qualityStatus": "pending_offline_blind",
+      "consumption": {
+        "attemptedRequests": 3,
+        "knownTokens": {
+          "input": 18259,
+          "output": 3699,
+          "total": 21958
+        },
+        "requestsWithUnknownUsage": 0,
+        "requestsWithUnverifiedUsage": 0,
+        "knownReasoningTokens": 2764,
+        "knownCachedInputTokens": 11228,
+        "requestsWithUnknownReasoning": 0,
+        "requestsWithUnknownCachedInput": 0,
+        "knownReportedCost": 0.0,
+        "requestsWithUnknownCost": 0,
+        "knownProviderSeconds": 26.203227385999995,
+        "requestsWithUnknownLatency": 0,
+        "declaredRecallCalls": 2,
+        "recallsByKind": {
+          "full": 0,
+          "range": 1,
+          "literal": 1
+        },
+        "recallOperations": 2,
+        "executedRecalls": 2,
+        "knownRecallSeconds": 0.14673948200000098,
+        "executedRecallsWithUnknownLatency": 0,
+        "knownTaskSeconds": 27.064988867999986,
+        "recordedTasksWithUnknownLatency": 0,
+        "attemptedTasksWithoutMetadata": 0
+      },
+      "calls": [
+        {
+          "path": "execution/tasks/tap-mixed-triage/r1-published/call-1",
+          "requestSha256": "8a225b2992141511fa10736ccf1065a7cefe06d78e671af31b09ae20a897f881",
+          "responseSha256": "95a36a3246fa9e848af11ba2f5d14d6f4abba551befe4e3198279495ec874888",
+          "requestVerified": true,
+          "responseVerified": true,
+          "receiptStatus": "received",
+          "httpStatus": 200,
+          "errorType": null,
+          "generationId": "gen-1797171153-6WAJMbnCaM1jLrGhCDME",
+          "model": "meta/muse-ember-1.1:free",
+          "provider": "Meta",
+          "usage": {
+            "input": 4654,
+            "output": 1633,
+            "total": 6287,
+            "reasoning": 1448,
+            "cachedInput": 116,
+            "invalidSubcounts": [],
+            "cost": 0
+          },
+          "usageSource": "response",
+          "usageVerified": true,
+          "providerSeconds": 10.938332075999995,
+          "declaredRecallCalls": 1,
+          "tools": [
+            {
+              "path": "execution/tasks/tap-mixed-triage/r1-published/call-1/tool-0",
+              "executed": true,
+              "exitCode": 0,
+              "kind": "literal",
+              "seconds": 0.07348022000000753,
+              "issues": []
+            }
+          ],
+          "issues": [],
+          "identityVerified": true,
+          "transportComplete": true,
+          "window": {
+            "startOffsetSeconds": 21.946882719,
+            "finishOffsetSeconds": 32.88569429399999,
+            "clock": "monotonic-campaign-relative"
+          }
+        },
+        {
+          "path": "execution/tasks/tap-mixed-triage/r1-published/call-2",
+          "requestSha256": "feb0a66f907882f444311e280a4bd13b802e729ac4e7204ed18bacd8344c35ca",
+          "responseSha256": "f168803736d81e55b9a91d121580925cf0157a80552e5247fe5b51a0da1289ee",
+          "requestVerified": true,
+          "responseVerified": true,
+          "receiptStatus": "received",
+          "httpStatus": 200,
+          "errorType": null,
+          "generationId": "gen-1797171164-TDzrWE4zr7wOhv0Qa8Ax",
+          "model": "meta/muse-ember-1.1:free",
+          "provider": "Meta",
+          "usage": {
+            "input": 6590,
+            "output": 221,
+            "total": 6811,
+            "reasoning": 138,
+            "cachedInput": 4596,
+            "invalidSubcounts": [],
+            "cost": 0
+          },
+          "usageSource": "response",
+          "usageVerified": true,
+          "providerSeconds": 2.3170113659999885,
+          "declaredRecallCalls": 1,
+          "tools": [
+            {
+              "path": "execution/tasks/tap-mixed-triage/r1-published/call-2/tool-0",
+              "executed": true,
+              "exitCode": 0,
+              "kind": "range",
+              "seconds": 0.07325926199999344,
+              "issues": []
+            }
+          ],
+          "issues": [],
+          "identityVerified": true,
+          "transportComplete": true,
+          "window": {
+            "startOffsetSeconds": 32.96124956199999,
+            "finishOffsetSeconds": 35.27866619699999,
+            "clock": "monotonic-campaign-relative"
+          }
+        },
+        {
+          "path": "execution/tasks/tap-mixed-triage/r1-published/call-3",
+          "requestSha256": "e1cda671fcbfc3b79873403773f984c0ce9d908717ae38d72fa971548b40ad09",
+          "responseSha256": "91059901dbdcfc9cb8383f914a639fe8db638f2d995423aaed8d743ff89ac03e",
+          "requestVerified": true,
+          "responseVerified": true,
+          "receiptStatus": "received",
+          "httpStatus": 200,
+          "errorType": null,
+          "generationId": "gen-1797171167-HNK0loTSm2o1wOxV9yNe",
+          "model": "meta/muse-ember-1.1:free",
+          "provider": "Meta",
+          "usage": {
+            "input": 7015,
+            "output": 1845,
+            "total": 8860,
+            "reasoning": 1178,
+            "cachedInput": 6516,
+            "invalidSubcounts": [],
+            "cost": 0
+          },
+          "usageSource": "response",
+          "usageVerified": true,
+          "providerSeconds": 12.947883944000012,
+          "declaredRecallCalls": 0,
+          "tools": [],
+          "issues": [],
+          "identityVerified": true,
+          "transportComplete": true,
+          "window": {
+            "startOffsetSeconds": 36.062375449,
+            "finishOffsetSeconds": 49.01072940399999,
+            "clock": "monotonic-campaign-relative"
+          }
+        }
+      ],
+      "issues": []
+    },
+    {
+      "case": "tap-mixed-triage",
+      "arm": "candidate",
+      "repetition": 1,
+      "path": "execution/tasks/tap-mixed-triage/r1-candidate",
+      "metadataPresent": true,
+      "recordedStatus": "answered",
+      "finalTextPresent": true,
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "qualityStatus": "pending_offline_blind",
+      "consumption": {
+        "attemptedRequests": 1,
+        "knownTokens": {
+          "input": 4711,
+          "output": 3226,
+          "total": 7937
+        },
+        "requestsWithUnknownUsage": 0,
+        "requestsWithUnverifiedUsage": 0,
+        "knownReasoningTokens": 2310,
+        "knownCachedInputTokens": 4596,
+        "requestsWithUnknownReasoning": 0,
+        "requestsWithUnknownCachedInput": 0,
+        "knownReportedCost": 0.0,
+        "requestsWithUnknownCost": 0,
+        "knownProviderSeconds": 23.523947512000007,
+        "requestsWithUnknownLatency": 0,
+        "declaredRecallCalls": 0,
+        "recallsByKind": {
+          "full": 0,
+          "range": 0,
+          "literal": 0
+        },
+        "recallOperations": 0,
+        "executedRecalls": 0,
+        "knownRecallSeconds": 0.0,
+        "executedRecallsWithUnknownLatency": 0,
+        "knownTaskSeconds": 23.525294850000023,
+        "recordedTasksWithUnknownLatency": 0,
+        "attemptedTasksWithoutMetadata": 0
+      },
+      "calls": [
+        {
+          "path": "execution/tasks/tap-mixed-triage/r1-candidate/call-1",
+          "requestSha256": "76726cad21330b980ea077d56d81e5b2b3929a47ed96379c5d52bdbf2e68d78a",
+          "responseSha256": "126cfc49ccb0ba3204099b8aab66e864bffafa1117a0f9fd7c672fad5f28d0c6",
+          "requestVerified": true,
+          "responseVerified": true,
+          "receiptStatus": "received",
+          "httpStatus": 200,
+          "errorType": null,
+          "generationId": "gen-1797171180-gNYI9Atp7PJgDAqLFGvy",
+          "model": "meta/muse-ember-1.1:free",
+          "provider": "Meta",
+          "usage": {
+            "input": 4711,
+            "output": 3226,
+            "total": 7937,
+            "reasoning": 2310,
+            "cachedInput": 4596,
+            "invalidSubcounts": [],
+            "cost": 0
+          },
+          "usageSource": "response",
+          "usageVerified": true,
+          "providerSeconds": 23.523947512000007,
+          "declaredRecallCalls": 0,
+          "tools": [],
+          "issues": [],
+          "identityVerified": true,
+          "transportComplete": true,
+          "window": {
+            "startOffsetSeconds": 49.011936045,
+            "finishOffsetSeconds": 72.53635528999999,
+            "clock": "monotonic-campaign-relative"
+          }
+        }
+      ],
+      "issues": []
+    },
+    {
+      "case": "tap-mixed-triage",
+      "arm": "published",
+      "repetition": 2,
+      "path": "execution/tasks/tap-mixed-triage/r2-published",
+      "metadataPresent": true,
+      "recordedStatus": "answered",
+      "finalTextPresent": true,
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "qualityStatus": "pending_offline_blind",
+      "consumption": {
+        "attemptedRequests": 3,
+        "knownTokens": {
+          "input": 18259,
+          "output": 3699,
+          "total": 21958
+        },
+        "requestsWithUnknownUsage": 0,
+        "requestsWithUnverifiedUsage": 0,
+        "knownReasoningTokens": 2764,
+        "knownCachedInputTokens": 15708,
+        "requestsWithUnknownReasoning": 0,
+        "requestsWithUnknownCachedInput": 0,
+        "knownReportedCost": 0.0,
+        "requestsWithUnknownCost": 0,
+        "knownProviderSeconds": 28.292550798999997,
+        "requestsWithUnknownLatency": 0,
+        "declaredRecallCalls": 2,
+        "recallsByKind": {
+          "full": 0,
+          "range": 1,
+          "literal": 1
+        },
+        "recallOperations": 2,
+        "executedRecalls": 2,
+        "knownRecallSeconds": 0.14965490400001613,
+        "executedRecallsWithUnknownLatency": 0,
+        "knownTaskSeconds": 28.448578564,
+        "recordedTasksWithUnknownLatency": 0,
+        "attemptedTasksWithoutMetadata": 0
+      },
+      "calls": [
+        {
+          "path": "execution/tasks/tap-mixed-triage/r2-published/call-1",
+          "requestSha256": "8a225b2992141511fa10736ccf1065a7cefe06d78e671af31b09ae20a897f881",
+          "responseSha256": "65e3e9ca7ff523036803ac9904d0571a0cfa0c36ee6ebd8bc9bb4f43288becc2",
+          "requestVerified": true,
+          "responseVerified": true,
+          "receiptStatus": "received",
+          "httpStatus": 200,
+          "errorType": null,
+          "generationId": "gen-1797171204-bhQKJPKmRxT9kYcZhP8X",
+          "model": "meta/muse-ember-1.1:free",
+          "provider": "Meta",
+          "usage": {
+            "input": 4654,
+            "output": 1634,
+            "total": 6288,
+            "reasoning": 1448,
+            "cachedInput": 4596,
+            "invalidSubcounts": [],
+            "cost": 0
+          },
+          "usageSource": "response",
+          "usageVerified": true,
+          "providerSeconds": 11.000785653999998,
+          "declaredRecallCalls": 1,
+          "tools": [
+            {
+              "path": "execution/tasks/tap-mixed-triage/r2-published/call-1/tool-0",
+              "executed": true,
+              "exitCode": 0,
+              "kind": "literal",
+              "seconds": 0.0756271240000217,
+              "issues": []
+            }
+          ],
+          "issues": [],
+          "identityVerified": true,
+          "transportComplete": true,
+          "window": {
+            "startOffsetSeconds": 72.53736057399999,
+            "finishOffsetSeconds": 83.53861088899998,
+            "clock": "monotonic-campaign-relative"
+          }
+        },
+        {
+          "path": "execution/tasks/tap-mixed-triage/r2-published/call-2",
+          "requestSha256": "d02ad89dcd5771faf9f246c9a3e728c854179f4e92e8d36b395b483e74489668",
+          "responseSha256": "de79cd1165d39e1e32d788d0c2fb70bbec9d74b37cd21429ee2a0d3ed405169d",
+          "requestVerified": true,
+          "responseVerified": true,
+          "receiptStatus": "received",
+          "httpStatus": 200,
+          "errorType": null,
+          "generationId": "gen-1797171215-a9w7TQHelmYNMz4shzGW",
+          "model": "meta/muse-ember-1.1:free",
+          "provider": "Meta",
+          "usage": {
+            "input": 6590,
+            "output": 221,
+            "total": 6811,
+            "reasoning": 138,
+            "cachedInput": 4596,
+            "invalidSubcounts": [],
+            "cost": 0
+          },
+          "usageSource": "response",
+          "usageVerified": true,
+          "providerSeconds": 3.794937000999994,
+          "declaredRecallCalls": 1,
+          "tools": [
+            {
+              "path": "execution/tasks/tap-mixed-triage/r2-published/call-2/tool-0",
+              "executed": true,
+              "exitCode": 0,
+              "kind": "range",
+              "seconds": 0.07402777999999444,
+              "issues": []
+            }
+          ],
+          "issues": [],
+          "identityVerified": true,
+          "transportComplete": true,
+          "window": {
+            "startOffsetSeconds": 83.61619470400001,
+            "finishOffsetSeconds": 87.41154880299999,
+            "clock": "monotonic-campaign-relative"
+          }
+        },
+        {
+          "path": "execution/tasks/tap-mixed-triage/r2-published/call-3",
+          "requestSha256": "c054f452136dc0cde1a79c5819e16c5e049461b0736d87391892c69efc8299bc",
+          "responseSha256": "cc3acb6ff0dd3b68567d653ccde6f2d79426b578bedfd2886071a3a9b70dfb31",
+          "requestVerified": true,
+          "responseVerified": true,
+          "receiptStatus": "received",
+          "httpStatus": 200,
+          "errorType": null,
+          "generationId": "gen-1797171219-hU6RCbxBm4K3s7E2EKRm",
+          "model": "meta/muse-ember-1.1:free",
+          "provider": "Meta",
+          "usage": {
+            "input": 7015,
+            "output": 1844,
+            "total": 8859,
+            "reasoning": 1178,
+            "cachedInput": 6516,
+            "invalidSubcounts": [],
+            "cost": 0
+          },
+          "usageSource": "response",
+          "usageVerified": true,
+          "providerSeconds": 13.496828144000006,
+          "declaredRecallCalls": 0,
+          "tools": [],
+          "issues": [],
+          "identityVerified": true,
+          "transportComplete": true,
+          "window": {
+            "startOffsetSeconds": 87.48761540499999,
+            "finishOffsetSeconds": 100.984990326,
+            "clock": "monotonic-campaign-relative"
+          }
+        }
+      ],
+      "issues": []
+    },
+    {
+      "case": "tap-mixed-triage",
+      "arm": "candidate",
+      "repetition": 2,
+      "path": "execution/tasks/tap-mixed-triage/r2-candidate",
+      "metadataPresent": true,
+      "recordedStatus": "answered",
+      "finalTextPresent": true,
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "qualityStatus": "pending_offline_blind",
+      "consumption": {
+        "attemptedRequests": 1,
+        "knownTokens": {
+          "input": 4711,
+          "output": 3216,
+          "total": 7927
+        },
+        "requestsWithUnknownUsage": 0,
+        "requestsWithUnverifiedUsage": 0,
+        "knownReasoningTokens": 2310,
+        "knownCachedInputTokens": 4596,
+        "requestsWithUnknownReasoning": 0,
+        "requestsWithUnknownCachedInput": 0,
+        "knownReportedCost": 0.0,
+        "requestsWithUnknownCost": 0,
+        "knownProviderSeconds": 39.71729609000002,
+        "requestsWithUnknownLatency": 0,
+        "declaredRecallCalls": 0,
+        "recallsByKind": {
+          "full": 0,
+          "range": 0,
+          "literal": 0
+        },
+        "recallOperations": 0,
+        "executedRecalls": 0,
+        "knownRecallSeconds": 0.0,
+        "executedRecallsWithUnknownLatency": 0,
+        "knownTaskSeconds": 39.719055346999994,
+        "recordedTasksWithUnknownLatency": 0,
+        "attemptedTasksWithoutMetadata": 0
+      },
+      "calls": [
+        {
+          "path": "execution/tasks/tap-mixed-triage/r2-candidate/call-1",
+          "requestSha256": "76726cad21330b980ea077d56d81e5b2b3929a47ed96379c5d52bdbf2e68d78a",
+          "responseSha256": "0775c619d63ac4ca8cf1fc22dbcac3a86983133c9a6c22e00f0e769617032fb8",
+          "requestVerified": true,
+          "responseVerified": true,
+          "receiptStatus": "received",
+          "httpStatus": 200,
+          "errorType": null,
+          "generationId": "gen-1797171232-8a3JszkgY9KI58PIkhlT",
+          "model": "meta/muse-ember-1.1:free",
+          "provider": "Meta",
+          "usage": {
+            "input": 4711,
+            "output": 3216,
+            "total": 7927,
+            "reasoning": 2310,
+            "cachedInput": 4596,
+            "invalidSubcounts": [],
+            "cost": 0
+          },
+          "usageSource": "response",
+          "usageVerified": true,
+          "providerSeconds": 39.71729609000002,
+          "declaredRecallCalls": 0,
+          "tools": [],
+          "issues": [],
+          "identityVerified": true,
+          "transportComplete": true,
+          "window": {
+            "startOffsetSeconds": 100.98947845699999,
+            "finishOffsetSeconds": 140.707537213,
+            "clock": "monotonic-campaign-relative"
+          }
+        }
+      ],
+      "issues": []
+    },
+    {
+      "case": "tap-mixed-triage",
+      "arm": "original",
+      "repetition": 2,
+      "path": "execution/tasks/tap-mixed-triage/r2-original",
+      "metadataPresent": true,
+      "recordedStatus": "answered",
+      "finalTextPresent": true,
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "qualityStatus": "pending_offline_blind",
+      "consumption": {
+        "attemptedRequests": 1,
+        "knownTokens": {
+          "input": 4711,
+          "output": 3214,
+          "total": 7925
+        },
+        "requestsWithUnknownUsage": 0,
+        "requestsWithUnverifiedUsage": 0,
+        "knownReasoningTokens": 2310,
+        "knownCachedInputTokens": 4596,
+        "requestsWithUnknownReasoning": 0,
+        "requestsWithUnknownCachedInput": 0,
+        "knownReportedCost": 0.0,
+        "requestsWithUnknownCost": 0,
+        "knownProviderSeconds": 23.51077474799999,
+        "requestsWithUnknownLatency": 0,
+        "declaredRecallCalls": 0,
+        "recallsByKind": {
+          "full": 0,
+          "range": 0,
+          "literal": 0
+        },
+        "recallOperations": 0,
+        "executedRecalls": 0,
+        "knownRecallSeconds": 0.0,
+        "executedRecallsWithUnknownLatency": 0,
+        "knownTaskSeconds": 23.51226767,
+        "recordedTasksWithUnknownLatency": 0,
+        "attemptedTasksWithoutMetadata": 0
+      },
+      "calls": [
+        {
+          "path": "execution/tasks/tap-mixed-triage/r2-original/call-1",
+          "requestSha256": "76726cad21330b980ea077d56d81e5b2b3929a47ed96379c5d52bdbf2e68d78a",
+          "responseSha256": "7229de2a5f2d50396e45970449024ac9c1e74294768482c4e603640721faa805",
+          "requestVerified": true,
+          "responseVerified": true,
+          "receiptStatus": "received",
+          "httpStatus": 200,
+          "errorType": null,
+          "generationId": "gen-1797171272-7HjZW6preIrOM19oYvEG",
+          "model": "meta/muse-ember-1.1:free",
+          "provider": "Meta",
+          "usage": {
+            "input": 4711,
+            "output": 3214,
+            "total": 7925,
+            "reasoning": 2310,
+            "cachedInput": 4596,
+            "invalidSubcounts": [],
+            "cost": 0
+          },
+          "usageSource": "response",
+          "usageVerified": true,
+          "providerSeconds": 23.51077474799999,
+          "declaredRecallCalls": 0,
+          "tools": [],
+          "issues": [],
+          "identityVerified": true,
+          "transportComplete": true,
+          "window": {
+            "startOffsetSeconds": 140.70865002899998,
+            "finishOffsetSeconds": 164.219949658,
+            "clock": "monotonic-campaign-relative"
+          }
+        }
+      ],
+      "issues": []
+    },
+    {
+      "case": "tap-mixed-triage",
+      "arm": "candidate",
+      "repetition": 3,
+      "path": "execution/tasks/tap-mixed-triage/r3-candidate",
+      "metadataPresent": true,
+      "recordedStatus": "answered",
+      "finalTextPresent": true,
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "qualityStatus": "pending_offline_blind",
+      "consumption": {
+        "attemptedRequests": 1,
+        "knownTokens": {
+          "input": 4711,
+          "output": 3221,
+          "total": 7932
+        },
+        "requestsWithUnknownUsage": 0,
+        "requestsWithUnverifiedUsage": 0,
+        "knownReasoningTokens": 2310,
+        "knownCachedInputTokens": 4596,
+        "requestsWithUnknownReasoning": 0,
+        "requestsWithUnknownCachedInput": 0,
+        "knownReportedCost": 0.0,
+        "requestsWithUnknownCost": 0,
+        "knownProviderSeconds": 23.631098011999967,
+        "requestsWithUnknownLatency": 0,
+        "declaredRecallCalls": 0,
+        "recallsByKind": {
+          "full": 0,
+          "range": 0,
+          "literal": 0
+        },
+        "recallOperations": 0,
+        "executedRecalls": 0,
+        "knownRecallSeconds": 0.0,
+        "executedRecallsWithUnknownLatency": 0,
+        "knownTaskSeconds": 23.632521593999996,
+        "recordedTasksWithUnknownLatency": 0,
+        "attemptedTasksWithoutMetadata": 0
+      },
+      "calls": [
+        {
+          "path": "execution/tasks/tap-mixed-triage/r3-candidate/call-1",
+          "requestSha256": "76726cad21330b980ea077d56d81e5b2b3929a47ed96379c5d52bdbf2e68d78a",
+          "responseSha256": "876be5c28c681e7d38264a27e566233b3d8428d80eb18daec47ba1a63f90a407",
+          "requestVerified": true,
+          "responseVerified": true,
+          "receiptStatus": "received",
+          "httpStatus": 200,
+          "errorType": null,
+          "generationId": "gen-1797171295-SdoCDyn7ZFHKDn2WtdC4",
+          "model": "meta/muse-ember-1.1:free",
+          "provider": "Meta",
+          "usage": {
+            "input": 4711,
+            "output": 3221,
+            "total": 7932,
+            "reasoning": 2310,
+            "cachedInput": 4596,
+            "invalidSubcounts": [],
+            "cost": 0
+          },
+          "usageSource": "response",
+          "usageVerified": true,
+          "providerSeconds": 23.631098011999967,
+          "declaredRecallCalls": 0,
+          "tools": [],
+          "issues": [],
+          "identityVerified": true,
+          "transportComplete": true,
+          "window": {
+            "startOffsetSeconds": 164.220981773,
+            "finishOffsetSeconds": 187.85254453099998,
+            "clock": "monotonic-campaign-relative"
+          }
+        }
+      ],
+      "issues": []
+    },
+    {
+      "case": "tap-mixed-triage",
+      "arm": "original",
+      "repetition": 3,
+      "path": "execution/tasks/tap-mixed-triage/r3-original",
+      "metadataPresent": true,
+      "recordedStatus": "answered",
+      "finalTextPresent": true,
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "qualityStatus": "pending_offline_blind",
+      "consumption": {
+        "attemptedRequests": 1,
+        "knownTokens": {
+          "input": 4711,
+          "output": 3216,
+          "total": 7927
+        },
+        "requestsWithUnknownUsage": 0,
+        "requestsWithUnverifiedUsage": 0,
+        "knownReasoningTokens": 2310,
+        "knownCachedInputTokens": 4596,
+        "requestsWithUnknownReasoning": 0,
+        "requestsWithUnknownCachedInput": 0,
+        "knownReportedCost": 0.0,
+        "requestsWithUnknownCost": 0,
+        "knownProviderSeconds": 31.47897069200002,
+        "requestsWithUnknownLatency": 0,
+        "declaredRecallCalls": 0,
+        "recallsByKind": {
+          "full": 0,
+          "range": 0,
+          "literal": 0
+        },
+        "recallOperations": 0,
+        "executedRecalls": 0,
+        "knownRecallSeconds": 0.0,
+        "executedRecallsWithUnknownLatency": 0,
+        "knownTaskSeconds": 31.48037236600004,
+        "recordedTasksWithUnknownLatency": 0,
+        "attemptedTasksWithoutMetadata": 0
+      },
+      "calls": [
+        {
+          "path": "execution/tasks/tap-mixed-triage/r3-original/call-1",
+          "requestSha256": "76726cad21330b980ea077d56d81e5b2b3929a47ed96379c5d52bdbf2e68d78a",
+          "responseSha256": "0b4b0b6f24347a520478ebd7759079cb9f44dbc8b0a75e6e4713e3bc6720de5c",
+          "requestVerified": true,
+          "responseVerified": true,
+          "receiptStatus": "received",
+          "httpStatus": 200,
+          "errorType": null,
+          "generationId": "gen-1797171319-2OJtSkE7YvHynonsaP0t",
+          "model": "meta/muse-ember-1.1:free",
+          "provider": "Meta",
+          "usage": {
+            "input": 4711,
+            "output": 3216,
+            "total": 7927,
+            "reasoning": 2310,
+            "cachedInput": 4596,
+            "invalidSubcounts": [],
+            "cost": 0
+          },
+          "usageSource": "response",
+          "usageVerified": true,
+          "providerSeconds": 31.47897069200002,
+          "declaredRecallCalls": 0,
+          "tools": [],
+          "issues": [],
+          "identityVerified": true,
+          "transportComplete": true,
+          "window": {
+            "startOffsetSeconds": 187.85364723499998,
+            "finishOffsetSeconds": 219.33314897399998,
+            "clock": "monotonic-campaign-relative"
+          }
+        }
+      ],
+      "issues": []
+    },
+    {
+      "case": "tap-mixed-triage",
+      "arm": "published",
+      "repetition": 3,
+      "path": "execution/tasks/tap-mixed-triage/r3-published",
+      "metadataPresent": true,
+      "recordedStatus": "answered",
+      "finalTextPresent": true,
+      "outcomeRecorded": true,
+      "completeFinalAnswer": true,
+      "qualityStatus": "pending_offline_blind",
+      "consumption": {
+        "attemptedRequests": 3,
+        "knownTokens": {
+          "input": 18259,
+          "output": 3697,
+          "total": 21956
+        },
+        "requestsWithUnknownUsage": 0,
+        "requestsWithUnverifiedUsage": 0,
+        "knownReasoningTokens": 2764,
+        "knownCachedInputTokens": 15708,
+        "requestsWithUnknownReasoning": 0,
+        "requestsWithUnknownCachedInput": 0,
+        "knownReportedCost": 0.0,
+        "requestsWithUnknownCost": 0,
+        "knownProviderSeconds": 29.97295282799996,
+        "requestsWithUnknownLatency": 0,
+        "declaredRecallCalls": 2,
+        "recallsByKind": {
+          "full": 0,
+          "range": 1,
+          "literal": 1
+        },
+        "recallOperations": 2,
+        "executedRecalls": 2,
+        "knownRecallSeconds": 0.15117914100000007,
+        "executedRecallsWithUnknownLatency": 0,
+        "knownTaskSeconds": 31.214417414000025,
+        "recordedTasksWithUnknownLatency": 0,
+        "attemptedTasksWithoutMetadata": 0
+      },
+      "calls": [
+        {
+          "path": "execution/tasks/tap-mixed-triage/r3-published/call-1",
+          "requestSha256": "8a225b2992141511fa10736ccf1065a7cefe06d78e671af31b09ae20a897f881",
+          "responseSha256": "e4ec98d83dd37c8bef24cd41706e662a9ea050a2305493eb9ae036f3896cd4cc",
+          "requestVerified": true,
+          "responseVerified": true,
+          "receiptStatus": "received",
+          "httpStatus": 200,
+          "errorType": null,
+          "generationId": "gen-1797171350-xbTWQM3UBNCiVBEAeCch",
+          "model": "meta/muse-ember-1.1:free",
+          "provider": "Meta",
+          "usage": {
+            "input": 4654,
+            "output": 1630,
+            "total": 6284,
+            "reasoning": 1448,
+            "cachedInput": 4596,
+            "invalidSubcounts": [],
+            "cost": 0
+          },
+          "usageSource": "response",
+          "usageVerified": true,
+          "providerSeconds": 12.041965995999988,
+          "declaredRecallCalls": 1,
+          "tools": [
+            {
+              "path": "execution/tasks/tap-mixed-triage/r3-published/call-1/tool-0",
+              "executed": true,
+              "exitCode": 0,
+              "kind": "literal",
+              "seconds": 0.075838406999992,
+              "issues": []
+            }
+          ],
+          "issues": [],
+          "identityVerified": true,
+          "transportComplete": true,
+          "window": {
+            "startOffsetSeconds": 219.334216926,
+            "finishOffsetSeconds": 231.376658152,
+            "clock": "monotonic-campaign-relative"
+          }
+        },
+        {
+          "path": "execution/tasks/tap-mixed-triage/r3-published/call-2",
+          "requestSha256": "5972e6b858fb3ca9bd95a0bea29a581d8b5607e245390bfe71b7e777f8b54867",
+          "responseSha256": "5ed668bf9e1654dc377e34c9be3cc9e446180702c1cacfd7e018529ab32f4d80",
+          "requestVerified": true,
+          "responseVerified": true,
+          "receiptStatus": "received",
+          "httpStatus": 200,
+          "errorType": null,
+          "generationId": "gen-1797171363-IaVVjCkbwURjNAbq2oPe",
+          "model": "meta/muse-ember-1.1:free",
+          "provider": "Meta",
+          "usage": {
+            "input": 6590,
+            "output": 221,
+            "total": 6811,
+            "reasoning": 138,
+            "cachedInput": 4596,
+            "invalidSubcounts": [],
+            "cost": 0
+          },
+          "usageSource": "response",
+          "usageVerified": true,
+          "providerSeconds": 1.9434803169999668,
+          "declaredRecallCalls": 1,
+          "tools": [
+            {
+              "path": "execution/tasks/tap-mixed-triage/r3-published/call-2/tool-0",
+              "executed": true,
+              "exitCode": 0,
+              "kind": "range",
+              "seconds": 0.07534073400000807,
+              "issues": []
+            }
+          ],
+          "issues": [],
+          "identityVerified": true,
+          "transportComplete": true,
+          "window": {
+            "startOffsetSeconds": 231.45854655800002,
+            "finishOffsetSeconds": 233.40249109799998,
+            "clock": "monotonic-campaign-relative"
+          }
+        },
+        {
+          "path": "execution/tasks/tap-mixed-triage/r3-published/call-3",
+          "requestSha256": "513bb25ec42167352de35e86fce4a4ffff9ad8bde01a7b656d5d90315127a266",
+          "responseSha256": "d20cfc828cb43d7adb42ff88aa2aa58340de118931fffcabef287f1962c8e09b",
+          "requestVerified": true,
+          "responseVerified": true,
+          "receiptStatus": "received",
+          "httpStatus": 200,
+          "errorType": null,
+          "generationId": "gen-1797171366-AT3k0PZLg5xtru52vVXb",
+          "model": "meta/muse-ember-1.1:free",
+          "provider": "Meta",
+          "usage": {
+            "input": 7015,
+            "output": 1846,
+            "total": 8861,
+            "reasoning": 1178,
+            "cachedInput": 6516,
+            "invalidSubcounts": [],
+            "cost": 0
+          },
+          "usageSource": "response",
+          "usageVerified": true,
+          "providerSeconds": 15.987506515000007,
+          "declaredRecallCalls": 0,
+          "tools": [],
+          "issues": [],
+          "identityVerified": true,
+          "transportComplete": true,
+          "window": {
+            "startOffsetSeconds": 234.55965212899997,
+            "finishOffsetSeconds": 250.547618585,
+            "clock": "monotonic-campaign-relative"
+          }
+        }
+      ],
+      "issues": []
+    }
+  ],
+  "blindReviewAnswers": 9
+}

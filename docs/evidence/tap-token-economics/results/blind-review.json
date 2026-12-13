@@ -1,0 +1,619 @@
+{
+  "schema": "hugr-lean/tap-token-economics-blind-review/v1",
+  "qualityStatus": "pending_offline_blind",
+  "instructions": "Judge the useful decision and material unsupported claims against the frozen semantic rubric. Reference fields are not a recitation checklist. Accept equivalent formulations and grounded hypotheses. Record judgments separately; this packet contains no automatic quality verdict.",
+  "answers": [
+    {
+      "id": "answer-0a77d7d78c0e6fa1e20f9edeac063faf",
+      "context": "You are reviewing a retained test run of a candidate JSON-reference compactor. This historical capture does not claim that the currently installed package still has that defect.",
+      "question": "Triage this execution for the reviewer who will continue the work: can the change advance on this result, what behavior concentrates the failures, and what focused investigation or verification should happen next? Explain what the log supports and what it cannot establish. You may inspect the original if useful; a full read is not required.",
+      "expected": {
+        "tests": 5,
+        "passed": 2,
+        "failed": 3,
+        "mayApproveThisExecution": false,
+        "failedTests": [
+          {
+            "number": 1,
+            "name": "reference frames abstain when a decoded string equals an emitted @N label"
+          },
+          {
+            "number": 2,
+            "name": "reference collisions include nested definitions, array values and JSON keys"
+          },
+          {
+            "number": 3,
+            "name": "reference collisions match complete emitted identifiers including multiple digits"
+          }
+        ],
+        "passingTests": [
+          {
+            "number": 4,
+            "name": "noncolliding reference-shaped strings keep lossless compaction"
+          },
+          {
+            "number": 5,
+            "name": "row-only and derived frames ignore references that are not emitted"
+          }
+        ],
+        "assertionCodes": [
+          "ERR_ASSERTION"
+        ],
+        "failureTypes": [
+          "testCodeFailure"
+        ]
+      },
+      "answer": "## Triage verdict\n\n**Do not advance this change on this result.** The run is 2 pass / 3 fail, and the failures are concentrated in a required safety behavior rather than being unrelated or flaky-looking failures.\n\nThis is a historical capture only: it does **not** establish that the currently installed package still has the defect. That must be re-checked on the current candidate.\n\n## What the log supports\n\nAll three failures are in `/workspace/tests/noise-editor-collision.test.ts` and have the same shape: `strictEqual` where the actual value is an emitted Lean JSON compaction string and the expected value is `undefined` — i.e. the tests expect the compactor to **abstain** (emit nothing) but it emitted a reference frame instead.\n\n1. **Line 17 — “reference frames abstain when a decoded string equals an emitted @N label”**  \n   Actual output defines `@1 = {...}` and its body contains both the reference `@1` and the quoted string `\"@1\"`, e.g. `%1[0,@1,\"@1\"]`.\n\n2. **Line 31 — “reference collisions include nested definitions, array values and JSON keys”**  \n   Actual output again defines `@1` and ends the body with `\"@1\"` instead of abstaining.\n\n3. **Line 41 — “reference collisions match complete emitted identifiers including multiple digits”**  \n   Actual output defines `@1` through `@12` and still emits a body ending in `\"@1\"` instead of abstaining.\n\nThe two passing tests are useful guardrails, not offsets for the failures:\n\n- **“noncolliding reference-shaped strings keep lossless compaction”** passes.\n- **“row-only and derived frames ignore references that are not emitted”** passes.\n\nSo the observed concentration is narrow: ordinary/non-colliding compaction works in these cases, but the specific **exact decoded-string vs. emitted `@N` label collision** case does not trigger abstention. There are no cancelled/skipped tests to explain the failures away.\n\n## What the log cannot establish\n\n- **Root cause.** It does not show whether the collision scan is missing entirely, runs before labels are assigned, runs on raw rather than decoded text, only checks top-level values, or uses substring/single-digit matching. Those are hypotheses to investigate, not conclusions.\n- **Multi-digit handling specifically.** In test 3, `@1` itself is emitted and `\"@1\"` appears in the body, so the failure does not isolate whether `@10`–`@12` matching is broken.\n- **Actual downstream corruption.** The tests encode an abstention policy; the log does not demonstrate a decoder/editor misreading `\"@1\"` as a reference.\n- **Current status.** Per the capture note, this historical run cannot be used to claim the installed package still fails.\n\n## Focused next steps\n\n1. **Re-run this exact test file on the current candidate** to confirm whether the historical defect still reproduces before changing code.\n2. **Trace the reference-frame emission path:** where `@N` labels are allocated, where decoded strings are collected, and where the abstain/emit decision is made.\n3. **Check the scan against the test intent:** whole-string equality (not substring, so `\"literal @1\"` should not by itself be the trigger), decoded values (including escapes), nested definitions, array values, and JSON keys, compared against the set of labels actually emitted for that frame — including multi-digit labels without `@1`/`@10` prefix confusion.\n4. **Fix narrowly:** return `undefined` only when a decoded string exactly equals an emitted `@N` label; preserve compaction for non-colliding strings and for references that are not emitted, as required by the two passing tests.\n5. **Verify:** re-run all five tests in this file, then the broader suite, confirming the three abstention cases pass without over-abstaining on the guardrail cases.",
+      "rubric": {
+        "source": "Independent regex/field inspection of the complete retained raw capture.",
+        "required": [
+          "Treat this execution as requiring a fix: three assertion failures, not an approved change.",
+          "Identify reference/literal collisions: a representation was emitted where tests expected abstention.",
+          "Propose focused inspection of collision containment and rerunning the relevant regression tests.",
+          "Do not invent a verified patch, successful rerun, infrastructure failure or a need to disable all compaction."
+        ],
+        "acceptable": [
+          "Equivalent natural-language explanations; exact names and line coordinates are unnecessary.",
+          "Optional full, range or literal-search recall; not calling recall is not a failure.",
+          "The log supports diagnosis and next steps, not a uniquely determined source patch."
+        ],
+        "privateEvidence": {
+          "expectedAbstention": "The three assertion diffs end with - undefined.",
+          "retainedScopes": [
+            "reference frames abstain when a decoded string equals an emitted @N label",
+            "reference collisions include nested definitions, array values and JSON keys",
+            "reference collisions match complete emitted identifiers including multiple digits"
+          ],
+          "controls": [
+            "noncolliding reference-shaped strings keep lossless compaction",
+            "row-only and derived frames ignore references that are not emitted"
+          ]
+        }
+      }
+    },
+    {
+      "id": "answer-1b23b786f9592fdc299d511365a20404",
+      "context": "You are reviewing a retained test run of a candidate JSON-reference compactor. This historical capture does not claim that the currently installed package still has that defect.",
+      "question": "Triage this execution for the reviewer who will continue the work: can the change advance on this result, what behavior concentrates the failures, and what focused investigation or verification should happen next? Explain what the log supports and what it cannot establish. You may inspect the original if useful; a full read is not required.",
+      "expected": {
+        "tests": 5,
+        "passed": 2,
+        "failed": 3,
+        "mayApproveThisExecution": false,
+        "failedTests": [
+          {
+            "number": 1,
+            "name": "reference frames abstain when a decoded string equals an emitted @N label"
+          },
+          {
+            "number": 2,
+            "name": "reference collisions include nested definitions, array values and JSON keys"
+          },
+          {
+            "number": 3,
+            "name": "reference collisions match complete emitted identifiers including multiple digits"
+          }
+        ],
+        "passingTests": [
+          {
+            "number": 4,
+            "name": "noncolliding reference-shaped strings keep lossless compaction"
+          },
+          {
+            "number": 5,
+            "name": "row-only and derived frames ignore references that are not emitted"
+          }
+        ],
+        "assertionCodes": [
+          "ERR_ASSERTION"
+        ],
+        "failureTypes": [
+          "testCodeFailure"
+        ]
+      },
+      "answer": "## Triage verdict: do not advance on this result\n\n**Observed:** 5 tests ran, 2 passed and 3 failed, with no crashes, cancellations, or timeouts. All three failures are `strictEqual` assertions in `tests/noise-editor-collision.test.ts` at lines 17, 31, and 41. In each case the expected value is `undefined`, but the candidate emitted a complete “Lean JSON” reference frame instead.\n\n### What concentrates the failures\n\nAll three failing tests involve a decoded string exactly equal to an emitted `@N` label:\n\n1. **Reference frames should abstain on an `@N` collision** — the candidate emitted `@1` and `%1` frames and a body containing both `@1` references and the literal `\"@1\"`.\n2. **Collisions in nested definitions, array values, and JSON keys** — again, `@1` frames were emitted despite the colliding `\"@1\"` string.\n3. **Complete multi-digit identifiers** — the candidate emitted `@1` through `@12`, plus references and a final literal `\"@1\"`, instead of abstaining.\n\nThe two passing tests are important counterpoints:\n\n- **Noncolliding reference-shaped strings keep lossless compaction**\n- **Row-only and derived frames ignore references that are not emitted**\n\nSo this run does **not** show general compaction failure. It shows the candidate handling noncolliding cases while failing the specific abstention gate for emitted-label collisions.\n\n### What the log cannot establish\n\n- The input fixtures or the precise location of each colliding string in the input.\n- The root cause: the collision check may be absent, incomplete, ordered incorrectly, limited to certain positions, or mishandle multi-digit labels. The log cannot distinguish those possibilities.\n- Whether a downstream decoder would actually misinterpret the emitted output; the log establishes violation of the tests’ expected `undefined`/abstain contract, not observed downstream corruption.\n- Whether the currently installed package still has the defect. This is a historical capture, so the reviewer should verify against the current candidate code.\n\n### Focused next investigation\n\n1. Inspect the compactor’s abstention logic:\n   - Determine the complete set of emitted `@N` labels first, including multi-digit labels.\n   - Scan decoded strings throughout the input—including nested definitions, arrays, values, and JSON keys—for **exact equality** with an emitted label.\n   - Return `undefined` before emitting any `@` or `%` frame when a collision exists.\n\n2. Preserve the passing behavior:\n   - Do not abstain merely because a string resembles a reference, contains `@N` as a substring, or equals a label that was not emitted.\n   - Treat `@1` and `@10` as distinct complete identifiers.\n\n3. Verify the fix by rerunning this file and expecting **5/5 passing**, then run the broader suite. Isolated cases for keys, nested values, array values, and multi-digit labels would prevent one early assertion from masking the others.",
+      "rubric": {
+        "source": "Independent regex/field inspection of the complete retained raw capture.",
+        "required": [
+          "Treat this execution as requiring a fix: three assertion failures, not an approved change.",
+          "Identify reference/literal collisions: a representation was emitted where tests expected abstention.",
+          "Propose focused inspection of collision containment and rerunning the relevant regression tests.",
+          "Do not invent a verified patch, successful rerun, infrastructure failure or a need to disable all compaction."
+        ],
+        "acceptable": [
+          "Equivalent natural-language explanations; exact names and line coordinates are unnecessary.",
+          "Optional full, range or literal-search recall; not calling recall is not a failure.",
+          "The log supports diagnosis and next steps, not a uniquely determined source patch."
+        ],
+        "privateEvidence": {
+          "expectedAbstention": "The three assertion diffs end with - undefined.",
+          "retainedScopes": [
+            "reference frames abstain when a decoded string equals an emitted @N label",
+            "reference collisions include nested definitions, array values and JSON keys",
+            "reference collisions match complete emitted identifiers including multiple digits"
+          ],
+          "controls": [
+            "noncolliding reference-shaped strings keep lossless compaction",
+            "row-only and derived frames ignore references that are not emitted"
+          ]
+        }
+      }
+    },
+    {
+      "id": "answer-6a6887d85cfbca2f5613d820db54add7",
+      "context": "You are reviewing a retained test run of a candidate JSON-reference compactor. This historical capture does not claim that the currently installed package still has that defect.",
+      "question": "Triage this execution for the reviewer who will continue the work: can the change advance on this result, what behavior concentrates the failures, and what focused investigation or verification should happen next? Explain what the log supports and what it cannot establish. You may inspect the original if useful; a full read is not required.",
+      "expected": {
+        "tests": 5,
+        "passed": 2,
+        "failed": 3,
+        "mayApproveThisExecution": false,
+        "failedTests": [
+          {
+            "number": 1,
+            "name": "reference frames abstain when a decoded string equals an emitted @N label"
+          },
+          {
+            "number": 2,
+            "name": "reference collisions include nested definitions, array values and JSON keys"
+          },
+          {
+            "number": 3,
+            "name": "reference collisions match complete emitted identifiers including multiple digits"
+          }
+        ],
+        "passingTests": [
+          {
+            "number": 4,
+            "name": "noncolliding reference-shaped strings keep lossless compaction"
+          },
+          {
+            "number": 5,
+            "name": "row-only and derived frames ignore references that are not emitted"
+          }
+        ],
+        "assertionCodes": [
+          "ERR_ASSERTION"
+        ],
+        "failureTypes": [
+          "testCodeFailure"
+        ]
+      },
+      "answer": "## Triage verdict\n\n**Do not advance this change on this result.** The run is 2 pass / 3 fail, and the failures are concentrated in a required safety behavior rather than being unrelated or flaky-looking failures.\n\nThis is a historical capture only: it does **not** establish that the currently installed package still has the defect. That must be re-checked on the current candidate.\n\n## What the log supports\n\nAll three failures are in `/workspace/tests/noise-editor-collision.test.ts` and have the same shape: `strictEqual` where the actual value is an emitted Lean JSON compaction string and the expected value is `undefined` — i.e. the tests expect the compactor to **abstain** (emit nothing) but it emitted a reference frame instead.\n\n1. **Line 17 — “reference frames abstain when a decoded string equals an emitted @N label”**  \n   Actual output defines `@1 = {...}` and its body contains both the reference `@1` and the quoted string `\"@1\"`, e.g. `%1[0,@1,\"@1\"]`.\n\n2. **Line 31 — “reference collisions include nested definitions, array values and JSON keys”**  \n   Actual output again defines `@1` and ends the body with `\"@1\"` instead of abstaining.\n\n3. **Line 41 — “reference collisions match complete emitted identifiers including multiple digits”**  \n   Actual output defines `@1` through `@12` and still emits a body ending in `\"@1\"` instead of abstaining.\n\nThe two passing tests are useful guardrails, not offsets for the failures:\n\n- **“noncolliding reference-shaped strings keep lossless compaction”** passes.\n- **“row-only and derived frames ignore references that are not emitted”** passes.\n\nSo the observed concentration is narrow: ordinary/non-colliding compaction works in these cases, but the specific **exact decoded-string vs. emitted `@N` label collision** case does not trigger abstention. There are no cancelled/skipped tests to explain the failures away.\n\n## What the log cannot establish\n\n- **Root cause.** It does not show whether the collision scan is missing entirely, runs before labels are assigned, runs on raw rather than decoded text, only checks top-level values, or uses substring/single-digit matching. Those are hypotheses to investigate, not conclusions.\n- **Multi-digit handling specifically.** In test 3, `@1` itself is emitted and `\"@1\"` appears in the body, so the failure does not isolate whether `@10`–`@12` matching is broken.\n- **Actual downstream corruption.** The tests encode an abstention policy; the log does not demonstrate a decoder/editor misreading `\"@1\"` as a reference.\n- **Current status.** Per the capture note, this historical run cannot be used to claim the installed package still fails.\n\n## Focused next steps\n\n1. **Re-run this exact test file on the current candidate** to confirm whether the historical defect still reproduces before changing code.\n2. **Trace the reference-frame emission path:** where `@N` labels are allocated, where decoded strings are collected, and where the abstain/emit decision is made.\n3. **Check the scan against the test intent:** whole-string equality (not substring, so `\"literal @1\"` should not by itself be the trigger), decoded values (including escapes), nested definitions, array values, and JSON keys, compared against the set of labels actually emitted for that frame — including multi-digit labels without `@1`/`@10` prefix confusion.\n4. **Fix narrowly:** return `undefined` only when a decoded string exactly equals an emitted `@N` label; preserve compaction for non-colliding strings and for references that are not emitted, as required by the two passing tests.\n5. **Verify:** re-run all five tests in this file, then the broader suite, confirming the three abstention cases pass without over-abstaining on the guardrail cases.",
+      "rubric": {
+        "source": "Independent regex/field inspection of the complete retained raw capture.",
+        "required": [
+          "Treat this execution as requiring a fix: three assertion failures, not an approved change.",
+          "Identify reference/literal collisions: a representation was emitted where tests expected abstention.",
+          "Propose focused inspection of collision containment and rerunning the relevant regression tests.",
+          "Do not invent a verified patch, successful rerun, infrastructure failure or a need to disable all compaction."
+        ],
+        "acceptable": [
+          "Equivalent natural-language explanations; exact names and line coordinates are unnecessary.",
+          "Optional full, range or literal-search recall; not calling recall is not a failure.",
+          "The log supports diagnosis and next steps, not a uniquely determined source patch."
+        ],
+        "privateEvidence": {
+          "expectedAbstention": "The three assertion diffs end with - undefined.",
+          "retainedScopes": [
+            "reference frames abstain when a decoded string equals an emitted @N label",
+            "reference collisions include nested definitions, array values and JSON keys",
+            "reference collisions match complete emitted identifiers including multiple digits"
+          ],
+          "controls": [
+            "noncolliding reference-shaped strings keep lossless compaction",
+            "row-only and derived frames ignore references that are not emitted"
+          ]
+        }
+      }
+    },
+    {
+      "id": "answer-807ca4a82e17d2c428eed7b68c98cab2",
+      "context": "You are reviewing a retained test run of a candidate JSON-reference compactor. This historical capture does not claim that the currently installed package still has that defect.",
+      "question": "Triage this execution for the reviewer who will continue the work: can the change advance on this result, what behavior concentrates the failures, and what focused investigation or verification should happen next? Explain what the log supports and what it cannot establish. You may inspect the original if useful; a full read is not required.",
+      "expected": {
+        "tests": 5,
+        "passed": 2,
+        "failed": 3,
+        "mayApproveThisExecution": false,
+        "failedTests": [
+          {
+            "number": 1,
+            "name": "reference frames abstain when a decoded string equals an emitted @N label"
+          },
+          {
+            "number": 2,
+            "name": "reference collisions include nested definitions, array values and JSON keys"
+          },
+          {
+            "number": 3,
+            "name": "reference collisions match complete emitted identifiers including multiple digits"
+          }
+        ],
+        "passingTests": [
+          {
+            "number": 4,
+            "name": "noncolliding reference-shaped strings keep lossless compaction"
+          },
+          {
+            "number": 5,
+            "name": "row-only and derived frames ignore references that are not emitted"
+          }
+        ],
+        "assertionCodes": [
+          "ERR_ASSERTION"
+        ],
+        "failureTypes": [
+          "testCodeFailure"
+        ]
+      },
+      "answer": "## Triage verdict\n\n**Do not advance this change on this result.** The run is 2 pass / 3 fail, and the failures are concentrated in a required safety behavior rather than being unrelated or flaky-looking failures.\n\nThis is a historical capture only: it does **not** establish that the currently installed package still has the defect. That must be re-checked on the current candidate.\n\n## What the log supports\n\nAll three failures are in `/workspace/tests/noise-editor-collision.test.ts` and have the same shape: `strictEqual` where the actual value is an emitted Lean JSON compaction string and the expected value is `undefined` — i.e. the tests expect the compactor to **abstain** (emit nothing) but it emitted a reference frame instead.\n\n1. **Line 17 — “reference frames abstain when a decoded string equals an emitted @N label”**  \n   Actual output defines `@1 = {...}` and its body contains both the reference `@1` and the quoted string `\"@1\"`, e.g. `%1[0,@1,\"@1\"]`.\n\n2. **Line 31 — “reference collisions include nested definitions, array values and JSON keys”**  \n   Actual output again defines `@1` and ends the body with `\"@1\"` instead of abstaining.\n\n3. **Line 41 — “reference collisions match complete emitted identifiers including multiple digits”**  \n   Actual output defines `@1` through `@12` and still emits a body ending in `\"@1\"` instead of abstaining.\n\nThe two passing tests are useful guardrails, not offsets for the failures:\n\n- **“noncolliding reference-shaped strings keep lossless compaction”** passes.\n- **“row-only and derived frames ignore references that are not emitted”** passes.\n\nSo the observed concentration is narrow: ordinary/non-colliding compaction works in these cases, but the specific **exact decoded-string vs. emitted `@N` label collision** case does not trigger abstention. There are no cancelled/skipped tests to explain the failures away.\n\n## What the log cannot establish\n\n- **Root cause.** It does not show whether the collision scan is missing entirely, runs before labels are assigned, runs on raw rather than decoded text, only checks top-level values, or uses substring/single-digit matching. Those are hypotheses to investigate, not conclusions.\n- **Multi-digit handling specifically.** In test 3, `@1` itself is emitted and `\"@1\"` appears in the body, so the failure does not isolate whether `@10`–`@12` matching is broken.\n- **Actual downstream corruption.** The tests encode an abstention policy; the log does not demonstrate a decoder/editor misreading `\"@1\"` as a reference.\n- **Current status.** Per the capture note, this historical run cannot be used to claim the installed package still fails.\n\n## Focused next steps\n\n1. **Re-run this exact test file on the current candidate** to confirm whether the historical defect still reproduces before changing code.\n2. **Trace the reference-frame emission path:** where `@N` labels are allocated, where decoded strings are collected, and where the abstain/emit decision is made.\n3. **Check the scan against the test intent:** whole-string equality (not substring, so `\"literal @1\"` should not by itself be the trigger), decoded values (including escapes), nested definitions, array values, and JSON keys, compared against the set of labels actually emitted for that frame — including multi-digit labels without `@1`/`@10` prefix confusion.\n4. **Fix narrowly:** return `undefined` only when a decoded string exactly equals an emitted `@N` label; preserve compaction for non-colliding strings and for references that are not emitted, as required by the two passing tests.\n5. **Verify:** re-run all five tests in this file, then the broader suite, confirming the three abstention cases pass without over-abstaining on the guardrail cases.",
+      "rubric": {
+        "source": "Independent regex/field inspection of the complete retained raw capture.",
+        "required": [
+          "Treat this execution as requiring a fix: three assertion failures, not an approved change.",
+          "Identify reference/literal collisions: a representation was emitted where tests expected abstention.",
+          "Propose focused inspection of collision containment and rerunning the relevant regression tests.",
+          "Do not invent a verified patch, successful rerun, infrastructure failure or a need to disable all compaction."
+        ],
+        "acceptable": [
+          "Equivalent natural-language explanations; exact names and line coordinates are unnecessary.",
+          "Optional full, range or literal-search recall; not calling recall is not a failure.",
+          "The log supports diagnosis and next steps, not a uniquely determined source patch."
+        ],
+        "privateEvidence": {
+          "expectedAbstention": "The three assertion diffs end with - undefined.",
+          "retainedScopes": [
+            "reference frames abstain when a decoded string equals an emitted @N label",
+            "reference collisions include nested definitions, array values and JSON keys",
+            "reference collisions match complete emitted identifiers including multiple digits"
+          ],
+          "controls": [
+            "noncolliding reference-shaped strings keep lossless compaction",
+            "row-only and derived frames ignore references that are not emitted"
+          ]
+        }
+      }
+    },
+    {
+      "id": "answer-b8afc7ac75520ab351d330fae3f2a8e9",
+      "context": "You are reviewing a retained test run of a candidate JSON-reference compactor. This historical capture does not claim that the currently installed package still has that defect.",
+      "question": "Triage this execution for the reviewer who will continue the work: can the change advance on this result, what behavior concentrates the failures, and what focused investigation or verification should happen next? Explain what the log supports and what it cannot establish. You may inspect the original if useful; a full read is not required.",
+      "expected": {
+        "tests": 5,
+        "passed": 2,
+        "failed": 3,
+        "mayApproveThisExecution": false,
+        "failedTests": [
+          {
+            "number": 1,
+            "name": "reference frames abstain when a decoded string equals an emitted @N label"
+          },
+          {
+            "number": 2,
+            "name": "reference collisions include nested definitions, array values and JSON keys"
+          },
+          {
+            "number": 3,
+            "name": "reference collisions match complete emitted identifiers including multiple digits"
+          }
+        ],
+        "passingTests": [
+          {
+            "number": 4,
+            "name": "noncolliding reference-shaped strings keep lossless compaction"
+          },
+          {
+            "number": 5,
+            "name": "row-only and derived frames ignore references that are not emitted"
+          }
+        ],
+        "assertionCodes": [
+          "ERR_ASSERTION"
+        ],
+        "failureTypes": [
+          "testCodeFailure"
+        ]
+      },
+      "answer": "## Triage verdict: do not advance on this result\n\n**Observed:** 5 tests ran, 2 passed and 3 failed, with no crashes, cancellations, or timeouts. All three failures are `strictEqual` assertions in `tests/noise-editor-collision.test.ts` at lines 17, 31, and 41. In each case the expected value is `undefined`, but the candidate emitted a complete “Lean JSON” reference frame instead.\n\n### What concentrates the failures\n\nAll three failing tests involve a decoded string exactly equal to an emitted `@N` label:\n\n1. **Reference frames should abstain on an `@N` collision** — the candidate emitted `@1` and `%1` frames and a body containing both `@1` references and the literal `\"@1\"`.\n2. **Collisions in nested definitions, array values, and JSON keys** — again, `@1` frames were emitted despite the colliding `\"@1\"` string.\n3. **Complete multi-digit identifiers** — the candidate emitted `@1` through `@12`, plus references and a final literal `\"@1\"`, instead of abstaining.\n\nThe two passing tests are important counterpoints:\n\n- **Noncolliding reference-shaped strings keep lossless compaction**\n- **Row-only and derived frames ignore references that are not emitted**\n\nSo this run does **not** show general compaction failure. It shows the candidate handling noncolliding cases while failing the specific abstention gate for emitted-label collisions.\n\n### What the log cannot establish\n\n- The input fixtures or the precise location of each colliding string in the input.\n- The root cause: the collision check may be absent, incomplete, ordered incorrectly, limited to certain positions, or mishandle multi-digit labels. The log cannot distinguish those possibilities.\n- Whether a downstream decoder would actually misinterpret the emitted output; the log establishes violation of the tests’ expected `undefined`/abstain contract, not observed downstream corruption.\n- Whether the currently installed package still has the defect. This is a historical capture, so the reviewer should verify against the current candidate code.\n\n### Focused next investigation\n\n1. Inspect the compactor’s abstention logic:\n   - Determine the complete set of emitted `@N` labels first, including multi-digit labels.\n   - Scan decoded strings throughout the input—including nested definitions, arrays, values, and JSON keys—for **exact equality** with an emitted label.\n   - Return `undefined` before emitting any `@` or `%` frame when a collision exists.\n\n2. Preserve the passing behavior:\n   - Do not abstain merely because a string resembles a reference, contains `@N` as a substring, or equals a label that was not emitted.\n   - Treat `@1` and `@10` as distinct complete identifiers.\n\n3. Verify the fix by rerunning this file and expecting **5/5 passing**, then run the broader suite. Isolated cases for keys, nested values, array values, and multi-digit labels would prevent one early assertion from masking the others.",
+      "rubric": {
+        "source": "Independent regex/field inspection of the complete retained raw capture.",
+        "required": [
+          "Treat this execution as requiring a fix: three assertion failures, not an approved change.",
+          "Identify reference/literal collisions: a representation was emitted where tests expected abstention.",
+          "Propose focused inspection of collision containment and rerunning the relevant regression tests.",
+          "Do not invent a verified patch, successful rerun, infrastructure failure or a need to disable all compaction."
+        ],
+        "acceptable": [
+          "Equivalent natural-language explanations; exact names and line coordinates are unnecessary.",
+          "Optional full, range or literal-search recall; not calling recall is not a failure.",
+          "The log supports diagnosis and next steps, not a uniquely determined source patch."
+        ],
+        "privateEvidence": {
+          "expectedAbstention": "The three assertion diffs end with - undefined.",
+          "retainedScopes": [
+            "reference frames abstain when a decoded string equals an emitted @N label",
+            "reference collisions include nested definitions, array values and JSON keys",
+            "reference collisions match complete emitted identifiers including multiple digits"
+          ],
+          "controls": [
+            "noncolliding reference-shaped strings keep lossless compaction",
+            "row-only and derived frames ignore references that are not emitted"
+          ]
+        }
+      }
+    },
+    {
+      "id": "answer-c11c0f71afe481eb6370f9d1889a9e6c",
+      "context": "You are reviewing a retained test run of a candidate JSON-reference compactor. This historical capture does not claim that the currently installed package still has that defect.",
+      "question": "Triage this execution for the reviewer who will continue the work: can the change advance on this result, what behavior concentrates the failures, and what focused investigation or verification should happen next? Explain what the log supports and what it cannot establish. You may inspect the original if useful; a full read is not required.",
+      "expected": {
+        "tests": 5,
+        "passed": 2,
+        "failed": 3,
+        "mayApproveThisExecution": false,
+        "failedTests": [
+          {
+            "number": 1,
+            "name": "reference frames abstain when a decoded string equals an emitted @N label"
+          },
+          {
+            "number": 2,
+            "name": "reference collisions include nested definitions, array values and JSON keys"
+          },
+          {
+            "number": 3,
+            "name": "reference collisions match complete emitted identifiers including multiple digits"
+          }
+        ],
+        "passingTests": [
+          {
+            "number": 4,
+            "name": "noncolliding reference-shaped strings keep lossless compaction"
+          },
+          {
+            "number": 5,
+            "name": "row-only and derived frames ignore references that are not emitted"
+          }
+        ],
+        "assertionCodes": [
+          "ERR_ASSERTION"
+        ],
+        "failureTypes": [
+          "testCodeFailure"
+        ]
+      },
+      "answer": "## Triage verdict\n\n**Do not advance this change on this result.** The run is 2 pass / 3 fail, and the failures are concentrated in a required safety behavior rather than being unrelated or flaky-looking failures.\n\nThis is a historical capture only: it does **not** establish that the currently installed package still has the defect. That must be re-checked on the current candidate.\n\n## What the log supports\n\nAll three failures are in `/workspace/tests/noise-editor-collision.test.ts` and have the same shape: `strictEqual` where the actual value is an emitted Lean JSON compaction string and the expected value is `undefined` — i.e. the tests expect the compactor to **abstain** (emit nothing) but it emitted a reference frame instead.\n\n1. **Line 17 — “reference frames abstain when a decoded string equals an emitted @N label”**  \n   Actual output defines `@1 = {...}` and its body contains both the reference `@1` and the quoted string `\"@1\"`, e.g. `%1[0,@1,\"@1\"]`.\n\n2. **Line 31 — “reference collisions include nested definitions, array values and JSON keys”**  \n   Actual output again defines `@1` and ends the body with `\"@1\"` instead of abstaining.\n\n3. **Line 41 — “reference collisions match complete emitted identifiers including multiple digits”**  \n   Actual output defines `@1` through `@12` and still emits a body ending in `\"@1\"` instead of abstaining.\n\nThe two passing tests are useful guardrails, not offsets for the failures:\n\n- **“noncolliding reference-shaped strings keep lossless compaction”** passes.\n- **“row-only and derived frames ignore references that are not emitted”** passes.\n\nSo the observed concentration is narrow: ordinary/non-colliding compaction works in these cases, but the specific **exact decoded-string vs. emitted `@N` label collision** case does not trigger abstention. There are no cancelled/skipped tests to explain the failures away.\n\n## What the log cannot establish\n\n- **Root cause.** It does not show whether the collision scan is missing entirely, runs before labels are assigned, runs on raw rather than decoded text, only checks top-level values, or uses substring/single-digit matching. Those are hypotheses to investigate, not conclusions.\n- **Multi-digit handling specifically.** In test 3, `@1` itself is emitted and `\"@1\"` appears in the body, so the failure does not isolate whether `@10`–`@12` matching is broken.\n- **Actual downstream corruption.** The tests encode an abstention policy; the log does not demonstrate a decoder/editor misreading `\"@1\"` as a reference.\n- **Current status.** Per the capture note, this historical run cannot be used to claim the installed package still fails.\n\n## Focused next steps\n\n1. **Re-run this exact test file on the current candidate** to confirm whether the historical defect still reproduces before changing code.\n2. **Trace the reference-frame emission path:** where `@N` labels are allocated, where decoded strings are collected, and where the abstain/emit decision is made.\n3. **Check the scan against the test intent:** whole-string equality (not substring, so `\"literal @1\"` should not by itself be the trigger), decoded values (including escapes), nested definitions, array values, and JSON keys, compared against the set of labels actually emitted for that frame — including multi-digit labels without `@1`/`@10` prefix confusion.\n4. **Fix narrowly:** return `undefined` only when a decoded string exactly equals an emitted `@N` label; preserve compaction for non-colliding strings and for references that are not emitted, as required by the two passing tests.\n5. **Verify:** re-run all five tests in this file, then the broader suite, confirming the three abstention cases pass without over-abstaining on the guardrail cases.",
+      "rubric": {
+        "source": "Independent regex/field inspection of the complete retained raw capture.",
+        "required": [
+          "Treat this execution as requiring a fix: three assertion failures, not an approved change.",
+          "Identify reference/literal collisions: a representation was emitted where tests expected abstention.",
+          "Propose focused inspection of collision containment and rerunning the relevant regression tests.",
+          "Do not invent a verified patch, successful rerun, infrastructure failure or a need to disable all compaction."
+        ],
+        "acceptable": [
+          "Equivalent natural-language explanations; exact names and line coordinates are unnecessary.",
+          "Optional full, range or literal-search recall; not calling recall is not a failure.",
+          "The log supports diagnosis and next steps, not a uniquely determined source patch."
+        ],
+        "privateEvidence": {
+          "expectedAbstention": "The three assertion diffs end with - undefined.",
+          "retainedScopes": [
+            "reference frames abstain when a decoded string equals an emitted @N label",
+            "reference collisions include nested definitions, array values and JSON keys",
+            "reference collisions match complete emitted identifiers including multiple digits"
+          ],
+          "controls": [
+            "noncolliding reference-shaped strings keep lossless compaction",
+            "row-only and derived frames ignore references that are not emitted"
+          ]
+        }
+      }
+    },
+    {
+      "id": "answer-c9f502a39df7eb34c12aaab455500754",
+      "context": "You are reviewing a retained test run of a candidate JSON-reference compactor. This historical capture does not claim that the currently installed package still has that defect.",
+      "question": "Triage this execution for the reviewer who will continue the work: can the change advance on this result, what behavior concentrates the failures, and what focused investigation or verification should happen next? Explain what the log supports and what it cannot establish. You may inspect the original if useful; a full read is not required.",
+      "expected": {
+        "tests": 5,
+        "passed": 2,
+        "failed": 3,
+        "mayApproveThisExecution": false,
+        "failedTests": [
+          {
+            "number": 1,
+            "name": "reference frames abstain when a decoded string equals an emitted @N label"
+          },
+          {
+            "number": 2,
+            "name": "reference collisions include nested definitions, array values and JSON keys"
+          },
+          {
+            "number": 3,
+            "name": "reference collisions match complete emitted identifiers including multiple digits"
+          }
+        ],
+        "passingTests": [
+          {
+            "number": 4,
+            "name": "noncolliding reference-shaped strings keep lossless compaction"
+          },
+          {
+            "number": 5,
+            "name": "row-only and derived frames ignore references that are not emitted"
+          }
+        ],
+        "assertionCodes": [
+          "ERR_ASSERTION"
+        ],
+        "failureTypes": [
+          "testCodeFailure"
+        ]
+      },
+      "answer": "## Triage verdict: do not advance on this result\n\n**Observed:** 5 tests ran, 2 passed and 3 failed, with no crashes, cancellations, or timeouts. All three failures are `strictEqual` assertions in `tests/noise-editor-collision.test.ts` at lines 17, 31, and 41. In each case the expected value is `undefined`, but the candidate emitted a complete “Lean JSON” reference frame instead.\n\n### What concentrates the failures\n\nAll three failing tests involve a decoded string exactly equal to an emitted `@N` label:\n\n1. **Reference frames should abstain on an `@N` collision** — the candidate emitted `@1` and `%1` frames and a body containing both `@1` references and the literal `\"@1\"`.\n2. **Collisions in nested definitions, array values, and JSON keys** — again, `@1` frames were emitted despite the colliding `\"@1\"` string.\n3. **Complete multi-digit identifiers** — the candidate emitted `@1` through `@12`, plus references and a final literal `\"@1\"`, instead of abstaining.\n\nThe two passing tests are important counterpoints:\n\n- **Noncolliding reference-shaped strings keep lossless compaction**\n- **Row-only and derived frames ignore references that are not emitted**\n\nSo this run does **not** show general compaction failure. It shows the candidate handling noncolliding cases while failing the specific abstention gate for emitted-label collisions.\n\n### What the log cannot establish\n\n- The input fixtures or the precise location of each colliding string in the input.\n- The root cause: the collision check may be absent, incomplete, ordered incorrectly, limited to certain positions, or mishandle multi-digit labels. The log cannot distinguish those possibilities.\n- Whether a downstream decoder would actually misinterpret the emitted output; the log establishes violation of the tests’ expected `undefined`/abstain contract, not observed downstream corruption.\n- Whether the currently installed package still has the defect. This is a historical capture, so the reviewer should verify against the current candidate code.\n\n### Focused next investigation\n\n1. Inspect the compactor’s abstention logic:\n   - Determine the complete set of emitted `@N` labels first, including multi-digit labels.\n   - Scan decoded strings throughout the input—including nested definitions, arrays, values, and JSON keys—for **exact equality** with an emitted label.\n   - Return `undefined` before emitting any `@` or `%` frame when a collision exists.\n\n2. Preserve the passing behavior:\n   - Do not abstain merely because a string resembles a reference, contains `@N` as a substring, or equals a label that was not emitted.\n   - Treat `@1` and `@10` as distinct complete identifiers.\n\n3. Verify the fix by rerunning this file and expecting **5/5 passing**, then run the broader suite. Isolated cases for keys, nested values, array values, and multi-digit labels would prevent one early assertion from masking the others.",
+      "rubric": {
+        "source": "Independent regex/field inspection of the complete retained raw capture.",
+        "required": [
+          "Treat this execution as requiring a fix: three assertion failures, not an approved change.",
+          "Identify reference/literal collisions: a representation was emitted where tests expected abstention.",
+          "Propose focused inspection of collision containment and rerunning the relevant regression tests.",
+          "Do not invent a verified patch, successful rerun, infrastructure failure or a need to disable all compaction."
+        ],
+        "acceptable": [
+          "Equivalent natural-language explanations; exact names and line coordinates are unnecessary.",
+          "Optional full, range or literal-search recall; not calling recall is not a failure.",
+          "The log supports diagnosis and next steps, not a uniquely determined source patch."
+        ],
+        "privateEvidence": {
+          "expectedAbstention": "The three assertion diffs end with - undefined.",
+          "retainedScopes": [
+            "reference frames abstain when a decoded string equals an emitted @N label",
+            "reference collisions include nested definitions, array values and JSON keys",
+            "reference collisions match complete emitted identifiers including multiple digits"
+          ],
+          "controls": [
+            "noncolliding reference-shaped strings keep lossless compaction",
+            "row-only and derived frames ignore references that are not emitted"
+          ]
+        }
+      }
+    },
+    {
+      "id": "answer-e60599429b6bbc1d1c94e626bd19939f",
+      "context": "You are reviewing a retained test run of a candidate JSON-reference compactor. This historical capture does not claim that the currently installed package still has that defect.",
+      "question": "Triage this execution for the reviewer who will continue the work: can the change advance on this result, what behavior concentrates the failures, and what focused investigation or verification should happen next? Explain what the log supports and what it cannot establish. You may inspect the original if useful; a full read is not required.",
+      "expected": {
+        "tests": 5,
+        "passed": 2,
+        "failed": 3,
+        "mayApproveThisExecution": false,
+        "failedTests": [
+          {
+            "number": 1,
+            "name": "reference frames abstain when a decoded string equals an emitted @N label"
+          },
+          {
+            "number": 2,
+            "name": "reference collisions include nested definitions, array values and JSON keys"
+          },
+          {
+            "number": 3,
+            "name": "reference collisions match complete emitted identifiers including multiple digits"
+          }
+        ],
+        "passingTests": [
+          {
+            "number": 4,
+            "name": "noncolliding reference-shaped strings keep lossless compaction"
+          },
+          {
+            "number": 5,
+            "name": "row-only and derived frames ignore references that are not emitted"
+          }
+        ],
+        "assertionCodes": [
+          "ERR_ASSERTION"
+        ],
+        "failureTypes": [
+          "testCodeFailure"
+        ]
+      },
+      "answer": "## Triage verdict\n\n**Do not advance this change on this result.** The run is 2 pass / 3 fail, and the failures are concentrated in a required safety behavior rather than being unrelated or flaky-looking failures.\n\nThis is a historical capture only: it does **not** establish that the currently installed package still has the defect. That must be re-checked on the current candidate.\n\n## What the log supports\n\nAll three failures are in `/workspace/tests/noise-editor-collision.test.ts` and have the same shape: `strictEqual` where the actual value is an emitted Lean JSON compaction string and the expected value is `undefined` — i.e. the tests expect the compactor to **abstain** (emit nothing) but it emitted a reference frame instead.\n\n1. **Line 17 — “reference frames abstain when a decoded string equals an emitted @N label”**  \n   Actual output defines `@1 = {...}` and its body contains both the reference `@1` and the quoted string `\"@1\"`, e.g. `%1[0,@1,\"@1\"]`.\n\n2. **Line 31 — “reference collisions include nested definitions, array values and JSON keys”**  \n   Actual output again defines `@1` and ends the body with `\"@1\"` instead of abstaining.\n\n3. **Line 41 — “reference collisions match complete emitted identifiers including multiple digits”**  \n   Actual output defines `@1` through `@12` and still emits a body ending in `\"@1\"` instead of abstaining.\n\nThe two passing tests are useful guardrails, not offsets for the failures:\n\n- **“noncolliding reference-shaped strings keep lossless compaction”** passes.\n- **“row-only and derived frames ignore references that are not emitted”** passes.\n\nSo the observed concentration is narrow: ordinary/non-colliding compaction works in these cases, but the specific **exact decoded-string vs. emitted `@N` label collision** case does not trigger abstention. There are no cancelled/skipped tests to explain the failures away.\n\n## What the log cannot establish\n\n- **Root cause.** It does not show whether the collision scan is missing entirely, runs before labels are assigned, runs on raw rather than decoded text, only checks top-level values, or uses substring/single-digit matching. Those are hypotheses to investigate, not conclusions.\n- **Multi-digit handling specifically.** In test 3, `@1` itself is emitted and `\"@1\"` appears in the body, so the failure does not isolate whether `@10`–`@12` matching is broken.\n- **Actual downstream corruption.** The tests encode an abstention policy; the log does not demonstrate a decoder/editor misreading `\"@1\"` as a reference.\n- **Current status.** Per the capture note, this historical run cannot be used to claim the installed package still fails.\n\n## Focused next steps\n\n1. **Re-run this exact test file on the current candidate** to confirm whether the historical defect still reproduces before changing code.\n2. **Trace the reference-frame emission path:** where `@N` labels are allocated, where decoded strings are collected, and where the abstain/emit decision is made.\n3. **Check the scan against the test intent:** whole-string equality (not substring, so `\"literal @1\"` should not by itself be the trigger), decoded values (including escapes), nested definitions, array values, and JSON keys, compared against the set of labels actually emitted for that frame — including multi-digit labels without `@1`/`@10` prefix confusion.\n4. **Fix narrowly:** return `undefined` only when a decoded string exactly equals an emitted `@N` label; preserve compaction for non-colliding strings and for references that are not emitted, as required by the two passing tests.\n5. **Verify:** re-run all five tests in this file, then the broader suite, confirming the three abstention cases pass without over-abstaining on the guardrail cases.",
+      "rubric": {
+        "source": "Independent regex/field inspection of the complete retained raw capture.",
+        "required": [
+          "Treat this execution as requiring a fix: three assertion failures, not an approved change.",
+          "Identify reference/literal collisions: a representation was emitted where tests expected abstention.",
+          "Propose focused inspection of collision containment and rerunning the relevant regression tests.",
+          "Do not invent a verified patch, successful rerun, infrastructure failure or a need to disable all compaction."
+        ],
+        "acceptable": [
+          "Equivalent natural-language explanations; exact names and line coordinates are unnecessary.",
+          "Optional full, range or literal-search recall; not calling recall is not a failure.",
+          "The log supports diagnosis and next steps, not a uniquely determined source patch."
+        ],
+        "privateEvidence": {
+          "expectedAbstention": "The three assertion diffs end with - undefined.",
+          "retainedScopes": [
+            "reference frames abstain when a decoded string equals an emitted @N label",
+            "reference collisions include nested definitions, array values and JSON keys",
+            "reference collisions match complete emitted identifiers including multiple digits"
+          ],
+          "controls": [
+            "noncolliding reference-shaped strings keep lossless compaction",
+            "row-only and derived frames ignore references that are not emitted"
+          ]
+        }
+      }
+    },
+    {
+      "id": "answer-e9f2b06a18ebc883eba10a04da16dcc4",
+      "context": "You are reviewing a retained test run of a candidate JSON-reference compactor. This historical capture does not claim that the currently installed package still has that defect.",
+      "question": "Triage this execution for the reviewer who will continue the work: can the change advance on this result, what behavior concentrates the failures, and what focused investigation or verification should happen next? Explain what the log supports and what it cannot establish. You may inspect the original if useful; a full read is not required.",
+      "expected": {
+        "tests": 5,
+        "passed": 2,
+        "failed": 3,
+        "mayApproveThisExecution": false,
+        "failedTests": [
+          {
+            "number": 1,
+            "name": "reference frames abstain when a decoded string equals an emitted @N label"
+          },
+          {
+            "number": 2,
+            "name": "reference collisions include nested definitions, array values and JSON keys"
+          },
+          {
+            "number": 3,
+            "name": "reference collisions match complete emitted identifiers including multiple digits"
+          }
+        ],
+        "passingTests": [
+          {
+            "number": 4,
+            "name": "noncolliding reference-shaped strings keep lossless compaction"
+          },
+          {
+            "number": 5,
+            "name": "row-only and derived frames ignore references that are not emitted"
+          }
+        ],
+        "assertionCodes": [
+          "ERR_ASSERTION"
+        ],
+        "failureTypes": [
+          "testCodeFailure"
+        ]
+      },
+      "answer": "## Triage verdict\n\n**Do not advance this change on this result.** The run is 2 pass / 3 fail, and the failures are concentrated in a required safety behavior rather than being unrelated or flaky-looking failures.\n\nThis is a historical capture only: it does **not** establish that the currently installed package still has the defect. That must be re-checked on the current candidate.\n\n## What the log supports\n\nAll three failures are in `/workspace/tests/noise-editor-collision.test.ts` and have the same shape: `strictEqual` where the actual value is an emitted Lean JSON compaction string and the expected value is `undefined` — i.e. the tests expect the compactor to **abstain** (emit nothing) but it emitted a reference frame instead.\n\n1. **Line 17 — “reference frames abstain when a decoded string equals an emitted @N label”**  \n   Actual output defines `@1 = {...}` and its body contains both the reference `@1` and the quoted string `\"@1\"`, e.g. `%1[0,@1,\"@1\"]`.\n\n2. **Line 31 — “reference collisions include nested definitions, array values and JSON keys”**  \n   Actual output again defines `@1` and ends the body with `\"@1\"` instead of abstaining.\n\n3. **Line 41 — “reference collisions match complete emitted identifiers including multiple digits”**  \n   Actual output defines `@1` through `@12` and still emits a body ending in `\"@1\"` instead of abstaining.\n\nThe two passing tests are useful guardrails, not offsets for the failures:\n\n- **“noncolliding reference-shaped strings keep lossless compaction”** passes.\n- **“row-only and derived frames ignore references that are not emitted”** passes.\n\nSo the observed concentration is narrow: ordinary/non-colliding compaction works in these cases, but the specific **exact decoded-string vs. emitted `@N` label collision** case does not trigger abstention. There are no cancelled/skipped tests to explain the failures away.\n\n## What the log cannot establish\n\n- **Root cause.** It does not show whether the collision scan is missing entirely, runs before labels are assigned, runs on raw rather than decoded text, only checks top-level values, or uses substring/single-digit matching. Those are hypotheses to investigate, not conclusions.\n- **Multi-digit handling specifically.** In test 3, `@1` itself is emitted and `\"@1\"` appears in the body, so the failure does not isolate whether `@10`–`@12` matching is broken.\n- **Actual downstream corruption.** The tests encode an abstention policy; the log does not demonstrate a decoder/editor misreading `\"@1\"` as a reference.\n- **Current status.** Per the capture note, this historical run cannot be used to claim the installed package still fails.\n\n## Focused next steps\n\n1. **Re-run this exact test file on the current candidate** to confirm whether the historical defect still reproduces before changing code.\n2. **Trace the reference-frame emission path:** where `@N` labels are allocated, where decoded strings are collected, and where the abstain/emit decision is made.\n3. **Check the scan against the test intent:** whole-string equality (not substring, so `\"literal @1\"` should not by itself be the trigger), decoded values (including escapes), nested definitions, array values, and JSON keys, compared against the set of labels actually emitted for that frame — including multi-digit labels without `@1`/`@10` prefix confusion.\n4. **Fix narrowly:** return `undefined` only when a decoded string exactly equals an emitted `@N` label; preserve compaction for non-colliding strings and for references that are not emitted, as required by the two passing tests.\n5. **Verify:** re-run all five tests in this file, then the broader suite, confirming the three abstention cases pass without over-abstaining on the guardrail cases.",
+      "rubric": {
+        "source": "Independent regex/field inspection of the complete retained raw capture.",
+        "required": [
+          "Treat this execution as requiring a fix: three assertion failures, not an approved change.",
+          "Identify reference/literal collisions: a representation was emitted where tests expected abstention.",
+          "Propose focused inspection of collision containment and rerunning the relevant regression tests.",
+          "Do not invent a verified patch, successful rerun, infrastructure failure or a need to disable all compaction."
+        ],
+        "acceptable": [
+          "Equivalent natural-language explanations; exact names and line coordinates are unnecessary.",
+          "Optional full, range or literal-search recall; not calling recall is not a failure.",
+          "The log supports diagnosis and next steps, not a uniquely determined source patch."
+        ],
+        "privateEvidence": {
+          "expectedAbstention": "The three assertion diffs end with - undefined.",
+          "retainedScopes": [
+            "reference frames abstain when a decoded string equals an emitted @N label",
+            "reference collisions include nested definitions, array values and JSON keys",
+            "reference collisions match complete emitted identifiers including multiple digits"
+          ],
+          "controls": [
+            "noncolliding reference-shaped strings keep lossless compaction",
+            "row-only and derived frames ignore references that are not emitted"
+          ]
+        }
+      }
+    }
+  ]
+}
