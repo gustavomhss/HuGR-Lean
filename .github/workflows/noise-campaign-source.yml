@@ -1,4 +1,4 @@
-name: Export exact public campaign source
+name: Prepare locked Linux development dependencies
 on:
   push:
     branches: [codex/noise-campaign-source-20261213]
@@ -6,32 +6,32 @@ on:
 permissions:
   contents: read
 jobs:
-  export:
+  dependencies:
     if: github.repository == 'gustavomhss/HuGR-Lean'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 0
+          ref: 6246fd95432c59e2afb1c11058702b5138a9e5b0
           persist-credentials: false
-      - name: Export the pinned public source and reachable Git history
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Export only locked development dependencies
         shell: bash
         run: |
           set -euo pipefail
-          base=6246fd95432c59e2afb1c11058702b5138a9e5b0
-          test "$(git rev-parse "$base^{tree}")" = 95265a912a575e4a319878e1e2bb83c9f16b1bba
-          git merge-base --is-ancestor "$base" HEAD
-          mkdir "$RUNNER_TEMP/noise-campaign-source"
-          git branch campaign-source-base "$base"
-          git bundle create "$RUNNER_TEMP/noise-campaign-source/source.bundle" campaign-source-base
-          git bundle verify "$RUNNER_TEMP/noise-campaign-source/source.bundle"
-          printf '%s\n' "$base" > "$RUNNER_TEMP/noise-campaign-source/base.txt"
-          cd "$RUNNER_TEMP/noise-campaign-source"
-          sha256sum source.bundle base.txt > SHA256SUMS
+          test "$(git rev-parse HEAD)" = 6246fd95432c59e2afb1c11058702b5138a9e5b0
+          mkdir "$RUNNER_TEMP/lean-locked-deps"
+          tar -czf "$RUNNER_TEMP/lean-locked-deps/node_modules.tar.gz" node_modules
+          sha256sum package-lock.json | cut -d' ' -f1 > "$RUNNER_TEMP/lean-locked-deps/package-lock.sha256"
+          cd "$RUNNER_TEMP/lean-locked-deps"
+          sha256sum node_modules.tar.gz > SHA256SUMS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: exact-noise-campaign-source
-          path: ${{ runner.temp }}/noise-campaign-source
+          name: lean-locked-linux-deps
+          path: ${{ runner.temp }}/lean-locked-deps
           if-no-files-found: error
           retention-days: 3
