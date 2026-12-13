@@ -28,14 +28,14 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/tap-economics-product"
           sudo apt-get update -qq
-          sudo apt-get install -y ruby python3 gcc strace
+          sudo apt-get install -y ruby python3 gcc strace zsh
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run structure
       - run: npm run typecheck
       - name: Complete general test partition
         run: |
           set -o pipefail
-          npm test 2>&1 | tee "$RUNNER_TEMP/tap-economics-product/general.tap"
+          node scripts/ci-test-partition.mjs general 2>&1 | tee "$RUNNER_TEMP/tap-economics-product/general.tap"
       - name: Mutation probes and exact restoration
         env:
           CANDIDATE_SHA: ${{ github.sha }}
@@ -76,7 +76,7 @@ jobs:
       - name: Complete retained research partition without model calls
         run: |
           set -o pipefail
-          npm run test:research 2>&1 | tee "$RUNNER_TEMP/tap-retained-tests/research.tap"
+          node scripts/ci-test-partition.mjs research 2>&1 | tee "$RUNNER_TEMP/tap-retained-tests/research.tap"
       - name: Preserve retained research checks
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
