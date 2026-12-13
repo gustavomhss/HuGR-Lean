@@ -24,3 +24,30 @@ node scripts/real-world/turbo-warnings.mjs /tmp/hexclave-47321529831.log
 The script selects the Turbo build report in job `lint_and_build (24)`, from the first Turbo startup notice through the successful totals. The preceding `pnpm pre` command is outside the measurement. It removes GitHub's job/step/timestamp metadata and reconstructs the native `::group::` / `::endgroup::` delimiters from the exported log. It passes the same complete UTF-8 report and literal command to the compiled CLI. The replay input SHA-256 is `12cabdea2a9cc0de21c7cc6c204bcaa835ea1814e918a87f7c7d93f87b675cee`. The rest of the workflow log is outside the measurement.
 
 The shell integration test separately checks the original `turbo build` arguments, the stderr version banner, and the warning index with diagnostic context on stdout. A smaller three-package workspace also exercised native Turbo 2.9.6 through Bash and the OpenCode 1.19.4 Bash tool. That local test selected Lean's activated Bash as OpenCode's shell, disabled plugins, and checked the result delivered to a local test model endpoint. Direct interactive terminal execution uses the native Turbo process. The large measurement is a replay of the hosted build report.
+
+## Unpublished shared-inventory successor to #274
+
+The retained #246 grouped 32-package stdout replay contains an identical
+contiguous 20-row artifact listing in all 32 task groups. Rather than
+encoding rows as vectors and ranges, the candidate displays the literal
+listing once, with explicit membership and a short in-task marker at the
+original position. Each other payload, including all original warnings,
+cache markers, build outcomes and unique inventory rows, stays in its task.
+The complete original stdout is stored and verified before publication.
+The supported artifact-list grammar is limited to the controlled historical
+producer's `artifact dist/... bytes=N` or `artifact build/... bytes=N`
+records. It is not a claim that arbitrary Turbo output is an artifact list.
+The existing complete-report parser supplies the admission gate; only exact
+contiguous identical lists may be shared. Unknown/different lists remain
+literal. The candidate changes only #274's exact grouped captured-shell
+route; default `turbo build` remains an offline comparison, not new native
+admission. The existing shipped routes are unchanged.
+
+The independent installed replay on the archived source (SHA-256
+`8c9955113b9d84f1a37b78b4ea4a8da42c10af2c60b18ad768b094594e0d286d`)
+checks every task's original payload, order, shared membership, footer,
+original stderr and byte-exact recall. It also changes one task's inventory
+and verifies that task keeps its distinct list. Five negative controls keep
+native stdout; a targeted mutation that incorrectly shares distinct lists
+is detected and restored. Source output size is separate from task tokens.
+No model inference or release qualification is implied.

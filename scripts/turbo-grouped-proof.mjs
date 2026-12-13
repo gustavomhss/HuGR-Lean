@@ -1,5 +1,6 @@
 // Installed replay of the retained PR #246 real Turbo grouped capture.
 import assert from "node:assert/strict";
+import { verifySharedInventory } from "./turbo-shared-oracle.mjs";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, existsSync } from "node:fs";
@@ -45,19 +46,12 @@ process.stderr.write(mode.stderr); process.stdout.write(fs.readFileSync(${JSON.s
     assert.equal(logged.length, before + 1); assert.deepEqual(JSON.parse(logged.at(-1)), args);
     const view = r.stdout.toString("utf8");
     if (transform) {
-      // Independent exact comparison of task blocks. Only recurring prefixes
-      // may change; every literal producer line and group/footer stays ordered.
-      const original = input.toString("utf8"), first = original.indexOf("::group::"), start = view.indexOf("::group::");
-      let name = "", initial = false;
-      const expected = original.slice(first).split("\n").map(line => {
-        if (line.startsWith("::group::")) { name = line.slice(9); initial = true; return line; }
-        if (line === "::endgroup::") { name = ""; return line; }
-        if (!name) return line;
-        assert.ok(line.startsWith(name + ": "));
-        if (initial) { initial = false; return line; }
-        return " " + line.slice(name.length + 2);
-      }).join("\n");
-      assert.equal(view.slice(start, view.indexOf("# original ")), expected, "all original payloads and task identities must survive");
+      // Independent comparison expands only the shared artifact list in the
+      // proof; the agent receives the literal list and task associations.
+      const original = input.toString("utf8");
+      const body = view.slice(0, view.lastIndexOf("# original "));
+      assert.deepEqual(verifySharedInventory(original, body, true), { tasks: 32, sharedLists: 1 });
+      assert.ok(r.stdout.length * 10 <= input.length * 3, "grouped fixture reduction floor missed");
       const id = /\[full output: hugr-lean recall ([0-9a-f]{32})\]\n$/u.exec(view)?.[1]; assert.ok(id);
       assert.ok(view.includes("# original " + input.length + " bytes SHA-256 " + sha(input)));
       const recovered = ok(process.execPath, [cli, "recall", id]).stdout;
@@ -67,6 +61,7 @@ process.stderr.write(mode.stderr); process.stdout.write(fs.readFileSync(${JSON.s
     results.push({ label, status, inputSha256: sha(input), inputBytes: input.length, visibleBytes: r.stdout.length, transformed: transform, recovered: transform });
   }
   observe("grouped", raw, 0, true);
+  observe("different-inventory", Buffer.from(raw.toString().replace("@lean/service-10:build: artifact dist/file-00.js bytes=50", "@lean/service-10:build: artifact dist/file-00.js bytes=52")), 0, true);
   observe("failure", raw, 7, false);
   observe("truncated", raw.subarray(0, raw.length - 20), 0, false);
   observe("wrong-task", Buffer.from(raw.toString().replace("@lean/service-10:build: artifact", "@lean/service-14:build: artifact")), 0, false);

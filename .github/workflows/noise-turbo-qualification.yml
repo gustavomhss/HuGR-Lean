@@ -19,7 +19,8 @@ jobs:
       - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA" && test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run structure && npm run typecheck && npm run build
-      - run: node --import tsx --test tests/profile-turbo.test.ts
+      - run: node --import tsx --test tests/profile-turbo.test.ts tests/turbo-shared-inventory.test.ts
+      - run: node scripts/turbo-shared-mutation.mjs
       - name: Replay retained capture with installed package and exact recall
         env:
           CANDIDATE_SHA: ${{ github.sha }}
