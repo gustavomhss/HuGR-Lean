@@ -669,3 +669,13 @@ make `dist/cli/shell.js` executable. Version 0.5.0 installs the `hugr-lean-shell
   and the relay continues streaming.
 - Process-group protection uses POSIX semantics. On Windows the executable delegates the
   invocation to `HUGR_LEAN_REAL_SHELL` or `ComSpec`.
+
+### Unpublished exact grouped Turbo candidate
+
+For the explicit Linux Bash document capture, the exact command
+`turbo build --log-order=grouped --log-prefix=task` may remove redundant
+plain prefixes only inside a matching open task group. The first prefix,
+all literal payloads, task order and native stderr remain intact; malformed,
+failed or unsupported captures stay native. The raw stdout is saved and
+verified before replacement and receives a recall footer. The original
+published Turbo routes and their fallback behavior remain unchanged.

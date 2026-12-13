@@ -230,3 +230,53 @@ test("keeps a modified startup notice and report completely intact", () => {
     "https://turborepo.dev/docs/telemetry", "", ""].join("\n");
   assert.ok(!("replacement" in filter(groupedObservation(notice + grouped))));
 });
+
+const groupedTaskCommand = "turbo build --log-order=grouped --log-prefix=task";
+const groupedTaskPrefix = (source: string): string => {
+  let name = "";
+  return source.split("\n").map(line => {
+    if (line.startsWith("::group::")) { name = line.slice(9); return line; }
+    if (line === "::endgroup::") { name = ""; return line; }
+    return name ? name + ": " + line : line;
+  }).join("\n");
+};
+
+test("Turbo grouped task prefixes fold only inside their original task group", () => {
+  // Real 2.9.6 grouped-with-task-prefix shape from PR #246; arbitrary task
+  // payload stays literal, including artifact paths and diagnostic context.
+  const source = grouped.replaceAll(inventory[0]!, "artifact dist/custom.js bytes=50")
+    .replaceAll("ℹ tsdown v0.22.14 powered by rolldown v1.1.2", "custom producer");
+  const input = groupedTaskPrefix(source);
+  const result = filter(groupedObservation(input, { command: groupedTaskCommand }));
+  assert.equal(result.status, "reduced");
+  if (result.status !== "reduced") assert.fail("grouped task prefix was not reduced");
+  const output = result.replacement.split("\nTask output\n").at(-1)!;
+  const actual = output.split("\n").filter(line => line.startsWith("::group::") || line === "::endgroup::" || line.startsWith("@lean/") || line.startsWith(" "));
+  for (const line of source.split("\n").filter(line => line.includes("artifact dist/custom.js") || line === context || line === diagnostic || line === crash))
+    assert.ok(actual.some(row => row.endsWith(line)), "original task payload changed");
+  assert.ok(output.includes("::group::@lean/api:build\n@lean/api:build: cache miss"));
+  assert.ok(output.includes("::group::@lean/web:build\n@lean/web:build: cache hit"));
+  assert.equal((output.match(/::group::/gu) ?? []).length, 2);
+  for (const bad of [input.replace("@lean/api:build: artifact dist/custom.js", "@lean/web:build: artifact dist/custom.js"),
+    input.replace("@lean/api:build: artifact dist/custom.js", "artifact dist/custom.js"),
+    input.replace("@lean/api:build: artifact dist/custom.js", "\x1b[36m@lean/api:build: \x1b[0martifact dist/custom.js"),
+    input.replace("\n::endgroup::\n", "\n"), input.replace("2 successful, 2 total", "1 successful, 1 total")])
+    assert.equal("replacement" in filter(groupedObservation(bad, { command: groupedTaskCommand })), false, "ambiguous task identity must fall back");
+});
+
+test("Turbo exact grouped shell route requires verified original stdout before presentation", async t => {
+  const { turboGroupedShellReport } = await import("../src/cli/turbo-grouped-report.js");
+  const { RawStore } = await import("../src/raw/index.js");
+  const input = groupedTaskPrefix(grouped);
+  const report = turboGroupedShellReport(groupedTaskCommand)!;
+  assert.ok(report);
+  for (const command of ["turbo build", groupedTaskCommand + " --no-color", " " + groupedTaskCommand, groupedTaskCommand + " | cat"])
+    assert.equal(turboGroupedShellReport(command), undefined);
+  const saved: string[] = [];
+  const save = t.mock.method(RawStore.prototype, "putVerified", async (value: string) => { saved.push(value); return "a".repeat(32); });
+  const view = await report.reduce(input);
+  assert.ok(view?.endsWith("[full output: hugr-lean recall " + "a".repeat(32) + "]\n"));
+  assert.deepEqual(saved, [input]);
+  save.mock.mockImplementation(async () => { throw new Error("unavailable"); });
+  assert.equal(await report.reduce(input), undefined);
+});
