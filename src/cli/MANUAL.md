@@ -669,3 +669,15 @@ make `dist/cli/shell.js` executable. Version 0.5.0 installs the `hugr-lean-shell
   and the relay continues streaming.
 - Process-group protection uses POSIX semantics. On Windows the executable delegates the
   invocation to `HUGR_LEAN_REAL_SHELL` or `ComSpec`.
+
+### Unpublished Docker replica candidate
+
+An explicitly configured Linux Bash capture of literal `docker ps`,
+`docker ps -a`, or `docker ps --all` can summarize exact contiguous runs of
+otherwise identical routine containers. Full endpoint names and all shared
+fields stay literal; individual grouped IDs remain available through verified
+stdout recall. Exceptional or differing rows stay verbatim. The full view must
+save at least 70% in bytes or stdout stays native. Existing terminal, pure
+filter and ordinary shell capture routes remain unchanged. See the bounded
+[replay qualification](../../docs/benchmark/docker-replica-summary.md); no
+arbitrary-input token or provider economy claim.
