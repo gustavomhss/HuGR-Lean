@@ -1,15 +1,18 @@
 # W04 readable IaC plan-event delivery — 12 December 2026
 
 Status: integration completed by [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261)
-in the **0.10.0** source. The unchanged view is now published in **0.10.1**,
+in the **0.10.0** source. The original layout is published in **0.10.1**,
 with separate archive qualification and verified registry readback. Installed original-byte recovery, focused
 Linux CI and documentation CI passed. The common
 [December closeout](CLOSEOUT-2026-12.md) records the merge and evidence identities.
 The published 0.9.0 archive does not contain this addition.
 
-Reduction acceptance remains **open**. The 18 published summaries reduce
+Reduction acceptance remains **open** for that published layout. Its 18 summaries reduce
 211,690 input bytes to 93,294 displayed bytes including recovery footers
 (55.93%); none reaches 70%. These are byte measurements, not a token result.
+The [working-tree table correction](#working-tree-table-correction) below reaches
+71.79% on the same sources in local CLI tests; installed qualification and
+publication of that correction remain separate pending steps.
 See the [acceptance correction](CLOSEOUT-2026-12.md#reduction-acceptance-correction).
 
 ## Approved finite scope
@@ -44,7 +47,11 @@ They bound presentation rather than imposing a new plan-execution timeout.
 
 Each admitted `planned_change` keeps the original quoted timestamp, resource
 address, action, optional reason and implied provider, together with its
-one-based source line. Address/module/type/name/key and native message must
+one-based source line. The working-tree correction uses tab-separated columns
+with one header. Only a provider lexeme identical across every change row may
+move to a named whole-table declaration; mixed values or escaped spellings keep
+a provider column on every row. It does not regroup events or share timestamps,
+actions or reasons. Address/module/type/name/key and native message must
 agree before duplicated representation is omitted. Absent reason stays
 explicitly absent. The four classified actions are create, delete, update and
 replace; unknown actions or added change fields refuse the whole source.
@@ -68,7 +75,8 @@ store before a replacement is exposed. Its footer includes bytes, SHA-256 and
 `hugr-lean recall <id>`. Full, line-range and literal-search recall use the
 existing [raw lifecycle](../../../src/raw/MANUAL.md), without rerunning the plan.
 Runtime admission requires a smaller complete view including its receipt.
-That check does not establish the campaign's reduction floor; the earlier
+That check does not establish the campaign's reduction floor; a separate
+frozen-cohort test includes every original case and its footer. The earlier
 blanket floor waiver was incorrect. Failed storage or pending-store cancellation
 retains the original process result through the existing independent relay.
 
@@ -136,7 +144,56 @@ removed `rendered.push(event.raw + "\n")`; the literal-diagnostic preservation
 test failed at its independent original-event assertion. The source was then
 restored and the same test passed. These are local source checks, not final CI.
 
-## Completed integration and publication
+## Working-tree table correction
+
+The same 18 summary sources and 14 native controls remain fixed. No fixture,
+manifest, command, grammar or transport boundary changed. The candidate removes
+repeated field labels and wide separators; it shares only an identical original
+provider lexeme with explicit scope. Every timestamp, address, action and reason
+stays on its source row, and every other event remains its complete original
+line. It introduces no value dictionary or opaque notation.
+
+Local tests exercise the real CLI reduction and its full SHA-256/recall footer,
+mocking only verified storage with a fixed 32-character record id. They are not
+an installed-storage or publication receipt. All original cases remain in the
+denominator; the combined input is 211,690 UTF-8 bytes and displayed output is
+59,718 bytes: **71.7899% reduction**. Every individual case exceeds 70%:
+
+| Retained source | Input bytes | Displayed bytes with footer | Reduction |
+| --- | ---: | ---: | ---: |
+| initial-terraform-repeated-events | 10,245 | 2,689 | 73.75% |
+| initial-terraform-varied-events | 7,385 | 2,122 | 71.27% |
+| initial-tofu-repeated-events | 10,107 | 2,671 | 73.57% |
+| initial-tofu-varied-events | 7,282 | 2,104 | 71.11% |
+| second-terraform-indexed-events | 9,598 | 2,614 | 72.77% |
+| second-terraform-nested-events | 15,527 | 4,236 | 72.72% |
+| second-tofu-indexed-events | 9,475 | 2,596 | 72.60% |
+| second-tofu-nested-events | 15,374 | 4,218 | 72.56% |
+| third-terraform-dependency-events | 9,394 | 2,784 | 70.36% |
+| third-terraform-fleet-events | 12,364 | 3,388 | 72.60% |
+| third-tofu-dependency-events | 9,276 | 2,761 | 70.24% |
+| third-tofu-fleet-events | 12,231 | 3,370 | 72.45% |
+| lifecycle-terraform-lifecycle-events | 11,182 | 3,199 | 71.39% |
+| lifecycle-tofu-lifecycle-events | 11,039 | 3,176 | 71.23% |
+| independent-terraform-mixed-index-events | 13,031 | 3,771 | 71.06% |
+| independent-terraform-module-keys-events | 17,740 | 5,147 | 70.99% |
+| independent-tofu-mixed-index-events | 12,873 | 3,748 | 70.88% |
+| independent-tofu-module-keys-events | 17,567 | 5,124 | 70.83% |
+| **Total** | **211,690** | **59,718** | **71.79%** |
+
+Twelve focused tests and typecheck passed locally. The independent source oracle
+continues to bind all 424 changes and all literal records to their source order.
+New tests cover a common escaped provider, equal decoded providers with different
+lexemes, mixed providers, pipe characters inside cells, and missing/empty/literal
+`"absent"` reasons. A preservation mutant replaced the exact-single-provider
+condition with any-provider acceptance; the mixed-lexeme source comparison failed.
+The original source bytes were restored and the same test passed. The existing
+literal-event mutation site is retained for combined qualification.
+
+The cohort gate measures UTF-8 bytes including recovery footers. It does not
+establish token savings or a universal minimum for unrelated plan output.
+
+## Published original layout: integration and publication
 
 The combined installed proof used one ordinary pack/install, retained its
 inventory, and labeled archived replay explicitly. Both engines and all 32

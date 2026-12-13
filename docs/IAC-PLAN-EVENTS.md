@@ -1,16 +1,19 @@
 # Readable Terraform and OpenTofu plan events
 
 Status: integrated by [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261)
-in the **0.10.0** source. The unchanged view is now published in **0.10.1**
+in the **0.10.0** source. The original layout is published in **0.10.1**
 with separate archive qualification and verified registry readback.
 Focused Linux CI, installed original-byte recovery and documentation CI passed.
 The [December closeout](plans/operation-dominance/CLOSEOUT-2026-12.md) records the
 confirmed integration and publication receipts. The published 0.9.0
 archive does not contain this addition.
 
-Reduction acceptance remains **open**: the 18 published summaries save 55.93%
-in UTF-8 bytes including recovery footers, and none reaches 70%. Integration and
-publication do not establish the reduction floor. See the
+Reduction acceptance remains **open** for the published layout: its 18 summaries
+save 55.93% in UTF-8 bytes including recovery footers, and none reaches 70%.
+The working-tree table correction below saves **71.79%** on the same 18 sources
+in local CLI tests, with every individual case above 70% and all 14 native
+controls unchanged. Its installed qualification and publication are separate
+pending steps. These are byte measurements, not token savings. See the
 [acceptance correction](plans/operation-dominance/CLOSEOUT-2026-12.md#reduction-acceptance-correction).
 
 This view summarizes known resource-change events from a complete plan output.
@@ -63,17 +66,32 @@ or disables the captured display. Capture invokes the producer only once.
 
 ## Event order, resource identity and counts
 
-The summary starts with the total number of original records. A recognized
-`planned_change` is displayed in this form, retaining the original quoted
-lexemes rather than decoding them into terminal text:
+The working-tree summary starts with the total number of original records.
+Recognized `planned_change` rows form a table with tab-separated columns. Each
+cell retains its original quoted JSON lexeme, without decoding it into terminal
+text. When every provider lexeme is identical, one explicit declaration applies
+to all change rows. For example, this excerpt retains the first two changes:
 
 ```text
-planned_change line <source line>: timestamp=<original JSON string>; address=<original JSON string>; action=<original JSON string>; reason=<original JSON string or absent>; provider=<original JSON string>
+IaC plan: 26 records in source order; other events are original JSON.
+All planned_change rows: provider="terraform"; absent = no reason.
+line	timestamp	address	action	reason
+
+<original version JSON>
+2	"2026-12-09T02:58:25.561007Z"	"terraform_data.unit_034"	"create"	absent
+3	"2026-12-09T02:58:25.561052Z"	"terraform_data.unit_030"	"delete"	"delete_because_no_resource_config"
 ```
 
-The line number is one-based and preserves association with the original
-NDJSON. Missing reason is explicitly `absent`; it is not changed to an empty
-string or null. Resource address, module, type, name, key and native message
+If provider values or their escaped spellings differ, the declaration is absent
+and **every** row has a sixth `provider` column with its original lexeme. Equal
+decoded strings do not authorize sharing. The header is written once; resources
+are neither regrouped nor reordered. Literal non-change events stay between the
+same source rows. Tabs separate cells; any escapes and pipe characters inside
+JSON strings remain part of their original values.
+
+The `line` column is one-based and preserves association with the original
+NDJSON. Missing reason is explicitly `absent`; it is distinct from `""`,
+`"absent"` and null. Resource address, module, type, name, key and native message
 must agree before their redundant representation can be shortened. A reason
 of unsupported shape, extra planned-change fields or an unknown action refuses
 the whole document.
@@ -116,8 +134,10 @@ The record follows the existing local retention and capacity limits.
 The complete summary plus footer must be smaller than the source. Failure to
 save or verify the original, nonzero exit, process stderr, cancellation,
 incomplete capture, or a missed deadline leaves the native result intact.
-The runtime size check does not establish the campaign's reduction floor, which
-remains open. This view uses no event codec, tokenizer or external model call.
+The runtime size check does not impose a percentage threshold on arbitrary
+outputs. A separate frozen-cohort test measures the owner's 70% floor with every
+recovery footer included. This view uses no event codec, tokenizer or external
+model call.
 
 ## Retained evidence and limits of the claim
 
@@ -134,6 +154,14 @@ changes to their original fields and line order. No producer was executed to
 create this delivery's fixture set. The historical environments used built-in
 `terraform_data`, disposable local state and local modules; this evidence does
 not establish cloud/provider coverage or apply behavior.
+
+The table correction changes only presentation: repeated column labels become
+one header, separators become tabs, and an identical provider lexeme has one
+explicit whole-table declaration. Timestamp, address, action and reason remain
+on each row; all other original JSON records stay intact. The same 211,690
+summary-input bytes produce 59,718 displayed bytes including footers, down from
+93,294 in the published layout. All 18 individual results are listed in the
+[working-tree correction record](plans/operation-dominance/W04-IAC-DELIVERY.md#working-tree-table-correction).
 
 The [W04 delivery record](plans/operation-dominance/W04-IAC-DELIVERY.md) separates
 these source checks from the completed installed replay and passing CI. Its

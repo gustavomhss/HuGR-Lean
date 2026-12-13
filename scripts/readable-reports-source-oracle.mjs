@@ -117,39 +117,108 @@ function quietPlaywright(source, spec) {
     /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/u.test(result.value.startTime);
 }
 
-/** Bind every displayed metadata field, critical record and pass identity to its source span. */
+const finiteDuration = (source, node) => typeof node?.value === "number" && Number.isFinite(node.value) && node.value >= 0 &&
+  /^(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$/u.test(raw(source, node));
+function emptySnapshot(source, node) {
+  const zero = ["added", "filesAdded", "filesRemoved", "filesUnmatched", "filesUpdated", "matched", "total", "unchecked", "unmatched", "updated"];
+  const empty = ["filesRemovedList", "uncheckedKeysByFile"], falseValues = ["failure", "didUpdate"];
+  return exactKeys(node, [...zero, ...empty, ...falseValues]) &&
+    zero.every(key => integer(source, field(node, key)) && field(node, key).value === 0) &&
+    empty.every(key => emptyArray(field(node, key))) && falseValues.every(key => field(node, key)?.value === false);
+}
+function routineConfiguration(source, entry, project) {
+  // This is the explicit omission contract. Unknown keys and nonconforming
+  // values remain source evidence, including all metadata and nested warnings.
+  const key = entry.key.value, node = entry.node;
+  const strings = project ? ["outputDir", "testDir"] : ["configFile", "rootDir"];
+  const numbers = project ? ["timeout", "repeatEach", "retries"] : ["globalTimeout", "maxFailures", "workers"];
+  if (strings.includes(key)) return boundedString(node);
+  if (numbers.includes(key)) return integer(source, node);
+  if (project) return key === "testIgnore" && emptyArray(node);
+  if (["forbidOnly", "fullyParallel", "quiet"].includes(key)) return typeof node.value === "boolean";
+  if (["globalSetup", "globalTeardown", "grepInvert", "shard", "webServer"].includes(key)) return node.value === null;
+  if (key === "grep") return emptyObject(node);
+  const enumerations = { preserveOutput: ["always", "never", "failures-only"], updateSnapshots: ["all", "changed", "missing", "none"],
+    updateSourceMethod: ["overwrite", "patch", "3way"] };
+  if (Object.hasOwn(enumerations, key)) return node.kind === "string" && enumerations[key].includes(node.value);
+  if (key === "reporter") return node.kind === "array" && node.items.length === 1 && node.items[0].kind === "array" &&
+    node.items[0].items.length === 1 && node.items[0].items[0].value === "json";
+  if (key === "reportSlowTests") return exactKeys(node, ["max", "threshold"]) &&
+    ["max", "threshold"].every(name => integer(source, field(node, name)));
+  return false;
+}
+function skippedPlaywright(source, spec) {
+  if (!exactKeys(spec, ["title", "ok", "tags", "tests", "id", "file", "line", "column"]) ||
+      spec.value.ok !== true || !emptyArray(field(spec, "tags")) ||
+      !["title", "id", "file"].every(key => boundedString(field(spec, key))) ||
+      !["line", "column"].every(key => integer(source, field(spec, key)))) return false;
+  const tests = field(spec, "tests");
+  if (tests?.kind !== "array" || tests.items.length !== 1) return false;
+  const test = tests.items[0], results = field(test, "results");
+  if (!exactKeys(test, ["timeout", "annotations", "expectedStatus", "projectId", "projectName", "results", "status"]) ||
+      test.value.status !== "skipped" || test.value.expectedStatus !== "skipped" || field(test, "annotations")?.kind !== "array" ||
+      !["projectId", "projectName"].every(key => boundedString(field(test, key), true)) ||
+      !integer(source, field(test, "timeout")) || results?.kind !== "array" || results.items.length !== 1) return false;
+  const result = results.items[0];
+  return exactKeys(result, ["workerIndex", "parallelIndex", "status", "duration", "errors", "stdout", "stderr", "retry", "startTime", "annotations", "attachments"]) &&
+    result.value.status === "skipped" && result.value.retry === 0 &&
+    ["retry", "workerIndex", "parallelIndex", "duration"].every(key => integer(source, field(result, key))) &&
+    ["errors", "stdout", "stderr", "attachments"].every(key => emptyArray(field(result, key))) &&
+    field(result, "annotations")?.kind === "array" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/u.test(result.value.startTime);
+}
+function skippedLayout(source, spec) {
+  const test = field(spec, "tests").items[0], result = field(test, "results").items[0];
+  const objectLayout = (node, replacement = {}) => "{" + node.entries.map(entry => raw(source, entry.key) + ":" +
+    (Object.hasOwn(replacement, entry.key.value) ? replacement[entry.key.value] : raw(source, entry.node))).join(",") + "}";
+  // Only these three known object wrappers and two singleton arrays may change
+  // whitespace. Annotation arrays and every other value stay original spans.
+  const resultText = objectLayout(result);
+  const testText = objectLayout(test, { results: "[" + resultText + "]" });
+  return objectLayout(spec, { tests: "[" + testText + "]" });
+}
+
+/** Bind source diagnostics, contextual records and grouped passes independently. */
 export function verifyTestReportSource(source, displayed, family) {
   assert.ok(family === "vitest" || family === "playwright", "unsupported test-report family");
   const root = scanJson(source), output = reader(displayed);
   assert.equal(root.kind, "object", "report must be an object");
-  const heading = /^# (Vitest|Playwright) JSON summary\nReported tests: ([0-9]+); abbreviated passed records: ([0-9]+); original test records: ([0-9]+)\.\n/u.exec(displayed);
+  const heading = /^# (Vitest|Playwright) JSON summary\nTests: ([0-9]+); grouped passes: ([0-9]+); retained records: ([0-9]+)\.\n/u.exec(displayed);
   assert.ok(heading, "missing readable test-report heading");
   assert.equal(heading[1], family === "vitest" ? "Vitest" : "Playwright", "report-family heading changed");
-  output.take(heading[0] + "Only known passed records without reported diagnostics are abbreviated. Missing retry history is not inferred; full JSON remains available.\n\n",
+  output.take(heading[0] + "Reported status does not reveal unseen retries. Record paths are relative to their suite. Full JSON keeps names, timings and configuration.\n\n",
     "summary contract disclosure changed");
   const counts = { family, reportedTests: 0, sourceSuites: 0, abbreviatedPassedRecords: 0,
-    originalTestRecords: 0, criticalOriginalRecords: 0, sourceMetadataFields: 0 };
+    retainedRecords: 0, originalTestRecords: 0, criticalOriginalRecords: 0, compactedSkippedRecords: 0, sourceMetadataFields: 0 };
   function metadata(node, omitted, pointer, label) {
     assert.equal(node.kind, "object", "metadata parent must be an object");
-    for (const entry of node.entries) {
-      if (omitted.includes(entry.key.value)) continue;
-      output.take(label + " field " + raw(source, entry.key) + " (original JSON value, " + pointer + "):\n" +
-        raw(source, entry.node) + "\n", "original " + label + " metadata or source order changed at " + pointer);
-      counts.sourceMetadataFields++;
-    }
+    const retained = node.entries.filter(entry => !omitted.includes(entry.key.value));
+    if (retained.length) output.take(label + " " + pointer + ":\n{" + retained.map(entry =>
+      raw(source, entry.key) + ":" + raw(source, entry.node)).join(",") + "}\n",
+      "original " + label + " metadata or source order changed at " + pointer);
+    counts.sourceMetadataFields += retained.length;
   }
-  function record(node, pointer, quiet, abbreviated) {
+  function record(node, pointer, quiet, skipped = false) {
     const originalHeading = "test record (original JSON, " + pointer + "):\n";
     // Extra conservative retention is permitted; critical-record abbreviation is not.
     if (output.starts(originalHeading)) {
       output.take(originalHeading + raw(source, node) + "\n", "original test record span changed at " + pointer);
-      counts.originalTestRecords++;
+      counts.originalTestRecords++; counts.retainedRecords++;
       if (!quiet) counts.criticalOriginalRecords++;
+      return false;
+    } else if (skipped && output.starts("skipped test (original JSON values, " + pointer + "):\n")) {
+      output.take("skipped test (original JSON values, " + pointer + "):\n" + skippedLayout(source, node) + "\n",
+        "original skipped-test values or annotations changed at " + pointer);
+      counts.compactedSkippedRecords++; counts.retainedRecords++;
+      return false;
     } else {
       assert.ok(quiet, "diagnostic, skipped, retried, unknown or ambiguous test record was abbreviated at " + pointer);
-      output.take(abbreviated + "\n", "reported pass identity or source order changed at " + pointer);
       counts.abbreviatedPassedRecords++;
+      return true;
     }
+  }
+  function group(arrayName, number, pointer) {
+    if (number) output.take("reported passes " + arrayName + ": " + number + "\n",
+      "grouped passed-record count or suite association changed at " + pointer);
   }
   if (family === "vitest") {
     assert.equal(root.value.success, true, "failed Vitest report cannot be summarized");
@@ -163,21 +232,30 @@ export function verifyTestReportSource(source, displayed, family) {
     assert.equal(suiteCounts[2], 0, "Vitest failed-suite count is nonzero");
     const suites = field(root, "testResults"), observed = [0, 0, 0, 0];
     assert.equal(suites?.kind, "array", "missing Vitest source suites");
-    metadata(root, ["testResults"], "/", "report");
+    output.take("Tests: total=" + sourceCounts[0] + "; passed=" + sourceCounts[1] + "; failed=" + sourceCounts[2] +
+      "; skipped=" + sourceCounts[3] + "; todo=" + sourceCounts[4] + "\n" +
+      "Suites: total=" + suiteCounts[0] + "; passed=" + suiteCounts[1] + "; failed=" + suiteCounts[2] + "; pending=" + suiteCounts[3] + "\n",
+      "reported Vitest test or suite counters changed");
+    const omitted = ["testResults", "success", ...names, "numTotalTestSuites", "numPassedTestSuites", "numFailedTestSuites", "numPendingTestSuites"];
+    if (integer(source, field(root, "startTime"))) omitted.push("startTime");
+    if (emptySnapshot(source, field(root, "snapshot"))) omitted.push("snapshot");
+    metadata(root, omitted, "/", "report");
     for (const [i, suite] of suites.items.entries()) {
       const pointer = "/testResults/" + i, assertions = field(suite, "assertionResults");
       counts.sourceSuites++;
-      output.take("Suite (source " + pointer + ")\n", "Vitest suite association changed");
-      metadata(suite, ["assertionResults"], pointer, "suite");
+      const omitted = ["assertionResults"];
+      for (const key of ["startTime", "endTime"]) if (finiteDuration(source, field(suite, key))) omitted.push(key);
+      if (field(suite, "message")?.value === "") omitted.push("message");
+      metadata(suite, omitted, pointer, "suite");
       assert.equal(assertions?.kind, "array", "missing Vitest source assertions");
+      let passes = 0;
       for (const [j, assertion] of assertions.items.entries()) {
         const status = ["passed", "failed", "skipped", "todo"].indexOf(assertion.value.status);
         assert.ok(status >= 0, "unknown Vitest test status");
         observed[status]++; counts.reportedTests++;
-        const path = pointer + "/assertionResults/" + j;
-        record(assertion, path, quietVitest(source, assertion),
-          "reported pass (source " + path + "): " + raw(source, field(assertion, "fullName")));
+        if (record(assertion, "assertionResults/" + j, quietVitest(source, assertion))) passes++;
       }
+      group("assertionResults", passes, pointer);
     }
     assert.equal(counts.reportedTests, sourceCounts[0], "Vitest total does not match source assertions");
     assert.deepEqual(observed, sourceCounts.slice(1), "Vitest status counts do not match source assertions");
@@ -189,17 +267,23 @@ export function verifyTestReportSource(source, displayed, family) {
     assert.equal(sourceCounts[1], 0, "Playwright unexpected tests cannot be summarized");
     assert.ok(emptyArray(field(root, "errors")), "Playwright root errors cannot be summarized");
     assert.equal(suites?.kind, "array", "missing Playwright source suites");
-    metadata(root, ["suites"], "/", "report");
+    const config = field(root, "config");
+    assert.equal(config?.kind, "object", "missing Playwright configuration");
+    metadata(root, ["suites", "config"], "/", "report");
+    const projects = field(config, "projects"), splitProjects = projects?.kind === "array" && projects.items.every(item => item.kind === "object");
+    const configurationOmissions = (node, project) => node.entries.filter(entry => routineConfiguration(source, entry, project)).map(entry => entry.key.value);
+    metadata(config, [...configurationOmissions(config, false), ...(splitProjects ? ["projects"] : [])], "/config", "config");
+    if (splitProjects) for (const [i, project] of projects.items.entries())
+      metadata(project, configurationOmissions(project, true), "/config/projects/" + i, "project");
     function visit(suite, pointer, depth) {
       assert.ok(depth <= 16, "Playwright suite depth exceeds contract");
       counts.sourceSuites++;
-      output.take("Suite (source " + pointer + ")\n", "Playwright suite association changed");
       metadata(suite, ["specs", "suites"], pointer, "suite");
       const specs = field(suite, "specs"), children = field(suite, "suites");
       assert.equal(specs?.kind, "array", "missing Playwright source specs");
-      if (!specs.items.length) output.take("specs: empty (" + pointer + "/specs)\n", "empty specs disclosure changed");
+      let passes = 0;
       for (const [i, spec] of specs.items.entries()) {
-        const path = pointer + "/specs/" + i, tests = field(spec, "tests");
+        const path = "specs/" + i, tests = field(spec, "tests");
         assert.equal(tests?.kind, "array", "missing Playwright source tests");
         assert.ok(tests.items.length > 0, "empty Playwright test record");
         for (const test of tests.items) {
@@ -207,22 +291,18 @@ export function verifyTestReportSource(source, displayed, family) {
           assert.ok(status >= 0, "unknown Playwright test status");
           observed[status]++; counts.reportedTests++;
         }
-        const quiet = quietPlaywright(source, spec), test = tests.items[0];
-        const abbreviated = quiet ? "reported pass (source " + path + "): " + raw(source, field(spec, "title")) +
-          ["id", "file", "line", "column"].map(key => "; " + key + ": " + raw(source, field(spec, key))).join("") +
-          ["projectId", "projectName"].map(key => "; " + key + ": " + raw(source, field(test, key))).join("") : "";
-        record(spec, path, quiet, abbreviated);
+        if (record(spec, path, quietPlaywright(source, spec), skippedPlaywright(source, spec))) passes++;
       }
+      group("specs", passes, pointer);
       if (children !== undefined) {
         assert.equal(children.kind, "array", "invalid Playwright child suites");
-        if (!children.items.length) output.take("suites: empty (" + pointer + "/suites)\n", "empty child-suite disclosure changed");
         for (const [i, child] of children.items.entries()) visit(child, pointer + "/suites/" + i, depth + 1);
       }
     }
     for (const [i, suite] of suites.items.entries()) visit(suite, "/suites/" + i, 0);
     assert.deepEqual(observed, sourceCounts, "Playwright status counts do not match source tests");
   }
-  assert.deepEqual([counts.reportedTests, counts.abbreviatedPassedRecords, counts.originalTestRecords],
+  assert.deepEqual([counts.reportedTests, counts.abbreviatedPassedRecords, counts.retainedRecords],
     heading.slice(2).map(Number), "displayed test totals do not match independently verified source records");
   assert.ok(counts.reportedTests >= 2 && counts.abbreviatedPassedRecords > 0, "summary contains no admitted abbreviation");
   output.finish();
@@ -246,11 +326,17 @@ export function verifyIacEventSource(source, displayed) {
   assert.equal(events.filter(event => event.value.type === "version").length, 1, "ambiguous IaC version records");
   const summaries = events.map((event, index) => ({ event, index })).filter(row => row.event.value.type === "change_summary");
   assert.equal(summaries.length, 1, "ambiguous IaC change-summary records");
+  const providers = events.flatMap((event, index) => event.value.type === "planned_change"
+    ? [raw(lines[index], field(field(field(event, "change"), "resource"), "implied_provider"))] : []);
+  // Sharing is permitted only for identical source lexemes, including their escapes.
+  const sharedProvider = providers.length > 0 && providers.every(provider => provider === providers[0]);
   const counts = { engine, records: events.length, plannedChanges: 0, literalEvents: 0,
     creates: 0, updates: 0, deletes: 0, replacements: 0 };
-  output.take("IaC plan event summary: " + events.length + " records in source order.\n" +
-    "Recognized planned_change rows keep timestamp, address, action, reason and provider. Other events are unchanged.\n" +
-    "Full JSON: see recovery instruction.\n\n", "IaC summary heading or omission disclosure changed");
+  output.take("IaC plan: " + events.length + " records in source order; other events are original JSON.\n" +
+    (sharedProvider ? "All planned_change rows: provider=" + providers[0] + "; absent = no reason.\n" :
+      "planned_change rows; absent = no reason.\n") +
+    "line\ttimestamp\taddress\taction\treason" + (sharedProvider ? "" : "\tprovider") + "\n\n",
+    "IaC summary heading or shared original provider changed");
   for (const [index, event] of events.entries()) {
     const line = lines[index], data = event.value;
     if (data.type !== "planned_change") {
@@ -273,9 +359,10 @@ export function verifyIacEventSource(source, displayed) {
     assert.equal(values.resource, resourceAddress, "resource-address components disagree");
     assert.equal(values.addr, (values.module ? values.module + "." : "") + resourceAddress, "module/resource association disagrees");
     assert.equal(data["@message"], values.addr + ": Plan to " + action, "omitted planned-event message contains additional information");
-    const expected = "planned_change line " + (index + 1) + ": timestamp=" + raw(line, field(event, "@timestamp")) +
-      "; address=" + raw(line, field(resource, "addr")) + "; action=" + raw(line, field(change, "action")) +
-      "; reason=" + (reason === undefined ? "absent" : raw(line, reason)) + "; provider=" + raw(line, field(resource, "implied_provider")) + "\n";
+    const columns = [String(index + 1), raw(line, field(event, "@timestamp")), raw(line, field(resource, "addr")),
+      raw(line, field(change, "action")), reason === undefined ? "absent" : raw(line, reason)];
+    if (!sharedProvider) columns.push(raw(line, field(resource, "implied_provider")));
+    const expected = columns.join("\t") + "\n";
     output.take(expected, "IaC compact row changed original lexemes, association or source order at line " + (index + 1));
     counts.plannedChanges++;
     counts[{ create: "creates", update: "updates", delete: "deletes", replace: "replacements" }[action]]++;

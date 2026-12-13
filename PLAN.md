@@ -28,6 +28,14 @@ The [acceptance correction](docs/plans/operation-dominance/CLOSEOUT-2026-12.md#r
 separates this outstanding performance work from completed integration and
 publication. The later W00–W09 expansion remains separate.
 
+The 0.10.2 source correction consolidates routine success records and repeated
+IaC field labels. Its [fixed-cohort measurement](docs/benchmark/READABLE-REPORTS-REDUCTION.md)
+uses the same original inputs and includes complete recovery footers. The
+installed proof now requires 70% weighted byte reduction and a strict majority
+of cases reaching 70% in each cohort, independently of preservation/recovery.
+Local results and review pass; installed qualification and publication remain
+pending until their own receipts are recorded.
+
 ## Scope of this plan
 The frozen profile and exact-evidence rules below describe the conservative filtering pipeline.
 Default summarize mode has a separate lossy/recovery contract in the [core manual](src/core/MANUAL.md)

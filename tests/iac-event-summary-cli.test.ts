@@ -9,6 +9,14 @@ import { RawStore } from "../src/raw/index.js";
 const directory = new URL("../fixtures/iac-events/", import.meta.url);
 const argumentsFor = (engine: IacEngine) => [engine, "plan", "-input=false", "-refresh=false", "-lock=false", "-json", "-out=change.plan"];
 const sourceFor = (engine: IacEngine) => readFileSync(new URL("sources/initial-" + engine + "-repeated-events.stdout", directory), "utf8");
+const frozenSummaryIds = [
+  "initial-terraform-repeated-events", "initial-terraform-varied-events", "initial-tofu-repeated-events", "initial-tofu-varied-events",
+  "second-terraform-indexed-events", "second-terraform-nested-events", "second-tofu-indexed-events", "second-tofu-nested-events",
+  "third-terraform-dependency-events", "third-terraform-fleet-events", "third-tofu-dependency-events", "third-tofu-fleet-events",
+  "lifecycle-terraform-lifecycle-events", "lifecycle-tofu-lifecycle-events",
+  "independent-terraform-mixed-index-events", "independent-terraform-module-keys-events",
+  "independent-tofu-mixed-index-events", "independent-tofu-module-keys-events",
+];
 
 test("IaC selector admits only two exact historical plan spellings without changing argv", () => {
   for (const engine of ["terraform", "tofu"] as const) {
@@ -47,6 +55,33 @@ test("IaC publication verifies the exact complete source before exposing its def
     assert.ok(Buffer.byteLength(expected) < Buffer.byteLength(source), "complete published view must be smaller");
   }
   assert.deepEqual(saved, [sourceFor("terraform"), sourceFor("tofu")], "store receives original bytes without event reserialization");
+});
+
+test("IaC frozen 18-summary cohort reaches 70 percent including its complete recovery footer", async t => {
+  const manifest = JSON.parse(readFileSync(new URL("manifest.json", directory), "utf8")) as {
+    cases: { id: string; engine: IacEngine; expected: string; stdout: string }[];
+  };
+  assert.deepEqual(manifest.cases.filter(entry => entry.expected === "summary").map(entry => entry.id).sort(),
+    [...frozenSummaryIds].sort(), "original summary cohort cannot lose or substitute cases");
+  const id = "c".repeat(32), saved: string[] = [];
+  t.mock.method(RawStore.prototype, "putVerified", async (source: string) => { saved.push(source); return id; });
+  let inputBytes = 0, outputBytes = 0, casesAt70 = 0;
+  for (const sourceId of frozenSummaryIds) {
+    const entry = manifest.cases.find(row => row.id === sourceId)!;
+    const raw = readFileSync(new URL(entry.stdout, directory), "utf8");
+    const view = await iacEventShellReport(argumentsFor(entry.engine).join(" "))!.reduce(raw);
+    assert.ok(view, sourceId + " remains summarized");
+    const input = Buffer.byteLength(raw), output = Buffer.byteLength(view);
+    const footer = "# original " + input + " bytes SHA-256 " + createHash("sha256").update(raw).digest("hex") +
+      "\n[full output: hugr-lean recall " + id + "]\n";
+    assert.ok(view.endsWith(footer), sourceId + " counts the complete original recovery receipt");
+    inputBytes += input; outputBytes += output; if (output * 10 <= input * 3) casesAt70++;
+    t.diagnostic(JSON.stringify({ id: sourceId, inputBytes: input, outputBytes: output, reductionPercent: 100 * (1 - output / input) }));
+  }
+  assert.equal(saved.length, 18, "all original summary cases require original storage");
+  assert.equal(inputBytes, 211690, "frozen cohort denominator includes every original summary input");
+  assert.ok(outputBytes * 10 <= inputBytes * 3, "frozen IaC cohort saves at least 70 percent with all recovery footers");
+  t.diagnostic(JSON.stringify({ cases: 18, inputBytes, outputBytes, casesAt70, reductionPercent: 100 * (1 - outputBytes / inputBytes) }));
 });
 
 test("IaC unknown source, wrong engine and original diagnostic controls never reach raw publication", async t => {

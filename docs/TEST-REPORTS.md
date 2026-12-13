@@ -1,16 +1,17 @@
 # Readable JSON test reports
 
-Status: integrated by [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261)
-in the **0.10.0** source. The unchanged view is now published in **0.10.1**
-with separate archive qualification and verified registry readback.
-Focused Linux CI, installed-package recovery and documentation CI passed.
+The original view was integrated by [#261](https://github.com/gustavomhss/HuGR-Lean/pull/261)
+and published in **0.10.1**. This page describes the subsequent source correction:
+silent passes are counted by suite, routine metadata stays in the original, and
+known Playwright skips use a compact wrapper while preserving their values.
 The [December closeout](plans/operation-dominance/CLOSEOUT-2026-12.md) records the
-confirmed integration and publication receipts. The published 0.9.0
-archive does not contain this addition.
+integration and publication status. The published 0.9.0 archive does not contain
+either readable test-report view.
 
-Reduction acceptance remains **open**: the five published summaries save 46.06%
-in UTF-8 bytes including recovery footers, and none reaches 70%. Integration and
-publication do not establish the reduction floor. See the
+The 0.10.1 baseline saves 46.06% in UTF-8 bytes on five summarized captures; none
+reaches 70%. The source correction measures 70.44% on those same five captures,
+including recovery footers, with three of five individually reaching 70%.
+Its focused proof does not replace installed-package qualification. See the
 [acceptance correction](plans/operation-dominance/CLOSEOUT-2026-12.md#reduction-acceptance-correction).
 
 This view shortens routine reported passes while keeping diagnostic test
@@ -57,32 +58,64 @@ machine-readable JSON stdout uses the native shell or disables this capture.
 
 ## What the summary preserves
 
-Report and suite fields outside the test arrays retain their original quoted
-keys and exact JSON value spans. This includes reporter counts, snapshot/config
-metadata and unknown fields. Each test remains associated with its source
-pointer and suite hierarchy. Vitest's suite counts remain the reporter's values;
-they are not replaced with the number of file result objects.
+Each suite has its original absolute JSON pointer and source identity. Record
+pointers inside that section are relative to the suite. Silent passes are
+represented by one count for the suite's `assertionResults` or `specs` array;
+their individual names, IDs, locations and timings remain in the complete raw.
+The counts reconcile with every source record, including all retained exceptions.
 
-For Vitest, a short `reported pass` line requires the known assertion shape,
+For Vitest, grouping requires the known assertion shape,
 `status: "passed"`, empty `failureMessages`, empty `meta`, a valid duration and
-consistent title/ancestor/full-name identity. The line contains the original
-quoted full name and its source pointer. Exact duration and omitted empty
-metadata remain in full raw. A Vitest report does not necessarily expose every
-attempt, so the line makes no claim that the test passed on its first attempt.
+consistent title/ancestor/full-name identity. A Vitest report does not necessarily
+expose every attempt, so a grouped reported pass makes no first-attempt claim.
 
 For Playwright, abbreviation requires the known spec/test/result shapes, one
 test and one passed result, retry ordinal zero, expected passed status, and
-empty errors, stdout, stderr, tags, annotations and attachments. Its line retains
-the original quoted title, spec ID, file, line, column and project identities,
-with the source pointer. The full original remains available for timing and
-other omitted success metadata.
+empty errors, stdout, stderr, tags, annotations and attachments. Records with
+retries or reported output cannot enter this pass count merely because their
+final status passed.
 
-Records that do not satisfy those narrow abbreviation rules stay complete
-original JSON objects. That preserves skips, todo records, prior failure
-messages, flaky attempts, retry order and ordinals, logs, annotations,
-attachments and unknown record fields. Playwright retains the whole spec,
-including all its test/result records. This presentation does not flatten a
-failed-then-passed history into an unconditional clean pass.
+Failures, prior failure messages, flaky/retry histories, output, attachments,
+Vitest skips/todo records and unknown record fields keep their complete original
+JSON objects. Playwright retains the whole spec for these cases, including all
+test/result records. A failed-then-passed history remains visible in its original
+order and cannot become an unconditional clean pass.
+
+A known Playwright skip is separate from the pass count. Compaction requires
+closed spec/test/result shapes, one skipped test and skipped result, expected
+skipped status, retry zero, and empty tags/errors/stdout/stderr/attachments.
+Only whitespace around the spec, test and result wrappers changes. Every key,
+value, ordering relationship and scalar lexeme remains; annotation arrays,
+including reasons, locations and unknown annotation details, retain their
+complete original spans. Unknown fields, extra attempts or output keep the
+whole skipped spec literal.
+
+### Routine metadata and unknown fields
+
+Metadata blocks name their source object and retain every displayed quoted key
+and exact JSON value span. Unknown fields and unknown nested data remain literal.
+Vitest's nine test/suite counters are shown under their reconciled outcome labels;
+suite totals remain reporter-owned rather than inferred from the file count.
+Canonical report start time, valid suite start/end times and an empty suite
+message may be omitted. A snapshot is omitted only with the complete known
+schema, every count zero, both flags false and both lists empty. Other snapshots
+remain complete.
+
+The known routine Playwright configuration values below stay in full raw.
+An unsupported type or an extra nested field preserves that value instead of
+discarding it. `metadata`, project identities, test patterns, nonempty ignore
+lists, unknown fields and all unknown nested data remain visible.
+
+| Scope | Known routine values |
+| --- | --- |
+| Config | Nonempty `configFile`/`rootDir`; canonical nonnegative integer `globalTimeout`, `maxFailures`, `workers`; boolean `forbidOnly`, `fullyParallel`, `quiet` |
+| Config | Null `globalSetup`, `globalTeardown`, `grepInvert`, `shard`, `webServer`; empty-object `grep`; exact `[["json"]]` reporter; closed `reportSlowTests` containing only nonnegative integer `max`/`threshold` |
+| Config | Recognized `preserveOutput` (`always`, `never`, `failures-only`), `updateSnapshots` (`all`, `changed`, `missing`, `none`) and `updateSourceMethod` (`overwrite`, `patch`, `3way`) values |
+| Project | Nonempty `outputDir`/`testDir`; canonical nonnegative integer `timeout`, `repeatEach`, `retries`; empty `testIgnore` list |
+
+Project objects keep their `/config/projects/N` association. A non-object project
+list remains one original value. A known field name in the wrong scope is unknown
+and stays visible. These presentation rules do not broaden report admission.
 
 Both reports reconcile their stated test outcomes with the observed records.
 An inconsistent or unsupported envelope refuses the whole summary. Permanent
@@ -106,8 +139,8 @@ Use `hugr-lean recall <id>` for the complete JSON, or the existing `--lines A-B`
 and `--find TEXT` options for bounded investigation. Recall follows the existing
 local retention and capacity contract in the [raw manual](../src/raw/MANUAL.md).
 It does not rerun the tests. The complete displayed view, including this footer,
-must be smaller than the original. This is the current runtime size check;
-meeting the campaign's reduction floor is a separate, still-open requirement.
+must be smaller than the original. This runtime size check is separate from the
+campaign's fixed-cohort reduction and preservation qualification.
 
 Unsupported command spellings, executable paths, `npx`/package-script forms,
 different config paths, extra flags, shell expansion and compound commands
@@ -125,22 +158,24 @@ describe this new readable view independently of the research eligibility flags.
 
 | Retained cases | Expected summary | Expected native |
 | --- | ---: | ---: |
-| Vitest: small, mixed, retry-dense, failure | 2 | 2 |
+| Vitest: small, mixed, retry-dense, failure | 3 | 1 |
 | Playwright: small, mixed, retry-dense, failure | 3 | 1 |
 | Jest: small, mixed, retry-dense, failure | 0 | 4 |
-| Total | 5 | 7 |
+| Total | 6 | 6 |
 
-Vitest small stays native because its summary grows. Playwright small is
-eligible because its complete view is smaller. The two retry-dense sources
+Counting silent passes also makes the original Vitest small case smaller; it is
+reported separately from the fixed five-case comparison. The two retry-dense sources
 retain eight Vitest passed records with prior failure messages and eight
 Playwright flaky specs with failed/passed attempts, plus their skipped records.
-The independent fixture oracle protects 44 complete diagnostic/skip records
-across the five summary cases.
+The independent fixture oracle protects 44 special records: 30 complete original
+objects and 14 known Playwright skips with every lexeme and original annotation
+array preserved. The same 44 records remain across all six current summaries.
 
-These source dispositions were confirmed by the completed installed replay.
+The original 0.10.1 source dispositions were confirmed by its installed replay.
 The [W03 delivery record](plans/operation-dominance/W03-TEST-REPORTS-DELIVERY.md)
-links the passing CI and ordinary pack/install receipts. Its tarball is not the
-closed release archive. The [distribution ledger](DISTRIBUTION.md#published-0101--artifact-identity) records the final publication. Historical encoded representations and
+separates those historical receipts from the new source correction and its
+qualification. The [distribution ledger](DISTRIBUTION.md#published-0101--artifact-identity)
+records the published baseline. Historical encoded representations and
 their token scores are described in the pinned
 [third holdout](https://github.com/gustavomhss/HuGR-Lean/blob/cc15cd65dddce92e35d68240273332b06010d893/docs/plans/operation-dominance/W03-TEST-REPORTS-THIRD-HOLDOUT.md);
 they are not this readable presentation or evidence of a published feature.

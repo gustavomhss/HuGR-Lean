@@ -48,16 +48,35 @@ test("Test report CLI saves complete verified raw before emitting the default re
 test("Test report CLI keeps sources native before storage when body plus footer is not smaller", async t => {
   const save = t.mock.method(RawStore.prototype, "putVerified", async () => { throw new Error("unexpected raw save"); });
   const report = testReportShellReport(commands.vitest)!;
-  for (const source of ["{}", capture("vitest-failure"), capture("vitest-small")]) {
+  for (const source of ["{}", capture("vitest-failure")]) {
     assert.equal(await report.reduce(source), undefined, "unqualified report must remain native");
   }
-  const small = capture("vitest-small");
-  const probe = createTestReportSummary(small + " ".repeat(4096), "vitest");
-  assert.ok(probe, "padding control must expose the fixed summary body size");
-  const source = small + " ".repeat(probe.outputBytes - Buffer.byteLength(small) + 100);
+  const assertion = (title: string) => ({ ancestorTitles: [], fullName: title, status: "passed", title, duration: 0, failureMessages: [], meta: {} });
+  const source = JSON.stringify({ numTotalTests: 2, numPassedTests: 2, numFailedTests: 0, numPendingTests: 0, numTodoTests: 0,
+    numTotalTestSuites: 1, numPassedTestSuites: 1, numFailedTestSuites: 0, numPendingTestSuites: 0, success: true, snapshot: {},
+    testResults: [{ name: "a", status: "passed", assertionResults: [assertion("a"), assertion("b")] }] });
   assert.ok(createTestReportSummary(source, "vitest"), "body-only boundary control must be smaller");
   assert.equal(await report.reduce(source), undefined, "footer must participate in the smaller-output decision");
   assert.equal(save.mock.callCount(), 0, "non-smaller reports must not create unused raw records");
+});
+
+test("Test report CLI clears the fixed five-case byte floor with all recovery footers included", async t => {
+  t.mock.method(RawStore.prototype, "putVerified", async () => "c".repeat(32));
+  const cases = ["vitest-mixed", "vitest-retry-dense", "playwright-small", "playwright-mixed", "playwright-retry-dense"];
+  let input = 0, output = 0, aboveFloor = 0;
+  for (const id of cases) {
+    const family = id.startsWith("vitest") ? "vitest" : "playwright", source = capture(id);
+    const rendered = await testReportShellReport(commands[family])!.reduce(source);
+    assert.ok(rendered, "fixed historical case cannot disappear from the cohort");
+    const original = Buffer.byteLength(source), displayed = Buffer.byteLength(rendered);
+    input += original; output += displayed;
+    if (displayed * 10 <= original * 3) aboveFloor++;
+  }
+  assert.equal(input, 358346, "fixed five-case input denominator changed");
+  assert.ok(output * 10 <= input * 3, "fixed five-case cohort must save at least 70% including footers");
+  assert.ok(aboveFloor > cases.length / 2, "a majority of the original cases must meet the floor");
+  const extra = capture("vitest-small"), small = await testReportShellReport(commands.vitest)!.reduce(extra);
+  assert.ok(small, "newly smaller original Vitest case should be admitted without changing the fixed cohort");
 });
 
 test("Test report CLI refuses publication if verified raw storage fails or returns an invalid identifier", async t => {

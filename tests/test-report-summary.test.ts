@@ -46,7 +46,39 @@ function records(source: string, family: TestReportFamily): { raw: string; value
   });
 }
 function expectOriginal(text: string, record: { pointer: string; raw: string }, message: string): void {
-  assert.ok(text.includes("test record (original JSON, " + record.pointer + "):\n" + record.raw), message);
+  const relative = record.pointer.match(/(?:assertionResults|specs)\/[0-9]+$/u)![0];
+  const suite = record.pointer.slice(0, -relative.length - 1);
+  assert.ok(suiteSection(text, suite).includes("test record (original JSON, " + relative + "):\n" + record.raw), message);
+}
+function suiteSection(text: string, pointer: string): string {
+  const start = text.indexOf("suite " + pointer + ":\n");
+  assert.notEqual(start, -1, "record lost its original suite association");
+  const end = text.indexOf("\nsuite ", start + 1);
+  return text.slice(start, end < 0 ? undefined : end);
+}
+function arrays(source: string): string[] {
+  const starts: number[] = [], found: string[] = [];
+  for (const match of source.matchAll(/"(?:\\[\s\S]|[^"\\])*"|[\[\]]/gu)) {
+    if (match[0] === "[") starts.push(match.index);
+    else if (match[0] === "]") found.push(source.slice(starts.pop()!, match.index + 1));
+  }
+  return found;
+}
+function expectSkip(text: string, record: { pointer: string; raw: string; value: any }): void {
+  const relative = record.pointer.match(/specs\/[0-9]+$/u)![0], suite = record.pointer.slice(0, -relative.length - 1);
+  const section = suiteSection(text, suite), marker = "skipped test (original JSON values, " + relative + "):\n";
+  const at = section.indexOf(marker);
+  assert.notEqual(at, -1, "known skip lost its separate status or source association");
+  const rendered = objects(section.slice(at + marker.length))[0]!;
+  assert.deepEqual(rendered.value, record.value, "known skip lost a field or value");
+  const lexemes = (value: string): string[] => value.match(/"(?:\\[\s\S]|[^"\\])*"|[^\s]/gu)!;
+  assert.deepEqual(lexemes(rendered.raw), lexemes(record.raw), "skip scalar, key, order or container lexemes changed");
+  for (const array of arrays(record.raw)) {
+    const value = JSON.parse(array);
+    if (value.some((item: any) => item && typeof item === "object" && Object.hasOwn(item, "type"))) {
+      assert.ok(rendered.raw.includes(array), "original skip annotation or reason span changed");
+    }
+  }
 }
 function summary(source: string, family: TestReportFamily): NonNullable<ReturnType<typeof createTestReportSummary>> {
   const view = createTestReportSummary(source, family);
@@ -84,30 +116,32 @@ test("Test report fixtures retain all 12 original capture receipts and 24 stream
 
 test("Test report archived summaries preserve every critical record and its source association", () => {
   const expected: Record<string, readonly [number, number, number]> = {
-    "vitest-mixed": [100, 90, 10], "vitest-retry-dense": [64, 52, 12],
+    "vitest-small": [5, 5, 0], "vitest-mixed": [100, 90, 10], "vitest-retry-dense": [64, 52, 12],
     "playwright-small": [5, 5, 0], "playwright-mixed": [100, 90, 10], "playwright-retry-dense": [64, 52, 12],
   };
   let retained = 0, vitestPrior = 0, playwrightRetries = 0;
   for (const item of manifest.cases) {
     if (item.family === "jest") continue;
     const source = read(item.stdout), family = item.family as TestReportFamily;
-    if (item.expected === "native") {
+    if (!Object.hasOwn(expected, item.id)) {
       assert.equal(createTestReportSummary(source, family), undefined, "native control unexpectedly summarized");
       continue;
     }
     const view = summary(source, family), native = JSON.parse(source);
     assert.equal(view.inputBytes, Buffer.byteLength(source), "UTF-8 input size changed");
     assert.equal(view.outputBytes, Buffer.byteLength(view.text), "UTF-8 output size changed");
-    assert.ok(view.outputBytes < view.inputBytes, "summary must be smaller without a percentage gate");
+    assert.ok(view.outputBytes < view.inputBytes, "summary body must be smaller");
+    const passes = new Map<string, number>();
     for (const record of records(source, family)) {
       const critical = family === "vitest" ? record.value.status !== "passed" || record.value.failureMessages.length > 0 :
         record.value.tests.some((value: any) => value.status !== "expected");
       if (critical) {
-        expectOriginal(view.text, record, "original critical test record span changed");
+        if (family === "playwright" && record.value.tests[0].status === "skipped") expectSkip(view.text, record);
+        else expectOriginal(view.text, record, "original critical test record span changed");
         retained++;
       } else {
-        assert.ok(view.text.includes("reported pass (source " + record.pointer + "): "), "abbreviated record lost its source association");
-        assert.ok(view.text.includes(JSON.stringify(family === "vitest" ? record.value.fullName : record.value.title)), "abbreviated record identity changed");
+        const group = record.pointer.replace(/\/[0-9]+$/u, "");
+        passes.set(group, (passes.get(group) ?? 0) + 1);
       }
       if (family === "vitest" && record.value.status === "passed" && record.value.failureMessages.length) vitestPrior++;
       if (family === "playwright" && record.value.tests[0].status === "flaky") {
@@ -116,13 +150,18 @@ test("Test report archived summaries preserve every critical record and its sour
         assert.deepEqual(record.value.tests[0].results.map((r: any) => r.retry), [0, 1], "original retry ordinals changed");
       }
     }
+    for (const [group, count] of passes) {
+      const at = group.lastIndexOf("/"), section = suiteSection(view.text, group.slice(0, at));
+      assert.ok(section.split("\n").includes("reported passes " + group.slice(at + 1) + ": " + count), "grouped pass count or suite association changed");
+    }
     assert.deepEqual([view.count, view.abbreviated, view.retained], expected[item.id], "new summary disposition differs from retained records");
-    const metadata = objects(source).filter(({ value }) => family === "vitest" ? Object.hasOwn(value, "uncheckedKeysByFile") :
-      Object.hasOwn(value, "configFile") || Object.hasOwn(value, "unexpected") && Object.hasOwn(value, "expected"));
+    const metadata = objects(source).filter(({ value }) => family === "playwright" &&
+      (Object.hasOwn(value, "ci") || Object.hasOwn(value, "unexpected") && Object.hasOwn(value, "expected")));
     for (const record of metadata) assert.ok(view.text.includes(record.raw), "original report metadata span changed");
     if (family === "vitest") {
-      assert.ok(view.text.includes('report field "numTotalTestSuites" (original JSON value, /):\n' + native.numTotalTestSuites), "Vitest suite total must stay reporter-owned");
-      assert.notEqual(native.numTotalTestSuites, native.testResults.length, "fixture must distinguish suite count from file count");
+      assert.ok(view.text.includes("Suites: total=" + native.numTotalTestSuites + "; passed=" + native.numPassedTestSuites +
+        "; failed=" + native.numFailedTestSuites + "; pending=" + native.numPendingTestSuites), "Vitest suite totals must stay reporter-owned");
+      if (item.id !== "vitest-small") assert.notEqual(native.numTotalTestSuites, native.testResults.length, "fixture must distinguish suite count from file count");
     }
   }
   assert.equal(retained, 44, "retained diagnostic and skip record count changed");
@@ -188,20 +227,74 @@ test("Test report Playwright attempts, output, annotations and attachments stay 
   }
 });
 
+test("Test report known skips keep reasons and lexemes; ambiguous or diagnostic skips stay whole", () => {
+  const source = capture("playwright-mixed"), original = records(source, "playwright").find(record => record.value.tests[0].status === "skipped")!;
+  const annotated = original.raw.replace('"type": "skip"', '"type": "skip", "description": "original reason\\nline \\u96ea", "detail": { "huge": 9007199254740993, "scale": 1.00e+0, "minus": -0 }');
+  const input = source.replace(original.raw, annotated), record = records(input, "playwright").find(record => record.pointer === original.pointer)!;
+  expectSkip(summary(input, "playwright").text, record);
+  const edits: ((spec: any) => void)[] = [
+    s => { s.tests[0].results[0].errors = [{ message: "diagnostic in a skipped result" }]; },
+    s => { s.tests[0].results[0].stdout = [{ text: "skip output" }]; },
+    s => { s.tests[0].results[0].stderr = [{ text: "skip stderr" }]; },
+    s => { s.tests[0].results[0].attachments = [{ name: "reason", path: "reason.txt" }]; },
+    s => { s.tests[0].results[0].retry = 1; },
+    s => { s.tests[0].results[0].future = { diagnostic: "unknown skip field" }; },
+    s => { s.tests[0].future = "unknown test field"; },
+    s => { s.future = "unknown spec field"; },
+    s => { s.tests[0].results[0].annotations = { unknown: "unsupported annotation envelope" }; },
+    s => { s.tests[0].expectedStatus = "passed"; },
+  ];
+  for (const edit of edits) {
+    const spec = structuredClone(original.value); edit(spec);
+    const changed = JSON.stringify(spec, null, 2), input = source.replace(original.raw, changed);
+    expectOriginal(summary(input, "playwright").text, { pointer: original.pointer, raw: changed }, "diagnostic or unknown skip was compacted");
+  }
+});
+
+test("Test report routine metadata omission never hides unknown nested or ill-typed content", () => {
+  const vitest = JSON.parse(capture("vitest-mixed"));
+  vitest.snapshot.future = { message: "snapshot diagnostic" };
+  vitest.testResults[0].startTime = { message: "unusual timing" };
+  vitest.testResults[0].message = "suite diagnostic";
+  const vsource = JSON.stringify(vitest, null, 2), vview = summary(vsource, "vitest");
+  for (const value of objects(vsource).filter(({ value }) => Object.hasOwn(value, "uncheckedKeysByFile") || value.message === "unusual timing")) {
+    assert.ok(vview.text.includes(value.raw), "unknown snapshot or timing data was omitted");
+  }
+  assert.ok(vview.text.includes('"message":"suite diagnostic"'), "nonempty suite message was omitted");
+  const playwright = JSON.parse(capture("playwright-mixed"));
+  playwright.config.globalTimeout = { warning: "timeout shape" };
+  playwright.config.testIgnore = [];
+  playwright.config.reportSlowTests.diagnostic = "keep nested configuration fields";
+  playwright.config.reporter[0].push({ warning: "reporter detail" });
+  playwright.config.projects[0].globalTimeout = 99;
+  playwright.config.projects[0].timeout = { warning: "project timeout shape" };
+  playwright.config.projects[0].metadata.detail = "project metadata diagnostic";
+  const psource = JSON.stringify(playwright, null, 2), pview = summary(psource, "playwright");
+  for (const value of objects(psource).filter(({ value }) => value.warning || value.diagnostic || value.detail)) {
+    assert.ok(pview.text.includes(value.raw), "unknown nested configuration object changed");
+  }
+  assert.ok(pview.text.includes('"testIgnore":[]'), "project-only field was mistaken for routine global config");
+  assert.ok(pview.text.includes('"globalTimeout":99'), "global-only field was mistaken for routine project config");
+  const field = '"future\\u202e": { "text": "config\\nmessage", "huge": 9007199254740993, "scale": 1.00e+0, "zero": -0 }';
+  const escaped = psource.replace('"config": {', '"config": { ' + field + ',');
+  const escapedView = summary(escaped, "playwright");
+  assert.ok(escapedView.text.includes(field.replace(": ", ":")), "unknown config key/value lexemes changed");
+});
+
 test("Test report unknown envelope and suite fields keep original quoted keys and values", () => {
   for (const family of ["vitest", "playwright"] as const) {
     const source = capture(family + "-mixed");
     const field = '"future\\u202e": { "message": "diag\\r\\nline", "n": 9e999, "id": 9007199254740993, "zero": -0 }';
     const input = source.replace(/\{/, "{ " + field + ",");
     const view = summary(input, family);
-    assert.ok(view.text.includes('report field "future\\u202e" (original JSON value, /):\n' + field.slice(field.indexOf(": ") + 2)), "unknown report value span changed");
+    assert.ok(view.text.includes('"future\\u202e":' + field.slice(field.indexOf(": ") + 2)), "unknown report key or value span changed");
     assert.ok(!view.text.includes("\u202e"), "escaped report key was decoded into terminal control");
     const native = JSON.parse(source);
     const suite = family === "vitest" ? native.testResults[0] : native.suites[0];
     suite.future = { original: "suite diagnostic" };
     const suiteSource = JSON.stringify(native, null, 2), suiteView = summary(suiteSource, family);
     const raw = objects(suiteSource).find(({ value }) => value.original === "suite diagnostic")!.raw;
-    assert.ok(suiteView.text.includes('suite field "future" (original JSON value, /' + (family === "vitest" ? "testResults/0" : "suites/0") + "):\n" + raw), "unknown suite value lost its association");
+    assert.ok(suiteSection(suiteView.text, "/" + (family === "vitest" ? "testResults/0" : "suites/0")).includes('"future":' + raw), "unknown suite value lost its association");
   }
 });
 
@@ -231,7 +324,7 @@ test("Test report only abbreviates recognized records and returns a smaller body
   const native = JSON.parse(capture("vitest-mixed"));
   for (const suite of native.testResults) for (const record of suite.assertionResults) record.extra = "retain me";
   assert.equal(createTestReportSummary(JSON.stringify(native), "vitest"), undefined, "all-original records do not authorize a summary");
-  assert.equal(createTestReportSummary(capture("vitest-small"), "vitest"), undefined, "small report must remain native when the body grows");
+  assert.ok(summary(capture("vitest-small"), "vitest").outputBytes < Buffer.byteLength(capture("vitest-small")), "counting silent passes should also improve the original small source");
   for (const family of ["vitest", "playwright"] as const) {
     const source = capture(family + "-mixed");
     const duplicate = source.replace(/"status"\s*:\s*"passed"/u, '"status":"passed","statu\\u0073":"passed"');

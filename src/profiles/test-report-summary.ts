@@ -41,12 +41,10 @@ function duration(node: JsonNode | undefined, source: string): boolean {
     /^(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$/u.test(source.slice(...node.span));
 }
 function originalFields(context: Context, node: ObjectNode, omitted: readonly string[], pointer: string, label: string): void {
-  for (const entry of node.entries) {
-    if (omitted.includes(entry.name)) continue;
-    // Keep the original quoted key: never interpolate a decoded arbitrary key into the terminal.
-    context.lines.push(label + " field " + context.source.slice(...entry.key.span) +
-      " (original JSON value, " + pointer + "):\n" + context.source.slice(...entry.value.span));
-  }
+  const entries = node.entries.filter(entry => !omitted.includes(entry.name));
+  // Keys and values remain original JSON spans, including unknown nested data.
+  if (entries.length) context.lines.push(label + " " + pointer + ":\n{" + entries.map(entry =>
+    context.source.slice(...entry.key.span) + ":" + context.source.slice(...entry.value.span)).join(",") + "}");
 }
 function originalRecord(context: Context, node: JsonNode, pointer: string): void {
   context.retained++;
@@ -58,6 +56,45 @@ function knownFields(node: JsonNode, names: readonly string[]): boolean {
 function countFields(node: JsonNode, names: readonly string[], source: string): number[] | undefined {
   const values = names.map(name => integer(member(node, name), source));
   return values.every(value => value !== undefined) ? values as number[] : undefined;
+}
+function groupedPasses(context: Context, pointer: string, count: number): void {
+  if (count) context.lines.push("reported passes " + pointer + ": " + count);
+}
+const snapshotFields = ["added", "failure", "filesAdded", "filesRemoved", "filesRemovedList", "filesUnmatched",
+  "filesUpdated", "matched", "total", "unchecked", "uncheckedKeysByFile", "unmatched", "updated", "didUpdate"];
+function unchangedSnapshot(node: JsonNode, source: string): boolean {
+  return knownFields(node, snapshotFields) && snapshotFields.every(key => {
+    const value = member(node, key);
+    return key === "failure" || key === "didUpdate" ? scalar(value) === false :
+      key === "filesRemovedList" || key === "uncheckedKeysByFile" ? emptyArray(value) : integer(value, source) === 0;
+  });
+}
+function routineKeys(node: ObjectNode, source: string, project = false): string[] {
+  const strings = project ? ["outputDir", "testDir"] : ["configFile", "rootDir"];
+  const integers = project ? ["timeout", "repeatEach", "retries"] : ["globalTimeout", "maxFailures", "workers"];
+  const booleans = project ? [] : ["forbidOnly", "fullyParallel", "quiet"];
+  const nulls = project ? [] : ["globalSetup", "globalTeardown", "grepInvert", "shard", "webServer"];
+  return node.entries.filter(({ name, value }) =>
+    strings.includes(name) && boundedString(value) ||
+    integers.includes(name) && integer(value, source) !== undefined ||
+    booleans.includes(name) && typeof scalar(value) === "boolean" ||
+    nulls.includes(name) && scalar(value) === null ||
+    !project && name === "grep" && emptyObject(value) ||
+    project && name === "testIgnore" && emptyArray(value) ||
+    !project && name === "preserveOutput" && ["always", "never", "failures-only"].includes(String(scalar(value))) ||
+    !project && name === "updateSnapshots" && ["all", "changed", "missing", "none"].includes(String(scalar(value))) ||
+    !project && name === "updateSourceMethod" && ["overwrite", "patch", "3way"].includes(String(scalar(value))) ||
+    !project && name === "reporter" && value.kind === "array" && value.items.length === 1 &&
+      value.items[0]!.kind === "array" && value.items[0]!.items.length === 1 && scalar(value.items[0]!.items[0]) === "json" ||
+    !project && name === "reportSlowTests" && knownFields(value, ["max", "threshold"]) && !!countFields(value, ["max", "threshold"], source)
+  ).map(entry => entry.name);
+}
+function playwrightConfig(context: Context, config: ObjectNode): void {
+  const projects = member(config, "projects"), split = projects?.kind === "array" && projects.items.every(object);
+  originalFields(context, config, [...routineKeys(config, context.source), ...(split ? ["projects"] : [])], "/config", "config");
+  if (split) for (const [index, project] of projects.items.entries()) {
+    originalFields(context, project as ObjectNode, routineKeys(project as ObjectNode, context.source, true), "/config/projects/" + index, "project");
+  }
 }
 
 const vitestCounts = ["numTotalTests", "numPassedTests", "numFailedTests", "numPendingTests", "numTodoTests"] as const;
@@ -79,25 +116,35 @@ function vitest(context: Context, root: ObjectNode): boolean {
       counts[0] !== counts.slice(1).reduce((a, b) => a + b, 0) || groups[0] !== groups.slice(1).reduce((a, b) => a + b, 0) ||
       !object(member(root, "snapshot")) || suites?.kind !== "array" || !suites.items.length || suites.items.length > 256) return false;
   const observed = [0, 0, 0, 0];
-  originalFields(context, root, ["testResults"], "/", "report");
+  context.lines.push("Tests: total=" + counts[0] + "; passed=" + counts[1] + "; failed=" + counts[2] +
+    "; skipped=" + counts[3] + "; todo=" + counts[4]);
+  context.lines.push("Suites: total=" + groups[0] + "; passed=" + groups[1] + "; failed=" + groups[2] + "; pending=" + groups[3]);
+  const omitted = ["testResults", "success", ...vitestCounts, ...suiteCounts];
+  if (integer(member(root, "startTime"), context.source) !== undefined) omitted.push("startTime");
+  if (unchangedSnapshot(member(root, "snapshot")!, context.source)) omitted.push("snapshot");
+  originalFields(context, root, omitted, "/", "report");
   for (const [index, suite] of suites.items.entries()) {
     const assertions = member(suite, "assertionResults"), pointer = "/testResults/" + index;
     if (!object(suite) || !boundedString(member(suite, "name")) || assertions?.kind !== "array" ||
         assertions.items.length > 4096 || !["passed", "failed", "pending", "skipped"].includes(String(scalar(member(suite, "status"))))) return false;
-    context.lines.push("Suite (source " + pointer + ")");
-    originalFields(context, suite, ["assertionResults"], pointer, "suite");
+    const omitted = ["assertionResults"];
+    for (const key of ["startTime", "endTime"]) if (duration(member(suite, key), context.source)) omitted.push(key);
+    if (scalar(member(suite, "message")) === "") omitted.push("message");
+    originalFields(context, suite, omitted, pointer, "suite");
+    let passes = 0;
     for (const [ordinal, assertion] of assertions.items.entries()) {
       const status = scalar(member(assertion, "status"));
       const slot = ["passed", "failed", "skipped", "todo"].indexOf(String(status));
       if (!object(assertion) || slot < 0 || !boundedString(member(assertion, "fullName")) ||
           !boundedString(member(assertion, "title")) || ++context.count > 4096) return false;
       observed[slot]!++;
-      const path = pointer + "/assertionResults/" + ordinal;
+      const path = "assertionResults/" + ordinal;
       if (silentVitest(assertion, context.source)) {
         context.abbreviated++;
-        context.lines.push("reported pass (source " + path + "): " + context.source.slice(...member(assertion, "fullName")!.span));
+        passes++;
       } else originalRecord(context, assertion, path);
     }
+    groupedPasses(context, "assertionResults", passes);
   }
   return context.count === counts[0] && observed.every((value, i) => value === counts[i + 1]);
 }
@@ -123,6 +170,32 @@ function silentPlaywright(spec: JsonNode, source: string): JsonNode | undefined 
       !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/u.test(String(scalar(member(result, "startTime"))))) return;
   return test;
 }
+function compactSkippedPlaywright(spec: JsonNode, source: string): string | undefined {
+  const tests = member(spec, "tests");
+  if (!knownFields(spec, specFields) || scalar(member(spec, "ok")) !== true || !emptyArray(member(spec, "tags")) ||
+      !["title", "id", "file"].every(key => boundedString(member(spec, key))) || !countFields(spec, ["line", "column"], source) ||
+      tests?.kind !== "array" || tests.items.length !== 1) return;
+  const test = tests.items[0]!, results = member(test, "results");
+  if (!knownFields(test, testFields) || scalar(member(test, "status")) !== "skipped" ||
+      scalar(member(test, "expectedStatus")) !== "skipped" || member(test, "annotations")?.kind !== "array" ||
+      !["projectId", "projectName"].every(key => boundedString(member(test, key), true)) ||
+      integer(member(test, "timeout"), source) === undefined || results?.kind !== "array" || results.items.length !== 1) return;
+  const result = results.items[0]!;
+  if (!knownFields(result, resultFields) || scalar(member(result, "status")) !== "skipped" ||
+      integer(member(result, "retry"), source) !== 0 || !countFields(result, ["workerIndex", "parallelIndex", "duration"], source) ||
+      !["errors", "stdout", "stderr", "attachments"].every(key => emptyArray(member(result, key))) ||
+      member(result, "annotations")?.kind !== "array" ||
+      !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/u.test(String(scalar(member(result, "startTime"))))) return;
+  // Only the known spec/test/result wrapper layout changes. All other values,
+  // especially complete annotation arrays and their reasons, stay exact spans.
+  const compact = (node: JsonNode): string => {
+    if (node.kind === "array") return "[" + node.items.map(compact).join(",") + "]";
+    if (!object(node)) return source.slice(...node.span);
+    return "{" + node.entries.map(entry => source.slice(...entry.key.span) + ":" +
+      (["tests", "results"].includes(entry.name) ? compact(entry.value) : source.slice(...entry.value.span))).join(",") + "}";
+  };
+  return compact(spec);
+}
 function playwright(context: Context, root: ObjectNode): boolean {
   const suites = member(root, "suites"), stats = member(root, "stats");
   const counts = stats && countFields(stats, ["expected", "unexpected", "flaky", "skipped"], context.source);
@@ -130,17 +203,17 @@ function playwright(context: Context, root: ObjectNode): boolean {
       !emptyArray(member(root, "errors")) || suites?.kind !== "array" || !suites.items.length) return false;
   const observed = [0, 0, 0, 0];
   let suiteCount = 0;
-  originalFields(context, root, ["suites"], "/", "report");
+  originalFields(context, root, ["suites", "config"], "/", "report");
+  playwrightConfig(context, member(root, "config") as ObjectNode);
   function visit(suite: JsonNode, pointer: string, depth: number): boolean {
     const specs = member(suite, "specs"), children = member(suite, "suites");
     if (!object(suite) || depth > 16 || ++suiteCount > 256 || !boundedString(member(suite, "title")) ||
         !boundedString(member(suite, "file")) || specs?.kind !== "array" ||
         (children !== undefined && children.kind !== "array")) return false;
-    context.lines.push("Suite (source " + pointer + ")");
     originalFields(context, suite, ["specs", "suites"], pointer, "suite");
-    if (!specs.items.length) context.lines.push("specs: empty (" + pointer + "/specs)");
+    let passes = 0;
     for (const [index, spec] of specs.items.entries()) {
-      const tests = member(spec, "tests"), path = pointer + "/specs/" + index;
+      const tests = member(spec, "tests"), path = "specs/" + index;
       if (!object(spec) || !boundedString(member(spec, "title")) || tests?.kind !== "array" ||
           !tests.items.length || tests.items.length > 16) return false;
       for (const test of tests.items) {
@@ -151,14 +224,17 @@ function playwright(context: Context, root: ObjectNode): boolean {
       const silent = silentPlaywright(spec, context.source);
       if (silent) {
         context.abbreviated++;
-        const raw = (node: JsonNode, key: string): string => context.source.slice(...member(node, key)!.span);
-        context.lines.push("reported pass (source " + path + "): " + raw(spec, "title") +
-          "; id: " + raw(spec, "id") + "; file: " + raw(spec, "file") + "; line: " + raw(spec, "line") +
-          "; column: " + raw(spec, "column") + "; projectId: " + raw(silent, "projectId") + "; projectName: " + raw(silent, "projectName"));
-      } else originalRecord(context, spec, path);
+        passes++;
+      } else {
+        const compact = compactSkippedPlaywright(spec, context.source);
+        if (compact) {
+          context.retained++;
+          context.lines.push("skipped test (original JSON values, " + path + "):\n" + compact);
+        } else originalRecord(context, spec, path);
+      }
     }
+    groupedPasses(context, "specs", passes);
     if (children?.kind === "array") {
-      if (!children.items.length) context.lines.push("suites: empty (" + pointer + "/suites)");
       for (const [index, child] of children.items.entries()) if (!visit(child, pointer + "/suites/" + index, depth + 1)) return false;
     }
     return true;
@@ -176,8 +252,8 @@ export function createTestReportSummary(source: string, family: TestReportFamily
   const valid = family === "vitest" ? vitest(context, root) : family === "playwright" ? playwright(context, root) : false;
   if (!valid || context.count < 2 || !context.abbreviated) return;
   const text = "# " + (family === "vitest" ? "Vitest" : "Playwright") + " JSON summary\n" +
-    "Reported tests: " + context.count + "; abbreviated passed records: " + context.abbreviated + "; original test records: " + context.retained + ".\n" +
-    "Only known passed records without reported diagnostics are abbreviated. Missing retry history is not inferred; full JSON remains available.\n\n" +
+    "Tests: " + context.count + "; grouped passes: " + context.abbreviated + "; retained records: " + context.retained + ".\n" +
+    "Reported status does not reveal unseen retries. Record paths are relative to their suite. Full JSON keeps names, timings and configuration.\n\n" +
     context.lines.join("\n") + "\n";
   const inputBytes = Buffer.byteLength(source, "utf8"), outputBytes = Buffer.byteLength(text, "utf8");
   if (outputBytes >= inputBytes) return;
