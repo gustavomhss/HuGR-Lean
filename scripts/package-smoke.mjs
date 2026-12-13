@@ -10,6 +10,7 @@ import { ROOT, readCorpus } from "./benchmark.mjs";
 import { assertCorpusCoverage } from "./native-corpus.mjs";
 import { isolatedEnvironment, runProcess } from "./opencode-boundary.mjs";
 import { PACKAGE_API_INSPECT } from "./package-api.mjs";
+import { expandPinnedCapture } from "./tap-economics-fixtures.mjs";
 
 // The inspector executes in the temporary consumer, using package names (and Node's exports resolver).
 // Its built-in assertions cannot be replaced by a fixture package's own test script.
@@ -158,26 +159,39 @@ await tapHooks["tool.execute.after"](tapInput, tapOutput);
 assert.deepEqual(tapInput, tapInputBefore, "Installed TAP changed tool arguments");
 assert.deepEqual(tapOutput.metadata, tapBefore.metadata, "Installed TAP changed execution metadata");
 assert.equal(tapOutput.title, tapBefore.title, "Installed TAP changed the host title");
-assert.ok(Buffer.byteLength(tapOutput.output) < Buffer.byteLength(tapOriginal), "Installed TAP must omit silent successes");
-const tapReceipt = /\n\[full output: hugr-lean recall ([a-f0-9]{32})\]$/.exec(tapOutput.output);
-assert.ok(tapReceipt, "Installed TAP must emit its own recovery receipt");
-const tapRows = tapOriginal.match(/[^\n]*\n|[^\n]+$/g);
-assert.equal(tapRows.length, 243);
-const tapShown = tapOutput.output.slice(0, tapReceipt.index);
+assert.equal(tapOutput.output, tapOriginal, "Marginal installed TAP must preserve its complete original");
+assert.deepEqual(await readdir(tapDirectory), [], "Unchanged TAP must not store or invent a recovery receipt");
+assert.equal(tapOriginal.match(/[^\n]*\n|[^\n]+$/g).length, 243);
+// Keep the original omission/recovery proof on an eligible noisy extension.
+// Its failures and first two successes retain the historical source coordinates.
+const tapEligible = evidence.tapEligible;
+assert.equal(typeof tapEligible, "string");
+const tapEligibleOutput = { ...tapBefore, output: tapEligible };
+const tapEligibleBefore = structuredClone(tapEligibleOutput);
+await tapHooks["tool.execute.after"](tapInput, tapEligibleOutput);
+assert.deepEqual(tapInput, tapInputBefore);
+assert.deepEqual(tapEligibleOutput.metadata, tapEligibleBefore.metadata);
+assert.equal(tapEligibleOutput.title, tapEligibleBefore.title);
+assert.ok(Buffer.byteLength(tapEligibleOutput.output) < Buffer.byteLength(tapEligible), "Useful installed TAP must omit silent successes");
+const tapReceipt = /\n\[full output: hugr-lean recall ([a-f0-9]{32})\]$/.exec(tapEligibleOutput.output);
+assert.ok(tapReceipt, "Useful installed TAP must emit its own recovery receipt");
+const tapRows = tapEligible.match(/[^\n]*\n|[^\n]+$/g);
+assert.equal(tapRows.length, 843);
+const tapShown = tapEligibleOutput.output.slice(0, tapReceipt.index);
 // Independent source coordinates: failed tests 2-58, 59-117, 118-222;
-// silent successes 223-234; original plan/counts 235-243. No product parser reused.
-assert.equal(tapShown, tapRows[0] + "# lean: 2 passing tests without diagnostics omitted.\n" +
-  tapRows.slice(1, 222).join("") + tapRows.slice(234).join(""), "Installed TAP must retain every failed block and footer literally");
+// silent successes 223-834; updated plan/counts 835-843. No product parser reused.
+assert.equal(tapShown, tapRows[0] + "# lean: 102 passing tests without diagnostics omitted.\n" +
+  tapRows.slice(1, 222).join("") + tapRows.slice(834).join(""), "Installed TAP must retain every failed block and footer literally");
 const tapRestored = await tapHooks.tool.lean_recall.execute({ id: tapReceipt[1] });
-assert.equal(tapRestored, tapOriginal, "Installed TAP full recall changed its original");
-assert.ok(Buffer.from(tapRestored, "utf8").equals(Buffer.from(tapOriginal, "utf8")));
-assert.equal(tapHash(tapRestored), tapHash(tapOriginal));
+assert.equal(tapRestored, tapEligible, "Installed TAP full recall changed its original");
+assert.ok(Buffer.from(tapRestored, "utf8").equals(Buffer.from(tapEligible, "utf8")));
+assert.equal(tapHash(tapRestored), tapHash(tapEligible));
 const tapSelected = await tapHooks.tool.lean_recall.execute({ id: tapReceipt[1], lines: "223-228" });
-assert.equal(tapSelected, tapOriginal.split("\n").slice(222, 228).join("\n"));
+assert.equal(tapSelected, tapEligible.split("\n").slice(222, 228).join("\n"));
 const tapFound = JSON.parse(await tapHooks.tool.lean_recall.execute({ id: tapReceipt[1],
   find: "noncolliding reference-shaped strings keep lossless compaction" }));
 assert.equal(tapFound.status, "complete"); assert.equal(tapFound.truncated, false);
-assert.equal(tapFound.totalLines, 243); assert.equal(tapFound.matchedLines, 2);
+assert.equal(tapFound.totalLines, 843); assert.equal(tapFound.matchedLines, 2);
 assert.equal(tapFound.returnedMatchedLines, 2);
 assert.deepEqual(tapFound.ranges, [{ startLine: 221, endLine: 226, text: tapRows.slice(220, 226).join("") }]);
 const tapBlocked = path.resolve("raw-tap-blocked");
@@ -185,10 +199,10 @@ await writeFile(tapBlocked, "occupied");
 for (const rawOption of [false, { directory: tapBlocked }]) {
   const fallback = await root.default({}, { raw: rawOption });
   if (rawOption === false) assert.equal(fallback.tool, undefined);
-  const fallbackInput = structuredClone(tapInputBefore), fallbackOutput = structuredClone(tapBefore);
+  const fallbackInput = structuredClone(tapInputBefore), fallbackOutput = structuredClone(tapEligibleBefore);
   await fallback["tool.execute.after"](fallbackInput, fallbackOutput);
   assert.deepEqual(fallbackInput, tapInputBefore);
-  assert.deepEqual(fallbackOutput, tapBefore, "Installed TAP must keep original when recovery is disabled or unavailable");
+  assert.deepEqual(fallbackOutput, tapEligibleBefore, "Installed TAP must keep original when recovery is disabled or unavailable");
 }
 assert.equal(await readFile(tapBlocked, "utf8"), "occupied");
 await new RawStore({ directory: tapDirectory }).purge();
@@ -196,7 +210,9 @@ await (async () => { ${PACKAGE_API_INSPECT} })();
 console.log(JSON.stringify({ rootExports: Object.keys(root), serverResolved, profileIds, exactFamilies: evidence.exactFamilies, fixtureCount: rows.length, fixtures: rows,
   plugin: { loaded: true, reduced: true, nonzeroExitExact: true, fixtureCount: evidence.cases.length }, raw: { exact: true, inputBytes: Buffer.byteLength(text, "utf8"), tempfile: true, purged: true },
   tap: { originalSha256: tapHash(tapOriginal), inputBytes: Buffer.byteLength(tapOriginal), outputBytes: Buffer.byteLength(tapOutput.output),
-    failedBlocksExact: 3, silentPassesOmitted: 2, fullRecallExact: true, lineRecallExact: true, searchRecallExact: true, recoveryFallbacksExact: true } }));
+    unchangedWithoutReceipt: true, storedRecords: 0,
+    eligible: { originalSha256: tapHash(tapEligible), inputBytes: Buffer.byteLength(tapEligible), outputBytes: Buffer.byteLength(tapEligibleOutput.output),
+      failedBlocksExact: 3, silentPassesOmitted: 102, fullRecallExact: true, lineRecallExact: true, searchRecallExact: true, recoveryFallbacksExact: true } } }));
 `;
 
 const inside = (parent, child) => {
@@ -403,7 +419,7 @@ export async function runPackageSmoke({ root = ROOT, cli = true, opencode = fals
     }
     const evidence = path.join(consumer, "evidence.json");
     const tapOriginal = await readFile(path.join(root, "fixtures/summarize/node-tap-real-failure.txt"), "utf8");
-    await writeFile(evidence, JSON.stringify({ cases, exactFamilies: cases.exactFamilies, tapOriginal }));
+    await writeFile(evidence, JSON.stringify({ cases, exactFamilies: cases.exactFamilies, tapOriginal, tapEligible: expandPinnedCapture(tapOriginal) }));
     const nodeArgs = await consumerNodeArgs(consumer);
     const checked = await command(process.execPath, [...nodeArgs, "--input-type=module", "-e", INSPECT, evidence], { ...options, timeout: 45000 });
     const inspection = JSON.parse(checked.stdout);

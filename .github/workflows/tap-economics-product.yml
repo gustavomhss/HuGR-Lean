@@ -1,0 +1,87 @@
+name: TAP token economics product
+on:
+  push:
+    branches: [codex/tap-token-economics]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tap-economics-product-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Prepare Linux checks and evidence
+        run: |
+          mkdir -p "$RUNNER_TEMP/tap-economics-product"
+          sudo apt-get update -qq
+          sudo apt-get install -y ruby python3 gcc strace
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run structure
+      - run: npm run typecheck
+      - name: Complete general test partition
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee "$RUNNER_TEMP/tap-economics-product/general.tap"
+      - name: Mutation probes and exact restoration
+        env:
+          CANDIDATE_SHA: ${{ github.sha }}
+        run: node scripts/tap-economics-mutation.mjs "$RUNNER_TEMP/tap-economics-product/mutations"
+      - run: npm run build
+      - name: Retrieve the published control with its frozen digest
+        run: |
+          curl --fail --silent --show-error --location --max-time 120 https://registry.npmjs.org/hugr-lean/-/hugr-lean-0.10.2.tgz --output "$RUNNER_TEMP/tap-economics-product/published-0.10.2.tgz"
+          printf '%s  %s\n' d1303a0dbcc0c19de2b0f468387de41d1025c5dc3af6f908fb9341c7cdde54ec "$RUNNER_TEMP/tap-economics-product/published-0.10.2.tgz" | sha256sum --check
+      - name: Qualify one packed consumer, variants and exact recovery
+        env:
+          CANDIDATE_SHA: ${{ github.sha }}
+        run: node scripts/tap-economics-package.mjs "$RUNNER_TEMP/tap-economics-product/package" "$RUNNER_TEMP/tap-economics-product/published-0.10.2.tgz"
+      - name: Preserve product evidence, including negative mutation receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tap-economics-product-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/tap-economics-product
+          if-no-files-found: error
+          retention-days: 30
+  retained-research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install the previously qualified Node distribution
+        env:
+          INTEGRATION_EVIDENCE: ${{ runner.temp }}/tap-retained-tests
+        run: bash scripts/observed-output/integration-runtime.sh
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Complete retained research partition without model calls
+        run: |
+          set -o pipefail
+          npm run test:research 2>&1 | tee "$RUNNER_TEMP/tap-retained-tests/research.tap"
+      - name: Preserve retained research checks
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tap-economics-retained-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/tap-retained-tests
+          if-no-files-found: error
+          retention-days: 30

@@ -82,7 +82,12 @@ OpenCode adapter's input ceiling does not automatically apply to standalone core
 - Node TAP failures: before generic shell cleanup, a complete flat report with
   numeric `exit: 1` and `truncated: false` can omit fully recognized silent passing
   blocks. It keeps every failed block and the final counts as literal original
-  spans, adds a passing-progress omission notice, and returns `summarized`.
+  spans and adds a passing-progress omission notice. It returns `summarized`
+  only when the complete displayed view, including recovery, saves at least
+  1,024 UTF-8 bytes and 10% of the original. This reuses the adapter's existing
+  material-change heuristic; it is not a model-token guarantee. Marginal views
+  return `unchanged` with reason `shell_tap_low_benefit`, retaining all passing
+  context with no storage or invented receipt.
   The caller must save the complete original and append recovery. Generic
   head/tail/error budgets never cut this accepted presentation. Unsupported or
   uncertain failed TAP, including nested reports, skips/TODOs and bailouts,

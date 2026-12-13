@@ -25,7 +25,9 @@ nor registers recovery tools; integrations own those steps.
   not be exposed until the caller stores the original and appends `recoveryLine(id)`.
 - [tap-summary.ts](tap-summary.ts) omits only recognized silent passing blocks from
   complete flat mixed Node TAP. Failed blocks and final counts remain literal;
-  unsupported or uncertain failed TAP is preserved before generic shell cleanup.
+  the dispatch accepts its complete display only when it saves at least 1 KiB
+  and 10%, including recovery. Marginal, unsupported or uncertain failed TAP
+  is preserved before generic shell cleanup.
 - Current delivery source preserves recognized failure continuations across boundaries and
   requires recovery for CR overwrite collapse. Read replacement caps include the host wrapper,
   not recall; an unfit whole row leaves the original unchanged. Direct inputs remain caller-bounded.
