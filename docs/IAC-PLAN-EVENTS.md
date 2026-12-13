@@ -8,6 +8,11 @@ The [December closeout](plans/operation-dominance/CLOSEOUT-2026-12.md) records t
 confirmed integration and publication receipts. The published 0.9.0
 archive does not contain this addition.
 
+Reduction acceptance remains **open**: the 18 published summaries save 55.93%
+in UTF-8 bytes including recovery footers, and none reaches 70%. Integration and
+publication do not establish the reduction floor. See the
+[acceptance correction](plans/operation-dominance/CLOSEOUT-2026-12.md#reduction-acceptance-correction).
+
 This view summarizes known resource-change events from a complete plan output.
 Each resource keeps its original timestamp, address, action, optional reason
 and provider declaration. All remaining event lines stay literal, including
@@ -111,7 +116,8 @@ The record follows the existing local retention and capacity limits.
 The complete summary plus footer must be smaller than the source. Failure to
 save or verify the original, nonzero exit, process stderr, cancellation,
 incomplete capture, or a missed deadline leaves the native result intact.
-There is no percentage floor, event codec, tokenizer or external model call.
+The runtime size check does not establish the campaign's reduction floor, which
+remains open. This view uses no event codec, tokenizer or external model call.
 
 ## Retained evidence and limits of the claim
 

@@ -7,6 +7,11 @@ Linux CI and documentation CI passed. The common
 [December closeout](CLOSEOUT-2026-12.md) records the merge and evidence identities.
 The published 0.9.0 archive does not contain this addition.
 
+Reduction acceptance remains **open**. The 18 published summaries reduce
+211,690 input bytes to 93,294 displayed bytes including recovery footers
+(55.93%); none reaches 70%. These are byte measurements, not a token result.
+See the [acceptance correction](CLOSEOUT-2026-12.md#reduction-acceptance-correction).
+
 ## Approved finite scope
 
 The owner approved completing the remaining campaign lanes with readable
@@ -62,9 +67,10 @@ The original stdout is saved and read back through the existing default raw
 store before a replacement is exposed. Its footer includes bytes, SHA-256 and
 `hugr-lean recall <id>`. Full, line-range and literal-search recall use the
 existing [raw lifecycle](../../../src/raw/MANUAL.md), without rerunning the plan.
-Publication requires a smaller complete view including its receipt; no
-percentage floor applies. Failed storage or pending-store cancellation retains
-the original process result through the existing independent relay.
+Runtime admission requires a smaller complete view including its receipt.
+That check does not establish the campaign's reduction floor; the earlier
+blanket floor waiver was incorrect. Failed storage or pending-store cancellation
+retains the original process result through the existing independent relay.
 
 ## Source lineage and current disposition
 
