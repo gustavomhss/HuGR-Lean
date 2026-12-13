@@ -1,10 +1,10 @@
-name: Deduplicate verified Lean branch refs
+name: Consolidate verified squash histories and native evidence
 on:
   push:
     branches: [codex/noise-campaign-source-20261213]
     paths:
       - .github/workflows/noise-campaign-source.yml
-      - scripts/branch-census-cleanup.py
+      - scripts/branch-census-phase2.py
 permissions:
   contents: write
   pull-requests: read
@@ -32,13 +32,13 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          mkdir -p "$RUNNER_TEMP/lean-branch-cleanup"
+          mkdir -p "$RUNNER_TEMP/lean-branch-consolidation"
           git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*'
-          python3 scripts/branch-census-cleanup.py "$RUNNER_TEMP/lean-branch-cleanup"
+          python3 scripts/branch-census-phase2.py "$RUNNER_TEMP/lean-branch-consolidation"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: lean-branch-cleanup-receipts
-          path: ${{ runner.temp }}/lean-branch-cleanup
+          name: lean-branch-consolidation-receipts
+          path: ${{ runner.temp }}/lean-branch-consolidation
           if-no-files-found: error
           retention-days: 90
