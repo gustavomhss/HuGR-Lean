@@ -226,7 +226,14 @@ export function summarize(observation: SummarizeObservation, value?: SummarizeOp
       // Complete flat TAP can omit silent successes while keeping each failure
       // byte-for-byte. This lossy view requires original storage by the caller.
       const tap = exit === 1 && metadata.truncated === false ? summarizeFailedTap(output) : undefined;
-      if (tap !== undefined) return done("summarized", tap, "shell_tap_successes");
+      if (tap !== undefined) {
+        // Reuse the adapter's material-change policy (1 KiB and 10%), counting
+        // the real display receipt. Marginal omissions lose passing-test context
+        // for little benefit; keep the original without storage or a receipt.
+        const saved = inputBytes - bytes(tap) - RECOVERY_BYTES;
+        if (saved < 1024 || saved * 10 < inputBytes) return unchanged("shell_tap_low_benefit");
+        return done("summarized", tap, "shell_tap_successes");
+      }
       // Generic head/tail blocks cannot bind TAP names to their YAML diagnostics.
       // Preserve failures and uncertain TAP observations exactly, before cleanup.
       const evidence = output.replace(ANSI, "");
