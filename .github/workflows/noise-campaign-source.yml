@@ -1,37 +1,47 @@
-name: Prepare locked Linux development dependencies
+name: Inventory Lean remote branch graph
 on:
   push:
     branches: [codex/noise-campaign-source-20261213]
-  workflow_dispatch:
+    paths:
+      - .github/workflows/noise-campaign-source.yml
+      - scripts/branch-census-maintenance.py
 permissions:
   contents: read
+  pull-requests: read
+  actions: read
 jobs:
-  dependencies:
-    if: github.repository == 'gustavomhss/HuGR-Lean'
+  inventory:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 6246fd95432c59e2afb1c11058702b5138a9e5b0
+          fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: 22.17.1
-      - run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Export only locked development dependencies
-        shell: bash
+      - name: Inventory exact remote tips and archive their reachable history
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 6246fd95432c59e2afb1c11058702b5138a9e5b0
-          mkdir "$RUNNER_TEMP/lean-locked-deps"
-          tar -czf "$RUNNER_TEMP/lean-locked-deps/node_modules.tar.gz" node_modules
-          sha256sum package-lock.json | cut -d' ' -f1 > "$RUNNER_TEMP/lean-locked-deps/package-lock.sha256"
-          cd "$RUNNER_TEMP/lean-locked-deps"
-          sha256sum node_modules.tar.gz > SHA256SUMS
+          test "$GITHUB_REPOSITORY" = gustavomhss/HuGR-Lean
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*'
+          mkdir -p "$RUNNER_TEMP/lean-branch-census" "$RUNNER_TEMP/lean-branch-backup"
+          python3 scripts/branch-census-maintenance.py "$RUNNER_TEMP/lean-branch-census"
+          git bundle create "$RUNNER_TEMP/lean-branch-backup/all-refs.bundle" --all
+          git bundle verify "$RUNNER_TEMP/lean-branch-backup/all-refs.bundle"
+          cp "$RUNNER_TEMP/lean-branch-census/"*.json "$RUNNER_TEMP/lean-branch-backup/"
+          cd "$RUNNER_TEMP/lean-branch-backup"
+          sha256sum all-refs.bundle *.json > SHA256SUMS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: lean-locked-linux-deps
-          path: ${{ runner.temp }}/lean-locked-deps
+          name: lean-branch-census
+          path: ${{ runner.temp }}/lean-branch-census
           if-no-files-found: error
-          retention-days: 3
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lean-branch-backup
+          path: ${{ runner.temp }}/lean-branch-backup
+          if-no-files-found: error
+          retention-days: 90
