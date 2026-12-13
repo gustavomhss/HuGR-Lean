@@ -65,6 +65,10 @@ indexes the immutable research evidence, all six case totals, normal optional
 raw access and the static source bridge through `9783beef`. Research executors
 remain on their research branch; no collection is enabled by this index.
 
+The [TAP follow-up brief](plans/TAP-TOKEN-ECONOMICS.md) defines a separate
+comparison of original output, the published package and a proposed change.
+The historical results above remain frozen.
+
 ## GitHub Actions matrix logs
 
 Version 0.8.0 ships the foreground Bash/Zsh terminal route from [#217](https://github.com/gustavomhss/HuGR-Lean/pull/217) and the separately qualified generic Linux Bash captured-shell entry from #233 ([qualification](plans/GH-GENERIC-CAPTURE-CANDIDATE.md)); ordinary non-TTY direct Codex, OpenCode and other unqualified routes remain native. Supported use after global activation:
