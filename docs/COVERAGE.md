@@ -10,9 +10,9 @@ This inventory describes the conservative profile/automatic pipeline. Default su
 has a different admission, storage and recovery contract; see the [adapter manual](../src/opencode/MANUAL.md).
 Current publication and audit status are in [DELIVERY.md](DELIVERY.md). The [canonical feature ledger](FEATURES.md) tracks exact registry IDs, activation programs, corpus classifications and research dispositions.
 
-The integrated, unpublished #276 additions are the exact Jest JSON and
+The published 0.11.0 #276 additions are the exact Jest JSON and
 grouped Turbo capture commands and the explicitly invoked Linux Bash Docker
-replica summary. See [feature ledger](FEATURES.md#integrated-captured-reports--next-release-candidate)
+replica summary. See [feature ledger](FEATURES.md#published-captured-reports--0110)
 and [performance evidence](PERFORMANCE-LEDGER.md). Global Docker and ordinary
 routes retain their previous behavior.
 
@@ -45,8 +45,11 @@ A registered profile, direct foreground shim, captured shell collector, automati
 | Published 0.10.1 Deployment capture | `kubectl get deployments -n <namespace> --chunk-size=0 -o json` | Existing explicitly selected Linux Bash captured-shell route; complete original status and verified raw recall; absent from v0.9.0. See [supported scope](KUBECTL-DEPLOYMENTS.md). |
 | Published 0.10.1 ReplicaSet capture | `kubectl get replicasets -n <namespace> --chunk-size=0 -o json` | Complete original owner-reference and status blocks, declared Deployment controller reference and verified raw recall; absent from v0.9.0. See [supported scope](KUBECTL-REPLICASETS.md). |
 | Published 0.10.1 Node capture | `kubectl get nodes --chunk-size=0 -o json` | Original labels/spec/non-image status, image catalog entry counts and verified full raw recall; absent from v0.9.0. See [supported scope](KUBECTL-NODES.md). |
-| Published 0.10.2 test-report capture | `vitest run --reporter=json --config vitest.config.mjs`; `playwright test --reporter=json --config playwright.config.cjs` | Retained Vitest 3.2.4 / Playwright 1.56.1 grammar; known silent passes are counted by suite. Complete diagnostic/retry/flaky/unknown objects and original known-skip values stay visible; validated routine metadata remains in raw. Jest remains native. [Scope](TEST-REPORTS.md) · [source pins](../fixtures/test-reports/SOURCES.md). |
+| Published 0.10.2 test-report capture | `vitest run --reporter=json --config vitest.config.mjs`; `playwright test --reporter=json --config playwright.config.cjs` | Retained Vitest 3.2.4 / Playwright 1.56.1 grammar; known silent passes are counted by suite. Complete diagnostic/retry/flaky/unknown objects and original known-skip values stay visible; validated routine metadata remains in raw. Jest remains native in 0.10.2; see the separate 0.11.0 route. [Scope](TEST-REPORTS.md) · [source pins](../fixtures/test-reports/SOURCES.md). |
 | Published 0.10.2 IaC event capture | `terraform plan -input=false -refresh=false -lock=false -json -out=change.plan`; same exact arguments for `tofu` | Matching Terraform 1.11.4 / OpenTofu 1.9.1 events; original change fields, reconciled native counts and literal other events. Completed plan output only. [Scope](IAC-PLAN-EVENTS.md) · [source pins](../fixtures/iac-events/SOURCES.md). |
+| Published 0.11.0 exact Jest JSON | `jest --runInBand --json --silent --config jest.config.cjs` | Complete successful retained Jest 30.2.0 report; original stderr descriptor, diagnostic/retry/unknown records and verified stdout recall. [Scope](TEST-REPORTS.md). |
+| Published 0.11.0 grouped Turbo | `turbo build --log-order=grouped --log-prefix=task` | Exact validated grouped capture with identical literal lists; task identities, distinct lists and native stderr retained. [Evidence](benchmark/turbo-warnings.md). |
+| Published 0.11.0 Docker replica view | Explicit `hugr-lean-shell` Linux Bash, literal `docker ps`, `-a`, `--all` | Bounded exact contiguous replica groups; other rows literal; 70% complete-view byte gate and verified raw. Global activation unchanged. [Evidence](benchmark/docker-replica-summary.md). |
 | Integrated GitHub Actions (#217, #233) | literal gh run view --log / --log-failed | Foreground Bash/Zsh; separately qualified Linux Bash existing generic captured shell, exact RawStore receipt; unqualified direct routes remain native |
 | Standalone filter / pure core | Registered profile and eligible automatic observations | Actual success/completeness facts required; see [core manual](../src/core/MANUAL.md) |
 | Optional OpenCode adapter | Native tool and bounded MCP observations | Conservative and summarize modes have different preservation/recall contracts |

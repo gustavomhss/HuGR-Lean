@@ -5,8 +5,8 @@ Each `## X.Y.Z — date` section is the GitHub release body for tag `vX.Y.Z`
 not publication evidence; the distribution ledger records actual release receipts.
 Published sections retain their release-time claims, not verification of later changes.
 
-Version [v0.10.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.2) is published and verified. Its closed archive and
-qualification/readback receipts are in the [distribution ledger](DISTRIBUTION.md#published-0102--artifact-identity).
+Version [v0.11.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0) is published and verified. Its closed archive and
+qualification/readback receipts are in the [distribution ledger](DISTRIBUTION.md#published-0110--artifact-identity).
 The [fixed-cohort comparison](benchmark/READABLE-REPORTS-REDUCTION.md) records the
 70.44% test-report and 71.79% IaC byte reductions with their individual exceptions.
 
@@ -20,14 +20,22 @@ In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavo
 repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
 environment name blank. The workflow publishes the verified tag with npm provenance.
 
-## Proposed next release — 0.11.0
+## Current publication — 0.11.0
 
-Manifest and release notes are prepared for the integrated readable changes.
-No tag, archive approval or publication is implied. The [campaign closeout](plans/NOISE-CAMPAIGN-CLOSEOUT-20261213.md)
-and [performance evidence](PERFORMANCE-LEDGER.md) bind the qualified source.
-The final versioned archive and canonical release gates remain separate.
+[v0.11.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0) binds source `74a58cfb9ffc93a8e83f9c90c4cfed3492a41c57`, tree
+`5c26b3a8f991fa750e1b78bc0f9b37f7a096d907`. The [18-job rehearsal](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49200429783)
+and [preflight](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49200429769) qualified the identical tree and
+archive. The [canonical release run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49301811342) passed
+14 prepublication jobs and successfully published to npm. Its final registry
+readback failed after twelve E404 responses. The [readback-only recovery](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49315285582)
+verified the exact published bytes and created the GitHub Release on
+14 December 2026, without republishing or rebuilding. Both receipts remain
+in the [distribution ledger](DISTRIBUTION.md#published-0110--artifact-identity).
+The original workflow failure is retained. Documentation updates after the tag
+do not change published bytes. See the [campaign closeout](plans/NOISE-CAMPAIGN-CLOSEOUT-20261213.md)
+and [versioned performance evidence](PERFORMANCE-LEDGER.md).
 
-## Current publication — 0.10.2
+## Historical 0.10.2 publication
 
 [v0.10.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.2) binds source `b927bbec97ed27642575370bd11f95b45444d574`, tree `95d998f0e13dd5938c99f838d2849d1f0962e26a`.
 The [canonical run 49047468960](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49047468960)

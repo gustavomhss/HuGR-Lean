@@ -44,6 +44,10 @@ one-shot inference guards and distinct product candidates stay protected.
   research/HOLD dispositions. Distinct closed-unmerged #159 and #168 remain
   separate product decisions.
 - [Versioned evidence](../PERFORMANCE-LEDGER.md) keeps all adverse outcomes.
-- Proposed 0.11.0 needs its own closed release archive, canonical native gates,
-  public source review, owner tag authorization and verified registry readback.
-  No tag, publication or website change is part of this closeout.
+- [0.11.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0) is published and byte-verified. No new runtime, website change or inference is part of the post-publication closeout.
+
+## Final publication — 14 December 2026
+
+Owner-approved #277 merged at `74a58cfb9ffc93a8e83f9c90c4cfed3492a41c57`, identical to the green rehearsal tree. The [canonical release](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49301811342) passed all 14 prepublication jobs, including the eight native lanes, and successfully published the 431-file archive. Immediate readback failed after 12 E404 responses; [recovery](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49315285582) verified the exact registry bytes and created the GitHub Release without republishing. See the [definitive distribution receipt](../DISTRIBUTION.md#published-0110--artifact-identity).
+
+Phase 4 closed all six historical PRs and removed ten redundant refs (36 → 26 at the recorded census); [receipt](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49200271443/artifacts/16712322354). Completed 0.11.0 publication/recovery helper tips are now permanent ancestors of [archive `6e310c8251c4`](https://github.com/gustavomhss/HuGR-Lean/commit/6e310c8251c4c8518941e33304a2e490b53eae10), not product commits. The original tag and published archive remain immutable. Post-publication documentation closes the records; no task-economics result is relabeled as universal savings.

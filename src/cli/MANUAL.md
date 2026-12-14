@@ -83,7 +83,7 @@ does not establish that there was only one attempt; populated
 `failureMessages` always prevent abbreviation. The
 [retained sources](../../fixtures/test-reports/SOURCES.md) record Vitest
 3.2.4 and Playwright 1.56.1; the archived Jest commands remain native in
-0.10.2. The unpublished exact Jest JSON candidate inherits native stderr and
+0.10.2. The published 0.11.0 exact Jest JSON addition inherits native stderr and
 requires complete successful stdout and verified raw recovery; other routes
 retain their empty-stderr gate.
 
@@ -673,7 +673,7 @@ make `dist/cli/shell.js` executable. Version 0.5.0 installs the `hugr-lean-shell
 - Process-group protection uses POSIX semantics. On Windows the executable delegates the
   invocation to `HUGR_LEAN_REAL_SHELL` or `ComSpec`.
 
-### Unpublished exact grouped Turbo candidate
+### Published exact grouped Turbo (0.11.0)
 
 For the explicit Linux Bash document capture, the exact command
 `turbo build --log-order=grouped --log-prefix=task` may remove redundant
@@ -683,7 +683,7 @@ failed or unsupported captures stay native. The raw stdout is saved and
 verified before replacement and receives a recall footer. The original
 published Turbo routes and their fallback behavior remain unchanged.
 
-### Unpublished Docker replica candidate
+### Published Docker replica view (0.11.0)
 
 The explicitly invoked `hugr-lean-shell` Linux Bash capture of literal `docker ps`,
 `docker ps -a`, or `docker ps --all` can summarize exact contiguous runs of

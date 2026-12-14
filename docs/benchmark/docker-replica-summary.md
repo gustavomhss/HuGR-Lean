@@ -1,4 +1,4 @@
-# Unpublished readable Docker replica candidate
+# Readable Docker replica view — published 0.11.0
 
 This narrow successor reuses the complete default-table parser from #189,
 the contiguous name-run check from the MIT structural experiments #237/#247,
@@ -49,7 +49,7 @@ refusals, and 25,385 -> 6,449 bytes (74.59% less). Actual recall IDs vary; exact
 head CI reports its own measured counts. No live inference was conducted.
 The real same-invocation native observer, cancellation/storage-owner audit,
 independent promotion review and economic utility of this changed presentation
-remain separate gates. This is a bounded draft, not release acceptance.
+were separate gates at the initial draft. The native/cancellation proof and publication are now complete; independent general task economics are not established.
 
 ## Qualification extension (no runtime change)
 
@@ -71,3 +71,7 @@ and both pipe/compound controls must remain native. At least one repeated
 workload must produce an admitted summary. Fresh creation ages and order may
 differ; fresh token counts are reported separately, without replacing the
 frozen replay denominator. No provider calls or product changes are required.
+
+## Publication closeout
+
+The integrated #276 exact-head live observation achieved 75.36% weighted local displayed-token reduction. The closed [0.11.0 archive proof](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49301811342/artifacts/16763006028) reuses the original frozen five-case denominator: 9,290 → 2,246 local display tokens (75.82%) and 25,385 → 6,449 bytes, including two unchanged refusals. Exact original recall, cancellation and deadline passed. The verified package SHA-256 is `7c13a0d66642acf8a4306c72a6470d76d6f844b329b925127c7d86035430071a`. [Publication identity](../DISTRIBUTION.md#published-0110--artifact-identity). These results do not establish provider-task savings or wider global admission.

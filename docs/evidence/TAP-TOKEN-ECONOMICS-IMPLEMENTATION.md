@@ -1,8 +1,7 @@
 # TAP token economics: product qualification
 
 This candidate implements the [frozen investigation brief](https://github.com/gustavomhss/HuGR-Lean/blob/11915286f30f4043f609a5238d962a17cd5568c2/docs/plans/TAP-TOKEN-ECONOMICS.md).
-It is a proposed source change, not a release record. Published npm remains
-0.10.2. The research harness, packages and model receipts are maintained on a
+This section preserves the original proposed-source investigation on the 0.10.2 baseline. The bounded guard subsequently shipped in [0.11.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0); [publication identity](../DISTRIBUTION.md#published-0110--artifact-identity). The research harness, packages and model receipts are maintained on a
 separate research branch; no inference code is included in the shipped package.
 
 ## Reconciliation before implementation
@@ -116,5 +115,4 @@ threshold may retain medium-benefit logs; its purpose is avoiding marginal
 information loss. Live accounting, the frozen protocol and the final recommendation
 are maintained in the separate [research evidence](https://github.com/gustavomhss/HuGR-Lean/tree/research/tap-token-economics-20261213/docs/evidence/tap-token-economics).
 
-Stop for lead review. No merge, release, npm publication or website change is
-part of this work.
+The original implementation stopped for lead review. #271 later merged; #272 remains a partial economic improvement (23,796 candidate vs 23,771 native, 65,872 published control tokens). The 0.11.0 publication is a separate verified record. No new model run or website change accompanies this documentation update.

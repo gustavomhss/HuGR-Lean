@@ -2,18 +2,44 @@
 
 ## Current version and delivery source
 
-The latest verified npm/GitHub publication is [v0.10.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.2), from source
-[`b927bbec97ed27642575370bd11f95b45444d574`](https://github.com/gustavomhss/HuGR-Lean/commit/b927bbec97ed27642575370bd11f95b45444d574).
-It corrects the readable test-report and IaC reductions while retaining the
-existing capture, preservation and original-recovery boundaries. The
-[fixed-cohort gate](benchmark/READABLE-REPORTS-REDUCTION.md) passed for both
-families; their earlier 0.10.1 measurements remain historical evidence.
+The latest verified npm/GitHub publication is [v0.11.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0), source
+[`74a58cfb9ffc93a8e83f9c90c4cfed3492a41c57`](https://github.com/gustavomhss/HuGR-Lean/commit/74a58cfb9ffc93a8e83f9c90c4cfed3492a41c57). The release includes the bounded exact Jest JSON,
+grouped Turbo, explicit-shell Docker replica and TAP admission changes.
+The historical 0.10.2 report and IaC cohorts remain separately measured.
+Post-publication documentation does not change the frozen archive or tag.
 
-The proposed next release is 0.11.0 after [#276](https://github.com/gustavomhss/HuGR-Lean/pull/276) and
-[#271](https://github.com/gustavomhss/HuGR-Lean/pull/271). See [delivery](DELIVERY.md), [release preparation](RELEASE.md)
-and [performance evidence](PERFORMANCE-LEDGER.md). The ordinary installed
-integration archive is not the closed release archive. No new tag or registry
-identity is asserted.
+## Published 0.11.0 — artifact identity
+
+- Tag and source: `v0.11.0` at [`74a58cfb9ffc93a8e83f9c90c4cfed3492a41c57`](https://github.com/gustavomhss/HuGR-Lean/commit/74a58cfb9ffc93a8e83f9c90c4cfed3492a41c57); tree `5c26b3a8f991fa750e1b78bc0f9b37f7a096d907`.
+- Qualified rehearsal head: `aab6b3b74237aa1db47afe2dbb6b58ab65837328`; [preflight 49200429769](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49200429769) and [complete rehearsal 49200429783](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49200429783) passed. Both independently packed the same closed archive SHA-256 as the subsequent canonical tag run.
+- Canonical qualification and npm publication: [run 49301811342, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49301811342/attempts/1), [original archive artifact 16763005715](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49301811342/artifacts/16763005715), ZIP SHA-256 `612e95b2d0c312872573bc5807c7775939373616ff638b3d5cfa1e4d54992c4a`.
+- Verified registry readback and GitHub Release: [run 49315285582, attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49315285582/attempts/1), [receipt 16767910148](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49315285582/artifacts/16767910148), ZIP SHA-256 `a5f116928797f2e275f0b0a367149baac8501d59f5f2d410cdcca9d2e965986e`.
+- Exact closed archive: `hugr-lean-0.11.0.tgz`, **446,779 bytes / 431 files**.
+- Archive SHA-256: `7c13a0d66642acf8a4306c72a6470d76d6f844b329b925127c7d86035430071a`.
+- npm version: [hugr-lean@0.11.0](https://www.npmjs.com/package/hugr-lean/v/0.11.0).
+- Registry SHA-1: `90534d6a277baf6925ece9f419f0d352873fc2f6`; integrity `sha512-JpWGHLba0jDQyA7fl42XrAoWFhao3PfgUunxoLqK40gLw0rDBh5YBW50FWU5DcV9JgQfy7kB9ZTFbVbAu6BHig==`.
+- GitHub Release and archive/checksum assets: [v0.11.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0), release ID `481817108`, published 14 December 2026, 14:57:34 UTC.
+
+The canonical run passed all 14 prepublication jobs: resolve, three general OS
+checks, retained research, pack and eight native lanes. General test totals:
+Linux 3,236 pass / 7 skips, macOS 3,195 / 49, Windows 3,005 / 229; retained
+research 78 pass / 0 skips. Zero failures in these partitions.
+Installed smoke exercised 856 fixtures. npm publication succeeded; all twelve
+immediate npm-view readbacks returned E404, leaving the original workflow
+failed at readback, not at qualification or publication. The separate recovery
+fetched [exact-version metadata](https://registry.npmjs.org/hugr-lean/0.11.0)
+and the registry tarball, verified name/version, SHA-1, SHA-512 integrity,
+SHA-256 and byte equality before GitHub Release creation. No republish, rebuild,
+repack or tag change occurred. The cause of the initial E404s is not established.
+
+The tagged archive's [readable-noise proof](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49301811342/artifacts/16763006028)
+passed: frozen Docker 9,290 → 2,246 local display tokens, including refusals;
+exact recall/cancellation/deadline; grouped Turbo 50,772 → 9,911 bytes.
+The [report proof](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49301811342/artifacts/16761183264)
+passed 44 archived cases, 125 invocations, 34 recalls and 81 controls.
+These are bounded output measures, not a general model-task savings claim.
+The [performance ledger](PERFORMANCE-LEDGER.md) keeps integration, publication
+and historical model observations separate.
 
 ## Published 0.10.2 — artifact identity
 

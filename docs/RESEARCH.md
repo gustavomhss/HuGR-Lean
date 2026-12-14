@@ -8,7 +8,7 @@ The [campaign closeout](plans/NOISE-CAMPAIGN-CLOSEOUT-20261213.md) archives
 structural alternatives #237/#244/#246/#247 and the independent TAP pilot
 #253 without merging them. The [versioned performance ledger](PERFORMANCE-LEDGER.md)
 succeeds #236's historical 0.8.0 index, preserving original source and gaps.
-#276 is integrated and qualified on its narrower actual routes; old codecs
+#276 is integrated, qualified and published in [0.11.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0) on its narrower actual routes; old codecs
 and incomplete economic experiments remain research. No new model calls or
 universal task savings are claimed.
 
@@ -39,7 +39,7 @@ Historical codec scores and broader W00–W09 candidates remain separate.
 
 | Research lane | Current finite disposition |
 | --- | --- |
-| W03 test reports / #241 | Readable Vitest/Playwright reports published in 0.10.1, using retained reporter captures. Diagnostics, retries and skips remain original; Jest stays native. [Delivery](plans/operation-dominance/W03-TEST-REPORTS-DELIVERY.md) · [source pins](../fixtures/test-reports/SOURCES.md). |
+| W03 test reports / #241 | Readable Vitest/Playwright reports published in 0.10.1, using retained reporter captures. Diagnostics, retries and skips remain original; Jest stays native in 0.10.1 (the exact JSON addition ships separately in 0.11.0). [Delivery](plans/operation-dominance/W03-TEST-REPORTS-DELIVERY.md) · [source pins](../fixtures/test-reports/SOURCES.md). |
 | W04 IaC events / #242 | Readable completed Terraform/OpenTofu plan events published in 0.10.1, with original resource/action/reason/order evidence and literal other events. State, saved plans, apply and live streaming remain outside this scope. [Delivery](plans/operation-dominance/W04-IAC-DELIVERY.md) · [source pins](../fixtures/iac-events/SOURCES.md). |
 | SQL / #243 | Archived unmerged on 12 December 2026 at unchanged head `fa77d868ca8c44add9fc87fe32abb28e778ecea1`. The historical HOLD decision and all negative/incomplete evidence remain intact; no SQL runtime route is enabled. |
 

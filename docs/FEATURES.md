@@ -1,6 +1,6 @@
 # Feature ledger
 
-**Integrated since 0.10.2, not published:** [#276](https://github.com/gustavomhss/HuGR-Lean/pull/276)
+**Published 0.11.0:** [verified release](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0) and [archive identity](DISTRIBUTION.md#published-0110--artifact-identity). [#276](https://github.com/gustavomhss/HuGR-Lean/pull/276)
 delivers exact Jest JSON, grouped Turbo and explicit-shell Docker replica
 views. [#271](https://github.com/gustavomhss/HuGR-Lean/pull/271) adds the marginal TAP admission guard. The
 [performance evidence ledger](PERFORMANCE-LEDGER.md) and
@@ -8,7 +8,7 @@ views. [#271](https://github.com/gustavomhss/HuGR-Lean/pull/271) adds the margin
 integrated evidence, publication and historical research. No new registry
 IDs or activation mechanism are introduced.
 
-**Published 0.10.2:** [v0.10.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.2) binds source [`b927bbec97ed27642575370bd11f95b45444d574`](https://github.com/gustavomhss/HuGR-Lean/commit/b927bbec97ed27642575370bd11f95b45444d574), with the
+**Historical 0.10.2 publication:** [v0.10.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.2) binds source [`b927bbec97ed27642575370bd11f95b45444d574`](https://github.com/gustavomhss/HuGR-Lean/commit/b927bbec97ed27642575370bd11f95b45444d574), with the
 closed archive and verified publication in the [distribution receipt](DISTRIBUTION.md#published-0102--artifact-identity).
 The test-report and IaC correction meets the fixed-cohort byte gate at 70.44%
 and 71.79%, with complete recovery footers and declared individual exceptions.
@@ -70,10 +70,10 @@ The published archive and its qualification are recorded in the [distribution le
 | [Deployments](KUBECTL-DEPLOYMENTS.md) | Resource identity and complete original status, including conditions and unknown fields. |
 | [ReplicaSets](KUBECTL-REPLICASETS.md) | Declared Deployment controller reference, complete owner-reference array and status. |
 | [Nodes](KUBECTL-NODES.md) | Original labels/spec and every non-image status value; known image-catalog entry counts with details in raw, without health/scheduling inference. |
-| [Vitest / Playwright JSON](TEST-REPORTS.md) | Silent passes are counted by suite. Complete diagnostic/retry/flaky/unknown objects and original known-skip values remain visible; only validated routine metadata stays in raw. No inferred missing attempt history; Jest remains native in 0.10.2. The integrated, not yet published exact Jest JSON addition is documented separately. |
+| [Vitest / Playwright JSON](TEST-REPORTS.md) | Silent passes are counted by suite. Complete diagnostic/retry/flaky/unknown objects and original known-skip values remain visible; only validated routine metadata stays in raw. No inferred missing attempt history; Jest remains native in 0.10.2. The exact Jest JSON addition is published in 0.11.0 and documented separately. |
 | [Terraform / OpenTofu plan events](IAC-PLAN-EVENTS.md) | Original timestamp/address/action/reason/provider lexemes, replacement/count reconciliation and all other event lines literal. No state/saved-plan/apply or streaming expansion. |
 
-## Integrated captured reports — next release candidate
+## Published captured reports — 0.11.0
 
 | Report | Admission and preserved evidence |
 | --- | --- |

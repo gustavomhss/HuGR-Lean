@@ -1,19 +1,15 @@
 # Delivery status
 
-## Integrated next release scope (not published)
+## Current 0.11.0 publication
 
-- [#276](https://github.com/gustavomhss/HuGR-Lean/pull/276) merged at `f84a0bcaca0ffcd0456f2b332a58b3648b4a1421`, identical to
-  the qualified tree. Four Linux workflows passed, 3,242 general tests
-  approved, zero failures and five existing skips.
-- Explicit-shell Docker replicas, grouped Turbo and exact Jest JSON retain
-  their distinct process/recall boundaries. #271's TAP guard is integrated.
-  See [campaign closeout](plans/NOISE-CAMPAIGN-CLOSEOUT-20261213.md)
-  and [versioned evidence](PERFORMANCE-LEDGER.md).
-- Proposed 0.11.0 needs separate closed-archive qualification and publication
-  receipts. The existing integration qualification does not certify new
-  release bytes.
+- **Published and verified:** [v0.11.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0) and npm `hugr-lean@0.11.0`, from source `74a58cfb9ffc93a8e83f9c90c4cfed3492a41c57`, tree `5c26b3a8f991fa750e1b78bc0f9b37f7a096d907`.
+- **Integrated scope:** [#276](https://github.com/gustavomhss/HuGR-Lean/pull/276) merged at `f84a0bcaca0ffcd0456f2b332a58b3648b4a1421`; four Linux workflows passed (3,242 general tests, zero failures, five skips). Explicit-shell Docker replicas, grouped Turbo and exact Jest JSON retain their distinct process/recall boundaries; #271's TAP guard is included. [#277](https://github.com/gustavomhss/HuGR-Lean/pull/277) prepared the versioned release with no production runtime changes; the tested tree equals the release tree.
+- **Qualification:** [preflight 49200429769](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49200429769) and [rehearsal 49200429783](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49200429783) passed all 18 jobs. The separate [canonical release 49301811342](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49301811342) passed all 14 prepublication jobs, then npm publication succeeded; its 12 failed readback attempts remain in the historical run. [Readback-only recovery 49315285582](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49315285582) verified the original archive and created the GitHub Release without republishing.
+- **Archive:** `hugr-lean-0.11.0.tgz`, 446,779 bytes / 431 files, SHA-256 `7c13a0d66642acf8a4306c72a6470d76d6f844b329b925127c7d86035430071a`. [Publication receipt](DISTRIBUTION.md#published-0110--artifact-identity).
+- **Performance:** the tagged archive's frozen Docker replay is 9,290 → 2,246 local display tokens (75.82%); grouped Turbo 50,772 → 9,911 displayed bytes (80.48%); combined report proof has 34 exact recalls. Earlier fresh daemon evidence (75.36%) remains a separate observation. End-to-end task economics remain unproven for #276; TAP remains partial improvement. See [versioned evidence](PERFORMANCE-LEDGER.md) and [campaign closeout](plans/NOISE-CAMPAIGN-CLOSEOUT-20261213.md).
+- **Post-publication documentation:** these receipts reconcile the current repository documentation, not the immutable npm archive or tag. No repack, tag move, runtime change, new inference or website change.
 
-## Current 0.10.2 publication
+## Historical 0.10.2 publication
 
 - **Published:** [v0.10.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.2) and npm `hugr-lean@0.10.2` are verified at source `b927bbec97ed27642575370bd11f95b45444d574`, tree `95d998f0e13dd5938c99f838d2849d1f0962e26a`.
 - **Reduction acceptance:** the unchanged original cohorts reach 70.44% for test reports and 71.79% for IaC, with full recovery footers. The strict-majority condition passes at 3/5 and 18/18. The retry-dense test exceptions remain in the weighted total; Vitest-small is reported separately.

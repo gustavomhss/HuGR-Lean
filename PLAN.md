@@ -38,9 +38,11 @@ The subsequent readable noise campaign is integrated by #276.
 Its [closeout](docs/plans/NOISE-CAMPAIGN-CLOSEOUT-20261213.md) records the
 approved tree and historical research dispositions. The
 [versioned performance evidence](docs/PERFORMANCE-LEDGER.md) preserves
-measurement boundaries and unknowns. Prepare the next release without
-repeating completed model research; final versioned archive qualification
-and publication remain separate.
+measurement boundaries and unknowns. [v0.11.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0) is published and byte-verified.
+The [distribution receipt](docs/DISTRIBUTION.md#published-0110--artifact-identity)
+records the canonical 14 prepublication jobs and readback-only recovery.
+The finite implementation and release campaign is closed; no repeated model
+research or functional gate remains in this scope.
 
 ## Scope of this plan
 The frozen profile and exact-evidence rules below describe the conservative filtering pipeline.
