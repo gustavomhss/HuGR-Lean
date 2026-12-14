@@ -18,8 +18,11 @@ ambiguous names and unavailable storage cannot authorize a new summary.
 
 The new route is restricted to the existing explicit Linux Bash captured-shell
 admission (separate sockets and `/dev/null` stdin). The internal document
-selection flag is passed to the relay only, never to the producer. Existing
-foreground, pure filter, and non-opted-in shell routes are unchanged. The new
+selection flag is passed to the relay only, never to the producer. Admission
+for this candidate is through the explicit `hugr-lean-shell` executable only.
+The installed global `lean on` configured SHELL retains its exact previously
+published behavior, including the original small-table compact presentation.
+Existing foreground, pure filter and ordinary shell routes are unchanged. The new
 route returns native bytes when the full view, including a verified raw receipt,
 does not save at least 70% in bytes. The byte gate is not an arbitrary-input
 70% token claim. On this fixed cohort the installed proof separately requires

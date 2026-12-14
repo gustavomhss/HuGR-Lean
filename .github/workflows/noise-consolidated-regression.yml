@@ -23,7 +23,7 @@ jobs:
       - name: Complete general test partition
         run: |
           set -o pipefail
-          npm test 2>&1 | tee "$RUNNER_TEMP/noise-general.tap"
+          node scripts/ci-test-partition.mjs general 2>&1 | tee "$RUNNER_TEMP/noise-general.tap"
       - run: npm run build && npm run smoke
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

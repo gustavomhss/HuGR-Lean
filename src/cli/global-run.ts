@@ -8,7 +8,6 @@ import { matchBunSession } from "../profiles/bun-session.js";
 import { terminalCompilerReport } from "../profiles/tsc.js";
 import { bunRunTerminalReport } from "./bun-run.js";
 import { curlJsonTerminalReport } from "./curl-json.js";
-import { admitDockerReplicaSummary } from "./docker-replica-summary.js";
 import { dockerPsTerminalReport } from "./docker-ps.js";
 import { literalDockerContext } from "./docker-context.js";
 import { literalKubectlContext } from "./kubectl-context.js";
@@ -125,8 +124,7 @@ async function main(): Promise<void> {
     }, shellEntry ? real : undefined) : undefined) : undefined;
   if (!command) return replaceProcess(dispatcher, [dispatcher, ...argv], process.env);
   const env = bun ? { ...process.env, ...bunCapture } : undefined;
-  const replicaSummary = shell && shellEntry && admitDockerReplicaSummary(command, args, real);
-  finishObserved(await runObserved(dispatcher, argv, { command, mergeOutput: terminal, env, replicaSummary }));
+  finishObserved(await runObserved(dispatcher, argv, { command, mergeOutput: terminal, env }));
 }
 
 main().catch((error: unknown) => {

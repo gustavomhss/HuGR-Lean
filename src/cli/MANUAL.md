@@ -685,12 +685,13 @@ published Turbo routes and their fallback behavior remain unchanged.
 
 ### Unpublished Docker replica candidate
 
-An explicitly configured Linux Bash capture of literal `docker ps`,
+The explicitly invoked `hugr-lean-shell` Linux Bash capture of literal `docker ps`,
 `docker ps -a`, or `docker ps --all` can summarize exact contiguous runs of
 otherwise identical routine containers. Full endpoint names and all shared
 fields stay literal; individual grouped IDs remain available through verified
 stdout recall. Exceptional or differing rows stay verbatim. The full view must
 save at least 70% in bytes or stdout stays native. Existing terminal, pure
-filter and ordinary shell capture routes remain unchanged. See the bounded
+filter, global `lean on` configured SHELL and ordinary shell capture routes
+remain unchanged. See the bounded
 [replay qualification](../../docs/benchmark/docker-replica-summary.md); no
 arbitrary-input token or provider economy claim.
