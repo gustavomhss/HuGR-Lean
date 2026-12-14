@@ -184,6 +184,12 @@ prevent a later authorized tag move.
 
 ## 0.11.0 — 2026-12-13
 
+Install only after the version is published and the registry archive is verified:
+
+```sh
+npm install -g hugr-lean@0.11.0
+```
+
 ### Readable noise reduction
 
 - Count only validated silent passes in the exact retained Jest 30.2.0 JSON
