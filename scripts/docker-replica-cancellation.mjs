@@ -39,7 +39,15 @@ const evidence = [];
 try {
   writeFileSync(join(consumer, "package.json"), '{"name":"docker-cancel-proof","private":true}');
   const installEnv = { ...envBase, HOME: work };
-  invoke("npm", ["install", "--prefix", consumer, "--offline", "--ignore-scripts", "--no-audit", "--no-fund", archive], installEnv);
+  // npm installation diagnostics are not Docker producer stderr. Keep both
+  // installer streams as evidence and require successful installation.
+  const setup = spawnSync("npm", ["install", "--prefix", consumer, "--offline", "--ignore-scripts", "--no-audit", "--no-fund", archive],
+    { cwd: work, env: installEnv, timeout: 20000, stdio: ["ignore", "pipe", "pipe"] });
+  assert.ifError(setup.error);
+  writeFileSync(join(output, "cancellation-install.stdout"), setup.stdout);
+  writeFileSync(join(output, "cancellation-install.stderr"), setup.stderr);
+  assert.equal(setup.signal, null);
+  assert.equal(setup.status, 0, setup.stderr.toString());
   const dist = join(consumer, "node_modules/hugr-lean/dist"), cli = join(dist, "cli/index.js"), shell = join(dist, "cli/shell.js");
   // Pause after real fs.link has published the complete new record but before
   // verification or lock removal. Install this instrumentation only in the
