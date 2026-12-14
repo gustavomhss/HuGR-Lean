@@ -47,3 +47,24 @@ head CI reports its own measured counts. No live inference was conducted.
 The real same-invocation native observer, cancellation/storage-owner audit,
 independent promotion review and economic utility of this changed presentation
 remain separate gates. This is a bounded draft, not release acceptance.
+
+## Qualification extension (no runtime change)
+
+The installed cancellation proof adapts the #246 storage-owner barrier to the
+current RawStore. Test-only instrumentation pauses the actual relay after
+atomic publication, before verification. SIGTERM and the two-second reply
+deadline must preserve the producer's original stdout and status/signal,
+execute it once, preserve an older record, reclaim the dead owner's lock
+and recover both complete records. A subsequent normal admission and exact
+recall must succeed. The old codec-specific storage namespace is not used.
+
+The separate native-daemon CI job installs the exact archive from the replay
+job and uses the existing pinned independent strace observer for the seven
+original #246 workload/control recipes, with null stdin and separate capture
+sockets rather than a PTY. It compares each producer's actual writes and
+status with the actual delivered presentation; every substitution must pass
+the independent field oracle, real recall and full byte gate. All refusals
+and both pipe/compound controls must remain native. At least one repeated
+workload must produce an admitted summary. Fresh creation ages and order may
+differ; fresh token counts are reported separately, without replacing the
+frozen replay denominator. No provider calls or product changes are required.
