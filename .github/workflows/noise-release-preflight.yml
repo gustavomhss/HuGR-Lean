@@ -1,0 +1,57 @@
+name: Read-only noise release preflight
+on:
+  push:
+    branches: [release/v0.11.0-noise-closeout-20261213]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+      PACKAGE_VERSION: '0.11.0'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - run: test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA" && test "$GITHUB_WORKFLOW_SHA" = "$CANDIDATE_SHA"
+      - run: sudo apt-get update -qq && sudo apt-get install -y ruby python3 gcc
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/release-tag.mjs "v$PACKAGE_VERSION"
+      - run: node scripts/check-documentation.mjs
+      - run: node --import tsx --test tests/documentation-current.test.ts tests/architecture-ledger.test.ts
+      - run: npm run structure && npm run typecheck && npm run build
+      - name: Prepare one closed archive and verify exact installed package
+        run: |
+          set -euo pipefail
+          bash scripts/pack-release-candidate.sh "$RUNNER_TEMP/noise-release-candidate" "$CANDIDATE_SHA"
+          digest=$(cut -d' ' -f1 "$RUNNER_TEMP/noise-release-candidate/hugr-lean-$PACKAGE_VERSION.tgz.sha256")
+          echo "ARCHIVE_SHA256=$digest" >> "$GITHUB_ENV"
+      - name: Verify new integrated routes on the same staged archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          bash scripts/qualify-readable-noise-release.sh "$RUNNER_TEMP/noise-release-candidate" "$RUNNER_TEMP/readable-noise-evidence"
+          node scripts/readable-reports-package.mjs "$RUNNER_TEMP/readable-reports-evidence" "$RUNNER_TEMP/noise-release-candidate/hugr-lean-$PACKAGE_VERSION.tgz"
+          python3 scripts/verify-release-archive.py "$RUNNER_TEMP/noise-release-candidate" "$CANDIDATE_SHA" "$PACKAGE_VERSION" "$ARCHIVE_SHA256"
+          git diff --exit-code
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: noise-release-preflight-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/noise-release-candidate/
+            ${{ runner.temp }}/readable-noise-evidence/
+            ${{ runner.temp }}/readable-reports-evidence/
+            !${{ runner.temp }}/readable-noise-evidence/retained-docker.zip
+            !${{ runner.temp }}/readable-noise-evidence/retained-docker/**
+          if-no-files-found: warn
+          retention-days: 30

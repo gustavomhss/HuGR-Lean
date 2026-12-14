@@ -20,9 +20,9 @@ report remain normal investigation paths. The qualification is a finite set of
 controlled historical reporter captures, with provenance in
 [fixture SOURCES](../fixtures/test-reports/SOURCES.md).
 
-## Unpublished Jest candidate
+## Integrated Jest addition (not published)
 
-The candidate additionally admits the exact retained Jest 30.2.0 command
+The integrated #276 addition admits the exact retained Jest 30.2.0 command
 `jest --runInBand --json --silent --config jest.config.cjs`. The Linux shell
 capture boundary remains unchanged except that the producer inherits its
 original stderr descriptor, rather than requiring stderr to be empty. Stderr

@@ -4,6 +4,30 @@ Version [v0.10.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.2)
 publication receipts are recorded in the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md#published-0102--artifact-identity).
 Dated sections below retain each version's scope.
 
+## 0.11.0 — 2026-12-13
+
+### Readable noise reduction
+
+- Count only validated silent passes in the exact retained Jest 30.2.0 JSON
+  command; preserve native stderr, diagnostics, retries, unknown records and
+  exact original stdout recovery.
+- Share literal identical artifact inventories across the exact grouped Turbo
+  command, preserving task identities, distinct lists, warnings and native
+  stderr. Default and interactive routes are not newly admitted.
+- Group consecutive Docker replicas with identical routine fields on the
+  explicitly invoked Linux Bash `hugr-lean-shell` route. Exceptional rows stay
+  literal; return native stdout unless the complete view saves at least 70%
+  in bytes with verified raw recall. Global activation remains unchanged.
+- Require at least 1 KiB and 10% displayed-byte reduction for mixed-failure
+  TAP summaries, including the full recovery receipt; otherwise retain the
+  original. Historical task economics remain partial improvement, not
+  demonstrated savings versus native.
+
+Integrated Linux evidence: Docker 75.36% live and 75.90% frozen local display
+tokens; Turbo 80.48% grouped displayed bytes; 3,242 general tests pass with no
+failures and five existing skips. These are bounded observations, not total
+task-token savings or release-archive certification.
+
 ## 0.10.2 — 2026-12-12
 
 ### Reduce routine report repetition

@@ -1,5 +1,18 @@
 # Delivery status
 
+## Integrated next release scope (not published)
+
+- [#276](https://github.com/gustavomhss/HuGR-Lean/pull/276) merged at `f84a0bcaca0ffcd0456f2b332a58b3648b4a1421`, identical to
+  the qualified tree. Four Linux workflows passed, 3,242 general tests
+  approved, zero failures and five existing skips.
+- Explicit-shell Docker replicas, grouped Turbo and exact Jest JSON retain
+  their distinct process/recall boundaries. #271's TAP guard is integrated.
+  See [campaign closeout](plans/NOISE-CAMPAIGN-CLOSEOUT-20261213.md)
+  and [versioned evidence](PERFORMANCE-LEDGER.md).
+- Proposed 0.11.0 needs separate closed-archive qualification and publication
+  receipts. The existing integration qualification does not certify new
+  release bytes.
+
 ## Current 0.10.2 publication
 
 - **Published:** [v0.10.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.2) and npm `hugr-lean@0.10.2` are verified at source `b927bbec97ed27642575370bd11f95b45444d574`, tree `95d998f0e13dd5938c99f838d2849d1f0962e26a`.

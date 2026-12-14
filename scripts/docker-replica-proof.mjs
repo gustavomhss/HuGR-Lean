@@ -36,8 +36,19 @@ try {
   assert.equal(sha(tokenSource), "e9e4dbd9f7c2a9c82cb1dc9369d319db3f96c28489337a0ea2c0c28979f2ccff");
   writeFileSync(tokenFile, tokenSource);
   const tokenizer = createRequire(import.meta.url)(tokenFile).open(), count = b => tokenizer.encode(b.toString("utf8"), [], []).length;
-  const pack = ok("npm", ["pack", "--json", "--pack-destination", temp], { cwd: root });
-  const text = pack.stdout.toString(), archive = join(temp, JSON.parse(text.slice(text.lastIndexOf("\n[") + 1))[0].filename);
+  const suppliedArchive = process.argv[4];
+  assert.ok(process.argv.length <= 5, "Unexpected proof arguments");
+  let archive;
+  if (suppliedArchive !== undefined) {
+    assert.equal(suppliedArchive, resolve(suppliedArchive), "Use an absolute archive path");
+    assert.match(process.env.ARCHIVE_SHA256 ?? "", /^[a-f0-9]{64}$/u);
+    assert.equal(sha(readFileSync(suppliedArchive)), process.env.ARCHIVE_SHA256);
+    archive = suppliedArchive;
+  } else {
+    const pack = ok("npm", ["pack", "--json", "--pack-destination", temp], { cwd: root });
+    const text = pack.stdout.toString();
+    archive = join(temp, JSON.parse(text.slice(text.lastIndexOf("\n[") + 1))[0].filename);
+  }
   writeFileSync(join(consumer, "package.json"), '{"name":"docker-replica-proof","private":true}');
   ok("npm", ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", archive], { cwd: consumer });
   const install = join(consumer, "node_modules/hugr-lean/dist/cli"), shell = join(install, "shell.js"), cli = join(install, "index.js");
@@ -83,6 +94,7 @@ process.stderr.write(fs.readFileSync(${JSON.stringify(errors)})); process.stdout
   const cohort = results.filter(r => r.cohort), total = cohort.reduce((a, r) => ({ inputTokens: a.inputTokens + r.inputTokens, outputTokens: a.outputTokens + r.outputTokens, inputBytes: a.inputBytes + r.inputBytes, outputBytes: a.outputBytes + r.visibleBytes }), { inputTokens: 0, outputTokens: 0, inputBytes: 0, outputBytes: 0 });
   assert.equal(cohort.length, 5); assert.equal(cohort.filter(r => r.transformed).length, 3);
   assert.ok(total.outputTokens * 10 <= total.inputTokens * 3, "all five original workloads including fallbacks must meet the weighted token target");
+  if (suppliedArchive !== undefined) assert.equal(sha(readFileSync(archive)), process.env.ARCHIVE_SHA256);
   writeFileSync(join(evidence, "candidate.tgz"), readFileSync(archive));
   const result = { status: "PASS", candidate: process.env.CANDIDATE_SHA ?? null, packageSha256: sha(readFileSync(archive)), historicalSource: receipt.source, total, results };
   writeFileSync(join(evidence, "result.json"), JSON.stringify(result, null, 2) + "\n"); console.log(JSON.stringify(result));

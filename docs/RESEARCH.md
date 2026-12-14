@@ -2,6 +2,16 @@
 
 Status overlay, 8 December 2026. **Merged research is not automatically enabled product functionality.** This index preserves historical reports while identifying later bounded promotions. It neither widens admission policy nor opens a new model campaign.
 
+## Readable noise campaign disposition
+
+The [campaign closeout](plans/NOISE-CAMPAIGN-CLOSEOUT-20261213.md) archives
+structural alternatives #237/#244/#246/#247 and the independent TAP pilot
+#253 without merging them. The [versioned performance ledger](PERFORMANCE-LEDGER.md)
+succeeds #236's historical 0.8.0 index, preserving original source and gaps.
+#276 is integrated and qualified on its narrower actual routes; old codecs
+and incomplete economic experiments remain research. No new model calls or
+universal task savings are claimed.
+
 ## Readable report reduction — 0.10.2 published
 
 [Version 0.10.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.2)
