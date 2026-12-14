@@ -1,0 +1,103 @@
+name: Start qualified 0.11.0 release
+on:
+  push:
+    branches: [publish/readable-noise-v0110]
+    paths: [.github/workflows/publish-readable-noise-0110.yml]
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: start-qualified-v0.11.0
+  cancel-in-progress: false
+jobs:
+  start:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      APPROVED_CANDIDATE: 74a58cfb9ffc93a8e83f9c90c4cfed3492a41c57
+      APPROVED_TREE: 5c26b3a8f991fa750e1b78bc0f9b37f7a096d907
+      QUALIFIED_HEAD: aab6b3b74237aa1db47afe2dbb6b58ab65837328
+      RELEASE_TAG: v0.11.0
+    steps:
+      - name: Verify exact approved merge and green rehearsal, create tag and dispatch canonical release once
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, pathlib, re, urllib.error, urllib.parse, urllib.request
+          repo = 'gustavomhss/HuGR-Lean'
+          assert os.environ['GITHUB_REPOSITORY'] == repo
+          assert os.environ['GITHUB_REF'] == 'refs/heads/publish/readable-noise-v0110'
+          candidate, tree, head = (os.environ[k] for k in ['APPROVED_CANDIDATE','APPROVED_TREE','QUALIFIED_HEAD'])
+          assert all(re.fullmatch('[a-f0-9]{40}', x) for x in [candidate,tree,head])
+          tag = os.environ['RELEASE_TAG']
+          assert tag == 'v0.11.0'
+          directory = pathlib.Path(os.environ['RUNNER_TEMP']) / 'release-start'
+          directory.mkdir()
+          def api(path, method='GET', body=None, missing=False):
+              request = urllib.request.Request('https://api.github.com/repos/'+repo+'/'+path,
+                  data=None if body is None else json.dumps(body).encode(), method=method,
+                  headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],
+                      'Accept':'application/vnd.github+json', 'Content-Type':'application/json',
+                      'X-GitHub-Api-Version':'2022-11-28'})
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      payload = response.read()
+                      return json.loads(payload) if payload else None
+              except urllib.error.HTTPError as error:
+                  if missing and error.code == 404: return None
+                  raise RuntimeError(method+' '+path+' returned HTTP '+str(error.code)) from None
+          pr = api('pulls/277')
+          assert pr['merged'] and pr['merge_commit_sha'] == candidate and pr['head']['sha'] == head
+          source = api('git/commits/'+candidate)
+          assert source['tree']['sha'] == tree
+          assert api('git/commits/'+head)['tree']['sha'] == tree
+          assert head in [parent['sha'] for parent in source['parents']]
+          assert api('git/ref/heads/delivery/github-ready')['object']['sha'] == candidate
+          for run_id, path in [(49200429769,'.github/workflows/noise-release-preflight.yml'),(49200429783,'.github/workflows/exact-package-transfer-rehearsal.yml')]:
+              run = api('actions/runs/'+str(run_id))
+              assert run['head_sha'] == head and run['event'] == 'push'
+              assert run['status'] == 'completed' and run['conclusion'] == 'success'
+              assert run['path'] == path and run['run_attempt'] == 1
+          artifact = api('actions/artifacts/16713356655')
+          assert not artifact['expired'] and artifact['digest'] == 'sha256:9660a64f22f7476d4baf1f2e90ef4890b353a8ea62b9af74c3ee73096e837c48'
+          for file in ['package.json','package-lock.json']:
+              metadata = api('contents/'+file+'?ref='+candidate)
+              data = json.loads(base64.b64decode(metadata['content']))
+              assert data['version'] == '0.11.0'
+              if file.endswith('lock.json'): assert data['packages']['']['version'] == '0.11.0'
+          # Registry absence is required for first publication. Never repeat an existing release.
+          reference = api('git/ref/tags/'+tag, missing=True)
+          existing = api('actions/workflows/release.yml/runs?'+urllib.parse.urlencode({'head_sha':candidate,'per_page':100}))
+          runs = existing['workflow_runs']
+          assert len(runs) == existing['total_count'], 'Inspect pagination before any dispatch'
+          assert all(item['head_sha'] == candidate and item['path'] == '.github/workflows/release.yml' for item in runs)
+          if reference is None:
+              assert not runs
+              with urllib.request.urlopen('https://registry.npmjs.org/hugr-lean',timeout=30) as response:
+                  registry = json.load(response)
+              assert isinstance(registry.get('versions'),dict) and registry['versions']
+              assert '0.11.0' not in registry['versions'], 'Version already published'
+              reference = api('git/refs', 'POST', {'ref':'refs/tags/'+tag,'sha':candidate})
+              created = True
+          else:
+              created = False
+          assert reference['object']['type'] == 'commit' and reference['object']['sha'] == candidate
+          record = {'candidate':candidate,'tree':tree,'qualifiedHead':head,
+              'qualificationRuns':[49200429769,49200429783],'tag':tag,'tagCreated':created,
+              'helperRun':os.environ['GITHUB_RUN_ID'],
+              'existingReleaseRuns':[{'id':item['id'],'status':item['status'],'conclusion':item['conclusion']} for item in runs]}
+          if runs:
+              record['dispatch'] = 'not repeated; release execution already exists'
+          else:
+              record['dispatchResponse'] = api('actions/workflows/release.yml/dispatches', 'POST', {'ref':tag,'inputs':{'tag':tag}})
+              record['dispatch'] = 'accepted on exact tag; publication remains in canonical release.yml'
+          (directory/'receipt.json').write_text(json.dumps(record,indent=2)+'\n')
+          print(json.dumps(record))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: start-v0110-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/release-start/
+          if-no-files-found: warn
+          retention-days: 30
