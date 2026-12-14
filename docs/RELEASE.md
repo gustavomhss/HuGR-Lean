@@ -20,6 +20,13 @@ In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavo
 repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
 environment name blank. The workflow publishes the verified tag with npm provenance.
 
+## Proposed next release — 0.11.0
+
+Manifest and release notes are prepared for the integrated readable changes.
+No tag, archive approval or publication is implied. The [campaign closeout](plans/NOISE-CAMPAIGN-CLOSEOUT-20261213.md)
+and [performance evidence](PERFORMANCE-LEDGER.md) bind the qualified source.
+The final versioned archive and canonical release gates remain separate.
+
 ## Current publication — 0.10.2
 
 [v0.10.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.10.2) binds source `b927bbec97ed27642575370bd11f95b45444d574`, tree `95d998f0e13dd5938c99f838d2849d1f0962e26a`.
@@ -130,15 +137,16 @@ to the checked source/build, checks inline local links in the four shipped publi
 the existing installed corpus/API/plugin/raw/CLI smoke against a byte-identical
 copy of that exact archive. It retains the tarball, npm pack metadata, checksum
 and source identity. The required [native release gate](../.github/workflows/release-native-checks.yml)
-installs that same archive on seven Linux lanes: Docker/controlled curl faults,
+installs that same archive on eight Linux lanes: Docker/controlled curl faults,
 both pinned kubectl versions across Bash and Zsh (including deterministic
 local OpenCode transport on Bash), and the qualified GitHub Actions generic
 captured-shell route (explicit/global, adverse process boundaries, restored
 mutation controls and pinned real log recovery), plus `readable-reports` for
-the new readable resource/test/IaC reports and verified original recall.
-The new lane consumes the exact archive emitted by the release pack job; it
+the readable resource/test/IaC reports and verified original recall, plus
+`readable-noise` for the explicit-shell Docker and grouped Turbo retained
+replay and cancellation proof. Both lanes consume the exact archive emitted by the release pack job; it
 must not substitute a fresh pack. Each lane verifies the archive digest before and
-after the native proof. The publication job cannot run unless all seven lanes
+after the native proof. The publication job cannot run unless all eight lanes
 and the general/retained checks succeed. This gate has no external model
 inference; it is not a replacement for the feature-specific empirical
 acceptance evidence. The historical kubectl fixture downloads must still
@@ -173,6 +181,30 @@ separately authorized recovery action. The archive is retained for 30 days by
 this workflow; maintain an independent release evidence record before it expires.
 Tag checks reduce accidental drift but cannot make two registries atomic or
 prevent a later authorized tag move.
+
+## 0.11.0 — 2026-12-13
+
+### Readable noise reduction
+
+- Count only validated silent passes in the exact retained Jest 30.2.0 JSON
+  command; preserve native stderr, diagnostics, retries, unknown records and
+  exact original stdout recovery.
+- Share literal identical artifact inventories across the exact grouped Turbo
+  command, preserving task identities, distinct lists, warnings and native
+  stderr. Default and interactive routes are not newly admitted.
+- Group consecutive Docker replicas with identical routine fields on the
+  explicitly invoked Linux Bash `hugr-lean-shell` route. Exceptional rows stay
+  literal; return native stdout unless the complete view saves at least 70%
+  in bytes with verified raw recall. Global activation remains unchanged.
+- Require at least 1 KiB and 10% displayed-byte reduction for mixed-failure
+  TAP summaries, including the full recovery receipt; otherwise retain the
+  original. Historical task economics remain partial improvement, not
+  demonstrated savings versus native.
+
+Integrated Linux evidence: Docker 75.36% live and 75.90% frozen local display
+tokens; Turbo 80.48% grouped displayed bytes; 3,242 general tests pass with no
+failures and five existing skips. These are bounded observations, not total
+task-token savings or release-archive certification.
 
 ## 0.10.2 — 2026-12-12
 This version consolidates routine output in the existing readable test-report

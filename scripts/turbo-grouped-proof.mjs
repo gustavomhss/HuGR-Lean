@@ -27,8 +27,19 @@ const ok = (exe, argv, extra) => { const r = call(exe, argv, extra); assert.equa
 mkdirSync(evidence, { recursive: true });
 try {
   for (const dir of [home, consumer, bin]) mkdirSync(dir);
-  const pack = ok("npm", ["pack", "--json", "--pack-destination", temp], { cwd: root });
-  const json = pack.stdout.toString(), archive = join(temp, JSON.parse(json.slice(json.lastIndexOf("\n[") + 1))[0].filename);
+  const suppliedArchive = process.argv[3];
+  assert.ok(process.argv.length <= 4, "Unexpected proof arguments");
+  let archive;
+  if (suppliedArchive !== undefined) {
+    assert.equal(suppliedArchive, resolve(suppliedArchive), "Use an absolute archive path");
+    assert.match(process.env.ARCHIVE_SHA256 ?? "", /^[a-f0-9]{64}$/u);
+    assert.equal(sha(readFileSync(suppliedArchive)), process.env.ARCHIVE_SHA256);
+    archive = suppliedArchive;
+  } else {
+    const pack = ok("npm", ["pack", "--json", "--pack-destination", temp], { cwd: root });
+    const json = pack.stdout.toString();
+    archive = join(temp, JSON.parse(json.slice(json.lastIndexOf("\n[") + 1))[0].filename);
+  }
   writeFileSync(join(consumer, "package.json"), '{"name":"turbo-proof","private":true}');
   ok("npm", ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", archive], { cwd: consumer });
   const install = join(consumer, "node_modules/hugr-lean/dist/cli"), shell = join(install, "shell.js"), cli = join(install, "index.js");
@@ -68,6 +79,7 @@ process.stderr.write(mode.stderr); process.stdout.write(fs.readFileSync(${JSON.s
   observe("ordinary-pipe", raw, 0, false, " | cat");
   const blocked = join(temp, "blocked-home"); writeFileSync(blocked, "not a directory");
   observe("unavailable-storage", raw, 0, false, "", { env: { ...env, HOME: blocked, XDG_CONFIG_HOME: join(blocked, "config") } });
+  if (suppliedArchive !== undefined) assert.equal(sha(readFileSync(archive)), process.env.ARCHIVE_SHA256);
   writeFileSync(join(evidence, "candidate.tgz"), readFileSync(archive));
   writeFileSync(join(evidence, "result.json"), JSON.stringify({ status: "PASS", candidate: process.env.CANDIDATE_SHA ?? null,
     packageSha256: sha(readFileSync(archive)), results }, null, 2) + "\n");

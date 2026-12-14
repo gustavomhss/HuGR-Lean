@@ -22,6 +22,39 @@ env:
   PACKAGE_VERSION: ${{ inputs.version }}
   ARCHIVE_SHA256: ${{ inputs.archive_sha256 }}
 jobs:
+  readable-noise:
+    name: Exact archive / Docker replica and grouped Turbo replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.archive_name }}
+          path: ${{ runner.temp }}/exact-release
+      - name: Verify the supplied archive with retained inputs and cancellation proof
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_SHA" = "$CANDIDATE_SHA"
+          bash scripts/qualify-readable-noise-release.sh "$RUNNER_TEMP/exact-release" "$RUNNER_TEMP/readable-noise-evidence"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-closed-readable-noise-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/readable-noise-evidence/
+            !${{ runner.temp }}/readable-noise-evidence/retained-docker.zip
+            !${{ runner.temp }}/readable-noise-evidence/retained-docker/**
+          if-no-files-found: error
+          retention-days: 30
   readable-reports:
     name: Retained reports / exact archive / bash
     runs-on: ubuntu-24.04

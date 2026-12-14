@@ -34,6 +34,14 @@ These are UTF-8 byte measurements, not token savings. The
 bind the source, archive, qualification and readback. Broader W00–W09 expansion
 and the unchanged SQL HOLD remain separate.
 
+The subsequent readable noise campaign is integrated by #276.
+Its [closeout](docs/plans/NOISE-CAMPAIGN-CLOSEOUT-20261213.md) records the
+approved tree and historical research dispositions. The
+[versioned performance evidence](docs/PERFORMANCE-LEDGER.md) preserves
+measurement boundaries and unknowns. Prepare the next release without
+repeating completed model research; final versioned archive qualification
+and publication remain separate.
+
 ## Scope of this plan
 The frozen profile and exact-evidence rules below describe the conservative filtering pipeline.
 Default summarize mode has a separate lossy/recovery contract in the [core manual](src/core/MANUAL.md)

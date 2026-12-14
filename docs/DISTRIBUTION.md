@@ -9,6 +9,12 @@ existing capture, preservation and original-recovery boundaries. The
 [fixed-cohort gate](benchmark/READABLE-REPORTS-REDUCTION.md) passed for both
 families; their earlier 0.10.1 measurements remain historical evidence.
 
+The proposed next release is 0.11.0 after [#276](https://github.com/gustavomhss/HuGR-Lean/pull/276) and
+[#271](https://github.com/gustavomhss/HuGR-Lean/pull/271). See [delivery](DELIVERY.md), [release preparation](RELEASE.md)
+and [performance evidence](PERFORMANCE-LEDGER.md). The ordinary installed
+integration archive is not the closed release archive. No new tag or registry
+identity is asserted.
+
 ## Published 0.10.2 — artifact identity
 
 - Tag and source: `v0.10.2` at [`b927bbec97ed27642575370bd11f95b45444d574`](https://github.com/gustavomhss/HuGR-Lean/commit/b927bbec97ed27642575370bd11f95b45444d574); tree `95d998f0e13dd5938c99f838d2849d1f0962e26a`.
