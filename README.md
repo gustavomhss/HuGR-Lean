@@ -18,7 +18,7 @@ keeps the original bytes. See the [native process contract](https://github.com/g
 
 This README distinguishes the last verified published version (0.10.2) from
 integrated source for the proposed 0.11.0 release. The unversioned npm install
-command selects the registry's current published version. Development additions
+command selects the latest published registry version. Development additions
 are not available in 0.10.2.
 Check `hugr-lean --version` and the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
 for the exact artifact and its qualification status.
