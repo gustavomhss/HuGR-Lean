@@ -6,6 +6,7 @@ import { tokenizeCommand } from "../core/command.js";
 import { filterBunSession, knownBunSessionLine, matchBunSession } from "../profiles/bun-session.js";
 import { matchTurboCommand, turboLineGate, turboMaxLineLength } from "../profiles/turbo.js";
 import { admitKubectlPodsJson, kubectlPodsJsonTerminalReport } from "./kubectl-native.js";
+import { dockerReplicaShellReport } from "./docker-replica-summary.js";
 import { capturedDocumentReport } from "./captured-document.js";
 
 const limit = 4 * 1024 * 1024;
@@ -52,11 +53,11 @@ function liveReport(knownLine: (line: string) => boolean, maxLineLength = 4096) 
   };
 }
 
-async function relay(command: string) {
+async function relay(command: string, replicaSummary: boolean) {
   const argv = tokenizeCommand(command);
   const turbo = argv && matchTurboCommand(argv);
   const kubectl = argv && admitKubectlPodsJson(argv);
-  const document = capturedDocumentReport(command);
+  const document = replicaSummary ? dockerReplicaShellReport(command) : capturedDocumentReport(command);
   const captureLimit = document?.document?.maxBytes ?? limit;
   const cancelMarker = Symbol("document cancelled"), deadlineMarker = Symbol("document deadline");
   let cancelled = false, abandoned = false;
@@ -71,7 +72,7 @@ async function relay(command: string) {
     process.once("disconnect", cancelDocument);
   }
   const stdout = new Socket({ fd: 0, readable: true, writable: false });
-  const stderr = turbo ? undefined : new Socket({ fd: 3, readable: true, writable: false });
+  const stderr = turbo || document?.document?.stderr === "inherit" ? undefined : new Socket({ fd: 3, readable: true, writable: false });
   const status = new Promise<unknown>((resolve) => {
     process.once("message", (message: unknown) => {
       resolve(message && typeof message === "object" && "code" in message ? message.code : undefined);
@@ -223,7 +224,7 @@ async function relay(command: string) {
 
 if (process.send && process.argv[2] !== undefined) {
   try {
-    await relay(process.argv[2]);
+    await relay(process.argv[2], process.argv[3] === "docker-replicas");
   } catch {
     // With a closed host pipe there is no reader to receive either representation.
     process.exitCode = 1;

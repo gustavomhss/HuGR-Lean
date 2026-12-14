@@ -62,7 +62,7 @@ The published archive and its qualification are recorded in the [distribution le
 | [Deployments](KUBECTL-DEPLOYMENTS.md) | Resource identity and complete original status, including conditions and unknown fields. |
 | [ReplicaSets](KUBECTL-REPLICASETS.md) | Declared Deployment controller reference, complete owner-reference array and status. |
 | [Nodes](KUBECTL-NODES.md) | Original labels/spec and every non-image status value; known image-catalog entry counts with details in raw, without health/scheduling inference. |
-| [Vitest / Playwright JSON](TEST-REPORTS.md) | Silent passes are counted by suite. Complete diagnostic/retry/flaky/unknown objects and original known-skip values remain visible; only validated routine metadata stays in raw. No inferred missing attempt history; Jest remains native. |
+| [Vitest / Playwright JSON](TEST-REPORTS.md) | Silent passes are counted by suite. Complete diagnostic/retry/flaky/unknown objects and original known-skip values remain visible; only validated routine metadata stays in raw. No inferred missing attempt history; Jest remains native in 0.10.2. The unpublished exact Jest JSON candidate is documented separately. |
 | [Terraform / OpenTofu plan events](IAC-PLAN-EVENTS.md) | Original timestamp/address/action/reason/provider lexemes, replacement/count reconciliation and all other event lines literal. No state/saved-plan/apply or streaming expansion. |
 
 ## Default profile registry

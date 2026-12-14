@@ -109,7 +109,7 @@ test("Test report fixtures retain all 12 original capture receipts and 24 stream
     }
     if (item.family === "jest") {
       assert.ok(item.stderrBytes > 0, "archived Jest stderr must remain present");
-      assert.equal(item.expected, "native", "Jest transport must remain native");
+      assert.equal(item.expected, "native", "historical published Jest disposition must remain pinned");
     }
   }
 });

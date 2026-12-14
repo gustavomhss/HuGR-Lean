@@ -20,6 +20,22 @@ report remain normal investigation paths. The qualification is a finite set of
 controlled historical reporter captures, with provenance in
 [fixture SOURCES](../fixtures/test-reports/SOURCES.md).
 
+## Unpublished Jest candidate
+
+The candidate additionally admits the exact retained Jest 30.2.0 command
+`jest --runInBand --json --silent --config jest.config.cjs`. The Linux shell
+capture boundary remains unchanged except that the producer inherits its
+original stderr descriptor, rather than requiring stderr to be empty. Stderr
+is never filtered, buffered by Lean or merged into stdout. The candidate only
+summarizes complete valid stdout after successful exit and verified raw storage.
+Unknown, incomplete and failed reports remain native. All original diagnostic,
+retry, skip, todo and unknown assertion records stay literal in their suite.
+Only validated single-invocation silent passes are counted. Recovery contains
+complete original stdout; stderr was delivered directly and is not in that
+receipt. The archived manifest and published 0.10.2 cohort remain unchanged.
+The Jest cohort is evaluated separately, including stderr in its denominator;
+byte reduction does not establish task-token savings.
+
 ## Literal commands and evidenced versions
 
 Only these exact spellings and argument orders select the report:

@@ -59,7 +59,9 @@ nonzero exit even with synthetic harness environment hints.
 The bounded [generic shell follow-up](plans/GH-GENERIC-CAPTURE-CANDIDATE.md)
 (merged #233) separately qualifies the existing captured-shell entry on Linux Bash:
 one literal non-login invocation, null stdin, distinct output sockets,
-complete successful stdout, empty stderr and verified raw recovery. It uses
+complete successful stdout, empty stderr and verified raw recovery. The
+unpublished exact Jest JSON candidate inherits producer stderr unchanged
+instead; no other document route relaxes its empty-stderr gate. It uses
 the same report/recovery code and the existing independent shell relay.
 `hugr-lean on` advertises the existing preserving configured shell; a caller
 that honors that entry opts into capture under its documented contract.

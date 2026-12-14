@@ -82,7 +82,10 @@ their original quoted keys and value spans. Vitest's final `passed` status
 does not establish that there was only one attempt; populated
 `failureMessages` always prevent abbreviation. The
 [retained sources](../../fixtures/test-reports/SOURCES.md) record Vitest
-3.2.4 and Playwright 1.56.1; the archived Jest commands remain native.
+3.2.4 and Playwright 1.56.1; the archived Jest commands remain native in
+0.10.2. The unpublished exact Jest JSON candidate inherits native stderr and
+requires complete successful stdout and verified raw recovery; other routes
+retain their empty-stderr gate.
 
 The CLI publishes a view only after `RawStore.putVerified` saves and reads
 back the complete original and the view including its normal `hugr-lean
@@ -669,3 +672,26 @@ make `dist/cli/shell.js` executable. Version 0.5.0 installs the `hugr-lean-shell
   and the relay continues streaming.
 - Process-group protection uses POSIX semantics. On Windows the executable delegates the
   invocation to `HUGR_LEAN_REAL_SHELL` or `ComSpec`.
+
+### Unpublished exact grouped Turbo candidate
+
+For the explicit Linux Bash document capture, the exact command
+`turbo build --log-order=grouped --log-prefix=task` may remove redundant
+plain prefixes only inside a matching open task group. The first prefix,
+all literal payloads, task order and native stderr remain intact; malformed,
+failed or unsupported captures stay native. The raw stdout is saved and
+verified before replacement and receives a recall footer. The original
+published Turbo routes and their fallback behavior remain unchanged.
+
+### Unpublished Docker replica candidate
+
+The explicitly invoked `hugr-lean-shell` Linux Bash capture of literal `docker ps`,
+`docker ps -a`, or `docker ps --all` can summarize exact contiguous runs of
+otherwise identical routine containers. Full endpoint names and all shared
+fields stay literal; individual grouped IDs remain available through verified
+stdout recall. Exceptional or differing rows stay verbatim. The full view must
+save at least 70% in bytes or stdout stays native. Existing terminal, pure
+filter, global `lean on` configured SHELL and ordinary shell capture routes
+remain unchanged. See the bounded
+[replay qualification](../../docs/benchmark/docker-replica-summary.md); no
+arbitrary-input token or provider economy claim.

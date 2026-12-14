@@ -2,6 +2,7 @@
 import { realpathSync } from "node:fs";
 import { isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
+import { admitDockerReplicaSummary } from "./docker-replica-summary.js";
 import { admittedShellCommand, finishObserved, runObserved } from "./runner.js";
 
 const launchTarget = process.env.HUGR_LEAN_LAUNCH_TARGET;
@@ -18,10 +19,12 @@ try {
     delete env.HUGR_LEAN_LAUNCH_TARGET;
     delete env.HUGR_LEAN_LAUNCH_ARGV0;
   }
+  const capturedShell = argv0 === "sh" || argv0 === "bash" ? undefined : shell;
+  const command = admittedShellCommand(args, undefined, capturedShell);
   finishObserved(await runObserved(shell, args, {
     // The explicit generic SHELL entry owns the complete captured command.
     // PATH aliases are ordinary shell invocations, not capture authority.
-    command: admittedShellCommand(args, undefined, argv0 === "sh" || argv0 === "bash" ? undefined : shell),
+    command, replicaSummary: admitDockerReplicaSummary(command, args, capturedShell),
     env, argv0: argv0 === "sh" || argv0 === "bash" ? argv0 : undefined,
   }));
 } catch (error) {

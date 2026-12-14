@@ -23,7 +23,7 @@ test("Test report selector accepts only the two evidenced literal runner grammar
       command + "; true", command.replace("--config ", "--config ./"),
     ]) assert.equal(testReportShellReport(other), undefined, "unsupported command spelling must stay native");
   }
-  for (const other of ["jest --runInBand --json --silent --config jest.config.cjs", "vitest run --reporter=json",
+  for (const other of ["jest --json", "vitest run --reporter=json",
     "playwright test", "npm test -- --reporter=json", "vitest run --config vitest.config.mjs --reporter=json", "x".repeat(4097)]) {
     assert.equal(testReportShellReport(other), undefined, "unevidenced reporter command must stay native");
   }

@@ -31,13 +31,14 @@ test("shared capture guard requires explicit Bash selection and preserves GH adm
   const nodes = "kubectl get nodes --chunk-size=0 -o json";
   const vitest = "vitest run --reporter=json --config vitest.config.mjs";
   const playwright = "playwright test --reporter=json --config playwright.config.cjs";
+  const jest = "jest --runInBand --json --silent --config jest.config.cjs";
   const terraform = "terraform plan -input=false -refresh=false -lock=false -json -out=change.plan";
   assert.equal(observe(gh), gh);
   assert.equal(observe(replicasets), replicasets);
   assert.equal(observe(nodes), nodes);
-  for (const source of [vitest, playwright, terraform, terraform.replace("terraform", "tofu")])
+  for (const source of [vitest, playwright, jest, terraform, terraform.replace("terraform", "tofu")])
     assert.equal(observe(source), source);
-  for (const source of [command, replicasets, nodes, gh, vitest, terraform]) {
+  for (const source of [command, replicasets, nodes, gh, vitest, terraform, jest]) {
     assert.equal(observe(source, ""), null);
     assert.equal(observe(source, "/bin/sh"), null);
     assert.equal(observe(source, "/bin/bash", "-lc"), null);

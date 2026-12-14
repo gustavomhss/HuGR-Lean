@@ -177,6 +177,68 @@ function skippedLayout(source, spec) {
   return objectLayout(spec, { tests: "[" + testText + "]" });
 }
 
+/** Separate Jest oracle: independently bind every source record to its suite. */
+export function verifyJestReportSource(source, displayed) {
+  const root = scanJson(source), out = reader(displayed), data = root.value;
+  assert.equal(data.success, true); assert.equal(data.wasInterrupted, false);
+  const rootKeys = ["numTotalTests", "numPassedTests", "numFailedTests", "numPendingTests", "numTodoTests",
+    "numTotalTestSuites", "numPassedTestSuites", "numFailedTestSuites", "numPendingTestSuites", "numRuntimeErrorTestSuites"];
+  for (const key of rootKeys) count(source, field(root, key), key);
+  assert.equal(data.numFailedTests, 0); assert.equal(data.numFailedTestSuites, 0);
+  assert.equal(data.numPendingTestSuites, 0); assert.equal(data.numRuntimeErrorTestSuites, 0);
+  const suites = field(root, "testResults");
+  assert.equal(suites?.kind, "array"); assert.equal(suites.items.length, data.numTotalTestSuites);
+  assert.equal(data.numPassedTestSuites, data.numTotalTestSuites);
+  const header = /^# Jest JSON summary\nTests: (\d+); grouped passes: (\d+); retained records: (\d+)\.\n/u.exec(displayed);
+  assert.ok(header);
+  out.take(header[0] + "Only reported single-invocation silent passes are counted by suite. Retry/skip/other records are original JSON. Full stdout keeps all names and metadata; stderr is separate.\n\n", "Jest disclosure");
+  out.take(`Tests: total=${data.numTotalTests}; passed=${data.numPassedTests}; failed=0; skipped=${data.numPendingTests}; todo=${data.numTodoTests}\n` +
+    `Suites: ${data.numPassedTestSuites} passed, ${data.numTotalTestSuites} total; 0 runtime errors.\n`, "Jest counters");
+  const omitted = [...rootKeys, "testResults", "success", "wasInterrupted"];
+  if (integer(source, field(root, "startTime"))) omitted.push("startTime");
+  if (emptyArray(field(root, "openHandles"))) omitted.push("openHandles");
+  if (emptySnapshot(source, field(root, "snapshot"))) { omitted.push("snapshot"); out.take("Snapshots: 0 total.\n", "snapshot count"); }
+  function metadata(node, omit, prefix) {
+    const entries = node.entries.filter(entry => !omit.includes(entry.key.value));
+    if (entries.length) out.take(prefix + "{" + entries.map(entry =>
+      raw(source, entry.key) + ":" + raw(source, entry.node)).join(",") + "}\n", "Jest original metadata and identity");
+  }
+  metadata(root, omitted, "report /:\n");
+  let grouped = 0, retained = 0, retryRecords = 0;
+  const observed = { passed: 0, pending: 0, todo: 0 };
+  const quietKeys = ["ancestorTitles", "duration", "failing", "failureDetails", "failureMessages", "fullName", "invocations", "location",
+    "numPassingAsserts", "retryReasons", "startAt", "status", "title"];
+  for (const [i, suite] of suites.items.entries()) {
+    assert.ok(["passed", "focused"].includes(suite.value.status));
+    const omit = ["assertionResults"];
+    for (const key of ["startTime", "endTime"]) if (finiteDuration(source, field(suite, key))) omit.push(key);
+    for (const key of ["message", "summary"]) if (suite.value[key] === "") omit.push(key);
+    metadata(suite, omit, `suite /testResults/${i}:\n`);
+    let passes = 0;
+    for (const [j, assertion] of field(suite, "assertionResults").items.entries()) {
+      const a = assertion.value, prefix = `test record (original JSON, assertionResults/${j}):\n`;
+      assert.ok(Object.hasOwn(observed, a.status)); observed[a.status]++;
+      if (out.starts(prefix)) {
+        out.take(prefix + raw(source, assertion) + "\n", "Jest original critical record span changed"); retained++;
+        if (a.invocations > 1 || a.retryReasons?.length) retryRecords++;
+      } else {
+        const quiet = exactKeys(assertion, quietKeys) && a.status === "passed" && a.failing === false &&
+          integer(source, field(assertion, "invocations")) && a.invocations === 1 && a.location === null &&
+          ["failureDetails", "failureMessages", "retryReasons"].every(key => emptyArray(field(assertion, key))) &&
+          ["startAt", "numPassingAsserts"].every(key => integer(source, field(assertion, key))) && finiteDuration(source, field(assertion, "duration")) &&
+          Array.isArray(a.ancestorTitles) && a.ancestorTitles.length <= 32 && a.ancestorTitles.every(value => typeof value === "string" && value.length > 0 && value.length <= 16384) &&
+          boundedString(field(assertion, "title")) && boundedString(field(assertion, "fullName")) && a.fullName === [...a.ancestorTitles, a.title].join(" ");
+        assert.ok(quiet, "Jest non-silent record was abbreviated"); passes++; grouped++;
+      }
+    }
+    if (passes) out.take(`reported silent passes assertionResults: ${passes}\n`, "Jest pass count or suite association changed");
+  }
+  assert.deepEqual(observed, { passed: data.numPassedTests, pending: data.numPendingTests, todo: data.numTodoTests });
+  assert.deepEqual([grouped + retained, grouped, retained], header.slice(1).map(Number));
+  assert.equal(grouped + retained, data.numTotalTests); out.finish();
+  return { family: "jest", reportedTests: grouped + retained, abbreviatedPassedRecords: grouped, retainedRecords: retained, retryRecords };
+}
+
 /** Bind source diagnostics, contextual records and grouped passes independently. */
 export function verifyTestReportSource(source, displayed, family) {
   assert.ok(family === "vitest" || family === "playwright", "unsupported test-report family");

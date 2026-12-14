@@ -20,7 +20,7 @@ export type TerminalReport = {
 export type TerminalDocumentReport = Omit<TerminalReport, "knownLine" | "reduce"> & {
   knownLine?: never;
   reduce(output: string): string | undefined | Promise<string | undefined>;
-  document?: { maxBytes: number; idleMs: number; replyMs: number };
+  document?: { maxBytes: number; idleMs: number; replyMs: number; stderr?: "inherit" };
 };
 type ForegroundReport = TerminalReport | TerminalDocumentReport;
 const broker = "/usr/bin/ruby";
