@@ -2,8 +2,8 @@
 
 This closeout reconciles existing results without rerunning captures or inference.
 The [feature registry](FEATURES.md) is the source inventory. The latest verified
-publication is **0.10.2**. [PR #276](https://github.com/gustavomhss/HuGR-Lean/pull/276) is integrated at
-[`f84a0bcaca0ffcd0456f2b332a58b3648b4a1421`](https://github.com/gustavomhss/HuGR-Lean/commit/f84a0bcaca0ffcd0456f2b332a58b3648b4a1421), not published.
+publication is **0.11.0**. [PR #276](https://github.com/gustavomhss/HuGR-Lean/pull/276) is integrated at
+[`f84a0bcaca0ffcd0456f2b332a58b3648b4a1421`](https://github.com/gustavomhss/HuGR-Lean/commit/f84a0bcaca0ffcd0456f2b332a58b3648b4a1421), and published through [#277](https://github.com/gustavomhss/HuGR-Lean/pull/277). The [publication receipt](DISTRIBUTION.md#published-0110--artifact-identity) binds the final tagged archive.
 The [machine-readable overlay](PERFORMANCE-LEDGER.json) indexes distinct evidence
 boundaries; it is not an exhaustive current-version measurement campaign.
 
@@ -11,16 +11,20 @@ boundaries; it is not an exhaustive current-version measurement campaign.
 
 | Capability and boundary | Status | Unit | Native → display or task total | Reduction | Evidence |
 | --- | --- | --- | ---: | ---: | --- |
-| Docker replica groups — Explicit Linux Bash shell, real daemon; five observations incl. two refusals | integrated unreleased | local_display_tokens | 9,671 → 2,383 | 75.36% | [receipt](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49193468280/artifacts/16709189003) |
-| Docker replica groups — Five frozen workloads incl. two refusals; installed explicit shell | integrated unreleased | local_display_tokens | 9,290 → 2,239 | 75.90% | [receipt](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49193468280/artifacts/16708539933) |
-| Grouped Turbo identical inventories — One retained 32-task grouped capture; installed explicit shell | integrated unreleased | utf8_display_bytes | 50,772 → 9,911 | 80.48% | [receipt](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49193468260/artifacts/16709705631) |
-| Exact Jest JSON — Retained Jest 30.2.0 contract; native stderr; separate cohort | integrated unreleased | not measured here | — | — | [receipt](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49193468204/artifacts/16708879819) |
+| Docker replica groups — Explicit Linux Bash shell, real daemon; five observations incl. two refusals | published 0.11.0 (integration evidence) | local_display_tokens | 9,671 → 2,383 | 75.36% | [receipt](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49193468280/artifacts/16709189003) |
+| Docker replica groups — Five frozen workloads incl. two refusals; installed explicit shell | published 0.11.0 (integration evidence) | local_display_tokens | 9,290 → 2,239 | 75.90% | [receipt](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49193468280/artifacts/16708539933) |
+| Grouped Turbo identical inventories — One retained 32-task grouped capture; installed explicit shell | published 0.11.0 (integration evidence) | utf8_display_bytes | 50,772 → 9,911 | 80.48% | [receipt](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49193468260/artifacts/16709705631) |
+| Exact Jest JSON — Retained Jest 30.2.0 contract; native stderr; separate cohort | published 0.11.0 (integration evidence) | not measured here | — | — | [receipt](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49193468204/artifacts/16708879819) |
+| Docker replica groups — Frozen replay on the closed 0.11.0 archive; five cases incl. two refusals | published 0.11.0 (tagged archive) | local_display_tokens | 9,290 → 2,246 | 75.82% | [receipt](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49301811342/artifacts/16763006028) |
+| Grouped Turbo — Retained 32-task grouped replay on the closed 0.11.0 archive | published 0.11.0 (tagged archive) | utf8_display_bytes | 50,772 → 9,911 | 80.48% | [receipt](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49301811342/artifacts/16763006028) |
 | Vitest/Playwright reports — Five fixed reports incl. retry-dense exceptions; exact published archive | published 0.10.2 | utf8_display_bytes | 358,346 → 105,934 | 70.44% | [receipt](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/READABLE-REPORTS-REDUCTION.md) |
 | Completed IaC plan events — 18 fixed reports; exact published archive | published 0.10.2 | utf8_display_bytes | 211,690 → 59,718 | 71.79% | [receipt](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/READABLE-REPORTS-REDUCTION.md) |
-| Mixed TAP marginal-summary guard — Three tasks; native/candidate same initial bytes; complete provider totals | integrated partial improvement | provider_task_tokens | 23,771 → 23,796 | -0.11% | [receipt](https://github.com/gustavomhss/HuGR-Lean/pull/272) |
+| Mixed TAP marginal-summary guard — Three tasks; native/candidate same initial bytes; complete provider totals | published 0.11.0 (partial improvement; historical task evidence) | provider_task_tokens | 23,771 → 23,796 | -0.11% | [receipt](https://github.com/gustavomhss/HuGR-Lean/pull/272) |
 | Older Docker roster research — Nine questions; 31 calls across three arms; not current implementation | archived research | provider_task_tokens | 22,672 → 21,714 | 4.23% | [receipt](https://github.com/gustavomhss/HuGR-Lean/pull/247) |
 | GH Actions matrix logs — Published 0.8.0 managed Linux Bash; named captured matrix log | historical published 0.8.0 | local_display_tokens | 2,034,193 → 3,288 | 99.84% | [receipt](https://github.com/gustavomhss/HuGR-Lean/actions/runs/48158790251/job/147821300610) |
 | Earlier Turbo warning index — Separate hosted 32-task report replay; not #276 capture | historical | utf8_display_bytes | 1,996,476 → 1,192,511 | 40.27% | [receipt](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/turbo-warnings.md) |
+
+The tagged-archive proof binds the published SHA-256 `7c13a0d66642acf8a4306c72a6470d76d6f844b329b925127c7d86035430071a` to [14 successful prepublication jobs](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49301811342) and [byte-exact npm recovery](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49315285582). The combined published report lane passed 44 cases, 125 invocations, 34 recalls and 81 controls. The earlier live daemon result remains an integration observation, not a new daemon run on the published archive.
 
 The Jest cohort is separate: the combined installed report proof covers 265
 contracts plus a descriptor test, nine restored mutations, 44 retained cases,

@@ -25,7 +25,7 @@ The script selects the Turbo build report in job `lint_and_build (24)`, from the
 
 The shell integration test separately checks the original `turbo build` arguments, the stderr version banner, and the warning index with diagnostic context on stdout. A smaller three-package workspace also exercised native Turbo 2.9.6 through Bash and the OpenCode 1.19.4 Bash tool. That local test selected Lean's activated Bash as OpenCode's shell, disabled plugins, and checked the result delivered to a local test model endpoint. Direct interactive terminal execution uses the native Turbo process. The large measurement is a replay of the hosted build report.
 
-## Unpublished shared-inventory successor to #274
+## Published shared-inventory successor to #274 (0.11.0)
 
 The retained #246 grouped 32-package stdout replay contains an identical
 contiguous 20-row artifact listing in all 32 task groups. Rather than
@@ -51,3 +51,5 @@ and verifies that task keeps its distinct list. Five negative controls keep
 native stdout; a targeted mutation that incorrectly shares distinct lists
 is detected and restored. Source output size is separate from task tokens.
 No model inference or release qualification is implied.
+
+The closed [0.11.0 archive proof](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49301811342/artifacts/16763006028) replays the same exact grouped input: 50,772 → 9,911 UTF-8 displayed bytes (80.48%), two exact recalls, five native controls. [Publication identity](../DISTRIBUTION.md#published-0110--artifact-identity). No default-build or end-to-end task savings claim follows.

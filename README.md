@@ -16,10 +16,9 @@ keeps the original bytes. See the [native process contract](https://github.com/g
 
 ## Install
 
-This README distinguishes the last verified published version (0.10.2) from
-integrated source for the proposed 0.11.0 release. The unversioned npm install
-command selects the latest published registry version. Development additions
-are not available in 0.10.2.
+The latest verified publication is [v0.11.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0). The unversioned npm install
+command selects the latest published registry version; later delivery-source
+changes do not automatically change the installed artifact.
 Check `hugr-lean --version` and the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
 for the exact artifact and its qualification status.
 
@@ -28,12 +27,13 @@ The [report reduction measurements](https://github.com/gustavomhss/HuGR-Lean/blo
 keep the original case set, include recovery footers and distinguish byte savings
 from token or task-cost measurements.
 
-Integrated source adds bounded exact Jest JSON, grouped Turbo and Docker
+Version 0.11.0 adds bounded exact Jest JSON, grouped Turbo and Docker
 replica views plus the mixed-failure TAP admission guard. See the
 [feature ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/FEATURES.md) and
 [performance evidence](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/PERFORMANCE-LEDGER.md).
 The new Docker grouping is only on the qualified explicit shell route; existing
-global behavior is unchanged. These additions are not yet published.
+global behavior is unchanged. The [0.11.0 publication receipt](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md#published-0110--artifact-identity)
+binds these changes to the checked registry archive.
 
 On macOS or Linux with Node.js 22.15 or newer, put the direct tools you want filtered on PATH.
 The example below also requires `rg` on PATH.
@@ -46,7 +46,7 @@ hugr-lean --version
 hugr-lean on
 ```
 
-To select the last verified publication explicitly, use `npm install -g hugr-lean@0.10.2`.
+To select the last verified publication explicitly, use `npm install -g hugr-lean@0.11.0`.
 Activation adds marked entries to your shell startup files. Open a new normal
 terminal to load them.
 
@@ -235,7 +235,7 @@ from the [ordinary installed proof](https://github.com/gustavomhss/HuGR-Lean/blo
 
 | Report | Readable view and retained evidence |
 | --- | --- |
-| [Vitest and Playwright JSON](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/TEST-REPORTS.md) | Abbreviate known passes without reported diagnostics; keep complete retry, flaky, skip, failure-message and unknown records with their source association. Missing attempt history is not inferred. Jest remains native in the published 0.10.2 addition; exact Jest JSON is integrated separately for the next release. |
+| [Vitest and Playwright JSON](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/TEST-REPORTS.md) | Abbreviate known passes without reported diagnostics; keep complete retry, flaky, skip, failure-message and unknown records with their source association. Missing attempt history is not inferred. Jest remains native in 0.10.2; 0.11.0 adds the separately qualified exact Jest JSON capture. |
 | [Terraform and OpenTofu plan events](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/IAC-PLAN-EVENTS.md) | Keep each change's original timestamp, address, action, reason and provider; preserve all other event lines literally and reconcile native plan counts. This is completed plan output, not live streaming or apply/state support. |
 | [Deployments](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/KUBECTL-DEPLOYMENTS.md) | Retain each resource's identity and complete original status, including condition messages. |
 | [ReplicaSets](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/KUBECTL-REPLICASETS.md) | Show the declared Deployment controller reference and keep complete original owner-reference and status blocks. |
