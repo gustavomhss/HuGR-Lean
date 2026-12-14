@@ -19,3 +19,13 @@ in each consecutive block, copying one warning example from each lint package
 into the index, and leaving every payload in its original task order. The packages are
 native test producers. The fixture contains generated output and no upstream
 source or executables.
+
+## Controlled 32-package grouped capture
+
+`grouped-32-native.stdout` is the exact stdout of `turbo build
+--log-order=grouped --log-prefix=task` (Turborepo 2.9.6, successful exit,
+empty original stderr), retained in PR #246's artifact 16461059418,
+`hybrid-turbo-regression/turbo-real-grouped.native`.
+Its SHA-256 is `8c9955113b9d84f1a37b78b4ea4a8da42c10af2c60b18ad768b094594e0d286d`.
+The installed proof replays it without rerunning the producer and independently
+checks every task payload and exact recovery. No model inference is involved.

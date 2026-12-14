@@ -9,6 +9,7 @@ import { matchTurboCommand } from "../profiles/turbo.js";
 import { restoreIgnoredSignal } from "./launch.js";
 import { admittedGhActionsShellCommand } from "./gh-actions.js";
 import { admittedCapturedShellCommand } from "./captured-shell.js";
+import { dockerReplicaShellReport } from "./docker-replica-summary.js";
 import { capturedDocumentReport } from "./captured-document.js";
 import { admitKubectlPodsJson } from "./kubectl-native.js";
 import { admittedKubectlShellCommand, type KubectlShellEntry } from "./kubectl-shell.js";
@@ -55,13 +56,14 @@ async function within<T>(value: Promise<T>, timeoutMs: number): Promise<T | unde
   } finally { clearTimeout(timer); }
 }
 
-async function startRelay(command: string) {
+async function startRelay(command: string, replicaSummary: boolean) {
   const argv = tokenizeCommand(command);
-  // Turbo and the explicitly selected Jest JSON route inherit actual stderr;
-  // a failed write must reach the producer. All other documents keep the empty-stderr gate.
+  // Turbo and admitted captured documents with native stderr keep the caller's descriptor.
+  // Docker replica documents retain their own empty-stderr policy.
+  const document = replicaSummary ? dockerReplicaShellReport(command) : capturedDocumentReport(command);
   const inheritStderr = (argv !== undefined && matchTurboCommand(argv)) ||
-    capturedDocumentReport(command)?.document?.stderr === "inherit";
-  const relay = spawn(process.execPath, [relayEntry, command], {
+    document?.document?.stderr === "inherit";
+  const relay = spawn(process.execPath, [relayEntry, command, ...(replicaSummary ? ["docker-replicas"] : [])], {
     detached: true,
     stdio: ["pipe", "inherit", inheritStderr ? "ignore" : "inherit", inheritStderr ? "ignore" : "pipe", "ipc"],
   });
@@ -92,12 +94,13 @@ export async function runObserved(executable: string, args: string[], options: {
   argv0?: string | undefined;
   env?: NodeJS.ProcessEnv | undefined;
   mergeOutput?: boolean;
+  replicaSummary?: boolean;
 }): Promise<Exit> {
   let child: ChildProcess | undefined;
   let interrupted: Signal | undefined, lateSignal: Signal | undefined;
   let nativeExited = false;
-  const { command, argv0, env, mergeOutput } = options;
-  const document = command === undefined ? undefined : capturedDocumentReport(command);
+  const { command, argv0, env, mergeOutput, replicaSummary = false } = options;
+  const document = command === undefined ? undefined : replicaSummary ? dockerReplicaShellReport(command) : capturedDocumentReport(command);
   let capture: Awaited<ReturnType<typeof startRelay>>;
   const signals: readonly Signal[] = document ? [...forwardedSignals, "SIGQUIT"] : forwardedSignals;
   const forward = (signal: Signal) => {
@@ -110,7 +113,7 @@ export async function runObserved(executable: string, args: string[], options: {
     }
   };
   for (const signal of signals) process.on(signal, forward);
-  capture = command === undefined ? undefined : await startRelay(command);
+  capture = command === undefined ? undefined : await startRelay(command, replicaSummary);
   let exit: Exit = { code: null, signal: null };
   try {
     if (!interrupted) {

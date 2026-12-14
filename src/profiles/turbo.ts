@@ -8,6 +8,7 @@ import { readableTurboWarnings, removableTurboStyles, turboArtifactRows, turboWa
 
 export const turboBanners = ["• turbo 2.9.6", "• turbo 2.8.21"];
 export const turboMaxLineLength = 16_384;
+export const turboGroupedTaskCommand = "turbo build --log-order=grouped --log-prefix=task";
 const packageName = String.raw`(?:@[\w.-]+\/)?[A-Za-z0-9][\w.-]*`;
 const scope = new RegExp(`^   • Packages in scope: (${packageName}(?:, ${packageName})*)$`, "u");
 const taskNames = ["lint", "build"];
@@ -74,7 +75,7 @@ function payload(row: Line, offset: number): TaskPayload {
 }
 
 function readBody(
-  rows: readonly Line[], from: number, packages: ReadonlySet<string>, requested: readonly string[],
+  rows: readonly Line[], from: number, packages: ReadonlySet<string>, requested: readonly string[], groupedPrefixes: boolean,
 ): ParsedBody | undefined {
   const allowed = new Set(requested);
   if (allowed.has("build")) allowed.add("codegen");
@@ -100,12 +101,15 @@ function readBody(
       body.rows.push(row);
       continue;
     }
-    const prefix = grouped ? null : taskLine.exec(row.text);
+    const prefix = grouped && !groupedPrefixes ? null : taskLine.exec(row.text);
+    // Grouped task-prefix output repeats an already explicit task identity on
+    // every line. Admit only the evidenced plain prefix of the open group.
+    if (grouped && groupedPrefixes && (!open || !prefix || prefix[1] || prefix[5] || prefix[2] !== open.name)) return;
     if (!grouped && (!prefix || !!prefix[1] !== !!prefix[5] || !packages.has(prefix[3]!) || !allowed.has(prefix[4]!))) return;
     const item = payload(row, prefix?.[0].length ?? 0);
     const marker = start.exec(item.text);
     let task = open;
-    if (prefix) {
+    if (prefix && !grouped) {
       task = body.tasks.get(prefix[2]!);
       if (!task && marker) {
         if (requested.includes(prefix[4]!)) sawRequested = true;
@@ -147,8 +151,11 @@ function reduce(output: string, observation: Observation, withWarnings: boolean)
   const mayIndex = withWarnings && rows.slice(terminalBanner ? 1 : 0, i).every(row => !row.text.includes("\x1b"))
     && readableTurboWarnings(output);
   const args = commandArgs(argv);
-  if (groupStart.test(rows[i]?.text ?? "") && (args.includes("--log-order=stream") || args.includes("--log-prefix=task"))) return;
-  const body = readBody(rows, i, new Set(packages), tasks);
+  const grouped = groupStart.test(rows[i]?.text ?? "");
+  if (grouped && args.includes("--log-order=stream")) return;
+  const groupedPrefixes = grouped && args.includes("--log-prefix=task");
+  if (groupedPrefixes && observation.command !== turboGroupedTaskCommand) return;
+  const body = readBody(rows, i, new Set(packages), tasks, groupedPrefixes);
   if (!body) return;
   i = body.footer;
   if (rows[i++]?.text !== "") return;
@@ -187,7 +194,7 @@ function reduce(output: string, observation: Observation, withWarnings: boolean)
   const compact: Span[] = [];
   let previousPrefix = "";
   for (const entry of body.rows) {
-    if (!("payload" in entry)) { compact.push(entry.span); continue; }
+    if (!("payload" in entry)) { compact.push(entry.span); previousPrefix = ""; continue; }
     if (omissions.has(entry.payload.span[0]) && removableStyles?.has(entry.row.span[0])) continue;
     const { span } = entry.row;
     compact.push(entry.prefix && entry.prefix === previousPrefix
