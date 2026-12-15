@@ -2,13 +2,28 @@
 
 ## Current version and delivery source
 
-The latest verified publication is [v0.12.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.12.1). Run `hugr-lean doctor --agent` in
+The latest verified publication is [v0.13.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.13.0). Run `hugr-lean doctor --agent` in
 the agent’s normal shell tool and run the printed command in a separate call.
-The [complete task study](benchmark/agent-tasks/README.md) uses saved 0.11.0
-reports. Its token counts remain attributed to that version.
+The [repository study](benchmark/agent-tasks/repository/README.md) used the
+Node spec candidate. The [earlier CI studies](benchmark/agent-tasks/README.md)
+used saved 0.11.0 reports.
 
 The [0.12.0 candidate](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49466968613)
 stopped at native CLI identity checks before publication. Its tag remains unchanged.
+
+## Published 0.13.0 — artifact identity
+
+- The tag points to [`038b5a6071a22840cfbef4eaf512ada144592750`](https://github.com/gustavomhss/HuGR-Lean/commit/038b5a6071a22840cfbef4eaf512ada144592750), tree `bc47d68f738623483739b9a4bc82914f787d1e87`.
+- [Release run 49625283296](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49625283296/attempts/1) passed 15/15 jobs, including three platforms, retained tests, packaging, eight native checks and publication. Registry readback succeeded on the original run after propagation.
+- [Checked archive artifact 16924710039](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49625283296/artifacts/16924710039) has ZIP digest `sha256:dfb354731b92d94396c504f33b8975716d6a2e9c16c6e370a01236d47404e033`.
+- [npm hugr-lean@0.13.0](https://www.npmjs.com/package/hugr-lean/v/0.13.0) and [GitHub Release 483822851](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.13.0) serve the identical 454,966-byte archive, verified against the retained CI file.
+- Archive SHA-256 `457ed3933f60509e87dafb30c3a83708e9aa35c9dcccd21063d54dc02bb917c9`.
+- [Registry metadata](https://registry.npmjs.org/hugr-lean/0.13.0) reports SHA-1 `8448c6c65ef35d599249d09bba29e59011149baa` and integrity `sha512-czUQR6+UMcp4nZthd+5jBY2PokqSOz23wtftJat8uudjxaGmpVbcLj0TW4HQ+v1Ahy4va4sV16cFLdXjqAYT8A==`. [Registry attestations](https://registry.npmjs.org/-/npm/v1/attestations/hugr-lean@0.13.0).
+
+An isolated install of the registry tarball reported 0.13.0 on Intel macOS.
+The packaged README demos ran in Bash with TAP on Node 22.17.1, 24.24.0
+and 26.15.0 and default spec on 24.24.0 and 26.15.0. All five runs
+summarized six passes and preserved the failed report byte for byte.
 
 ## Published 0.12.1 — artifact identity
 
