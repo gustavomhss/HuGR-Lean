@@ -193,7 +193,7 @@ export async function copySdkDependencies(dependencies, destination) {
   for (const item of items) await cp(path.join(root, item), path.join(destination, item), { recursive: true, dereference: true });
 }
 
-export async function runScenario({ binary = process.env.OPENCODE_BIN ?? "opencode", binaryArgs = [], shell = "/bin/sh", plugin, pluginSpec, pluginOptions, hook = false, command = `printf '%s\\n' ${RAW}`, toolTimeout = 5000, timeout = 45000, setup, toolOutput, dependencies = process.env.HUGR_SMOKE_DEPS, keep = process.env.HUGR_KEEP_SMOKE === "1" } = {}) {
+export async function runScenario({ binary = process.env.OPENCODE_BIN ?? "opencode", binaryArgs = [], runArgs = [], shell = "/bin/sh", plugin, pluginSpec, pluginOptions, hook = false, command = `printf '%s\\n' ${RAW}`, toolTimeout = 5000, timeout = 45000, setup, toolOutput, dependencies = process.env.HUGR_SMOKE_DEPS, keep = process.env.HUGR_KEEP_SMOKE === "1" } = {}) {
   const root = await mkdtemp(path.join(tmpdir(), "hugr-opencode-"));
   let mock, execution;
   try {
@@ -223,7 +223,7 @@ export async function runScenario({ binary = process.env.OPENCODE_BIN ?? "openco
       ...(toolOutput ? { tool_output: toolOutput } : {}),
     };
     await writeFile(env.OPENCODE_CONFIG, JSON.stringify(config));
-    const result = execution = await runProcess(binary, [...binaryArgs, "run", "--format", "json", "--model", "hugr-mock/boundary", "--title", "Boundary smoke", PROMPT], { cwd, env, timeout });
+    const result = execution = await runProcess(binary, [...binaryArgs, "run", ...runArgs, "--format", "json", "--model", "hugr-mock/boundary", "--title", "Boundary smoke", PROMPT], { cwd, env, timeout });
     assert.equal(result.code, 0, `OpenCode failed (${result.code}, ${result.signal})\n${result.stdout}\n${result.stderr}`);
     assert.deepEqual(mock.errors, [], "Mock rejected a request");
     assert.equal(mock.modelResults.length, 1, `Mock did not receive exactly one second-request tool result; requests=${mock.receivedRequests}\n${result.stdout}\n${result.stderr}`);
