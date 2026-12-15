@@ -16,24 +16,9 @@ keeps the original bytes. See the [native process contract](https://github.com/g
 
 ## Install
 
-The latest verified publication is [v0.11.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0). The unversioned npm install
-command selects the latest published registry version; later delivery-source
-changes do not automatically change the installed artifact.
-Check `hugr-lean --version` and the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
-for the exact artifact and its qualification status.
-
-Version 0.10.2 consolidates routine test successes and repeated IaC event fields.
-The [report reduction measurements](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/READABLE-REPORTS-REDUCTION.md)
-keep the original case set, include recovery footers and distinguish byte savings
-from token or task-cost measurements.
-
-Version 0.11.0 adds bounded exact Jest JSON, grouped Turbo and Docker
-replica views plus the mixed-failure TAP admission guard. See the
-[feature ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/FEATURES.md) and
-[performance evidence](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/PERFORMANCE-LEDGER.md).
-The new Docker grouping is only on the qualified explicit shell route; existing
-global behavior is unchanged. The [0.11.0 publication receipt](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md#published-0110--artifact-identity)
-binds these changes to the checked registry archive.
+The command below installs the latest published registry version. Compare
+`hugr-lean --version` with the [verified releases](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
+to see which features and checks apply to your installation.
 
 On macOS or Linux with Node.js 22.15 or newer, put the direct tools you want filtered on PATH.
 The example below also requires `rg` on PATH.
@@ -46,7 +31,6 @@ hugr-lean --version
 hugr-lean on
 ```
 
-To select the last verified publication explicitly, use `npm install -g hugr-lean@0.11.0`.
 Activation adds marked entries to your shell startup files. Open a new normal
 terminal to load them.
 
@@ -61,7 +45,8 @@ printf '%s\n' 'lean-demo alpha' 'lean-demo beta' > "$lean_demo_dir/example.txt"
 rg -n --no-heading --with-filename --color=never 'lean-demo' "$lean_demo_dir/example.txt"
 ```
 
-Status prints `on`. Lean shows the file path once and keeps both numbered matches:
+`on` means Lean is enabled. To confirm that this search was filtered, look for
+one file path followed by both numbered matches.
 
 ```text
 …/example.txt:
@@ -69,11 +54,17 @@ Status prints `on`. Lean shows the file path once and keeps both numbered matche
 2:lean-demo beta
 ```
 
-If the path repeats on each line, check that the terminal loaded the
+If the path repeats, run `command -v rg` in the same terminal. After
 [activation](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#global-activation)
-and that both output streams go to the terminal. An exported `RIPGREP_CONFIG_PATH`
-keeps ripgrep native. If you installed `rg` after enabling Lean, run `hugr-lean on`
-again to register it.
+the path should end in `hugr-lean/global/bin/rg`. If you installed `rg` later,
+run `hugr-lean on` again and open a new terminal.
+
+- A nonempty `NODE_OPTIONS` makes Lean pass direct commands such as `rg` through
+  unchanged. Try the demo in a shell without that variable. You can leave your
+  project settings intact.
+- A nonempty `RIPGREP_CONFIG_PATH` also keeps the original search output.
+- Run the search directly with input and both output streams connected to the
+  terminal.
 
 ### 3. Turn it off
 
@@ -163,6 +154,18 @@ runner, Git status, ripgrep, and linters such as Biome and Ruff. It also support
 file listings, and browser accessibility snapshots through compatible CLI or host inputs. The
 [coverage inventory](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/COVERAGE.md) lists formats and their requirements. Each integration
 determines which tool results reach the engine.
+
+[Version 0.11.0](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md#published-0110--artifact-identity)
+added support for specific Jest JSON and grouped Turbo reports. Docker replica
+grouping requires an explicit Linux Bash `hugr-lean-shell` invocation. Lean keeps
+mixed-failure TAP output intact when the summary would save too little space.
+See the [feature list](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/FEATURES.md)
+and [measurements by workload](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/PERFORMANCE-LEDGER.md).
+
+Version 0.10.2 consolidated routine test successes and repeated IaC event fields.
+The [report measurements](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/READABLE-REPORTS-REDUCTION.md)
+count displayed bytes including recovery instructions. Total task costs depend
+on the model and any follow-up calls.
 
 [Version 0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) expands interactive
 coverage with supported Bun installs, builds and tests, verbose `tsc` and `tsgo` builds,

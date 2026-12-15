@@ -78,6 +78,10 @@ if [ "$LEAN_FIXTURE_FAIL" = silent ]; then exit 2; fi
     assert.ok(output.endsWith(footer), output);
     return output.slice(0, -footer.length);
   };
+  const withOptions = (options: string, ...args: string[]) => exec(process.execPath,
+    [join(build, "cli/index.js"), ...args], { cwd: home, env: { ...env, NODE_OPTIONS: options } });
+  const nodeOption = "--no-warnings";
+  assert.deepEqual(await withOptions(nodeOption, "status"), { stdout: "off\n", stderr: "" });
   assert.equal((await cli("status")).stdout, "off\n");
   assert.equal(terminal(), original);
   assert.equal((await login("bash -c '" + command + "'")).stdout, original);
@@ -90,6 +94,17 @@ if [ "$LEAN_FIXTURE_FAIL" = silent ]; then exit 2; fi
   await mkdir(lock);
   await assert.rejects(cli("on"), /setup is locked/);
   await rmdir(lock);
+  for (const action of ["on", "status"]) {
+    const result = await withOptions(nodeOption, action);
+    assert.equal(result.stdout, "on\n");
+    assert.match(result.stderr, /NODE_OPTIONS.*rg.*original output.*shell without NODE_OPTIONS/);
+    assert.ok(!result.stderr.includes(nodeOption));
+  }
+  assert.deepEqual(await withOptions("", "status"), { stdout: "on\n", stderr: "" });
+  assert.deepEqual(await cli("status"), { stdout: "on\n", stderr: "" });
+  assert.equal(terminal(undefined, "NODE_OPTIONS=" + nodeOption + " " + command), original);
+  assert.equal(terminal("yes", "NODE_OPTIONS=" + nodeOption + " " + command), original + diagnostic);
+  assert.deepEqual(await withOptions(nodeOption, "off"), { stdout: "off\n", stderr: "" });
   assert.equal((await cli("on")).stdout, "on\n");
   assert.equal((await login("command -v rg")).stdout.trim(), join(bin, "rg"));
   assert.equal((await login("bash -c '" + command + "'")).stdout, reduced);

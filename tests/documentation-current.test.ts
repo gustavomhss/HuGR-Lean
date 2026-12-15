@@ -145,6 +145,18 @@ test("delivery documentation distinguishes installed registry version from quali
   assert.ok(distribution.includes("Later source or documentation changes do not inherit"));
 });
 
+test("npm quickstart follows the registry and explains direct search passthrough", () => {
+  const readme = readFileSync(join(root, "README.md"), "utf8");
+  const install = readme.split("## Install\n")[1]?.split("\n## ")[0];
+  assert.ok(install);
+  assert.match(install, /npm install -g hugr-lean\nhugr-lean --version\nhugr-lean on/);
+  assert.match(install, /docs\/DISTRIBUTION\.md/);
+  // A packaged README cannot be updated when the next version goes live.
+  assert.doesNotMatch(install, /hugr-lean@\d|(?:\bv|version )\d+\.\d+\.\d+|not yet published|proposed \d|last verified publication/i);
+  assert.match(install, /NODE_OPTIONS/);
+  assert.match(install, /RIPGREP_CONFIG_PATH/);
+});
+
 test("README support table states the native Kubernetes prerequisites and fallback", () => {
   const readme = readFileSync(join(root, "README.md"), "utf8");
   const support = readme.split("## Where it works\n")[1]?.split("\n## ")[0];

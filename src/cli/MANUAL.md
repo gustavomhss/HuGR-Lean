@@ -8,7 +8,7 @@ The [native process contract](../../docs/NATIVE-PROCESS-CONTRACT.md) governs act
 no per-harness tool hook, command rewrite or policy workaround. If the actual process
 and stream boundary is not qualified, keep native execution and output.
 
-Requires Node 22+. Install the published baseline with `npm install -g hugr-lean@0.9.0`, or build the
+Requires Node 22+. Install the published CLI with `npm install -g hugr-lean`, or build the
 checkout and run `node dist/cli/index.js`. `tests/cli.test.ts` exercises the compiled entry;
 clean-installed package/bin smoke is separate. Version 0.9.0 includes the GraphQL view,
 literal original-output search and preservation corrections. Docker, Turborepo,
@@ -248,6 +248,18 @@ first existing login profile, creating `.bash_profile` only when none exists.
 Open a new normal terminal after the first setup. Subsequent `on` and `off` changes
 are observed by each command in all processes that already use this PATH. Run `hugr-lean on`
 again after installing a covered direct command so Lean can stage its entry point.
+
+`hugr-lean status` reports the saved setting. When it is `on` and the current
+environment exports a nonempty `NODE_OPTIONS`, plain `hugr-lean on` and
+`hugr-lean status` print a notice on stderr. Standard output stays `on`.
+Lean leaves the variable intact and never prints its value in the notice.
+Direct commands such as `rg` then keep their original output. To check the
+[demo](../../README.md#2-check-that-filtering-works), use a terminal without
+that setting. You can check for it without displaying its contents.
+
+```sh
+if [ -n "${NODE_OPTIONS:-}" ]; then echo "NODE_OPTIONS is set"; fi
+```
 
 The `hugr-lean SHELL` block also covers applications that select their shell from
 an exported `SHELL` instead of searching PATH. It advertises a separate managed
