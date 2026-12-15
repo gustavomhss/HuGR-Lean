@@ -22,7 +22,7 @@ function save(file, value) {
 async function generate(id, messages, step) {
   if (++calls > 48) throw new Error('Request budget exhausted');
   await wait(Math.max(0,last + 4000 - Date.now()));
-  const body = {model, messages, temperature:0, max_tokens:2048, stream:false,
+  const body = {model, messages, temperature:0, max_tokens:8192, stream:false,
     provider:{only:['meta'],allow_fallbacks:false}};
   const name = id + '-' + step;
   save(name + '-request.json',body);

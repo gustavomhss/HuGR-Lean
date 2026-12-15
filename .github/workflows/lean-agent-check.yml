@@ -29,7 +29,8 @@ jobs:
   measure:
     if: >-
       github.run_attempt == 1 &&
-      (inputs.measure || (github.event.created && contains(github.event.head_commit.message, '[measure-tasks]')))
+      (inputs.measure || (github.event.before == '578df5aa5f85f1cdb9fb5746090f243a11ce9ac4' &&
+      contains(github.event.head_commit.message, '[budget-study]')))
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -48,6 +49,12 @@ jobs:
           export PATH="$RUNNER_TEMP/installed/node_modules/.bin:$PATH"
           node "$GITHUB_WORKSPACE/scripts/agent-tasks/check.mjs"
           HUGR_LEAN_REAL_SHELL=/bin/bash node "$GITHUB_WORKSPACE/scripts/agent-tasks/prepare.mjs" "$RUNNER_TEMP/reports"
+      - name: Keep both budget studies on byte-identical inputs
+        run: |
+          mv "$RUNNER_TEMP/reports" "$RUNNER_TEMP/smoke"
+          mkdir "$RUNNER_TEMP/reports"
+          mv "$RUNNER_TEMP/smoke" "$RUNNER_TEMP/reports/smoke"
+          cp docs/benchmark/agent-tasks/captures.json "$RUNNER_TEMP/reports/captures.json"
       - name: Collect paired decisions with optional original reads
         env:
           OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
