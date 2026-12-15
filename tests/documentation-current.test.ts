@@ -172,6 +172,16 @@ test("README headline is backed by full tool outputs and keeps byte counts separ
   });
   const headline = readme.match(/Up to (\d+)% fewer tokens in tool output/);
   assert.ok(headline && rates.some(rate => rate >= Number(headline[1])));
+  const intro = readme.split("## Install")[0];
+  assert.ok(intro);
+  const node = rows.findIndex(row => row.startsWith("| Node.js"));
+  const search = rows.findIndex(row => row.startsWith("| [ripgrep]"));
+  const nodeRate = rates[node], searchRate = rates[search];
+  assert.ok(nodeRate !== undefined && searchRate !== undefined);
+  assert.equal(Number(headline[1]), Math.floor(nodeRate / 10) * 10, "round the example down to whole tens");
+  for (const rate of [nodeRate, searchRate]) {
+    assert.ok(intro.includes(rate.toFixed(2) + "%"), "intro must agree with the measured example");
+  }
   assert.ok(rates.includes(0), "include unchanged output");
   assert.match(evidence, /50,772 to 9,911 bytes of output, an 80\.48% reduction/);
 });
