@@ -26,13 +26,14 @@ keeps the original bytes. See the [native process contract](https://github.com/g
 
 ## Try Lean
 
-**Run six passing tests, then add a failure.** Lean 0.12.1 summarizes the
+**Run six passing tests, then add a failure.** Lean 0.13.0 summarizes the
 passes and keeps the failed report intact. Look for `# pass 6` and
 `Failure unchanged`.
 
 **Why TAP?** Since Node 23, captured test output defaults to [`spec`](https://nodejs.org/docs/latest-v24.x/api/test.html#test-reporters).
-Keep `--test-reporter=tap` in both commands below for Lean 0.12.1. That
-version passes `spec` through unchanged.
+Lean 0.13.0 supports both formats. This example requests TAP so Node 22
+and newer print the same markers. To use the default format on Node 24
+or 26, expand the spec example below.
 
 Paste this into Bash or Zsh with Node.js 22.15+ and npm. `npx` downloads and
 caches Lean if needed. The demo uses a temporary directory, requires no global
@@ -46,7 +47,7 @@ install and leaves your shell startup files unchanged.
   for run in pass fail; do
     code=0
     node --test --test-reporter=tap demo.cjs > "$run.log" || code=$?
-    npx --yes hugr-lean@0.12.1 filter --command 'node --test --test-reporter=tap demo.cjs' \
+    npx --yes hugr-lean@0.13.0 filter --command 'node --test --test-reporter=tap demo.cjs' \
       --complete --exit-code "$code" < "$run.log" > "$run.out" || exit 1
     if [ "$run" = pass ]; then
       echo 'test("refund", () => { throw Error("refund declined") })' >> demo.cjs
@@ -68,22 +69,21 @@ install and leaves your shell startup files unchanged.
   [agent check](#two-minute-agent-check) or delete it when done.
 
 <details>
-<summary>Try the Node spec reporter from source · Node 24 or 26</summary>
+<summary>Try the default Node spec reporter · Node 24 or 26</summary>
 
-Run `npm ci` and `npm run build` from the root of the [source checkout](https://github.com/gustavomhss/HuGR-Lean/pull/287).
-Then run this block there in Bash or Zsh. It uses the default reporter.
+Run this block in Bash or Zsh with Node 24 or 26 and npm.
+It uses the default reporter without a global install.
 Look for `ℹ pass 6`, `Failure unchanged` and the original third test.
 
 ```sh
 (
-  cli="$PWD/dist/cli/index.js"
   work=$(mktemp -d) && cd "$work" || exit 1
   printf '%s\n' 'const test = require("node:test")' \
     'for (let i=1; i<=6; i++) test("checkout " + i, () => {})' > demo.cjs
   for run in pass fail; do
     code=0
     node --test demo.cjs > "$run.log" || code=$?
-    node "$cli" filter --command 'node --test demo.cjs' \
+    npx --yes hugr-lean@0.13.0 filter --command 'node --test demo.cjs' \
       --complete --exit-code "$code" < "$run.log" > "$run.out" || exit 1
     if [ "$run" = pass ]; then
       echo 'test("refund", () => { throw Error("refund declined") })' >> demo.cjs
@@ -96,7 +96,7 @@ Look for `ℹ pass 6`, `Failure unchanged` and the original third test.
 )
 ```
 
-The source build also accepts `node --test --test-reporter=spec`. It keeps
+Lean 0.13.0 also accepts `node --test --test-reporter=spec`. It keeps
 all eight summary lines for complete, flat runs of silent passes. Failures,
 diagnostics, nested suites, skipped tests and TODOs keep the whole report.
 
@@ -110,7 +110,7 @@ For Windows, use the [PowerShell example](https://humangr.com/orchestra/lean#try
 
 ```sh
 printf '%s\n' 'example.txt:1:lean-demo alpha' 'example.txt:2:lean-demo beta' |
-  npx --yes hugr-lean@0.12.1 filter \
+  npx --yes hugr-lean@0.13.0 filter \
     --command 'rg -n --with-filename lean-demo example.txt' --exit-code 0 --complete
 ```
 

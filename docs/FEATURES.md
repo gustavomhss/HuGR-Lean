@@ -1,5 +1,7 @@
 # Feature ledger
 
+**[Published 0.13.0](DISTRIBUTION.md#published-0130--artifact-identity)** · [Node spec](../src/profiles/MANUAL.md) retains the eight summary lines of complete flat passes. See the [repository study](benchmark/agent-tasks/repository/README.md) for output size and decision costs.
+
 **Published 0.12.1** · [v0.12.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.12.1) adds the [agent activation check](../src/cli/MANUAL.md#agent-activation-check).
 See the [publication receipt](DISTRIBUTION.md#published-0121--artifact-identity) for the exact archive and installed check.
 
