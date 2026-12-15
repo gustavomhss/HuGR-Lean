@@ -2,16 +2,21 @@
 
 **Up to 90% fewer tokens in tool output.**
 
-**Lean is a standalone CLI, available now.** You can use it without Orchestra,
-a beta invite or an agent plugin. It groups repetitive test results, paths and
-log lines locally, without an extra model call.
+**Lean is a standalone CLI, available now.** It filters tool output locally
+using deterministic rules for each supported format. It makes no model calls
+and works without Orchestra, a beta invite or an agent plugin.
 
-Why 90%? We round down to a conservative figure for repetitive logs. One report
-with 62 passing Node.js tests went from **3,406 tokens to 54 (98.41% fewer)**.
-A short search saved 28.57%. A failed Go test kept all 83 tokens. These figures
-measure tool output only. Total task usage can increase with follow-up calls.
+A Node.js report with 62 passing tests went from **3,406 tokens to 54
+(98.41% fewer)**. Lean kept the pass count and total duration and omitted
+individual test names and timings. We round that result down to 90% for
+repetitive logs. A short search saved 28.57%. A failing Go test kept all
+83 tokens.
 
-[Install Lean](#install) · [Check your agent](#check-your-agent) · [Two-minute demo](#two-minute-agent-check) · [Compare the outputs](https://humangr.com/orchestra/lean#showcase) · [See benchmarks](#tool-output-benchmarks)
+**These numbers measure tool output only.** We count the full text before
+and after filtering. Model reasoning, replies and follow-up calls are outside
+that measurement.
+
+[Install Lean](#install) · [Check your agent](#check-your-agent) · [Two-minute demo](#two-minute-agent-check) · [Compare the outputs](https://humangr.com/orchestra/lean#showcase) · [Tool output benchmarks](#tool-output-benchmarks)
 
 The conservative filter keeps failed commands and unrecognized output intact.
 It only replaces output when the result is smaller and preserves the evidence
@@ -95,8 +100,8 @@ passthrough, and complete setup and removal instructions.
 
 ## Check your agent
 
-**Source preview.** This command is new since the 0.11.0 npm release. With
-0.11.0, use the [two-minute demo](#two-minute-agent-check) below.
+Requires **HuGR-Lean 0.12.1 or later**. For older versions, try the
+[two-minute demo](#two-minute-agent-check) below.
 
 Ask your agent to run this in its usual shell tool.
 
@@ -171,9 +176,10 @@ failures in its default mode.
 
 ## Tool output benchmarks
 
-Highly repetitive logs can shrink by 90% or more. Results vary by command, workload
-and tokenizer. These measurements count the full displayed output. Total task usage
-also depends on model replies, follow-up calls and retrieval of the original log.
+Each row compares the original output with the full text Lean returned for
+the same input. The savings depend on the format, the amount of repetition
+and the tokenizer. For example, Lean can show a file path once and keep all
+four matching lines. An unchanged result counts as zero savings.
 
 | Workload | Original tokens | With Lean | Fewer tokens |
 | --- | ---: | ---: | ---: |
@@ -195,15 +201,26 @@ The Kubernetes rows show the high and low results across four historical capture
 **Measured in bytes.** A [32-task grouped Turbo build](https://github.com/gustavomhss/HuGR-Lean/blob/4c1558e93c9f50858676545c84636342a61fa7fa/docs/PERFORMANCE-LEDGER.md#measured-records)
 went from 50,772 to 9,911 bytes of output, an 80.48% reduction.
 
-### Complete task costs
+<details>
+<summary><strong>Supporting study · Complete tasks with one model</strong></summary>
 
-In a [paired CI investigation study](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/agent-tasks/README.md),
-one model answered eight of eight tasks correctly in each condition at the
-higher generation budget. Full reports used 67,115 tokens across those tasks.
-Lean used 39,559 including follow-up reads. The two-job release decision used
-18.80% more with Lean. At the lower budget, each condition completed only
-four of eight attempts. The study used generated Node.js jobs and saved
-outputs, with no assumption about automatic filtering in your agent.
+This separate [CI study](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/agent-tasks/README.md)
+counts every model call, including repeated context, reads of original reports,
+reasoning and replies. We gave Meta Muse Ember 1.1 four decisions twice each
+using two generated Node.js test suites. It saw either full reports or saved
+output from Lean 0.11.0.
+
+With an 8,192-token response limit, both groups scored **8/8**. Total usage
+went from 67,115 to 39,559 tokens (41.06% fewer) across the eight attempts.
+In the two-job release decision, usage rose **18.80%**. The model reopened
+the original checkout report on both attempts with Lean. Input fell from
+10,398 to 7,506 tokens, while generation rose from 1,690 to 6,855.
+
+In a separate pilot with a 2,048-token limit, both groups scored **4/8**.
+These results depend on the model, the tasks and the response limit.
+[Inspect the recorded calls](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/agent-tasks/receipts-8192.json).
+
+</details>
 
 ## Where it works
 

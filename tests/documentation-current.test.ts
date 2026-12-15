@@ -183,6 +183,14 @@ test("README headline is backed by full tool outputs and keeps byte counts separ
     assert.ok(intro.includes(rate.toFixed(2) + "%"), "intro must agree with the measured example");
   }
   assert.ok(rates.includes(0), "include unchanged output");
+  assert.match(intro, /measure tool output only/i);
+  const [outputs, study] = evidence.split("<details>");
+  assert.ok(outputs && study);
+  assert.doesNotMatch(intro + outputs, /41\.06%|18\.80%/);
+  assert.match(study, /<summary>.*Supporting study.*<\/summary>/);
+  assert.ok(study.includes("41.06% fewer") && study.includes("18.80%"));
+  assert.ok(study.includes("8/8") && study.includes("4/8"));
+  assert.ok(study.includes("docs/benchmark/agent-tasks/README.md") && study.includes("</details>"));
   assert.match(evidence, /50,772 to 9,911 bytes of output, an 80\.48% reduction/);
 });
 
