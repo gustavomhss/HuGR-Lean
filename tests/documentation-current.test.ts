@@ -156,10 +156,11 @@ test("README offers a standalone trial before disclosing and enabling shell chan
   assert.equal(first.match(/--test-reporter=tap/g)?.length, 2);
   assert.match(trial, /Since Node 23/);
   const spec = trial.split("```sh\n")[2]?.split("\n```")[0];
-  assert.ok(spec && spec.includes('node "$cli" filter') && spec.includes('cmp fail.log fail.out'));
+  assert.ok(spec && spec.includes("cmp fail.log fail.out"));
+  const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  for (const demo of [first, spec]) assert.ok(demo.includes(`npx --yes hugr-lean@${version} filter`));
   assert.ok(spec.includes("node --test demo.cjs") && !spec.includes("--test-reporter=tap"));
   assert.ok(trial.indexOf(first) < trial.indexOf("<details>"));
-  assert.match(first, /npx --yes hugr-lean@\d+\.\d+\.\d+ filter/);
   assert.match(trial, /example\.txt:\n1:lean-demo alpha\n2:lean-demo beta/);
   assert.doesNotMatch(trial, /npm install -g|hugr-lean on/);
   const setup = readme.split("### Enable Lean\n")[1]?.split("```sh")[0];

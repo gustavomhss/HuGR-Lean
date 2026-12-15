@@ -1,8 +1,18 @@
 # Changelog
 
-Version [v0.11.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0) is published and byte-verified as of 14 December 2026. Its source, closed archive and verified
-publication receipts are recorded in the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md#published-0110--artifact-identity).
-Dated sections below retain each version's scope.
+See the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
+for verified archive identities. Dated sections describe each release.
+
+## 0.13.0 — 2026-12-15
+
+### Node spec test output
+
+- Summarize complete, flat Node spec reports containing only silent passes.
+  Keep all eight original footer lines, including totals and duration.
+- Support the default reporter on modern Node and explicit
+  `--test-reporter=spec`. Failures, unexpected output, nested suites,
+  skips, TODOs and mismatched counters keep the entire report.
+- Include TAP and spec examples and publish the [repository workflow measurements](https://github.com/gustavomhss/HuGR-Lean/blob/38a6b7d338cf0d88f20099ed7d1acf91a6f419da/docs/benchmark/agent-tasks/repository/README.md).
 
 ## 0.12.1 — 2026-12-15
 

@@ -19,7 +19,7 @@ In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavo
 repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
 environment name blank. The workflow publishes the verified tag with npm provenance.
 
-## Current publication — 0.12.1
+## Historical 0.12.1 publication
 
 The [release workflow](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49470400650) qualified the archive and published to npm.
 Immediate metadata reads returned 404. The [recovery](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49475862715)
@@ -197,6 +197,26 @@ separately authorized recovery action. The archive is retained for 30 days by
 this workflow; maintain an independent release evidence record before it expires.
 Tag checks reduce accidental drift but cannot make two registries atomic or
 prevent a later authorized tag move.
+
+## 0.13.0 — 2026-12-15
+
+### Node spec support
+
+Lean recognizes the default spec output of `node --test` on modern Node and
+the explicit `--test-reporter=spec` option. Complete, flat reports with
+only silent passes keep all eight original summary lines. Test names and
+individual durations remain in the original log. Failures, diagnostics,
+skips, TODOs, nested suites and inconsistent summaries pass through intact.
+
+Run `npx --yes hugr-lean@0.13.0 --version` to verify the CLI. The
+[README](https://github.com/gustavomhss/HuGR-Lean/blob/v0.13.0/README.md#try-lean)
+includes TAP and spec demos with a byte-for-byte failure check.
+
+The [paired study](https://github.com/gustavomhss/HuGR-Lean/blob/38a6b7d338cf0d88f20099ed7d1acf91a6f419da/docs/benchmark/agent-tasks/repository/README.md)
+used four repository test reports from the candidate. Output fell from
+1,028 to 444 tokens. Both conditions scored 8/8. Total model usage went
+from 13,111 to 13,005 tokens, with two additional requests for originals.
+This single-model study does not predict savings for other workloads.
 
 ## 0.12.1 — 2026-12-15
 
