@@ -1,5 +1,5 @@
 // Replay each model decision against archived inputs, without inference or a credential.
-// Optional arguments: path to an extracted job artifact and requested generation budget.
+// Optional arguments: path to an extracted job artifact and cohort (2048, 8192 or 8192-labeled).
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
@@ -20,9 +20,12 @@ for (const job of Object.values(captures)) {
 const artifact = process.argv[2];
 if (artifact) assert.deepEqual(read(join(artifact,'captures.json')),fixture);
 const seen = new Set();
-for (const budget of artifact ? [Number(process.argv[3])] : [2048,8192]) {
-  assert.ok([2048,8192].includes(budget));
-  const file = join(root,'receipts-' + budget + '.json');
+const cohorts = ['2048','8192'];
+for (const cohort of artifact ? [process.argv[3]] : cohorts) {
+  assert.ok(['2048','8192','8192-labeled'].includes(cohort));
+  const labeled = cohort === '8192-labeled';
+  const budget = labeled ? 8192 : Number(cohort);
+  const file = join(root,'receipts-' + cohort + '.json');
   const records = artifact ? {} : read(file);
   const trials = [];
   let count = 0;
@@ -51,7 +54,7 @@ for (const budget of artifact ? [Number(process.argv[3])] : [2048,8192]) {
           seen.add(receipt.id);
           count++;
           return receipt;
-        }, row);
+        }, row, {labeled});
         trials.push(row);
       }
     }
@@ -62,10 +65,12 @@ for (const budget of artifact ? [Number(process.argv[3])] : [2048,8192]) {
     assert.deepEqual(trials,read(join(artifact,'trials/results.json')));
     writeFileSync(file, JSON.stringify(records,null,2)+'\n',{flag:'wx'});
   }
+  assert.equal(trials.length, 16);
+  assert.ok(count <= 48);
   const correct = r => r.result === 'correct';
   const matched = trials.filter(row => correct(row) && trials.some(other => other.task === row.task &&
     other.repetition === row.repetition && other.arm !== row.arm && correct(other)));
-  console.log('Completion budget',budget);
+  console.log('Cohort',cohort,'Completion budget',budget);
   for (const task of [...tasks.map(t => t.id),'all','jointly-correct']) {
     const subset = task === 'jointly-correct' ? matched : trials.filter(r => task === 'all' || r.task === task);
     const sums = ['original','lean'].map(arm => {
@@ -75,7 +80,10 @@ for (const budget of artifact ? [Number(process.argv[3])] : [2048,8192]) {
         incomplete:rows.filter(r => r.result === 'incomplete').length,
         input:sum(r => r.input), output:sum(r => r.output), total:sum(r => r.total),
         calls:sum(r => r.turns.length), reads:sum(r => r.reads.length),
-        originals:sum(r => r.reads.filter(x => x.original).length)};
+        originals:sum(r => r.reads.filter(x => x.original).length),
+        redundant:sum(r => r.reads.filter((read,i) => read.original && r.reads.slice(0,i).some(prior =>
+          prior.job === read.job && (prior.original || arm === 'original' ||
+            captures[read.job].lean === captures[read.job].original))).length)};
     });
     const rate = sums[0].total && subset.every(correct) ? (100*(1-sums[1].total/sums[0].total)).toFixed(2) : 'n/a';
     console.log(task,JSON.stringify(sums),rate);

@@ -1,14 +1,14 @@
 # HuGR-Lean
 
-**Up to 90% fewer tokens in tool output.**
+**62 passing tests. From 3,406 tokens to 54.**
 
 **Lean is a standalone CLI, available now.** It filters tool output locally
 using deterministic rules for each supported format. It makes no model calls
 and works without Orchestra, a beta invite or an agent plugin.
 
-With Lean 0.11.0, a Node.js report with 62 passing tests went from **3,406 tokens to 54
-(98.41% fewer)**. Lean kept the pass count and total duration and omitted
-individual test names and timings.
+Lean 0.11.0 cut this [Node.js report](https://humangr.com/reference/engineering/lean-site-example/original.log)
+by 98.41%. The [summary](https://humangr.com/reference/engineering/lean-site-example/lean.log)
+kept the pass count and total duration and omitted individual names and timings.
 A short search saved 28.57%. A failing Go test kept all 83 tokens.
 
 **These numbers measure tool output only.** We count the full text before
@@ -228,6 +228,12 @@ four matching lines. An unchanged result counts as zero savings.
 | [ripgrep](https://humangr.com/orchestra/lean#showcase) · four matches in one file | 0.11.0 | 63 | 45 | 28.57% |
 | [Go test failure](https://github.com/gustavomhss/HuGR-Lean/tree/v0.11.0/fixtures/utility/go/captures/failure) · original preserved | 0.11.0 | 83 | 83 | 0.00% |
 
+**Failure preservation.** The [Lean 0.11.0 core replay](https://humangr.com/assets/lean-core-0.11.0.json)
+preserved all 249 failed outputs in 856 cases. Each failure had matching
+input and output hashes. The replay exercised `hugr-lean/core`. The
+[CLI handles failed commands separately](https://github.com/gustavomhss/HuGR-Lean/blob/74a58cfb9ffc93a8e83f9c90c4cfed3492a41c57/src/cli/index.ts#L57-L89)
+by forwarding the original stream.
+
 **GitHub Actions scope.** The 99.84% result came from one matrix log captured
 in a managed Linux Bash shell. Direct non-interactive `gh` calls outside that
 setup keep the full log, including those made by coding agents.
@@ -260,6 +266,12 @@ the original checkout report on both attempts with Lean. Input fell from
 
 In a separate pilot with a 2,048-token limit, both groups scored **4/8**.
 These results depend on the model, the tasks and the response limit.
+
+The original study did not explicitly identify a complete report. At the
+higher limit the agent asked for an original in 6/8 attempts with full reports
+and 8/8 with Lean. A [separate control](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/agent-tasks/protocol.md#labeled-reports)
+labels each report as full or summarized and still permits rereads.
+
 [Inspect the recorded calls](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/agent-tasks/receipts-8192.json).
 
 </details>

@@ -30,13 +30,17 @@ export function usage(u) {
   return { input: u.prompt_tokens, output: u.completion_tokens };
 }
 
-export async function trial(task, arm, captures, send, record) {
+export async function trial(task, arm, captures, send, record, { labeled = false } = {}) {
   const messages = [{ role:'system', content:system }, { role:'user', content:task.question }];
   const read = (job, original) => {
     const data = captures[job];
     const text = data[original ? 'original' : arm];
     record.reads.push({job, original, bytes:Buffer.byteLength(text)});
-    const observation = job + ' | ' + data.command + ' | exit ' + data.status + '\n' + text;
+    // Classify the delivered bytes, including intact failures and explicit rereads.
+    // Empty for legacy requests, whose exact provider payloads are hash-checked.
+    const label = !labeled ? '' : text === data.original
+      ? ' | full original (already complete)' : ' | summary (details omitted)';
+    const observation = job + ' | ' + data.command + ' | exit ' + data.status + label + '\n' + text;
     messages.push({ role:'user', content:observation });
   };
   read(task.start, false);

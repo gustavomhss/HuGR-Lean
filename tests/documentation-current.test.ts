@@ -192,18 +192,21 @@ test("README headline is backed by full tool outputs and keeps byte counts separ
     assert.equal(pct, rate.toFixed(2) + "%", label);
     return rate;
   });
-  const headline = readme.match(/Up to (\d+)% fewer tokens in tool output/);
-  assert.ok(headline && rates.some(rate => rate >= Number(headline[1])));
-  const intro = readme.split("## Install")[0];
+  const intro = readme.split("## Try Lean")[0];
   assert.ok(intro);
-  assert.match(intro.split("## Try Lean")[0] ?? "", /Lean 0\.11\.0.*62 passing tests/);
+  assert.doesNotMatch(intro, /Up to [\d.]+%/i);
+  assert.match(intro, /Lean 0\.11\.0 cut this \[Node\.js report\]/);
+  assert.match(evidence, /Lean 0\.11\.0 core replay.*lean-core-0\.11\.0\.json\)\s+preserved all 249 failed outputs in 856 cases/);
+  assert.match(evidence, /separate control.*protocol\.md/);
   assert.match(evidence, /Workload \| Lean version \| Original tokens/);
   assert.equal(rows.length, 9);
   const node = rows.findIndex(row => row.startsWith("| Node.js"));
   const search = rows.findIndex(row => row.startsWith("| [ripgrep]"));
   const nodeRate = rates[node], searchRate = rates[search];
   assert.ok(nodeRate !== undefined && searchRate !== undefined);
-  assert.equal(Number(headline[1]), Math.floor(nodeRate / 10) * 10, "round the example down to whole tens");
+  const cells = rows[node]?.split("|").map(cell => cell.trim());
+  assert.ok(cells && cells[1]?.includes("62 passing tests"));
+  assert.equal(intro.split("\n")[2], `**62 passing tests. From ${cells[3]} tokens to ${cells[4]}.**`);
   for (const rate of [nodeRate, searchRate]) {
     assert.ok(intro.includes(rate.toFixed(2) + "%"), "intro must agree with the measured example");
   }

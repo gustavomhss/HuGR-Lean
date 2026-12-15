@@ -9,6 +9,7 @@ const model = 'meta/muse-ember-1.1:free';
 const key = process.env.OPENROUTER_API_KEY;
 assert.ok(key, 'Free evaluation provider unavailable');
 const dir = resolve(process.argv[2]);
+assert.equal(process.argv[3], '--labeled', 'Explicitly select the labeled study');
 const {captures} = JSON.parse(readFileSync(resolve(dir,'captures.json')));
 const out = resolve(dir,'trials');
 mkdirSync(out);
@@ -49,7 +50,7 @@ for (let repetition=1; repetition<=2; repetition++) {
       const row = {id,task:task.id,repetition,arm,reads:[],turns:[],input:0,output:0,total:0,result:'interrupted'};
       records.push(row);
       try {
-        row.result = await trial(task, arm, captures, (messages, step) => generate(id,messages,step), row);
+        row.result = await trial(task, arm, captures, (messages, step) => generate(id,messages,step), row, {labeled:true});
       } finally {
         save('results.json', records);
         console.log(id, row.result, row.total, 'tokens', row.turns.length, 'generations');
