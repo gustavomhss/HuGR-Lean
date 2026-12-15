@@ -50,11 +50,11 @@ test("MCP block boundaries remain independent and are never joined into invented
 });
 test("MCP raw-save failure and concurrent host replacement prevent any partial commit", async () => {
   const original = packet(" ".repeat(2048) + '{"ref":"e42"}'), before = structuredClone(original);
-  await createAfterHook({ raw: {} }, { raw: { put: async () => { throw new Error("native persistence failure"); } } })(input, original);
+  await createAfterHook({ raw: {} }, { raw: { putVerified: async () => { throw new Error("native persistence failure"); } } })(input, original);
   assert.deepEqual(original, before);
   const output = packet(" ".repeat(2048) + '{"ref":"e42"}');
   const replacement = packet("host changed text").content;
-  await createAfterHook({ raw: {} }, { raw: { put: async () => { output.content = replacement; return "id"; } } })(input, output);
+  await createAfterHook({ raw: {} }, { raw: { putVerified: async () => { output.content = replacement; return "id"; } } })(input, output);
   assert.equal(output.content, replacement);
 });
 test("MCP budgets and error facts are enforced before invoking format processing", async () => {
@@ -101,16 +101,16 @@ test("MCP validation and commit use one snapshot of the content array and each b
 test("MCP commit after raw save requires the exact validated packet and keeps in-place host additions", async () => {
   const text = " ".repeat(2048) + '{"ref":"e42"}';
   const pushed = packet(text);
-  await createAfterHook({ raw: {} }, { raw: { put: async () => { pushed.content.push({ type: "text", text: "host added" } as never); return "id"; } } })(input, pushed);
+  await createAfterHook({ raw: {} }, { raw: { putVerified: async () => { pushed.content.push({ type: "text", text: "host added" } as never); return "id"; } } })(input, pushed);
   assert.equal(pushed.content[0]!.text, text); assert.equal(pushed.content.length, 5);
   const replaced = packet(text), image = { type: "image", mimeType: "image/png", data: "new-image" };
-  await createAfterHook({ raw: {} }, { raw: { put: async () => { replaced.content[2] = image as never; return "id"; } } })(input, replaced);
+  await createAfterHook({ raw: {} }, { raw: { putVerified: async () => { replaced.content[2] = image as never; return "id"; } } })(input, replaced);
   assert.equal(replaced.content[0]!.text, text); assert.equal(replaced.content[2], image);
   const failed = packet(text) as ReturnType<typeof packet> & { isError?: boolean };
-  await createAfterHook({ raw: {} }, { raw: { put: async () => { failed.isError = true; return "id"; } } })(input, failed);
+  await createAfterHook({ raw: {} }, { raw: { putVerified: async () => { failed.isError = true; return "id"; } } })(input, failed);
   assert.equal(failed.content[0]!.text, text);
   const annotated = packet(text);
-  await createAfterHook({ raw: {} }, { raw: { put: async () => { (annotated.content[0] as Record<string, unknown>).annotations = { priority: 1 }; return "id"; } } })(input, annotated);
+  await createAfterHook({ raw: {} }, { raw: { putVerified: async () => { (annotated.content[0] as Record<string, unknown>).annotations = { priority: 1 }; return "id"; } } })(input, annotated);
   assert.equal(annotated.content[0]!.text, '{"ref":"e42"}'); assert.deepEqual(annotated.content[0]!.annotations, { priority: 1 });
 });
 test("MCP commit after raw save revalidates failure, truncation and binary facts on the live packet", async () => {
@@ -123,15 +123,15 @@ test("MCP commit after raw save revalidates failure, truncation and binary facts
   ];
   for (const mutate of mutations) {
     const output = packet(text) as unknown as Record<string, unknown>;
-    await createAfterHook({ raw: {} }, { raw: { put: async () => { mutate(output); return "id"; } } })(input, output);
+    await createAfterHook({ raw: {} }, { raw: { putVerified: async () => { mutate(output); return "id"; } } })(input, output);
     assert.equal((output.content as { text?: string }[])[0]!.text, text);
   }
   const argsInput = { tool: "server_actual_inventory", args: { page: 1 } as Record<string, unknown> }, changedArgs = packet(text);
-  await createAfterHook({ raw: {} }, { raw: { put: async () => { argsInput.args.page = 2; return "id"; } } })(argsInput, changedArgs);
+  await createAfterHook({ raw: {} }, { raw: { putVerified: async () => { argsInput.args.page = 2; return "id"; } } })(argsInput, changedArgs);
   assert.equal(changedArgs.content[0]!.text, text);
   let reads = 0;
   const flipping = { ...packet(text), get isError() { reads++; return reads === 2 ? true : reads === 1 ? undefined : false; } };
-  await createAfterHook({ raw: {} }, { raw: { put: async () => "id" } })(input, flipping);
+  await createAfterHook({ raw: {} }, { raw: { putVerified: async () => "id" } })(input, flipping);
   assert.equal(flipping.content[0]!.text, text); assert.equal(reads, 2);
 });
 test("MCP commit after raw save rejects changed nested Kafka arguments", async t => {
@@ -153,7 +153,7 @@ test("MCP commit after raw save rejects changed nested Kafka arguments", async t
     let saves = 0;
     await createAfterHook({ mode: "lossless", automatic: true, raw: {} }, {
       automaticFilter: researchFilter,
-      raw: { put: async saved => { assert.equal(saved, text); saves++; mutate(actual.args); return "id"; } },
+      raw: { putVerified: async saved => { assert.equal(saved, text); saves++; mutate(actual.args); return "id"; } },
     })(actual, output);
     assert.equal(saves, 1, "The native candidate must reach the awaited raw-save boundary");
     assert.ok(output.content === content, "Changed nested arguments invalidate the pending reduction");
@@ -165,7 +165,7 @@ test("MCP commit after raw save rejects changed nested Kafka arguments", async t
     let saves = 0;
     await createAfterHook({ mode: "lossless", automatic: true, raw: {} }, {
       automaticFilter: researchFilter,
-      raw: { put: async () => {
+      raw: { putVerified: async () => {
         saves++;
         assert(!Object.isFrozen(actual.args) && !Object.isFrozen(actual.args.items) && !Object.isFrozen(actual.args.items[0]));
         actual.args.items = actual.args.items.map(item => ({ ...item }));
@@ -196,7 +196,7 @@ test("MCP argument snapshots read getters once and freeze only owned copies", as
       assert.equal(copied[0]!.value, "stable");
       return filterAutomatic(observation);
     },
-    raw: { put: async () => { saves++; assert.equal(itemReads, 1); assert.equal(valueReads, 1); return "id"; } },
+    raw: { putVerified: async () => { saves++; assert.equal(itemReads, 1); assert.equal(valueReads, 1); return "id"; } },
   })({ tool: "server_actual_inventory", args }, output);
   assert.equal(calls, 1); assert.equal(saves, 1); assert.equal(itemReads, 2); assert.equal(valueReads, 2);
   assert.equal(output.content[0]!.text, '{"ref":"e42"}');
@@ -215,7 +215,7 @@ test("MCP argument snapshots enforce bounded JSON admission before processing or
   ];
   for (const args of positives) {
     const output = packet(text);
-    await createAfterHook({ mode: "lossless", raw: false, maxInputBytes: limit })({ tool: input.tool, args }, output);
+    await createAfterHook({ mode: "lossless", maxInputBytes: limit })({ tool: input.tool, args }, output);
     assert.equal(output.content[0]!.text, '{"ref":"e42"}', "At-limit JSON argument controls must reduce");
   }
   const shared = { value: true };
@@ -225,7 +225,7 @@ test("MCP argument snapshots enforce bounded JSON admission before processing or
   let calls = 0, saves = 0;
   const hook = createAfterHook({ mode: "lossless", raw: {}, maxInputBytes: limit }, {
     automaticFilter: observation => { calls++; return filterAutomatic(observation); },
-    raw: { put: async () => { saves++; return "id"; } },
+    raw: { putVerified: async () => { saves++; return "id"; } },
   });
   for (const value of invalid) {
     const output = packet(text), content = output.content;

@@ -66,7 +66,7 @@ test("plugin registers lean_recall only when summaries can be recovered", async 
 test("lossless mode, raw:false and storage failure never emit a lossy summary", async () => {
   const input = { tool: "bash", args: { command: "make" } };
   for (const [options, raw] of [[{ mode: "lossless" as const }, undefined], [{ mode: "summarize", raw: false }, undefined],
-    [{ mode: "summarize" }, { put: async () => { throw new Error("full"); } }]] as const) {
+    [{ mode: "summarize" }, { putVerified: async () => { throw new Error("full"); } }]] as const) {
     const output = { output: original, metadata: { exit: 1, truncated: false } };
     await createAfterHook(options, raw ? { raw } : {})(input, output);
     assert.ok(!RECOVERY.test(output.output));
@@ -76,7 +76,7 @@ test("lossless mode, raw:false and storage failure never emit a lossy summary", 
 
 test("read and webfetch summaries in the plugin carry the recovery line; small outputs do not", async () => {
   const stored: string[] = [];
-  const raw = { put: async (text: string) => { stored.push(text); return "b".repeat(32); } };
+  const raw = { putVerified: async (text: string) => { stored.push(text); return "b".repeat(32); } };
   const hook = createAfterHook({ mode: "summarize" }, { raw });
   const page = { output: Array.from({ length: 3000 }, (_, i) => `para ${i} ${"text ".repeat(8)}`).join("\n"), metadata: {} };
   const before = page.output;

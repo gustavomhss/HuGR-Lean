@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { RawStore } from "../src/raw/index.js";
 import { SessionOutput } from "../src/cli/session-output.js";
 
 type Capture = { name: string; command: string; output: string; expected?: string };
@@ -33,6 +34,19 @@ test("session projects only complete Bun reports following their own successful 
     assert.deepEqual(await render(begin(1, command) + output + end(2), 47), Buffer.from(output));
     assert.deepEqual(await render(begin(1, command) + output, 47), Buffer.from(output));
   }
+});
+
+test("session replays the original before the next prompt on a failed readback", async t => {
+  const { command, output } = captures.find(c => c.name === "test")!;
+  let attempted: string | undefined;
+  t.mock.method(RawStore.prototype, "putVerified", async (text: string) => {
+    attempted = text;
+    await new Promise(resolve => setImmediate(resolve));
+    throw new Error("readback failed");
+  });
+  const frame = begin(1, command) + output + end(1) + "$ ";
+  assert.deepEqual(await render(frame, frame.length * 4), Buffer.from(output + "$ "));
+  assert.equal(attempted, output);
 });
 
 test("session preserves opaque bytes, malformed controls and interleaved observations", async () => {

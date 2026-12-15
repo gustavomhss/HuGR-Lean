@@ -34,7 +34,7 @@ test("default public core keeps every Kafka candidate on its stable generic fall
 });
 
 test("default public plugin keeps Kafka experiments isolated in summarize and lossless modes", async () => {
-  for (const options of [{ raw: false }, { mode: "lossless", raw: false }, { mode: "summarize", raw: false }]) {
+  for (const options of [{}, { mode: "lossless" }, { mode: "summarize" }]) {
     const hooks = await plugin({}, options), hook = hooks["tool.execute.after"];
     assert.equal(typeof hook, "function");
     for (const observation of cases) {
@@ -61,11 +61,14 @@ test("Kafka isolation preserves generic lexical JSON reduction and explicit auto
   const result = filterAutomatic(observation);
   assert.equal(result.status, "reduced"); assert.ok("replacement" in result);
   assert.equal(result.profile, "auto-json"); assert.equal(result.replacement, compact);
-  const hooks = await plugin({}, { raw: false }), packet = { content: [{ type: "text", text: output }] };
+  const hooks = await plugin({}, {}), packet = { content: [{ type: "text", text: output }] };
   await hooks["tool.execute.after"]!({ tool: observation.tool, args: {} }, packet);
   assert.equal(packet.content[0]!.text, compact);
-  const disabled = await plugin({}, { automatic: false, raw: false }), original = structuredClone(packet);
+  const disabled = await plugin({}, { automatic: false }), original = structuredClone(packet);
   original.content[0]!.text = output;
   await disabled["tool.execute.after"]!({ tool: observation.tool, args: {} }, original);
+  assert.equal(original.content[0]!.text, output);
+  const off = await plugin({}, { raw: false });
+  await off["tool.execute.after"]!({ tool: observation.tool, args: {} }, original);
   assert.equal(original.content[0]!.text, output);
 });

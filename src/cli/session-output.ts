@@ -1,3 +1,4 @@
+import { RawStore } from "../raw/index.js";
 import { Transform, type TransformCallback } from "node:stream";
 import { tokenizeCommand } from "../core/command.js";
 import { matchBunSession, type BunSessionCommand } from "../profiles/bun-session.js";
@@ -35,7 +36,7 @@ export class SessionOutput extends Transform {
     this.prefix = Buffer.from("\x1b]777;hugr-lean;" + token + ";");
   }
 
-  private release(code?: number): void {
+  private async release(code?: number): Promise<void> {
     clearTimeout(this.idle);
     const report = this.report;
     this.report = undefined;
@@ -51,6 +52,7 @@ export class SessionOutput extends Transform {
           const reportText = text.slice(head.length, text.length - tail.length);
           const reduced = filterBunTerminal(report.command, reportText, code, true);
           if (reduced !== undefined) {
+            await new RawStore().putVerified(text);
             this.push(Buffer.from(head + reduced + tail));
             return;
           }
@@ -88,7 +90,7 @@ export class SessionOutput extends Transform {
     this.idle = setTimeout(() => this.release(), reportIdle).unref();
   }
 
-  private event(frame: Buffer): boolean {
+  private async event(frame: Buffer): Promise<boolean> {
     const text = frame.toString("latin1");
     const begin = /^begin;([0-9]+);([0-9a-f-]*);(bun(?: [A-Za-z0-9_@./+-]+)*)$/u.exec(text);
     if (begin) {
@@ -105,11 +107,15 @@ export class SessionOutput extends Transform {
     }
     const ended = /^end;([0-9]+);([0-9]{1,3})$/u.exec(text);
     if (!ended || Number(ended[2]) > 255) return false;
-    this.release(this.report?.id === ended[1] ? Number(ended[2]) : undefined);
+    await this.release(this.report?.id === ended[1] ? Number(ended[2]) : undefined);
     return true;
   }
 
   override _transform(chunk: Buffer, _encoding: BufferEncoding, callback: TransformCallback): void {
+    this.consume(chunk).then(() => callback(), callback);
+  }
+
+  private async consume(chunk: Buffer): Promise<void> {
     let bytes = this.pending.length ? Buffer.concat([this.pending, chunk]) : chunk;
     this.pending = Buffer.alloc(0);
     while (bytes.length) {
@@ -135,13 +141,12 @@ export class SessionOutput extends Transform {
         bytes = bytes.subarray(this.prefix.length);
         continue;
       }
-      if (!this.event(bytes.subarray(this.prefix.length, end))) {
+      if (!await this.event(bytes.subarray(this.prefix.length, end))) {
         this.release();
         this.output(bytes.subarray(0, end + 1));
       }
       bytes = bytes.subarray(end + 1);
     }
-    callback();
   }
 
   override _flush(callback: TransformCallback): void {

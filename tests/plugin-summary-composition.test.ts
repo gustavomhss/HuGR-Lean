@@ -17,7 +17,7 @@ const input = (command: string) => ({ tool: "bash", args: { command } });
 const fixture = (name: string) => readFileSync(new URL(`../fixtures/profiles/tsc/direct-build-initial/${name}`, import.meta.url), "utf8");
 function recorder() {
   const saved: string[] = [];
-  return { saved, raw: { put: async (text: string) => { saved.push(text); return id; } } };
+  return { saved, raw: { putVerified: async (text: string) => { saved.push(text); return id; } } };
 }
 function compilerResult(output: string, command: string, expected: string) {
   const result = filter({ source: "shell", command, output, presentation: "unknown",
@@ -41,20 +41,20 @@ test("native TypeScript evidence stays complete when a recall receipt would elim
   for (const [options, recoverable] of [[{}, true], [{ raw: false }, false]] as const) {
     const { saved, raw } = recorder(), output = { output: original, metadata };
     await createAfterHook({ mode: "summarize", ...options, summarize: summarizeOptions }, { raw })(input(command), output);
-    assert.equal(output.output, recoverable ? original : expected);
+    assert.equal(output.output, original);
     assert.ok(output.output.includes(evidence));
     assert.deepEqual(saved, recoverable ? [original] : []);
   }
 });
 
-test("a native profile with no lossy-summary trigger keeps its complete presentation without new storage", async () => {
+test("a native profile with no lossy-summary trigger stores its full source before publishing the profile", async () => {
   const original = fixture("native.txt"), expected = fixture("independent.expected.txt");
   assert.equal(summarize({ tool: "bash", output: expected, metadata }).status, "rewritten");
   for (const options of [{}, { raw: {} }]) {
     const { saved, raw } = recorder(), output = { output: original, metadata };
     await createAfterHook({ mode: "summarize", ...options }, { raw })(input("tsc -b refs --verbose --pretty false"), output);
     assert.equal(output.output, expected, "generic display cleanup must not rewrite an accepted profile");
-    assert.deepEqual(saved, []);
+    assert.deepEqual(saved, [original]);
   }
 });
 
@@ -81,7 +81,12 @@ test("accepted build presentation above default budgets remains complete with or
   for (const [options, shouldSave] of [[{}, true], [{ raw: false }, false], [{ raw: {} }, true]] as const) {
     const { saved, raw } = recorder(), output = { output: largeOriginal, metadata };
     await createAfterHook({ mode: "summarize", ...options }, { raw })(input(largeCommand), output);
-    assert.equal(output.output, largeExpected + (shouldSave ? recoveryLine(id) : ""));
+    if (!shouldSave) {
+      assert.equal(output.output, largeOriginal);
+      assert.deepEqual(saved, []);
+      continue;
+    }
+    assert.equal(output.output, largeExpected + recoveryLine(id));
     for (const body of projectBodies) assert.ok(output.output.includes(`${body}\n\n`), body);
     assert.deepEqual(saved, shouldSave ? [largeOriginal] : []);
     assert.ok(bytes(output.output) < bytes(largeOriginal));
@@ -89,10 +94,10 @@ test("accepted build presentation above default budgets remains complete with or
   t.diagnostic(`Required build presentation and receipt: ${result.inputBytes} -> ${bytes(largeExpected + recoveryLine(id))} UTF-8 bytes; all 100 project event bodies retained`);
 });
 
-test("a profile below the configured summary threshold retains only the previous opt-in raw save", async () => {
+test("a profile below the configured summary threshold also verifies the original", async () => {
   const summarizeOptions = { shellThresholdBytes: 64 * 1024 };
   assert.equal(summarize({ tool: "bash", output: largeExpected, metadata }, summarizeOptions).status, "unchanged");
-  for (const [options, shouldSave] of [[{}, false], [{ raw: {} }, true]] as const) {
+  for (const [options, shouldSave] of [[{}, true], [{ raw: {} }, true]] as const) {
     const { saved, raw } = recorder(), output = { output: largeOriginal, metadata };
     await createAfterHook({ mode: "summarize", ...options, summarize: summarizeOptions }, { raw })(input(largeCommand), output);
     assert.equal(output.output, largeExpected);
@@ -116,10 +121,10 @@ test("the production build profile keeps every event while real recall restores 
 test("required profile raw-save failure and concurrent host replacement retain their existing behavior", async () => {
   for (const options of [{}, { raw: {} }]) {
     const failed = { output: largeOriginal, metadata };
-    await createAfterHook({ mode: "summarize", ...options }, { raw: { put: async () => { throw new Error("full store"); } } })(input(largeCommand), failed);
+    await createAfterHook({ mode: "summarize", ...options }, { raw: { putVerified: async () => { throw new Error("full store"); } } })(input(largeCommand), failed);
     assert.equal(failed.output, largeOriginal);
     const changed = { output: largeOriginal, metadata };
-    await createAfterHook({ mode: "summarize", ...options }, { raw: { put: async text => {
+    await createAfterHook({ mode: "summarize", ...options }, { raw: { putVerified: async text => {
       assert.equal(text, largeOriginal); changed.output = "host replacement"; return id;
     } } })(input(largeCommand), changed);
     assert.equal(changed.output, "host replacement");
@@ -169,7 +174,7 @@ test("invalid reductions and declined results still reach generic summary with e
   }
 });
 
-test("normalization alone remains eligible for summary while raw false keeps the complete normalized view", async () => {
+test("normalization alone remains eligible for summary while raw false keeps the exact original", async () => {
   const original = `\x1b[32m${fallbackOriginal}\x1b[0m`;
   const normalized: FilterResult = { status: "normalized", reason: "safe_presentation",
     replacement: fallbackOriginal, inputBytes: bytes(original), outputBytes: bytes(fallbackOriginal) };
@@ -178,12 +183,12 @@ test("normalization alone remains eligible for summary while raw false keeps the
   for (const [options, shouldSummarize] of [[{}, true], [{ raw: false }, false]] as const) {
     const { saved, raw } = recorder(), output = { output: original, metadata };
     await createAfterHook({ mode: "summarize", ...options }, { raw, filter: () => normalized })(input("make"), output);
-    assert.equal(output.output, shouldSummarize ? expected.replacement + recoveryLine(id) : fallbackOriginal);
+    assert.equal(output.output, shouldSummarize ? expected.replacement + recoveryLine(id) : original);
     assert.deepEqual(saved, shouldSummarize ? [original] : []);
   }
   const failed = { output: original, metadata };
-  await createAfterHook({ mode: "summarize" }, { filter: () => normalized, raw: { put: async () => { throw new Error("full store"); } } })(input("make"), failed);
-  assert.equal(failed.output, fallbackOriginal, "ordinary fallback save failure keeps its previous normalized text");
+  await createAfterHook({ mode: "summarize" }, { filter: () => normalized, raw: { putVerified: async () => { throw new Error("full store"); } } })(input("make"), failed);
+  assert.equal(failed.output, original, "save failure also preserves the original terminal formatting");
 });
 
 test("unrecognized shell still uses fallback and a declined structured binding never enters it", async () => {

@@ -262,7 +262,7 @@ test("copy MCP hook preserves structured content, annotations, non-text blocks a
   const nontext = { type: "resource_link", uri: "fixture:receipt", name: "receipt", description: "unchanged" };
   const packet = { content: [{ type: "text", text: source.output, annotations }, nontext], structuredContent: structured, _meta: { receipt: "native" } };
   const beforeArgs = structuredClone(input.args);
-  const hook = createAfterHook({ mode: "lossless", automatic: true, raw: false }, {
+  const hook = createAfterHook({ mode: "lossless", automatic: true }, {
     automaticFilter: value => filterAutomatic(value, { reducers }),
   });
   await hook(input, packet);

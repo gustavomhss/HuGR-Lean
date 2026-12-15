@@ -29,10 +29,10 @@ test("plugin root exports only default; tuple options are immutable snapshots", 
   const other = native(); await (await plugin({}))["tool.execute.after"]!(input, other); assert.notEqual(other.output, cargo);
 });
 
-test("raw retention requires both UTF-8 material thresholds", async () => {
+test("verified retention applies above and below the old materiality thresholds", async () => {
   let calls = 0;
-  const raw = { put: async () => { calls++; return "id"; } };
-  for (const [before, saved, expected] of [[10240, 1023, 0], [10240, 1024, 1], [20480, 1024, 0]] as const) {
+  const raw = { putVerified: async () => { calls++; return "id"; } };
+  for (const [before, saved, expected] of [[10240, 1023, 1], [10240, 1024, 1], [20480, 1024, 1], [64, 1, 1]] as const) {
     calls = 0;
     const original = "x".repeat(before), replacement = "x".repeat(before - saved);
     const output = { output: original, metadata: { exit: 0, truncated: false } };
@@ -65,19 +65,23 @@ test("exceptions and inconsistent engine replacements fail open", async () => {
   for (const process of attempts) { const output = native(); await createAfterHook({}, { filter: process })(input, output); assert.equal(output.output, cargo); }
 });
 
-test("raw is off by default, material changes store exact text, storage error preserves original", async () => {
+test("default and explicit storage keep exact text, disabled or failed storage preserves original", async () => {
   const stored: string[] = [];
-  const raw = { put: async (text: string) => { stored.push(text); return "id"; } };
-  await createAfterHook({}, { raw })(input, native()); assert.deepEqual(stored, []);
-  const output = native(); await createAfterHook({ raw: {} }, { raw })(input, output); assert.deepEqual(stored, [cargo]);
-  const failed = native(); await createAfterHook({ raw: {} }, { raw: { put: async () => { throw new Error("full store"); } } })(input, failed); assert.equal(failed.output, cargo);
+  const raw = { putVerified: async (text: string) => { stored.push(text); return "id"; } };
+  const disabled = native();
+  await createAfterHook({ raw: false }, { raw })(input, disabled);
+  assert.equal(disabled.output, cargo);
+  assert.deepEqual(stored, []);
+  await createAfterHook({}, { raw })(input, native()); assert.deepEqual(stored, [cargo]);
+  const output = native(); await createAfterHook({ raw: {} }, { raw })(input, output); assert.deepEqual(stored, [cargo, cargo]);
+  const failed = native(); await createAfterHook({ raw: {} }, { raw: { putVerified: async () => { throw new Error("full store"); } } })(input, failed); assert.equal(failed.output, cargo);
 });
 
 test("default adapter preserves long failures, unknown and truncated results without storage", async () => {
   const text = "unrecognized diagnostic\r\n".repeat(500) + "error: sentinel\n";
   for (const metadata of [{ exit: 1, truncated: false }, { exit: 0, truncated: true }, { exit: 0, truncated: false }, {}]) {
     let writes = 0;
-    const raw = { put: async () => { writes++; return "b".repeat(32); } };
+    const raw = { putVerified: async () => { writes++; return "b".repeat(32); } };
     for (const options of [{}, { summarize: { headBytes: 32 } }]) {
       const output = { output: text, metadata };
       await createAfterHook(options, { raw })({ tool: "bash", args: { command: "make" } }, output);

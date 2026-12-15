@@ -5,7 +5,7 @@ import { chmod, lstat, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFil
 import { tmpdir } from "node:os";
 import { delimiter, dirname, join } from "node:path";
 import { before, test, type TestContext } from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import { profiles } from "../src/profiles/index.js";
 import { RawStore } from "../src/raw/index.js";
@@ -131,6 +131,13 @@ test("launch activates both inherited SHELL and PATH shell lookup while retainin
   for (const shell of ["SHELL", "bash", "sh"]) {
     exact(await run(["launch", "--", process.execPath, "-e", driver, shell, "cargo build"]), summary);
   }
+  const store = new RawStore({ directory: join(directory, ".cache", "hugr-lean", "raw") });
+  const saved = await store.list();
+  assert.equal(saved.length, 3);
+  for (const { id } of saved) assert.equal(await store.get(id), cargo);
+  await rm(join(directory, ".cache"), { recursive: true });
+  await writeFile(join(directory, ".cache"), "occupied");
+  exact(await run(["launch", "--", process.execPath, "-e", driver, "SHELL", "cargo build"]), cargo);
   variables.LEAN_FIXTURE_EXIT = "41";
   assert.deepEqual(await run(["launch", "--", process.execPath, "-e", driver, "bash", "cargo build"]),
     { code: 41, stdout: Buffer.from(cargo), stderr: "" });
@@ -257,6 +264,25 @@ test("filter emits only exact admitted replacement, including unterminated outpu
   exact(await run(complete, cargo), summary);
   exact(await run(complete, cargo.trimEnd()), summary.trimEnd());
   exact(await run(complete, cargo.replaceAll("\n", "\r\n")), summary.replaceAll("\n", "\r\n"));
+});
+
+test("filter verifies the original before emitting even a small replacement", async t => {
+  const { run, directory } = await sandbox(t);
+  const original = cargo.replaceAll("\n", "\r\n");
+  exact(await run(complete, original), summary.replaceAll("\n", "\r\n"));
+  const saved = JSON.parse((await run(["raw", "list"])).stdout.toString());
+  assert.equal(saved.length, 1);
+  exact(await run(["raw", "get", saved[0].id]), original);
+  const blocked = await sandbox(t);
+  await writeFile(join(blocked.directory, ".cache"), "occupied");
+  exact(await blocked.run(complete, original), original);
+  assert.equal(await readFile(join(blocked.directory, ".cache"), "utf8"), "occupied");
+  const probe = join(directory, "reject.mjs");
+  const rawURL = new URL("../dist/raw/index.js", import.meta.url).href;
+  await writeFile(probe, 'import { RawStore } from ' + JSON.stringify(rawURL) +
+    '; RawStore.prototype.putVerified = async () => {throw Error("readback failed")};');
+  const rejected = await sandbox(t, { NODE_OPTIONS: "--import=" + pathToFileURL(probe).href });
+  exact(await rejected.run(complete, original), original);
 });
 
 test("missing execution metadata and failed exit never infer success", async (t) => {

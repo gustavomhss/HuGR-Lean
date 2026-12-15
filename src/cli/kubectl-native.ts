@@ -68,6 +68,7 @@ export function kubectlPodsJsonTerminalReport(argv: readonly string[]): (Omit<Te
   const admission = admitKubectlPodsJson(argv);
   if (!admission) return;
   return {
+    verifiedRecovery: true,
     reduce(output) {
       const candidate = prototypeKubectlPodsJsonV2(output);
       if (!candidate || candidate.pods.length < 2 || candidate.pods.some(pod => pod.namespace !== admission.namespace) ||
