@@ -1,5 +1,9 @@
 # What did the model spend to reach a CI decision?
 
+The [Node spec study in this repository](repository/README.md) uses real
+test reports from a source build. The earlier experiments below use
+generated checkout and refunds projects with Lean 0.11.0.
+
 In the original 8,192-token follow-up, both conditions answered **8/8 correctly**.
 The full reports used **67,115 total tokens**. Lean used **39,559**, including
 all follow-up requests. This is a **41.06% reduction** over these eight tasks.

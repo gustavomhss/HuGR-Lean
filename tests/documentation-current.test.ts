@@ -153,6 +153,11 @@ test("README offers a standalone trial before disclosing and enabling shell chan
   assert.ok(first);
   assert.match(first, /i<=6/);
   assert.match(first, /cmp fail\.log fail\.out && echo 'Failure unchanged'/);
+  assert.equal(first.match(/--test-reporter=tap/g)?.length, 2);
+  assert.match(trial, /Since Node 23/);
+  const spec = trial.split("```sh\n")[2]?.split("\n```")[0];
+  assert.ok(spec && spec.includes('node "$cli" filter') && spec.includes('cmp fail.log fail.out'));
+  assert.ok(spec.includes("node --test demo.cjs") && !spec.includes("--test-reporter=tap"));
   assert.ok(trial.indexOf(first) < trial.indexOf("<details>"));
   assert.match(first, /npx --yes hugr-lean@\d+\.\d+\.\d+ filter/);
   assert.match(trial, /example\.txt:\n1:lean-demo alpha\n2:lean-demo beta/);
@@ -240,6 +245,22 @@ test("labeled task totals in both READMEs match all archived calls", () => {
   const pair = [full, lean].map(n => n.toLocaleString("en-US"));
   assert.ok(readme.includes(`full reports used ${pair[0]} tokens and Lean used ${pair[1]} (**${change}% more**)`));
   assert.ok(results.includes(`| All attempts | ${pair.join(" | ")} | -${change}% |`));
+});
+
+test("repository decision totals and request times include every call", () => {
+  const folder = join(root, "docs/benchmark/agent-tasks/repository");
+  const records: Record<string, { requestMs: number; usage: { total_tokens: number } }> =
+    JSON.parse(readFileSync(join(folder, "receipts.json"), "utf8"));
+  const totals = ["original", "lean"].map(arm => {
+    const calls = Object.entries(records).filter(([id]) => id.split("-")[2] === arm);
+    return [calls.length, calls.reduce((n, [, r]) => n + r.usage.total_tokens, 0),
+      calls.reduce((n, [, r]) => n + r.requestMs, 0)];
+  });
+  assert.deepEqual(totals, [[12, 13111, 24829], [14, 13005, 34419]]);
+  const study = readFileSync(join(folder, "README.md"), "utf8");
+  const readme = readFileSync(join(root, "README.md"), "utf8");
+  assert.ok(study.includes("13,111 | 13,005 | −0.81% | 12 / 14 | 0 / 2 | 24,829 / 34,419"));
+  assert.ok(readme.includes("13,111 to 13,005 tokens") && readme.includes("24.829 to 34.419 seconds"));
 });
 
 test("README support table states the native Kubernetes prerequisites and fallback", () => {

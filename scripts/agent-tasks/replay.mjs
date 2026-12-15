@@ -13,10 +13,10 @@ const read = file => JSON.parse(readFileSync(file));
 const sha = text => createHash('sha256').update(text).digest('hex');
 const artifact = process.argv[2];
 const seen = new Set();
-const cohorts = ['2048','8192','8192-labeled'];
+const cohorts = ['2048','8192','8192-labeled','repository'];
 for (const cohort of artifact ? [process.argv[3]] : cohorts) {
   const real = cohort === 'repository';
-  assert.ok(real || cohorts.includes(cohort));
+  assert.ok(cohorts.includes(cohort));
   const folder = real ? join(root,'repository') : root;
   const fixture = read(join(folder,'captures.json'));
   const { captures } = fixture;
@@ -26,6 +26,19 @@ for (const cohort of artifact ? [process.argv[3]] : cohorts) {
     if (job.status !== 0) assert.equal(job.original,job.lean);
   }
   if (artifact) assert.deepEqual(read(join(artifact,'captures.json')),fixture);
+  if (real) {
+    assert.equal(fixture.runtime,'24.24.0');
+    assert.equal(fixture.platform,'linux');
+    assert.deepEqual(Object.keys(captures),['core','boundaries','published','candidate']);
+    for (const [name,job] of Object.entries(captures)) {
+      assert.equal(job.status,name === 'published' ? 1 : 0);
+      if (!job.status) {
+        const start = job.original.indexOf('ℹ tests ');
+        assert.ok(start > 0);
+        assert.equal(job.lean,job.original.slice(start));
+      }
+    }
+  }
   const tasks = real ? repository.tasks : generated;
   const labeled = real || cohort === '8192-labeled';
   const budget = labeled ? 8192 : Number(cohort);
