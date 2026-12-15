@@ -12,8 +12,8 @@ The package root and `hugr-lean/server` expose the default OpenCode plugin.
 - [config.ts](config.ts) validates options. `enabled`, `automatic` and conservative filtering are on by
   default; invalid plugin options yield no hooks.
 - `mode: "lossless"` uses conservative profile/automatic/structured filtering. Failed, unknown,
-  timed-out or incomplete native shell observations retain the original. Storage is off unless
-  explicitly configured, and material-save thresholds apply.
+  timed-out or incomplete native shell observations retain the original. All changed text requires
+  verified original storage, enabled by default. `raw: false` leaves text intact.
 - Explicit `mode: "summarize"` runs that pipeline first. An accepted `reduced` profile result stays
   intact, including above generic summarizer budgets. Normalization alone or a declined result
   leaves eligible `bash`, `read` and `webfetch` text on the existing summary path. That fallback
@@ -23,14 +23,9 @@ The package root and `hugr-lean/server` expose the default OpenCode plugin.
   summarization and raw saves. Oversized text stays exact; MCP retains its aggregate text cap.
   Summarizer automatic fallback is disabled after the adapter's own pipeline.
 - Summarize mode stores originals before emitting lossy summaries and registers `lean_recall`.
-  `raw: false` disables storage and lossy summaries, but not other rewrites. Published 0.4.0 has
-  known destructive-cleanup/continuation defects; see [delivery limitations](../../docs/DELIVERY.md).
-- Profile reductions keep the existing retention trigger: when summary analysis would require
-  recovery, the complete profile view receives the original's receipt instead of another cut.
-  A required save failure or a final view that is not smaller returns the original. Without that
-  trigger, only the previous opt-in material raw saves apply; `raw: false` keeps the full profile
-  view without storage. This belongs to the explicit legacy adapter, not native process activation
-  or standalone core calls.
+  An accepted profile keeps its full presentation with a receipt when summary
+  analysis calls for one. Other changes save the same exact source with no suffix.
+  Use `hugr-lean raw list` to discover the corresponding records.
 - Automatic native/MCP views and explicit `structuredTools` bindings have their own producer and
   metadata requirements. See [manual](MANUAL.md) and [structured schemas](../../docs/STRUCTURED-TOOLS.md).
 

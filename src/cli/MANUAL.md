@@ -35,8 +35,11 @@ hugr-lean uninstall [--dry-run] [--purge]
 hugr-lean --version
 ```
 - For a source checkout, run `npm run build`, then `node dist/cli/index.js` with these arguments. The manifest declares bin `hugr-lean` at that compiled path; brackets above mark optional arguments.
-- `filter` uses conservative core/automatic/structured filtering, never `summarize()`. It creates no
-  recovery records and accepts no summarize options. No OpenCode settings are read.
+- `filter` uses conservative core/automatic/structured filtering, never `summarize()`. Changed text goes to
+  the local raw store before replacement. Readback must match exactly or the
+  CLI returns the input unchanged. There is no size-savings threshold for storage.
+  Use `hugr-lean raw list` and `hugr-lean raw get ID`. Standard output carries
+  only the view or original. Published 0.13.0 has no standalone filter storage.
 - Shell `filter` requires nonempty `--command COMMAND` and never executes it. Structured mode uses explicit `--format` instead; mixing command/presentation flags refuses. `--scope-ref` is required only for `accessibility-scope`. See [formats and producer contracts](../../docs/STRUCTURED-TOOLS.md). Unknown, duplicate, missing-value, or extra arguments fail; `--exit-code N` accepts decimal nonnegative safe integers only.
 - Exit status and completeness default to `unknown`; supply actual `--exit-code N` and `--complete` facts. Only complete exit 0 attempts [core filtering](../core/MANUAL.md); failed/unknown facts pass through.
 - `--command` mode without `--terminal-rendered` uses [`filterAutomatic`](../core/automatic.ts) as a native `bash` observation: the legacy registry runs first, then automatic `auto-cli` (ps/ls/ffmpeg), `auto-cdp` and `auto-json` (listed JSON producers) views. Other input streams through unchanged. `--format` remains the advanced explicit structured path; see [automatic native views](../../docs/COVERAGE.md#automatic-native-views).
@@ -780,7 +783,10 @@ make `dist/cli/shell.js` executable. Version 0.5.0 installs the `hugr-lean-shell
   a separate session. When the group receives SIGKILL, the relay drains and forwards the original
   bytes to the harness. Delivery requires the harness to keep its result pipes open through EOF.
 - Stderr or stdout over 4 MiB makes the relay forward buffered stdout and stream the remainder.
-  Exit failures, interrupted runs and invalid UTF-8 keep the original. The relay persists no data.
+  Exit failures, interrupted runs and invalid UTF-8 keep the original. Before changing a stream, the relay
+  verifies local readback or an exact inverse. A single grouped ripgrep path can
+  be expanded by prefixing each numbered row with the first line, including its
+  colon. For other ordinary reports use `raw list` and `raw get ID`.
 - A background writer beyond the drain window keeps the original output while the shell exits
   and the relay continues streaming.
 - Process-group protection uses POSIX semantics. On Windows the executable delegates the

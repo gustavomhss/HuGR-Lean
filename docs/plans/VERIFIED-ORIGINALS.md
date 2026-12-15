@@ -107,3 +107,49 @@ Compare the two original revisions separately from this follow-up. Report missin
 ## Success Criteria
 
 Make any unresolved path explicit and keep release and merge on hold.
+
+## Global activation measurements
+
+On macOS 15.3.2 Intel with Zsh 5.9, Node 22.17.1 and ripgrep 14.1.1, each trial
+used a new home, its own XDG folders, an installed package, a fresh login Zsh
+and a real CLI. A deterministic loopback model requested one tool call and
+compared its next input with the host completion. There was no agent plugin.
+For global trials we checked off, ran the bare `hugr-lean on`, checked on,
+and verified the managed shell and search entries before launching the host.
+These tests did not use process launch or Git scopes.
+
+| Search output received by model, UTF-8 bytes | No Lean | Before #289 (8f8e698a) | #289 (ea0b02d1) |
+| --- | ---: | ---: | ---: |
+| Codex CLI 0.152.0 default exec_command | 103 | 103 | 103 |
+| OpenCode 1.19.4 fixed /bin/sh | 103 | 103 | 103 |
+| OpenCode 1.19.4 inherited shell | 103 | 68 | 68 |
+
+All nine missing-file controls returned the original 95 bytes and exit 2.
+Every pipe to cat returned the original 103 bytes and exit 0. The grouped
+search reconstructed exactly. A separate generated TAP fixture ran 62 passing
+Node tests per condition. The first two routes kept all 62 names. On inherited
+OpenCode both revisions showed a 122-byte footer, dropped the individual names
+and left zero recovery records. These 36 original observations show no
+regression in these cases. The two bypasses remain on hold.
+
+With the installed recovery build at 3092608d, inherited OpenCode showed 122
+bytes and the default store returned one 5,912-byte TAP report containing all
+62 names and the matching footer. Both bypass routes kept the names and created
+no records. Timings vary in live TAP reports.
+
+Independently, passing the [public 62-test log](https://humangr.com/reference/engineering/lean-site-example/original.log)
+through standalone `filter` on both original revisions returned the published
+122-byte view and no saved original. Local o200k_base counts were 3,406 and
+54 tokens respectively for the source and view. The recovery build reproduced
+that view and `raw get` restored all 14,156 source bytes exactly. In a disposable
+installed copy the blocked-store test rejected removal of the verified save.
+After restoration the same failure returned the full input.
+
+## Recovery boundary
+
+The guarantee is checked when a replacement is published. The ordinary store
+holds plaintext with a default 64 MiB limit and seven-day expiry. Existing
+verified document stores and exact self-contained inverses retain their own
+contracts. The pure core returns a candidate to the caller, who still owns the
+original. No claim covers bytes omitted by the host before capture, expired or
+purged records, or a future failure of local storage.

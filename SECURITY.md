@@ -24,9 +24,14 @@ distinguishes published artifacts, release candidates and the historical limitat
 
 ## Local recovery store
 
-- The development adapter defaults to lossless mode with storage disabled. For published
-  0.13.0, set `"mode": "lossless", "raw": false` explicitly to get those defaults.
-  Opting into summarize mode enables storage by default. Originals are plaintext JSON files in
+- This development build stores originals locally by default for changed CLI,
+  shell, terminal and adapter output. This includes standalone `filter`. A view
+  with its own exact inverse can remain self-contained. Before delivering other
+  replacements Lean verifies the original by reading it back. Failure leaves
+  the captured text intact. Pure library calls leave the input with the caller.
+  The optional adapter still defaults to conservative filtering. In published
+  0.13.0 use `"mode": "lossless", "raw": false` for conservative filtering without
+  storage. Recovery records are plaintext JSON in
   `~/.cache/hugr-lean/raw` unless configured otherwise, and may contain whatever tools printed,
   including credentials and private files. Use a dedicated local directory, not a shared or
   cloud-synced location, unless that exposure is intended.
@@ -35,14 +40,16 @@ distinguishes published artifacts, release candidates and the historical limitat
   swaps. Windows ACLs and extended ACLs on other systems remain caller-managed; restrict access
   on every OS. The store is cooperative local storage, not a filesystem sandbox.
 - Defaults are 64 MiB of serialized record bytes and a seven-day TTL. Expiry cleanup is lazy:
-  files may remain until a later operation. Summarize mode normally evicts the oldest records
-  when full. Version 0.4.1 publishes before eviction to preserve existing evidence
-  on write failure; a crash or later cleanup error may leave extra records above normal admission
+  files may remain until a later operation. This build keeps unexpired records by default
+  and declines new reductions when the store is full. Adapter users can set
+  `evict: true` to allow early eviction. A crash or later cleanup error can
+  leave extra records above normal admission
   limits. The size limit is not a strict disk quota. Neither expiry nor purge is secure erasure,
   and neither deletes copies/backups.
-- `"raw": false` disables plugin storage and lossy summaries. It does not purge older records
-  or stop ordinary OpenCode/model logging. `"mode": "lossless"` disables summarize mode and
-  leaves storage off unless explicitly configured.
+- In this build `"raw": false` disables adapter changes and storage. It leaves
+  earlier records and host logging alone. For the CLI, avoid feeding sensitive
+  data to the filter and disable automatic activation when retention is unsuitable.
+  Use `hugr-lean raw list` and `hugr-lean raw get ID` for ordinary records.
 - `hugr-lean raw purge` deletes validated records in the selected store (use `--directory PATH`
   for a custom store); unrelated files remain. Purge makes corresponding recall IDs unavailable.
 - Host-side truncation happens before this package sees output. Recovery returns only the text

@@ -24,6 +24,13 @@ Native filtering operates at the process boundary: one Lean wrapper, unchanged c
 no coding-agent hook, adapter or permission-policy changes. An unqualified output boundary
 keeps the original bytes. See the [native process contract](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/NATIVE-PROCESS-CONTRACT.md).
 
+**Development build · local storage.** Before showing a shorter view, Lean must
+be able to recover the original. The CLI saves changed reports in plaintext by
+default, including output piped into `filter`. If storage or verification fails,
+the complete output passes through. Logs can contain secrets. Review
+[retention and cleanup](SECURITY.md#local-recovery-store) before enabling Lean.
+This change is not in the published 0.13.0 package.
+
 ## Try Lean
 
 **Run six passing tests, then add a failure.** Lean 0.13.0 summarizes the
@@ -370,7 +377,9 @@ tool response alone cannot predict total task usage.
 
 See the [exact command and platform coverage](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/COVERAGE.md)
 and the [extension guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/EXTENSIONS.md).
-Recovery-enabled routes may save tool output locally in plaintext. The
+For views without a receipt, use `hugr-lean raw list` to find saved IDs by time
+and size, then `hugr-lean raw get ID > original.log`. Self-contained reversible
+views such as a grouped path with every match need no separate file. The
 [storage guide](SECURITY.md#local-recovery-store) explains the defaults and controls.
 
 ## Use Lean with a coding agent
@@ -387,9 +396,10 @@ Recovery-enabled routes may save tool output locally in plaintext. The
 
 The existing optional OpenCode adapter is a separate compatibility API, not a
 native activation prerequisite or the strategy for new native support. The development adapter defaults to
-`lossless` with storage off. In published 0.13.0, use
-`["hugr-lean@0.13.0", {"mode":"lossless","raw":false}]` as the plugin entry
-to get the same settings. Explicit `summarize` mode (the 0.13.0 default) may shorten
+`lossless` and verifies local recovery before changing text. With `raw: false` the
+development adapter keeps the original. In published 0.13.0, use
+`["hugr-lean@0.13.0", {"mode":"lossless","raw":false}]` for conservative filtering
+without storage. Explicit `summarize` mode (the 0.13.0 default) may shorten
 captured failed or unknown results and stores originals for material lossy summaries.
 It is distinct from conservative native/CLI filtering. Select lossless mode for the
 conservative contract; see the

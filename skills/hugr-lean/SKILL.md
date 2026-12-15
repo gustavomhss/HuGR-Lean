@@ -107,7 +107,10 @@ Confirm the installed artifact first. Switch the pin to a newer version only aft
 ```
 
 Restart the host and follow the [adapter manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/opencode/MANUAL.md).
-The development adapter defaults to conservative filtering without storage.
+The development adapter uses conservative filtering with verified storage.
+In that build `raw: false` leaves adapter output intact. The development CLI also stores
+originals locally in plaintext before reducing reports through `filter`. Use
+`hugr-lean raw list` and `hugr-lean raw get ID` for ordinary saved output.
 Published 0.13.0 needs the explicit lossless settings above. Summarize mode can shorten failed,
 incomplete or unknown text and needs a saved original for material lossy
 summaries. Do not describe all adapter output as byte-exact. Native tool/MCP
