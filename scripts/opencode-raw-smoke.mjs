@@ -21,11 +21,11 @@ try {
   };
   const options = { plugin: path.join(root, "dist/index.js"), command: "cargo test", setup };
   const off = await runScenario({ ...options, keep: true, setup: async (context) => { offRoot = context.root; await setup(context); }, pluginOptions: { raw: false } });
-  assert.ok(Buffer.byteLength(off.modelResult.content) < Buffer.byteLength(original));
+  assert.equal(off.modelResult.content, original);
   await assert.rejects(stat(directory), { code: "ENOENT" });
   await assert.rejects(stat(path.join(offRoot, "home", ".cache", "hugr-lean", "raw")), { code: "ENOENT" });
   const on = await runScenario({ ...options, keep: false, pluginOptions: { raw: { directory, ttlMs: 3600000 } } });
-  assert.equal(on.modelResult.content, off.modelResult.content, "Raw retention changed model-visible text");
+  assert.ok(Buffer.byteLength(on.modelResult.content) < Buffer.byteLength(original));
   assert.ok(on.modelResult.content.includes(summary));
   assert.equal(on.tool.state.metadata.exit, 0); assert.equal(on.tool.state.metadata.truncated, false);
   const store = new RawStore({ directory });

@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
+import { withRecovery } from "../with-recovery.mjs";
 import { createAfterHook } from "../../dist/opencode/index.js";
 import { filterAutomatic } from "../../dist/core/automatic.js";
 
@@ -41,12 +42,16 @@ for (const entry of oracle.cases) {
     }
   }
   const before = structuredClone(response), calls = [];
-  await createAfterHook({ mode: "lossless", automatic: true, raw: false }, { automaticFilter: (...args) => {
+  const input = { tool: "w0_multihop_copy_message", args: request.arguments };
+  await createAfterHook({ mode: "lossless", automatic: true, raw: false })(input, response);
+  assert.deepEqual(response, before, "Storage refusal must preserve the packet");
+  // Compare current eligibility against the pinned observations with the filter enabled.
+  await withRecovery(options => createAfterHook({ ...options, mode: "lossless", automatic: true }, { automaticFilter: (...args) => {
     const result = filterAutomatic(...args);
     calls.push({ status: result.status, reason: result.reason, ...(result.profile && { profile: result.profile }),
       inputBytes: result.inputBytes, outputBytes: result.outputBytes });
     return result;
-  } })({ tool: "w0_multihop_copy_message", args: request.arguments }, response);
+  } })(input, response));
   assert.equal(calls.length, 1, "The existing guard admits exactly one producer text block");
   assert.deepEqual(response, before, "The frozen baseline is native/current Lean lossless equality");
   baseline.push({ case: entry.id, eligibleTextBlockCalls: calls.length, currentLean: calls,

@@ -36,6 +36,11 @@ jobs:
           node --import tsx --test --test-concurrency=1 tests/activation-lifecycle.test.ts tests/cli-session-output.test.ts tests/global-shell.test.ts tests/global-docker-ps.test.ts tests/global-gh-actions.test.ts
           node --import tsx --test --test-concurrency=2 tests/plugin.test.ts tests/recall.test.ts tests/plugin-summary-composition.test.ts tests/automatic-plugin.test.ts tests/summarize-preservation.test.ts tests/tap-economics.test.ts tests/observed-output-default-isolation.test.ts tests/structured-adapters.test.ts
           npm run smoke
+      - name: Verify recovery consumers and measure adapter latency with disk I/O
+        run: |
+          node --import tsx --test --test-concurrency=2 tests/raw-verified.test.ts tests/utility-{corpus,evaluation}.test.ts tests/real-host{,-runner,-streams}.test.ts tests/real-integration.test.ts tests/benchmark-metrics.test.ts
+          node scripts/observed-output/multihop-verify.mjs
+          node scripts/benchmark-automatic.mjs
   spec:
     runs-on: ubuntu-24.04
     timeout-minutes: 12

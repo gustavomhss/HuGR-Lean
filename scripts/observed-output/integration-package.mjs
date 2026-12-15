@@ -52,7 +52,7 @@ for (const item of cases) {
   const baseline = filterAutomatic(observation, { reducers: generic }), actual = filterAutomatic(observation);
   assert.deepEqual(actual, baseline, item.tool + ": held reducer reached installed public core");
   const expected = "replacement" in baseline ? baseline.replacement : item.output;
-  for (const options of [{ raw: false }, { mode: "lossless", raw: false }]) {
+  for (const options of [{ raw: { directory: "./raw" } }, { mode: "lossless", raw: { directory: "./raw" } }]) {
     const hook = (await plugin({}, options))["tool.execute.after"]; assert.equal(typeof hook, "function");
     const input = { tool: item.tool, args: structuredClone(item.args) }, before = structuredClone(input);
     const structuredContent = { retained: "native fact", applied: false };

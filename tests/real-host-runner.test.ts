@@ -53,7 +53,7 @@ test("public runner reaches seven actual compiled hook round trips as mock plumb
       const result = await readJSON(path.join(directory, "host-result.json"));
       const observer = (await readFile(path.join(directory, "observer.jsonl"), "utf8")).trim().split("\n").map((line) => JSON.parse(line));
       assert.deepEqual(observer.map((item: any) => item.kind), ["loaded", "before", "after"]);
-      assert.deepEqual(observer[0].options, { enabled: true, raw: false });
+      assert.deepEqual(observer[0].options, { enabled: true });
       assert.equal(observer[0].hookPresent, true);
       const before = observer[1], after = observer[2];
       const args = { command, description: "Local deterministic boundary probe", timeout: 30000 };

@@ -153,3 +153,25 @@ verified document stores and exact self-contained inverses retain their own
 contracts. The pure core returns a candidate to the caller, who still owns the
 original. No claim covers bytes omitted by the host before capture, expired or
 purged records, or a future failure of local storage.
+
+# WP5 · Qualification consumers
+
+## Definition of Done
+
+Use isolated recovery storage for adapter reduction checks and require exact passthrough for explicit storage refusal.
+
+## Invariants
+
+Keep frozen measurements and golden results intact. Never attribute default-mode savings to disabled storage.
+
+## Quality Standards
+
+Test positive and negative controls separately and identify the scope of any retained raw-off timing series.
+
+## Completeness Criteria
+
+Check real-host plumbing, utility evaluation, current benchmark harnesses and packaged defaults.
+
+## Success Criteria
+
+A no-op hook fails the positive control. The disabled-store control receives the original and creates no record.

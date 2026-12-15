@@ -88,7 +88,7 @@ const mockFilter = (observation: Observation): FilterResult => {
   }
   return { status: "passthrough", inputBytes, outputBytes: inputBytes, reason: "MOCK_EXACT" };
 };
-const mockHook = () => createAfterHook({ raw: false }, { filter: mockFilter });
+const mockHook = (options: Parameters<typeof createAfterHook>[0]) => createAfterHook(options, { filter: mockFilter });
 
 test("evaluation counts exact and reduced mock cases; real adapter preserves facts", async (t) => {
   const fixture = await synthetic(t);
@@ -136,8 +136,8 @@ test("filter and hook errors retain named failed records", async (t) => {
 test("hook cannot alter native input, title, metadata or add output fields", async (t) => {
   const fixture = await synthetic(t);
   for (const field of ["command", "title", "metadata", "extra", "loss"]) {
-    const createAfterHook = () => async (input: Json, output: Json) => {
-      await mockHook()(input, output);
+    const createAfterHook = (options: Parameters<typeof mockHook>[0]) => async (input: Json, output: Json) => {
+      await mockHook(options)(input, output);
       if (field === "command") input.args.command = "forged";
       if (field === "title") output.title = "forged";
       if (field === "metadata") output.metadata.exit = 0;
@@ -263,6 +263,7 @@ test("real CLI requires explicit clean build; import has no CLI side effects", a
   const encoded = path.join(temporary, "space # 🦀");
   await mkdir(encoded);
   await cp(script, path.join(encoded, "utility-evaluation.mjs"));
+  await cp(new URL("../scripts/with-recovery.mjs", import.meta.url), path.join(encoded, "with-recovery.mjs"));
   await cp(new URL("../scripts/utility-corpus.mjs", import.meta.url), path.join(encoded, "utility-corpus.mjs"));
   for (const url of [script, pathToFileURL(path.join(encoded, "utility-evaluation.mjs"))]) {
     const result = spawnSync(process.execPath, [fileURLToPath(url), "--root", "missing", "--invalid"], { encoding: "utf8", timeout: 10000 });

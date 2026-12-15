@@ -60,12 +60,13 @@ async function mockCorpus(t: { after: (fn: () => Promise<void>) => void }) {
 const filter = (obs: Observation): FilterResult => obs.termination.kind === "exited" && obs.termination.code === 0
   ? { status: "reduced", profile: profiles[obs.command.slice(5)], replacement: keep, inputBytes: Buffer.byteLength(obs.output), outputBytes: Buffer.byteLength(keep), reason: "MOCK" }
   : { status: "passthrough", inputBytes: Buffer.byteLength(obs.output), outputBytes: Buffer.byteLength(obs.output), reason: "MOCK" };
-const hook = () => createAfterHook({ raw: false }, { filter });
+
+const hook = (options: Parameters<typeof createAfterHook>[0]) => createAfterHook(options, { filter });
 
 test("four families permit local IDs; report/failure/callID qualify family/id and aggregate totals", async (t) => {
   const f = await mockCorpus(t), calls: string[] = [];
-  const report = await evaluateUtilityCorpus({ root: f.root, filter, createAfterHook: () => async (input: Json, output: Json) => {
-    calls.push(input.callID); await hook()(input, output);
+  const report = await evaluateUtilityCorpus({ root: f.root, filter, createAfterHook: (options: Parameters<typeof createAfterHook>[0]) => async (input: Json, output: Json) => {
+    calls.push(input.callID); await hook(options)(input, output);
   } });
   assert.equal(report.ok, true);
   assert.equal(report.expectedCases, 8); assert.equal(report.checked, 8);

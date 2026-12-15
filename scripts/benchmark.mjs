@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-/** Compiled default-engine and raw-off after-hook measurements, never a model-cost estimate. */
+/** Compiled default-engine and verified recovery after-hook measurements, never a model-cost estimate. */
+import { withRecoverySamples } from "./with-recovery.mjs";
 import assert from "node:assert/strict";
 import { access, readFile, readdir } from "node:fs/promises";
 import os from "node:os";
@@ -184,7 +185,7 @@ export async function runBenchmark({ root = ROOT } = {}) {
   const cases = [...fixtures, ...preservationCases(workloads[0]), ...workloads];
   assert.ok(cases.length && workloads.length, "Workload corpus is empty");
   assert.equal(new Set(cases.map((entry) => entry.name)).size, cases.length, "Duplicate benchmark case names");
-  const hook = createAfterHook({ raw: false }); // Actual compiled adapter; no injected engine or raw store.
+  const disabled = createAfterHook({ raw: false });
   const rows = [];
   for (const entry of cases) {
     const obs = Object.freeze({ ...entry.observation, termination: Object.freeze({ ...entry.observation.termination }) });
@@ -196,7 +197,10 @@ export async function runBenchmark({ root = ROOT } = {}) {
     const input = Object.freeze({ tool: "bash", args: Object.freeze({ command: obs.command }) });
     const metadata = Object.freeze({ exit: obs.termination.kind === "exited" ? obs.termination.code : null,
       truncated: obs.completeness === "complete" ? false : obs.completeness === "truncated" ? true : undefined, output: obs.output });
-    const adapter = await measure(async () => {
+    const off = { title: "Benchmark", output: obs.output, metadata };
+    await disabled(input, off);
+    assert.equal(off.output, obs.output);
+    const adapter = await withRecoverySamples(createAfterHook, hook => measure(async () => {
       const output = { title: "Benchmark", output: obs.output, metadata };
       await hook(input, output);
       return output;
@@ -204,13 +208,13 @@ export async function runBenchmark({ root = ROOT } = {}) {
       assert.equal(output.output, expected, `${entry.name}: adapter output differs from default core`);
       assert.equal(output.metadata, metadata, `${entry.name}: adapter changed metadata`);
       assert.equal(output.title, "Benchmark", `${entry.name}: adapter changed title`);
-    }, true);
+    }, true));
     rows.push({ name: entry.name, family: entry.family, provenance: entry.provenance, command: obs.command,
       ...(entry.scope ? { scope: entry.scope } : {}),
       status: baseline.status, reason: baseline.reason, inputBytes: baseline.inputBytes, outputBytes: baseline.outputBytes,
       savedBytes: baseline.inputBytes - baseline.outputBytes, reductionPercent: savingsPercent(baseline.inputBytes, baseline.outputBytes),
       passthroughExact: entry.status === "passthrough" ? expected === obs.output : null,
-      ...(entry.testCases ? { testCases: entry.testCases, nativeSummary: entry.nativeSummary } : {}), core, adapterRawOff: adapter });
+      ...(entry.testCases ? { testCases: entry.testCases, nativeSummary: entry.nativeSummary } : {}), core, adapterVerified: adapter });
   }
   const familyFixtures = profileIds.map((id) => {
     const entries = rows.filter((row) => row.family === id && fixtureNames.has(row.name));
@@ -223,16 +227,16 @@ export async function runBenchmark({ root = ROOT } = {}) {
     const row = rows.find((item) => item.name === entry.name);
     const coreLimit = index === 0 ? 5 : 25, adapterLimit = index === 0 ? 10 : 35;
     return { inputBytes: row.inputBytes, coreP95Ms: row.core.wallMs.p95, coreLimitMs: coreLimit,
-      adapterRawOffP95Ms: row.adapterRawOff.wallMs.p95, adapterLimitMs: adapterLimit,
-      met: row.core.wallMs.p95 <= coreLimit && row.adapterRawOff.wallMs.p95 <= adapterLimit };
+      adapterVerifiedP95Ms: row.adapterVerified.wallMs.p95, adapterLimitMs: adapterLimit,
+      met: row.core.wallMs.p95 <= coreLimit && row.adapterVerified.wallMs.p95 <= adapterLimit };
   });
   const cpus = os.cpus();
   assert.ok(cpus.length, "CPU hardware information is unavailable");
-  return { schema: "hugr-lean/benchmark/1", recordedAt: new Date().toISOString(),
+  return { schema: "hugr-lean/benchmark/2", recordedAt: new Date().toISOString(),
     environment: { node: process.version, v8: process.versions.v8, platform: process.platform, arch: process.arch,
       os: { type: os.type(), release: os.release(), version: os.version() }, cpu: cpus[0].model, logicalCpus: cpus.length, memoryBytes: os.totalmem() },
     method: { warmups: WARMUPS, samples: SAMPLES, percentiles: "nearest rank", median: "mean of middle two for even distributions",
-      timing: "core synchronous filter; adapter fresh host result + awaited createAfterHook, raw false; no I/O/startup/model",
+      timing: "Core runs synchronously. Each adapter sample includes a fresh hook, empty local store and required write/readback. Cleanup and the disabled-store control run outside timing.",
       cpu: "process.cpuUsage user+system per operation; includes measurement overhead and process background work" },
     exactFamilies: fixtures.exactFamilies, profileIds, profileCount: profileIds.length, fixtureCount: fixtures.length, caseCount: rows.length,
     reducedCount: rows.filter((row) => row.status === "reduced").length, passthroughCount: rows.filter((row) => row.status === "passthrough").length,

@@ -27,7 +27,7 @@ assert.equal(provenance.candidateSHA, sha); assert.equal(provenance.defaultIsola
 const tarballSHA256 = hash(await readFile(path.join(packageDirectory, provenance.filename)));
 assert.equal(tarballSHA256, provenance.sha256);
 const plugin = path.join(packageDirectory, "consumer/node_modules/hugr-lean/dist/index.js");
-const options = { mode: "lossless", automatic: true, raw: false };
+const options = { mode: "lossless", automatic: true };
 const syscallTrace = true; // Prospective delivery qualification always requires the complete native trace.
 const searchDirectory = path.resolve(env.KAFKA_CAPTURE ?? path.join(ROOT, "fixtures/observed-output/kafka/native"));
 const copyDirectory = path.resolve(env.MULTIHOP_CAPTURE ?? path.join(ROOT, "fixtures/observed-output/multihop/native"));
