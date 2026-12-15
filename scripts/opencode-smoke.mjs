@@ -11,10 +11,10 @@ import { isolatedEnvironment, runProcess, runScenario } from "./opencode-boundar
 export const SUMMARY = "test result: ok. 40 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s";
 export const CARGO = `    Finished \`test\` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running unittests src/lib.rs (target/debug/deps/boundary-0000000000000000)\n\nrunning 40 tests\n${Array.from({ length: 40 }, (_, i) => `test case_${i} ... ok\n`).join("")}\n${SUMMARY}\n\n`;
 const UNKNOWN = "HUGR_UNKNOWN_OUTPUT café 🔥\r\nnot a Cargo grammar\n";
-// Default summarize mode gives small outputs only terminal-equivalent cleanup (CRLF -> LF, no recall);
+// Explicit summarize mode gives small outputs only terminal-equivalent cleanup (CRLF -> LF, no recall);
 // failure lines stay whole. Lossless mode keeps the exact bytes.
-const PRESERVED = [[CARGO, 101, {}], [UNKNOWN, 0, {}], [CARGO, 101, { mode: "lossless" }], [UNKNOWN, 0, { mode: "lossless" }]];
-const preservedText = (output, options) => options.mode === "lossless" ? output : output.replaceAll("\r\n", "\n");
+const PRESERVED = [[CARGO, 101, {}], [UNKNOWN, 0, {}], [CARGO, 101, { mode: "summarize" }], [UNKNOWN, 0, { mode: "summarize" }], [CARGO, 101, { mode: "lossless" }], [UNKNOWN, 0, { mode: "lossless" }]];
+const preservedText = (output, options) => options.mode !== "summarize" ? output : output.replaceAll("\r\n", "\n");
 
 function cargoFixture(output, exit = 0) {
   return async ({ cwd, env }) => {
@@ -61,7 +61,7 @@ export async function runSmoke({ plugin = process.env.HUGR_PLUGIN, ...options } 
     assert.equal(result.tool.state.output, preservedText(output, pluginOptions));
     assert.equal(result.tool.state.metadata.exit, exit, "Package plugin changed native exit status");
     assert.equal(result.tool.state.metadata.truncated, false);
-    preserved.push({ exit, mode: pluginOptions.mode ?? "summarize", outputBytes: Buffer.byteLength(output, "utf8") });
+    preserved.push({ exit, mode: pluginOptions.mode ?? "lossless", outputBytes: Buffer.byteLength(output, "utf8") });
   }
   return { status: "proved", plugin, command: "cargo test", inputBytes: Buffer.byteLength(CARGO, "utf8"), outputBytes: Buffer.byteLength(filtered.modelResult.content, "utf8"), preserved };
 }

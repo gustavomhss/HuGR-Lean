@@ -90,7 +90,7 @@ test("low-benefit TAP keeps the normal original path with no store call or fabri
     let stores = 0;
     const output = { title: "host-owned", output: original, metadata };
     const input = { tool: "bash", args };
-    await createAfterHook({}, { raw: { put: async () => { stores++; throw new Error("must not store unchanged output"); } } })(input, output);
+    await createAfterHook({ mode: "summarize" }, { raw: { put: async () => { stores++; throw new Error("must not store unchanged output"); } } })(input, output);
     assert.equal(output.output, original);
     assert.equal(stores, 0);
     assert.equal(input.args, args);
@@ -105,7 +105,7 @@ test("eligible TAP preserves original on storage failure, disabled raw and lossl
   for (const options of [{}, { raw: false as const }, { mode: "lossless" as const }]) {
     let stores = 0;
     const output = { output: original, metadata };
-    await createAfterHook(options, { raw: { put: async () => { stores++; throw new Error("unavailable"); } } })(
+    await createAfterHook({ mode: "summarize", ...options }, { raw: { put: async () => { stores++; throw new Error("unavailable"); } } })(
       { tool: "bash", args }, output);
     assert.equal(output.output, original);
     assert.equal(stores, Object.keys(options).length ? 0 : 1);
@@ -120,7 +120,7 @@ test("eligible LF and CRLF Unicode summaries recover exact full, range and liter
       const storeDirectory = join(directory, newline.length === 1 ? "lf" : "crlf");
       const store = new RawStore({ directory: storeDirectory });
       const output = { output: fixture.output, metadata };
-      await createAfterHook({}, { raw: store })({ tool: "bash", args }, output);
+      await createAfterHook({ mode: "summarize" }, { raw: store })({ tool: "bash", args }, output);
       const id = /\n\[full output: hugr-lean recall ([a-f0-9]{32})\]$/.exec(output.output)?.[1];
       assert.ok(id, "a stored summary has its own receipt");
       assert.equal((await readdir(storeDirectory)).filter(file => file.endsWith(".json")).length, 1);

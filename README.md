@@ -355,8 +355,10 @@ Recovery-enabled routes may save tool output locally in plaintext. The
   input facts, evidence preservation, and how to implement recovery.
 
 The existing optional OpenCode adapter is a separate compatibility API, not a
-native activation prerequisite or the strategy for new native support. It defaults to
-summarize mode, which may shorten
+native activation prerequisite or the strategy for new native support. The development adapter defaults to
+`lossless` with storage off. In published 0.13.0, use
+`["hugr-lean@0.13.0", {"mode":"lossless","raw":false}]` as the plugin entry
+to get the same settings. Explicit `summarize` mode (the 0.13.0 default) may shorten
 captured failed or unknown results and stores originals for material lossy summaries.
 It is distinct from conservative native/CLI filtering. Select lossless mode for the
 conservative contract; see the

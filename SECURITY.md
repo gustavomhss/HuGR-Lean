@@ -24,7 +24,9 @@ distinguishes published artifacts, release candidates and the historical limitat
 
 ## Local recovery store
 
-- Summarize mode enables storage by default. Originals are plaintext JSON files in
+- The development adapter defaults to lossless mode with storage disabled. For published
+  0.13.0, set `"mode": "lossless", "raw": false` explicitly to get those defaults.
+  Opting into summarize mode enables storage by default. Originals are plaintext JSON files in
   `~/.cache/hugr-lean/raw` unless configured otherwise, and may contain whatever tools printed,
   including credentials and private files. Use a dedicated local directory, not a shared or
   cloud-synced location, unless that exposure is intended.

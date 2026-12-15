@@ -27,7 +27,7 @@ test("marginal mixed TAP keeps the complete original without storing or inventin
   assert.deepEqual(result, { status: "unchanged", reason: "shell_tap_low_benefit", inputBytes: 10895, outputBytes: 10895 });
   let stored = 0;
   const output = { output: tapFailure, metadata };
-  await createAfterHook({}, { raw: { put: async () => { stored++; return id; } } })({ tool: "bash", args }, output);
+  await createAfterHook({ mode: "summarize" }, { raw: { put: async () => { stored++; return id; } } })({ tool: "bash", args }, output);
   assert.equal(output.output, tapFailure);
   assert.equal(output.metadata, metadata);
   assert.equal(stored, 0, "an exact presentation needs neither storage nor a recovery receipt");
@@ -52,7 +52,7 @@ test("useful mixed TAP omits only silent successes and keeps failures outside ge
     { shellThresholdBytes: 0, headBytes: 0, tailBytes: 0, errorBytes: 0 }), result);
   let saved = "";
   const output = { output: tapNoisy, metadata }, input = { tool: "bash", args };
-  await createAfterHook({}, { raw: { put: async text => { saved = text; return id; } } })(input, output);
+  await createAfterHook({ mode: "summarize" }, { raw: { put: async text => { saved = text; return id; } } })(input, output);
   assert.equal(output.output, result.replacement + recoveryLine(id));
   assert.equal(bytes(output.output), result.outputBytes);
   assert.ok(bytes(output.output) < bytes(tapNoisy));
@@ -67,7 +67,7 @@ test("mixed TAP keeps the original when recovery is disabled or storage fails", 
   for (const options of [{ raw: false as const }, { mode: "lossless" as const }, {}]) {
     let stored = 0;
     const output = { output: tapNoisy, metadata }, input = { tool: "bash", args };
-    await createAfterHook(options, { raw: { put: async () => { stored++; throw new Error("store unavailable"); } } })(input, output);
+    await createAfterHook({ mode: "summarize", ...options }, { raw: { put: async () => { stored++; throw new Error("store unavailable"); } } })(input, output);
     assert.equal(output.output, tapNoisy, JSON.stringify(options));
     assert.equal(output.metadata, metadata);
     assert.equal(input.args, args);
@@ -82,7 +82,7 @@ test("uncertain or unsupported TAP execution facts preserve the full real failur
     assert.equal(result.outputBytes, bytes(tapFailure));
     let stored = 0;
     const output = { output: tapFailure, metadata };
-    await createAfterHook({}, { raw: { put: async () => { stored++; return id; } } })(
+    await createAfterHook({ mode: "summarize" }, { raw: { put: async () => { stored++; return id; } } })(
       { tool: "bash", args: { command: tapCommand } }, output);
     assert.equal(output.output, tapFailure);
     assert.equal(stored, 0, "an exact presentation does not need a summary receipt");
@@ -103,7 +103,7 @@ test("failed or incomplete TAP observations stay exact without a visible failed 
   for (const metadata of [{ exit: 1, truncated: false }, { exit: 0, truncated: true }, { exit: 0 }, { truncated: false }, {}]) {
     assert.equal(summarize({ tool: "bash", output: tapPass, metadata }).status, "unchanged", JSON.stringify(metadata));
     const output = { output: tapPass, metadata };
-    await createAfterHook({}, { raw: { put: async () => id } })({ tool: "bash", args: { command: tapCommand } }, output);
+    await createAfterHook({ mode: "summarize" }, { raw: { put: async () => id } })({ tool: "bash", args: { command: tapCommand } }, output);
     assert.equal(output.output, tapPass, JSON.stringify(metadata));
   }
 });
@@ -113,7 +113,7 @@ test("complete all-pass TAP still summarizes and retains exact recall", async ()
   assert.equal(summarize({ tool: "bash", output: tapPass, metadata }).status, "summarized");
   let saved = "";
   const output = { output: tapPass, metadata };
-  await createAfterHook({}, { raw: { put: async text => { saved = text; return id; } } })(
+  await createAfterHook({ mode: "summarize" }, { raw: { put: async text => { saved = text; return id; } } })(
     { tool: "bash", args: { command: tapCommand } }, output);
   assert.ok(bytes(output.output) < bytes(tapPass));
   assert.ok(output.output.includes("# pass 60\n# fail 0"));
@@ -138,12 +138,12 @@ test("CR collapse never reaches the adapter without durable exact recall", async
   const input = { tool: "bash", args: { command: "custom-command" } };
   for (const options of [{ raw: false as const }, { mode: "lossless" as const }, {}]) {
     const output = { output: frames, metadata: { exit: 0, truncated: false } };
-    await createAfterHook(options, { raw: { put: async () => { throw new Error("store unavailable"); } } })(input, output);
+    await createAfterHook({ mode: "summarize", ...options }, { raw: { put: async () => { throw new Error("store unavailable"); } } })(input, output);
     assert.equal(output.output, frames);
   }
   const originals: string[] = [];
   const output = { output: frames, metadata: { exit: 0, truncated: false } };
-  await createAfterHook({}, { raw: { put: async text => { originals.push(text); return id; } } })(input, output);
+  await createAfterHook({ mode: "summarize" }, { raw: { put: async text => { originals.push(text); return id; } } })(input, output);
   assert.equal(output.output, "complete" + recoveryLine(id));
   assert.deepEqual(originals, [frames]);
   assert.equal(await createRecallTool({ get: async () => originals[0] }).execute({ id }), frames);
@@ -280,7 +280,7 @@ test("automatic directory views are opt-in per observation and never bypass adap
   assert.notEqual(enabled.output, original);
   let calls = 0;
   const refused = { output: original, metadata };
-  await createAfterHook({}, { automaticFilter: () => { calls++; return { status: "passthrough", reason: "declined", inputBytes: bytes(original), outputBytes: bytes(original) }; } })({ tool: "read", args }, refused);
+  await createAfterHook({ mode: "summarize" }, { automaticFilter: () => { calls++; return { status: "passthrough", reason: "declined", inputBytes: bytes(original), outputBytes: bytes(original) }; } })({ tool: "read", args }, refused);
   assert.equal(calls, 1);
   assert.equal(refused.output, original, "summarizer must not rerun a declined automatic view");
 });
@@ -289,7 +289,7 @@ test("read automatic fallback cannot bypass the adapter maxInputBytes limit", as
   const original = directory(Array.from({ length: 5000 }, (_, i) => `${i}_${"x".repeat(220)}`));
   assert.ok(bytes(original) > 1024 * 1024 && bytes(original) < 4 * 1024 * 1024);
   const output = { output: original, metadata: { truncated: false } };
-  await createAfterHook({ maxInputBytes: 1024 * 1024, raw: false })({ tool: "read", args: { filePath: "/repo" } }, output);
+  await createAfterHook({ mode: "summarize", maxInputBytes: 1024 * 1024, raw: false })({ tool: "read", args: { filePath: "/repo" } }, output);
   assert.equal(output.output, original);
 });
 
@@ -318,14 +318,14 @@ test("maxInputBytes bounds every native summarize path before parsing or storage
       raw: { put: async () => { stored++; return id; } },
     };
     const metadata = { exit: 0, truncated: false }, output = { output: original, metadata, title: "native" };
-    await createAfterHook({ maxInputBytes: limit }, dependencies)({ tool, args }, output);
+    await createAfterHook({ mode: "summarize", maxInputBytes: limit }, dependencies)({ tool, args }, output);
     assert.equal(output.output, original, tool);
     assert.equal(output.metadata, metadata);
     assert.equal(output.title, "native");
     assert.equal(parsed, 0, tool);
     assert.equal(stored, 0, tool);
     const admitted = { output: original, metadata };
-    await createAfterHook({ maxInputBytes: 4 * limit }, { raw: dependencies.raw })({ tool, args }, admitted);
+    await createAfterHook({ mode: "summarize", maxInputBytes: 4 * limit }, { raw: dependencies.raw })({ tool, args }, admitted);
     assert.notEqual(admitted.output, original, `${tool}: raising the limit must admit a real summary`);
     assert.equal(stored, 1, tool);
   }
@@ -340,12 +340,12 @@ test("native input limits count UTF-8 bytes, include the default ceiling and adm
     [{}, "x".repeat(4 * limit + 1)],
   ] as const) {
     const output = { output: text, metadata: { exit: 0, truncated: false } };
-    await createAfterHook(options, { raw })({ tool: "webfetch", args: {} }, output);
+    await createAfterHook({ mode: "summarize", ...options }, { raw })({ tool: "webfetch", args: {} }, output);
     assert.equal(output.output, text);
     assert.equal(stored, 0);
   }
   const at = { output: "é".repeat(limit / 2), metadata: { exit: 0, truncated: false } };
-  await createAfterHook({ maxInputBytes: limit }, { raw })({ tool: "webfetch", args: {} }, at);
+  await createAfterHook({ mode: "summarize", maxInputBytes: limit }, { raw })({ tool: "webfetch", args: {} }, at);
   assert.ok(bytes(at.output) < limit);
   assert.equal(stored, 1);
 });
@@ -355,13 +355,13 @@ test("oversized structured native output and invalid internal limits cannot reac
   const dependencies = { structuredFilter: () => { calls++; throw new Error("must not parse"); }, raw: { put: async () => { calls++; return id; } } };
   const original = " ".repeat(1024 * 1024) + '{"ok":true}';
   const output = { output: original, metadata: { exit: 0, truncated: false } };
-  await createAfterHook({ maxInputBytes: 1024 * 1024, structuredTools: [{ tool: "native_json", format: "json" }] }, dependencies)({ tool: "native_json", args: {} }, output);
+  await createAfterHook({ mode: "summarize", maxInputBytes: 1024 * 1024, structuredTools: [{ tool: "native_json", format: "json" }] }, dependencies)({ tool: "native_json", args: {} }, output);
   assert.equal(output.output, original);
   assert.equal(calls, 0);
   for (const maxInputBytes of [NaN, 1, 17 * 1024 * 1024]) {
     const item = { output: filler(200), metadata: { exit: 0, truncated: false } };
     const before = item.output;
-    await createAfterHook({ maxInputBytes }, dependencies)({ tool: "webfetch", args: {} }, item);
+    await createAfterHook({ mode: "summarize", maxInputBytes }, dependencies)({ tool: "webfetch", args: {} }, item);
     assert.equal(item.output, before);
     assert.equal(calls, 0);
   }

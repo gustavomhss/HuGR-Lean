@@ -16,7 +16,7 @@ export function createAfterHook(options: PluginOptions = {}, dependencies: Depen
   const process = dependencies.filter ?? filter;
   const processStructured = dependencies.structuredFilter ?? filterStructured;
   const processAutomatic = dependencies.automaticFilter ?? filterAutomatic;
-  const summarizing = options.mode !== "lossless";
+  const summarizing = options.mode === "summarize";
   const store = summarizing ? summaryStore(options, dependencies.raw) : options.raw ? dependencies.raw ?? new RawStore(options.raw) : undefined;
   return async (input, output) => {
     try {
@@ -140,7 +140,7 @@ export default async function plugin(_context: unknown, value?: unknown): Promis
   try {
     const options = parseOptions(value);
     if (!options) return {};
-    const store = options.mode !== "lossless" && options.enabled !== false && options.raw !== false ? new RawStore({ evict: true, ...(options.raw ?? {}) }) : undefined;
+    const store = options.mode === "summarize" && options.enabled !== false && options.raw !== false ? new RawStore({ evict: true, ...(options.raw ?? {}) }) : undefined;
     const hook = createAfterHook(options, store ? { raw: store } : {});
     return store ? { "tool.execute.after": hook, tool: { lean_recall: createRecallTool(store) } } : { "tool.execute.after": hook };
   } catch { return {}; }

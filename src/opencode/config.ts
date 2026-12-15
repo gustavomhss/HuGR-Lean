@@ -10,7 +10,7 @@ export interface PluginOptions {
   readonly maxInputBytes?: number;
   readonly raw?: false | RawOptions;
   readonly structuredTools?: readonly { readonly tool: string; readonly format: StructuredFormat }[];
-  /** "summarize" (default): lossy summaries with recall; "lossless": the 0.3 exact-evidence contract. */
+  /** Default "lossless" preserves evidence. Explicit "summarize" enables lossy summaries with recall. */
   readonly mode?: "summarize" | "lossless";
   readonly summarize?: SummarizeOptions;
 }

@@ -23,7 +23,7 @@ async function directory(t: TestContext): Promise<string> {
 
 test("summary ends with a recovery line and recall returns the exact original bytes", async (t) => {
   const dir = await directory(t);
-  const hooks = await plugin({}, { raw: { directory: dir } });
+  const hooks = await plugin({}, { mode: "summarize", raw: { directory: dir } });
   const output = { title: "t", output: original, metadata: { exit: 1, truncated: false } };
   await hooks["tool.execute.after"]!({ tool: "bash", args: { command: "cd /repo && make 2>&1 | tee log" } }, output);
   assert.ok(Buffer.byteLength(output.output) < Buffer.byteLength(original));
@@ -53,7 +53,10 @@ test("recall reports unknown ids, rejects bad ids and ranges", async (t) => {
 });
 
 test("plugin registers lean_recall only when summaries can be recovered", async () => {
-  assert.ok((await plugin({}, {})).tool?.lean_recall);
+  assert.equal((await plugin({})).tool, undefined);
+  assert.equal((await plugin({}, {})).tool, undefined);
+  assert.ok((await plugin({}, { mode: "summarize" })).tool?.lean_recall);
+  assert.equal((await plugin({}, { mode: "summarize", raw: false })).tool, undefined);
   assert.equal((await plugin({}, { mode: "lossless" })).tool, undefined);
   assert.equal((await plugin({}, { raw: false })).tool, undefined);
   assert.equal((await plugin({}, { enabled: false })).tool, undefined);
@@ -62,8 +65,8 @@ test("plugin registers lean_recall only when summaries can be recovered", async 
 
 test("lossless mode, raw:false and storage failure never emit a lossy summary", async () => {
   const input = { tool: "bash", args: { command: "make" } };
-  for (const [options, raw] of [[{ mode: "lossless" as const }, undefined], [{ raw: false as const }, undefined],
-    [{}, { put: async () => { throw new Error("full"); } }]] as const) {
+  for (const [options, raw] of [[{ mode: "lossless" as const }, undefined], [{ mode: "summarize", raw: false }, undefined],
+    [{ mode: "summarize" }, { put: async () => { throw new Error("full"); } }]] as const) {
     const output = { output: original, metadata: { exit: 1, truncated: false } };
     await createAfterHook(options, raw ? { raw } : {})(input, output);
     assert.ok(!RECOVERY.test(output.output));
@@ -74,7 +77,7 @@ test("lossless mode, raw:false and storage failure never emit a lossy summary", 
 test("read and webfetch summaries in the plugin carry the recovery line; small outputs do not", async () => {
   const stored: string[] = [];
   const raw = { put: async (text: string) => { stored.push(text); return "b".repeat(32); } };
-  const hook = createAfterHook({}, { raw });
+  const hook = createAfterHook({ mode: "summarize" }, { raw });
   const page = { output: Array.from({ length: 3000 }, (_, i) => `para ${i} ${"text ".repeat(8)}`).join("\n"), metadata: {} };
   const before = page.output;
   await hook({ tool: "webfetch", args: { url: "https://example.com" } }, page);
@@ -106,7 +109,7 @@ test("recall returns the pre-rewrite original when normalization precedes a summ
   const filter = () => ({ status: "normalized" as const, reason: "safe_presentation", replacement: normalized,
     inputBytes: Buffer.byteLength(original), outputBytes: Buffer.byteLength(normalized) });
   const output = { output: original, metadata: { exit: 1, truncated: false } };
-  await createAfterHook({}, { raw: store, filter })({ tool: "bash", args: { command: "make" } }, output);
+  await createAfterHook({ mode: "summarize" }, { raw: store, filter })({ tool: "bash", args: { command: "make" } }, output);
   const id = RECOVERY.exec(output.output)?.[1];
   assert.ok(id);
   assert.equal(await store.get(id), original);
@@ -118,7 +121,7 @@ test("accepted profile presentation stays whole and recall returns the exact pre
   const filter = () => ({ status: "reduced" as const, profile: "controlled", reason: "controlled", replacement: presentation,
     inputBytes: Buffer.byteLength(original), outputBytes: Buffer.byteLength(presentation) });
   const output = { output: original, metadata: { exit: 1, truncated: false } };
-  await createAfterHook({}, { raw: store, filter })({ tool: "bash", args: { command: "make" } }, output);
+  await createAfterHook({ mode: "summarize" }, { raw: store, filter })({ tool: "bash", args: { command: "make" } }, output);
   const id = RECOVERY.exec(output.output)?.[1];
   assert.ok(id);
   assert.equal(output.output, presentation + recoveryLine(id));

@@ -40,7 +40,7 @@ test("native TypeScript evidence stays complete when a recall receipt would elim
   assert.ok(bytes(expected + recoveryLine(id)) >= bytes(original));
   for (const [options, recoverable] of [[{}, true], [{ raw: false }, false]] as const) {
     const { saved, raw } = recorder(), output = { output: original, metadata };
-    await createAfterHook({ ...options, summarize: summarizeOptions }, { raw })(input(command), output);
+    await createAfterHook({ mode: "summarize", ...options, summarize: summarizeOptions }, { raw })(input(command), output);
     assert.equal(output.output, recoverable ? original : expected);
     assert.ok(output.output.includes(evidence));
     assert.deepEqual(saved, recoverable ? [original] : []);
@@ -52,7 +52,7 @@ test("a native profile with no lossy-summary trigger keeps its complete presenta
   assert.equal(summarize({ tool: "bash", output: expected, metadata }).status, "rewritten");
   for (const options of [{}, { raw: {} }]) {
     const { saved, raw } = recorder(), output = { output: original, metadata };
-    await createAfterHook(options, { raw })(input("tsc -b refs --verbose --pretty false"), output);
+    await createAfterHook({ mode: "summarize", ...options }, { raw })(input("tsc -b refs --verbose --pretty false"), output);
     assert.equal(output.output, expected, "generic display cleanup must not rewrite an accepted profile");
     assert.deepEqual(saved, []);
   }
@@ -80,7 +80,7 @@ test("accepted build presentation above default budgets remains complete with or
   assert.ok(!recut.replacement.includes(evidence));
   for (const [options, shouldSave] of [[{}, true], [{ raw: false }, false], [{ raw: {} }, true]] as const) {
     const { saved, raw } = recorder(), output = { output: largeOriginal, metadata };
-    await createAfterHook(options, { raw })(input(largeCommand), output);
+    await createAfterHook({ mode: "summarize", ...options }, { raw })(input(largeCommand), output);
     assert.equal(output.output, largeExpected + (shouldSave ? recoveryLine(id) : ""));
     for (const body of projectBodies) assert.ok(output.output.includes(`${body}\n\n`), body);
     assert.deepEqual(saved, shouldSave ? [largeOriginal] : []);
@@ -94,7 +94,7 @@ test("a profile below the configured summary threshold retains only the previous
   assert.equal(summarize({ tool: "bash", output: largeExpected, metadata }, summarizeOptions).status, "unchanged");
   for (const [options, shouldSave] of [[{}, false], [{ raw: {} }, true]] as const) {
     const { saved, raw } = recorder(), output = { output: largeOriginal, metadata };
-    await createAfterHook({ ...options, summarize: summarizeOptions }, { raw })(input(largeCommand), output);
+    await createAfterHook({ mode: "summarize", ...options, summarize: summarizeOptions }, { raw })(input(largeCommand), output);
     assert.equal(output.output, largeExpected);
     assert.deepEqual(saved, shouldSave ? [largeOriginal] : []);
   }
@@ -104,7 +104,7 @@ test("the production build profile keeps every event while real recall restores 
   const directory = await mkdtemp(join(tmpdir(), "hugr-lean-profile-recall-"));
   t.after(() => rm(directory, { recursive: true, force: true }));
   const store = new RawStore({ directory }), output = { output: largeOriginal, metadata };
-  await createAfterHook({}, { raw: store })(input(largeCommand), output);
+  await createAfterHook({ mode: "summarize" }, { raw: store })(input(largeCommand), output);
   const storedId = /\n\[full output: hugr-lean recall ([a-f0-9]{32})\]$/.exec(output.output)?.[1];
   assert.ok(storedId);
   assert.equal(output.output, largeExpected + recoveryLine(storedId));
@@ -116,10 +116,10 @@ test("the production build profile keeps every event while real recall restores 
 test("required profile raw-save failure and concurrent host replacement retain their existing behavior", async () => {
   for (const options of [{}, { raw: {} }]) {
     const failed = { output: largeOriginal, metadata };
-    await createAfterHook(options, { raw: { put: async () => { throw new Error("full store"); } } })(input(largeCommand), failed);
+    await createAfterHook({ mode: "summarize", ...options }, { raw: { put: async () => { throw new Error("full store"); } } })(input(largeCommand), failed);
     assert.equal(failed.output, largeOriginal);
     const changed = { output: largeOriginal, metadata };
-    await createAfterHook(options, { raw: { put: async text => {
+    await createAfterHook({ mode: "summarize", ...options }, { raw: { put: async text => {
       assert.equal(text, largeOriginal); changed.output = "host replacement"; return id;
     } } })(input(largeCommand), changed);
     assert.equal(changed.output, "host replacement");
@@ -139,7 +139,7 @@ test("profile plus actual receipt must be strictly smaller in UTF-8 at both side
     const result: FilterResult = { ...candidate, replacement: fallbackOriginal,
       inputBytes: bytes(original), outputBytes: bytes(fallbackOriginal) };
     const { saved, raw } = recorder(), output = { output: original, metadata };
-    await createAfterHook({}, { raw, filter: () => result })(input("make"), output);
+    await createAfterHook({ mode: "summarize" }, { raw, filter: () => result })(input("make"), output);
     const recovered = fallbackOriginal + recoveryLine(id);
     assert.equal(bytes(original) - bytes(recovered), difference);
     assert.equal(output.output, difference > 0 ? recovered : original);
@@ -163,7 +163,7 @@ test("invalid reductions and declined results still reach generic summary with e
   ];
   for (const result of cases) {
     const { saved, raw } = recorder(), output = { output: fallbackOriginal, metadata };
-    await createAfterHook({}, { raw, filter: () => result })(input("make"), output);
+    await createAfterHook({ mode: "summarize" }, { raw, filter: () => result })(input("make"), output);
     assert.equal(output.output, expected.replacement + recoveryLine(id), JSON.stringify(result));
     assert.deepEqual(saved, [fallbackOriginal]);
   }
@@ -177,24 +177,24 @@ test("normalization alone remains eligible for summary while raw false keeps the
   assert.ok(expected.status === "summarized");
   for (const [options, shouldSummarize] of [[{}, true], [{ raw: false }, false]] as const) {
     const { saved, raw } = recorder(), output = { output: original, metadata };
-    await createAfterHook(options, { raw, filter: () => normalized })(input("make"), output);
+    await createAfterHook({ mode: "summarize", ...options }, { raw, filter: () => normalized })(input("make"), output);
     assert.equal(output.output, shouldSummarize ? expected.replacement + recoveryLine(id) : fallbackOriginal);
     assert.deepEqual(saved, shouldSummarize ? [original] : []);
   }
   const failed = { output: original, metadata };
-  await createAfterHook({}, { filter: () => normalized, raw: { put: async () => { throw new Error("full store"); } } })(input("make"), failed);
+  await createAfterHook({ mode: "summarize" }, { filter: () => normalized, raw: { put: async () => { throw new Error("full store"); } } })(input("make"), failed);
   assert.equal(failed.output, fallbackOriginal, "ordinary fallback save failure keeps its previous normalized text");
 });
 
 test("unrecognized shell still uses fallback and a declined structured binding never enters it", async () => {
   const { saved, raw } = recorder(), output = { output: fallbackOriginal, metadata };
-  await createAfterHook({}, { raw })(input("make"), output);
+  await createAfterHook({ mode: "summarize" }, { raw })(input("make"), output);
   assert.ok(output.output.includes("lines omitted"));
   assert.ok(output.output.endsWith(recoveryLine(id)));
   assert.deepEqual(saved, [fallbackOriginal]);
 
   const structured = { output: fallbackOriginal, metadata }, record = recorder();
-  await createAfterHook({ structuredTools: [{ tool: "webfetch", format: "json" }], summarize: { webfetchCapBytes: 64 } }, { raw: record.raw })(
+  await createAfterHook({ mode: "summarize", structuredTools: [{ tool: "webfetch", format: "json" }], summarize: { webfetchCapBytes: 64 } }, { raw: record.raw })(
     { tool: "webfetch", args: { url: "https://example.invalid" } }, structured);
   assert.equal(structured.output, fallbackOriginal);
   assert.deepEqual(record.saved, []);
