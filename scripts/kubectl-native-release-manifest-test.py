@@ -121,10 +121,38 @@ class CLIAdmission(unittest.TestCase):
         self.assertEqual(receipt["rawEntrySha256"],"cb5401429907750d480908aac0b6d5c3257fa5eb3a93636596c1504902853649")
         self.assertEqual(receipt["recallFindHelperSha256"],"00119f0dd51b3917e6d8088eba48d6c91e27009a8fc3e6ec45eb8dd7a50f50ec")
 
+    def test_agent_check_requires_all_reviewed_hunks_and_exact_dependencies(self):
+        def reviewed(path):
+            return subprocess.check_output(["git","show","12f39ba5fddaaacdf1f43b2fac2fa71c5c7f197d:"+path],cwd=ROOT)
+        entry = reviewed(m.CLI_ENTRY)
+        sources = {path:reviewed(path) for path in m.AGENT_DEPENDENCIES}
+        self.assertEqual(entry,m.expected_agent_cli(self.historical))
+        def compare(current=entry, dependencies=sources, raw=self.graphql_raw_entry, **changes):
+            return self.compare_find(current,raw_entry=raw,agent_sources=dependencies,**changes)
+        self.assertEqual(compare()["mode"],"recall-find-and-agent-check")
+        for old,new in m.AGENT_HUNKS:
+            self.assertEqual(entry.count(new),1)
+            with self.assertRaisesRegex(AssertionError,"unreviewed frozen CLI delta"):
+                compare(entry.replace(new,old))
+        for old,new in ((b".recoverKubectlPodsJsonV2(args)",b".recoverKubectlPodsJsonV2([])"),
+                        (b"process.argv.slice(2)",b"process.argv.slice(3)"),
+                        (b"await diagnoseAgent()",b"await other()")):
+            self.assertIn(old,entry)
+            with self.assertRaisesRegex(AssertionError,"unreviewed frozen CLI delta"):
+                compare(entry.replace(old,new))
+        for name,body in sources.items():
+            for changed in ({k:v for k,v in sources.items() if k!=name},{**sources,name:body+b" "}):
+                with self.subTest(path=name), self.assertRaisesRegex(AssertionError,"reviewed agent dependencies differ"):
+                    compare(dependencies=changed)
+        for changes in ({"raw":self.raw_entry},{"find_helper":None},{"recovery_helper":None}):
+            with self.assertRaises(AssertionError):
+                compare(**changes)
+
     def test_current_candidate_cli(self):
         freeze = json.loads((ROOT/"docs/benchmark/kubectl-pods-json-v2-k3-freeze.json").read_text())
         receipt = m.verify_release_cli(ROOT,freeze)
-        self.assertEqual(receipt["mode"],"gh-actions-recall-and-find-only")
+        self.assertEqual(receipt["mode"],"recall-find-and-agent-check")
+        self.assertEqual(set(receipt["agentDependencySha256"]),set(m.AGENT_DEPENDENCIES))
         self.assertEqual(receipt["rawEntryMode"],"graphql-verified-publication-and-recall-find")
 
     def test_only_reviewed_graphql_recall_entry(self):
@@ -237,7 +265,7 @@ class FrozenSourceAdmission(unittest.TestCase):
                     compiled.write_bytes(b"// source-admission test placeholder\n")
             lean = package/"dist/cli/index.js"
             receipt = proof.frozen_sources(lean,True)
-            self.assertEqual(receipt["releaseCLIComparison"]["mode"],"gh-actions-recall-and-find-only")
+            self.assertEqual(receipt["releaseCLIComparison"]["mode"],"recall-find-and-agent-check")
             self.assertEqual(receipt["releaseCLIComparison"]["rawEntryMode"],"graphql-verified-publication-and-recall-find")
             self.assertTrue(receipt["allFrozenNonManifestAndNonEntrySourceHashesMatch"])
             with self.assertRaisesRegex(AssertionError,"historical frozen source differs: src/cli/index.ts"):

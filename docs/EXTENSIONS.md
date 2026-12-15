@@ -1,6 +1,6 @@
 # Extension guide
 
-**Published version: 0.11.0, 14 December 2026.** [Published v0.11.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0) is the current verified public baseline. It includes the exact Jest JSON, grouped Turbo, explicit-shell Docker replica and TAP admission changes. The earlier v0.9.0 introduced [GraphQL introspection](GRAPHQL.md) and [readable-output/original-recovery corrections](plans/LEAN-NOISE-EDITOR-DELIVERY.md). The historical #232 qualification and archive remain in the distribution ledger. See [delivery status](DELIVERY.md), [full coverage](COVERAGE.md), [measured results](benchmark/EXTENSION-RESULTS.md), [research ledger](RESEARCH.md), and [feature ledger](FEATURES.md). See also [evidence availability](benchmark/EVIDENCE-AVAILABILITY.md) for replay and retention limits.
+[v0.12.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.12.1) is the current verified public baseline. Use the [agent check](../src/cli/MANUAL.md#agent-activation-check) to test the installed shell route. Version 0.11.0 introduced the exact Jest JSON, grouped Turbo, explicit-shell Docker replica and TAP admission changes. The earlier v0.9.0 introduced [GraphQL introspection](GRAPHQL.md) and [readable-output/original-recovery corrections](plans/LEAN-NOISE-EDITOR-DELIVERY.md). The historical #232 qualification and archive remain in the distribution ledger. See [delivery status](DELIVERY.md), [full coverage](COVERAGE.md), [measured results](benchmark/EXTENSION-RESULTS.md), [research ledger](RESEARCH.md), and [feature ledger](FEATURES.md). See also [evidence availability](benchmark/EVIDENCE-AVAILABILITY.md) for replay and retention limits.
 
 ## Start here
 
@@ -20,7 +20,7 @@ hugr-lean on
 hugr-lean status
 ```
 
-The exact published baseline is `npm install -g hugr-lean@0.11.0`. Install a future
+The exact published baseline is `npm install -g hugr-lean@0.12.1`. Install a future
 version by an explicit registry version only after its publication.
 To evaluate an unpublished candidate, use a fresh disposable Linux VM,
 container with a compatible interactive shell, or dedicated test account. Do not mount or reuse

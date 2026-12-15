@@ -2,7 +2,13 @@
 
 This closeout reconciles existing results without rerunning captures or inference.
 The [feature registry](FEATURES.md) is the source inventory. The latest verified
-publication is **0.11.0**. [PR #276](https://github.com/gustavomhss/HuGR-Lean/pull/276) is integrated at
+publication is **0.12.1**. See the [publication receipt](DISTRIBUTION.md#published-0121--artifact-identity).
+The [complete task study](benchmark/agent-tasks/README.md) used 0.11.0 reports.
+With an 8,192-token response limit both conditions scored 8/8. The total fell
+from 67,115 to 39,559 tokens. The release decision used 18.80% more tokens
+with Lean. At 2,048 tokens each condition scored 4/8.
+
+For 0.11.0, [PR #276](https://github.com/gustavomhss/HuGR-Lean/pull/276) is integrated at
 [`f84a0bcaca0ffcd0456f2b332a58b3648b4a1421`](https://github.com/gustavomhss/HuGR-Lean/commit/f84a0bcaca0ffcd0456f2b332a58b3648b4a1421), and published through [#277](https://github.com/gustavomhss/HuGR-Lean/pull/277). The [publication receipt](DISTRIBUTION.md#published-0110--artifact-identity) binds the final tagged archive.
 The [machine-readable overlay](PERFORMANCE-LEDGER.json) indexes distinct evidence
 boundaries; it is not an exhaustive current-version measurement campaign.

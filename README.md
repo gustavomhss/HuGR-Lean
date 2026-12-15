@@ -95,8 +95,8 @@ passthrough, and complete setup and removal instructions.
 
 ## Check your agent
 
-**Source preview.** This command is new since the 0.11.0 npm release. With
-0.11.0, use the [two-minute demo](#two-minute-agent-check) below.
+Requires **HuGR-Lean 0.12.1 or later**. For older versions, try the
+[two-minute demo](#two-minute-agent-check) below.
 
 Ask your agent to run this in its usual shell tool.
 

@@ -16,6 +16,10 @@ The repository provides this skill; installing the npm CLI alone does not regist
 - If Lean may already be installed, inspect `hugr-lean --version`, `hugr-lean doctor`
   and, for native activation, `hugr-lean status`. Doctor reports package facts, not
   proof of host interception. A matching manifest version is not an artifact identity.
+- From 0.12.1, run `hugr-lean doctor --agent` in the agent’s usual shell tool.
+  Run the printed verification command alone in a second call to that same tool.
+  Look for one path and matches on lines 6, 7, 9 and 13. Four repeated paths
+  mean unchanged output. Treat missing matches or errors as inconclusive.
 - Consult [delivery status](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DELIVERY.md),
   [feature ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/FEATURES.md)
   and the [extension guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/EXTENSIONS.md).
