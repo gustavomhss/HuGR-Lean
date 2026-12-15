@@ -4,6 +4,22 @@ Version [v0.11.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0)
 publication receipts are recorded in the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md#published-0110--artifact-identity).
 Dated sections below retain each version's scope.
 
+## 0.12.0 — 2026-12-15
+
+### Check Lean inside your agent
+
+- Run `hugr-lean doctor --agent` in your agent’s shell tool. The report separates
+  global activation from a live search through a detected Lean shell. Run the
+  printed verification command in a separate call to check what the agent sees.
+  Add `--json` for structured output. Plain `doctor` keeps its existing format.
+- `on` and `status` flag a possible conflict with `NODE_OPTIONS` without
+  printing its value.
+- [Complete-task measurements](https://github.com/gustavomhss/HuGR-Lean/blob/12f39ba5fddaaacdf1f43b2fac2fa71c5c7f197d/docs/benchmark/agent-tasks/README.md)
+  use 0.11.0 reports. With an 8,192-token response budget, both conditions
+  scored 8/8. Total tokens fell from 67,115 to 39,559 across those trials.
+  One investigation used 18.80% more tokens. The smaller-budget pilot scored
+  4/8 in each condition.
+
 ## 0.11.0 — 2026-12-13
 
 ### Readable noise reduction

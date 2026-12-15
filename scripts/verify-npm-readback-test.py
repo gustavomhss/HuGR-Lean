@@ -106,13 +106,13 @@ class ReadbackTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "regular file"):
             self.check()
 
-    def run_shell(self, missing=0, corrupt=False):
+    def run_shell(self, missing=0, corrupt=False, direct=False):
         """Exercise the real shell with an exact-version, read-only fake registry."""
         root = pathlib.Path(self.temp.name)
         bin_path = root / "bin"
         bin_path.mkdir()
         calls = root / "commands.jsonl"
-        fixture = {"missing": missing, "corrupt": corrupt, "metadata": str(self.metadata),
+        fixture = {"direct": direct, "missing": missing, "corrupt": corrupt, "metadata": str(self.metadata),
                    "archive": str(self.checked), "calls": str(calls)}
         shim = '''import json, pathlib, sys
 config = json.loads(CONFIG)
@@ -124,6 +124,10 @@ if name == "npm":
     assert sys.argv[1:3] == ["view", "hugr-lean@0.7.0"], "only exact-version reads allowed"
     if sum(row[0] == "npm" for row in commands) < config["missing"]: sys.exit(1)
     print(pathlib.Path(config["metadata"]).read_text())
+elif name == "curl" and "https://registry.npmjs.org/hugr-lean/0.7.0" in sys.argv:
+    if not config["direct"]: sys.exit(22)
+    target = pathlib.Path(sys.argv[sys.argv.index("-o") + 1])
+    target.write_bytes(pathlib.Path(config["metadata"]).read_bytes())
 elif name == "curl":
     assert "https://registry.npmjs.org/hugr-lean/-/hugr-lean-0.7.0.tgz" in sys.argv
     target = pathlib.Path(sys.argv[sys.argv.index("-o") + 1])
@@ -146,7 +150,7 @@ else: raise AssertionError("unexpected command")
         result, calls = self.run_shell(missing=2)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(json.loads(result.stdout)["byteExact"])
-        self.assertEqual([row[0] for row in calls], ["npm", "sleep", "npm", "sleep", "npm", "curl"])
+        self.assertEqual([row[0] for row in calls], ["npm", "curl", "sleep", "npm", "curl", "sleep", "npm", "curl"])
         caches = [row[row.index("--cache") + 1] for row in calls if row[0] == "npm"]
         self.assertEqual(len(set(caches)), 3)
 
@@ -156,7 +160,23 @@ else: raise AssertionError("unexpected command")
         self.assertIn("12 read-only attempts", result.stderr)
         self.assertEqual(sum(row[0] == "npm" for row in calls), 12)
         self.assertEqual(sum(row[0] == "sleep" for row in calls), 11)
-        self.assertFalse(any(row[0] == "curl" for row in calls))
+        lookups = [row for row in calls if row[0] == "curl"]
+        self.assertEqual(len(lookups), 12)
+        for row in lookups:
+            self.assertIn("https://registry.npmjs.org/hugr-lean/0.7.0", row)
+
+    def test_shell_reads_exact_version_if_index_lags(self):
+        result, calls = self.run_shell(missing=99, direct=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(json.loads(result.stdout)["byteExact"])
+        self.assertEqual([row[0] for row in calls], ["npm", "curl", "curl"])
+
+    def test_shell_rejects_wrong_direct_identity_without_retry(self):
+        self.write({**self.record, "version": "0.8.0"})
+        result, calls = self.run_shell(missing=99, direct=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Registry package identity mismatch", result.stderr)
+        self.assertEqual([row[0] for row in calls], ["npm", "curl", "curl"])
 
     def test_shell_stops_on_wrong_readable_bytes_without_retry(self):
         result, calls = self.run_shell(corrupt=True)

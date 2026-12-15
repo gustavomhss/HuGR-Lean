@@ -52,6 +52,7 @@ fixture directory or decoder is not an assertion of universal compaction.
 | `hugr-lean/raw` | [raw](../src/raw/MANUAL.md) | Local exact-string store, capacity/TTL/lock bounds, optional eviction and caller-managed access control. |
 | `hugr-lean filter` | [CLI](../src/cli/MANUAL.md) | Captured stdin, actual exit/completeness, explicit command or structured format; exact passthrough on refusal; never executes the command. |
 | `raw list/get/purge`, `recall` | [CLI and raw](../src/cli/MANUAL.md) | Record ID, line-range or bounded literal search; original coordinates and explicit incomplete/missing/expired status; not an archive service. |
+| `doctor --agent [--json]` (0.12.0) | [Agent check](../src/cli/MANUAL.md#agent-activation-check) | Reports activation and a shell probe. Confirm the agent’s own route with the printed command. |
 | `doctor`, `version` | [CLI](../src/cli/MANUAL.md) | Installed package facts and version; not a real-host compatibility test. |
 | `on/off/status`, `launch`, `terminal`, `hugr-lean-shell` | [activation and execution](../src/cli/MANUAL.md#global-activation) | Managed shell/terminal boundaries; literal executable/argv, native fallback, descriptor and process checks. |
 | `recover kubectl-pods-json[-v2]` | [CLI recovery](../src/cli/MANUAL.md#candidate-pod-json-recovery) | Integrated standalone decoders; only v2 native compaction enabled, v1 decoder is retained compatibility/research. |

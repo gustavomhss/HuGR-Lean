@@ -58,7 +58,7 @@ hugr-lean --version
 ## Agent activation check
 
 Run `hugr-lean doctor --agent` inside the agent’s shell tool. This diagnostic
-is available in the current source after 0.11.0. It does not activate Lean,
+is available from 0.12.0. It does not activate Lean,
 edit startup files, install components or use the network. It may start a
 registered shell and ripgrep, so normal shell initialization still applies.
 
