@@ -1,10 +1,46 @@
 # What did the model spend to reach a CI decision?
 
-In the 8,192-token follow-up, both conditions answered **8/8 correctly**.
+In the original 8,192-token follow-up, both conditions answered **8/8 correctly**.
 The full reports used **67,115 total tokens**. Lean used **39,559**, including
 all follow-up requests. This is a **41.06% reduction** over these eight tasks.
 The two-job investigation cost **18.80% more** with Lean. The smaller-budget
 pilot had eight incomplete answers and is reported separately below.
+
+In the [labeled control](#labeled-report-control), the model also scored **8/8**
+in both groups. Lean used **7.64% more** total tokens. These are separate runs.
+
+## Labeled report control
+
+[Collection](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49608844006) ·
+[Receipts](receipts-8192-labeled.json) · [Protocol](protocol.md#labeled-reports)
+
+Could the model tell when it already had the whole report? We labeled every
+observation as full or summarized in both arms. The unchanged refund failure
+was labeled full. We kept the same model, 8,192-token generation limit,
+questions, frozen reports and grading. The model could still request originals.
+All 16 attempts were correct, with zero incomplete answers.
+
+| Decision | Full tokens | Lean tokens | Reduction | Calls full / Lean | Original requests full / Lean |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Allow checkout | 5,656 | 9,266 | -63.83% | 2 / 4 | 0 / 2 |
+| Ship both jobs | 11,756 | 11,573 | 1.56% | 4 / 6 | 0 / 2 |
+| Identify covered currencies | 8,720 | 7,415 | 14.97% | 2 / 4 | 0 / 2 |
+| Diagnose refunds only | 1,636 | 1,636 | 0.00% | 2 / 2 | 0 / 0 |
+| All attempts | 27,768 | 29,890 | -7.64% | 10 / 16 | 0 / 6 |
+
+Each row sums two attempts per arm. Neither arm requested an original it had
+already seen in full. The model fetched the original after all six checkout
+summaries, including both simple pass decisions. The extra 3,610 tokens on
+those two decisions outweighed the reductions on release and coverage.
+
+Full reports used 21,076 input tokens (12,076 cached) and 6,692 generated.
+Lean used 19,530 input tokens (9,492 cached) and 10,360 generated. That is
+1,546 fewer input tokens and 3,668 more generated, or 2,122 more overall.
+
+In the original higher-budget run below, six baseline requests and two Lean
+requests were redundant. The labeled run had zero in each arm. These runs
+took place separately, so variation in model responses or the service could
+also explain differences between runs. We do not pool them.
 
 ## Complete decisions at the higher budget
 
@@ -61,7 +97,7 @@ Original reads come from the benchmark archive. This measures decisions over
 tool responses, without establishing automatic coverage in a particular agent.
 
 Meta served `meta/muse-ember-1.1:free` via OpenRouter at temperature zero.
-There are two trials per task and condition per budget. Order reverses for
+There are two trials per task and condition per run. Order reverses for
 the second pair. The same observations are reused. The repetitions give a
 small check of variability, not independent evidence across projects.
 

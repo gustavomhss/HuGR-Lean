@@ -20,9 +20,9 @@ for (const job of Object.values(captures)) {
 const artifact = process.argv[2];
 if (artifact) assert.deepEqual(read(join(artifact,'captures.json')),fixture);
 const seen = new Set();
-const cohorts = ['2048','8192'];
+const cohorts = ['2048','8192','8192-labeled'];
 for (const cohort of artifact ? [process.argv[3]] : cohorts) {
-  assert.ok(['2048','8192','8192-labeled'].includes(cohort));
+  assert.ok(cohorts.includes(cohort));
   const labeled = cohort === '8192-labeled';
   const budget = labeled ? 8192 : Number(cohort);
   const file = join(root,'receipts-' + cohort + '.json');

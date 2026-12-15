@@ -267,12 +267,15 @@ the original checkout report on both attempts with Lean. Input fell from
 In a separate pilot with a 2,048-token limit, both groups scored **4/8**.
 These results depend on the model, the tasks and the response limit.
 
-The original study did not explicitly identify a complete report. At the
-higher limit the agent asked for an original in 6/8 attempts with full reports
-and 8/8 with Lean. A [separate control](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/agent-tasks/protocol.md#labeled-reports)
-labels each report as full or summarized and still permits rereads.
+**When the model knew which reports were complete**, both groups again
+scored **8/8**. In this [separate control](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/agent-tasks/protocol.md#labeled-reports),
+full reports used 27,768 tokens and Lean used 29,890 (**7.64% more**).
+Neither group requested a report it already had in full. The model requested
+the original after all six summaries. Lean reduced input by 1,546 tokens,
+but the model generated 3,668 more. These small studies show why a smaller
+tool response alone cannot predict total task usage.
 
-[Inspect the recorded calls](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/agent-tasks/receipts-8192.json).
+[Labeled results and calls](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/agent-tasks/README.md#labeled-report-control) · [Original calls](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/agent-tasks/receipts-8192.json).
 
 </details>
 

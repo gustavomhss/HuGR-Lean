@@ -216,12 +216,30 @@ test("README headline is backed by full tool outputs and keeps byte counts separ
   assert.match(evidence, /Direct non-interactive `gh`[^.]*keep the full log/);
   const [outputs, study] = evidence.split("<details>");
   assert.ok(outputs && study);
-  assert.doesNotMatch(intro + outputs, /41\.06%|18\.80%/);
+  assert.doesNotMatch(intro + outputs, /41\.06%|18\.80%|7\.64%/);
   assert.match(study, /<summary>.*Supporting study.*<\/summary>/);
   assert.ok(study.includes("41.06% fewer") && study.includes("18.80%"));
   assert.ok(study.includes("8/8") && study.includes("4/8"));
   assert.ok(study.includes("docs/benchmark/agent-tasks/README.md") && study.includes("</details>"));
   assert.match(evidence, /50,772 to 9,911 bytes of output, an 80\.48% reduction/);
+});
+
+test("labeled task totals in both READMEs match all archived calls", () => {
+  const folder = join(root, "docs/benchmark/agent-tasks");
+  const records: Record<string, { usage: { total_tokens: number } }> =
+    JSON.parse(readFileSync(join(folder, "receipts-8192-labeled.json"), "utf8"));
+  const total = (arm: string) => Object.entries(records)
+    .filter(([id]) => id.includes(`-${arm}-`))
+    .reduce((sum, [, call]) => sum + call.usage.total_tokens, 0);
+  const full = total("original");
+  const lean = total("lean");
+  const change = ((lean / full - 1) * 100).toFixed(2);
+  assert.ok(lean > full);
+  const readme = readFileSync(join(root, "README.md"), "utf8");
+  const results = readFileSync(join(folder, "README.md"), "utf8");
+  const pair = [full, lean].map(n => n.toLocaleString("en-US"));
+  assert.ok(readme.includes(`full reports used ${pair[0]} tokens and Lean used ${pair[1]} (**${change}% more**)`));
+  assert.ok(results.includes(`| All attempts | ${pair.join(" | ")} | -${change}% |`));
 });
 
 test("README support table states the native Kubernetes prerequisites and fallback", () => {
