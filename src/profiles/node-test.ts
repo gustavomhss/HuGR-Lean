@@ -1,4 +1,5 @@
 import type { Profile, Reduction } from "../core/types.js";
+import { tokenizeCommand } from "../core/command.js";
 import { lines } from "../core/lines.js";
 import { nativeProfile, reduction, uint } from "./runner-utils.js";
 
@@ -8,7 +9,8 @@ function match(argv: readonly string[]): boolean {
   for (const argument of argv.slice(2)) {
     if (argument.startsWith("-")) {
       if (paths) return false;
-      if (argument === "--test-reporter=tap" && !reporter) reporter = true;
+      if (!reporter && (argument === "--test-reporter=tap" ||
+          (argv[0] === "node" && argument === "--test-reporter=spec"))) reporter = true;
       else if (argument.startsWith("--test-concurrency=") && !concurrency) {
         const count = uint(argument.slice("--test-concurrency=".length));
         if (count === undefined || count === 0) return false;
@@ -56,7 +58,7 @@ function directive(name: string, value: string | undefined): "" | "SKIP" | "TODO
   return marker === "SKIP" || marker === "TODO" ? marker : undefined;
 }
 
-function parse(output: string): Reduction | undefined {
+function tap(output: string): Reduction | undefined {
   const rows = lines(output);
   let cursor = 0;
   function take(text: string): boolean {
@@ -143,5 +145,34 @@ function parse(output: string): Reduction | undefined {
   return reduction(rows.filter((_, index) => kept.has(index)));
 }
 
-// Selected-profile authoring seam; the lead registers the reviewed profile later.
-export const nodeTestProfile: Profile = nativeProfile("node-test", match, parse);
+// Spec has no opening plan. Only a complete flat run of silent passes with an
+// exact eight-line trailer gives us enough information to discard progress.
+function spec(output: string): Reduction | undefined {
+  if (!output.endsWith("\n") || /[\t\p{Cf}\p{Zl}\p{Zp}]/u.test(output)) return undefined;
+  const rows = lines(output);
+  const count = rows.length - 8;
+  if (count <= 0) return undefined;
+  for (let i = 0; i < count; i++) {
+    const text = rows[i]!.text;
+    const start = text.lastIndexOf(" (");
+    if (!text.startsWith("✔ ") || start <= 2 || !text.endsWith("ms)") ||
+        !text.slice(2, start).trim() || duration(text.slice(start + 2, -3)) === undefined) return undefined;
+  }
+  const footer = rows.slice(count);
+  const totals = [`tests ${count}`, "suites 0", `pass ${count}`, "fail 0", "cancelled 0", "skipped 0", "todo 0"];
+  if (totals.some((row, i) => footer[i]?.text !== `ℹ ${row}`)) return undefined;
+  const last = footer[7]!.text;
+  const prefix = "ℹ duration_ms ";
+  if (!last.startsWith(prefix) || duration(last.slice(prefix.length)) === undefined) return undefined;
+  return reduction(footer);
+}
+
+export const nodeTestProfile: Profile = nativeProfile("node-test", match, (output, observation) => {
+  const argv = tokenizeCommand(observation.command);
+  if (!argv || !match(argv)) return undefined;
+  if (output.startsWith("TAP version 13")) {
+    return argv.includes("--test-reporter=spec") ? undefined : tap(output);
+  }
+  if (argv[0] !== "node" || argv.includes("--test-reporter=tap")) return undefined;
+  return spec(output);
+});
