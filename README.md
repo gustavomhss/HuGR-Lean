@@ -195,6 +195,16 @@ The Kubernetes rows show the high and low results across four historical capture
 **Measured in bytes.** A [32-task grouped Turbo build](https://github.com/gustavomhss/HuGR-Lean/blob/4c1558e93c9f50858676545c84636342a61fa7fa/docs/PERFORMANCE-LEDGER.md#measured-records)
 went from 50,772 to 9,911 bytes of output, an 80.48% reduction.
 
+### Complete task costs
+
+In a [paired CI investigation study](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/agent-tasks/README.md),
+one model answered eight of eight tasks correctly in each condition at the
+higher generation budget. Full reports used 67,115 tokens across those tasks.
+Lean used 39,559 including follow-up reads. The two-job release decision used
+18.80% more with Lean. At the lower budget, each condition completed only
+four of eight attempts. The study used generated Node.js jobs and saved
+outputs, with no assumption about automatic filtering in your agent.
+
 ## Where it works
 
 | Setup | Supported route |

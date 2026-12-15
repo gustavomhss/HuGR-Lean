@@ -217,6 +217,11 @@ test("agent check distinguishes a real grouped shell search from enablement alon
   assert.equal(measured.probe, "grouped");
   assert.equal(measured.verify, "rg -n --no-heading --with-filename --color=never Software '" + sample + "'");
   assert.equal(measured.direct, "non-interactive");
+  // Node bootstrap settings make launch shims delegate to the original shell.
+  const native = await sandbox(t, { ...env, NODE_REDIRECT_WARNINGS: join(directory, "warnings.log"),
+    PATH: [directory, dirname(process.execPath), "/usr/bin", "/bin"].join(delimiter) });
+  const unchanged = JSON.parse((await native.run(launched)).stdout.toString());
+  assert.equal(unchanged.probe, "unchanged");
   await writeFile(fake, '#!/bin/sh\nprintf "unexpected-private-output\\n"\nexit 1\n');
   const failure = (await probe(launched)).stdout.toString();
   assert.equal(JSON.parse(failure).probe, "inconclusive");

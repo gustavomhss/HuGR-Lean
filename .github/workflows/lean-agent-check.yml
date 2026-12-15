@@ -25,12 +25,10 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run typecheck && npm run structure && npm run build
       - run: node scripts/agent-tasks/check.mjs
+      - run: node scripts/agent-tasks/replay.mjs
       - run: node --import tsx --test --test-concurrency=1 tests/cli.test.ts tests/cli-global.test.ts tests/architecture-ledger.test.ts tests/documentation-current.test.ts
   measure:
-    if: >-
-      github.run_attempt == 1 &&
-      (inputs.measure || (github.event.before == '578df5aa5f85f1cdb9fb5746090f243a11ce9ac4' &&
-      contains(github.event.head_commit.message, '[budget-study]')))
+    if: github.event_name == 'workflow_dispatch' && inputs.measure && github.run_attempt == 1
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -48,10 +46,9 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/installed" --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/published.tgz"
           export PATH="$RUNNER_TEMP/installed/node_modules/.bin:$PATH"
           node "$GITHUB_WORKSPACE/scripts/agent-tasks/check.mjs"
-          HUGR_LEAN_REAL_SHELL=/bin/bash node "$GITHUB_WORKSPACE/scripts/agent-tasks/prepare.mjs" "$RUNNER_TEMP/reports"
-      - name: Keep both budget studies on byte-identical inputs
+          HUGR_LEAN_REAL_SHELL=/bin/bash node "$GITHUB_WORKSPACE/scripts/agent-tasks/prepare.mjs" "$RUNNER_TEMP/smoke"
+      - name: Use frozen inputs for decision trials
         run: |
-          mv "$RUNNER_TEMP/reports" "$RUNNER_TEMP/smoke"
           mkdir "$RUNNER_TEMP/reports"
           mv "$RUNNER_TEMP/smoke" "$RUNNER_TEMP/reports/smoke"
           cp docs/benchmark/agent-tasks/captures.json "$RUNNER_TEMP/reports/captures.json"
