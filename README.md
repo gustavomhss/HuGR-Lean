@@ -15,7 +15,7 @@ A short search saved 28.57%. A failing Go test kept all 83 tokens.
 and after filtering. Model reasoning, replies and follow-up calls are outside
 that measurement.
 
-[Try Lean](#try-lean) · [Enable Lean](#enable-lean) · [Check your agent](#check-your-agent) · [Compare the outputs](https://humangr.com/orchestra/lean#showcase) · [Tool output benchmarks](#tool-output-benchmarks)
+[Try Lean](#try-lean) · [Run with Lean](#run-with-lean) · [Enable Lean](#enable-lean) · [Check your agent](#check-your-agent) · [Compare the outputs](https://humangr.com/orchestra/lean#showcase) · [Tool output benchmarks](#tool-output-benchmarks)
 
 The conservative filter keeps failed commands and unrecognized output intact.
 It only replaces output when the result is smaller and preserves the evidence
@@ -129,13 +129,39 @@ example.txt:
 For automatic filtering, use Bash or Zsh on macOS or Linux with Node.js 22.15+
 and the tools you want filtered on PATH. The search check needs `rg`.
 
+### Run with Lean
+
+Start one agent from a terminal with `hugr-lean launch -- <program> [args...]`.
+For example, if you already use Codex, run `npx --yes --package=hugr-lean hugr-lean launch -- codex`.
+Only that process tree receives Lean's shell entries. This leaves your shell startup files
+alone. Supported commands can still save original output locally in plaintext.
+
+Ask the agent to run `hugr-lean doctor --agent` in its usual shell tool. A harness
+that selects an absolute shell path can bypass the collector. Check the suggested
+search in the tool itself. Close the launched process and its children to finish.
+
+**Development build only.** The new `on --process --` spelling uses the same launcher.
+To persist activation for one Git repository, run `hugr-lean on --repo` there.
+For just the current branch use `hugr-lean on --repo --branch`. Both install shell
+startup blocks for your user. Eligibility follows the working directory and branch
+at command entry, including linked worktrees. Check `hugr-lean status --json`.
+Use `hugr-lean off --repo` to remove that rule or `hugr-lean off` to clear all rules.
+See [scope and cleanup](src/cli/MANUAL.md#git-scopes) before switching builds.
+
 ### Enable Lean
+
+The following steps enable filtering across repositories. Choose this option only
+if you want persistent activation for your login shell.
 
 **What changes when you enable Lean?** `hugr-lean on` adds marked blocks
 to your shell startup files. Some commands save original output locally in plaintext for
 [recovery](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/SECURITY.md#local-recovery-store).
 `hugr-lean off` disables filtering. Uninstalling the npm package alone leaves
-the shell setup and saved data in place. See the
+the shell setup and saved data in place. In a development build, preview cleanup with
+`hugr-lean uninstall --dry-run`. Run `hugr-lean uninstall` to remove verified shell setup.
+Add `--purge` only if you also want to delete saved originals in both default stores.
+Then open a fresh terminal and remove the global package with `npm uninstall -g hugr-lean`.
+See the
 [removal steps](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#uninstall).
 
 **1. Install and activate.** This installs the latest published registry version.

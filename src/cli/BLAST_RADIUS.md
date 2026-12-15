@@ -11,6 +11,10 @@
 - Inbound: package `bin` points to `dist/cli/index.js`; `tests/cli.test.ts` spawns the compiled entry. Clean-installed bin discovery remains a separate proof.
 - Harness shell selection invokes `dist/cli/shell.js`. Its POSIX relay owns the pipes that remain readable after the command group dies. Recheck real shell argv, exit metadata and both streams when changing the relay.
 - `src/cli/launch.ts` stages package-local shell entry points and sets `SHELL` and `PATH` for the launched process. Verify both routes with the compiled CLI and check executable modes in the installed tarball.
+- `activation-scope.ts` gates global capture per invocation. Verify repository identity, HEAD
+  changes, native fallback and managed terminal exclusions in `tests/activation-lifecycle.test.ts`
+  and `tests/cli-session-output.test.ts`. `installation.ts` records ownership for `uninstall.ts`.
+  Test restoration, conflicting edits and both recovery stores with isolated homes.
 - `src/cli/global.ts` appends Bash or Zsh PATH setup under the user's home and stages user-local shims. Verify startup file integrity, native tool lookup and both on/off states using `tests/cli-global.test.ts`.
 - Pod JSON uses an additive extension of the existing Docker prompt context, the configured Bash shell entry and the same document/pipe brokers. Its optional Linux bootstrap is compiled during activation and must decline to the native route when unavailable. A change can affect Docker hook coexistence, shell `PIPESTATUS`, inherited environment/signals/descriptors, native executable selection or nested pipelines even when the v2 view stays unchanged. Keep those regressions in the focused scope.
 - Outbound: [core filter](../core/index.ts), [profile registry](../profiles/index.ts) for doctor, [raw store/default directory](../raw/index.ts), Node filesystem reads of the package manifest, and stdin/stdout/stderr streams/arguments.

@@ -10,8 +10,8 @@ const marker = (body: string) => `\x1b]777;hugr-lean;test-token;${body}\x07`;
 const begin = (id: number, command: string, context = "") => marker(`begin;${id};${context};${command}`);
 const end = (id: number, code = 0) => marker(`end;${id};${code}`);
 
-async function render(input: string | Buffer, chunkSize: number): Promise<Buffer> {
-  const output = new SessionOutput("test-token");
+async function render(input: string | Buffer, chunkSize: number, admitted?: () => boolean): Promise<Buffer> {
+  const output = new SessionOutput("test-token", admitted);
   const result: Buffer[] = [];
   output.on("data", (chunk: Buffer) => result.push(chunk));
   const done = once(output, "end");
@@ -27,6 +27,7 @@ async function render(input: string | Buffer, chunkSize: number): Promise<Buffer
 test("session projects only complete Bun reports following their own successful status", async () => {
   for (const { command, output, expected } of captures.filter(capture => capture.expected)) {
     const frame = begin(1, command) + output + end(1);
+    assert.deepEqual(await render(frame, 1, () => false), Buffer.from(output));
     assert.deepEqual(await render("native\r\n" + frame + "$ ", 1), Buffer.from("native\r\n" + expected + "$ "));
     assert.deepEqual(await render(begin(1, command) + output + end(1, 1), 47), Buffer.from(output));
     assert.deepEqual(await render(begin(1, command) + output + end(2), 47), Buffer.from(output));

@@ -6,6 +6,7 @@ import { basename, isAbsolute } from "node:path";
 import { Writable, type Duplex } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { isatty } from "node:tty";
+import { currentActivation } from "./global.js";
 import { SessionOutput } from "./session-output.js";
 import { sessionPtyProgram } from "./session-pty.js";
 import { sessionActiveKey, sessionTokenKey } from "./session-hooks.js";
@@ -58,7 +59,7 @@ async function startTerminalSession(shell: string, args: readonly string[]): Pro
   const terminal = new Writable({
     write(chunk: Buffer, _encoding, done) { process.stdout.write(chunk, done); },
   });
-  const completion = pipeline(child.stdout!, new SessionOutput(token), terminal)
+  const completion = pipeline(child.stdout!, new SessionOutput(token, () => currentActivation().scope === "global"), terminal)
     .finally(() => control.end("1"));
   try {
     const [, code] = await Promise.all([completion, closed]);

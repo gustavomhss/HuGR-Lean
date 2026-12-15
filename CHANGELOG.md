@@ -3,6 +3,15 @@
 See the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
 for verified archive identities. Dated sections describe each release.
 
+## Unreleased
+
+- **Behavior change for the optional OpenCode adapter.** Default to conservative filtering
+  without storage. Select `mode: "summarize"` to retain the old summary and recovery behavior.
+- Expose `on --process --` through the existing launcher. Add Git repository and exact
+  branch scopes to persistent activation and report the selected scope in agent diagnostics.
+- Preview and remove generated shell setup with `uninstall`. Explicit `--purge` also removes
+  validated originals in both default stores. npm package removal stays a separate step.
+
 ## 0.13.0 — 2026-12-15
 
 ### Node spec test output

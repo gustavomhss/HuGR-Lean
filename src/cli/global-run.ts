@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, fstatSync, statSync } from "node:fs";
+import { existsSync, fstatSync } from "node:fs";
 import { dirname, isAbsolute, join } from "node:path";
 import { isatty } from "node:tty";
 import { tokenizeCommand } from "../core/command.js";
@@ -16,6 +16,7 @@ import { eslintTerminalReport } from "./eslint-terminal.js";
 import { runForegroundTerminal } from "./foreground-terminal.js";
 import { ghActionsTerminalReport } from "./gh-actions.js";
 import { globalPrograms, nativeBashExec } from "./global.js";
+import { activationStatus } from "./activation-scope.js";
 import { replaceProcess } from "./launch.js";
 import { npmRunTerminalReport } from "./npm-run.js";
 import { pnpmRunTerminalReport } from "./pnpm-run.js";
@@ -59,11 +60,6 @@ function admittedBun(args: readonly string[]): string | undefined {
   } catch { /* Leave unsupported sinks to Bun. */ }
 }
 
-function enabled(file: string): boolean {
-  try { return statSync(file).isFile(); }
-  catch { return false; }
-}
-
 async function main(): Promise<void> {
   const supplied = process.argv.slice(2);
   const shellEntry = supplied[0] === "--shell-entry";
@@ -81,7 +77,7 @@ async function main(): Promise<void> {
   const shell = program === "bash" || program === "sh" || shellEntry;
   const bunCapture = { HUGR_LEAN_BUN_ACTIVE: "1" };
   const alreadyLaunched = shell && !!process.env.HUGR_LEAN_LAUNCH_SHELL;
-  const active = !alreadyLaunched && enabled(state);
+  const active = !alreadyLaunched && activationStatus(state).active;
   // The native shell owns exec failures and shebangless executable fallback.
   // The constant script passes the selected executable and all arguments literally.
   const dispatcher = existsSync("/bin/bash") ? "/bin/bash" : "/bin/sh";

@@ -4,7 +4,7 @@ import { delimiter, isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { tokenizeCommand } from "../core/command.js";
-import { globalActivation, globalDirectory } from "./global.js";
+import { currentActivation, globalDirectory } from "./global.js";
 import { resolveProgram, shimDirectory, supportsProcessReplacement } from "./launch.js";
 
 const license = fileURLToPath(new URL("../../LICENSE", import.meta.url));
@@ -15,6 +15,7 @@ const launchPath = (name: "shell" | "bash" | "sh", dash: boolean) =>
 type Route = "SHELL" | "PATH bash" | "PATH sh";
 type Report = {
   activation: "on" | "off" | "unknown";
+  scope: string;
   route: Route | null;
   direct: "terminal" | "non-interactive";
   probe: "grouped" | "unchanged" | "unavailable" | "inconclusive";
@@ -25,7 +26,7 @@ type Report = {
 
 export async function diagnoseAgent(): Promise<Report> {
   const report: Report = {
-    activation: "unknown", route: null, direct: process.stdin.isTTY && process.stdout.isTTY && process.stderr.isTTY
+    activation: "unknown", scope: "unknown", route: null, direct: process.stdin.isTTY && process.stdout.isTTY && process.stderr.isTTY
       ? "terminal" : "non-interactive", probe: "unavailable", reason: "", next: "", verify: null,
   };
   const finish = (reason: string, next: string, probe: Report["probe"] = "unavailable"): Report =>
@@ -33,8 +34,9 @@ export async function diagnoseAgent(): Promise<Report> {
   if (!supportsProcessReplacement()) {
     return finish("Native activation is unavailable here.", "Use the explicit filter or Node.js 22.15+ on macOS or Linux.");
   }
-  try { report.activation = await globalActivation("status", []); }
-  catch { return finish("Cannot read the activation state.", "Check access to the Lean configuration directory."); }
+  const state = currentActivation();
+  report.activation = state.active ? "on" : state.scope === "unconfirmed" ? "unknown" : "off";
+  report.scope = state.scope;
 
   const root = globalDirectory(), paths = (process.env.PATH ?? "").split(delimiter);
   const inherited = process.env.SHELL;
@@ -52,6 +54,7 @@ export async function diagnoseAgent(): Promise<Report> {
   // Only exercise a known Lean entry. Never run an arbitrary SHELL value or turn Lean on for the probe.
   const match = candidates.find(([, path, known]) => path && isAbsolute(path) && known.includes(path));
   report.route = match?.[0] ?? null;
+  if (match && !match[1]!.startsWith(root + "/")) report.scope = match[1] === collector ? "explicit-shell" : "process";
   const command = flags + " '" + license + "'";
   const args = tokenizeCommand(command);
   if (args?.at(-1) !== license) {
@@ -68,9 +71,12 @@ export async function diagnoseAgent(): Promise<Report> {
     return finish("NODE_OPTIONS is set. Direct shims pass through.", "Retry without NODE_OPTIONS in an isolated shell.");
   }
   const shell = match?.[1];
-  if (!shell || (report.activation === "off" && shell.startsWith(root + "/"))) {
+  if (!shell || (!state.active && shell.startsWith(root + "/"))) {
+    if (!state.active && state.scope !== "off") {
+      return finish("Git scope is unmatched or unconfirmed.", "Check hugr-lean status --json from the agent's working directory.");
+    }
     return report.activation === "off"
-      ? finish("Global activation is off.", "Run hugr-lean on and start the agent from a new shell.")
+      ? finish("Global activation is off.", "Start one process with hugr-lean launch -- <program>.")
       : finish("No Lean shell entry selected via SHELL or PATH.", "Restart the agent from an activated shell or use hugr-lean launch -- <program>.");
   }
 
@@ -92,7 +98,7 @@ export async function diagnoseAgent(): Promise<Report> {
 
 export function describeAgent(report: Report): string {
   return [
-    `Lean global: ${report.activation} | probe route: ${report.route ?? "none"} | caller: ${report.direct}`,
+    `Lean global: ${report.activation} | scope: ${report.scope} | probe route: ${report.route ?? "none"} | caller: ${report.direct}`,
     `Search probe: ${report.probe}. ${report.reason}`,
     report.next,
     ...(report.verify ? ["Run just this line as a separate agent shell call:", report.verify,
