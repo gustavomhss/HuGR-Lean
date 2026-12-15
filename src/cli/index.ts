@@ -157,7 +157,11 @@ async function main(): Promise<void> {
   }
   else if (command === "on" || command === "off" || command === "status") {
     const { globalActivation } = await import("./global.js");
-    await write(`${await globalActivation(command, args)}\n`);
+    const state = await globalActivation(command, args);
+    await write(`${state}\n`);
+    if (state === "on" && process.env.NODE_OPTIONS) {
+      process.stderr.write("hugr-lean: NODE_OPTIONS is set. Direct commands like rg keep their original output in this shell. Try the demo in a shell without NODE_OPTIONS.\n");
+    }
   }
   else throw new Error("Usage: hugr-lean --version|version|doctor|on [--terminal]|off|status|terminal|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|recover kubectl-pods-json < view.txt|raw list|get ID|purge [--directory path]|recall ID [--lines A-B | --find TEXT] [--directory path]");
 }

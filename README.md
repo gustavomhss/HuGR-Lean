@@ -1,39 +1,26 @@
 # HuGR-Lean
 
-**Make more room for the task in your coding agent's context window.**
+**Up to 90% fewer tokens in tool output.**
 
-Every search, build, and test sends tool output back to the language model. Repeated paths,
-progress messages, and verbose reports accumulate alongside the code, instructions, and
-decisions the agent needs to keep working. HuGR-Lean compacts supported output before it reaches
-the model. Developers set it up once and keep using the same commands and tools.
+Give your coding agent more room to think. HuGR-Lean groups repetitive test results,
+paths and log lines locally, without an extra model call. In one Node.js run, the
+report for 62 passing tests went from **3,406 tokens to 54**. A failed Go test
+kept all 83 tokens, including the diagnostic.
 
-Lean runs locally as a standalone tool. It applies rules for recognized formats and preserves the
-evidence required by each format. The conservative filter passes through failed commands and
-output it cannot validate, and uses a replacement only when it is smaller.
+[Compare the outputs](https://humangr.com/orchestra/lean#showcase) · [See benchmarks](#tool-output-benchmarks) · [Install Lean](#install)
+
+Lean runs as a standalone tool. It recognizes supported formats and preserves the
+evidence required by each format. The conservative filter keeps failed commands
+and unrecognized output intact. It only replaces output when the result is smaller.
 Native filtering operates at the process boundary: one Lean wrapper, unchanged commands,
 no coding-agent hook, adapter or permission-policy changes. An unqualified output boundary
 keeps the original bytes. See the [native process contract](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/NATIVE-PROCESS-CONTRACT.md).
 
 ## Install
 
-The latest verified publication is [v0.11.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0). The unversioned npm install
-command selects the latest published registry version; later delivery-source
-changes do not automatically change the installed artifact.
-Check `hugr-lean --version` and the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
-for the exact artifact and its qualification status.
-
-Version 0.10.2 consolidates routine test successes and repeated IaC event fields.
-The [report reduction measurements](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/READABLE-REPORTS-REDUCTION.md)
-keep the original case set, include recovery footers and distinguish byte savings
-from token or task-cost measurements.
-
-Version 0.11.0 adds bounded exact Jest JSON, grouped Turbo and Docker
-replica views plus the mixed-failure TAP admission guard. See the
-[feature ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/FEATURES.md) and
-[performance evidence](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/PERFORMANCE-LEDGER.md).
-The new Docker grouping is only on the qualified explicit shell route; existing
-global behavior is unchanged. The [0.11.0 publication receipt](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md#published-0110--artifact-identity)
-binds these changes to the checked registry archive.
+The command below installs the latest published registry version. Compare
+`hugr-lean --version` with the [verified releases](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
+to see which features and checks apply to your installation.
 
 On macOS or Linux with Node.js 22.15 or newer, put the direct tools you want filtered on PATH.
 The example below also requires `rg` on PATH.
@@ -46,7 +33,6 @@ hugr-lean --version
 hugr-lean on
 ```
 
-To select the last verified publication explicitly, use `npm install -g hugr-lean@0.11.0`.
 Activation adds marked entries to your shell startup files. Open a new normal
 terminal to load them.
 
@@ -61,7 +47,8 @@ printf '%s\n' 'lean-demo alpha' 'lean-demo beta' > "$lean_demo_dir/example.txt"
 rg -n --no-heading --with-filename --color=never 'lean-demo' "$lean_demo_dir/example.txt"
 ```
 
-Status prints `on`. Lean shows the file path once and keeps both numbered matches:
+`on` means Lean is enabled. To confirm that this search was filtered, look for
+one file path followed by both numbered matches.
 
 ```text
 …/example.txt:
@@ -69,11 +56,17 @@ Status prints `on`. Lean shows the file path once and keeps both numbered matche
 2:lean-demo beta
 ```
 
-If the path repeats on each line, check that the terminal loaded the
+If the path repeats, run `command -v rg` in the same terminal. After
 [activation](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#global-activation)
-and that both output streams go to the terminal. An exported `RIPGREP_CONFIG_PATH`
-keeps ripgrep native. If you installed `rg` after enabling Lean, run `hugr-lean on`
-again to register it.
+the path should end in `hugr-lean/global/bin/rg`. If you installed `rg` later,
+run `hugr-lean on` again and open a new terminal.
+
+- A nonempty `NODE_OPTIONS` makes Lean pass direct commands such as `rg` through
+  unchanged. Try the demo in a shell without that variable. You can leave your
+  project settings intact.
+- A nonempty `RIPGREP_CONFIG_PATH` also keeps the original search output.
+- Run the search directly with input and both output streams connected to the
+  terminal.
 
 ### 3. Turn it off
 
@@ -93,6 +86,32 @@ For direct interactive Bun commands, use `hugr-lean on --terminal` to activate L
 managed shell. System Ruby is required. Run Bun normally inside that shell. The
 [CLI manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#global-activation) covers direct commands, progress, failure
 passthrough, and complete setup and removal instructions.
+
+## Tool output benchmarks
+
+Highly repetitive logs can shrink by 90% or more. Results vary by command, workload
+and tokenizer. These measurements count the full displayed output. Total task usage
+also depends on model replies, follow-up calls and retrieval of the original log.
+
+| Workload | Original tokens | With Lean | Fewer tokens |
+| --- | ---: | ---: | ---: |
+| Node.js · 62 passing tests · [original](https://humangr.com/reference/engineering/lean-site-example/original.log) and [summary](https://humangr.com/reference/engineering/lean-site-example/lean.log) | 3,406 | 54 | 98.41% |
+| [GitHub Actions](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49301811342/job/151712112551) · one jq matrix log, managed Linux Bash | 2,034,193 | 3,291 | 99.84% |
+| [Docker replicas](https://github.com/gustavomhss/HuGR-Lean/blob/4c1558e93c9f50858676545c84636342a61fa7fa/docs/benchmark/docker-replica-summary.md) · five explicit Linux Bash captures, two unchanged | 9,290 | 2,246 | 75.82% |
+| [Go tests](https://github.com/gustavomhss/HuGR-Lean/tree/v0.11.0/fixtures/utility/go/captures/cold) · verbose run with a skip | 746 | 185 | 75.20% |
+| [HTTP JSON](https://github.com/gustavomhss/HuGR-Lean/blob/v0.8.0/docs/benchmark/EXTENSION-RESULTS.md#http-json) · six historical responses | 67,281 | 16,381 | 75.65% |
+| [Kubernetes Pods](https://github.com/gustavomhss/HuGR-Lean/blob/v0.8.0/docs/benchmark/EXTENSION-RESULTS.md#kubernetes-pod-json) · cart, kubectl 1.37.0, historical | 39,161 | 9,269 | 76.33% |
+| Kubernetes Pods · dispatch, kubectl 1.32.2, historical | 35,987 | 11,833 | 67.12% |
+| [ripgrep](https://humangr.com/orchestra/lean#showcase) · four matches in one file | 63 | 45 | 28.57% |
+| [Go test failure](https://github.com/gustavomhss/HuGR-Lean/tree/v0.11.0/fixtures/utility/go/captures/failure) · original preserved | 83 | 83 | 0.00% |
+
+The Node.js, Go and ripgrep examples replay saved output with the published 0.11.0
+CLI and count tokens locally with `o200k_base`. GitHub Actions and Docker use the
+[0.11.0 release checks](https://github.com/gustavomhss/HuGR-Lean/blob/4c1558e93c9f50858676545c84636342a61fa7fa/docs/DISTRIBUTION.md#published-0110--artifact-identity).
+The Kubernetes rows show the high and low results across four historical captures.
+
+**Measured in bytes.** A [32-task grouped Turbo build](https://github.com/gustavomhss/HuGR-Lean/blob/4c1558e93c9f50858676545c84636342a61fa7fa/docs/PERFORMANCE-LEDGER.md#measured-records)
+went from 50,772 to 9,911 bytes of output, an 80.48% reduction.
 
 ## Where it works
 
@@ -163,6 +182,18 @@ runner, Git status, ripgrep, and linters such as Biome and Ruff. It also support
 file listings, and browser accessibility snapshots through compatible CLI or host inputs. The
 [coverage inventory](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/COVERAGE.md) lists formats and their requirements. Each integration
 determines which tool results reach the engine.
+
+[Version 0.11.0](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md#published-0110--artifact-identity)
+added support for specific Jest JSON and grouped Turbo reports. Docker replica
+grouping requires an explicit Linux Bash `hugr-lean-shell` invocation. Lean keeps
+mixed-failure TAP output intact when the summary would save too little space.
+See the [feature list](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/FEATURES.md)
+and [measurements by workload](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/PERFORMANCE-LEDGER.md).
+
+Version 0.10.2 consolidated routine test successes and repeated IaC event fields.
+The [report measurements](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/READABLE-REPORTS-REDUCTION.md)
+count displayed bytes including recovery instructions. Total task costs depend
+on the model and any follow-up calls.
 
 [Version 0.7.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.7.0) expands interactive
 coverage with supported Bun installs, builds and tests, verbose `tsc` and `tsgo` builds,
