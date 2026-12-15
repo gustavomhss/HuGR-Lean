@@ -11,7 +11,7 @@ with 62 passing Node.js tests went from **3,406 tokens to 54 (98.41% fewer)**.
 A short search saved 28.57%. A failed Go test kept all 83 tokens. These figures
 measure tool output only. Total task usage can increase with follow-up calls.
 
-[Install Lean](#install) · [Try it in your agent](#two-minute-agent-check) · [Compare the outputs](https://humangr.com/orchestra/lean#showcase) · [See benchmarks](#tool-output-benchmarks)
+[Install Lean](#install) · [Check your agent](#check-your-agent) · [Two-minute demo](#two-minute-agent-check) · [Compare the outputs](https://humangr.com/orchestra/lean#showcase) · [See benchmarks](#tool-output-benchmarks)
 
 The conservative filter keeps failed commands and unrecognized output intact.
 It only replaces output when the result is smaller and preserves the evidence
@@ -93,6 +93,33 @@ managed shell. System Ruby is required. Run Bun normally inside that shell. The
 [CLI manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#global-activation) covers direct commands, progress, failure
 passthrough, and complete setup and removal instructions.
 
+## Check your agent
+
+**Source preview.** This command is new since the 0.11.0 npm release. With
+0.11.0, use the [two-minute demo](#two-minute-agent-check) below.
+
+Ask your agent to run this in its usual shell tool.
+
+```sh
+hugr-lean doctor --agent
+```
+
+The report separates global activation from an actual search through a detected
+Lean shell. It prints a ready-to-run ripgrep command against Lean’s own license.
+Run that line by itself in a second call to the **same agent tool**. Check the
+tool output before the agent summarizes it.
+
+| What the tool shows | What it means |
+| --- | --- |
+| One path, then matches on lines 6, 7, 9 and 13 | This search was grouped. |
+| The path on every match | The original search reached the tool unchanged. |
+| Missing matches, errors or unexpected output | Inconclusive. Check the diagnostic’s next step. |
+
+A child shell can group a search even if the agent bypasses it. Coverage also
+varies by command. Direct non-interactive `gh` calls keep the original log.
+See the [diagnostic details](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#agent-activation-check)
+for machine-readable output and limitations.
+
 ## Two-minute agent check
 
 **1. See what the filter does.** After installing Lean, ask your agent to run
@@ -167,6 +194,16 @@ The Kubernetes rows show the high and low results across four historical capture
 
 **Measured in bytes.** A [32-task grouped Turbo build](https://github.com/gustavomhss/HuGR-Lean/blob/4c1558e93c9f50858676545c84636342a61fa7fa/docs/PERFORMANCE-LEDGER.md#measured-records)
 went from 50,772 to 9,911 bytes of output, an 80.48% reduction.
+
+### Complete task costs
+
+In a [paired CI investigation study](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/agent-tasks/README.md),
+one model answered eight of eight tasks correctly in each condition at the
+higher generation budget. Full reports used 67,115 tokens across those tasks.
+Lean used 39,559 including follow-up reads. The two-job release decision used
+18.80% more with Lean. At the lower budget, each condition completed only
+four of eight attempts. The study used generated Node.js jobs and saved
+outputs, with no assumption about automatic filtering in your agent.
 
 ## Where it works
 

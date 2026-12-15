@@ -15,7 +15,7 @@ const marker = "# >>> hugr-lean PATH >>>";
 const shellMarker = "# >>> hugr-lean SHELL >>>";
 type ShellRoute = { version: 1; native: string; program: "bash" | "zsh"; entry: string };
 
-function globalDirectory(): string {
+export function globalDirectory(): string {
   const config = process.env.XDG_CONFIG_HOME;
   return join(config && isAbsolute(config) ? config : join(homedir(), ".config"), "hugr-lean", "global");
 }

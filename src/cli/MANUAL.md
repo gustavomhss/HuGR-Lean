@@ -25,6 +25,7 @@ hugr-lean raw list [--directory PATH]
 hugr-lean raw get ID [--directory PATH]
 hugr-lean raw purge [--directory PATH]
 hugr-lean doctor
+hugr-lean doctor --agent [--json]
 hugr-lean --version
 ```
 - For a source checkout, run `npm run build`, then `node dist/cli/index.js` with these arguments. The manifest declares bin `hugr-lean` at that compiled path; brackets above mark optional arguments.
@@ -40,7 +41,7 @@ hugr-lean --version
 - `raw list` writes a JSON array plus LF; entries contain `id`, `createdAt`, and serialized `bytes`. Successful `raw purge` writes nothing and removes validated records, including unexpired ones; unrelated files survive.
 - `raw get ID` writes stored text as UTF-8 with no added newline; an empty stored string succeeds. Missing/expired records produce empty stdout, `unavailable\n` on stderr, and exit 2.
 - `--version` or `version` writes package version plus LF. `doctor` writes JSON plus LF with `version`, `node`, registry `profiles` IDs, `defaultRawDirectory` and installed `pluginURL`; use that URL in OpenCode config. It performs no host checks or raw-directory creation.
-- Process exit 0 means successful command, including filter passthrough for a nonzero observed exit; 1 means argument, I/O, storage, or version failure with an error message plus LF on stderr; 2 is unavailable raw get/recall. Doctor/version reject extra arguments.
+- Process exit 0 means successful command, including filter passthrough for a nonzero observed exit; 1 means argument, I/O, storage, or version failure with an error message plus LF on stderr; 2 is unavailable raw get/recall. Doctor and version reject unsupported arguments.
 - Raw defaults are 64 MiB serialized records and seven-day lazy TTL. Callers must restrict ACLs on every OS; see [raw manual](../raw/MANUAL.md) and [coverage](../../docs/COVERAGE.md) for the implemented-versus-installed evidence boundary.
 
 - `recall ID` prints the stored original, or a 1-based inclusive `A-B`, `A-` or `A` line range.
@@ -53,6 +54,34 @@ hugr-lean --version
   same custom `--directory` as the writer. Missing, expired or evicted IDs exit 2 with `unavailable`.
   A line slice joins selected LF-delimited lines and is not a byte-range download. Recalling to
   another program or model exposes the returned text there.
+
+## Agent activation check
+
+Run `hugr-lean doctor --agent` inside the agent’s shell tool. This diagnostic
+is available in the current source after 0.11.0. It does not activate Lean,
+edit startup files, install components or use the network. It may start a
+registered shell and ripgrep, so normal shell initialization still applies.
+
+The diagnostic reads the global flag separately from shell selection. A
+process started by `hugr-lean launch` can be active with the global flag off.
+An existing agent may still use its old PATH after global activation.
+The probe prefers a known Lean SHELL entry, then a managed Bash or sh on PATH.
+It runs one fixed search of the installed LICENSE with separate output streams.
+It compares the full output with the expected four rows. Failed, noisy or
+unexpected output is inconclusive. The child’s stderr and environment values
+are never copied to the report. The printed command includes the local
+installation path.
+
+With `--json`, read `activation` (on, off, unknown), `route` (SHELL, PATH bash,
+PATH sh or null), `direct` (terminal or non-interactive), `probe` (grouped,
+unchanged, unavailable or inconclusive), `reason`, `next` and `verify`.
+Exit zero means the diagnostic completed. It does not guarantee filtering.
+The probe’s child has its own streams. The calling agent might use an absolute
+shell, merge outputs or call a producer directly. When `verify` is present,
+run it as a separate ordinary agent tool call and inspect that tool’s output.
+One path followed by four numbered rows means grouping. Four repeated paths
+mean passthrough. Any other response is inconclusive. This tests only ripgrep.
+Direct non-interactive GitHub CLI invocations remain unfiltered.
 
 ## Native shell selection
 
