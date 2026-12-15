@@ -141,3 +141,20 @@ the complete search to `cat` and preserve the client's representation of
 empty output after redirection. These checks cover this fixture only.
 They do not qualify interactive sessions, remote execution, other shell
 modes, all sandbox policies or a published client release.
+
+## Local evidence on Intel macOS
+
+Both experiments used a packed install of Lean at `312d54b4590c2bf1cbb4dd29ea7706e1c4ec0cc7`.
+The local client patches are external to this repository. Reproducing the
+selected rows requires those experimental patches in addition to the linked
+upstream sources. The installed versions remain on hold.
+
+| Local run | Native bytes | Process only | Process and selected entry | Reconstructed | Missing file |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [Codex 0.152.0](https://github.com/openai/codex/tree/316795b3cf2a45e90d121d9f46499d4658b2645c) debug binary, account /bin/zsh | 103 | 103 | 68 | 103 identical | identical diagnostic, exit 2 |
+| [OpenCode 1.19.4](https://github.com/anomalyco/opencode/tree/148842ef7cb1bc34192b3fff57d0f9721ab9c801) source under Bun 1.4.4, fixed /bin/sh | 103 | 103 | 68 | 103 identical | identical diagnostic, exit 2 |
+
+In both selected runs the pipe returned all 103 bytes. Redirection produced
+the same empty result as the native control (OpenCode displays `(no output)`).
+The provider was a deterministic local fixture. No task-level savings or
+coverage of other commands can be inferred from this single reversible search.

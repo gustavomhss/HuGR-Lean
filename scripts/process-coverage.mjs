@@ -96,7 +96,8 @@ async function codex(command, enabled, selected) {
     return result;
   } finally {
     server.close();
-    await rm(root, { recursive: true, force: true });
+    // A host background task can briefly outlive its CLI while the temporary home drains.
+    await rm(root, { recursive: true, force: true, maxRetries: 6, retryDelay: 100 });
   }
 }
 
