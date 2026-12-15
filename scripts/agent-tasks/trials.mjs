@@ -30,8 +30,8 @@ export function usage(u) {
   return { input: u.prompt_tokens, output: u.completion_tokens };
 }
 
-export async function trial(task, arm, captures, send, record, { labeled = false } = {}) {
-  const messages = [{ role:'system', content:system }, { role:'user', content:task.question }];
+export async function trial(task, arm, captures, send, record, { labeled = false, instructions = system } = {}) {
+  const messages = [{ role:'system', content:instructions }, { role:'user', content:task.question }];
   const read = (job, original) => {
     const data = captures[job];
     const text = data[original ? 'original' : arm];
@@ -58,11 +58,12 @@ export async function trial(task, arm, captures, send, record, { labeled = false
     if (action === null || typeof action !== 'object' || Array.isArray(action)) return 'invalid';
     const [key] = Object.keys(action);
     if (key !== 'read' && key !== 'original') {
-      const both = ['checkout','refunds'].every(job => record.reads.some(x => x.job === job));
-      return isDeepStrictEqual(action, task.expected) && (task.id !== 'release' || both) ? 'correct' : 'wrong';
+      const required = task.required ?? (task.id === 'release' ? ['checkout','refunds'] : [task.start]);
+      const inspected = required.every(job => record.reads.some(x => x.job === job));
+      return isDeepStrictEqual(action, task.expected) && inspected ? 'correct' : 'wrong';
     }
     if (step === 3) return 'read-limit';
-    if (Object.keys(action).length !== 1 || !['checkout','refunds'].includes(action[key])) return 'invalid';
+    if (Object.keys(action).length !== 1 || typeof action[key] !== 'string' || !Object.hasOwn(captures, action[key])) return 'invalid';
     messages.push({role:'assistant',content:reply.content});
     read(action[key], key === 'original');
   }
