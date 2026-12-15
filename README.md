@@ -6,7 +6,7 @@
 using deterministic rules for each supported format. It makes no model calls
 and works without Orchestra, a beta invite or an agent plugin.
 
-A Node.js report with 62 passing tests went from **3,406 tokens to 54
+With Lean 0.11.0, a Node.js report with 62 passing tests went from **3,406 tokens to 54
 (98.41% fewer)**. Lean kept the pass count and total duration and omitted
 individual test names and timings.
 A short search saved 28.57%. A failing Go test kept all 83 tokens.
@@ -26,9 +26,48 @@ keeps the original bytes. See the [native process contract](https://github.com/g
 
 ## Try Lean
 
+**Run six passing tests, then add a failure.** Lean 0.12.1 summarizes the
+passes and keeps the failed report intact. Look for `# pass 6` and
+`Failure unchanged`.
+
 Paste this into Bash or Zsh with Node.js 22.15+ and npm. `npx` downloads and
-caches Lean if needed. This filters two sample lines without installing Lean
-globally, editing shell startup files or running ripgrep.
+caches Lean if needed. The demo uses a temporary directory, requires no global
+install and leaves your shell startup files unchanged.
+
+```sh
+(
+  work=$(mktemp -d) && cd "$work" || exit 1
+  printf '%s\n' 'const test = require("node:test")' \
+    'for (let i=1; i<=6; i++) test("checkout " + i, () => {})' > demo.cjs
+  for run in pass fail; do
+    code=0
+    node --test --test-reporter=tap demo.cjs > "$run.log" || code=$?
+    npx --yes hugr-lean@0.12.1 filter --command 'node --test --test-reporter=tap demo.cjs' \
+      --complete --exit-code "$code" < "$run.log" > "$run.out" || exit 1
+    if [ "$run" = pass ]; then
+      echo 'test("refund", () => { throw Error("refund declined") })' >> demo.cjs
+    fi
+  done
+  cat pass.out
+  [ "$code" -eq 1 ] && cmp fail.log fail.out && echo 'Failure unchanged'
+  grep '^ok 3 ' pass.log
+  echo "Originals in $work"
+)
+```
+
+- **Reduced.** Look for `# pass 6` without the six test names.
+- **Preserved.** The second run adds a failing test. `Failure unchanged` means
+  the runner exited with code 1 and the two reports matched byte for byte.
+- **Recovered.** `ok 3 - checkout 3` comes from the original report. The demo
+  saves plain text in the printed temporary directory. Open `fail.log` there
+  to see the full error. Keep the directory for the optional
+  [agent check](#two-minute-agent-check) or delete it when done.
+
+<details>
+<summary>Try a two-line search instead · Bash, Zsh or PowerShell</summary>
+
+In Bash or Zsh, filter these two sample lines without running ripgrep.
+For Windows, use the [PowerShell example](https://humangr.com/orchestra/lean#try-lean).
 
 ```sh
 printf '%s\n' 'example.txt:1:lean-demo alpha' 'example.txt:2:lean-demo beta' |
@@ -44,9 +83,7 @@ example.txt:
 2:lean-demo beta
 ```
 
-Try the [PowerShell example](https://humangr.com/orchestra/lean#try-lean) or
-[run six tests and compare a failure byte for byte](#two-minute-agent-check).
-Both work with automatic filtering off.
+</details>
 
 ## Install
 
@@ -154,42 +191,13 @@ for machine-readable output and limitations.
 
 ## Two-minute agent check
 
-**1. Try the filter directly.** Run this in Bash or Zsh with Node.js 22.15+ and
-npm, or ask your agent to run it and inspect the tool output. `npx` can download
-and cache Lean. The demo writes its reports to a temporary directory and works
-without global installation or activation.
+Run the [six-test demo](#try-lean) in your agent’s shell and inspect the tool
+output before reading the agent’s reply. The demo calls Lean explicitly, so
+it also works with automatic filtering off.
 
-```sh
-(
-  work=$(mktemp -d) && cd "$work" || exit 1
-  printf '%s\n' 'const test = require("node:test")' \
-    'for (let i=1; i<=6; i++) test("checkout " + i, () => {})' > demo.cjs
-  for run in pass fail; do
-    code=0
-    node --test --test-reporter=tap demo.cjs > "$run.log" || code=$?
-    npx --yes hugr-lean@0.12.1 filter --command 'node --test --test-reporter=tap demo.cjs' \
-      --complete --exit-code "$code" < "$run.log" > "$run.out" || exit 1
-    if [ "$run" = pass ]; then
-      echo 'test("refund", () => { throw Error("refund declined") })' >> demo.cjs
-    fi
-  done
-  cat pass.out
-  [ "$code" -eq 1 ] && cmp fail.log fail.out && echo 'Failure unchanged'
-  grep '^ok 3 ' pass.log
-  echo "Originals in $work"
-)
-```
-
-- **Reduced.** Look for `# pass 6` without the six test names.
-- **Preserved.** The second run adds a failing test. `Failure unchanged` means
-  the runner exited with code 1 and the two reports matched byte for byte.
-- **Recovered.** `ok 3 - checkout 3` comes from the original report. The demo
-  saves plain text in the printed temporary directory. Open `fail.log` there
-  to see the full error. You can delete the demo directory when done.
-
-**2. Optional · Check automatic filtering.** After you [enable Lean](#enable-lean), replace
-`/path/from/above` with the printed directory. Ask your agent to run just this
-command using its usual shell tool, with ripgrep installed.
+**Check automatic filtering separately.** After you [enable Lean](#enable-lean), replace
+`/path/from/above` with the directory printed by the demo. Ask your agent to run
+just this command using its usual shell tool, with ripgrep installed.
 
 ```sh
 rg -n --no-heading --with-filename --color=never 'test' /path/from/above/demo.cjs
@@ -208,17 +216,17 @@ the same input. The savings depend on the format, the amount of repetition
 and the tokenizer. For example, Lean can show a file path once and keep all
 four matching lines. An unchanged result counts as zero savings.
 
-| Workload | Original tokens | With Lean | Fewer tokens |
-| --- | ---: | ---: | ---: |
-| Node.js · 62 passing tests · [original](https://humangr.com/reference/engineering/lean-site-example/original.log) and [summary](https://humangr.com/reference/engineering/lean-site-example/lean.log) | 3,406 | 54 | 98.41% |
-| [GitHub Actions](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49301811342/job/151712112551) · one jq matrix log, managed Linux Bash | 2,034,193 | 3,291 | 99.84% |
-| [Docker replicas](https://github.com/gustavomhss/HuGR-Lean/blob/4c1558e93c9f50858676545c84636342a61fa7fa/docs/benchmark/docker-replica-summary.md) · five explicit Linux Bash captures, two unchanged | 9,290 | 2,246 | 75.82% |
-| [Go tests](https://github.com/gustavomhss/HuGR-Lean/tree/v0.11.0/fixtures/utility/go/captures/cold) · verbose run with a skip | 746 | 185 | 75.20% |
-| [HTTP JSON](https://github.com/gustavomhss/HuGR-Lean/blob/v0.8.0/docs/benchmark/EXTENSION-RESULTS.md#http-json) · six historical responses | 67,281 | 16,381 | 75.65% |
-| [Kubernetes Pods](https://github.com/gustavomhss/HuGR-Lean/blob/v0.8.0/docs/benchmark/EXTENSION-RESULTS.md#kubernetes-pod-json) · cart, kubectl 1.37.0, historical | 39,161 | 9,269 | 76.33% |
-| Kubernetes Pods · dispatch, kubectl 1.32.2, historical | 35,987 | 11,833 | 67.12% |
-| [ripgrep](https://humangr.com/orchestra/lean#showcase) · four matches in one file | 63 | 45 | 28.57% |
-| [Go test failure](https://github.com/gustavomhss/HuGR-Lean/tree/v0.11.0/fixtures/utility/go/captures/failure) · original preserved | 83 | 83 | 0.00% |
+| Workload | Lean version | Original tokens | With Lean | Fewer tokens |
+| --- | --- | ---: | ---: | ---: |
+| Node.js · 62 passing tests · [original](https://humangr.com/reference/engineering/lean-site-example/original.log) and [summary](https://humangr.com/reference/engineering/lean-site-example/lean.log) | 0.11.0 | 3,406 | 54 | 98.41% |
+| [GitHub Actions](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49301811342/job/151712112551) · one jq matrix log, managed Linux Bash | 0.11.0 | 2,034,193 | 3,291 | 99.84% |
+| [Docker replicas](https://github.com/gustavomhss/HuGR-Lean/blob/4c1558e93c9f50858676545c84636342a61fa7fa/docs/benchmark/docker-replica-summary.md) · five explicit Linux Bash captures, two unchanged | 0.11.0 | 9,290 | 2,246 | 75.82% |
+| [Go tests](https://github.com/gustavomhss/HuGR-Lean/tree/v0.11.0/fixtures/utility/go/captures/cold) · verbose run with a skip | 0.11.0 | 746 | 185 | 75.20% |
+| [HTTP JSON](https://github.com/gustavomhss/HuGR-Lean/blob/v0.8.0/docs/benchmark/EXTENSION-RESULTS.md#http-json) · six historical responses | 0.7.0 dev · [PR #191](https://github.com/gustavomhss/HuGR-Lean/pull/191) | 67,281 | 16,381 | 75.65% |
+| [Kubernetes Pods](https://github.com/gustavomhss/HuGR-Lean/blob/v0.8.0/docs/benchmark/EXTENSION-RESULTS.md#kubernetes-pod-json) · cart, kubectl 1.37.0, historical | 0.7.0 dev · [a79d7560](https://github.com/gustavomhss/HuGR-Lean/blob/4c1558e93c9f50858676545c84636342a61fa7fa/docs/benchmark/kubectl-pods-json-v2-k3-r2-results-2026-12-07.md) | 39,161 | 9,269 | 76.33% |
+| Kubernetes Pods · dispatch, kubectl 1.32.2, historical | 0.7.0 dev · a79d7560 | 35,987 | 11,833 | 67.12% |
+| [ripgrep](https://humangr.com/orchestra/lean#showcase) · four matches in one file | 0.11.0 | 63 | 45 | 28.57% |
+| [Go test failure](https://github.com/gustavomhss/HuGR-Lean/tree/v0.11.0/fixtures/utility/go/captures/failure) · original preserved | 0.11.0 | 83 | 83 | 0.00% |
 
 **GitHub Actions scope.** The 99.84% result came from one matrix log captured
 in a managed Linux Bash shell. Direct non-interactive `gh` calls outside that
@@ -228,13 +236,15 @@ setup keep the full log, including those made by coding agents.
 The Node.js, Go and ripgrep examples replay saved output with the published 0.11.0
 CLI and count tokens locally with `o200k_base`. GitHub Actions and Docker use the
 [0.11.0 release checks](https://github.com/gustavomhss/HuGR-Lean/blob/4c1558e93c9f50858676545c84636342a61fa7fa/docs/DISTRIBUTION.md#published-0110--artifact-identity).
-The Kubernetes rows show the high and low results across four historical captures.
+The HTTP and Kubernetes measurements used development builds with 0.7.0 in
+their package metadata. The Kubernetes rows show the high and low results
+across four historical captures.
 
-**Measured in bytes.** A [32-task grouped Turbo build](https://github.com/gustavomhss/HuGR-Lean/blob/4c1558e93c9f50858676545c84636342a61fa7fa/docs/PERFORMANCE-LEDGER.md#measured-records)
+**Measured in bytes with Lean 0.11.0.** A [32-task grouped Turbo build](https://github.com/gustavomhss/HuGR-Lean/blob/4c1558e93c9f50858676545c84636342a61fa7fa/docs/PERFORMANCE-LEDGER.md#measured-records)
 went from 50,772 to 9,911 bytes of output, an 80.48% reduction.
 
 <details>
-<summary><strong>Supporting study · Complete tasks with one model</strong></summary>
+<summary><strong>Supporting study · Complete tasks with one model · Lean 0.11.0</strong></summary>
 
 This separate [CI study](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/agent-tasks/README.md)
 counts every model call, including repeated context, reads of original reports,

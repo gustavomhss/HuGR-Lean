@@ -149,7 +149,12 @@ test("README offers a standalone trial before disclosing and enabling shell chan
   const readme = readFileSync(join(root, "README.md"), "utf8");
   const trial = readme.split("## Try Lean\n")[1]?.split("\n## Install\n")[0];
   assert.ok(trial && readme.indexOf("## Try Lean\n") < readme.indexOf("## Install\n"));
-  assert.match(trial, /npx --yes hugr-lean@\d+\.\d+\.\d+ filter/);
+  const first = trial.split("```sh\n")[1]?.split("\n```")[0];
+  assert.ok(first);
+  assert.match(first, /i<=6/);
+  assert.match(first, /cmp fail\.log fail\.out && echo 'Failure unchanged'/);
+  assert.ok(trial.indexOf(first) < trial.indexOf("<details>"));
+  assert.match(first, /npx --yes hugr-lean@\d+\.\d+\.\d+ filter/);
   assert.match(trial, /example\.txt:\n1:lean-demo alpha\n2:lean-demo beta/);
   assert.doesNotMatch(trial, /npm install -g|hugr-lean on/);
   const setup = readme.split("### Enable Lean\n")[1]?.split("```sh")[0];
@@ -177,8 +182,11 @@ test("README headline is backed by full tool outputs and keeps byte counts separ
   assert.ok(evidence);
   const rows = evidence.split("\n").filter(line => line.startsWith("| ") && line.endsWith("% |"));
   const rates = rows.map(line => {
-    const [label, before, after, pct] = line.split("|").slice(1, 5).map(cell => cell.trim());
-    assert.ok(label && before && after && pct);
+    const [label, version, before, after, pct] = line.split("|").slice(1, 6).map(cell => cell.trim());
+    assert.ok(label && version && before && after && pct);
+    if (label.includes("HTTP JSON")) assert.match(version, /^0\.7\.0 dev .*#191/);
+    else if (label.includes("Kubernetes Pods")) assert.match(version, /^0\.7\.0 dev .*a79d7560/);
+    else assert.equal(version, "0.11.0", label);
     assert.doesNotMatch(label, /bytes/i);
     const rate = 100 * (1 - Number(after.replaceAll(",", "")) / Number(before.replaceAll(",", "")));
     assert.equal(pct, rate.toFixed(2) + "%", label);
@@ -188,6 +196,9 @@ test("README headline is backed by full tool outputs and keeps byte counts separ
   assert.ok(headline && rates.some(rate => rate >= Number(headline[1])));
   const intro = readme.split("## Install")[0];
   assert.ok(intro);
+  assert.match(intro.split("## Try Lean")[0] ?? "", /Lean 0\.11\.0.*62 passing tests/);
+  assert.match(evidence, /Workload \| Lean version \| Original tokens/);
+  assert.equal(rows.length, 9);
   const node = rows.findIndex(row => row.startsWith("| Node.js"));
   const search = rows.findIndex(row => row.startsWith("| [ripgrep]"));
   const nodeRate = rates[node], searchRate = rates[search];
