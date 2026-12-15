@@ -1,15 +1,17 @@
 # HuGR-Lean
 
-**Make more room for the task in your coding agent's context window.**
+**Up to 90% fewer tokens in tool output.**
 
-Every search, build, and test sends tool output back to the language model. Repeated paths,
-progress messages, and verbose reports accumulate alongside the code, instructions, and
-decisions the agent needs to keep working. HuGR-Lean compacts supported output before it reaches
-the model. Developers set it up once and keep using the same commands and tools.
+Give your coding agent more room to think. HuGR-Lean groups repetitive test results,
+paths and log lines locally, without an extra model call. In one Node.js run, the
+report for 62 passing tests went from **3,406 tokens to 54**. A failed Go test
+kept all 83 tokens, including the diagnostic.
 
-Lean runs locally as a standalone tool. It applies rules for recognized formats and preserves the
-evidence required by each format. The conservative filter passes through failed commands and
-output it cannot validate, and uses a replacement only when it is smaller.
+[Compare the outputs](https://humangr.com/orchestra/lean#showcase) · [See benchmarks](#tool-output-benchmarks) · [Install Lean](#install)
+
+Lean runs as a standalone tool. It recognizes supported formats and preserves the
+evidence required by each format. The conservative filter keeps failed commands
+and unrecognized output intact. It only replaces output when the result is smaller.
 Native filtering operates at the process boundary: one Lean wrapper, unchanged commands,
 no coding-agent hook, adapter or permission-policy changes. An unqualified output boundary
 keeps the original bytes. See the [native process contract](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/NATIVE-PROCESS-CONTRACT.md).
@@ -84,6 +86,32 @@ For direct interactive Bun commands, use `hugr-lean on --terminal` to activate L
 managed shell. System Ruby is required. Run Bun normally inside that shell. The
 [CLI manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#global-activation) covers direct commands, progress, failure
 passthrough, and complete setup and removal instructions.
+
+## Tool output benchmarks
+
+Highly repetitive logs can shrink by 90% or more. Results vary by command, workload
+and tokenizer. These measurements count the full displayed output. Total task usage
+also depends on model replies, follow-up calls and retrieval of the original log.
+
+| Workload | Original tokens | With Lean | Fewer tokens |
+| --- | ---: | ---: | ---: |
+| Node.js · 62 passing tests · [original](https://humangr.com/reference/engineering/lean-site-example/original.log) and [summary](https://humangr.com/reference/engineering/lean-site-example/lean.log) | 3,406 | 54 | 98.41% |
+| [GitHub Actions](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49301811342/job/151712112551) · one jq matrix log, managed Linux Bash | 2,034,193 | 3,291 | 99.84% |
+| [Docker replicas](https://github.com/gustavomhss/HuGR-Lean/blob/4c1558e93c9f50858676545c84636342a61fa7fa/docs/benchmark/docker-replica-summary.md) · five explicit Linux Bash captures, two unchanged | 9,290 | 2,246 | 75.82% |
+| [Go tests](https://github.com/gustavomhss/HuGR-Lean/tree/v0.11.0/fixtures/utility/go/captures/cold) · verbose run with a skip | 746 | 185 | 75.20% |
+| [HTTP JSON](https://github.com/gustavomhss/HuGR-Lean/blob/v0.8.0/docs/benchmark/EXTENSION-RESULTS.md#http-json) · six historical responses | 67,281 | 16,381 | 75.65% |
+| [Kubernetes Pods](https://github.com/gustavomhss/HuGR-Lean/blob/v0.8.0/docs/benchmark/EXTENSION-RESULTS.md#kubernetes-pod-json) · cart, kubectl 1.37.0, historical | 39,161 | 9,269 | 76.33% |
+| Kubernetes Pods · dispatch, kubectl 1.32.2, historical | 35,987 | 11,833 | 67.12% |
+| [ripgrep](https://humangr.com/orchestra/lean#showcase) · four matches in one file | 63 | 45 | 28.57% |
+| [Go test failure](https://github.com/gustavomhss/HuGR-Lean/tree/v0.11.0/fixtures/utility/go/captures/failure) · original preserved | 83 | 83 | 0.00% |
+
+The Node.js, Go and ripgrep examples replay saved output with the published 0.11.0
+CLI and count tokens locally with `o200k_base`. GitHub Actions and Docker use the
+[0.11.0 release checks](https://github.com/gustavomhss/HuGR-Lean/blob/4c1558e93c9f50858676545c84636342a61fa7fa/docs/DISTRIBUTION.md#published-0110--artifact-identity).
+The Kubernetes rows show the high and low results across four historical captures.
+
+**Measured in bytes.** A [32-task grouped Turbo build](https://github.com/gustavomhss/HuGR-Lean/blob/4c1558e93c9f50858676545c84636342a61fa7fa/docs/PERFORMANCE-LEDGER.md#measured-records)
+went from 50,772 to 9,911 bytes of output, an 80.48% reduction.
 
 ## Where it works
 

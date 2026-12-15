@@ -157,6 +157,25 @@ test("npm quickstart follows the registry and explains direct search passthrough
   assert.match(install, /RIPGREP_CONFIG_PATH/);
 });
 
+test("README headline is backed by full tool outputs and keeps byte counts separate", () => {
+  const readme = readFileSync(join(root, "README.md"), "utf8");
+  const evidence = readme.split("## Tool output benchmarks\n")[1]?.split("\n## ")[0];
+  assert.ok(evidence);
+  const rows = evidence.split("\n").filter(line => line.startsWith("| ") && line.endsWith("% |"));
+  const rates = rows.map(line => {
+    const [label, before, after, pct] = line.split("|").slice(1, 5).map(cell => cell.trim());
+    assert.ok(label && before && after && pct);
+    assert.doesNotMatch(label, /bytes/i);
+    const rate = 100 * (1 - Number(after.replaceAll(",", "")) / Number(before.replaceAll(",", "")));
+    assert.equal(pct, rate.toFixed(2) + "%", label);
+    return rate;
+  });
+  const headline = readme.match(/Up to (\d+)% fewer tokens in tool output/);
+  assert.ok(headline && rates.some(rate => rate >= Number(headline[1])));
+  assert.ok(rates.includes(0), "include unchanged output");
+  assert.match(evidence, /50,772 to 9,911 bytes of output, an 80\.48% reduction/);
+});
+
 test("README support table states the native Kubernetes prerequisites and fallback", () => {
   const readme = readFileSync(join(root, "README.md"), "utf8");
   const support = readme.split("## Where it works\n")[1]?.split("\n## ")[0];
