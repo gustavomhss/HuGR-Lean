@@ -1,31 +1,48 @@
 // Replay each model decision against archived inputs, without inference or a credential.
-// Optional arguments: path to an extracted job artifact and cohort (2048, 8192 or 8192-labeled).
+// Optional arguments: path to an extracted job artifact and cohort (2048, 8192, 8192-labeled or repository).
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { tasks, trial } from './trials.mjs';
+import { repository } from './repository.mjs';
+import { tasks as generated, trial } from './trials.mjs';
 
 const root = fileURLToPath(new URL('../../docs/benchmark/agent-tasks/',import.meta.url));
 const read = file => JSON.parse(readFileSync(file));
 const sha = text => createHash('sha256').update(text).digest('hex');
-const fixture = read(join(root,'captures.json'));
-const { captures } = fixture;
-for (const job of Object.values(captures)) {
-  assert.equal(sha(job.original),job.originalSha256);
-  assert.equal(sha(job.lean),job.leanSha256);
-  if (job.status !== 0) assert.equal(job.original,job.lean);
-}
 const artifact = process.argv[2];
-if (artifact) assert.deepEqual(read(join(artifact,'captures.json')),fixture);
 const seen = new Set();
-const cohorts = ['2048','8192','8192-labeled'];
+const cohorts = ['2048','8192','8192-labeled','repository'];
 for (const cohort of artifact ? [process.argv[3]] : cohorts) {
+  const real = cohort === 'repository';
   assert.ok(cohorts.includes(cohort));
-  const labeled = cohort === '8192-labeled';
+  const folder = real ? join(root,'repository') : root;
+  const fixture = read(join(folder,'captures.json'));
+  const { captures } = fixture;
+  for (const job of Object.values(captures)) {
+    assert.equal(sha(job.original),job.originalSha256);
+    assert.equal(sha(job.lean),job.leanSha256);
+    if (job.status !== 0) assert.equal(job.original,job.lean);
+  }
+  if (artifact) assert.deepEqual(read(join(artifact,'captures.json')),fixture);
+  if (real) {
+    assert.equal(fixture.runtime,'24.24.0');
+    assert.equal(fixture.platform,'linux');
+    assert.deepEqual(Object.keys(captures),['core','boundaries','published','candidate']);
+    for (const [name,job] of Object.entries(captures)) {
+      assert.equal(job.status,name === 'published' ? 1 : 0);
+      if (!job.status) {
+        const start = job.original.indexOf('ℹ tests ');
+        assert.ok(start > 0);
+        assert.equal(job.lean,job.original.slice(start));
+      }
+    }
+  }
+  const tasks = real ? repository.tasks : generated;
+  const labeled = real || cohort === '8192-labeled';
   const budget = labeled ? 8192 : Number(cohort);
-  const file = join(root,'receipts-' + cohort + '.json');
+  const file = join(folder,real ? 'receipts.json' : 'receipts-' + cohort + '.json');
   const records = artifact ? {} : read(file);
   const trials = [];
   let count = 0;
@@ -50,11 +67,12 @@ for (const cohort of artifact ? [process.argv[3]] : cohorts) {
           assert.equal(receipt.provider,'Meta');
           assert.equal(receipt.model,body.model);
           assert.equal(receipt.usage.cost,0);
+          if (real) assert.ok(Number.isSafeInteger(receipt.requestMs) && receipt.requestMs >= 0);
           assert.ok(receipt.id && !seen.has(receipt.id));
           seen.add(receipt.id);
           count++;
           return receipt;
-        }, row, {labeled});
+        }, row, {labeled,instructions:real ? repository.system : undefined});
         trials.push(row);
       }
     }
@@ -79,6 +97,7 @@ for (const cohort of artifact ? [process.argv[3]] : cohorts) {
       return {correct:rows.filter(correct).length, attempts:rows.length,
         incomplete:rows.filter(r => r.result === 'incomplete').length,
         input:sum(r => r.input), output:sum(r => r.output), total:sum(r => r.total),
+        ...(real ? {requestMs:sum(r => r.turns.reduce((ms,_,step) => ms + records[r.id+'-'+step].requestMs,0))} : {}),
         calls:sum(r => r.turns.length), reads:sum(r => r.reads.length),
         originals:sum(r => r.reads.filter(x => x.original).length),
         redundant:sum(r => r.reads.filter((read,i) => read.original && r.reads.slice(0,i).some(prior =>

@@ -5,7 +5,11 @@ on:
   workflow_dispatch:
     inputs:
       measure:
-        description: Run the bounded labeled-report control on generated reports
+        description: Run one bounded paired study with optional original reads
+        type: boolean
+        default: false
+      repository:
+        description: Select public Lean repository reports instead of generated checkout reports
         type: boolean
         default: false
 permissions:
@@ -27,6 +31,22 @@ jobs:
       - run: node scripts/agent-tasks/check.mjs
       - run: node scripts/agent-tasks/replay.mjs
       - run: node --import tsx --test --test-concurrency=1 tests/cli.test.ts tests/cli-global.test.ts tests/architecture-ledger.test.ts tests/documentation-current.test.ts
+  spec:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22.17.1', '24.24.0', '26.15.0']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --import tsx --test --test-concurrency=1 tests/node-spec.test.ts tests/utility-node.test.ts tests/core.test.ts
   measure:
     if: github.event_name == 'workflow_dispatch' && inputs.measure && github.run_attempt == 1
     runs-on: ubuntu-24.04
@@ -37,8 +57,19 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          node-version: 22.17.1
+          node-version: ${{ inputs.repository && '24.24.0' || '22.17.1' }}
+      - name: Capture public repository tests and compare both CLIs
+        if: inputs.repository
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          node scripts/agent-tasks/check.mjs
+          curl -fsSL https://registry.npmjs.org/hugr-lean/-/hugr-lean-0.12.1.tgz -o "$RUNNER_TEMP/cli.tgz"
+          test "$(openssl dgst -sha512 -binary "$RUNNER_TEMP/cli.tgz" | openssl base64 -A)" = '+3e9v+uYn9BfyswSdikzcfbZWcU6/758hMePeEsJRwG4LTu0gPNdsfisfldl5lq01KfSD5DiRvkFtpPVqJ8mgA=='
+          tar -xzf "$RUNNER_TEMP/cli.tgz" -C "$RUNNER_TEMP"
+          node scripts/agent-tasks/capture-repository.mjs "$RUNNER_TEMP/reports" "$RUNNER_TEMP/package/dist/cli/index.js"
       - name: Capture published CLI reports and check accounting
+        if: ${{ !inputs.repository }}
         run: |
           cd "$RUNNER_TEMP"
           curl -fsSL https://registry.npmjs.org/hugr-lean/-/hugr-lean-0.11.0.tgz -o published.tgz
@@ -48,6 +79,7 @@ jobs:
           node "$GITHUB_WORKSPACE/scripts/agent-tasks/check.mjs"
           HUGR_LEAN_REAL_SHELL=/bin/bash node "$GITHUB_WORKSPACE/scripts/agent-tasks/prepare.mjs" "$RUNNER_TEMP/smoke"
       - name: Use frozen inputs for decision trials
+        if: ${{ !inputs.repository }}
         run: |
           mkdir "$RUNNER_TEMP/reports"
           mv "$RUNNER_TEMP/smoke" "$RUNNER_TEMP/reports/smoke"
@@ -55,7 +87,7 @@ jobs:
       - name: Collect paired decisions with optional original reads
         env:
           OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
-        run: node scripts/agent-tasks/collect.mjs "$RUNNER_TEMP/reports" --labeled
+        run: node scripts/agent-tasks/collect.mjs "$RUNNER_TEMP/reports" ${{ inputs.repository && '--repository' || '--labeled' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

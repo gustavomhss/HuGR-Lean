@@ -1,15 +1,18 @@
-// Explicit, bounded evaluation of public generated fixtures. Outside the shipped package.
+// Explicit, bounded evaluation of public test reports. Outside the shipped package.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import assert from 'node:assert/strict';
-import { tasks, trial } from './trials.mjs';
+import { repository } from './repository.mjs';
+import { tasks as generated, trial } from './trials.mjs';
 
 const model = 'meta/muse-ember-1.1:free';
 const key = process.env.OPENROUTER_API_KEY;
 assert.ok(key, 'Free evaluation provider unavailable');
 const dir = resolve(process.argv[2]);
-assert.equal(process.argv[3], '--labeled', 'Explicitly select the labeled study');
+const real = process.argv[3] === '--repository';
+assert.ok(real || process.argv[3] === '--labeled', 'Explicitly select a study');
+const tasks = real ? repository.tasks : generated;
 const {captures} = JSON.parse(readFileSync(resolve(dir,'captures.json')));
 const out = resolve(dir,'trials');
 mkdirSync(out);
@@ -28,6 +31,7 @@ async function generate(id, messages, step) {
   const name = id + '-' + step;
   save(name + '-request.json',body);
   last = Date.now();
+  const start = performance.now();
   const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method:'POST', redirect:'error', signal:AbortSignal.timeout(90000),
     headers:{Authorization:'Bearer ' + key, 'Content-Type':'application/json'},
@@ -38,6 +42,7 @@ async function generate(id, messages, step) {
   const choice = value.choices?.[0];
   const reply = {id:value.id, provider:value.provider, model:value.model, usage:value.usage,
     finish:choice?.finish_reason, content:choice?.message?.content};
+  if (real) reply.requestMs = Math.round(performance.now()-start);
   save(name+'-receipt.json',reply);
   if (!value.id || value.model !== model || value.provider !== 'Meta') throw new Error('Unexpected model/provider');
   return reply;
@@ -50,7 +55,7 @@ for (let repetition=1; repetition<=2; repetition++) {
       const row = {id,task:task.id,repetition,arm,reads:[],turns:[],input:0,output:0,total:0,result:'interrupted'};
       records.push(row);
       try {
-        row.result = await trial(task, arm, captures, (messages, step) => generate(id,messages,step), row, {labeled:true});
+        row.result = await trial(task, arm, captures, (messages, step) => generate(id,messages,step), row, {labeled:true,instructions:real ? repository.system : undefined});
       } finally {
         save('results.json', records);
         console.log(id, row.result, row.total, 'tokens', row.turns.length, 'generations');

@@ -54,7 +54,7 @@ fact reconstruction. The CLI owns selection and original storage; this is not
 an additional core or automatic registry entry. See [provenance](../../docs/GRAPHQL-PROVENANCE.md).
 
 ## Scope
-- [runners.ts](runners.ts) is a compatibility collection; defaults delegate existing Cargo/Go behavior through [cargo-test.ts](cargo-test.ts), [cargo-build.ts](cargo-build.ts) and [go-test-text.ts](go-test-text.ts), and reuse [pytest.ts](pytest.ts) plus [node-test.ts](node-test.ts) TAP.
+- [runners.ts](runners.ts) is a compatibility collection; defaults delegate existing Cargo/Go behavior through [cargo-test.ts](cargo-test.ts), [cargo-build.ts](cargo-build.ts) and [go-test-text.ts](go-test-text.ts), and reuse [pytest.ts](pytest.ts) plus [node-test.ts](node-test.ts) for TAP and plain, flat Node spec reports.
 - [formats.ts](formats.ts): `jest`, `vitest`, `git-status`, `rg`; its compatibility `tsc` stub is excluded from defaults. [tsc.ts](tsc.ts) supplies actual T01 timestamp-only reduction.
 - Legacy plain Jest and Vitest profiles validate existing grammars but retain every source row, including PASS/check markers and timings: config-only reporters can emit the whole stream as user evidence. Plain streams return `passthrough/not_smaller`; legacy plain Jest/Vitest reduction support is withdrawn. Safe presentation normalization remains core-owned; the separate captured JSON route does not widen these profiles.
 - [index.ts](index.ts) registers 22 IDs, including cargo-check, Go JSON/mod, pnpm, Clippy, ESLint, Biome, Ruff, Pyright and Pylint. [Manual](MANUAL.md) and [coverage](../../docs/COVERAGE.md) map every ID to source, native pins and witnesses; registration does not imply all variants.

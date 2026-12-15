@@ -355,7 +355,12 @@ for (const runner of ["node", "tsx"]) {
     const command = `${runner} --test${tail ? ` ${tail}` : ""}`;
     assert.equal(nodeTestProfile.match(command.split(" ")), true); positive(item, undefined, undefined, command);
   });
-  for (const tail of [`--test-reporter=spec ${file}`, `--test-reporter=json ${file}`, `--eval x`,
+  test(`NODE-SYNTHETIC explicit spec cannot consume TAP for ${runner}`, () => {
+    const command = `${runner} --test --test-reporter=spec ${file}`;
+    assert.equal(nodeTestProfile.match(command.split(" ")), runner === "node");
+    preserved({ ...observation(item), command });
+  });
+  for (const tail of [`--test-reporter=json ${file}`, `--eval x`,
     `--unknown ${file}`, `--test-concurrency=0 ${file}`, `--test-concurrency=x ${file}`,
     `--test-reporter=tap --test-reporter=tap ${file}`, `*.mjs`]) test(`NODE-SYNTHETIC command replay refuse ${runner} --test ${tail}`, () => {
     positive(item);

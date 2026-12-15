@@ -30,6 +30,10 @@ keeps the original bytes. See the [native process contract](https://github.com/g
 passes and keeps the failed report intact. Look for `# pass 6` and
 `Failure unchanged`.
 
+**Why TAP?** Since Node 23, captured test output defaults to [`spec`](https://nodejs.org/docs/latest-v24.x/api/test.html#test-reporters).
+Keep `--test-reporter=tap` in both commands below for Lean 0.12.1. That
+version passes `spec` through unchanged.
+
 Paste this into Bash or Zsh with Node.js 22.15+ and npm. `npx` downloads and
 caches Lean if needed. The demo uses a temporary directory, requires no global
 install and leaves your shell startup files unchanged.
@@ -62,6 +66,41 @@ install and leaves your shell startup files unchanged.
   saves plain text in the printed temporary directory. Open `fail.log` there
   to see the full error. Keep the directory for the optional
   [agent check](#two-minute-agent-check) or delete it when done.
+
+<details>
+<summary>Try the Node spec reporter from source · Node 24 or 26</summary>
+
+Run `npm ci` and `npm run build` from the root of the [source checkout](https://github.com/gustavomhss/HuGR-Lean/pull/287).
+Then run this block there in Bash or Zsh. It uses the default reporter.
+Look for `ℹ pass 6`, `Failure unchanged` and the original third test.
+
+```sh
+(
+  cli="$PWD/dist/cli/index.js"
+  work=$(mktemp -d) && cd "$work" || exit 1
+  printf '%s\n' 'const test = require("node:test")' \
+    'for (let i=1; i<=6; i++) test("checkout " + i, () => {})' > demo.cjs
+  for run in pass fail; do
+    code=0
+    node --test demo.cjs > "$run.log" || code=$?
+    node "$cli" filter --command 'node --test demo.cjs' \
+      --complete --exit-code "$code" < "$run.log" > "$run.out" || exit 1
+    if [ "$run" = pass ]; then
+      echo 'test("refund", () => { throw Error("refund declined") })' >> demo.cjs
+    fi
+  done
+  cat pass.out
+  [ "$code" -eq 1 ] && cmp fail.log fail.out && echo 'Failure unchanged'
+  grep '^✔ checkout 3 ' pass.log
+  echo "Originals in $work"
+)
+```
+
+The source build also accepts `node --test --test-reporter=spec`. It keeps
+all eight summary lines for complete, flat runs of silent passes. Failures,
+diagnostics, nested suites, skipped tests and TODOs keep the whole report.
+
+</details>
 
 <details>
 <summary>Try a two-line search instead · Bash, Zsh or PowerShell</summary>
@@ -250,9 +289,18 @@ across four historical captures.
 went from 50,772 to 9,911 bytes of output, an 80.48% reduction.
 
 <details>
-<summary><strong>Supporting study · Complete tasks with one model · Lean 0.11.0</strong></summary>
+<summary><strong>Supporting study · Complete tasks with one model</strong></summary>
 
-This separate [CI study](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/agent-tasks/README.md)
+**Node spec in this repository · source build.** Four [actual test reports](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/agent-tasks/repository/README.md)
+went from 1,028 to 444 tool output tokens (56.81% fewer). The failed report
+kept all 981 bytes. Meta Muse Ember 1.1 scored **8/8** in each arm. Across
+the decisions, total usage went from **13,111 to 13,005 tokens** (0.81% fewer).
+Reviewing a merge took 34.52% fewer tokens. Checking coverage by name took
+59.76% more. The model requested the original on both attempts. Calls rose from 12 to
+14 and summed request time from 24.829 to 34.419 seconds. These four
+questions ran twice each on saved reports from one repository.
+
+**Earlier generated CI jobs · Lean 0.11.0.** This separate [CI study](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/agent-tasks/README.md)
 counts every model call, including repeated context, reads of original reports,
 reasoning and replies. We gave Meta Muse Ember 1.1 four decisions twice each
 using two generated Node.js test suites. It saw either full reports or saved

@@ -1,3 +1,4 @@
+import { repository } from './repository.mjs';
 import assert from 'node:assert/strict';
 import { tasks, trial, usage } from './trials.mjs';
 const captures = {checkout:{command:'run checkout',status:0,original:'raw report',lean:'summary'},refunds:{command:'run refunds',status:1,original:'failure',lean:'failure'}};
@@ -48,3 +49,19 @@ for (const arm of ['original','lean']) {
   }
 }
 console.log('Original, summary, reread and identical failure labels passed');
+
+const jobs = Object.fromEntries(['core','boundaries','candidate','published'].map(job =>
+  [job,{command:'test',status:0,original:'full',lean:'brief'}]));
+for (const task of repository.tasks) {
+  const run = async answers => trial(task,'lean',jobs,async (messages,step) => {
+    assert.equal(messages[0].content,repository.system);
+    return {usage:{prompt_tokens:2,completion_tokens:1,total_tokens:3},
+      content:JSON.stringify(answers[step]),finish:'stop'};
+  },{input:0,output:0,turns:[],reads:[]},{labeled:true,instructions:repository.system});
+  const reads = task.required.slice(1).map(read => ({read}));
+  assert.equal(await run([...reads,task.expected]),'correct');
+  assert.equal(await run([...reads,{}]),'wrong');
+  if (reads.length) assert.equal(await run([task.expected]),'wrong');
+  assert.equal(await run([{read:'checkout'}]),'invalid');
+}
+console.log('Repository answer keys and mandatory inspections passed');

@@ -1,0 +1,47 @@
+{
+  "runtime": "24.24.0",
+  "platform": "linux",
+  "revision": "4e84d1fdf2c4053a5b3ccb2dd49399e376c7950d",
+  "captures": {
+    "core": {
+      "command": "node --test tests/core.test.ts",
+      "status": 0,
+      "original": "✔ source slices preserve critical Unicode evidence with UTF-16 spans and UTF-8 metrics (1.326061ms)\n✔ critical required span removed => failed_open with caller original intact (0.282847ms)\n✔ required evidence cannot be partially emitted, reordered, duplicated or broken by formatting (0.316368ms)\n✔ adjacent slices cover evidence intact; fixed separators format outside required spans (0.159566ms)\n✔ required coverage scales over disjoint ranges, shared covering spans and a late missing range (10.297939ms)\n✔ fixed formatting admits only the seven closed pieces, outside required evidence (0.529725ms)\n✔ invalid span bounds, shapes and surrogate boundaries fail open (0.570927ms)\n✔ invalid reductions and fabricated text are rejected (0.244709ms)\n✔ equal or larger UTF-8 output never replaces caller original (0.172547ms)\n✔ overlapping matches fail open before any reducer, even with safe normalization available (0.160671ms)\n✔ thrown match, parser and reduction getters fail open, without normalized replacement (0.495872ms)\n✔ failure, missing execution metadata and incomplete observations never infer success (0.138388ms)\n✔ unknown commands and rejected shell syntax are not recognized from output (1.041887ms)\n✔ runtime malformed observations fail open without throwing or returning replacements (0.252639ms)\n✔ runtime malformed options and profiles fail open (0.312615ms)\n✔ byte limits are inclusive, bounded and default to 4 MiB (50.955915ms)\n✔ snapshots isolate caller mutation; reducers see frozen argv, observation and termination (0.99261ms)\n✔ admitted grammar uses the normalized baseline, with explicit terminal-rendered presentation (0.366668ms)\n✔ unknown commands and unsupported grammar remain exact despite terminal-rendered SGR (0.121594ms)\n✔ engine preserves every CR and mixed SGR after grammar admits a valid nonsmaller reduction (0.110202ms)\n✔ only valid admitted grammar with a nonsmaller candidate permits a strictly smaller SGR baseline (0.198047ms)\nℹ tests 21\nℹ suites 0\nℹ pass 21\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 427.595613\n",
+      "lean": "ℹ tests 21\nℹ suites 0\nℹ pass 21\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 427.595613\n",
+      "runnerMs": 457,
+      "filterMs": 65,
+      "originalSha256": "8ece861e73041096c930836e44dfd81fd0ee278c5efe07ecdd56838c97698867",
+      "leanSha256": "8e3777e7455e275e81f7ba2f3106baccf3343e77f13c1093fa1ef723841a0398"
+    },
+    "boundaries": {
+      "command": "node --test tests/lines.test.ts tests/command.test.ts",
+      "status": 0,
+      "original": "✔ literal invocations keep argument boundaries and paths without rewriting (1.70132ms)\n✔ reject shell syntax, expansions and ambiguous quoting, including inside quotes (0.272693ms)\n✔ runtime non-string command is rejected (0.117013ms)\n✔ line spans retain exact multibyte text, CRLF and unterminated final line (1.215076ms)\n✔ empty input has no fabricated line (0.1531ms)\n✔ iterative and array helpers combine exact Unicode and raw line endings (0.227774ms)\n✔ generator scans only the first requested line of a huge input (2.002978ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 209.650071\n",
+      "lean": "ℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 209.650071\n",
+      "runnerMs": 238,
+      "filterMs": 75,
+      "originalSha256": "8cfd7d5c013dea4b27f5bf48b1d169481614e4761c25fa06f0dcd7e9a00f3570",
+      "leanSha256": "44d9dbcb7d57f206938f26f9b5206137e2596e36b44f2a27267926ca9ea8d079"
+    },
+    "published": {
+      "command": "node --test scripts/agent-tasks/spec-consumer.mjs",
+      "status": 1,
+      "original": "✖ summarize default Node spec output (62.693872ms)\n✔ preserve output on nonzero exit (56.729723ms)\nℹ tests 2\nℹ suites 0\nℹ pass 1\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 164.219449\n\n✖ failing tests:\n\ntest at scripts/agent-tasks/spec-consumer.mjs:17:1\n✖ summarize default Node spec output (62.693872ms)\n  AssertionError [ERR_ASSERTION]: expected only the original spec footer\n  \n  false !== true\n  \n      at TestContext.<anonymous> (file:///home/runner/work/HuGR-Lean/HuGR-Lean/scripts/agent-tasks/spec-consumer.mjs:20:10)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.start (node:internal/test_runner/test:1292:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+      "lean": "✖ summarize default Node spec output (62.693872ms)\n✔ preserve output on nonzero exit (56.729723ms)\nℹ tests 2\nℹ suites 0\nℹ pass 1\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 164.219449\n\n✖ failing tests:\n\ntest at scripts/agent-tasks/spec-consumer.mjs:17:1\n✖ summarize default Node spec output (62.693872ms)\n  AssertionError [ERR_ASSERTION]: expected only the original spec footer\n  \n  false !== true\n  \n      at TestContext.<anonymous> (file:///home/runner/work/HuGR-Lean/HuGR-Lean/scripts/agent-tasks/spec-consumer.mjs:20:10)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.start (node:internal/test_runner/test:1292:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+      "runnerMs": 191,
+      "filterMs": 61,
+      "originalSha256": "c06db685635bcd71cc67b3a306b49541dd701cad2184f493c7780d7d8b194ad1",
+      "leanSha256": "c06db685635bcd71cc67b3a306b49541dd701cad2184f493c7780d7d8b194ad1"
+    },
+    "candidate": {
+      "command": "node --test scripts/agent-tasks/spec-consumer.mjs",
+      "status": 0,
+      "original": "✔ summarize default Node spec output (62.339231ms)\n✔ preserve output on nonzero exit (58.542812ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 165.744352\n",
+      "lean": "ℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 165.744352\n",
+      "runnerMs": 193,
+      "filterMs": 60,
+      "originalSha256": "70fdcb8f908661412c494dcdecef41e98e214c53da8e2e8c11661c5d349439d1",
+      "leanSha256": "37ed1338cb2375de634106fdb768d428edfd442a0df80335e01db87bae0c87d2"
+    }
+  }
+}
