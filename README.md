@@ -2,16 +2,20 @@
 
 **Up to 90% fewer tokens in tool output.**
 
-Give your coding agent more room to think. HuGR-Lean groups repetitive test results,
-paths and log lines locally, without an extra model call. In one Node.js run, the
-report for 62 passing tests went from **3,406 tokens to 54**. A failed Go test
-kept all 83 tokens, including the diagnostic.
+**Lean is a standalone CLI, available now.** You can use it without Orchestra,
+a beta invite or an agent plugin. It groups repetitive test results, paths and
+log lines locally, without an extra model call.
 
-[Compare the outputs](https://humangr.com/orchestra/lean#showcase) · [See benchmarks](#tool-output-benchmarks) · [Install Lean](#install)
+Why 90%? We round down to a conservative figure for repetitive logs. One report
+with 62 passing Node.js tests went from **3,406 tokens to 54 (98.41% fewer)**.
+A short search saved 28.57%. A failed Go test kept all 83 tokens. These figures
+measure tool output only. Total task usage can increase with follow-up calls.
 
-Lean runs as a standalone tool. It recognizes supported formats and preserves the
-evidence required by each format. The conservative filter keeps failed commands
-and unrecognized output intact. It only replaces output when the result is smaller.
+[Install Lean](#install) · [Try it in your agent](#two-minute-agent-check) · [Compare the outputs](https://humangr.com/orchestra/lean#showcase) · [See benchmarks](#tool-output-benchmarks)
+
+The conservative filter keeps failed commands and unrecognized output intact.
+It only replaces output when the result is smaller and preserves the evidence
+required by each supported format.
 Native filtering operates at the process boundary: one Lean wrapper, unchanged commands,
 no coding-agent hook, adapter or permission-policy changes. An unqualified output boundary
 keeps the original bytes. See the [native process contract](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/NATIVE-PROCESS-CONTRACT.md).
@@ -68,6 +72,8 @@ run `hugr-lean on` again and open a new terminal.
 - Run the search directly with input and both output streams connected to the
   terminal.
 
+Try the [two-minute agent check](#two-minute-agent-check) before turning Lean off.
+
 ### 3. Turn it off
 
 In the same terminal:
@@ -86,6 +92,55 @@ For direct interactive Bun commands, use `hugr-lean on --terminal` to activate L
 managed shell. System Ruby is required. Run Bun normally inside that shell. The
 [CLI manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#global-activation) covers direct commands, progress, failure
 passthrough, and complete setup and removal instructions.
+
+## Two-minute agent check
+
+**1. See what the filter does.** After installing Lean, ask your agent to run
+this block in its shell (Bash or Zsh, Node.js 22.15+). Inspect the tool output
+before reading the agent’s reply. This calls the CLI explicitly and works even
+with automatic filtering off.
+
+```sh
+(
+  work=$(mktemp -d) && cd "$work" || exit 1
+  printf '%s\n' 'const test = require("node:test")' \
+    'for (let i=1; i<=6; i++) test("checkout " + i, () => {})' > demo.cjs
+  for run in pass fail; do
+    code=0
+    node --test --test-reporter=tap demo.cjs > "$run.log" || code=$?
+    hugr-lean filter --command 'node --test --test-reporter=tap demo.cjs' \
+      --complete --exit-code "$code" < "$run.log" > "$run.out" || exit 1
+    if [ "$run" = pass ]; then
+      echo 'test("refund", () => { throw Error("refund declined") })' >> demo.cjs
+    fi
+  done
+  cat pass.out
+  [ "$code" -eq 1 ] && cmp fail.log fail.out && echo 'Failure unchanged'
+  grep '^ok 3 ' pass.log
+  echo "Originals in $work"
+)
+```
+
+- **Reduced.** Look for `# pass 6` without the six test names.
+- **Preserved.** The second run adds a failing test. `Failure unchanged` means
+  the runner exited with code 1 and the two reports matched byte for byte.
+- **Recovered.** `ok 3 - checkout 3` comes from the original report. The demo
+  saves plain text in the printed temporary directory. Open `fail.log` there
+  to see the full error. You can delete the demo directory when done.
+
+**2. Check automatic filtering separately.** With Lean enabled, replace
+`/path/from/above` with the printed directory. Ask your agent to run just this
+command using its usual shell tool, with ripgrep installed.
+
+```sh
+rg -n --no-heading --with-filename --color=never 'test' /path/from/above/demo.cjs
+```
+
+One path followed by three numbered matches shows grouping. A path on each line
+means this call reached the agent unchanged. A working terminal demo alone
+cannot confirm agent coverage. Check [where it works](#where-it-works) for
+shell and stream requirements. The optional OpenCode adapter can also shorten
+failures in its default mode.
 
 ## Tool output benchmarks
 
