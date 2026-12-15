@@ -98,7 +98,7 @@ This existing API is independent of native process activation and is not the
 extension model for new native routes. Merge the following entry into the existing plugin list only when the user
 chooses this route; do not replace unrelated configuration. This example targets
 published 0.13.0 and explicitly selects conservative filtering without storage.
-Confirm the installed artifact first.
+Confirm the installed artifact first. Switch the pin to a newer version only after that version is published.
 
 ```json
 {
