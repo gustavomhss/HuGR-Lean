@@ -1,0 +1,60 @@
+name: Lean agent check
+on:
+  push:
+    branches: [codex/lean-agent-check]
+  workflow_dispatch:
+    inputs:
+      measure:
+        description: Run the bounded free-model benchmark on generated reports
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck && npm run structure && npm run build
+      - run: node scripts/agent-tasks/check.mjs
+      - run: node --import tsx --test --test-concurrency=1 tests/cli.test.ts tests/cli-global.test.ts tests/architecture-ledger.test.ts tests/documentation-current.test.ts
+  measure:
+    if: >-
+      github.run_attempt == 1 &&
+      (inputs.measure || (github.event.created && contains(github.event.head_commit.message, '[measure-tasks]')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Capture published CLI reports and check accounting
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL https://registry.npmjs.org/hugr-lean/-/hugr-lean-0.11.0.tgz -o published.tgz
+          echo '7c13a0d66642acf8a4306c72a6470d76d6f844b329b925127c7d86035430071a  published.tgz' | sha256sum -c
+          npm install --prefix "$RUNNER_TEMP/installed" --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/published.tgz"
+          export PATH="$RUNNER_TEMP/installed/node_modules/.bin:$PATH"
+          node "$GITHUB_WORKSPACE/scripts/agent-tasks/check.mjs"
+          HUGR_LEAN_REAL_SHELL=/bin/bash node "$GITHUB_WORKSPACE/scripts/agent-tasks/prepare.mjs" "$RUNNER_TEMP/reports"
+      - name: Collect paired decisions with optional original reads
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: node scripts/agent-tasks/collect.mjs "$RUNNER_TEMP/reports"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent-tasks-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/reports
+          retention-days: 90
