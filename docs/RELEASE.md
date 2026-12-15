@@ -190,7 +190,7 @@ this workflow; maintain an independent release evidence record before it expires
 Tag checks reduce accidental drift but cannot make two registries atomic or
 prevent a later authorized tag move.
 
-## 0.12.0 — 2026-12-15
+## 0.12.1 — 2026-12-15
 
 ### Check Lean inside your agent
 
@@ -205,6 +205,13 @@ prevent a later authorized tag move.
   scored 8/8. Total tokens fell from 67,115 to 39,559 across those trials.
   One investigation used 18.80% more tokens. The smaller-budget pilot scored
   4/8 in each condition.
+
+### Unpublished candidate
+
+The [0.12.0 run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49466968613)
+stopped before npm publication. The native kubectl proof rejected the CLI
+entry change. Version 0.12.1 pins the diagnostic and its dependencies for
+that proof and retains the original codec checks.
 
 ## 0.11.0 — 2026-12-13
 

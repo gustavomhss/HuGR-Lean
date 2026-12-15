@@ -95,7 +95,7 @@ passthrough, and complete setup and removal instructions.
 
 ## Check your agent
 
-Requires **HuGR-Lean 0.12.0 or later**. For older versions, try the
+Requires **HuGR-Lean 0.12.1 or later**. For older versions, try the
 [two-minute demo](#two-minute-agent-check) below.
 
 Ask your agent to run this in its usual shell tool.

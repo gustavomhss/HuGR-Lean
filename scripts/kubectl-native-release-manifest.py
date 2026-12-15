@@ -111,6 +111,32 @@ RECALL_FIND_HUNKS = (
      b'|recall ID [--lines A-B | --find TEXT] [--directory path]");\n'),
 )
 
+# #281 at 12f39ba5. Reconstruct only the doctor branch, activation hint
+# and usage text on top of the reviewed recall entry. Pin the new helper
+# and both modules whose exports changed in the diagnostic release.
+AGENT_ENTRY_BLOB = "b7e71f7a150d35f1072e80e1fefe62019a39eebc"
+AGENT_DEPENDENCIES = {
+    "src/cli/agent-check.ts": "d1cba1bea083e2a741af5200b705c3a38935715f",
+    "src/cli/global.ts": "812ccb271fed3a3c39cd3ea0e44c0fabea75a98b",
+    "src/cli/launch.ts": "33eacbd36ada1076ae84767cf152800eca57204f",
+}
+AGENT_HUNKS = (
+    (b'  if (command === "--version" || command === "version" || command === "doctor") {\n',
+     b'  if (command === "doctor" && args[0] === "--agent") {\n'
+     b'    if (args.length > 2 || args.length === 2 && args[1] !== "--json") throw new Error("Usage: hugr-lean doctor --agent [--json]");\n'
+     b'    const { diagnoseAgent, describeAgent } = await import("./agent-check.js");\n'
+     b'    const report = await diagnoseAgent();\n'
+     b'    await write((args[1] ? JSON.stringify(report) : describeAgent(report)) + "\\n");\n'
+     b'  } else if (command === "--version" || command === "version" || command === "doctor") {\n'),
+    (b'    await write(`${await globalActivation(command, args)}\\n`);\n',
+     b'    const state = await globalActivation(command, args);\n'
+     b'    await write(`${state}\\n`);\n'
+     b'    if (state === "on" && process.env.NODE_OPTIONS) {\n'
+     b'      process.stderr.write("hugr-lean: NODE_OPTIONS is set. Direct commands like rg keep their original output in this shell. Try the demo in a shell without NODE_OPTIONS.\\n");\n'
+     b'    }\n'),
+    (b'|version|doctor|on ', b'|version|doctor [--agent [--json]]|on '),
+)
+
 def git_blob(body):
     return hashlib.sha1(b"blob "+str(len(body)).encode()+b"\0"+body).hexdigest()
 
@@ -127,7 +153,15 @@ def expected_recall_find_cli(historical):
     assert git_blob(expected) == RECALL_FIND_ENTRY_BLOB, "reviewed recall-find CLI reconstruction differs"
     return expected
 
-def compare_cli(historical, current, recovery_helper, raw_entry=None, find_helper=None):
+def expected_agent_cli(historical):
+    expected = expected_recall_find_cli(historical)
+    for before, after in AGENT_HUNKS:
+        assert expected.count(before) == 1, "reviewed agent hunk differs"
+        expected = expected.replace(before, after)
+    assert git_blob(expected) == AGENT_ENTRY_BLOB, "reviewed agent reconstruction differs"
+    return expected
+
+def compare_cli(historical, current, recovery_helper, raw_entry=None, find_helper=None, agent_sources=None):
     mode = "historical-exact"
     receipt = {"historicalSha256":digest(historical), "candidateSha256":digest(current)}
     if current != historical:
@@ -135,16 +169,21 @@ def compare_cli(historical, current, recovery_helper, raw_entry=None, find_helpe
             assert git_blob(current) == GH_RECALL_ENTRY_BLOB, "reviewed CLI blob differs"
             mode = "gh-actions-recall-only"
         else:
-            assert current == expected_recall_find_cli(historical), "unreviewed frozen CLI delta"
-            assert git_blob(current) == RECALL_FIND_ENTRY_BLOB, "reviewed recall-find CLI blob differs"
+            agent = current != expected_recall_find_cli(historical)
+            if agent:
+                assert current == expected_agent_cli(historical), "unreviewed frozen CLI delta"
+                assert agent_sources is not None and {k:git_blob(v) for k,v in agent_sources.items()} == AGENT_DEPENDENCIES, "reviewed agent dependencies differ"
+                receipt["agentDependencySha256"] = {k:digest(v) for k,v in agent_sources.items()}
+            else:
+                assert git_blob(current) == RECALL_FIND_ENTRY_BLOB, "reviewed recall-find CLI blob differs"
             raw_blob = git_blob(raw_entry) if raw_entry is not None else None
-            if raw_blob == RAW_RECALL_ENTRY_BLOB:
+            if not agent and raw_blob == RAW_RECALL_ENTRY_BLOB:
                 raw_mode = "recall-find-only"
             else:
                 assert raw_blob == RAW_GRAPHQL_RECALL_ENTRY_BLOB, "reviewed raw recall export differs"
                 raw_mode = "graphql-verified-publication-and-recall-find"
             assert find_helper is not None and git_blob(find_helper) == RECALL_FIND_HELPER_BLOB, "reviewed recall-find helper differs"
-            mode = "gh-actions-recall-and-find-only"
+            mode = "recall-find-and-agent-check" if agent else "gh-actions-recall-and-find-only"
             receipt["rawEntryMode"] = raw_mode
             receipt["rawEntrySha256"] = digest(raw_entry)
             receipt["recallFindHelperSha256"] = digest(find_helper)
@@ -162,4 +201,6 @@ def verify_release_cli(repository, freeze):
     find_helper = Path(repository)/RECALL_FIND_HELPER
     return compare_cli(historical,current,helper.read_bytes() if helper.is_file() else None,
                        raw_entry.read_bytes() if raw_entry.is_file() else None,
-                       find_helper.read_bytes() if find_helper.is_file() else None)
+                       find_helper.read_bytes() if find_helper.is_file() else None,
+                       {k:(Path(repository)/k).read_bytes() for k in AGENT_DEPENDENCIES
+                        if (Path(repository)/k).is_file()})

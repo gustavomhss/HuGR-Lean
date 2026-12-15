@@ -4,7 +4,7 @@ Version [v0.11.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0)
 publication receipts are recorded in the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md#published-0110--artifact-identity).
 Dated sections below retain each version's scope.
 
-## 0.12.0 — 2026-12-15
+## 0.12.1 — 2026-12-15
 
 ### Check Lean inside your agent
 
@@ -19,6 +19,13 @@ Dated sections below retain each version's scope.
   scored 8/8. Total tokens fell from 67,115 to 39,559 across those trials.
   One investigation used 18.80% more tokens. The smaller-budget pilot scored
   4/8 in each condition.
+
+### Unpublished candidate
+
+The [0.12.0 run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49466968613)
+stopped before npm publication. The native kubectl proof rejected the CLI
+entry change. Version 0.12.1 pins the diagnostic and its dependencies for
+that proof and retains the original codec checks.
 
 ## 0.11.0 — 2026-12-13
 
