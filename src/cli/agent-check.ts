@@ -18,6 +18,7 @@ type Report = {
   scope: string;
   route: Route | null;
   direct: "terminal" | "non-interactive";
+  probeTarget: "child-shell";
   probe: "grouped" | "unchanged" | "unavailable" | "inconclusive";
   reason: string;
   next: string;
@@ -26,7 +27,7 @@ type Report = {
 
 export async function diagnoseAgent(): Promise<Report> {
   const report: Report = {
-    activation: "unknown", scope: "unknown", route: null, direct: process.stdin.isTTY && process.stdout.isTTY && process.stderr.isTTY
+    probeTarget: "child-shell", activation: "unknown", scope: "unknown", route: null, direct: process.stdin.isTTY && process.stdout.isTTY && process.stderr.isTTY
       ? "terminal" : "non-interactive", probe: "unavailable", reason: "", next: "", verify: null,
   };
   const finish = (reason: string, next: string, probe: Report["probe"] = "unavailable"): Report =>
@@ -99,7 +100,8 @@ export async function diagnoseAgent(): Promise<Report> {
 export function describeAgent(report: Report): string {
   return [
     `Lean global: ${report.activation} | scope: ${report.scope} | probe route: ${report.route ?? "none"} | caller: ${report.direct}`,
-    `Search probe: ${report.probe}. ${report.reason}`,
+    `Child shell search: ${report.probe}. ${report.reason}`,
+    "Agent tool unverified. An absolute shell can bypass the selected entry.",
     report.next,
     ...(report.verify ? ["Run just this line as a separate agent shell call:", report.verify,
       "One path + four numbered lines = grouped. Four paths = unchanged. Anything else = inconclusive."] : []),

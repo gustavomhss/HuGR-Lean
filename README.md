@@ -132,13 +132,18 @@ and the tools you want filtered on PATH. The search check needs `rg`.
 ### Run with Lean
 
 Start one agent from a terminal with `hugr-lean launch -- <program> [args...]`.
-For example, if you already use Codex, run `npx --yes --package=hugr-lean hugr-lean launch -- codex`.
 Only that process tree receives Lean's shell entries. This leaves your shell startup files
 alone. Supported commands can still save original output locally in plaintext.
+Close the launched process and its children to finish.
 
-Ask the agent to run `hugr-lean doctor --agent` in its usual shell tool. A harness
-that selects an absolute shell path can bypass the collector. Check the suggested
-search in the tool itself. Close the launched process and its children to finish.
+**Check the agent's actual output.** Run `hugr-lean doctor --agent` in its shell tool,
+then run the suggested search as a separate tool call. The diagnostic tests a child
+shell. If the tool repeats the path four times, the search passed through unchanged.
+
+In the [macOS process checks](docs/plans/LEAN-PROCESS-COVERAGE.md#results),
+OpenCode grouped matches when it inherited `SHELL`. OpenCode pinned to `/bin/sh`
+and Codex CLI's default `exec_command` both kept the full output. Launching an
+agent with Lean cannot force it to select Lean's shell.
 
 **Development build only.** The new `on --process --` spelling uses the same launcher.
 To persist activation for one Git repository, run `hugr-lean on --repo` there.

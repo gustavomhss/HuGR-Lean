@@ -51,12 +51,47 @@ test("one process can group a child search with global activation off and no par
     const report = JSON.parse(await run(home, ...prefix, "--", process.execPath, cli, ...check));
     assert.equal(report.activation, "off");
     assert.equal(report.scope, "process");
+    assert.equal(report.probeTarget, "child-shell");
     assert.equal(report.probe, "grouped");
     assert.equal(JSON.parse(await run(home, ...check)).route, null);
   }
   await assert.rejects(run(home, "on", "--process", "bad"), /Usage/);
   await assert.rejects(run(home, "on", "--process", "--", "/bin/sh", "-c", "exit 43"), { code: 43 });
   assert.deepEqual(await readdir(home), before);
+});
+
+test("process launch distinguishes selected shells from absolute bypass and preserves consumer bytes", host, async t => {
+  const { home, bin, run } = await sandbox(t, "/bin/sh");
+  const search = "rg -n --no-heading --with-filename --color=never needle example.txt";
+  const lines = ["1:needle one\n", "2:needle two\n", "3:needle three\n", "4:needle four\n"];
+  const original = lines.map(line => "example.txt:" + line).join("");
+  const grouped = "example.txt:\n" + lines.join("");
+  await writeFile(join(home, "example.txt"), lines.map(line => line.slice(2)).join(""));
+  await writeFile(join(bin, "rg"), `#!/bin/sh
+printf x >> calls
+/usr/bin/grep -nH "$5" "$6" || exit 2
+if test -f silent; then exit 7; fi
+if test -f fail; then printf 'diagnostic\\n' >&2; exit 7; fi
+`, { mode: 0o755 });
+  const prefix = ["on", "--process", "--"];
+  const inherited = ["/bin/sh", "-c", 'exec "$SHELL" -c "$1"', "-"];
+  const explicit = [process.execPath, join(dirname(cli), "shell.js"), "-c"];
+  const absolute = ["/bin/sh", "-c"];
+  const invoke = (entry: string[], command = search) => run(home, ...prefix, ...entry, command);
+  assert.equal(await invoke(absolute), original);
+  for (const entry of [inherited, explicit]) {
+    assert.equal(await invoke(entry), grouped);
+    assert.equal(await invoke(entry, search + " | cat"), original);
+    assert.equal(await invoke(entry, search + " > result"), "");
+    assert.equal(await readFile(join(home, "result"), "utf8"), original);
+  }
+  await writeFile(join(home, "fail"), "");
+  for (const entry of [absolute, inherited, explicit]) {
+    await assert.rejects(invoke(entry), { code: 7, stdout: original, stderr: "diagnostic\n" });
+  }
+  await writeFile(join(home, "silent"), "");
+  await assert.rejects(invoke(inherited), { code: 7, stdout: original, stderr: "" });
+  assert.equal(await readFile(join(home, "calls"), "utf8"), "x".repeat(11));
 });
 
 test("Git rules follow worktrees, exact branches, repository changes and native output", host, async t => {

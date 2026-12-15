@@ -81,6 +81,7 @@ installation path.
 With `--json`, read `activation` (on, off, unknown), `route` (SHELL, PATH bash,
 PATH sh or null), `direct` (terminal or non-interactive), `probe` (grouped,
 unchanged, unavailable or inconclusive), `reason`, `next` and `verify`.
+The development build labels the diagnostic target `probeTarget: "child-shell"`.
 Exit zero means the diagnostic completed. It does not guarantee filtering.
 The probe’s child has its own streams. The calling agent might use an absolute
 shell, merge outputs or call a producer directly. When `verify` is present,
@@ -763,7 +764,12 @@ setting, and set `HUGR_LEAN_REAL_SHELL` to the absolute path of the shell the ha
 ordinarily run (`/bin/sh` by default on POSIX). From this checkout, run `npm run build` and
 make `dist/cli/shell.js` executable. Version 0.5.0 installs the `hugr-lean-shell` bin.
 
-- OpenCode uses its `shell` setting and falls back to `SHELL`. Select the collector path there.
+- OpenCode uses its `shell` setting and falls back to `SHELL`. An absolute `/bin/sh`
+  there bypasses process activation. Selecting the absolute `hugr-lean-shell` entry
+  explicitly delegates to `/bin/sh` by default. Lean never edits the host setting.
+- The tested Codex CLI chose the account shell for its default `exec_command`
+  despite the exported `SHELL`. See the [process checks](../../docs/plans/LEAN-PROCESS-COVERAGE.md#results)
+  for versions, commands, controls and the limits of these observations.
 - Pi uses `shellPath` in its settings. Set it to the collector path and keep the real Bash
   path in `HUGR_LEAN_REAL_SHELL`.
 - The real shell receives the original command and arguments on the three standard descriptors.
