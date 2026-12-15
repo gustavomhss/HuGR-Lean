@@ -145,6 +145,20 @@ test("delivery documentation distinguishes installed registry version from quali
   assert.ok(distribution.includes("Later source or documentation changes do not inherit"));
 });
 
+test("README offers a standalone trial before disclosing and enabling shell changes", () => {
+  const readme = readFileSync(join(root, "README.md"), "utf8");
+  const trial = readme.split("## Try Lean\n")[1]?.split("\n## Install\n")[0];
+  assert.ok(trial && readme.indexOf("## Try Lean\n") < readme.indexOf("## Install\n"));
+  assert.match(trial, /npx --yes hugr-lean@\d+\.\d+\.\d+ filter/);
+  assert.match(trial, /example\.txt:\n1:lean-demo alpha\n2:lean-demo beta/);
+  assert.doesNotMatch(trial, /npm install -g|hugr-lean on/);
+  const setup = readme.split("### Enable Lean\n")[1]?.split("```sh")[0];
+  assert.ok(setup);
+  for (const term of ["startup files", "plaintext", "hugr-lean off", "saved data", "#uninstall", "#local-recovery-store"]) {
+    assert.ok(setup.includes(term), term);
+  }
+});
+
 test("npm quickstart follows the registry and explains direct search passthrough", () => {
   const readme = readFileSync(join(root, "README.md"), "utf8");
   const install = readme.split("## Install\n")[1]?.split("\n## ")[0];
@@ -184,6 +198,8 @@ test("README headline is backed by full tool outputs and keeps byte counts separ
   }
   assert.ok(rates.includes(0), "include unchanged output");
   assert.match(intro, /measure tool output only/i);
+  assert.match(evidence, /99\.84% result[^.]*managed Linux Bash/);
+  assert.match(evidence, /Direct non-interactive `gh`[^.]*keep the full log/);
   const [outputs, study] = evidence.split("<details>");
   assert.ok(outputs && study);
   assert.doesNotMatch(intro + outputs, /41\.06%|18\.80%/);

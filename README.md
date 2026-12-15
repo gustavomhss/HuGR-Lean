@@ -8,15 +8,14 @@ and works without Orchestra, a beta invite or an agent plugin.
 
 A Node.js report with 62 passing tests went from **3,406 tokens to 54
 (98.41% fewer)**. Lean kept the pass count and total duration and omitted
-individual test names and timings. We round that result down to 90% for
-repetitive logs. A short search saved 28.57%. A failing Go test kept all
-83 tokens.
+individual test names and timings.
+A short search saved 28.57%. A failing Go test kept all 83 tokens.
 
 **These numbers measure tool output only.** We count the full text before
 and after filtering. Model reasoning, replies and follow-up calls are outside
 that measurement.
 
-[Install Lean](#install) · [Check your agent](#check-your-agent) · [Two-minute demo](#two-minute-agent-check) · [Compare the outputs](https://humangr.com/orchestra/lean#showcase) · [Tool output benchmarks](#tool-output-benchmarks)
+[Try Lean](#try-lean) · [Enable Lean](#enable-lean) · [Check your agent](#check-your-agent) · [Compare the outputs](https://humangr.com/orchestra/lean#showcase) · [Tool output benchmarks](#tool-output-benchmarks)
 
 The conservative filter keeps failed commands and unrecognized output intact.
 It only replaces output when the result is smaller and preserves the evidence
@@ -25,16 +24,47 @@ Native filtering operates at the process boundary: one Lean wrapper, unchanged c
 no coding-agent hook, adapter or permission-policy changes. An unqualified output boundary
 keeps the original bytes. See the [native process contract](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/NATIVE-PROCESS-CONTRACT.md).
 
+## Try Lean
+
+Paste this into Bash or Zsh with Node.js 22.15+ and npm. `npx` downloads and
+caches Lean if needed. This filters two sample lines without installing Lean
+globally, editing shell startup files or running ripgrep.
+
+```sh
+printf '%s\n' 'example.txt:1:lean-demo alpha' 'example.txt:2:lean-demo beta' |
+  npx --yes hugr-lean@0.12.1 filter \
+    --command 'rg -n --with-filename lean-demo example.txt' --exit-code 0 --complete
+```
+
+Lean prints the shared path once and keeps both line numbers and matches.
+
+```text
+example.txt:
+1:lean-demo alpha
+2:lean-demo beta
+```
+
+Try the [PowerShell example](https://humangr.com/orchestra/lean#try-lean) or
+[run six tests and compare a failure byte for byte](#two-minute-agent-check).
+Both work with automatic filtering off.
+
 ## Install
 
-The command below installs the latest published registry version. Compare
-`hugr-lean --version` with the [verified releases](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
-to see which features and checks apply to your installation.
+For automatic filtering, use Bash or Zsh on macOS or Linux with Node.js 22.15+
+and the tools you want filtered on PATH. The search check needs `rg`.
 
-On macOS or Linux with Node.js 22.15 or newer, put the direct tools you want filtered on PATH.
-The example below also requires `rg` on PATH.
+### Enable Lean
 
-### 1. Install and enable
+**What changes when you enable Lean?** `hugr-lean on` adds marked blocks
+to your shell startup files. Some commands save original output locally in plaintext for
+[recovery](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/SECURITY.md#local-recovery-store).
+`hugr-lean off` disables filtering. Uninstalling the npm package alone leaves
+the shell setup and saved data in place. See the
+[removal steps](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#uninstall).
+
+**1. Install and activate.** This installs the latest published registry version.
+Compare `hugr-lean --version`
+with the [verified releases](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md).
 
 ```sh
 npm install -g hugr-lean
@@ -42,12 +72,9 @@ hugr-lean --version
 hugr-lean on
 ```
 
-Activation adds marked entries to your shell startup files. Open a new normal
-terminal to load them.
-
 ### 2. Check that filtering works
 
-In the new terminal, run the search directly:
+Open a new terminal to load the startup files. Run the search directly.
 
 ```sh
 hugr-lean status
@@ -77,7 +104,7 @@ run `hugr-lean on` again and open a new terminal.
 - Run the search directly with input and both output streams connected to the
   terminal.
 
-Try the [two-minute agent check](#two-minute-agent-check) before turning Lean off.
+[Check your agent](#check-your-agent) before turning Lean off.
 
 ### 3. Turn it off
 
@@ -127,10 +154,10 @@ for machine-readable output and limitations.
 
 ## Two-minute agent check
 
-**1. See what the filter does.** After installing Lean, ask your agent to run
-this block in its shell (Bash or Zsh, Node.js 22.15+). Inspect the tool output
-before reading the agent’s reply. This calls the CLI explicitly and works even
-with automatic filtering off.
+**1. Try the filter directly.** Run this in Bash or Zsh with Node.js 22.15+ and
+npm, or ask your agent to run it and inspect the tool output. `npx` can download
+and cache Lean. The demo writes its reports to a temporary directory and works
+without global installation or activation.
 
 ```sh
 (
@@ -140,7 +167,7 @@ with automatic filtering off.
   for run in pass fail; do
     code=0
     node --test --test-reporter=tap demo.cjs > "$run.log" || code=$?
-    hugr-lean filter --command 'node --test --test-reporter=tap demo.cjs' \
+    npx --yes hugr-lean@0.12.1 filter --command 'node --test --test-reporter=tap demo.cjs' \
       --complete --exit-code "$code" < "$run.log" > "$run.out" || exit 1
     if [ "$run" = pass ]; then
       echo 'test("refund", () => { throw Error("refund declined") })' >> demo.cjs
@@ -160,7 +187,7 @@ with automatic filtering off.
   saves plain text in the printed temporary directory. Open `fail.log` there
   to see the full error. You can delete the demo directory when done.
 
-**2. Check automatic filtering separately.** With Lean enabled, replace
+**2. Optional · Check automatic filtering.** After you [enable Lean](#enable-lean), replace
 `/path/from/above` with the printed directory. Ask your agent to run just this
 command using its usual shell tool, with ripgrep installed.
 
@@ -192,6 +219,11 @@ four matching lines. An unchanged result counts as zero savings.
 | Kubernetes Pods · dispatch, kubectl 1.32.2, historical | 35,987 | 11,833 | 67.12% |
 | [ripgrep](https://humangr.com/orchestra/lean#showcase) · four matches in one file | 63 | 45 | 28.57% |
 | [Go test failure](https://github.com/gustavomhss/HuGR-Lean/tree/v0.11.0/fixtures/utility/go/captures/failure) · original preserved | 83 | 83 | 0.00% |
+
+**GitHub Actions scope.** The 99.84% result came from one matrix log captured
+in a managed Linux Bash shell. Direct non-interactive `gh` calls outside that
+setup keep the full log, including those made by coding agents.
+[Check supported captures](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/GH-ACTIONS-LOGS-SUPPORTED-SCOPE.md).
 
 The Node.js, Go and ripgrep examples replay saved output with the published 0.11.0
 CLI and count tokens locally with `o200k_base`. GitHub Actions and Docker use the
