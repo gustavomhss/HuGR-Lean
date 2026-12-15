@@ -1,5 +1,8 @@
 # Feature ledger
 
+**Published 0.12.1** · [v0.12.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.12.1) adds the [agent activation check](../src/cli/MANUAL.md#agent-activation-check).
+See the [publication receipt](DISTRIBUTION.md#published-0121--artifact-identity) for the exact archive and installed check.
+
 **Published 0.11.0:** [verified release](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0) and [archive identity](DISTRIBUTION.md#published-0110--artifact-identity). [#276](https://github.com/gustavomhss/HuGR-Lean/pull/276)
 delivers exact Jest JSON, grouped Turbo and explicit-shell Docker replica
 views. [#271](https://github.com/gustavomhss/HuGR-Lean/pull/271) adds the marginal TAP admission guard. The

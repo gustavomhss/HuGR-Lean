@@ -36,5 +36,7 @@ for attempt in {1..12}; do
     exit 1
   fi
   printf 'Registry readback is not yet available; read-only attempt %s/12.\n' "$attempt" >&2
-  sleep 10
+  # An initial registry 404 can stay cached for five minutes. Space out
+  # the same twelve reads to cover both propagation and that cache window.
+  sleep 45
 done

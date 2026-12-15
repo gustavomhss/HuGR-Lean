@@ -133,7 +133,7 @@ elif name == "curl":
     target = pathlib.Path(sys.argv[sys.argv.index("-o") + 1])
     target.write_bytes(pathlib.Path(config["archive"]).read_bytes() + (b"changed" if config["corrupt"] else b""))
 elif name == "sleep":
-    assert sys.argv[1:] == ["10"]
+    assert sys.argv[1:] == ["45"]
 else: raise AssertionError("unexpected command")
 '''.replace("CONFIG", repr(json.dumps(fixture)))
         for name in ["npm", "curl", "sleep"]:

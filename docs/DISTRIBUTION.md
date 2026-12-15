@@ -2,11 +2,29 @@
 
 ## Current version and delivery source
 
-The latest verified npm/GitHub publication is [v0.11.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0), source
-[`74a58cfb9ffc93a8e83f9c90c4cfed3492a41c57`](https://github.com/gustavomhss/HuGR-Lean/commit/74a58cfb9ffc93a8e83f9c90c4cfed3492a41c57). The release includes the bounded exact Jest JSON,
-grouped Turbo, explicit-shell Docker replica and TAP admission changes.
-The historical 0.10.2 report and IaC cohorts remain separately measured.
-Post-publication documentation does not change the frozen archive or tag.
+The latest verified publication is [v0.12.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.12.1). Run `hugr-lean doctor --agent` in
+the agent’s normal shell tool and run the printed command in a separate call.
+The [complete task study](benchmark/agent-tasks/README.md) uses saved 0.11.0
+reports. Its token counts remain attributed to that version.
+
+The [0.12.0 candidate](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49466968613)
+stopped at native CLI identity checks before publication. Its tag remains unchanged.
+
+## Published 0.12.1 — artifact identity
+
+- The tag points to [`77f7278abc8b4c122bcb685a66f0cddf5b44a9db`](https://github.com/gustavomhss/HuGR-Lean/commit/77f7278abc8b4c122bcb685a66f0cddf5b44a9db), tree `14f423d5a791b4ba36c5f153888a66b0b462e6af`.
+- [Release run 49470400650](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49470400650/attempts/1) passed 14 prepublication jobs including Linux, macOS, Windows, retained tests, packaging and eight native checks. The [npm publication](https://search.sigstore.dev/?logIndex=4413576297) succeeded. All twelve immediate registry checks returned 404, so the run stopped before GitHub Release creation.
+- [Readback recovery 49475862715](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49475862715) verified registry metadata and bytes against the original artifact before creating the GitHub Release. [Receipt 16849001977](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49475862715/artifacts/16849001977) has ZIP digest `sha256:8314bb7483cc740b0f9f0ffacfe87b1cdbbacf7561b432a000a7b0f44459284e`. The recovery did not rebuild, repack, republish or move a tag.
+- [Checked archive artifact 16847289518](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49470400650/artifacts/16847289518) has ZIP digest `sha256:b6e855501592a35e1b3e7499102dbfa06cbf0063a9fdafbddfe833fda729bc81`.
+- [npm hugr-lean@0.12.1](https://www.npmjs.com/package/hugr-lean/v/0.12.1) and [GitHub Release 482751306](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.12.1) serve the same `hugr-lean-0.12.1.tgz` as the checked archive, **452,200 bytes / 433 files**.
+- Archive SHA-256 `d8ed549593d9dbdee2ff51992fa42264faa30aa365110fb1bdca91ca7def88be`
+- [Registry metadata](https://registry.npmjs.org/hugr-lean/0.12.1) reports SHA-1 `e3575c619cbb337685dce0adb24514fbbc5262d8` and integrity `sha512-+3e9v+uYn9BfyswSdikzcfbZWcU6/758hMePeEsJRwG4LTu0gPNdsfisfldl5lq01KfSD5DiRvkFtpPVqJ8mgA==`.
+
+An isolated installation of the registry tarball reported 0.12.1.
+With activation off, a managed launch grouped the license search. The separate
+verification command produced four repeated paths in plain Bash and one path
+with four numbered matches in the managed shell. Unknown commands and a
+failed search preserved their original bytes.
 
 ## Published 0.11.0 — artifact identity
 

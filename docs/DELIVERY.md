@@ -1,6 +1,12 @@
 # Delivery status
 
-## Current 0.11.0 publication
+## Current 0.12.1 publication
+
+[v0.12.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.12.1) adds the [agent activation check](../src/cli/MANUAL.md#agent-activation-check).
+The [publication receipt](DISTRIBUTION.md#published-0121--artifact-identity) covers the exact npm and GitHub archives.
+The [complete task study](benchmark/agent-tasks/README.md) measures earlier 0.11.0 reports.
+
+## Historical 0.11.0 publication
 
 - **Published and verified:** [v0.11.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0) and npm `hugr-lean@0.11.0`, from source `74a58cfb9ffc93a8e83f9c90c4cfed3492a41c57`, tree `5c26b3a8f991fa750e1b78bc0f9b37f7a096d907`.
 - **Integrated scope:** [#276](https://github.com/gustavomhss/HuGR-Lean/pull/276) merged at `f84a0bcaca0ffcd0456f2b332a58b3648b4a1421`; four Linux workflows passed (3,242 general tests, zero failures, five skips). Explicit-shell Docker replicas, grouped Turbo and exact Jest JSON retain their distinct process/recall boundaries; #271's TAP guard is included. [#277](https://github.com/gustavomhss/HuGR-Lean/pull/277) prepared the versioned release with no production runtime changes; the tested tree equals the release tree.

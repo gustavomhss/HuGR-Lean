@@ -5,8 +5,7 @@ Each `## X.Y.Z — date` section is the GitHub release body for tag `vX.Y.Z`
 not publication evidence; the distribution ledger records actual release receipts.
 Published sections retain their release-time claims, not verification of later changes.
 
-Version [v0.11.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0) is published and verified. Its closed archive and
-qualification/readback receipts are in the [distribution ledger](DISTRIBUTION.md#published-0110--artifact-identity).
+Version [v0.12.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.12.1) is published and verified. See the [publication receipt](DISTRIBUTION.md#published-0121--artifact-identity).
 The [fixed-cohort comparison](benchmark/READABLE-REPORTS-REDUCTION.md) records the
 70.44% test-report and 71.79% IaC byte reductions with their individual exceptions.
 
@@ -20,7 +19,13 @@ In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavo
 repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
 environment name blank. The workflow publishes the verified tag with npm provenance.
 
-## Current publication — 0.11.0
+## Current publication — 0.12.1
+
+The [release workflow](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49470400650) qualified the archive and published to npm.
+Immediate metadata reads returned 404. The [recovery](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49475862715)
+verified the published bytes and created the GitHub Release. See the [publication receipt](DISTRIBUTION.md#published-0121--artifact-identity) for the source, checksums and consumer check.
+
+## Historical 0.11.0 publication
 
 [v0.11.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.11.0) binds source `74a58cfb9ffc93a8e83f9c90c4cfed3492a41c57`, tree
 `5c26b3a8f991fa750e1b78bc0f9b37f7a096d907`. The [18-job rehearsal](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49200429783)
@@ -166,7 +171,10 @@ failure or moved/missing tag must stop publication. After npm publish succeeds,
 the read-only [registry readback](../scripts/npm-registry-readback.sh) retrieves
 exact-version metadata and a fresh archive from the public npm registry, verifies
 package name/version, the expected registry URL, SHA-1 and SHA-512 integrity and
-byte-for-byte identity with the checked tarball. GitHub release creation cannot
+byte-for-byte identity with the checked tarball. After the 0.12.1 release,
+the interval between the twelve bounded reads increased to 45 seconds to cover
+observed propagation delays and a five-minute cached 404. A readable mismatch
+still fails immediately. GitHub release creation cannot
 run if that check fails. A registry propagation error is a recovery case, not
 permission to publish again. See the [release gate](../.github/workflows/release.yml)
 and [candidate checks](../.github/workflows/release-checks.yml).
