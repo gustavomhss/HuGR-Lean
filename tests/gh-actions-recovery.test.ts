@@ -66,7 +66,7 @@ test("published gh receipt survives default-namespace eviction and recalls the e
   exact(run(["recall", receipt]), original);
   assert.equal(await new RawStore({ directory: ghDirectory }).get(id), original);
   const record = JSON.parse(await readFile(join(ghDirectory, id + ".json"), "utf8"));
-  assert.equal(record.expiresAt - record.createdAt, 7 * 24 * 60 * 60 * 1000);
+  assert.equal(record.expiresAt - record.createdAt, 72 * 60 * 60 * 1000);
   if (process.platform !== "win32") {
     assert.equal((await stat(ghDirectory)).mode & 0o777, 0o700);
     assert.equal((await stat(join(ghDirectory, id + ".json"))).mode & 0o777, 0o600);

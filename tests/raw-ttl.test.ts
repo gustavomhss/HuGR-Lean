@@ -108,3 +108,42 @@ test("serialized byte cap includes the persisted expiry deadline", async (t) => 
   assert.deepEqual(await store.list(), [{ id, createdAt: epoch, bytes }]);
   assert.equal(await store.get(id), text);
 });
+
+test("new retention settings never shorten or extend an existing writer deadline", async t => {
+  const time = await fixture(t), hour = 3_600_000;
+  const old = process.env.HUGR_LEAN_RAW_TTL_HOURS;
+  t.after(() => {
+    if (old === undefined) delete process.env.HUGR_LEAN_RAW_TTL_HOURS;
+    else process.env.HUGR_LEAN_RAW_TTL_HOURS = old;
+  });
+  const open = () => new RawStore({ directory: time.directory });
+  const legacy = await new RawStore({ directory: time.directory, ttlMs: 168 * hour }).put("legacy");
+  delete process.env.HUGR_LEAN_RAW_TTL_HOURS;
+  const ordinary = await open().putVerified("72h");
+  process.env.HUGR_LEAN_RAW_TTL_HOURS = "1";
+  const short = await open().putVerified("short");
+  const explicit = await new RawStore({ directory: time.directory, ttlMs: 2 * hour }).putVerified("explicit");
+  process.env.HUGR_LEAN_RAW_TTL_HOURS = "never";
+  const pinned = await open().putVerified("keep");
+  time.advance(hour);
+  assert.equal(await open().get(short), undefined);
+  assert.equal(await open().get(explicit), "explicit");
+  time.advance(hour);
+  assert.equal(await open().get(explicit), undefined);
+  time.advance(70 * hour - 1);
+  assert.equal(await open().get(ordinary), "72h");
+  time.advance(1);
+  assert.equal(await open().get(ordinary), undefined);
+  process.env.HUGR_LEAN_RAW_TTL_HOURS = "1";
+  assert.equal(await open().get(legacy), "legacy");
+  time.advance(96 * hour);
+  assert.equal(await open().get(legacy), undefined);
+  for (const bad of ["", "0", "-1", "1h", "1.2", "Infinity", "1e9", "9007199254740991"]) {
+    process.env.HUGR_LEAN_RAW_TTL_HOURS = bad;
+    await assert.rejects(open().putVerified("refuse"), /HUGR_LEAN_RAW_TTL_HOURS/);
+    assert.equal(await open().get(pinned), "keep");
+  }
+  assert.deepEqual((await open().list()).map(entry => entry.id), [pinned]);
+  await open().purge();
+  assert.equal(await open().get(pinned), undefined);
+});

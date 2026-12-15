@@ -129,7 +129,7 @@ with tempfile.TemporaryDirectory(prefix='lean-openhands-lifecycle-') as folder:
             events.extend([{'kind': 'SystemPromptEvent'}, {'kind': 'MessageEvent'},
                 {'kind': 'ActionEvent', 'tool_name': 'terminal', 'action': {'kind': 'TerminalAction', 'command': smoke.COMMAND}},
                 {'kind': 'ObservationEvent', 'tool_name': 'terminal', 'observation': {'content': [
-                    {'text': 'GitHub Actions — compact evidence\nlocal retention up to 7 days'}]}},
+                    {'text': 'GitHub Actions — compact evidence\nlocal retention up to 72 hours'}]}},
                 {'kind': 'ActionEvent', 'tool_name': failed_tool, 'tool_call_id': error_call['id'], 'tool_call': error_call, 'action': None},
                 {'kind': 'AgentErrorEvent', 'tool_name': failed_tool, 'tool_call_id': error_call['id'],
                  'error': "Error validating tool '" + failed_tool + "': " + canary},

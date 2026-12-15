@@ -254,3 +254,18 @@ test("a real crash during verification retains old evidence and the complete new
   assert.deepEqual(await readFile(path), bytes);
   assert.deepEqual((await readdir(directory)).sort(), [old, id].map((value) => `${value}.json`).sort());
 });
+
+test("warm admission rechecks every cached file and rejects corruption across batch boundaries", async t => {
+  const { directory } = await fixture(t), store = new RawStore({ directory });
+  const ids: string[] = [];
+  for (let i = 0; i < 34; i++) ids.push(await store.putVerified(exactText + i));
+  const corrupt = join(directory, ids[17] + ".json");
+  const previous = await readFile(corrupt);
+  await writeFile(corrupt, "{");
+  await assert.rejects(store.putVerified("must not publish"), SyntaxError);
+  assert.equal((await readdir(directory)).length, 34);
+  await assert.rejects(store.get(ids[17]!), SyntaxError);
+  await writeFile(corrupt, previous);
+  assert.equal((await store.list()).length, 34);
+  for (const [i, id] of ids.entries()) assert.equal(await store.get(id), exactText + i);
+});

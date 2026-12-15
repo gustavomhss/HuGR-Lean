@@ -58,6 +58,8 @@ export function ghActionsTerminalReport(args: readonly string[], recovery?: Reco
         if (!candidate) return;
         const bytes = Buffer.from(original, "utf8");
         const digest = createHash("sha256").update(bytes).digest("hex");
+        const hours = RawStore.retentionHours();
+        const retention = hours === "never" ? "until explicit cleanup" : `up to ${hours} hour${hours === 1 ? "" : "s"}`;
         const store = recovery ?? new RawStore({ directory: ghActionsRawDirectory() });
         const id = await store.put(original);
         if (!/^[a-f0-9]{32}$/u.test(id)) return;
@@ -65,7 +67,7 @@ export function ghActionsTerminalReport(args: readonly string[], recovery?: Reco
         if (recalled === undefined || !Buffer.from(recalled, "utf8").equals(bytes)) return;
         const view = candidate.text + (candidate.text.endsWith("\n") ? "" : "\n") +
           `[full output: hugr-lean recall gh-actions:${id}]\n` +
-          `[original: ${bytes.length} bytes; SHA-256 ${digest}; local retention up to 7 days]\n`;
+          `[original: ${bytes.length} bytes; SHA-256 ${digest}; local retention ${retention}]\n`;
         if (Buffer.byteLength(view, "utf8") <= viewLimit && Buffer.byteLength(view, "utf8") < bytes.length) return view;
       } catch {
         // A failed save/readback cannot authorize omitting original bytes.

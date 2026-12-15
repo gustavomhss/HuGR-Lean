@@ -230,7 +230,7 @@ def native_progress(conversations, completions, before_conversations, before_com
                 content = observation.get("content", [])
                 text = "".join(item.get("text", "") for item in content if isinstance(item, dict) and isinstance(item.get("text"), str))
                 count["compactHeadings"] += text.count("GitHub Actions — compact evidence")
-                count["recoveryFooters"] += text.count("local retention up to 7 days")
+                count["recoveryFooters"] += text.count("local retention up to 72 hours")
             if isinstance(row.get("response"), dict):
                 count["successfulCompletions"] += 1
                 model = row["response"].get("model")

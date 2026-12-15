@@ -61,7 +61,7 @@ test("replacement is withheld until exact raw publication and verification compl
     assert.equal((await stat(join(directory, id + ".json"))).mode & 0o777, 0o600);
   }
   const record = JSON.parse(await readFile(join(directory, id + ".json"), "utf8"));
-  assert.equal(record.expiresAt - record.createdAt, 7 * 24 * 60 * 60 * 1000);
+  assert.equal(record.expiresAt - record.createdAt, 72 * 60 * 60 * 1000);
   record.createdAt = Date.now() - 2;
   record.expiresAt = record.createdAt + 1;
   await writeFile(join(directory, id + ".json"), JSON.stringify(record));

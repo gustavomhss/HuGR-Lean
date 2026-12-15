@@ -213,7 +213,7 @@ The receipt printed at the end is executable:
 
 ```text
 [full output: hugr-lean recall gh-actions:<32-hex-character-id>]
-[original: <bytes> bytes; SHA-256 <digest>; local retention up to 7 days]
+[original: <bytes> bytes; SHA-256 <digest>; local retention up to 72 hours]
 ```
 
 `hugr-lean recall gh-actions:<id>` returns the complete original, with original ordering,
@@ -429,7 +429,7 @@ broker exchange budget. The existing curl limits remain scoped to curl.
 
 The original uses the existing RawStore in the dedicated
 `~/.cache/hugr-lean/gh-actions` directory, with **64 MiB aggregate serialized
-capacity**, **seven-day TTL**, owner-only **0700 directory / 0600 file** modes
+capacity**, **72-hour default TTL**, owner-only **0700 directory / 0600 file** modes
 on the tested POSIX host, and no eviction of unexpired entries to make room. The
 `gh-actions:` receipt prefix directs recall to this directory automatically. The
 existing summary store's eviction and shorter reader TTL operate in its separate

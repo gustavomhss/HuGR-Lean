@@ -51,7 +51,7 @@ hugr-lean --version
 - `raw get ID` writes stored text as UTF-8 with no added newline; an empty stored string succeeds. Missing/expired records produce empty stdout, `unavailable\n` on stderr, and exit 2.
 - `--version` or `version` writes package version plus LF. `doctor` writes JSON plus LF with `version`, `node`, registry `profiles` IDs, `defaultRawDirectory` and installed `pluginURL`; use that URL in OpenCode config. It performs no host checks or raw-directory creation.
 - Process exit 0 means successful command, including filter passthrough for a nonzero observed exit; 1 means argument, I/O, storage, or version failure with an error message plus LF on stderr; 2 is unavailable raw get/recall. Doctor and version reject unsupported arguments.
-- Raw defaults are 64 MiB serialized records and seven-day lazy TTL. Callers must restrict ACLs on every OS; see [raw manual](../raw/MANUAL.md) and [coverage](../../docs/COVERAGE.md) for the implemented-versus-installed evidence boundary.
+- Raw defaults are 64 MiB serialized records and 72-hour lazy TTL. Callers must restrict ACLs on every OS; see [raw manual](../raw/MANUAL.md) and [coverage](../../docs/COVERAGE.md) for the implemented-versus-installed evidence boundary.
 
 - `recall ID` prints the stored original, or a 1-based inclusive `A-B`, `A-` or `A` line range.
 - In v0.9.0, `recall ID --find TEXT` searches a case-sensitive literal and returns a bounded JSON view with original line numbers and two context lines on either side. It is mutually exclusive with `--lines`; no regex or shell interpretation is used. See the [raw search contract](../raw/MANUAL.md#recall-and-privacy). A valid search with zero matches is different from an unavailable record; it does not establish that semantically related content is absent.
@@ -710,7 +710,7 @@ the collector is allowed to publish the view. Recall without a range reproduces
 the complete original, including BOM, tabs, Unicode, control bytes and line
 endings. `hugr-lean recall gh-actions:ID --lines A-B` selects inclusive original lines.
 The dedicated owner-only store at `~/.cache/hugr-lean/gh-actions` has a 64 MiB
-serialized capacity, seven-day TTL, and no eviction. Its namespace isolates these
+serialized capacity, 72-hour TTL, and no eviction. Its namespace isolates these
 receipts from eviction or shorter TTL in the ordinary summary store.
 Storage failure, capacity exhaustion, invalid
 encoding or unrecognized framing releases the native original.

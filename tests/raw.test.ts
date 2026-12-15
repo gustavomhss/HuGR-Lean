@@ -11,7 +11,7 @@ import { RawStore, defaultRawDirectory } from "../src/raw/index.js";
 const POSIX = process.platform !== "win32";
 const posixOnly = { skip: POSIX ? false : "POSIX mode checks do not establish Windows ACL isolation" };
 const epoch = 1_700_000_000_000;
-const defaultTtl = 7 * 24 * 60 * 60 * 1000;
+const defaultTtl = 72 * 60 * 60 * 1000;
 
 async function fixture(t: TestContext): Promise<{ parent: string; directory: string }> {
   const parent = await mkdtemp(join(tmpdir(), "hugr-lean-raw-"));
@@ -235,12 +235,12 @@ test("TTL is lazy and expires exactly at boundary; list/get/put clean old record
   assert.deepEqual((await store.list()).map(({ id }) => id), [fourth]);
 });
 
-test("default TTL is seven days", async (t) => {
+test("default TTL is 72 hours", async (t) => {
   const time = clock(t);
   const { directory } = await fixture(t);
   const store = new RawStore({ directory });
   const id = await store.put("week");
-  time.advance(7 * 24 * 60 * 60 * 1000 - 1);
+  time.advance(72 * 60 * 60 * 1000 - 1);
   assert.equal(await store.get(id), "week");
   time.advance(1);
   assert.equal(await store.get(id), undefined);

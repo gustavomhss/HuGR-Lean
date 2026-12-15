@@ -11,10 +11,11 @@ const recovered = await store.get(id);
 const entries = await store.list();
 ```
 - `RawOptions`: optional nonempty `directory`, positive-safe-integer `maxBytes`/`ttlMs`, boolean `evict`; invalid configuration throws synchronously. Construction does no I/O.
-- Defaults: `defaultRawDirectory()` is `~/.cache/hugr-lean/raw`; `maxBytes = 64 * 1024 * 1024`; `ttlMs = 7 * 24 * 60 * 60 * 1000`.
+- Defaults: `defaultRawDirectory()` is `~/.cache/hugr-lean/raw`; `maxBytes = 64 * 1024 * 1024`; `ttlMs = 72 * 60 * 60 * 1000`.
+- `HUGR_LEAN_RAW_TTL_HOURS` accepts positive whole hours or `never` for new writes. The latter stores the maximum safe integer as the deadline. Explicit `ttlMs` has priority. Invalid environment values reject publication and leave existing records readable. The capacity limit still applies. Previous binaries may apply their own shorter reader limits.
 - `put(text): Promise<string>` returns a random 32-character lowercase hexadecimal ID; text must be a string, including empty strings or lone surrogates.
 - `putVerified(text): Promise<string>` additionally verifies the published string from disk under the same lock before planned unexpired eviction; its failure behavior is described below.
-- `get(id): Promise<string | undefined>` validates the ID before I/O; missing/expired records return `undefined`. `raw/2` persists writer `expiresAt`; the earlier writer deadline or reader TTL wins, so CLI defaults cannot extend retention.
+- `get(id): Promise<string | undefined>` validates the ID before I/O; missing/expired records return `undefined`. `raw/2` persists writer `expiresAt`; default readers follow the persisted deadline. Only an explicit `ttlMs` may shorten it.
 - `list(): Promise<RawEntry[]>` cleans expired records and sorts by creation time then ID; entries contain `id`, `createdAt`, and serialized record `bytes`.
 - `purge(): Promise<void>` removes all validated store records, including unexpired ones; unrelated names/directories remain untouched. Corrupt store-shaped files cause rejection.
 - `maxBytes` counts serialized JSON UTF-8 record bytes, not decoded text or unrelated files;

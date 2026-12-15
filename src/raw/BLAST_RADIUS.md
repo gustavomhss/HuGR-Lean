@@ -5,6 +5,8 @@
 - Outbound: Node crypto, filesystem/promises, OS/path, monotonic clock, delay, and PID probes; default storage is outside the package under the caller's home cache.
 
 ## Change impact
+- Verified writes compare the complete published bytes with their serialization before reusing known fields. Different bytes take the full validation path. Reused instances batch up to 16 metadata checks. Explicit reads always reopen the record.
+- New writes default to 72 hours. The environment configures future writes. Stored deadlines survive upgrades and explicit reader limits still apply.
 - `recallFind` returns a bounded JSON view, while `RawStore.get` and default recall retain exact full-text behavior. CLI and the existing explicit recall tool must apply the same selector validation. Search failures or no matches must not imply that the record is absent.
 - Persisted data: `<id>.json` with `format: "hugr-lean/raw/2"`, `id`, `createdAt`, `expiresAt`, `text`; lock owner uses `hugr-lean/raw-lock/1`, PID, ID, and token; `.recovery` serializes reclaimers.
 - Schema/serialization/ID changes affect existing records, exact recovery, serialized byte totals, and CLI reads; malformed formats reject rather than silently migrate.

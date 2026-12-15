@@ -93,7 +93,7 @@ function deadOwner(pid: number): boolean {
 export class RawStore {
   private readonly directory: string;
   private readonly maxBytes: number;
-  private readonly ttlMs: number;
+  private readonly ttlMs: number | undefined;
   private readonly evict: boolean;
   /** Records validated by an earlier scan of this instance, reused only while their inode and times are unchanged. */
   private validated = new Map<string, StoredEntry>();
@@ -106,9 +106,26 @@ export class RawStore {
     }
     this.directory = resolve(options.directory ?? defaultRawDirectory());
     this.maxBytes = positiveInteger(options.maxBytes === undefined ? 64 * 1024 * 1024 : options.maxBytes, "maxBytes");
-    this.ttlMs = positiveInteger(options.ttlMs === undefined ? 7 * 24 * 60 * 60 * 1000 : options.ttlMs, "ttlMs");
+    this.ttlMs = options.ttlMs === undefined ? undefined : positiveInteger(options.ttlMs, "ttlMs");
     if (options.evict !== undefined && typeof options.evict !== "boolean") throw new TypeError("evict must be a boolean");
     this.evict = options.evict === true;
+  }
+
+  // The environment governs new writes only. A reader without an explicit
+  // ttlMs must respect the stored deadline, including pre-upgrade records.
+  static retentionHours(): number | "never" {
+    const value = process.env.HUGR_LEAN_RAW_TTL_HOURS;
+    if (value === undefined) return 72;
+    if (value === "never") return value;
+    const hours = Number(value);
+    if (!/^[1-9][0-9]*$/.test(value) || !Number.isSafeInteger(hours * 3_600_000)) {
+      throw new RangeError("HUGR_LEAN_RAW_TTL_HOURS must be positive whole hours or never");
+    }
+    return hours;
+  }
+
+  private deadline(entry: Pick<StoredEntry, "createdAt" | "expiresAt">): number {
+    return this.ttlMs === undefined ? entry.expiresAt : Math.min(entry.expiresAt, entry.createdAt + this.ttlMs);
   }
 
   async put(text: string): Promise<string> {
@@ -125,11 +142,12 @@ export class RawStore {
   private async publish(root: string, id: string, text: string, verified: boolean): Promise<string> {
     const createdAt = Date.now();
     if (!Number.isSafeInteger(createdAt) || createdAt < 0) throw new Error("Invalid raw creation time");
-    const expiresAt = createdAt + this.ttlMs;
+    const hours = this.ttlMs === undefined ? RawStore.retentionHours() : 0;
+    const expiresAt = hours === "never" ? Number.MAX_SAFE_INTEGER : createdAt + (this.ttlMs ?? hours * 3_600_000);
     if (!Number.isSafeInteger(expiresAt)) throw new RangeError("Raw expiry time overflow");
     // JSON escapes lone surrogates, preserving the exact JavaScript string on recovery.
-    const record = JSON.stringify({ format: FORMAT, id, createdAt, expiresAt, text });
-    const bytes = Buffer.byteLength(record, "utf8");
+    const serialized = JSON.stringify({ format: FORMAT, id, createdAt, expiresAt, text });
+    const bytes = Buffer.byteLength(serialized, "utf8");
     if (bytes > this.maxBytes) throw new RangeError("Raw record exceeds maxBytes");
     const scanned = await this.scan(root);
     const kept = await this.clean(root, scanned.entries, createdAt);
@@ -153,7 +171,7 @@ export class RawStore {
     await withCleanup(async () => {
       await withCleanup(async () => {
         if (POSIX) await handle.chmod(0o600);
-        await handle.writeFile(record, "utf8");
+        await handle.writeFile(serialized, "utf8");
         await handle.sync();
       }, () => handle.close(), "Raw write and close failed");
       // link() publishes a complete file atomically and never replaces an existing path.
@@ -161,13 +179,15 @@ export class RawStore {
     }, () => unlink(temporary), "Raw publication and temporary cleanup failed");
     if (verified) {
       // Read the published file before deleting any planned unexpired victim.
-      const record = await this.read(root, id);
+      const record = await this.read(root, id, { serialized, createdAt, expiresAt, text });
       if (!record) throw new Error("Raw verification record is unavailable");
-      if (Date.now() >= Math.min(record.expiresAt, record.createdAt + this.ttlMs)) {
+      if (Date.now() >= this.deadline(record)) {
         await this.remove(root, record);
         throw new Error("Raw verification record is expired");
       }
       if (record.text !== text) throw new Error("Raw verification mismatch");
+      // Cache only validated metadata. Never satisfy a get or verification from this map.
+      this.validated.set(id, { id, createdAt: record.createdAt, expiresAt: record.expiresAt, bytes: record.bytes, stat: record.stat });
     }
     // A crash or deletion failure can retain an extra complete record, never lose old
     // evidence because its replacement could not be written. All steps hold the lock.
@@ -181,7 +201,7 @@ export class RawStore {
     return this.locked(async (root) => {
       const record = await this.read(root, id);
       if (!record) return undefined;
-      if (Date.now() >= Math.min(record.expiresAt, record.createdAt + this.ttlMs)) {
+      if (Date.now() >= this.deadline(record)) {
         await this.remove(root, record);
         return undefined;
       }
@@ -399,7 +419,7 @@ export class RawStore {
     return true;
   }
 
-  private async read(root: string, id: string): Promise<(StoredEntry & { text: string }) | undefined> {
+  private async read(root: string, id: string, expected?: { serialized: string; createdAt: number; expiresAt: number; text: string }): Promise<(StoredEntry & { text: string }) | undefined> {
     const path = join(root, `${id}.json`);
     let before: Stats;
     try { before = await lstat(path); } catch (error) {
@@ -413,7 +433,13 @@ export class RawStore {
       checkFile(stat);
       if (!sameFile(before, stat)) throw new Error("Raw record changed during access");
       if (!Number.isSafeInteger(stat.size) || stat.size > this.maxBytes) throw new Error("Raw record exceeds maxBytes");
-      const data: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await handle.readFile()));
+      const disk = await handle.readFile();
+      // Compare every published byte, including escaped lone surrogates, against
+      // the immutable serialization. Only exact equality can avoid another parse.
+      if (expected && disk.equals(Buffer.from(expected.serialized, "utf8"))) {
+        return { id, createdAt: expected.createdAt, expiresAt: expected.expiresAt, bytes: stat.size, stat, text: expected.text };
+      }
+      const data: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(disk));
       if (typeof data !== "object" || data === null || Array.isArray(data) || !("format" in data) || data.format !== FORMAT ||
           !("id" in data) || data.id !== id || !("createdAt" in data) || typeof data.createdAt !== "number" ||
           !Number.isSafeInteger(data.createdAt) || data.createdAt < 0 || !("expiresAt" in data) || typeof data.expiresAt !== "number" ||
@@ -428,6 +454,28 @@ export class RawStore {
   private async scan(root: string): Promise<{ entries: StoredEntry[]; count: number }> {
     const entries: StoredEntry[] = [], seen = new Map<string, StoredEntry>();
     let visited = 0;
+    // Batch only metadata probes. Settle the entire batch under the lock,
+    // then read changed and new records serially to bound memory consumption.
+    const pending: StoredEntry[] = [];
+    const flush = async () => {
+      const checks = await Promise.allSettled(pending.map(entry => lstat(join(root, entry.id + ".json"))));
+      for (const [index, result] of checks.entries()) {
+        if (result.status === "rejected") throw result.reason;
+        const stat = result.value, known = pending[index]!;
+        checkFile(stat);
+        if (sameFile(known.stat, stat) && stat.size === known.stat.size && stat.mtimeMs === known.stat.mtimeMs && stat.ctimeMs === known.stat.ctimeMs) {
+          entries.push(known); seen.set(known.id, known);
+        } else await inspect(known.id);
+      }
+      pending.length = 0;
+    };
+    const inspect = async (id: string) => {
+      const record = await this.read(root, id);
+      if (record) {
+        const entry = { id, createdAt: record.createdAt, expiresAt: record.expiresAt, bytes: record.bytes, stat: record.stat };
+        entries.push(entry); seen.set(id, entry);
+      }
+    };
     // One bounded, nonrecursive pass. Unknown names are never opened or removed.
     for await (const file of await opendir(root)) {
       if (++visited > this.scanLimit) throw new Error("Raw directory scan limit exceeded");
@@ -435,19 +483,10 @@ export class RawStore {
       const id = FILE.exec(file.name)?.[1];
       if (!id) continue;
       const known = this.validated.get(id);
-      if (known) {
-        const stat = await lstat(join(root, file.name));
-        checkFile(stat);
-        if (sameFile(known.stat, stat) && stat.size === known.stat.size && stat.mtimeMs === known.stat.mtimeMs && stat.ctimeMs === known.stat.ctimeMs) {
-          entries.push(known); seen.set(id, known); continue;
-        }
-      }
-      const record = await this.read(root, id);
-      if (record) {
-        const entry = { id, createdAt: record.createdAt, expiresAt: record.expiresAt, bytes: record.bytes, stat: record.stat };
-        entries.push(entry); seen.set(id, entry);
-      }
+      if (!known) await inspect(id);
+      else if (pending.push(known) === 16) await flush();
     }
+    if (pending.length) await flush();
     this.validated = seen;
     entries.sort((a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id));
     return { entries, count: visited };
@@ -456,7 +495,7 @@ export class RawStore {
   private async clean(root: string, entries: StoredEntry[], now: number): Promise<StoredEntry[]> {
     const kept: StoredEntry[] = [];
     for (const entry of entries) {
-      if (now >= Math.min(entry.expiresAt, entry.createdAt + this.ttlMs)) {
+      if (now >= this.deadline(entry)) {
         await this.remove(root, entry);
       } else {
         kept.push(entry);
@@ -480,5 +519,20 @@ export function recallLines(text: string, range?: string): string {
   const match = /^([1-9]\d*)(?:-([1-9]\d*)?)?$/.exec(range.trim());
   const start = Number(match?.[1]), end = match?.[2] !== undefined ? Number(match[2]) : range.includes("-") ? Infinity : start;
   if (!match || !Number.isSafeInteger(start) || end < start) throw new RangeError("lines must look like 120-240, 120- or 120");
-  return text.split("\n").slice(start - 1, end === Infinity ? undefined : end).join("\n");
+  // Skip unrequested lines without allocating an array for the whole log.
+  let from = 0;
+  for (let line = 1; line < start; line++) {
+    const next = text.indexOf("\n", from);
+    if (next < 0) return "";
+    from = next + 1;
+  }
+  if (end === Infinity) return text.slice(from);
+  let to = from;
+  for (let line = start; line <= end; line++) {
+    const next = text.indexOf("\n", to);
+    if (next < 0) return text.slice(from);
+    if (line === end) return text.slice(from, next);
+    to = next + 1;
+  }
+  return "";
 }

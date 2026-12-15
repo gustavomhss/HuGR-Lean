@@ -26,7 +26,9 @@ keeps the original bytes. See the [native process contract](https://github.com/g
 
 **Development build · local storage.** Before showing a shorter view, Lean must
 be able to recover the original. The CLI saves changed reports in plaintext by
-default, including output piped into `filter`. If storage or verification fails,
+default, including output piped into `filter`. The default retention period is
+**72 hours**. Set `HUGR_LEAN_RAW_TTL_HOURS=24` for one day, `168` for a week
+or `never` to retain new records until explicit cleanup. If storage or verification fails,
 the complete output passes through. Logs can contain secrets. Review
 [retention and cleanup](SECURITY.md#local-recovery-store) before enabling Lean.
 This change is not in the published 0.13.0 package.
@@ -378,7 +380,17 @@ tool response alone cannot predict total task usage.
 See the [exact command and platform coverage](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/COVERAGE.md)
 and the [extension guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/EXTENSIONS.md).
 For views without a receipt, use `hugr-lean raw list` to find saved IDs by time
-and size, then `hugr-lean raw get ID > original.log`. Self-contained reversible
+and size. Ask for the relevant lines before loading a large log.
+
+```sh
+hugr-lean recall ID --find "checkout 42"
+hugr-lean recall ID --lines 240-244
+hugr-lean raw get ID > original.log
+```
+
+Search returns up to ten ranges with two lines of context and a maximum
+of 8,192 bytes of JSON. Check `truncated` before relying on the results.
+Both selectors leave the complete original intact. Self-contained reversible
 views such as a grouped path with every match need no separate file. The
 [storage guide](SECURITY.md#local-recovery-store) explains the defaults and controls.
 
