@@ -72,9 +72,24 @@ test("Git rules follow worktrees, exact branches, repository changes and native 
   const original = "   Compiling cli_fixture v0.1.0 (/tmp/test)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.46s\n";
   const reduced = original.slice(original.indexOf("    Finished"));
   await writeFile(join(bin, "cargo"), "#!/bin/sh\nprintf '%s' '" + original + "'\n", { mode: 0o755 });
-  const capture = async (cwd: string) => (await exec(join(state, "bin/bash"), ["-c", "cargo build"], { cwd, env })).stdout;
+  // The Actions runner can pass an open FIFO at fd142. As in global-shell.test.ts,
+  // establish an ordinary caller, then deliberately attach the extra FD for the decline control.
+  const caller = process.platform === "linux" ? `
+for path in /proc/$$/fd/[0-9]*; do
+  fd=\${path##*/}
+  case "$fd" in 0|1|2) continue ;; esac
+  if [ -e "$path" ]; then exec {fd}>&-; fi
+done
+` : "";
+  const capture = async (cwd: string, extra = false) => {
+    const start = caller + (extra ? "exec 3>&1\n" : "") + 'exec "$@"';
+    const result = await exec("/bin/bash", ["-c", start, "caller", join(state, "bin/bash"), "-c", "cargo build"], { cwd, env });
+    assert.equal(result.stderr, "");
+    return result.stdout;
+  };
   assert.equal(await run(sub, "on", "--repo", "--branch"), "on\n");
   assert.equal(await capture(sub), reduced);
+  assert.equal(await capture(sub, true), original);
   for (const other of [home, linked, clone]) assert.equal(await capture(other), original);
   await git(repo, "switch", "-c", "main-extra");
   assert.equal(await capture(repo), original);
