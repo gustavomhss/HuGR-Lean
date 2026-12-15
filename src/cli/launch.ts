@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const aliases = ["bash", "sh"] as const;
 type Alias = typeof aliases[number];
-const shimDirectory = (name: Alias | "shell", dash = false): URL => new URL(`./launch-shells/${dash ? "dash/" : ""}${name}/`, import.meta.url);
+export const shimDirectory = (name: Alias | "shell", dash = false): URL => new URL(`./launch-shells/${dash ? "dash/" : ""}${name}/`, import.meta.url);
 const targetKey = (name: Alias): string => `HUGR_LEAN_LAUNCH_${name.toUpperCase()}`;
 const collector = fileURLToPath(new URL("./shell.js", import.meta.url));
 

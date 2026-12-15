@@ -193,6 +193,57 @@ test("compiled version and doctor report package facts from an isolated cwd", as
   assert.deepEqual(await readdir(directory), [], "doctor must not create the raw directory");
 });
 
+test("agent check distinguishes a real grouped shell search from enablement alone", launchHost, async t => {
+  const env = { SHELL: "/bin/bash", NODE_OPTIONS: "", RIPGREP_CONFIG_PATH: "",
+    XDG_CONFIG_HOME: "", SHELLOPTS: "", BASHOPTS: "", BASH_ENV: "", NODE_V8_COVERAGE: "" };
+  const { directory, run } = await sandbox(t, env);
+  const check = ["doctor", "--agent", "--json"];
+  const sample = fileURLToPath(new URL("../LICENSE", import.meta.url));
+  const fake = join(directory, "rg");
+  // This fixture only emits real numbered matches. The compiled native collector must do the grouping.
+  await writeFile(fake, '#!/bin/sh\nexec /usr/bin/grep -nH "$5" "$6"\n', { mode: 0o755 });
+  const { run: probe } = await sandbox(t, { ...env, XDG_CONFIG_HOME: directory,
+    PATH: [directory, dirname(process.execPath), "/usr/bin", "/bin"].join(delimiter) });
+  const marker = join(directory, "hugr-lean", "global");
+  await mkdir(marker, { recursive: true });
+  await writeFile(join(marker, "enabled"), "");
+  const stale = JSON.parse((await probe(check)).stdout.toString());
+  assert.equal(stale.activation, "on");
+  assert.equal(stale.probe, "unavailable");
+  assert.equal(stale.route, null);
+  const launched = ["launch", "--", process.execPath, cli, ...check];
+  const measured = JSON.parse((await probe(launched)).stdout.toString());
+  assert.equal(measured.route, "SHELL");
+  assert.equal(measured.probe, "grouped");
+  assert.equal(measured.verify, "rg -n --no-heading --with-filename --color=never Software '" + sample + "'");
+  assert.equal(measured.direct, "non-interactive");
+  await writeFile(fake, '#!/bin/sh\nprintf "unexpected-private-output\\n"\nexit 1\n');
+  const failure = (await probe(launched)).stdout.toString();
+  assert.equal(JSON.parse(failure).probe, "inconclusive");
+  assert.doesNotMatch(failure, /unexpected-private-output/);
+  assert.equal((await run([...check, "--json"])).code, 1);
+  assert.equal((await run(["doctor", "--agent", "--other"])).code, 1);
+});
+
+test("agent check does not change state or disclose configuration values", launchHost, async t => {
+  const { directory, run } = await sandbox(t, { PATH: "", XDG_CONFIG_HOME: "", SHELL: "/bin/bash" });
+  const missing = JSON.parse((await run(["doctor", "--agent", "--json"])).stdout.toString());
+  assert.equal(missing.activation, "off");
+  assert.match(missing.reason, /ripgrep/);
+  assert.equal(missing.verify, null);
+  assert.deepEqual(await readdir(directory), []);
+  const path = join(directory, "rg");
+  await writeFile(path, "#!/bin/sh\nexit 42\n", { mode: 0o755 });
+  for (const settings of [{ RIPGREP_CONFIG_PATH: "private-value" }, { NODE_OPTIONS: "--title=private-value", RIPGREP_CONFIG_PATH: "" }]) {
+    const other = await sandbox(t, { ...settings, PATH: directory, XDG_CONFIG_HOME: "", SHELL: "/bin/bash" });
+    const output = await other.run(["doctor", "--agent"]);
+    assert.equal(output.code, 0, output.stderr);
+    assert.match(output.stdout.toString(), /RIPGREP_CONFIG_PATH|NODE_OPTIONS/);
+    assert.doesNotMatch(output.stdout.toString(), /private-value/);
+    assert.deepEqual(await readdir(other.directory), []);
+  }
+});
+
 test("filter emits only exact admitted replacement, including unterminated output and CRLF", async (t) => {
   const { run } = await sandbox(t);
   exact(await run(complete, cargo), summary);

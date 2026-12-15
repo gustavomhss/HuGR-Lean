@@ -136,7 +136,12 @@ async function main(): Promise<void> {
   const [command, ...args] = process.argv.slice(2);
   // Opening a Node stdout stream can set O_NONBLOCK on the underlying pipe. Keep it unopened across launch.
   if (command !== "launch") process.stdout.on("error", () => { process.exitCode = 1; });
-  if (command === "--version" || command === "version" || command === "doctor") {
+  if (command === "doctor" && args[0] === "--agent") {
+    if (args.length > 2 || args.length === 2 && args[1] !== "--json") throw new Error("Usage: hugr-lean doctor --agent [--json]");
+    const { diagnoseAgent, describeAgent } = await import("./agent-check.js");
+    const report = await diagnoseAgent();
+    await write((args[1] ? JSON.stringify(report) : describeAgent(report)) + "\n");
+  } else if (command === "--version" || command === "version" || command === "doctor") {
     if (args.length) throw new Error(`Unexpected arguments for ${command}`);
     const current = await version();
     if (command === "doctor") await write(`${JSON.stringify({ version: current, node: process.version,
@@ -163,7 +168,7 @@ async function main(): Promise<void> {
       process.stderr.write("hugr-lean: NODE_OPTIONS is set. Direct commands like rg keep their original output in this shell. Try the demo in a shell without NODE_OPTIONS.\n");
     }
   }
-  else throw new Error("Usage: hugr-lean --version|version|doctor|on [--terminal]|off|status|terminal|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|recover kubectl-pods-json < view.txt|raw list|get ID|purge [--directory path]|recall ID [--lines A-B | --find TEXT] [--directory path]");
+  else throw new Error("Usage: hugr-lean --version|version|doctor [--agent [--json]]|on [--terminal]|off|status|terminal|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|recover kubectl-pods-json < view.txt|raw list|get ID|purge [--directory path]|recall ID [--lines A-B | --find TEXT] [--directory path]");
 }
 
 main().catch((error: unknown) => {
