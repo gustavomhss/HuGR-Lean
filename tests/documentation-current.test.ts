@@ -192,18 +192,21 @@ test("README headline is backed by full tool outputs and keeps byte counts separ
     assert.equal(pct, rate.toFixed(2) + "%", label);
     return rate;
   });
-  const headline = readme.match(/Up to (\d+)% fewer tokens in tool output/);
-  assert.ok(headline && rates.some(rate => rate >= Number(headline[1])));
-  const intro = readme.split("## Install")[0];
+  const intro = readme.split("## Try Lean")[0];
   assert.ok(intro);
-  assert.match(intro.split("## Try Lean")[0] ?? "", /Lean 0\.11\.0.*62 passing tests/);
+  assert.doesNotMatch(intro, /Up to [\d.]+%/i);
+  assert.match(intro, /Lean 0\.11\.0 cut this \[Node\.js report\]/);
+  assert.match(evidence, /Lean 0\.11\.0 core replay.*lean-core-0\.11\.0\.json\)\s+preserved all 249 failed outputs in 856 cases/);
+  assert.match(evidence, /separate control.*protocol\.md/);
   assert.match(evidence, /Workload \| Lean version \| Original tokens/);
   assert.equal(rows.length, 9);
   const node = rows.findIndex(row => row.startsWith("| Node.js"));
   const search = rows.findIndex(row => row.startsWith("| [ripgrep]"));
   const nodeRate = rates[node], searchRate = rates[search];
   assert.ok(nodeRate !== undefined && searchRate !== undefined);
-  assert.equal(Number(headline[1]), Math.floor(nodeRate / 10) * 10, "round the example down to whole tens");
+  const cells = rows[node]?.split("|").map(cell => cell.trim());
+  assert.ok(cells && cells[1]?.includes("62 passing tests"));
+  assert.equal(intro.split("\n")[2], `**62 passing tests. From ${cells[3]} tokens to ${cells[4]}.**`);
   for (const rate of [nodeRate, searchRate]) {
     assert.ok(intro.includes(rate.toFixed(2) + "%"), "intro must agree with the measured example");
   }
@@ -213,12 +216,30 @@ test("README headline is backed by full tool outputs and keeps byte counts separ
   assert.match(evidence, /Direct non-interactive `gh`[^.]*keep the full log/);
   const [outputs, study] = evidence.split("<details>");
   assert.ok(outputs && study);
-  assert.doesNotMatch(intro + outputs, /41\.06%|18\.80%/);
+  assert.doesNotMatch(intro + outputs, /41\.06%|18\.80%|7\.64%/);
   assert.match(study, /<summary>.*Supporting study.*<\/summary>/);
   assert.ok(study.includes("41.06% fewer") && study.includes("18.80%"));
   assert.ok(study.includes("8/8") && study.includes("4/8"));
   assert.ok(study.includes("docs/benchmark/agent-tasks/README.md") && study.includes("</details>"));
   assert.match(evidence, /50,772 to 9,911 bytes of output, an 80\.48% reduction/);
+});
+
+test("labeled task totals in both READMEs match all archived calls", () => {
+  const folder = join(root, "docs/benchmark/agent-tasks");
+  const records: Record<string, { usage: { total_tokens: number } }> =
+    JSON.parse(readFileSync(join(folder, "receipts-8192-labeled.json"), "utf8"));
+  const total = (arm: string) => Object.entries(records)
+    .filter(([id]) => id.includes(`-${arm}-`))
+    .reduce((sum, [, call]) => sum + call.usage.total_tokens, 0);
+  const full = total("original");
+  const lean = total("lean");
+  const change = ((lean / full - 1) * 100).toFixed(2);
+  assert.ok(lean > full);
+  const readme = readFileSync(join(root, "README.md"), "utf8");
+  const results = readFileSync(join(folder, "README.md"), "utf8");
+  const pair = [full, lean].map(n => n.toLocaleString("en-US"));
+  assert.ok(readme.includes(`full reports used ${pair[0]} tokens and Lean used ${pair[1]} (**${change}% more**)`));
+  assert.ok(results.includes(`| All attempts | ${pair.join(" | ")} | -${change}% |`));
 });
 
 test("README support table states the native Kubernetes prerequisites and fallback", () => {
