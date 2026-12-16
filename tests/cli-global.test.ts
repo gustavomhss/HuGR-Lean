@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { linkCliRuntime } from "./cli-build-runtime.js";
 
 const exec = promisify(execFile);
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -33,6 +34,7 @@ test("global on covers login-shell tools and a TTY, while off and failed or redi
   await Promise.all([mkdir(build), mkdir(fixtures)]);
   await writeFile(join(build, "package.json"), '{"type":"module"}\n');
   await exec(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.build.json", "--outDir", build], { cwd: root });
+  await linkCliRuntime(build);
   await writeFile(join(fixtures, "rg"), `#!/bin/sh
 if [ "$LEAN_FIXTURE_MODE" = fd ]; then
   if [ -e /dev/fd/0 ]; then printf 'open\\n'; else printf 'closed\\n'; fi

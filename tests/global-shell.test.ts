@@ -7,6 +7,7 @@ import { basename, dirname, join } from "node:path";
 import { after, before, test, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { linkCliRuntime } from "./cli-build-runtime.js";
 
 const exec = promisify(execFile);
 const project = fileURLToPath(new URL("../", import.meta.url));
@@ -37,6 +38,7 @@ before(async () => {
   build = await mkdtemp(join(tmpdir(), "lean-global-shell-build-"));
   await writeFile(join(build, "package.json"), '{"type":"module"}\n');
   await exec(process.execPath, [join(project, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.build.json", "--outDir", build], { cwd: project });
+  await linkCliRuntime(build);
 });
 after(async () => { if (build) await rm(build, { recursive: true, force: true }); });
 

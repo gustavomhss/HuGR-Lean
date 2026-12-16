@@ -10,6 +10,7 @@ import { curlJsonTerminalReport } from "../src/cli/curl-json.js";
 import { jsonReferences } from "../src/profiles/json-references.js";
 import { runDockerTerminal } from "./docker-terminal-helper.js";
 import { expandJsonReferences, jsonLexemes } from "./json-reference-proof.js";
+import { linkCliRuntime } from "./cli-build-runtime.js";
 
 const shared = '{"spaces":"  kept  ","tag":"literal @1","id":9223372036854775807,"exponent":1e+03,"empty":[],"null":null,"utf8":"☀", "escape":"\\u0061"}';
 const raw = "[" + Array.from({ length: 54 }, (_, index) => '{"i":' + index + ',"owner":' + shared + ',"zero":-0}').join(",") + "]";
@@ -195,6 +196,7 @@ test("lean on compacts the same interactive curl and bypasses pipes, files, erro
   await Promise.all([mkdir(home), mkdir(native), mkdir(build)]);
   await writeFile(join(build, "package.json"), '{"type":"module"}');
   execFileSync(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.build.json", "--outDir", build], { cwd: root });
+  await linkCliRuntime(build);
   const path = [native, dirname(process.execPath), "/usr/bin", "/bin"].join(":");
   await writeFile(join(home, ".bash_profile"),
     "export PATH=" + quote(path) + "\nunset PROMPT_COMMAND\nset +o emacs\nset +o vi\nstty -echo\nPS1=$'\\036LEAN_PROMPT ''$?'$'\\037'\n");
