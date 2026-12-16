@@ -67,6 +67,24 @@ The operation retains the existing raw/2 format, permissions and schema checks. 
 
 ## Recall and privacy
 
+Queries read one authorized record locally. They limit what reaches the caller.
+They still load the saved text in memory. No index, model or network is needed.
+
+| Selector | Evidence returned |
+| --- | --- |
+| `--test NAME` | Case-sensitive literal substring in numbered TAP result names, Node spec rows with millisecond timings, Go verbose result rows and Rust `test … ... STATUS` lines. Repeated names count separately. |
+| `--errors` | Recognized failed tests and common diagnostic markers such as `error:`, `TypeError`, `FAIL`, `panic:` and Python tracebacks. A matching marker can occur in ordinary output. No matching marker does not prove success. |
+| `--slowest N` | Up to N timed test rows, N from 1 to 10. Supports Node TAP with an adjacent diagnostic block and `duration_ms`, Node spec in ms and verbose Go in seconds. Each range includes `durationMs`. Equal times retain source order. `timedTests` counts eligible rows and `matchedLines` counts the selected top N. Totals and missing times are excluded. |
+| `--around LINE` | One original line and its neighbors. Out-of-range positive numbers return `no_match`. |
+| `--context N` | Set 0 to 100 lines on each side of `--find`, `--test`, `--errors` or `--around`. Default 2. Use 0 for matching rows only. |
+
+Select one mode. Searches use the JSON limits below. Ranked rows stay separate in
+descending duration order. Other searches merge adjacent or overlapping windows.
+For example, use `hugr-lean recall ID --slowest 3` and inspect one result with
+`hugr-lean recall ID --around 249 --context 5`. Use the actual source line from
+the result. A partial search never changes the saved original.
+
+
 - `recallLines(text, range?)` returns the exact text when the range is absent or empty, or the
   selected 1-based inclusive LF-delimited lines for `A-B`, `A-` or `A`, joined with LF. Invalid
   range syntax throws `RangeError`; a line slice is not a byte-range read.

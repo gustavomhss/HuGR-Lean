@@ -82,7 +82,7 @@ remain until explicitly purged or cleaned up on access.
   Its footer names `lean recall`; the current package emits
   `[full output: hugr-lean recall <id>]` and requires recovery for overwrite collapse. The actual
   model tool remains `lean_recall`.
-- When summaries can be recovered, the plugin also returns `tool: { lean_recall }`. Its args are legacy JSON-schema properties `id`, `lines` (`""` for the whole output, or `A-B`, `A-`, `A`) and optional `find` (literal text). `find` and `lines` are mutually exclusive, including an empty `lines` value. Default and line-range calls return the exact stored text or a line slice; `find` returns the bounded search JSON documented in the [raw manual](../raw/MANUAL.md#recall-and-privacy). An expired/evicted ID returns `unavailable: ...`. The host may truncate a very large full recall; use a range or a discriminating literal when one is known from the task.
+- When registered, `lean_recall` takes a saved `id` and one optional selector. Use `find` for a literal, `test` for a test name, `errors: true` for diagnostic markers, `around` for a 1-based line number or `slowest` for the top 1–10 timed tests. Optional integer `context` sets 0–100 surrounding lines except with `slowest` or `lines`. Check the [raw manual](../raw/MANUAL.md#recall-and-privacy) for supported formats and bounded JSON results. Use `lines` for a plain range (`A-B`, `A-`, `A`). No selector or `lines: ""` returns the full original. An expired or missing ID returns `unavailable: ...`. The host can truncate a large response.
 
 - The default store is plaintext local storage. It can expire/evict earlier IDs, and `lean_recall`
   exposes retrieved text to OpenCode's normal model flow. No network I/O in this package is not

@@ -75,7 +75,7 @@ def verify_release_manifests(repository, freeze, installed_manifest):
         historical[name] = body
         current[name] = (Path(repository)/name).read_bytes()
     receipt = compare_manifests(historical,current,Path(installed_manifest).read_bytes())
-    omni_cli = digest((Path(repository)/CLI_ENTRY).read_bytes()) == OMNI_CLI_SHA256
+    omni_cli = digest((Path(repository)/CLI_ENTRY).read_bytes()) in (OMNI_CLI_SHA256, QUERY_CLI_SHA256)
     assert omni_cli == bool(receipt["omniLockSha256"]), "CLI and Omni graph must be reviewed together"
     return receipt
 
@@ -191,6 +191,15 @@ OMNI_DEPENDENCIES = {
     "src/cli/omni-executor.ts": "73b7be69487913061b2d5a75699dad6d68f4abcc5adb985241472d7283b90fde",
 }
 
+# Selective recall uses the same executor and record format, but the CLI,
+# query implementation and bounded JSON renderer must match as a unit.
+QUERY_CLI_SHA256 = "35fe049fa9fd379887ea80515346a36917efda94534cea6907927c35c10e0090"
+QUERY_FIND_BLOB = "3999d11f1aec984b5ea5b6448a522de626389201"
+QUERY_DEPENDENCIES = {
+    **OMNI_DEPENDENCIES,
+    "src/raw/recall-query.ts": "7ca7e8f44dc47ba33001e3e903f38b853a2b191009edcdd2e0807b9572370145",
+}
+
 def git_blob(body):
     return hashlib.sha1(b"blob "+str(len(body)).encode()+b"\0"+body).hexdigest()
 
@@ -218,15 +227,20 @@ def expected_agent_cli(historical):
 def compare_cli(historical, current, recovery_helper, raw_entry=None, find_helper=None, agent_sources=None):
     mode = "historical-exact"
     receipt = {"historicalSha256":digest(historical), "candidateSha256":digest(current)}
-    omni = receipt["candidateSha256"] == OMNI_CLI_SHA256
-    if omni or receipt["candidateSha256"] == SCOPED_CLI_SHA256:
+    candidate = receipt["candidateSha256"]
+    compositions = {
+        QUERY_CLI_SHA256: (QUERY_DEPENDENCIES, QUERY_FIND_BLOB, "omni-and-selective-recall"),
+        OMNI_CLI_SHA256: (OMNI_DEPENDENCIES, RECALL_FIND_HELPER_BLOB, "omni-executor-and-verified-recovery"),
+        SCOPED_CLI_SHA256: (SCOPED_DEPENDENCIES, RECALL_FIND_HELPER_BLOB, "scoped-activation-and-verified-recovery"),
+    }
+    if candidate in compositions:
+        required, renderer, mode = compositions[candidate]
         assert raw_entry is not None and digest(raw_entry) == SCOPED_RAW_SHA256, "scoped raw implementation differs"
         assert agent_sources is not None, "missing scoped dependencies"
         hashes = {k:digest(v) for k,v in agent_sources.items()}
-        assert hashes == (OMNI_DEPENDENCIES if omni else SCOPED_DEPENDENCIES), "scoped dependencies differ"
-        assert find_helper is not None and git_blob(find_helper) == RECALL_FIND_HELPER_BLOB, "reviewed recall-find helper differs"
+        assert hashes == required, "scoped dependencies differ"
+        assert find_helper is not None and git_blob(find_helper) == renderer, "reviewed recall-find helper differs"
         assert recovery_helper is not None and git_blob(recovery_helper) == GH_RECALL_HELPER_BLOB, "reviewed GH recall helper differs"
-        mode = "omni-executor-and-verified-recovery" if omni else "scoped-activation-and-verified-recovery"
         receipt.update(agentDependencySha256=hashes, rawEntryMode="verified-recovery-configurable-retention",
                        rawEntrySha256=digest(raw_entry), recallFindHelperSha256=digest(find_helper),
                        ghRecallHelperSha256=digest(recovery_helper))
@@ -265,7 +279,8 @@ def verify_release_cli(repository, freeze):
     helper = Path(repository)/GH_RECALL_HELPER
     raw_entry = Path(repository)/RAW_ENTRY
     find_helper = Path(repository)/RECALL_FIND_HELPER
-    dependencies = {SCOPED_CLI_SHA256: SCOPED_DEPENDENCIES,
+    dependencies = {QUERY_CLI_SHA256: QUERY_DEPENDENCIES,
+                    SCOPED_CLI_SHA256: SCOPED_DEPENDENCIES,
                     OMNI_CLI_SHA256: OMNI_DEPENDENCIES}.get(digest(current), AGENT_DEPENDENCIES)
     return compare_cli(historical,current,helper.read_bytes() if helper.is_file() else None,
                        raw_entry.read_bytes() if raw_entry.is_file() else None,

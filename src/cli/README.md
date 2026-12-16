@@ -13,7 +13,7 @@ or stream ownership retains original output.
 - [Agent check](MANUAL.md#agent-activation-check) separates global state, an observed child-shell search and verification in the caller. Plain doctor output remains unchanged.
 - `hugr-lean filter --command COMMAND` accepts optional `--exit-code N`, `--complete`, and `--terminal-rendered`; it reads stdin bytes and writes only replacement or exact passthrough bytes.
 - Command mode filters through the automatic pipeline (legacy registry first, then `auto-cli`/`auto-cdp`/`auto-json`) only with `--exit-code 0 --complete`; `--terminal-rendered` uses the legacy registry only and `--format` remains the advanced structured path. No new flag.
-- Recovery surface: `hugr-lean recall ID [--lines A-B | --find TEXT]`, `hugr-lean raw list`, `hugr-lean raw get ID`, and `hugr-lean raw purge`, each with optional `--directory PATH`.
+- Recovery surface: `hugr-lean recall --help` lists full, line, literal, test, diagnostic, timing and nearby-line queries. `filter --receipt` reports verified IDs on stderr. Store operations include `hugr-lean raw list`, `hugr-lean raw get ID`, and `hugr-lean raw purge`, each with optional `--directory PATH`.
 - `hugr-lean doctor` writes package/node/profile/default-directory JSON; `hugr-lean --version` or `version` writes package version. Neither establishes host compatibility.
 - Core owns filtering and RawStore owns persistence. The `filter` command consumes supplied observations.
 - `run -- PROGRAM [ARGS...]` executes a finite command through the published Omni package and shares the verified output path with `filter`.

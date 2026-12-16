@@ -399,18 +399,36 @@ tool response alone cannot predict total task usage.
 
 See the [exact command and platform coverage](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/COVERAGE.md)
 and the [extension guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/EXTENSIONS.md).
-For views without a receipt, use `hugr-lean raw list` to find saved IDs by time
-and size. Ask for the relevant lines before loading a large log.
+
+## Inspect a saved report
+
+Use the ID in the recovery footer. For a standalone pipeline, add `--receipt`
+to `hugr-lean filter`. When Lean shortens a report it prints the verified ID
+and recall command as one JSON line on stderr, leaving stdout unchanged.
+If there is no receipt, `hugr-lean raw list` lists IDs by time and size.
+Concurrent commands can save different reports, so check the ID before use.
+
+The new selectors and receipts are in this source build. Check
+`hugr-lean recall --help` or `hugr-lean doctor --agent` for available options.
+The published 0.14.0 CLI supports `--find TEXT` and `--lines`.
 
 ```sh
-hugr-lean recall ID --find "checkout 42"
+hugr-lean recall ID --test "checkout"
+hugr-lean recall ID --errors
+hugr-lean recall ID --slowest 5
+hugr-lean recall ID --around 249
+hugr-lean recall ID --find "checkout 42" --context 0
 hugr-lean recall ID --lines 240-244
 hugr-lean raw get ID > original.log
 ```
 
-Search returns up to ten ranges with two lines of context and a maximum
-of 8,192 bytes of JSON. Check `truncated` before relying on the results.
-Both selectors leave the complete original intact. Self-contained reversible
+Search returns up to ten ranges and 8,192 bytes of JSON. Use `--context 0`
+for just the matching rows. The default is two lines on each side. Check
+`truncated` before relying on the results. Error markers can miss failures.
+The slowest-test view ranks reported times from Node TAP, Node spec and Go
+in milliseconds. It returns just the ranked rows. [Query details](src/raw/MANUAL.md#recall-and-privacy).
+
+All selectors leave the complete original intact. Self-contained reversible
 views such as a grouped path with every match need no separate file. The
 [storage guide](SECURITY.md#local-recovery-store) explains the defaults and controls.
 

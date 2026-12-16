@@ -5,12 +5,13 @@ import { filterStructured } from "../core/structured.js";
 import { filterAutomatic } from "../core/automatic.js";
 import { structuredFormats, type StructuredFormat } from "../core/structured-types.js";
 import { profiles } from "../profiles/index.js";
-import { RawStore, defaultRawDirectory, recallFind, recallLines } from "../raw/index.js";
+import { RawStore, defaultRawDirectory } from "../raw/index.js";
+import { recallQuery } from "../raw/recall-query.js";
 import { ghActionsRawDirectory, ghActionsRecallId } from "./gh-actions-recovery.js";
 
 // Match the core's default admission limit; larger streams retain every byte.
 const INPUT_LIMIT = 4 * 1024 * 1024;
-type FilterArguments = { command: string; format?: StructuredFormat; scopeRef?: string; exitCode: number | undefined; complete: boolean; terminal: boolean };
+type FilterArguments = { command: string; format?: StructuredFormat; scopeRef?: string; exitCode: number | undefined; complete: boolean; terminal: boolean; receipt?: boolean };
 
 function flags(args: string[], values: readonly string[], switches: readonly string[] = []): Map<string, string | true> {
   const result = new Map<string, string | true>();
@@ -20,7 +21,7 @@ function flags(args: string[], values: readonly string[], switches: readonly str
     if (switches.includes(name)) result.set(name, true);
     else if (values.includes(name)) {
       const value = args[++i];
-      if (value === undefined || value === "" || (name !== "--find" && value.startsWith("--"))) throw new Error(`Missing value for ${name}`);
+      if (value === undefined || value === "" || (name !== "--find" && name !== "--test" && value.startsWith("--"))) throw new Error(`Missing value for ${name}`);
       result.set(name, value);
     } else throw new Error(`Unknown option: ${name}`);
   }
@@ -28,7 +29,7 @@ function flags(args: string[], values: readonly string[], switches: readonly str
 }
 
 function filterArguments(args: string[]): FilterArguments {
-  const options = flags(args, ["--command", "--exit-code", "--format", "--scope-ref"], ["--complete", "--terminal-rendered"]);
+  const options = flags(args, ["--command", "--exit-code", "--format", "--scope-ref"], ["--complete", "--terminal-rendered", "--receipt"]);
   const command = options.get("--command"), exit = options.get("--exit-code");
   const format = options.get("--format"), scopeRef = options.get("--scope-ref");
   if (format !== undefined) {
@@ -45,7 +46,7 @@ function filterArguments(args: string[]): FilterArguments {
   return { command: typeof command === "string" ? command : "",
     ...(typeof format === "string" ? { format: format as StructuredFormat } : {}),
     ...(typeof scopeRef === "string" ? { scopeRef } : {}), exitCode: exit === undefined ? undefined : Number(exit),
-    complete: options.has("--complete"), terminal: options.has("--terminal-rendered") };
+    complete: options.has("--complete"), receipt: options.has("--receipt"), terminal: options.has("--terminal-rendered") };
 }
 
 function write(data: string | Uint8Array): Promise<void> {
@@ -76,6 +77,7 @@ async function filterStdin(options: FilterArguments): Promise<void> {
     throw error;
   }
   if (streaming) return;
+  if (options.receipt) process.stderr.on("error", () => { process.exitCode = 1; });
   await write(await presentOutput(Buffer.concat(chunks, size), options));
 }
 
@@ -91,7 +93,14 @@ async function presentOutput(original: Buffer, options: FilterArguments): Promis
       termination, completeness, presentation: "terminal-rendered" }) : filterAutomatic({ source: "native", tool: "bash", args: { command: options.command },
       output: text, metadata: { exit: options.exitCode, truncated: !options.complete }, status: options.exitCode === 0 ? "success" : "unknown", completeness });
     if (result.status === "reduced" || result.status === "normalized") {
-      await new RawStore().putVerified(text);
+      const id = await new RawStore().putVerified(text);
+      if (options.receipt) {
+        const recall = `hugr-lean recall ` + id;
+        const line = JSON.stringify({ id, recall, help: "hugr-lean recall --help" });
+        await new Promise<void>((resolve, reject) => {
+          process.stderr.write(line + "\n", error => error ? reject(error) : resolve());
+        });
+      }
       output = result.replacement;
     }
   } catch {
@@ -124,18 +133,39 @@ async function raw(args: string[]): Promise<void> {
   }
 }
 
-/** Exact original/line range, or bounded literal-search JSON over the same authorized record. */
+const recallUsage = "hugr-lean recall ID [--lines A-B | --find TEXT | --test NAME | --errors | --slowest N | --around LINE] [--context N] [--directory PATH]";
+const recovery = {
+  list: "hugr-lean raw list", receipt: "filter --receipt", help: "hugr-lean recall --help",
+  query: recallUsage,
+};
+
 async function recall(args: string[]): Promise<void> {
+  if (args.length === 1 && args[0] === "--help") {
+    return write([recallUsage, "Use the verified ID from filter --receipt (stderr), a footer or hugr-lean raw list.",
+      "Choose one selector. No selector returns the whole original. --lines selects exact 1-based inclusive lines.",
+      "--find TEXT and --test NAME match literal case-sensitive substrings. --errors locates diagnostic markers.",
+      "--around LINE uses original line numbers. --context 0-100 sets surrounding rows for these searches (default 2).",
+      "--slowest 1-10 ranks timed Node TAP, Node spec and Go tests in milliseconds.",
+      "Search JSON is limited to 10 ranges and 8192 bytes. Check status and truncated. No match does not imply success.",
+      ""].join("\n"));
+  }
   const id = args.shift();
-  if (id === undefined || id.startsWith("--")) throw new Error("Usage: hugr-lean recall ID [--lines A-B | --find TEXT] [--directory path]; find: literal, case-sensitive, 2 context lines, 10 ranges, 8192-byte JSON");
-  const options = flags(args, ["--lines", "--find", "--directory"]);
-  const directory = options.get("--directory"), lines = options.get("--lines"), find = options.get("--find");
-  if (lines !== undefined && find !== undefined) throw new Error("--find and --lines are mutually exclusive");
+  if (id === undefined || id.startsWith("--")) throw new Error("Usage: " + recallUsage);
+  const options = flags(args, ["--lines", "--find", "--test", "--around", "--context", "--slowest", "--directory"], ["--errors"]);
+  const directory = options.get("--directory");
+  const numeric = (flag: string) => {
+    const value = options.get(flag);
+    if (value === undefined) return undefined;
+    if (typeof value !== "string" || !/^\d+$/u.test(value)) throw new Error("Invalid integer for " + flag);
+    return Number(value);
+  };
+  const select = recallQuery({ lines: options.get("--lines"), find: options.get("--find"), test: options.get("--test"),
+    errors: options.get("--errors"), slowest: numeric("--slowest"), around: numeric("--around"), context: numeric("--context") });
   const ghId = ghActionsRecallId(id);
   const selectedDirectory = typeof directory === "string" ? directory : ghId ? ghActionsRawDirectory() : undefined;
   const text = await new RawStore(selectedDirectory === undefined ? {} : { directory: selectedDirectory }).get(ghId ?? id);
   if (text === undefined) { process.exitCode = 2; process.stderr.write("unavailable\n"); }
-  else await write(typeof find === "string" ? recallFind(text, find) : recallLines(text, typeof lines === "string" ? lines : undefined));
+  else await write(select(text));
 }
 
 async function main(): Promise<void> {
@@ -147,7 +177,8 @@ async function main(): Promise<void> {
     if (args.length > 2 || args.length === 2 && args[1] !== "--json") throw new Error("Usage: hugr-lean doctor --agent [--json]");
     const { diagnoseAgent, describeAgent } = await import("./agent-check.js");
     const report = await diagnoseAgent();
-    await write((args[1] ? JSON.stringify(report) : describeAgent(report)) + "\n");
+    await write((args[1] ? JSON.stringify({ ...report, recovery }) : describeAgent(report) +
+      "\nSaved originals: filter --receipt prints the ID on stderr. Use hugr-lean raw list or " + recovery.help + ".\n" + recovery.query) + "\n");
   } else if (command === "--version" || command === "version" || command === "doctor") {
     if (args.length) throw new Error(`Unexpected arguments for ${command}`);
     const current = await version();
@@ -187,7 +218,7 @@ async function main(): Promise<void> {
       process.stderr.write("hugr-lean: NODE_OPTIONS is set. Direct commands like rg keep their original output in this shell. Try the demo in a shell without NODE_OPTIONS.\n");
     }
   }
-  else throw new Error("Usage: hugr-lean --version|version|doctor [--agent [--json]]|on [--terminal | --process -- <program> [args...] | --repo [--branch [name]]]|off [--repo]|status [--json]|uninstall [--dry-run] [--purge]|terminal|run -- <program> [args...]|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|recover kubectl-pods-json < view.txt|raw list|get ID|purge [--directory path]|recall ID [--lines A-B | --find TEXT] [--directory path]");
+  else throw new Error("Usage: hugr-lean --version|version|doctor [--agent [--json]]|on [--terminal | --process -- <program> [args...] | --repo [--branch [name]]]|off [--repo]|status [--json]|uninstall [--dry-run] [--purge]|terminal|run -- <program> [args...]|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered] [--receipt]|recover kubectl-pods-json < view.txt|raw list|get ID|purge [--directory path]|recall --help|recall ID [selector] [--directory path]");
 }
 
 main().catch((error: unknown) => {

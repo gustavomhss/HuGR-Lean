@@ -141,7 +141,13 @@ Check the decoder status before trusting the file. The decoder checks the index
 and original hash before writing recovered bytes. Do not redirect the original
 kubectl invocation expecting a compact view; ordinary redirects stay native.
 
-If a valid raw-store ID is actually present, use the same store as the writer:
+Check `hugr-lean recall --help` for supported selectors. On builds that support
+`filter --receipt`, its stderr JSON identifies the exact saved original.
+Prefer that ID or the recovery footer. Never assume the newest `raw list` entry
+belongs to this command. For a known ID, start with `--test NAME`, `--errors`,
+`--slowest 5` or `--around LINE` when available. Try `--find TEXT --context 0`
+for matching lines alone. Check truncation and use the same store as the writer.
+An empty diagnostic search cannot establish whether a command passed.
 
 ```sh
 hugr-lean recall ID --lines 20-40
