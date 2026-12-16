@@ -55,9 +55,17 @@ jobs:
       - name: Simulate a future version only in this disposable runner
         run: |
           set -euo pipefail
+          export ORIGINAL_VERSION=$(node -p 'require("./package.json").version')
           npm version 99.0.0 --no-git-tag-version --ignore-scripts
           node --input-type=module <<'JS'
           import { readFileSync,writeFileSync } from "node:fs";
+          // Carry the real CLI trial pins through the simulated version bump.
+          // A stale or missing command must still fail the README tests.
+          const before = "npx --yes hugr-lean@" + process.env.ORIGINAL_VERSION + " filter";
+          const after = "npx --yes hugr-lean@99.0.0 filter";
+          const readme = readFileSync("README.md","utf8");
+          if (readme.includes(after) || !readme.includes(before)) throw new Error("Unexpected trial version");
+          writeFileSync("README.md", readme.replaceAll(before, after));
           for (const file of ["CHANGELOG.md","docs/RELEASE.md"]) {
             const raw=readFileSync(file,"utf8");
             writeFileSync(file, raw.replace(/^(#[^\n]*\n)/,"$1\n## 99.0.0 — 2026-12-07\n\nSynthetic version-drift probe only; never publish.\n"));

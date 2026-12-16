@@ -24,23 +24,28 @@ Native filtering operates at the process boundary: one Lean wrapper, unchanged c
 no coding-agent hook, adapter or permission-policy changes. An unqualified output boundary
 keeps the original bytes. See the [native process contract](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/NATIVE-PROCESS-CONTRACT.md).
 
-**Development build · local storage.** Before showing a shorter view, Lean must
+**Lean 0.14.0 · local storage.** Before showing a shorter view, Lean must
 be able to recover the original. The CLI saves changed reports in plaintext by
 default, including output piped into `filter`. The default retention period is
 **72 hours**. Set `HUGR_LEAN_RAW_TTL_HOURS=24` for one day, `168` for a week
 or `never` to retain new records until explicit cleanup. If storage or verification fails,
 the complete output passes through. Logs can contain secrets. Review
 [retention and cleanup](SECURITY.md#local-recovery-store) before enabling Lean.
-This change is not in the published 0.13.0 package.
+The published 0.13.0 package does not save standalone `filter` input.
 
 ## Try Lean
 
-**Run six passing tests, then add a failure.** Lean 0.13.0 summarizes the
+These examples target 0.14.0. Until it is available on npm, use the
+[0.13.0 trial](https://github.com/gustavomhss/HuGR-Lean/blob/v0.13.0/README.md#try-lean).
+The 0.14.0 trial can also save original output in the local recovery store.
+Deleting the demo directory leaves those records in place.
+
+**Run six passing tests, then add a failure.** Lean 0.14.0 summarizes the
 passes and keeps the failed report intact. Look for `# pass 6` and
 `Failure unchanged`.
 
 **Why TAP?** Since Node 23, captured test output defaults to [`spec`](https://nodejs.org/docs/latest-v24.x/api/test.html#test-reporters).
-Lean 0.13.0 supports both formats. This example requests TAP so Node 22
+Lean 0.14.0 supports both formats. This example requests TAP so Node 22
 and newer print the same markers. To use the default format on Node 24
 or 26, expand the spec example below.
 
@@ -56,7 +61,7 @@ install and leaves your shell startup files unchanged.
   for run in pass fail; do
     code=0
     node --test --test-reporter=tap demo.cjs > "$run.log" || code=$?
-    npx --yes hugr-lean@0.13.0 filter --command 'node --test --test-reporter=tap demo.cjs' \
+    npx --yes hugr-lean@0.14.0 filter --command 'node --test --test-reporter=tap demo.cjs' \
       --complete --exit-code "$code" < "$run.log" > "$run.out" || exit 1
     if [ "$run" = pass ]; then
       echo 'test("refund", () => { throw Error("refund declined") })' >> demo.cjs
@@ -92,7 +97,7 @@ Look for `ℹ pass 6`, `Failure unchanged` and the original third test.
   for run in pass fail; do
     code=0
     node --test demo.cjs > "$run.log" || code=$?
-    npx --yes hugr-lean@0.13.0 filter --command 'node --test demo.cjs' \
+    npx --yes hugr-lean@0.14.0 filter --command 'node --test demo.cjs' \
       --complete --exit-code "$code" < "$run.log" > "$run.out" || exit 1
     if [ "$run" = pass ]; then
       echo 'test("refund", () => { throw Error("refund declined") })' >> demo.cjs
@@ -105,7 +110,7 @@ Look for `ℹ pass 6`, `Failure unchanged` and the original third test.
 )
 ```
 
-Lean 0.13.0 also accepts `node --test --test-reporter=spec`. It keeps
+Lean 0.14.0 also accepts `node --test --test-reporter=spec`. It keeps
 all eight summary lines for complete, flat runs of silent passes. Failures,
 diagnostics, nested suites, skipped tests and TODOs keep the whole report.
 
@@ -119,7 +124,7 @@ For Windows, use the [PowerShell example](https://humangr.com/orchestra/lean#try
 
 ```sh
 printf '%s\n' 'example.txt:1:lean-demo alpha' 'example.txt:2:lean-demo beta' |
-  npx --yes hugr-lean@0.13.0 filter \
+  npx --yes hugr-lean@0.14.0 filter \
     --command 'rg -n --with-filename lean-demo example.txt' --exit-code 0 --complete
 ```
 
@@ -149,18 +154,18 @@ Close the launched process and its children to finish.
 then run the suggested search as a separate tool call. The diagnostic tests a child
 shell. If the tool repeats the path four times, the search passed through unchanged.
 
-In the [macOS process checks](docs/plans/LEAN-PROCESS-COVERAGE.md#results),
+In the [macOS process checks](https://github.com/gustavomhss/HuGR-Lean/blob/884e8c9e3d622133e1c8c5fd24021583ee73f568/docs/plans/LEAN-PROCESS-COVERAGE.md#results),
 OpenCode grouped matches when it inherited `SHELL`. OpenCode pinned to `/bin/sh`
 and Codex CLI's default `exec_command` both kept the full output. Launching an
 agent with Lean cannot force it to select Lean's shell.
 
-**Development build only.** The new `on --process --` spelling uses the same launcher.
+**Scoped activation.** The new `on --process --` spelling uses the same launcher.
 To persist activation for one Git repository, run `hugr-lean on --repo` there.
 For just the current branch use `hugr-lean on --repo --branch`. Both install shell
 startup blocks for your user. Eligibility follows the working directory and branch
 at command entry, including linked worktrees. Check `hugr-lean status --json`.
 Use `hugr-lean off --repo` to remove that rule or `hugr-lean off` to clear all rules.
-See [scope and cleanup](src/cli/MANUAL.md#git-scopes) before switching builds.
+See [scope and cleanup](https://github.com/gustavomhss/HuGR-Lean/blob/884e8c9e3d622133e1c8c5fd24021583ee73f568/src/cli/MANUAL.md#git-scopes) before switching builds.
 
 ### Enable Lean
 
@@ -171,7 +176,7 @@ if you want persistent activation for your login shell.
 to your shell startup files. Some commands save original output locally in plaintext for
 [recovery](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/SECURITY.md#local-recovery-store).
 `hugr-lean off` disables filtering. Uninstalling the npm package alone leaves
-the shell setup and saved data in place. In a development build, preview cleanup with
+the shell setup and saved data in place. On builds with scoped activation, preview cleanup with
 `hugr-lean uninstall --dry-run`. Run `hugr-lean uninstall` to remove verified shell setup.
 Add `--purge` only if you also want to delete saved originals in both default stores.
 Then open a fresh terminal and remove the global package with `npm uninstall -g hugr-lean`.
@@ -407,9 +412,9 @@ views such as a grouped path with every match need no separate file. The
   input facts, evidence preservation, and how to implement recovery.
 
 The existing optional OpenCode adapter is a separate compatibility API, not a
-native activation prerequisite or the strategy for new native support. The development adapter defaults to
+native activation prerequisite or the strategy for new native support. The 0.14.0 adapter defaults to
 `lossless` and verifies local recovery before changing text. With `raw: false` the
-development adapter keeps the original. In published 0.13.0, use
+0.14.0 adapter keeps the original. In published 0.13.0, use
 `["hugr-lean@0.13.0", {"mode":"lossless","raw":false}]` for conservative filtering
 without storage. Explicit `summarize` mode (the 0.13.0 default) may shorten
 captured failed or unknown results and stores originals for material lossy summaries.

@@ -3,10 +3,17 @@
 See the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
 for verified archive identities. Dated sections describe each release.
 
-## Unreleased
+## 0.14.0 — 2026-12-15
 
-- **Behavior change for the optional OpenCode adapter.** Default to conservative filtering
-  without storage. Select `mode: "summarize"` to retain the old summary and recovery behavior.
+- **Local storage changes.** Before showing a shorter view, Lean requires an exact
+  inverse or a verified local copy of the captured original. This includes the
+  standalone `filter` command. If storage or verification fails, the original passes through.
+- New records are plaintext and expire after 72 hours by default. Set
+  `HUGR_LEAN_RAW_TTL_HOURS` to a positive whole number of hours or `never`.
+  Search with `recall ID --find TEXT` or read a range with `recall ID --lines A-B`.
+- The optional OpenCode adapter defaults to conservative `lossless` mode with
+  verified local storage. Setting `raw: false` leaves the output unchanged.
+  Select `mode: "summarize"` explicitly to opt into broader summaries.
 - Expose `on --process --` through the existing launcher. Add Git repository and exact
   branch scopes to persistent activation and report the selected scope in agent diagnostics.
 - Preview and remove generated shell setup with `uninstall`. Explicit `--purge` also removes
