@@ -1,0 +1,40 @@
+name: Lean 0.15.0 independent macOS Intel qualification
+on:
+  push:
+    branches: [codex/lean-omni-015-intel-b5640d76]
+permissions:
+  contents: read
+jobs:
+  general:
+    timeout-minutes: 40
+    runs-on: macos-15-intel
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b5640d76a4ab9683f91b78943cb2b7e309b68684
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify immutable source
+        env:
+          CANDIDATE: b5640d76a4ab9683f91b78943cb2b7e309b68684
+        run: test "$(git rev-parse HEAD)" = "$CANDIDATE"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - run: npm ci
+      - name: Check frozen CLI and kubectl source admission before platform tests
+        if: runner.os == 'Linux'
+        run: python3 scripts/kubectl-native-release-manifest-test.py -v
+      - run: npm run structure
+      - run: npm run typecheck
+      - run: node scripts/ci-test-partition.mjs general
+      - run: npm run build
+      - run: npm run smoke
+      - name: Confirm the exact executor and the host architecture
+        run: |
+          node -e 'const assert = require("node:assert/strict"); assert.equal(process.arch,"x64"); assert.equal(process.platform,"darwin"); assert.equal(require("./node_modules/hugr-omni/package.json").version,"0.1.0")'
+          git diff --exit-code
