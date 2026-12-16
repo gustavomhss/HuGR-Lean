@@ -224,12 +224,28 @@ prevent a later authorized tag move.
 
 ## 0.15.0 — 2026-12-16
 
+### Inspect a saved report
+
+Use `hugr-lean filter --receipt` with your usual filter options. When Lean
+shortens a report, it writes a JSON receipt with that report’s verified ID
+to stderr. Keep the streams separate. The default output stays unchanged.
+
+Use `hugr-lean recall ID --test "checkout"`, `--errors`, `--slowest 5` or
+`--around 249` to inspect selected rows. Add `--context 0` to a literal
+search to receive just the matching lines. Search JSON includes line numbers
+and truncation status, with at most ten ranges and 8,192 bytes. Error markers
+can miss failures. Only reported test durations enter the ranking.
+
+Run `hugr-lean recall --help` or `hugr-lean doctor --agent` for discovery.
+The existing `lean_recall` tool supports the same queries. Originals are
+stored locally in plaintext with a configurable 72-hour default retention.
+
 ### Optional execution with Omni
 
 Lean still has zero runtime dependencies. Existing commands, including
 `doctor --agent`, activation, `launch` and `filter`, work independently of Omni.
 
-Once published, install this version with `npm install -g hugr-lean@0.15.0`.
+Install Lean with `npm install -g hugr-lean@0.15.0`.
 For supervised commands only, separately install `npm install -g hugr-omni@0.1.0`
 in the same npm prefix. Then try
 `hugr-lean omni -- node --test --test-reporter=tap demo.cjs`.

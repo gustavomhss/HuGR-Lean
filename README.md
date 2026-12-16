@@ -35,9 +35,8 @@ If you’re upgrading from 0.13.0, standalone `filter` now saves the original wh
 
 ## Try Lean
 
-The examples pin `hugr-lean@0.15.0`.
-Until publication, use the [0.14.0 examples](https://github.com/gustavomhss/HuGR-Lean/blob/v0.14.0/README.md#try-lean)
-or replace `npx --yes hugr-lean@0.15.0` with the absolute path to your candidate CLI.
+The examples pin [hugr-lean@0.15.0](https://www.npmjs.com/package/hugr-lean/v/0.15.0).
+To look up individual tests later, see [Inspect a saved report](#inspect-a-saved-report).
 Deleting the demo directory leaves the originals in Lean’s local recovery store
 until they expire or you explicitly remove them.
 
@@ -171,7 +170,7 @@ at command entry, including linked worktrees. Check `hugr-lean status --json`.
 Use `hugr-lean off --repo` to remove that rule or `hugr-lean off` to clear all rules.
 See [scope and cleanup](https://github.com/gustavomhss/HuGR-Lean/blob/884e8c9e3d622133e1c8c5fd24021583ee73f568/src/cli/MANUAL.md#git-scopes) before switching builds.
 
-**Optional Omni integration (0.15.0 candidate).** To supervise one finite command,
+**Optional Omni integration (0.15.0).** To supervise one finite command,
 install Omni separately alongside Lean. For a global Lean installation, use the
 same npm prefix for both packages. For a project, install both in that project
 and use its local Lean executable.
@@ -413,9 +412,9 @@ and recall command as one JSON line on stderr, leaving stdout unchanged.
 If there is no receipt, `hugr-lean raw list` lists IDs by time and size.
 Concurrent commands can save different reports, so check the ID before use.
 
-The new selectors and receipts are in this source build. Check
+Selective recall and receipts are available from 0.15.0. Check
 `hugr-lean recall --help` or `hugr-lean doctor --agent` for available options.
-The published 0.14.0 CLI supports `--find TEXT` and `--lines`.
+The older 0.14.0 CLI supports `--find TEXT` and `--lines`.
 
 ```sh
 hugr-lean recall ID --test "checkout"
@@ -431,7 +430,7 @@ Search returns up to ten ranges and 8,192 bytes of JSON. Use `--context 0`
 for just the matching rows. The default is two lines on each side. Check
 `truncated` before relying on the results. Error markers can miss failures.
 The slowest-test view ranks reported times from Node TAP, Node spec and Go
-in milliseconds. It returns just the ranked rows. [Query details](src/raw/MANUAL.md#recall-and-privacy).
+in milliseconds. It returns just the ranked rows. [Query details](https://github.com/gustavomhss/HuGR-Lean/blob/v0.15.0/src/raw/MANUAL.md#recall-and-privacy).
 
 All selectors leave the complete original intact. Self-contained reversible
 views such as a grouped path with every match need no separate file. The
