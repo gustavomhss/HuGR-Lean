@@ -12,6 +12,10 @@ distinguishes published artifacts, release candidates and the historical limitat
 
 ## Data flow
 
+- `hugr-lean run --` executes the program you select with your user permissions.
+  It uses the npm package `hugr-omni@0.1.0` and the native binary for your platform.
+  The program can access the working directory and inherited environment.
+  Only run programs you trust. Lean can save the original output as described below.
 - The OpenCode plugin rewrites tool-result text before the host sends it to the model. It makes
   no network requests, telemetry or extra model calls itself. This does not prevent OpenCode,
   tools, model providers or user-configured integrations from transmitting or retaining data.
@@ -24,7 +28,7 @@ distinguishes published artifacts, release candidates and the historical limitat
 
 ## Local recovery store
 
-- Lean 0.14.0 stores originals locally by default for changed CLI,
+- Since 0.14.0, Lean stores originals locally by default for changed CLI,
   shell, terminal and adapter output. This includes standalone `filter`. A view
   with its own exact inverse can remain self-contained. Before delivering other
   replacements Lean verifies the original by reading it back. Failure leaves

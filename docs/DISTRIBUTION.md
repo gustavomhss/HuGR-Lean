@@ -2,6 +2,11 @@
 
 ## Current version and delivery source
 
+**0.15.0 is an unpublished candidate.** It depends on the published
+[hugr-omni@0.1.0](https://www.npmjs.com/package/hugr-omni/v/0.1.0).
+Source checks and installed candidate tests are separate from publication.
+See the [candidate notes](RELEASE.md#candidate-status).
+
 The latest verified publication is [v0.14.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.14.0). Run `hugr-lean doctor --agent` in
 the agent’s normal shell tool and run the printed command in a separate call.
 The [repository study](benchmark/agent-tasks/repository/README.md) used the

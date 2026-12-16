@@ -1,6 +1,13 @@
 # Delivery status
 
-## Current 0.12.1 publication
+## Current delivery
+
+[Lean 0.15.0](RELEASE.md#candidate-status) is an unpublished candidate.
+It adds `hugr-lean run --` for noninteractive commands through Omni 0.1.0.
+The [0.14.0 publication receipt](DISTRIBUTION.md#published-0140--artifact-identity)
+identifies the latest verified archive.
+
+## Historical 0.12.1 publication
 
 [v0.12.1](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.12.1) adds the [agent activation check](../src/cli/MANUAL.md#agent-activation-check).
 The [publication receipt](DISTRIBUTION.md#published-0121--artifact-identity) covers the exact npm and GitHub archives.

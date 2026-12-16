@@ -19,6 +19,11 @@ In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavo
 repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
 environment name blank. The workflow publishes the verified tag with npm provenance.
 
+## Candidate status
+
+Lean 0.15.0 is prepared for review and remains unpublished. The versioned notes
+below describe the candidate. The latest verified publication remains 0.14.0.
+
 ## Current publication — 0.14.0
 
 Run `npx --yes hugr-lean@0.14.0 --version` to check the published CLI.
@@ -216,6 +221,25 @@ separately authorized recovery action. The archive is retained for 30 days by
 this workflow; maintain an independent release evidence record before it expires.
 Tag checks reduce accidental drift but cannot make two registries atomic or
 prevent a later authorized tag move.
+
+## 0.15.0 — 2026-12-16
+
+### Run a command without activating your shell
+
+Use `hugr-lean run -- node --test --test-reporter=tap demo.cjs` for a single
+noninteractive test file. Lean passes the program and arguments to
+[hugr-omni@0.1.0](https://www.npmjs.com/package/hugr-omni/v/0.1.0).
+The command receives closed stdin and separate output streams. A complete,
+recognized report from a successful command can be shortened after Lean
+verifies local recovery. Failures, stderr output, unknown formats and output
+above 4 MiB keep their original bytes.
+
+Keep npm optional dependencies enabled for the platform-specific binaries.
+No separate Omni service activation is required. Continue using `launch` for
+interactive agents and `filter` for captured output.
+
+Once published, install this version with `npm install -g hugr-lean@0.15.0`.
+Check `hugr-lean --version` before using the new command.
 
 ## 0.14.0 — 2026-12-15
 

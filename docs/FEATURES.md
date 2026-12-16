@@ -1,5 +1,8 @@
 # Feature ledger
 
+**[Candidate 0.15.0](RELEASE.md#candidate-status)** · `hugr-lean run --` executes
+one noninteractive command through Omni 0.1.0. The candidate remains unpublished.
+
 **[Published 0.14.0](DISTRIBUTION.md#published-0140--artifact-identity)** · Scoped activation, verified cleanup and local recovery
 with configurable 72-hour retention. See the [qualification plan](plans/LEAN-0140-QUALIFICATION.md).
 

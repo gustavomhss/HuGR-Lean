@@ -24,7 +24,7 @@ Native filtering operates at the process boundary: one Lean wrapper, unchanged c
 no coding-agent hook, adapter or permission-policy changes. An unqualified output boundary
 keeps the original bytes. See the [native process contract](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/NATIVE-PROCESS-CONTRACT.md).
 
-**Lean 0.14.0 · local storage.** Before showing a shorter view, Lean must
+**Lean 0.15.0 · local storage.** Before showing a shorter view, Lean must
 be able to recover the original. The CLI saves changed reports in plaintext by
 default, including output piped into `filter`. The default retention period is
 **72 hours**. Set `HUGR_LEAN_RAW_TTL_HOURS=24` for one day, `168` for a week
@@ -35,16 +35,18 @@ If you’re upgrading from 0.13.0, standalone `filter` now saves the original wh
 
 ## Try Lean
 
-The examples use [hugr-lean@0.14.0](https://www.npmjs.com/package/hugr-lean/v/0.14.0).
+The examples pin `hugr-lean@0.15.0`.
+Until publication, use the [0.14.0 examples](https://github.com/gustavomhss/HuGR-Lean/blob/v0.14.0/README.md#try-lean)
+or replace `npx --yes hugr-lean@0.15.0` with the absolute path to your candidate CLI.
 Deleting the demo directory leaves the originals in Lean’s local recovery store
 until they expire or you explicitly remove them.
 
-**Run six passing tests, then add a failure.** Lean 0.14.0 summarizes the
+**Run six passing tests, then add a failure.** Lean 0.15.0 summarizes the
 passes and keeps the failed report intact. Look for `# pass 6` and
 `Failure unchanged`.
 
 **Why TAP?** Since Node 23, captured test output defaults to [`spec`](https://nodejs.org/docs/latest-v24.x/api/test.html#test-reporters).
-Lean 0.14.0 supports both formats. This example requests TAP so Node 22
+Lean 0.15.0 supports both formats. This example requests TAP so Node 22
 and newer print the same markers. To use the default format on Node 24
 or 26, expand the spec example below.
 
@@ -60,7 +62,7 @@ install and leaves your shell startup files unchanged.
   for run in pass fail; do
     code=0
     node --test --test-reporter=tap demo.cjs > "$run.log" || code=$?
-    npx --yes hugr-lean@0.14.0 filter --command 'node --test --test-reporter=tap demo.cjs' \
+    npx --yes hugr-lean@0.15.0 filter --command 'node --test --test-reporter=tap demo.cjs' \
       --complete --exit-code "$code" < "$run.log" > "$run.out" || exit 1
     if [ "$run" = pass ]; then
       echo 'test("refund", () => { throw Error("refund declined") })' >> demo.cjs
@@ -96,7 +98,7 @@ Look for `ℹ pass 6`, `Failure unchanged` and the original third test.
   for run in pass fail; do
     code=0
     node --test demo.cjs > "$run.log" || code=$?
-    npx --yes hugr-lean@0.14.0 filter --command 'node --test demo.cjs' \
+    npx --yes hugr-lean@0.15.0 filter --command 'node --test demo.cjs' \
       --complete --exit-code "$code" < "$run.log" > "$run.out" || exit 1
     if [ "$run" = pass ]; then
       echo 'test("refund", () => { throw Error("refund declined") })' >> demo.cjs
@@ -109,7 +111,7 @@ Look for `ℹ pass 6`, `Failure unchanged` and the original third test.
 )
 ```
 
-Lean 0.14.0 also accepts `node --test --test-reporter=spec`. It keeps
+Lean 0.15.0 also accepts `node --test --test-reporter=spec`. It keeps
 all eight summary lines for complete, flat runs of silent passes. Failures,
 diagnostics, nested suites, skipped tests and TODOs keep the whole report.
 
@@ -123,7 +125,7 @@ For Windows, use the [PowerShell example](https://humangr.com/orchestra/lean#try
 
 ```sh
 printf '%s\n' 'example.txt:1:lean-demo alpha' 'example.txt:2:lean-demo beta' |
-  npx --yes hugr-lean@0.14.0 filter \
+  npx --yes hugr-lean@0.15.0 filter \
     --command 'rg -n --with-filename lean-demo example.txt' --exit-code 0 --complete
 ```
 
@@ -144,7 +146,21 @@ and the tools you want filtered on PATH. The search check needs `rg`.
 
 ### Run with Lean
 
-Start one agent from a terminal with `hugr-lean launch -- <program> [args...]`.
+**Run one command.** With the new CLI installed, try this in a project
+that has a Node test file named `demo.cjs`.
+
+```sh
+hugr-lean run -- node --test --test-reporter=tap demo.cjs
+```
+
+Lean runs the program through [Omni](https://www.npmjs.com/package/hugr-omni/v/0.1.0)
+with closed stdin and separate stdout and stderr. It can shorten a complete
+successful report after verifying local recovery. A failed command, stderr
+output, an unknown format or output above 4 MiB keeps its original bytes.
+Use this for commands that finish without prompts. Keep npm optional
+dependencies enabled so Omni can load the native package for your platform.
+
+**Start an interactive agent.** Use `hugr-lean launch -- <program> [args...]`.
 Only that process tree receives Lean's shell entries. This leaves your shell startup files
 alone. Supported commands can still save original output locally in plaintext.
 Close the launched process and its children to finish.
@@ -411,9 +427,9 @@ views such as a grouped path with every match need no separate file. The
   input facts, evidence preservation, and how to implement recovery.
 
 The existing optional OpenCode adapter is a separate compatibility API, not a
-native activation prerequisite or the strategy for new native support. The 0.14.0 adapter defaults to
+native activation prerequisite or the strategy for new native support. The 0.15.0 adapter defaults to
 `lossless` and verifies local recovery before changing text. With `raw: false` the
-0.14.0 adapter keeps the original. In published 0.13.0, use
+0.15.0 adapter keeps the original. In published 0.13.0, use
 `["hugr-lean@0.13.0", {"mode":"lossless","raw":false}]` for conservative filtering
 without storage. Explicit `summarize` mode (the 0.13.0 default) may shorten
 captured failed or unknown results and stores originals for material lossy summaries.

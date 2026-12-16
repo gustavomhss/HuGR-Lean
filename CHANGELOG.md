@@ -3,6 +3,14 @@
 See the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
 for verified archive identities. Dated sections describe each release.
 
+## 0.15.0 — 2026-12-16
+
+- Run a finite, noninteractive command with `hugr-lean run -- PROGRAM [ARGS...]`.
+  Lean uses the published `hugr-omni@0.1.0` executor and verifies local recovery
+  before shortening an eligible successful report.
+- Keep npm optional dependencies enabled for Omni's platform package. Interactive
+  sessions and the existing `launch` command retain their native execution paths.
+
 ## 0.14.0 — 2026-12-15
 
 - **Local storage changes.** Before showing a shorter view, Lean requires an exact

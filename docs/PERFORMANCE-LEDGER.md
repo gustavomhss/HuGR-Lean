@@ -1,8 +1,8 @@
 # Performance evidence ledger
 
 This closeout reconciles existing results without rerunning captures or inference.
-The [feature registry](FEATURES.md) is the source inventory. The latest verified
-publication is **0.12.1**. See the [publication receipt](DISTRIBUTION.md#published-0121--artifact-identity).
+The [feature registry](FEATURES.md) is the source inventory. The [distribution ledger](DISTRIBUTION.md) tracks the latest verified publication.
+The [0.12.1 publication receipt](DISTRIBUTION.md#published-0121--artifact-identity) records the scope of this closeout.
 The [complete task study](benchmark/agent-tasks/README.md) used 0.11.0 reports.
 With an 8,192-token response limit both conditions scored 8/8. The total fell
 from 67,115 to 39,559 tokens. The release decision used 18.80% more tokens
