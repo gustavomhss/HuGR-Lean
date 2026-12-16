@@ -9,12 +9,12 @@ The package root and `hugr-lean/server` expose the default OpenCode plugin.
 - `tool.execute.after` may change model-visible native `output.output` or eligible MCP
   `output.content` text blocks. Native command, title, attachments, metadata and raw preview
   remain host-owned; commands are never executed or rewritten by the plugin.
-- [config.ts](config.ts) validates options. `enabled`, `automatic` and summarize mode are on by
+- [config.ts](config.ts) validates options. `enabled`, `automatic` and conservative filtering are on by
   default; invalid plugin options yield no hooks.
 - `mode: "lossless"` uses conservative profile/automatic/structured filtering. Failed, unknown,
   timed-out or incomplete native shell observations retain the original. Storage is off unless
   explicitly configured, and material-save thresholds apply.
-- Default `mode: "summarize"` runs that pipeline first. An accepted `reduced` profile result stays
+- Explicit `mode: "summarize"` runs that pipeline first. An accepted `reduced` profile result stays
   intact, including above generic summarizer budgets. Normalization alone or a declined result
   leaves eligible `bash`, `read` and `webfetch` text on the existing summary path. That fallback
   can process failed/unknown and host-truncated shell observations; this is not the conservative

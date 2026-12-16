@@ -40,7 +40,7 @@ async function presentation(pkg, fixture, arm) {
   const directory = join(destination, "raw-stores", arm, fixture.id);
   await mkdir(directory, { recursive: true, mode: 0o700 });
   assert.deepEqual(await readdir(directory), []);
-  const hooks = await pkg.plugin.default({}, { raw: { directory } });
+  const hooks = await pkg.plugin.default({}, { mode: "summarize", raw: { directory } });
   assert.equal(typeof hooks["tool.execute.after"], "function");
   const args = { command: "node --test --test-reporter=tap synthetic-economics.mjs" };
   const metadata = fixture.metadata ?? { exit: fixture.exit, truncated: false };

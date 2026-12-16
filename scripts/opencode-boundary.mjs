@@ -193,7 +193,7 @@ export async function copySdkDependencies(dependencies, destination) {
   for (const item of items) await cp(path.join(root, item), path.join(destination, item), { recursive: true, dereference: true });
 }
 
-export async function runScenario({ binary = process.env.OPENCODE_BIN ?? "opencode", binaryArgs = [], plugin, pluginSpec, pluginOptions, hook = false, command = `printf '%s\\n' ${RAW}`, toolTimeout = 5000, timeout = 45000, setup, toolOutput, dependencies = process.env.HUGR_SMOKE_DEPS, keep = process.env.HUGR_KEEP_SMOKE === "1" } = {}) {
+export async function runScenario({ binary = process.env.OPENCODE_BIN ?? "opencode", binaryArgs = [], shell = "/bin/sh", plugin, pluginSpec, pluginOptions, hook = false, command = `printf '%s\\n' ${RAW}`, toolTimeout = 5000, timeout = 45000, setup, toolOutput, dependencies = process.env.HUGR_SMOKE_DEPS, keep = process.env.HUGR_KEEP_SMOKE === "1" } = {}) {
   const root = await mkdtemp(path.join(tmpdir(), "hugr-opencode-"));
   let mock, execution;
   try {
@@ -214,7 +214,7 @@ export async function runScenario({ binary = process.env.OPENCODE_BIN ?? "openco
     const spec = pluginSpec ?? (plugin ? pathToFileURL(path.resolve(plugin)).href : hook ? pathToFileURL(pluginPath).href : undefined);
     const config = {
       $schema: "https://opencode.ai/config.json", model: "hugr-mock/boundary", small_model: "hugr-mock/boundary",
-      shell: "/bin/sh", enabled_providers: ["hugr-mock"], autoupdate: false, snapshot: false, share: "disabled",
+      ...(shell === null ? {} : { shell }), enabled_providers: ["hugr-mock"], autoupdate: false, snapshot: false, share: "disabled",
       permission: { bash: "allow", external_directory: "allow", edit: "deny", question: "deny" },
       compaction: { auto: false }, lsp: false, formatter: false,
       agent: { title: { disable: true }, summary: { disable: true } },

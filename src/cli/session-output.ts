@@ -30,7 +30,7 @@ export class SessionOutput extends Transform {
   private report?: Report | undefined;
   private idle?: NodeJS.Timeout | undefined;
 
-  constructor(token: string) {
+  constructor(token: string, private readonly admitted: () => boolean = () => true) {
     super();
     this.prefix = Buffer.from("\x1b]777;hugr-lean;" + token + ";");
   }
@@ -97,7 +97,7 @@ export class SessionOutput extends Transform {
       this.release();
       const argv = tokenizeCommand(command);
       const operation = argv && matchBunSession(argv);
-      if (!overlap && operation && (!context || allowedContextId.test(context))) {
+      if (!overlap && operation && this.admitted() && (!context || allowedContextId.test(context))) {
         this.report = { id, command, operation, context, chunks: [], size: 0, tail: "",
           decoder: new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }) };
       }

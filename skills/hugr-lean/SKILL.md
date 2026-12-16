@@ -97,18 +97,18 @@ exposing a material summary that requires recovery.
 This existing API is independent of native process activation and is not the
 extension model for new native routes. Merge the following entry into the existing plugin list only when the user
 chooses this route; do not replace unrelated configuration. This example targets
-0.9.0 and explicitly selects conservative filtering without storage. Use the versioned
-entry only after that version is published; before publication use the intended already
-published version, not an unreleased registry reference. Confirm the artifact first.
+published 0.13.0 and explicitly selects conservative filtering without storage.
+Confirm the installed artifact first. Switch the pin to a newer version only after that version is published.
 
 ```json
 {
-  "plugin": [["hugr-lean@0.9.0", {"mode": "lossless", "raw": false}]]
+  "plugin": [["hugr-lean@0.13.0", {"mode": "lossless", "raw": false}]]
 }
 ```
 
 Restart the host and follow the [adapter manual](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/opencode/MANUAL.md).
-The adapter's default summarize mode is different: it can shorten failed,
+The development adapter defaults to conservative filtering without storage.
+Published 0.13.0 needs the explicit lossless settings above. Summarize mode can shorten failed,
 incomplete or unknown text and needs a saved original for material lossy
 summaries. Do not describe all adapter output as byte-exact. Native tool/MCP
 admission depends on real metadata and supported bindings.

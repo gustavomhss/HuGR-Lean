@@ -6,7 +6,7 @@ For the commands reached by one Bash or Zsh activation and their exact invocatio
 see the [terminal manual](../src/cli/MANUAL.md#global-activation). Hosts that expose tool results
 directly can use the [core API](../src/core/MANUAL.md) or the [OpenCode adapter](../src/opencode/MANUAL.md).
 
-This inventory describes the conservative profile/automatic pipeline. Default summarize mode
+This inventory describes the conservative profile/automatic pipeline. Opt-in summarize mode
 has a different admission, storage and recovery contract; see the [adapter manual](../src/opencode/MANUAL.md).
 Current publication and audit status are in [DELIVERY.md](DELIVERY.md). The [canonical feature ledger](FEATURES.md) tracks exact registry IDs, activation programs, corpus classifications and research dispositions.
 

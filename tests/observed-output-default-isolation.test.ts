@@ -34,7 +34,7 @@ test("default public core keeps every Kafka candidate on its stable generic fall
 });
 
 test("default public plugin keeps Kafka experiments isolated in summarize and lossless modes", async () => {
-  for (const options of [{ raw: false }, { mode: "lossless", raw: false }]) {
+  for (const options of [{ raw: false }, { mode: "lossless", raw: false }, { mode: "summarize", raw: false }]) {
     const hooks = await plugin({}, options), hook = hooks["tool.execute.after"];
     assert.equal(typeof hook, "function");
     for (const observation of cases) {

@@ -53,13 +53,13 @@ fixture directory or decoder is not an assertion of universal compaction.
 | --- | --- | --- |
 | `hugr-lean/core` | [core](../src/core/MANUAL.md) | Pure filter, automatic and structured APIs; no command execution or persistence. Source-backed evidence and strict smaller-byte acceptance. |
 | `summarize()` | [core](../src/core/MANUAL.md) | Separate lossy/recovery contract for bounded eligible text; callers must save before exposing material summaries. Complete flat mixed Node TAP omits silent successes only when its complete display saves at least 1 KiB and 10%, retaining failed blocks verbatim; marginal, unsupported or uncertain failed TAP remains exact. Not the conservative API. |
-| Root / `hugr-lean/server` | [OpenCode adapter](../src/opencode/MANUAL.md) | Native after-hook and bounded MCP text blocks; host owns execution and metadata; default summarize mode, configurable lossless mode and recall. Accepted profile presentations remain whole, with original recovery wherever the previous second summary required it. |
+| Root / `hugr-lean/server` | [OpenCode adapter](../src/opencode/MANUAL.md) | Native after-hook and bounded MCP text blocks; host owns execution and metadata; default conservative mode without storage, opt-in summarize mode with recall. Accepted profile presentations remain whole, with original recovery wherever the previous second summary required it. |
 | `hugr-lean/raw` | [raw](../src/raw/MANUAL.md) | Local exact-string store, capacity/TTL/lock bounds, optional eviction and caller-managed access control. |
 | `hugr-lean filter` | [CLI](../src/cli/MANUAL.md) | Captured stdin, actual exit/completeness, explicit command or structured format; exact passthrough on refusal; never executes the command. |
 | `raw list/get/purge`, `recall` | [CLI and raw](../src/cli/MANUAL.md) | Record ID, line-range or bounded literal search; original coordinates and explicit incomplete/missing/expired status; not an archive service. |
 | `doctor --agent [--json]` (0.12.1) | [Agent check](../src/cli/MANUAL.md#agent-activation-check) | Reports activation and a shell probe. Confirm the agent’s own route with the printed command. |
 | `doctor`, `version` | [CLI](../src/cli/MANUAL.md) | Installed package facts and version; not a real-host compatibility test. |
-| `on/off/status`, `launch`, `terminal`, `hugr-lean-shell` | [activation and execution](../src/cli/MANUAL.md#global-activation) | Managed shell/terminal boundaries; literal executable/argv, native fallback, descriptor and process checks. |
+| `on/off/status`, `uninstall`, `launch`, `terminal`, `hugr-lean-shell` | [activation and execution](../src/cli/MANUAL.md#global-activation) | Process launch, global and Git-scoped activation, verified removal, managed terminal boundaries; literal executable/argv, native fallback, descriptor and process checks. |
 | `recover kubectl-pods-json[-v2]` | [CLI recovery](../src/cli/MANUAL.md#candidate-pod-json-recovery) | Integrated standalone decoders; only v2 native compaction enabled, v1 decoder is retained compatibility/research. |
 
 ## Published captured document reports — 0.10.2

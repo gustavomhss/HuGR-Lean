@@ -94,7 +94,7 @@ for (const entry of evidence.cases) {
 const cargo = evidence.cases.find((entry) => entry.family === "cargo-test" && entry.status === "reduced");
 assert.ok(cargo, "Installed plugin control has no Cargo fixture");
 // Independent goldens pin the 0.3 exact-evidence contract, which 0.4 keeps as mode "lossless".
-const hooks = await root.default({}, { raw: false, mode: "lossless" });
+const hooks = await root.default({});
 assert.deepEqual(Object.keys(hooks), ["tool.execute.after"], "Installed default did not load after-hook");
 assert.equal(typeof hooks["tool.execute.after"], "function");
 for (const exit of [0, 101]) {
@@ -133,9 +133,12 @@ assert.equal(entries[0].id, id);
 await raw.purge();
 assert.equal(await raw.get(id), undefined, "Installed /raw purge failed");
 const summaryDirectory = path.resolve("raw-summary");
-const summarizing = await root.default({}, { raw: { directory: summaryDirectory } });
-assert.deepEqual(Object.keys(summarizing), ["tool.execute.after", "tool"], "Installed default summarize mode did not register lean_recall");
+const summarizing = await root.default({}, { mode: "summarize", raw: { directory: summaryDirectory } });
+assert.deepEqual(Object.keys(summarizing), ["tool.execute.after", "tool"], "Installed explicit summarize mode did not register lean_recall");
 const long = Array.from({ length: 800 }, (_, i) => "step " + i + " ok").join("\n") + "\nerror: installed failure line\n" + Array.from({ length: 800 }, (_, i) => "tail " + i).join("\n");
+const conservative = { output: long, metadata: { exit: 1, truncated: false } };
+await hooks["tool.execute.after"]({ tool: "bash", args: { command: "make" } }, conservative);
+assert.equal(conservative.output, long, "Default plugin changed a long failure");
 const summary = { title: "Installed summary", output: long, metadata: { exit: 1, truncated: false } };
 await summarizing["tool.execute.after"]({ tool: "bash", args: { command: "cd x && make 2>&1 | tee log" } }, summary);
 const recovery = /\n\[full output: hugr-lean recall ([a-f0-9]{32})\]$/.exec(summary.output);
@@ -151,7 +154,7 @@ assert.equal(Buffer.byteLength(tapOriginal), 10895);
 const tapDirectory = path.resolve("raw-tap-summary");
 await mkdir(tapDirectory, { mode: 0o700 });
 assert.deepEqual(await readdir(tapDirectory), [], "Installed TAP store must begin empty");
-const tapHooks = await root.default({}, { raw: { directory: tapDirectory } });
+const tapHooks = await root.default({}, { mode: "summarize", raw: { directory: tapDirectory } });
 const tapInput = { tool: "bash", args: { command: "node --import tsx --test --test-reporter=tap tests/noise-editor-collision.test.ts" } };
 const tapOutput = { title: "Installed TAP summary", output: tapOriginal, metadata: { exit: 1, truncated: false } };
 const tapInputBefore = structuredClone(tapInput), tapBefore = structuredClone(tapOutput);
@@ -197,7 +200,7 @@ assert.deepEqual(tapFound.ranges, [{ startLine: 221, endLine: 226, text: tapRows
 const tapBlocked = path.resolve("raw-tap-blocked");
 await writeFile(tapBlocked, "occupied");
 for (const rawOption of [false, { directory: tapBlocked }]) {
-  const fallback = await root.default({}, { raw: rawOption });
+  const fallback = await root.default({}, { mode: "summarize", raw: rawOption });
   if (rawOption === false) assert.equal(fallback.tool, undefined);
   const fallbackInput = structuredClone(tapInputBefore), fallbackOutput = structuredClone(tapEligibleBefore);
   await fallback["tool.execute.after"](fallbackInput, fallbackOutput);

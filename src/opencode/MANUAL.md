@@ -5,12 +5,13 @@ model. This gives the agent more room for its task as shell logs, file reads, se
 tool results accumulate. For shell-only use, see [standalone shell setup](../cli/MANUAL.md#native-shell-selection).
 
 Add `hugr-lean` to the existing `plugin` list in `opencode.json` and restart OpenCode. The default
-mode is `summarize`. This example pins 0.9.0, selects conservative filtering, and disables storage:
+mode in this source tree is `lossless` with storage off. No recall tool is registered by default.
+Published 0.13.0 still defaults to `summarize`. Pin both settings explicitly when using that release:
 
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugin": [["hugr-lean@0.9.0", {
+  "plugin": [["hugr-lean@0.13.0", {
     "mode": "lossless", "raw": false
   }]]
 }
@@ -18,7 +19,7 @@ mode is `summarize`. This example pins 0.9.0, selects conservative filtering, an
 
 For an offline install, verify the `.tgz` against its `.sha256` from the
 [release assets](https://github.com/gustavomhss/HuGR-Lean/releases), install it with
-`npm install -g ./hugr-lean-0.9.0.tgz`, and use the `pluginURL` printed by `hugr-lean doctor`
+`npm install -g ./hugr-lean-0.13.0.tgz`, and use the `pluginURL` printed by `hugr-lean doctor`
 in place of the package specifier. A local build can use the absolute `file:` URL of `dist/index.js`.
 
 - Build locally with `npm ci && npm run build`; [package.json](../../package.json) requires Node >=22. The root exports only the default plugin; libraries use `hugr-lean/core` and `hugr-lean/raw`.
@@ -31,7 +32,7 @@ in place of the package specifier. A local build can use the absolute `file:` UR
   bindings; equality is admitted. MCP retains the aggregate text cap described below. This is
   an adapter boundary, not a memory guarantee for the host or standalone `summarize()`.
   Invalid option keys/types disable plugin hook creation.
-- `raw` is off by default only in lossless mode. Summarize mode enables a store by default.
+- `raw` is off by default in lossless mode. Summarize mode enables a store by default.
   Use `false` or `{ directory?, maxBytes?, ttlMs?, evict? }`, not `true`. `evict` defaults to true
   in summarize mode and false for direct/lossless stores. See [raw manual](../raw/MANUAL.md).
 - In the conservative pipeline, an explicitly configured raw save occurs before replacement only
@@ -57,7 +58,11 @@ in place of the package specifier. A local build can use the absolute `file:` UR
 
 ## Summarize mode
 
-- `mode` is `"summarize"` (default) or `"lossless"`. The conservative admission rules above do not
+Existing installations that relied on the old implicit mode must choose `"mode": "summarize"`
+to keep that behavior. Supplying tuning options alone does not enable it. Existing raw records
+remain until explicitly purged or cleaned up on access.
+
+- Set `"mode": "summarize"` to opt into summaries and plaintext recovery. The conservative admission rules above do not
   gate summarization: failed/unknown and host-truncated shell output can also be summarized.
   Recovery contains only what the host captured. Failure detection is text-pattern based.
 - In summarize mode the conservative pipeline above runs first. An accepted `reduced` result

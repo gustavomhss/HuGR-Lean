@@ -217,6 +217,9 @@ test("agent check distinguishes a real grouped shell search from enablement alon
   assert.equal(measured.probe, "grouped");
   assert.equal(measured.verify, "rg -n --no-heading --with-filename --color=never Software '" + sample + "'");
   assert.equal(measured.direct, "non-interactive");
+  const text = (await probe(launched.slice(0, -1))).stdout.toString();
+  assert.match(text, /Child shell search: grouped/);
+  assert.match(text, /Agent tool unverified/);
   // Node bootstrap settings make launch shims delegate to the original shell.
   const native = await sandbox(t, { ...env, NODE_REDIRECT_WARNINGS: join(directory, "warnings.log"),
     PATH: [directory, dirname(process.execPath), "/usr/bin", "/bin"].join(delimiter) });

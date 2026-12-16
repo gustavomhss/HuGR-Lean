@@ -8,6 +8,8 @@ to stay independent of agent-harness hooks, adapters and policy rewrites. Unknow
 or stream ownership retains original output.
 
 ## Scope
+
+- [Git scopes](MANUAL.md#git-scopes) narrow global eligibility. [Uninstall](MANUAL.md#uninstall) verifies generated files before removal.
 - [Agent check](MANUAL.md#agent-activation-check) separates global state, an observed child-shell search and verification in the caller. Plain doctor output remains unchanged.
 - `hugr-lean filter --command COMMAND` accepts optional `--exit-code N`, `--complete`, and `--terminal-rendered`; it reads stdin bytes and writes only replacement or exact passthrough bytes.
 - Command mode filters through the automatic pipeline (legacy registry first, then `auto-cli`/`auto-cdp`/`auto-json`) only with `--exit-code 0 --complete`; `--terminal-rendered` uses the legacy registry only and `--format` remains the advanced structured path. No new flag.

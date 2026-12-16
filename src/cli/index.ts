@@ -135,7 +135,8 @@ async function recall(args: string[]): Promise<void> {
 async function main(): Promise<void> {
   const [command, ...args] = process.argv.slice(2);
   // Opening a Node stdout stream can set O_NONBLOCK on the underlying pipe. Keep it unopened across launch.
-  if (command !== "launch") process.stdout.on("error", () => { process.exitCode = 1; });
+  const processOnly = command === "on" && args[0] === "--process";
+  if (command !== "launch" && !processOnly) process.stdout.on("error", () => { process.exitCode = 1; });
   if (command === "doctor" && args[0] === "--agent") {
     if (args.length > 2 || args.length === 2 && args[1] !== "--json") throw new Error("Usage: hugr-lean doctor --agent [--json]");
     const { diagnoseAgent, describeAgent } = await import("./agent-check.js");
@@ -150,14 +151,21 @@ async function main(): Promise<void> {
   } else if (command === "filter") await filterStdin(filterArguments(args));
   else if (command === "recover" && args[0] === "kubectl-pods-json-v2") await (await import("./kubectl-pods-json-v2-recover.js")).recoverKubectlPodsJsonV2(args);
   else if (command === "recover") await (await import("./kubectl-pods-json-recover.js")).recoverKubectlPodsJson(args);
+  else if (command === "uninstall") await write(await (await import("./uninstall.js")).uninstall(args));
   else if (command === "raw") await raw(args);
   else if (command === "recall") await recall(args);
-  else if (command === "launch") (await import("./launch.js")).launch(args);
+  else if (command === "launch" || processOnly) (await import("./launch.js")).launch(processOnly ? args.slice(1) : args);
+  else if (command === "status" && args.length === 1 && args[0] === "--json") {
+    const { currentActivation } = await import("./global.js");
+    await write(JSON.stringify(currentActivation()) + "\n");
+  }
   else if (command === "terminal" || (command === "on" && args[0] === "--terminal")) {
     const { globalActivation } = await import("./global.js");
     const run = (await import("./session.js")).prepareTerminalSession(command === "on" ? args.slice(1) : args);
     if (command === "on") await globalActivation("on", []);
-    else if (await globalActivation("status", []) !== "on") throw new Error("Turn Lean on before starting a managed terminal session");
+    else if ((await import("./global.js")).currentActivation().scope !== "global") {
+      throw new Error("Turn Lean on before starting a managed terminal session. Git-scoped activation excludes managed terminals.");
+    }
     process.exitCode = await run();
   }
   else if (command === "on" || command === "off" || command === "status") {
@@ -168,7 +176,7 @@ async function main(): Promise<void> {
       process.stderr.write("hugr-lean: NODE_OPTIONS is set. Direct commands like rg keep their original output in this shell. Try the demo in a shell without NODE_OPTIONS.\n");
     }
   }
-  else throw new Error("Usage: hugr-lean --version|version|doctor [--agent [--json]]|on [--terminal]|off|status|terminal|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|recover kubectl-pods-json < view.txt|raw list|get ID|purge [--directory path]|recall ID [--lines A-B | --find TEXT] [--directory path]");
+  else throw new Error("Usage: hugr-lean --version|version|doctor [--agent [--json]]|on [--terminal | --process -- <program> [args...] | --repo [--branch [name]]]|off [--repo]|status [--json]|uninstall [--dry-run] [--purge]|terminal|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|recover kubectl-pods-json < view.txt|raw list|get ID|purge [--directory path]|recall ID [--lines A-B | --find TEXT] [--directory path]");
 }
 
 main().catch((error: unknown) => {

@@ -72,3 +72,17 @@ test("raw is off by default, material changes store exact text, storage error pr
   const output = native(); await createAfterHook({ raw: {} }, { raw })(input, output); assert.deepEqual(stored, [cargo]);
   const failed = native(); await createAfterHook({ raw: {} }, { raw: { put: async () => { throw new Error("full store"); } } })(input, failed); assert.equal(failed.output, cargo);
 });
+
+test("default adapter preserves long failures, unknown and truncated results without storage", async () => {
+  const text = "unrecognized diagnostic\r\n".repeat(500) + "error: sentinel\n";
+  for (const metadata of [{ exit: 1, truncated: false }, { exit: 0, truncated: true }, { exit: 0, truncated: false }, {}]) {
+    let writes = 0;
+    const raw = { put: async () => { writes++; return "b".repeat(32); } };
+    for (const options of [{}, { summarize: { headBytes: 32 } }]) {
+      const output = { output: text, metadata };
+      await createAfterHook(options, { raw })({ tool: "bash", args: { command: "make" } }, output);
+      assert.equal(output.output, text);
+      assert.equal(writes, 0);
+    }
+  }
+});

@@ -31,6 +31,11 @@ jobs:
       - run: node scripts/agent-tasks/check.mjs
       - run: node scripts/agent-tasks/replay.mjs
       - run: node --import tsx --test --test-concurrency=1 tests/cli.test.ts tests/cli-global.test.ts tests/architecture-ledger.test.ts tests/documentation-current.test.ts
+      - name: Check scoped activation, startup restoration and conservative defaults
+        run: |
+          node --import tsx --test --test-concurrency=1 tests/activation-lifecycle.test.ts tests/cli-session-output.test.ts tests/global-shell.test.ts tests/global-docker-ps.test.ts tests/global-gh-actions.test.ts
+          node --import tsx --test --test-concurrency=2 tests/plugin.test.ts tests/recall.test.ts tests/plugin-summary-composition.test.ts tests/automatic-plugin.test.ts tests/summarize-preservation.test.ts tests/tap-economics.test.ts tests/observed-output-default-isolation.test.ts tests/structured-adapters.test.ts
+          npm run smoke
   spec:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
