@@ -157,12 +157,14 @@ test("run leaves a reducible report byte-exact on stderr, failure or unavailable
 test("run drains an inherited late write and refuses reduction if a writer holds the pipe", t => {
   const { cwd, run, read } = sandbox(t);
   writeFileSync(join(cwd, "orders.cjs"), "throw Error('fixture preload missing')");
+  // On Windows libuv otherwise assigns the writer to its own kill-on-close
+  // job. Avoid that nested job so the writer can outlive Node inside Omni's job.
   // Node starts --test before ESM preloads in the coordinator. The CJS
   // preload runs synchronously in that process, before its reporter starts.
   writeFileSync(join(cwd, "root.cjs"), `
     if (process.execArgv.includes("--test")) {
       require("node:child_process").spawn(process.execPath, ["writer.cjs"],
-        { stdio: ["pipe", "inherit", "inherit"] });
+        { detached: process.platform === "win32", stdio: ["pipe", "inherit", "inherit"] });
       require("node:fs").writeSync(1, ${JSON.stringify(progress + footer)});
       process.exit(0);
     }
@@ -253,7 +255,7 @@ test("time spent waiting for a slow Lean output consumer cannot exhaust the post
   `);
   writeFileSync(join(cwd, "root.cjs"), `
     require("node:child_process").spawn(process.execPath, ["writer.cjs"],
-      { stdio: ["pipe", "inherit", "inherit"] });
+      { detached: process.platform === "win32", stdio: ["pipe", "inherit", "inherit"] });
     process.exit(0);
   `);
   writeFileSync(join(cwd, "writer.cjs"), `
