@@ -26,6 +26,7 @@ hugr-lean raw get ID [--directory PATH]
 hugr-lean raw purge [--directory PATH]
 hugr-lean doctor
 hugr-lean doctor --agent [--json]
+hugr-lean omni -- PROGRAM [ARGS...]
 hugr-lean launch -- PROGRAM [ARGS...]
 hugr-lean on --process -- PROGRAM [ARGS...]
 hugr-lean on [--repo [--branch [NAME]]]
@@ -35,6 +36,20 @@ hugr-lean uninstall [--dry-run] [--purge]
 hugr-lean --version
 ```
 - For a source checkout, run `npm run build`, then `node dist/cli/index.js` with these arguments. The manifest declares bin `hugr-lean` at that compiled path; brackets above mark optional arguments.
+- `omni --` is optional. Install `hugr-omni` alongside Lean to enable it.
+  For global installations use `npm install -g hugr-omni@0.1.0` in the same prefix.
+  Without Omni the command fails before starting a child. Other Lean commands
+  do not import Omni. This command starts one noninteractive program with
+  the supplied arguments, closed stdin and separate stdout and stderr. For example,
+  `hugr-lean omni -- node --test --test-reporter=tap demo.cjs` runs a test file.
+  Only a complete, supported success with empty stderr and at most 4 MiB of output
+  can be shortened. Lean must verify recovery first. Other output passes through.
+  After the main program exits, Lean allows one second for inherited pipes
+  to close, excluding time spent writing to the consumer. It then stops remaining descendants. If the deadline
+  expires, Lean forwards the collected bytes without reducing the report.
+  Keep optional packages enabled for the native binaries. No separate service
+  setup is needed. Interactive sessions, native shell execution and `launch`
+  keep their existing contracts.
 - `filter` uses conservative core/automatic/structured filtering, never `summarize()`. Changed text goes to
   the local raw store before replacement. Readback must match exactly or the
   CLI returns the input unchanged. There is no size-savings threshold for storage.
@@ -50,7 +65,10 @@ hugr-lean --version
 - `raw list` writes a JSON array plus LF; entries contain `id`, `createdAt`, and serialized `bytes`. Successful `raw purge` writes nothing and removes validated records, including unexpired ones; unrelated files survive.
 - `raw get ID` writes stored text as UTF-8 with no added newline; an empty stored string succeeds. Missing/expired records produce empty stdout, `unavailable\n` on stderr, and exit 2.
 - `--version` or `version` writes package version plus LF. `doctor` writes JSON plus LF with `version`, `node`, registry `profiles` IDs, `defaultRawDirectory` and installed `pluginURL`; use that URL in OpenCode config. It performs no host checks or raw-directory creation.
-- Process exit 0 means successful command, including filter passthrough for a nonzero observed exit; 1 means argument, I/O, storage, or version failure with an error message plus LF on stderr; 2 is unavailable raw get/recall. Doctor and version reject unsupported arguments.
+- `run` reports the program’s exit status. For the other commands, process exit 0 means
+  success, including filter passthrough for a nonzero observed exit. Exit 1 means an
+  argument, I/O, storage or version failure with an error message plus LF on stderr.
+  Exit 2 means an unavailable raw get/recall. Doctor and version reject unsupported arguments.
 - Raw defaults are 64 MiB serialized records and 72-hour lazy TTL. Callers must restrict ACLs on every OS; see [raw manual](../raw/MANUAL.md) and [coverage](../../docs/COVERAGE.md) for the implemented-versus-installed evidence boundary.
 
 - `recall ID` prints the stored original, or a 1-based inclusive `A-B`, `A-` or `A` line range.

@@ -32,7 +32,9 @@ const researchEvidence = { scope: "explicit research injection only; product rem
   wrapperSHA256: hash(await readFile(researchPlugin)), helperSHA256: hash(await readFile(new URL("./research-injection.mjs", import.meta.url))) };
 const install = JSON.parse(await readFile(path.resolve(path.dirname(plugin), "../../../../install.json"), "utf8"));
 const tarballSHA256 = hash(await readFile(install.tarball));
-const options = { mode: "lossless", automatic: true, raw: false };
+// Each host case has a private HOME. Keep verified recovery enabled there.
+// Since 0.14.0, raw: false preserves every output, including positive controls.
+const options = { mode: "lossless", automatic: true };
 const syscallTrace = env.OBSERVED_TRANSPORT_ONLY !== "1";
 const searchDirectory = path.resolve(env.KAFKA_CAPTURE ?? path.join(ROOT, "fixtures/observed-output/kafka/native"));
 const copyDirectory = path.resolve(env.MULTIHOP_CAPTURE ?? path.join(ROOT, "fixtures/observed-output/multihop/native"));

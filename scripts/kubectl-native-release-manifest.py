@@ -160,6 +160,16 @@ SCOPED_DEPENDENCIES = {
     "src/core/structured-render.ts": "a991d1e6e5200257bd9befc8de6c614968f54df9716d29f7857c4800fed79ff4"
 }
 
+# Optional CLI command. The standalone manifest still has no runtime packages.
+# Freeze only Lean sources. No executor release or registry receipt is needed.
+OPTIONAL_CLI_SHA256 = "a4de95f57b1e875aec028d093e425321d8e96318fdea0b0b5aab8ca30af215c1"
+OPTIONAL_DEPENDENCIES = {
+    **SCOPED_DEPENDENCIES,
+    "src/cli/kubectl-bootstrap.ts": "53a7c99ba9bd3a207df332301aca434f74bbd1b7157103bea4a61114846266df",
+    "src/cli/omni-executor.ts": "88df90fe649f157cdebe76532acb776b6659396800f18f721d28a187e14a1eb7",
+    "src/cli/omni.d.ts": "1754bf336d76654d1db3b3da6b2b8d97be6cd15bce14b7c9124035fdc6323d14",
+}
+
 def git_blob(body):
     return hashlib.sha1(b"blob "+str(len(body)).encode()+b"\0"+body).hexdigest()
 
@@ -187,14 +197,15 @@ def expected_agent_cli(historical):
 def compare_cli(historical, current, recovery_helper, raw_entry=None, find_helper=None, agent_sources=None):
     mode = "historical-exact"
     receipt = {"historicalSha256":digest(historical), "candidateSha256":digest(current)}
-    if receipt["candidateSha256"] == SCOPED_CLI_SHA256:
+    optional = receipt["candidateSha256"] == OPTIONAL_CLI_SHA256
+    if optional or receipt["candidateSha256"] == SCOPED_CLI_SHA256:
         assert raw_entry is not None and digest(raw_entry) == SCOPED_RAW_SHA256, "scoped raw implementation differs"
         assert agent_sources is not None, "missing scoped dependencies"
         hashes = {k:digest(v) for k,v in agent_sources.items()}
-        assert hashes == SCOPED_DEPENDENCIES, "scoped dependencies differ"
+        assert hashes == (OPTIONAL_DEPENDENCIES if optional else SCOPED_DEPENDENCIES), "scoped dependencies differ"
         assert find_helper is not None and git_blob(find_helper) == RECALL_FIND_HELPER_BLOB, "reviewed recall-find helper differs"
         assert recovery_helper is not None and git_blob(recovery_helper) == GH_RECALL_HELPER_BLOB, "reviewed GH recall helper differs"
-        mode = "scoped-activation-and-verified-recovery"
+        mode = "optional-command-and-verified-recovery" if optional else "scoped-activation-and-verified-recovery"
         receipt.update(agentDependencySha256=hashes, rawEntryMode="verified-recovery-configurable-retention",
                        rawEntrySha256=digest(raw_entry), recallFindHelperSha256=digest(find_helper),
                        ghRecallHelperSha256=digest(recovery_helper))
@@ -233,7 +244,8 @@ def verify_release_cli(repository, freeze):
     helper = Path(repository)/GH_RECALL_HELPER
     raw_entry = Path(repository)/RAW_ENTRY
     find_helper = Path(repository)/RECALL_FIND_HELPER
-    dependencies = SCOPED_DEPENDENCIES if digest(current) == SCOPED_CLI_SHA256 else AGENT_DEPENDENCIES
+    dependencies = {SCOPED_CLI_SHA256: SCOPED_DEPENDENCIES,
+                    OPTIONAL_CLI_SHA256: OPTIONAL_DEPENDENCIES}.get(digest(current), AGENT_DEPENDENCIES)
     return compare_cli(historical,current,helper.read_bytes() if helper.is_file() else None,
                        raw_entry.read_bytes() if raw_entry.is_file() else None,
                        find_helper.read_bytes() if find_helper.is_file() else None,

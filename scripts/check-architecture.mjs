@@ -62,7 +62,9 @@ export function inspectArchitecture(root) {
       const name = spec.text;
       if (!name.startsWith(".")) {
         external.push({ from: file, name, typeOnly: !!isTypeOnly, kind });
-        if (!isTypeOnly && (!name.startsWith("node:") || !isBuiltin(name))) errors.push("Unexpected external runtime dependency " + name + " at " + at);
+        const executor = file === "src/cli/omni-executor.ts" && name === "hugr-omni" &&
+          ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword;
+        if (!isTypeOnly && !executor && (!name.startsWith("node:") || !isBuiltin(name))) errors.push("Unexpected external runtime dependency " + name + " at " + at);
         if (pure(file) && !isTypeOnly && !pureBuiltin(node, name)) errors.push("Pure-layer external runtime dependency " + name + " at " + at);
         return;
       }

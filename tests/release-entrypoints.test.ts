@@ -70,3 +70,10 @@ test("byte-sensitive checkout policy preserves LF and deliberate CRLF under core
     assert.deepEqual(readFileSync(join(dir, file)), Buffer.from(value));
   }
 });
+
+test("the actual release notes and both manifest versions identify the same candidate", () => {
+  const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  const result = spawnSync(process.execPath, ["scripts/release-tag.mjs", "v" + version], { cwd: root, encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr);
+  assert.ok(result.stdout.includes("hugr-lean@" + version));
+});

@@ -31,7 +31,7 @@ OPENCODE_BIN=/path/to/opencode node scripts/opencode-raw-smoke.mjs
 
 ## Rules
 
-- Keep it one small TypeScript package with no runtime dependencies. Core and profiles do no I/O.
+- Keep one small TypeScript package. Build, test and release Lean without Omni. Only the explicit `omni` command may load it. Core and profiles do no I/O.
 - Native extensions use the existing process-boundary wrapper, not agent-harness hooks,
   plugins, adapters, command rewrites or policy overrides. Qualify the actual process/descriptor
   contract or retain the original. Read the [native process contract](docs/NATIVE-PROCESS-CONTRACT.md).
@@ -50,3 +50,19 @@ OPENCODE_BIN=/path/to/opencode node scripts/opencode-raw-smoke.mjs
 - Add a line to [CHANGELOG.md](CHANGELOG.md) for user-visible changes.
 
 By contributing you agree that your contribution is licensed under the MIT License.
+
+### Optional Omni compatibility check
+
+Run the normal Lean checks without installing Omni. To test the optional command,
+install the candidate tarball and Omni in a separate temporary project. From
+the Lean checkout with development tools installed, run the following in Bash.
+
+```sh
+consumer=$(mktemp -d)
+npm install --prefix "$consumer" --ignore-scripts "$LEAN_TARBALL" hugr-omni@0.1.0
+LEAN_OMNI_CLI="$consumer/node_modules/hugr-lean/dist/cli/index.js" \
+  node --import tsx --test tests/omni-executor.integration.ts
+```
+
+Set `LEAN_TARBALL` to the absolute path of the candidate archive first. This
+check is independent of both products' release workflows.

@@ -167,7 +167,10 @@ The architecture guard checks static imports/reexports (including import-equals)
 dynamic imports, local resolution, allowed module edges, full-path core composition seams,
 profile runtime imports into the named pure core helpers, runtime cycles and the pure-layer
 import boundary (named deterministic hash/IP functions only). External runtime imports must
-be explicit Node builtins; package aliases and absolute file imports are not alternate layer routes.
+be explicit Node builtins except for one lazy import of `hugr-omni` in
+`src/cli/omni-executor.ts`. Only the explicit `omni` command reaches that module.
+Lean owns the minimal type declaration and builds without Omni installed.
+Diagnostics, activation and native execution never select it automatically.
 The native CLI guard also rejects known harness-specific entry filenames and host hook,
 rewrite and policy protocol symbols. Mutation fixtures exercise these violations. This is a
 regression tripwire, not an exhaustive semantic detector. This is source analysis, not a sandbox or

@@ -44,7 +44,7 @@ import { parseOptions } from ${JSON.stringify(moduleURL(root, "opencode/config.j
 const { filterAutomatic } = await loadResearchFilter(${JSON.stringify(root)}, true);
 export default async function researchOnly(_context, value) {
   const options = parseOptions(value);
-  assert(options && options.mode === "lossless" && options.raw === false && typeof options.automatic === "boolean", "Research-only proof options required");
+  assert(options && options.mode === "lossless" && options.raw === undefined && typeof options.automatic === "boolean", "Research-only proof options required");
   return { "tool.execute.after": createAfterHook(options, { automaticFilter: filterAutomatic }) };
 }
 `;

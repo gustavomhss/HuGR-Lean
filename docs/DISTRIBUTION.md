@@ -2,6 +2,11 @@
 
 ## Current version and delivery source
 
+The unpublished 0.15.0 candidate keeps the standalone install. Standard CI and
+release checks require no Omni installation, version, artifact or workflow.
+Users of the optional `omni` command install Omni separately in the same npm
+prefix or project. The two packages can be upgraded or removed independently.
+
 The latest verified publication is [v0.14.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.14.0). Run `hugr-lean doctor --agent` in
 the agent’s normal shell tool and run the printed command in a separate call.
 The [repository study](benchmark/agent-tasks/repository/README.md) used the

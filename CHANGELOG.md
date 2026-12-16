@@ -3,6 +3,13 @@
 See the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
 for verified archive identities. Dated sections describe each release.
 
+## 0.15.0 — 2026-12-16
+
+- Add an optional `hugr-lean omni -- PROGRAM [ARGS...]` command for users who
+  separately install Omni alongside Lean. Lean still installs with zero runtime
+  dependencies. Existing activation, diagnostics, shell and filtering work on
+  their own.
+
 ## 0.14.0 — 2026-12-15
 
 - **Local storage changes.** Before showing a shorter view, Lean requires an exact
