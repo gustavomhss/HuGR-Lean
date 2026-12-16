@@ -157,42 +157,32 @@ test("run leaves a reducible report byte-exact on stderr, failure or unavailable
 test("run drains an inherited late write and refuses reduction if a writer holds the pipe", t => {
   const { cwd, run, read } = sandbox(t);
   writeFileSync(join(cwd, "orders.cjs"), "throw Error('fixture preload missing')");
-  // Await the ready marker before allowing the test runner to start.
-  writeFileSync(join(cwd, "root.mjs"), `
-    import { spawn } from "node:child_process";
-    import { once } from "node:events";
-    import { writeSync } from "node:fs";
+  // Node starts --test before ESM preloads in the coordinator. The CJS
+  // preload runs synchronously in that process, before its reporter starts.
+  writeFileSync(join(cwd, "root.cjs"), `
     if (process.execArgv.includes("--test")) {
-      const writer = spawn(process.execPath, ["writer.cjs", String(process.pid)],
-        { stdio: ["ignore", "inherit", "inherit", "ipc"] });
-      const [message] = await once(writer, "message");
-      if (message !== "ready") process.exit(90);
-      writeSync(1, ${JSON.stringify(progress + footer)});
+      require("node:child_process").spawn(process.execPath, ["writer.cjs"],
+        { stdio: ["pipe", "inherit", "inherit"] });
+      require("node:fs").writeSync(1, ${JSON.stringify(progress + footer)});
       process.exit(0);
     }
   `);
-  // Synchronize on IPC close and actual root exit. In the held case only
-  // supervisor teardown should close the inherited descriptors.
+  // Only the root holds the write side of this pipe. Its close is observable
+  // even when the supervisor deliberately retains the exited root's PID.
   writeFileSync(join(cwd, "writer.cjs"), `
     const fs = require("node:fs");
-    const root = Number(process.argv[2]);
     setTimeout(() => { fs.writeSync(2, "writer exceeded deadline"); process.exit(91); }, 10000);
-    process.once("disconnect", function afterRoot() {
-      try { process.kill(root, 0); } catch (error) {
-        if (error.code !== "ESRCH") throw error;
-        fs.writeFileSync(process.env.WRITER_MODE, "root exited");
-        if (process.env.WRITER_MODE === "late") {
-          fs.writeSync(1, "late bytes");
-          process.exit(0);
-        }
-        return;
+    process.stdin.once("end", () => {
+      fs.writeFileSync(process.env.WRITER_MODE, "root exited");
+      if (process.env.WRITER_MODE === "late") {
+        fs.writeSync(1, "late bytes");
+        process.exit(0);
       }
-      setImmediate(afterRoot);
     });
-    process.send("ready");
+    process.stdin.resume();
   `);
   for (const mode of ["late", "held"]) {
-    const result = run(report, { NODE_OPTIONS: "--import=./root.mjs", WRITER_MODE: mode });
+    const result = run(report, { NODE_OPTIONS: "--require=./root.cjs", WRITER_MODE: mode });
     assert.equal(result.status, 0, result.stderr.toString());
     assert.equal(result.stderr.length, 0, result.stderr.toString());
     assert.equal(readFileSync(join(cwd, mode), "utf8"), "root exited");
@@ -262,41 +252,31 @@ test("time spent waiting for a slow Lean output consumer cannot exhaust the post
     };
   `);
   writeFileSync(join(cwd, "root.cjs"), `
-    const writer = require("node:child_process").spawn(process.execPath, ["writer.cjs", String(process.pid)],
-      { stdio: ["ignore", "inherit", "inherit", "ipc"] });
-    writer.once("message", message => {
-      if (message !== "ready") process.exit(90);
-      require("node:fs").writeSync(1, "H");
-      process.exit(0);
-    });
+    require("node:child_process").spawn(process.execPath, ["writer.cjs"],
+      { stdio: ["pipe", "inherit", "inherit"] });
+    process.exit(0);
   `);
   writeFileSync(join(cwd, "writer.cjs"), `
     const fs = require("node:fs");
-    const server = require("node:net").createServer();
     const deadline = setTimeout(() => { throw Error("consumer failed to resume"); }, 10000);
-    const root = Number(process.argv[2]);
-    const disconnected = new Promise(resolve => process.once("disconnect", resolve));
-    server.once("connection", socket => {
-      server.close();
-      socket.once("data", marker => {
-        if (marker.toString() !== "G") throw Error("missing consumer release");
-        fs.writeSync(1, Buffer.from([0, 255, 13, 10]));
-        socket.end("W");
-        clearTimeout(deadline);
+    process.stdin.once("end", () => {
+      const server = require("node:net").createServer();
+      server.once("connection", socket => {
+        server.close();
+        socket.once("data", marker => {
+          if (marker.toString() !== "G") throw Error("missing consumer release");
+          fs.writeSync(1, Buffer.from([0, 255, 13, 10]));
+          socket.end("W");
+          clearTimeout(deadline);
+        });
+        socket.write("R");
       });
-      disconnected.then(function afterRoot() {
-        try { process.kill(root, 0); } catch (error) {
-          if (error.code !== "ESRCH") throw error;
-          socket.write("R");
-          return;
-        }
-        setImmediate(afterRoot);
+      server.listen(0, "127.0.0.1", () => {
+        fs.writeFileSync("writer.port", String(server.address().port));
+        fs.writeSync(1, "H");
       });
     });
-    server.listen(0, "127.0.0.1", () => {
-      fs.writeFileSync("writer.port", String(server.address().port));
-      process.send("ready");
-    });
+    process.stdin.resume();
   `);
   // The last argument deliberately rules out literal command recognition,
   // so even the single-byte prefix reaches the streaming consumer immediately.
