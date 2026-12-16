@@ -12,6 +12,7 @@ assert.ok(key, 'Free evaluation provider unavailable');
 const dir = resolve(process.argv[2]);
 const real = process.argv[3] === '--repository';
 assert.ok(real || process.argv[3] === '--labeled', 'Explicitly select a study');
+const selective = process.argv[4] === '--selective';
 const tasks = real ? repository.tasks : generated;
 const {captures} = JSON.parse(readFileSync(resolve(dir,'captures.json')));
 const out = resolve(dir,'trials');
@@ -42,12 +43,15 @@ async function generate(id, messages, step) {
   const choice = value.choices?.[0];
   const reply = {id:value.id, provider:value.provider, model:value.model, usage:value.usage,
     finish:choice?.finish_reason, content:choice?.message?.content};
-  if (real) reply.requestMs = Math.round(performance.now()-start);
+  if (real || selective) reply.requestMs = Math.round(performance.now()-start);
   save(name+'-receipt.json',reply);
   if (!value.id || value.model !== model || value.provider !== 'Meta') throw new Error('Unexpected model/provider');
   return reply;
 }
-for (let repetition=1; repetition<=2; repetition++) {
+if (selective) {
+  const { run } = await import('./selective.mjs');
+  await run(real,process.argv[5],generate,save);
+} else for (let repetition=1; repetition<=2; repetition++) {
   for (const [index,task] of tasks.entries()) {
     const order = (index + repetition) % 2 ? ['original','lean'] : ['lean','original'];
     for (const arm of order) {
