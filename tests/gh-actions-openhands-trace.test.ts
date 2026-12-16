@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
-import { ModuleKind, ScriptTarget, transpileModule } from "typescript";
+import { ScriptTarget, transpileModule } from "typescript";
+import { linkCliRuntime } from "./cli-build-runtime.js";
 import { buildPreservingEntry } from "../src/cli/kubectl-bootstrap.js";
 import { nativeBashExec } from "../src/cli/global.js";
 
@@ -160,11 +161,11 @@ async function preservingFixture(t: { after(fn: () => void): void }): Promise<Fi
   const entry = join(r.lean, "..", "global-run.js");
   mkdirSync(dirname(shellShim), { recursive: true });
   writeFileSync(join(root, "package.json"), '{"type":"module"}');
-  writeFileSync(join(r.lean, "..", "global.js"), "export const nativeBashExec = " + JSON.stringify(nativeBashExec) + ";\n");
-  const source = readFileSync(new URL("../src/cli/kubectl-bootstrap.ts", import.meta.url), "utf8");
-  writeFileSync(join(r.lean, "..", "kubectl-bootstrap.js"), transpileModule(source, {
-    compilerOptions: { target: ScriptTarget.ES2022, module: ModuleKind.ESNext },
-  }).outputText);
+  // The independent rebuild imports the installed compiler helper in a
+  // separate Node process. Give it the real CLI graph and npm executor.
+  execFileSync(process.execPath, ["node_modules/typescript/bin/tsc", "-p", "tsconfig.build.json",
+    "--outDir", join(root, "dist")], { timeout: 60_000 });
+  await linkCliRuntime(root);
   const pending = join(root, "configured-shell");
   assert.equal(await buildPreservingEntry(pending, dirname(shellShim), "bash", r.node, entry, nativeBashExec, nativeShell), true,
     "hosted Linux must reproduce the actual static preserving entry");
