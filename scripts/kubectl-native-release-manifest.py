@@ -14,11 +14,17 @@ REVIEWED_TEST_SCRIPTS = {
     "test:research": "node scripts/ci-test-partition.mjs research",
 }
 
+# The published main package and all eight platform optionals, including the
+# scoped Windows x64 name. The URLs and SRI match Orchestra 7258cddc's
+# native/omni/docs/evidence/releases/0.1.0/registry-2026-12-16.json.
+OMNI_DEPENDENCY = {"hugr-omni": "0.1.0"}
+OMNI_LOCK_SHA256 = "7967581ff90fce2c06556cf7d67bf33a92d06659ea5a55102e8663d07604f85d"
+
 def digest(body):
     return hashlib.sha256(body).hexdigest()
 
 def compare_manifests(historical, current, installed):
-    """Allow only version identities and the exact new developer-only test entrypoints."""
+    """Keep the historical package and permit only reviewed release deltas."""
     assert installed == current["package.json"], "installed manifest differs from candidate"
     old = json.loads(historical["package.json"])
     new = json.loads(current["package.json"])
@@ -34,14 +40,26 @@ def compare_manifests(historical, current, installed):
     if new["scripts"] != old["scripts"]:
         expected["scripts"].update(REVIEWED_TEST_SCRIPTS)
         script_mode = "reviewed partition"
-    assert new == expected, "manifest changed outside release version / reviewed test entrypoints"
+    omni = new.get("dependencies") == OMNI_DEPENDENCY
+    if omni:
+        expected["dependencies"] = OMNI_DEPENDENCY
+        assert script_mode == "reviewed partition", "Omni requires the reviewed partition"
+    assert new == expected, "manifest changed outside release version / reviewed scripts and dependencies"
     assert old_lock["version"] == old_lock["packages"][""]["version"] == old["version"]
     assert old_lock["name"] == old_lock["packages"][""]["name"] == old["name"]
     expected_lock = copy.deepcopy(old_lock)
     expected_lock["version"] = version
     expected_lock["packages"][""]["version"] = version
-    assert new_lock == expected_lock, "lockfile changed outside root version identities"
+    if omni:
+        expected_lock["packages"][""]["dependencies"] = OMNI_DEPENDENCY
+        added = {path: record for path, record in new_lock["packages"].items()
+                 if path not in old_lock["packages"]}
+        canonical = json.dumps(added, sort_keys=True, separators=(",", ":")).encode()
+        assert digest(canonical) == OMNI_LOCK_SHA256, "unreviewed Omni lock entries"
+        expected_lock["packages"].update(added)
+    assert new_lock == expected_lock, "lockfile changed outside root version identities and reviewed Omni graph"
     return {"historicalVersion":old["version"], "candidateVersion":version,
+            "omniLockSha256":OMNI_LOCK_SHA256 if omni else None,
             "testScriptMode":script_mode, "installedManifestMatchesCandidate":True,
             "historicalHashes":{k:digest(v) for k,v in historical.items()},
             "candidateHashes":{k:digest(v) for k,v in current.items()},
@@ -56,7 +74,10 @@ def verify_release_manifests(repository, freeze, installed_manifest):
         assert digest(body) == freeze["sourceHashes"][name], "historical manifest identity differs: "+name
         historical[name] = body
         current[name] = (Path(repository)/name).read_bytes()
-    return compare_manifests(historical,current,Path(installed_manifest).read_bytes())
+    receipt = compare_manifests(historical,current,Path(installed_manifest).read_bytes())
+    omni_cli = digest((Path(repository)/CLI_ENTRY).read_bytes()) == OMNI_CLI_SHA256
+    assert omni_cli == bool(receipt["omniLockSha256"]), "CLI and Omni graph must be reviewed together"
+    return receipt
 
 # Independently reviewed, exact two-hunk CLI delta in #217 candidate 28c54590.
 # The default historical proof still admits only all 17 exact original hashes.
@@ -160,6 +181,16 @@ SCOPED_DEPENDENCIES = {
     "src/core/structured-render.ts": "a991d1e6e5200257bd9befc8de6c614968f54df9716d29f7857c4800fed79ff4"
 }
 
+# The executor, callers and runtime dependency form a single composition.
+# Historical scoped CLI evidence remains bound to its own helper set.
+OMNI_CLI_SHA256 = "73038f41232cb1f6ae280525546917eaf327a84b6c5ed7030274d500e75fec6a"
+OMNI_DEPENDENCIES = {
+    **SCOPED_DEPENDENCIES,
+    "src/cli/agent-check.ts": "533f9b5a8637e32ad7623a44ab21221bece8682492f18a70d64f51073c50c09f",
+    "src/cli/kubectl-bootstrap.ts": "b5fb1c5c10cf72c7e1423f62c4481f25358a713510df3de53609aef1c6ce06e5",
+    "src/cli/omni-executor.ts": "eb0f7e6832d578a3d02da555d95f37c1a386baf18d8af928a96c610521aa9fdd",
+}
+
 def git_blob(body):
     return hashlib.sha1(b"blob "+str(len(body)).encode()+b"\0"+body).hexdigest()
 
@@ -187,14 +218,15 @@ def expected_agent_cli(historical):
 def compare_cli(historical, current, recovery_helper, raw_entry=None, find_helper=None, agent_sources=None):
     mode = "historical-exact"
     receipt = {"historicalSha256":digest(historical), "candidateSha256":digest(current)}
-    if receipt["candidateSha256"] == SCOPED_CLI_SHA256:
+    omni = receipt["candidateSha256"] == OMNI_CLI_SHA256
+    if omni or receipt["candidateSha256"] == SCOPED_CLI_SHA256:
         assert raw_entry is not None and digest(raw_entry) == SCOPED_RAW_SHA256, "scoped raw implementation differs"
         assert agent_sources is not None, "missing scoped dependencies"
         hashes = {k:digest(v) for k,v in agent_sources.items()}
-        assert hashes == SCOPED_DEPENDENCIES, "scoped dependencies differ"
+        assert hashes == (OMNI_DEPENDENCIES if omni else SCOPED_DEPENDENCIES), "scoped dependencies differ"
         assert find_helper is not None and git_blob(find_helper) == RECALL_FIND_HELPER_BLOB, "reviewed recall-find helper differs"
         assert recovery_helper is not None and git_blob(recovery_helper) == GH_RECALL_HELPER_BLOB, "reviewed GH recall helper differs"
-        mode = "scoped-activation-and-verified-recovery"
+        mode = "omni-executor-and-verified-recovery" if omni else "scoped-activation-and-verified-recovery"
         receipt.update(agentDependencySha256=hashes, rawEntryMode="verified-recovery-configurable-retention",
                        rawEntrySha256=digest(raw_entry), recallFindHelperSha256=digest(find_helper),
                        ghRecallHelperSha256=digest(recovery_helper))
@@ -233,7 +265,8 @@ def verify_release_cli(repository, freeze):
     helper = Path(repository)/GH_RECALL_HELPER
     raw_entry = Path(repository)/RAW_ENTRY
     find_helper = Path(repository)/RECALL_FIND_HELPER
-    dependencies = SCOPED_DEPENDENCIES if digest(current) == SCOPED_CLI_SHA256 else AGENT_DEPENDENCIES
+    dependencies = {SCOPED_CLI_SHA256: SCOPED_DEPENDENCIES,
+                    OMNI_CLI_SHA256: OMNI_DEPENDENCIES}.get(digest(current), AGENT_DEPENDENCIES)
     return compare_cli(historical,current,helper.read_bytes() if helper.is_file() else None,
                        raw_entry.read_bytes() if raw_entry.is_file() else None,
                        find_helper.read_bytes() if find_helper.is_file() else None,
