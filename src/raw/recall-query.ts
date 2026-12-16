@@ -30,6 +30,9 @@ function testRow(rows: string[], index: number): TestRow | undefined {
     return result;
   }
   const spec = /^([✔✖✓✗]) (.+) \((\d+(?:\.\d+)?)ms\)$/u.exec(row);
+  // Node repeats the failed row after a location in its final error report.
+  // Ignore only that presentation, never deduplicate actual runs by name.
+  if (spec && spec[1] === "✖" && /^test at .+:\d+:\d+$/u.test(clean(rows[index - 1] ?? ""))) return undefined;
   if (spec) return { name: spec[2]!, durationMs: Number(spec[3]), failed: "✖✗".includes(spec[1]!) };
   const go = /^--- (PASS|FAIL|SKIP): (.+) \((\d+(?:\.\d+)?)s\)$/u.exec(row);
   if (go) return { name: go[2]!, durationMs: Number(go[3]) * 1000, failed: go[1] === "FAIL" };

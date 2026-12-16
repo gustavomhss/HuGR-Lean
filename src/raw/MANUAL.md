@@ -72,7 +72,7 @@ They still load the saved text in memory. No index, model or network is needed.
 
 | Selector | Evidence returned |
 | --- | --- |
-| `--test NAME` | Case-sensitive literal substring in numbered TAP result names, Node spec rows with millisecond timings, Go verbose result rows and Rust `test … ... STATUS` lines. Repeated names count separately. |
+| `--test NAME` | Case-sensitive literal substring in numbered TAP result names, Node spec rows with millisecond timings, Go verbose result rows and Rust `test … ... STATUS` lines. Repeated executions count separately. The failed row repeated immediately after a Node spec `test at file:line:column` location is diagnostic evidence and does not count again. |
 | `--errors` | Recognized failed tests and common diagnostic markers such as `error:`, `TypeError`, `FAIL`, `panic:` and Python tracebacks. A matching marker can occur in ordinary output. No matching marker does not prove success. |
 | `--slowest N` | Up to N timed test rows, N from 1 to 10. Supports Node TAP with an adjacent diagnostic block and `duration_ms`, Node spec in ms and verbose Go in seconds. Each range includes `durationMs`. Equal times retain source order. `timedTests` counts eligible rows and `matchedLines` counts the selected top N. Totals and missing times are excluded. |
 | `--around LINE` | One original line and its neighbors. Out-of-range positive numbers return `no_match`. |

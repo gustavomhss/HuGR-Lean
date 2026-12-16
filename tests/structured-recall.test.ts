@@ -47,6 +47,19 @@ test("ranked timings keep source order on ties and omit totals and untimed tests
   assert.deepEqual(adjacent.ranges.map((r: { text: string }) => r.text), ["✔ two (2ms)", "✔ one (1ms)\n"]);
 });
 
+test("Node spec failure recap is diagnostic evidence, not another timed execution", () => {
+  const report = ["✔ refund (3ms)", "✖ refund (16ms)", "ℹ tests 2", "ℹ fail 1", "ℹ duration_ms 71",
+    "", "✖ failing tests:", "", "test at example.cjs:1:82", "✖ refund (16ms)", "  Error: refund failed"].join("\r\n");
+  const byName = query({ test: "refund", context: 0 }, report);
+  assert.equal(byName.matchedLines, 2);
+  const times = query({ slowest: 5 }, report);
+  assert.equal(times.timedTests, 2);
+  assert.deepEqual(times.ranges.map((r: { startLine: number }) => r.startLine), [2, 1]);
+  const diagnostics = query({ errors: true, context: 0 }, report);
+  assert.ok(diagnostics.ranges.some((r: { text: string }) => r.text.includes("Error: refund failed")));
+  assert.equal(recallQuery({})(report), report);
+});
+
 test("around and literal context preserve source rows and obey both limits", () => {
   assert.equal(query({ around: 1, context: 0 }).ranges[0].text, "TAP version 13\r\n");
   assert.equal(query({ around: 19 }).ranges[0].endLine, 19);
