@@ -31,14 +31,13 @@ default, including output piped into `filter`. The default retention period is
 or `never` to retain new records until explicit cleanup. If storage or verification fails,
 the complete output passes through. Logs can contain secrets. Review
 [retention and cleanup](SECURITY.md#local-recovery-store) before enabling Lean.
-The published 0.13.0 package does not save standalone `filter` input.
+If you’re upgrading from 0.13.0, standalone `filter` now saves the original when it shortens a report.
 
 ## Try Lean
 
-These examples target 0.14.0. Until it is available on npm, use the
-[0.13.0 trial](https://github.com/gustavomhss/HuGR-Lean/blob/v0.13.0/README.md#try-lean).
-The 0.14.0 trial can also save original output in the local recovery store.
-Deleting the demo directory leaves those records in place.
+The examples use [hugr-lean@0.14.0](https://www.npmjs.com/package/hugr-lean/v/0.14.0).
+Deleting the demo directory leaves the originals in Lean’s local recovery store
+until they expire or you explicitly remove them.
 
 **Run six passing tests, then add a failure.** Lean 0.14.0 summarizes the
 passes and keeps the failed report intact. Look for `# pass 6` and
