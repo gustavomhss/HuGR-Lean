@@ -1,6 +1,7 @@
 // Installed replay of retained test and completed IaC reports; no producer/model campaign.
 // Process/package controls adapted from this MIT repository's
 // scripts/kubectl-deployments-package.mjs at fc5f8ef87497d207f5458a29c9f3e93afc1b9744.
+import { primeOmniCache } from "./omni-offline-cache.mjs";
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -183,6 +184,7 @@ try {
   packageSha = sha(packageBytes); writeFileSync(join(out, packed[0].filename), packageBytes);
   writeFileSync(join(out, "pack.json"), JSON.stringify(packed, null, 2) + "\n");
   writeFileSync(join(consumer, "package.json"), '{"name":"readable-reports-proof-consumer","private":true,"type":"module"}\n');
+  primeOmniCache(npmEnv, npm);
   success(node, [npm, "install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", tarball], { cwd: consumer, env: npmEnv });
   installed = join(consumer, "node_modules/hugr-lean"); cli = join(installed, "dist/cli/index.js");
   assert.equal(JSON.parse(readFileSync(join(installed, "package.json"), "utf8")).version, version);

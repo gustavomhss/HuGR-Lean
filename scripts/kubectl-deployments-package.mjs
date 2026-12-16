@@ -1,6 +1,7 @@
 // Installed Deployment/ReplicaSet/Node replay of retained cluster captures; no new cluster or model calls.
 // Process/activation controls adapted from this repository's MIT
 // scripts/gh-actions-generic-capture-smoke.mjs at 0a6865678e1b5d314089933b9a00f47ab4391d2f.
+import { primeOmniCache } from "./omni-offline-cache.mjs";
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -207,6 +208,7 @@ try {
   packageSha = sha(packageBytes); writeFileSync(join(out, packed[0].filename), packageBytes);
   writeFileSync(join(out, "pack.json"), JSON.stringify(packed, null, 2) + "\n");
   writeFileSync(join(consumer, "package.json"), '{"name":"resources-proof-consumer","private":true,"type":"module"}\n');
+  primeOmniCache(npmEnv, npm);
   success(node, [npm, "install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", tarball], { cwd: consumer, env: npmEnv });
   installed = join(consumer, "node_modules/hugr-lean"); cli = join(installed, "dist/cli/index.js");
   shell = join(installed, "dist/cli/shell.js");

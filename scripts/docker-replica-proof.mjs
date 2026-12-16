@@ -1,5 +1,6 @@
 // Reuse the exact retained #246 Docker corpus and its pinned tokenizer.
 // This is installed captured-shell replay, NOT a fresh Docker daemon observation.
+import { primeOmniCache } from "./omni-offline-cache.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -50,6 +51,7 @@ try {
     archive = join(temp, JSON.parse(text.slice(text.lastIndexOf("\n[") + 1))[0].filename);
   }
   writeFileSync(join(consumer, "package.json"), '{"name":"docker-replica-proof","private":true}');
+  primeOmniCache(env);
   ok("npm", ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", archive], { cwd: consumer });
   const install = join(consumer, "node_modules/hugr-lean/dist/cli"), shell = join(install, "shell.js"), cli = join(install, "index.js");
   writeFileSync(join(bin, "docker"), "#!" + process.execPath + "\n" + `const fs = require('node:fs');
