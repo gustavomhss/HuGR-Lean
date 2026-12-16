@@ -1,0 +1,51 @@
+name: Lean Omni pipe-observation
+on:
+  push:
+    branches: [codex/lean-omni-pipe-observation]
+permissions:
+  contents: read
+jobs:
+  observe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check pipe lifecycle
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('tests/omni-executor.test.ts')
+          s=p.read_text().replace('t.after(() => rmSync(cwd, { recursive: true, force: true }));', '''t.after(() => {console.log("trace",readFileSync(join(cwd,"trace"),"utf8"));rmSync(cwd,{recursive:true,force:true});});''')
+          s=s.replace('assert.equal(result.status, 0, result.stderr.toString());','console.log("status",result.status,result.signal,"err",result.stderr.toString().slice(0,800),"out",result.stdout.toString().slice(0,800)); assert.equal(result.status, 0, result.stderr.toString());')
+          s=s.replace('const root = Number(process.argv[2]);','''const root = Number(process.argv[2]);
+              const trace = (...a)=>fs.appendFileSync("trace", JSON.stringify([Date.now(),process.pid,...a])+"\\\\n");
+              trace("init",root);
+              process.on("exit",c=>trace("exit",c));
+              process.on("uncaughtExceptionMonitor",e=>trace("uncaught",e.stack));
+              process.on("disconnect",()=>trace("disconnect"));''')
+          s=s.replace('if (error.code !== "ESRCH")','trace("kill",error.code);if (error.code !== "ESRCH")').replace('server.close();','trace("socket");server.close();').replace('socket.write("R");','trace("sending R");socket.write("R");')
+          s=s.replace('const write = process.stdout.write.bind(process.stdout);','''const trace = (...a)=>fs.appendFileSync("trace", JSON.stringify([Date.now(),process.pid,...a])+"\\\\n");
+              const write = process.stdout.write.bind(process.stdout);''')
+          s=s.replace('if (marker.toString() !== "R")','trace("received",String(marker));if (marker.toString() !== "R")')
+          p.write_text(s)
+          p=Path('src/cli/omni-executor.ts')
+          s='''import {appendFileSync} from "node:fs";
+          const trace = (...a:unknown[])=>appendFileSync("trace",JSON.stringify([Date.now(),process.pid,...a])+"\\n");
+          process.on("exit", c=>trace("lean exit",c));
+          '''+p.read_text().replace('const output = collect','trace("launched",child.pid);const output = collect').replace('const drained = await','trace("wait",exit);const drained = await').replace('await child.stop();','trace("stop");await child.stop();').replace('if (lostBefore)','trace("chunk",stream,data.length);if (lostBefore)').replace('if (!active || writing)','trace("resume",active,writing);if (!active || writing)')
+          p.write_text(s)
+          PY
+          node --import tsx --test --test-name-pattern='run drains|slow Lean' tests/omni-executor.test.ts
