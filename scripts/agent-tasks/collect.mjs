@@ -55,7 +55,7 @@ async function generate(id, messages, step) {
 }
 if (selective) {
   const { run } = await import('./selective.mjs');
-  await run(real,process.argv[5],generate,save);
+  await run(real,process.argv[5],generate,save,process.argv[6]==='--named');
 } else for (let repetition=1; repetition<=2; repetition++) {
   for (const [index,task] of tasks.entries()) {
     const order = (index + repetition) % 2 ? ['original','lean'] : ['lean','original'];

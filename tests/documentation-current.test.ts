@@ -158,7 +158,14 @@ test("README offers a standalone trial before disclosing and enabling shell chan
   const spec = trial.split("```sh\n")[2]?.split("\n```")[0];
   assert.ok(spec && spec.includes("cmp fail.log fail.out"));
   const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-  for (const demo of [first, spec]) assert.ok(demo.includes(`npx --yes hugr-lean@${version} filter`));
+  for (const demo of [first, spec]) {
+    assert.ok(demo.includes(`npx --yes hugr-lean@${version} "$@"`));
+    assert.ok(demo.includes("lean filter --receipt") && demo.includes('2> "$run.json"'));
+    assert.ok(demo.includes("require('./pass.json').id"));
+    assert.ok(demo.includes(`lean recall "$id" --test 'checkout 3' --context 0`));
+    assert.ok(demo.includes('lean recall "$id" > recovered.log') && demo.includes("cmp pass.log recovered.log"));
+    assert.doesNotMatch(demo, /grep .*pass\.log|raw list/);
+  }
   assert.ok(spec.includes("node --test demo.cjs") && !spec.includes("--test-reporter=tap"));
   assert.ok(trial.indexOf(first) < trial.indexOf("<details>"));
   assert.match(trial, /example\.txt:\n1:lean-demo alpha\n2:lean-demo beta/);
@@ -168,6 +175,15 @@ test("README offers a standalone trial before disclosing and enabling shell chan
   for (const term of ["startup files", "plaintext", "hugr-lean off", "saved data", "#uninstall", "#local-recovery-store"]) {
     assert.ok(setup.includes(term), term);
   }
+});
+
+test("agent check describes the conservative OpenCode default consistently", () => {
+  const readme = readFileSync(join(root, "README.md"), "utf8");
+  const check = readme.split("## Tool output benchmarks")[0]?.split("## Two-minute agent check").at(-1);
+  assert.ok(check);
+  assert.match(check, /optional OpenCode adapter defaults to\s+`lossless` in 0\.15\.0 and keeps failed commands intact/);
+  assert.match(check, /Explicit `summarize`\s+mode can shorten captured failures/);
+  assert.doesNotMatch(readme, /shorten\s+failures in its default mode/);
 });
 
 test("npm quickstart follows the registry and explains direct search passthrough", () => {

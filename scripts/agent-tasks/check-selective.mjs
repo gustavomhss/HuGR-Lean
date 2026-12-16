@@ -1,6 +1,6 @@
 // Local protocol checks with scripted answers, never scored as model runs.
 import assert from 'node:assert/strict';
-import { run } from './selective.mjs';
+import { run, namedTasks } from './selective.mjs';
 import { repository } from './repository.mjs';
 import { tasks } from './trials.mjs';
 
@@ -34,3 +34,14 @@ for (const real of [true,false]) {
   assert.equal(rows.reduce((n,r)=>n+r.total,0),12*calls);
   console.log(real?'repository':'generated','protocol, containment, name, literal, full recall and accounting OK');
 }
+
+const named=await run(true,process.argv[2],async (id, messages, step)=>{
+  const [name,rep,arm]=id.split('-');
+  const t=namedTasks.find(item=>item.id===name);
+  const action=step || arm==='original' || rep==='2' ? t.expected
+    : arm==='lean' ? {original:t.start} : {query:t.start,test:t.text};
+  return {finish:'stop',content:JSON.stringify(action),usage:{prompt_tokens:10,completion_tokens:2,total_tokens:12}};
+},()=>{},true);
+assert.equal(named.filter(r=>r.result==='correct').length,16);
+assert.equal(named.filter(r=>r.result==='unsupported').length,8);
+console.log('Named test score requires seeing the duration');

@@ -48,3 +48,21 @@ on matched correct decisions. Report incomplete or interrupted collections
 explicitly. Request times exclude local filtering and deliberate pacing and
 include provider variability. These are decisions over saved reports, not
 autonomous editing, measured billing savings or proof of automatic activation.
+
+## Separate follow-up for a known test name
+
+After the repository run, both discovery attempts requested an empty string.
+The harness rejected these requests before lookup. The instructions said
+literal text but did not specify that empty text was invalid. Keep both scores.
+
+Freeze a new workload before any follow-up calls. Look up the exact duration
+of the first and last passing test in each of the two suites, core and
+boundaries. The question gives a unique name fragment to every condition.
+The model decides whether to use it in a query, request the whole report or
+answer directly. Require the correct numeric milliseconds and proof that the
+relevant row reached the model. Score a correct guess without evidence as
+unsupported. The model never sees the answer key or grader feedback.
+
+Keep the same three arms, instructions, order, model, limits and captures.
+Do not pool these eight decisions with either discovery cohort. This is a
+targeted lookup diagnostic selected after observing the original study.

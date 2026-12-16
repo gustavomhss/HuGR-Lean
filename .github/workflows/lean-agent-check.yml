@@ -8,6 +8,10 @@ on:
         description: Run one bounded paired study with optional original reads
         type: boolean
         default: false
+      named:
+        description: Supplementary known-name tasks (requires selective and repository)
+        type: boolean
+        default: false
       selective:
         description: Compare frozen originals, full recall and selective recall using npm 0.15.0
         type: boolean
@@ -133,11 +137,16 @@ jobs:
       - name: Collect paired decisions with optional original reads
         env:
           OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+          NAMED: ${{ inputs.named }}
           SELECTIVE: ${{ inputs.selective }}
         run: |
           extra=()
           if [[ "$SELECTIVE" == true ]]; then
             extra=(--selective "$RUNNER_TEMP/package/dist/cli/index.js")
+          fi
+          if [[ "$NAMED" == true ]]; then
+            test "$SELECTIVE" = true
+            extra+=(--named)
           fi
           node scripts/agent-tasks/collect.mjs "$RUNNER_TEMP/reports" ${{ inputs.repository && '--repository' || '--labeled' }} "${extra[@]}"
       - uses: actions/upload-artifact@v4

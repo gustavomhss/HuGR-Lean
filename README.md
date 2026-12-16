@@ -39,9 +39,11 @@ To look up individual tests later, see [Inspect a saved report](#inspect-a-saved
 Deleting the demo directory leaves the originals in Lean’s local recovery store
 until they expire or you explicitly remove them.
 
-**Run six passing tests, then add a failure.** Lean 0.15.0 summarizes the
-passes and keeps the failed report intact. Look for `# pass 6` and
-`Failure unchanged`.
+**Run six passing tests, add a failure and look up one test.** Lean keeps
+the failure intact. Use the ID from `filter --receipt` to find `checkout 3`
+without loading the full report. The last step verifies the entire original.
+The demo keeps the optional JSON receipt on stderr separate from the summary.
+An agent can keep the ID locally and send only the requested rows to the model.
 
 **Why TAP?** Since Node 23, captured test output defaults to [`spec`](https://nodejs.org/docs/latest-v24.x/api/test.html#test-reporters).
 Lean 0.15.0 supports both formats. This example requests TAP so Node 22
@@ -54,21 +56,32 @@ install and leaves your shell startup files unchanged.
 
 ```sh
 (
+  set -e
   work=$(mktemp -d) && cd "$work" || exit 1
   printf '%s\n' 'const test = require("node:test")' \
     'for (let i=1; i<=6; i++) test("checkout " + i, () => {})' > demo.cjs
+  lean() { npx --yes hugr-lean@0.15.0 "$@"; }
   for run in pass fail; do
     code=0
     node --test --test-reporter=tap demo.cjs > "$run.log" || code=$?
-    npx --yes hugr-lean@0.15.0 filter --command 'node --test --test-reporter=tap demo.cjs' \
-      --complete --exit-code "$code" < "$run.log" > "$run.out" || exit 1
+    lean filter --receipt --command 'node --test --test-reporter=tap demo.cjs' \
+      --complete --exit-code "$code" < "$run.log" > "$run.out" 2> "$run.json"
     if [ "$run" = pass ]; then
       echo 'test("refund", () => { throw Error("refund declined") })' >> demo.cjs
     fi
   done
   cat pass.out
-  [ "$code" -eq 1 ] && cmp fail.log fail.out && echo 'Failure unchanged'
-  grep '^ok 3 ' pass.log
+  [ "$code" -eq 1 ] || exit 1
+  cmp fail.log fail.out && echo 'Failure unchanged' || exit 1
+  if [ ! -s pass.json ]; then
+    echo "No receipt. Full report in $work/pass.out"
+    exit 1
+  fi
+  id=$(node -p "require('./pass.json').id")
+  lean recall "$id" --test 'checkout 3' --context 0
+  echo
+  lean recall "$id" > recovered.log
+  cmp pass.log recovered.log && echo 'Original verified' || exit 1
   echo "Originals in $work"
 )
 ```
@@ -76,8 +89,9 @@ install and leaves your shell startup files unchanged.
 - **Reduced.** Look for `# pass 6` without the six test names.
 - **Preserved.** The second run adds a failing test. `Failure unchanged` means
   the runner exited with code 1 and the two reports matched byte for byte.
-- **Recovered.** `ok 3 - checkout 3` comes from the original report. The demo
-  saves plain text in the printed temporary directory. Open `fail.log` there
+- **Recovered.** `recall --test` returns the row `ok 3 - checkout 3`.
+  `Original verified` means full recall matched the saved report byte for byte.
+  The demo saves plain text in the printed temporary directory. Open `fail.log` there
   to see the full error. Keep the directory for the optional
   [agent check](#two-minute-agent-check) or delete it when done.
 
@@ -86,25 +100,36 @@ install and leaves your shell startup files unchanged.
 
 Run this block in Bash or Zsh with Node 24 or 26 and npm.
 It uses the default reporter without a global install.
-Look for `ℹ pass 6`, `Failure unchanged` and the original third test.
+Look for `ℹ pass 6`, `Failure unchanged`, the third test and `Original verified`.
 
 ```sh
 (
+  set -e
   work=$(mktemp -d) && cd "$work" || exit 1
   printf '%s\n' 'const test = require("node:test")' \
     'for (let i=1; i<=6; i++) test("checkout " + i, () => {})' > demo.cjs
+  lean() { npx --yes hugr-lean@0.15.0 "$@"; }
   for run in pass fail; do
     code=0
     node --test demo.cjs > "$run.log" || code=$?
-    npx --yes hugr-lean@0.15.0 filter --command 'node --test demo.cjs' \
-      --complete --exit-code "$code" < "$run.log" > "$run.out" || exit 1
+    lean filter --receipt --command 'node --test demo.cjs' \
+      --complete --exit-code "$code" < "$run.log" > "$run.out" 2> "$run.json"
     if [ "$run" = pass ]; then
       echo 'test("refund", () => { throw Error("refund declined") })' >> demo.cjs
     fi
   done
   cat pass.out
-  [ "$code" -eq 1 ] && cmp fail.log fail.out && echo 'Failure unchanged'
-  grep '^✔ checkout 3 ' pass.log
+  [ "$code" -eq 1 ] || exit 1
+  cmp fail.log fail.out && echo 'Failure unchanged' || exit 1
+  if [ ! -s pass.json ]; then
+    echo "No receipt. Full report in $work/pass.out"
+    exit 1
+  fi
+  id=$(node -p "require('./pass.json').id")
+  lean recall "$id" --test 'checkout 3' --context 0
+  echo
+  lean recall "$id" > recovered.log
+  cmp pass.log recovered.log && echo 'Original verified' || exit 1
   echo "Originals in $work"
 )
 ```
@@ -308,8 +333,9 @@ rg -n --no-heading --with-filename --color=never 'test' /path/from/above/demo.cj
 One path followed by three numbered matches shows grouping. A path on each line
 means this call reached the agent unchanged. A working terminal demo alone
 cannot confirm agent coverage. Check [where it works](#where-it-works) for
-shell and stream requirements. The optional OpenCode adapter can also shorten
-failures in its default mode.
+shell and stream requirements. The optional OpenCode adapter defaults to
+`lossless` in 0.15.0 and keeps failed commands intact. Explicit `summarize`
+mode can shorten captured failures. With `raw: false`, output stays unchanged.
 
 ## Tool output benchmarks
 

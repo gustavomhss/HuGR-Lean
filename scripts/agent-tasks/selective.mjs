@@ -17,7 +17,20 @@ const sha = text => createHash('sha256').update(text).digest('hex');
 const fixture = real => new URL('../../docs/benchmark/agent-tasks/' +
   (real ? 'repository/' : '') + 'captures.json', import.meta.url);
 
-export async function run(real, cli, send, save) {
+// Exploratory follow-up. The answer key never enters model inputs.
+export const namedTasks = [
+  ['firstcore','core','source slices preserve',1.326061],
+  ['lastcore','core','strictly smaller SGR baseline',0.198047],
+  ['firstboundaries','boundaries','literal invocations keep',1.70132],
+  ['lastboundaries','boundaries','generator scans only',2.002978]
+].map(([id,start,text,ms])=>({
+  id,start,required:[start],text,
+  question:'How long did the passing test containing "'+text+'" in the '+start+' job take? Give the exact duration as {"ms":number} in milliseconds.',
+  expected:{ms}
+}));
+
+export async function run(real, cli, send, save, named=false) {
+  assert.ok(!named || real);
   const home = mkdtempSync(join(tmpdir(),'lean-study-'));
   const invoke = (args,input) => {
     const child = execFileSync(process.execPath,[resolve(cli), ...args],{
@@ -61,9 +74,14 @@ export async function run(real, cli, send, save) {
       for (const r of reply.ranges) assert.equal(r.text,lines.slice(r.startLine-1,r.endLine).join(''));
       return text;
     }
+    if (named) for (const task of namedTasks) {
+      const lines=captures[task.start].original.split('\n').filter(line=>line.includes(task.text));
+      assert.equal(lines.length,1);
+      assert.ok(lines[0].endsWith('('+task.expected.ms+'ms)'));
+    }
     const records=[];
     for (let repetition=1;repetition<=2;repetition++) {
-      for (const [index,task] of (real ? repository.tasks : tasks).entries()) {
+      for (const [index,task] of (named ? namedTasks : real ? repository.tasks : tasks).entries()) {
         const order=index%2 ? ['lean','original'] : ['original','lean'];
         order.splice(index%3,0,'selective');
         if (repetition===2) order.reverse();
@@ -73,11 +91,18 @@ export async function run(real, cli, send, save) {
           records.push(row);
           const queries=arm==='selective';
           try {
+            let witnessed=false;
+            const generate=(messages,step)=>{
+              if (named && messages.slice(2).some(m=>m.role==='user' &&
+                m.content.includes(task.text) && m.content.includes('('+task.expected.ms+'ms)'))) witnessed=true;
+              return send(id,messages,step);
+            };
             row.result=await trial(task,queries ? 'lean' : arm,captures,
-              (messages,step)=>send(id,messages,step),row,{
+              generate,row,{
                 labeled:true,instructions:(real ? repository.system : system)+(queries ? queryHelp : ''),
                 lookup:queries ? lookup : undefined
               });
+            if (named && row.result==='correct' && !witnessed) row.result='unsupported';
           } finally {
             save('results.json', records);
           }
