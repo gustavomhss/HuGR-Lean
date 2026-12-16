@@ -198,7 +198,7 @@ test("npm quickstart follows the registry and explains direct search passthrough
   assert.match(install, /RIPGREP_CONFIG_PATH/);
 });
 
-test("README headline is backed by full tool outputs and keeps byte counts separate", () => {
+test("README leads with summary and recall, then backs token savings with full tool outputs", () => {
   const readme = readFileSync(join(root, "README.md"), "utf8");
   const evidence = readme.split("## Tool output benchmarks\n")[1]?.split("\n## ")[0];
   assert.ok(evidence);
@@ -216,7 +216,13 @@ test("README headline is backed by full tool outputs and keeps byte counts separ
   });
   const intro = readme.split("## Try Lean")[0];
   assert.ok(intro);
-  assert.match(intro, /Lean 0\.11\.0 cut this \[Node\.js report\]/);
+  const lead = intro.split("**90%+")[0]!;
+  assert.match(lead, /summary/i);
+  assert.match(lead, /original log intact/);
+  assert.match(lead, /\[selective recall\]\(#inspect-a-saved-report\)/);
+  assert.ok(lead.includes('hugr-lean recall "$id" --test "legacy bookmarks" --context 0'));
+  assert.ok(lead.split("\n").includes('hugr-lean recall "$id"'), "show full recall alongside selective lookup");
+  assert.match(intro, /Lean 0\.11\.0 replay of that\s+Node\.js report/);
   assert.match(evidence, /Lean 0\.11\.0 core replay.*lean-core-0\.11\.0\.json\)\s+preserved all 249 failed outputs in 856 cases/);
   assert.match(evidence, /separate control.*protocol\.md/);
   assert.match(evidence, /Workload \| Lean version \| Original tokens/);
@@ -227,7 +233,8 @@ test("README headline is backed by full tool outputs and keeps byte counts separ
   assert.ok(nodeRate !== undefined && searchRate !== undefined);
   const cells = rows[node]?.split("|").map(cell => cell.trim());
   assert.ok(cells && cells[1]?.includes("62 passing tests"));
-  assert.equal(intro.split("\n")[2], `**Up to ${Math.floor(nodeRate)}% fewer tokens in tool output.**`);
+  assert.ok(nodeRate > 90 && intro.includes("**90%+ fewer tokens in this example.**"));
+  assert.doesNotMatch(lead, /%/);
   assert.ok(intro.includes(`${cells[3]} tokens to ${cells[4]}`));
   assert.ok(intro.includes(nodeRate.toFixed(2) + "% fewer"));
   const [highlights, extra, study] = evidence.split("<details>");
