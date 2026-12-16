@@ -1,0 +1,77 @@
+name: Lean standalone and opt-in compatibility
+on:
+  push:
+    branches: [codex/lean-standalone-72c93f71]
+permissions:
+  contents: read
+env:
+  CANDIDATE: '72c93f71e90e4e24e8728ee453f5162b1d4231c0'
+jobs:
+  standalone:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify standalone source, manifest and native helpers
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          npm ci --ignore-scripts --no-audit --no-fund
+          ! grep -q 'hugr-omni' package.json package-lock.json
+          test ! -e node_modules/hugr-omni
+          python3 scripts/kubectl-native-release-manifest-test.py -v
+          node --import tsx --test --test-name-pattern='one process can group|an unavailable or failing optional compiler|actual release notes' tests/activation-lifecycle.test.ts tests/global-kubectl-native.test.ts tests/release-entrypoints.test.ts
+      - name: Check installed CLI, missing executor and offline installation
+        run: |
+          set -eu
+          npm run build
+          stage="$RUNNER_TEMP/standalone"
+          bash scripts/pack-release-candidate.sh "$stage" "$CANDIDATE"
+          dest=$(mktemp -d)
+          npm install --prefix "$dest" --cache "$dest/cache" --offline --ignore-scripts --no-audit --no-fund "$stage"/hugr-lean-*.tgz
+          test ! -e "$dest/node_modules/hugr-omni"
+          "$dest/node_modules/.bin/hugr-lean" --version
+          cat "$stage"/*.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lean-standalone-${{ env.CANDIDATE }}
+          path: ${{ runner.temp }}/standalone/
+          if-no-files-found: error
+  optional:
+    needs: standalone
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-standalone-${{ env.CANDIDATE }}
+          path: ${{ runner.temp }}/standalone
+      - name: Add Omni separately and test the same installed Lean archive
+        run: |
+          set -eu
+          npm ci --ignore-scripts --no-audit --no-fund
+          stage="$RUNNER_TEMP/standalone"
+          test "$(cat "$stage/source-commit.txt")" = "$CANDIDATE"
+          (cd "$stage" && sha256sum -c *.sha256)
+          dest=$(mktemp -d)
+          npm install --prefix "$dest" --offline --ignore-scripts --no-audit --no-fund "$stage"/hugr-lean-*.tgz
+          npm install --prefix "$dest" --include=optional --ignore-scripts --no-audit --no-fund hugr-omni@0.1.0
+          export LEAN_OMNI_CLI="$dest/node_modules/hugr-lean/dist/cli/index.js"
+          node --import tsx --test tests/omni-executor.integration.ts
+          npm uninstall --prefix "$dest" --offline --ignore-scripts --no-audit --no-fund hugr-omni
+          test ! -e "$dest/node_modules/hugr-omni"
+          node "$LEAN_OMNI_CLI" doctor
