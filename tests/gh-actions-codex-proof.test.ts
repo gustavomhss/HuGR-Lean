@@ -19,7 +19,7 @@ const nativeEnvironment = ["PATH=/usr/bin:/bin", "GH_TOKEN=" + githubCanary];
 const view = "GitHub Actions — compact evidence\n" +
   "Windows divergence; original step UNKNOWN STEP\n" +
   `[full output: hugr-lean recall ${receipt}]\n` +
-  `[original: 123456 bytes; SHA-256 ${digest}; local retention up to 7 days]\n`;
+  `[original: 123456 bytes; SHA-256 ${digest}; local retention up to 72 hours]\n`;
 const python = process.platform === "win32" ? "python" : "python3";
 const bridge = String.raw`
 import json, sys
@@ -290,7 +290,7 @@ test("explicit native transcript mode records truncation without claiming consum
 
 test("native opt-in cannot rescue truncated or partial compact output", () => {
   for (const text of [view + "100 tokens truncated", view.replace(/\[original:[^\n]+\n/u, ""),
-    "job\tUNKNOWN STEP\toriginal\n[full output: hugr-lean recall missing]", "local retention up to 7 days"]) {
+    "job\tUNKNOWN STEP\toriginal\n[full output: hugr-lean recall missing]", "local retention up to 72 hours"]) {
     const request = nativeTranscript(); request.rollout[6] = output("log", text);
     const result = probe(request);
     assert.equal(result.accepted, false); assert.equal(result.errorType, "ProofError");

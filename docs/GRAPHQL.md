@@ -24,7 +24,7 @@ The footer identifies the original byte count, SHA-256 and a local recall comman
 Run the printed recall command when the original response is more useful. The
 original is written and read back successfully before the compact view is
 published. The normal store keeps its raw/2 format, default 64 MiB capacity and
-seven-day retention. Expired, purged or unavailable records are reported as
+72-hour retention. Expired, purged or unavailable records are reported as
 unavailable. If saving or verifying fails, the terminal receives the original.
 See the [raw contract](../src/raw/MANUAL.md).
 

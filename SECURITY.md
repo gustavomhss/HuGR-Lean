@@ -39,7 +39,11 @@ distinguishes published artifacts, release candidates and the historical limitat
   do not establish isolation from POSIX extended ACLs, privileged processes or hostile directory
   swaps. Windows ACLs and extended ACLs on other systems remain caller-managed; restrict access
   on every OS. The store is cooperative local storage, not a filesystem sandbox.
-- Defaults are 64 MiB of serialized record bytes and a seven-day TTL. Expiry cleanup is lazy:
+- Defaults are 64 MiB of serialized record bytes and a 72-hour TTL. Set
+  `HUGR_LEAN_RAW_TTL_HOURS` to a positive whole number of hours or `never` for new writes.
+  With `never`, plaintext can remain indefinitely until cleanup. This option does
+  not increase capacity. Existing deadlines remain in force. A caller that
+  explicitly sets `ttlMs` also applies that shorter limit on reads. Expiry cleanup is lazy:
   files may remain until a later operation. This build keeps unexpired records by default
   and declines new reductions when the store is full. Adapter users can set
   `evict: true` to allow early eviction. A crash or later cleanup error can
@@ -66,7 +70,7 @@ exact readback before showing a compact view. This includes any private workflow
 that the native CLI emitted. GitHub masking is not a guarantee of secret removal.
 The recovery records are plaintext in a separate local directory,
 `~/.cache/hugr-lean/gh-actions`, with 64 MiB serialized admission capacity,
-seven-day lazy TTL, owner-only POSIX modes and no eviction of unexpired entries.
+72-hour default lazy TTL, owner-only POSIX modes and no eviction of unexpired entries.
 If verified storage cannot accept the original, the command stays native.
 
 The OpenCode `"raw": false` option controls the plugin only; it does not disable

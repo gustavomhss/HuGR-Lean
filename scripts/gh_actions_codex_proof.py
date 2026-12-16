@@ -100,7 +100,7 @@ def progress_counts(rows, rollout=False):
             "stdinInputKinds": stdin,
             "nativeToolResultRecords": len(outputs), "recognizedTextResultRecords": len(texts),
             "toolCompactHeadingCount": sum(text.count("GitHub Actions — compact evidence") for text in texts),
-            "toolRecoveryFooterCount": sum(text.count("local retention up to 7 days") for text in texts)}
+            "toolRecoveryFooterCount": sum(text.count("local retention up to 72 hours") for text in texts)}
 
 
 def content_text(content, kind):
@@ -135,7 +135,7 @@ def compact_view(output):
     check(normalized.count(heading) == 1, "model did not receive one compact view")
     start = normalized.index(heading)
     footer = re.search(r"\[original: ([0-9]+) bytes; SHA-256 ([a-f0-9]{64}); "
-                       r"local retention up to 7 days\]\n", normalized[start:])
+                       r"local retention up to 72 hours\]\n", normalized[start:])
     check(footer is not None, "model did not receive a complete recovery footer")
     view = normalized[start:start + footer.end()]
     check(len(view.encode()) <= 16 * 1024 and "\r" not in view, "compact first view exceeds display contract")
@@ -223,7 +223,7 @@ def transcript_proof(rollout, live, model, cwd, expected_prompt, *, allow_native
     check(prompts == 1 and environments <= 1, "exact submitted user prompt is absent or repeated")
     session, sent, closed, observed, summarized = None, False, False, "", []
     all_output = ""
-    markers = ("GitHub Actions — compact evidence", "[full output: hugr-lean recall", "local retention up to 7 days")
+    markers = ("GitHub Actions — compact evidence", "[full output: hugr-lean recall", "local retention up to 72 hours")
     previous_output = -1
     for ordinal, (index, call) in enumerate(calls):
         matches = [(i, item) for i, item in outputs if item.get("call_id") == call.get("call_id")]

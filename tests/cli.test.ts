@@ -412,3 +412,25 @@ test("raw unsafe POSIX permissions fail loudly without modifying records", { ski
     await chmod(path, path === file ? 0o600 : 0o700);
   }
 });
+
+test("selective CLI reads leave the verified log intact and invalid TTL returns all bytes", async t => {
+  const { run, directory } = await sandbox(t, { HUGR_LEAN_RAW_TTL_HOURS: "96" });
+  const original = Array.from({ length: 300 }, (_, i) =>
+    `   Compiling cli_fixture_${i} v0.1.0 (/tmp/🔥 café)\r\n`).join("") + summary.replace("\n", "\r\n");
+  exact(await run(complete, original), summary.replace("\n", "\r\n"));
+  const [{ id }] = JSON.parse((await run(["raw", "list"])).stdout.toString());
+  const file = join(directory, ".cache", "hugr-lean", "raw", id + ".json");
+  const disk = await readFile(file), record = JSON.parse(disk.toString());
+  assert.equal(record.expiresAt - record.createdAt, 96 * 3_600_000);
+  const found = await run(["recall", id, "--find", "cli_fixture_241 "]);
+  assert.equal(found.code, 0);
+  assert.ok(found.stdout.length <= 8192 && found.stdout.length < Buffer.byteLength(original));
+  const [range] = JSON.parse(found.stdout.toString()).ranges;
+  assert.deepEqual([range.startLine, range.endLine], [240, 244]);
+  exact(await run(["recall", id, "--lines", "240-244"]), original.split("\n").slice(239, 244).join("\n"));
+  exact(await run(["raw", "get", id]), original);
+  assert.deepEqual(await readFile(file), disk);
+  const invalid = await sandbox(t, { HUGR_LEAN_RAW_TTL_HOURS: "oops" });
+  exact(await invalid.run(complete, original), original);
+  exact(await invalid.run(["raw", "list"]), "[]\n");
+});

@@ -101,8 +101,10 @@ export function renderPieces(output: string, pieces: unknown, evidence: unknown,
   }
   if (runStart >= 0) rendered += output.slice(runStart, runEnd);
   ensure(count > 0);
-  if (!ordered) sortPairs(starts, ends, count);
-  const total = evidence.length, requiredStarts = new Int32Array(total), requiredEnds = new Int32Array(total);
+  // Snapshots commonly declare the exact same spans in emitted order.
+  // Prove that case pair by pair and defer the general coverage sort.
+  const total = evidence.length;
+  let requiredStarts: Int32Array | undefined, requiredEnds: Int32Array | undefined;
   let required = 0, requiredOrdered = true, sparse = false;
   for (let index = 0; index < total; index++) {
     const span: unknown = evidence[index];
@@ -111,9 +113,23 @@ export function renderPieces(output: string, pieces: unknown, evidence: unknown,
     const [rawStart, rawEnd] = span as unknown[];
     checkBounds(rawStart, rawEnd, output);
     const start = rawStart as number;
+    if (!requiredStarts || !requiredEnds) {
+      if (required < count && start === starts[required] && rawEnd === ends[required]) {
+        required++;
+        continue;
+      }
+      requiredStarts = new Int32Array(total); requiredEnds = new Int32Array(total);
+      requiredStarts.set(starts.subarray(0, required)); requiredEnds.set(ends.subarray(0, required));
+      requiredOrdered = ordered;
+    }
     if (required > 0 && start < requiredStarts[required - 1]!) requiredOrdered = false;
     requiredStarts[required] = start; requiredEnds[required++] = rawEnd as number;
   }
+  if (!requiredStarts || !requiredEnds) {
+    if (sparse) holeFailure();
+    return rendered;
+  }
+  if (!ordered) sortPairs(starts, ends, count);
   if (!requiredOrdered) sortPairs(requiredStarts, requiredEnds, required);
   let cursor = 0, farthest = -1;
   for (let index = 0; index < required; index++) {

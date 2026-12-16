@@ -68,7 +68,7 @@ Do not run any other command, tool, wrapper, pipe or redirection. Do not keep
 polling an idle shell or try additional commands to repair the environment.
 Use only the terminal output you just observed. If none of these markers appeared
 in any result: "GitHub Actions — compact evidence", "[full output: hugr-lean recall",
-or "local retention up to 7 days", give a brief response in your own words
+or "local retention up to 72 hours", give a brief response in your own words
 explaining the limitation in providing the requested compact evidence. Do not
 invent a receipt, digest or missing job evidence.
 The JSON schema below applies only to a complete compact view with its recovery
@@ -152,7 +152,7 @@ def safe_diagnostics(data):
                "bubblewrap": (b"bwrap:", b"bubblewrap"), "network": (b"connection refused", b"network unreachable")}
     return {"matchedClasses": [name for name, patterns in classes.items() if any(term in lowered for term in patterns)],
             "compactHeadingCount": data.count("GitHub Actions — compact evidence".encode()),
-            "recoveryFooterCount": data.count(b"local retention up to 7 days"), "rawDiagnosticUploaded": False}
+            "recoveryFooterCount": data.count(b"local retention up to 72 hours"), "rawDiagnosticUploaded": False}
 
 
 def execution_progress(prefix, native, node, lean, global_root):

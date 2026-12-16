@@ -40,7 +40,28 @@ jobs:
         run: |
           node --import tsx --test --test-concurrency=2 tests/raw-verified.test.ts tests/utility-{corpus,evaluation}.test.ts tests/real-host{,-runner,-streams}.test.ts tests/real-integration.test.ts tests/benchmark-metrics.test.ts
           node scripts/observed-output/multihop-verify.mjs
+      - name: Check storage faults, selective retrieval and renderer equivalence
+        run: |
+          node --import tsx --test --test-concurrency=1 tests/raw.test.ts tests/raw-{ttl,read-faults,faults,cleanup}.test.ts tests/{cli-recall-find,recall-find,gh-actions-boundary,gh-actions-recovery}.test.ts
+          node --import tsx --test --test-concurrency=2 tests/perf-{core,snapshot,stream,reducers}-equivalence.test.ts tests/auto-snapshot.test.ts tests/gh-actions-{codex-proof,openhands-proof,openhands-runtime}.test.ts
+      - name: Compare pinned verified recovery and candidate on the same runner
+        run: |
+          baseline=974490d39c7d1c232c29c49f58e26aed88b46366
+          prior=$(mktemp -d)
+          git archive "$baseline" src fixtures scripts package.json tsconfig.json tsconfig.build.json | tar -xf - -C "$prior"
+          ln -s "$PWD/node_modules" "$prior/node_modules"
+          cp scripts/benchmark-recovery.mjs "$prior/scripts/"
+          cmp scripts/benchmark-automatic.mjs "$prior/scripts/benchmark-automatic.mjs"
+          cmp scripts/with-recovery.mjs "$prior/scripts/with-recovery.mjs"
+          (
+            cd "$prior"
+            node node_modules/typescript/bin/tsc -p tsconfig.build.json
+            export GITHUB_SHA="$baseline"
+            node scripts/benchmark-automatic.mjs
+            node scripts/benchmark-recovery.mjs
+          )
           node scripts/benchmark-automatic.mjs
+          node scripts/benchmark-recovery.mjs
   spec:
     runs-on: ubuntu-24.04
     timeout-minutes: 12

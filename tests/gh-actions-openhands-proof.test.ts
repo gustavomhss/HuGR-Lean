@@ -14,7 +14,7 @@ const prompt = "Run the exact native gh command once and report the six jobs as 
 const receipt = "gh-actions:" + "a".repeat(32), digest = "b".repeat(64);
 const view = "GitHub Actions — compact evidence\nWindows divergence; original step UNKNOWN STEP\n" +
   `[full output: hugr-lean recall ${receipt}]\n` +
-  `[original: 123456 bytes; SHA-256 ${digest}; local retention up to 7 days]\n`;
+  `[original: 123456 bytes; SHA-256 ${digest}; local retention up to 72 hours]\n`;
 const timeoutMessage = "You may wait longer to see additional output by sending empty command '', " +
   'send other commands to interact with the current process, send keys ("C-c", "C-z", "C-d") ' +
   "to interrupt/kill the previous command before sending your new command, " +

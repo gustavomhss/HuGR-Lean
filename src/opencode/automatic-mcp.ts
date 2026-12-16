@@ -15,6 +15,7 @@ export function errorText(text: string): boolean {
   if (/^\.\.\.(?:output truncated|\d+ (?:lines|bytes) truncated)\.\.\./.test(text)) return true;
   // The non-allocating scan decides exactly what parseJson + protocolError decide, without building a tree.
   if (mayBeEnvelope(text) && scanJson(text, 0, 25000) >= 0 && scanned.envelope) return true;
+  if (!text.includes("### Error")) return false;
   // Line scan without splitting: a fence line is ``` followed by no further backtick on that line.
   let fenced = false;
   for (let start = 0; start <= text.length;) {
@@ -85,7 +86,7 @@ function sameArgs(left: unknown, right: unknown): boolean {
     sameArgs((left as Record<string, unknown>)[key], (right as Record<string, unknown>)[key]));
 }
 
-type Packet = { tool: string; args: Readonly<Record<string, unknown>>; metadata: unknown; content: unknown[]; items: unknown[];
+type Packet = { bytes: number; tool: string; args: Readonly<Record<string, unknown>>; metadata: unknown; content: unknown[]; items: unknown[];
   copies: Readonly<Record<string, unknown>>[]; segments: { index: number; text: string }[]; texts: Map<number, string> };
 
 /** Reads every caller-owned field once into plain frozen copies and validates the whole packet. */
@@ -126,7 +127,7 @@ function readPacket(input: Record<string, unknown>, output: Record<string, unkno
       if (typeof copy.data !== "string" || typeof copy.mimeType !== "string") return;
     } else if (type !== "resource_link" || typeof copy.uri !== "string" || typeof copy.name !== "string") return;
   }
-  return { tool, args, metadata, content, items, copies, segments, texts };
+  return { bytes, tool, args, metadata, content, items, copies, segments, texts };
 }
 
 /** OpenCode 1.18.17 passes native decoded MCP content BEFORE host text joining/truncation. */
@@ -137,8 +138,7 @@ export async function filterMcpResult(input: Record<string, unknown>, output: Re
   const packet = readPacket(input, output, limit);
   if (!packet) return;
   const { tool, args, metadata, segments, texts } = packet;
-  const original = segments.map(segment => segment.text).join("\n\n"), beforeBytes = Buffer.byteLength(original, "utf8");
-  if (beforeBytes > limit || !texts.size) return;
+  if (!texts.size) return;
   if ([...texts.values()].some(errorText)) return;
   const candidates = new Map<number, string>();
   for (const [index, text] of texts) {
@@ -146,16 +146,15 @@ export async function filterMcpResult(input: Record<string, unknown>, output: Re
       metadata: record(metadata) ? metadata : {}, status: "success", completeness: "complete" },
       maxInputBytes === undefined ? {} : { maxInputBytes });
     if (result.status !== "reduced" && result.status !== "normalized") continue;
-    const inputBytes = Buffer.byteLength(text, "utf8"), outputBytes = Buffer.byteLength(result.replacement, "utf8");
+    const inputBytes = segments.length === 1 ? packet.bytes : Buffer.byteLength(text, "utf8"), outputBytes = Buffer.byteLength(result.replacement, "utf8");
     if (result.inputBytes !== inputBytes || result.outputBytes !== outputBytes || !result.replacement.length || outputBytes >= inputBytes ||
         (result.status === "reduced" && (!result.profile || typeof result.profile !== "string"))) return;
     candidates.set(index, result.replacement);
   }
   if (!candidates.size) return;
-  const after = segments.map(({ index, text }) => candidates.get(index) ?? text).join("\n\n");
-  const afterBytes = Buffer.byteLength(after, "utf8");
-  if (afterBytes >= beforeBytes) return;
-  await save(original);
+  // Each changed block is individually smaller. Unchanged blocks and the two
+  // separator bytes are identical, so the joined result is strictly smaller.
+  await save(segments.length === 1 ? segments[0]!.text : segments.map(segment => segment.text).join("\n\n"));
   // Revalidate the live packet in full: the host may have changed anything while persistence awaited.
   // Commit only when it is still the same array, every slot is the validated block and all text is unchanged.
   const live = readPacket(input, output, limit);
