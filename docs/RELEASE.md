@@ -228,7 +228,10 @@ The optional OpenCode adapter now defaults to `lossless` with verified storage.
 With `raw: false` it leaves output unchanged. Explicit `summarize` mode can
 shorten failed or unknown output.
 
-### Choose the activation scope
+### Install and choose the activation scope
+
+Once published, install this version with `npm install -g hugr-lean@0.14.0`.
+Check `hugr-lean --version` before enabling it.
 
 Use `hugr-lean on --process -- <program>` for one process tree. Persistent
 `hugr-lean on --repo` and `hugr-lean on --repo --branch` install startup blocks

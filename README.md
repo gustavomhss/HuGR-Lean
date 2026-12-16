@@ -154,7 +154,7 @@ Close the launched process and its children to finish.
 then run the suggested search as a separate tool call. The diagnostic tests a child
 shell. If the tool repeats the path four times, the search passed through unchanged.
 
-In the [macOS process checks](docs/plans/LEAN-PROCESS-COVERAGE.md#results),
+In the [macOS process checks](https://github.com/gustavomhss/HuGR-Lean/blob/884e8c9e3d622133e1c8c5fd24021583ee73f568/docs/plans/LEAN-PROCESS-COVERAGE.md#results),
 OpenCode grouped matches when it inherited `SHELL`. OpenCode pinned to `/bin/sh`
 and Codex CLI's default `exec_command` both kept the full output. Launching an
 agent with Lean cannot force it to select Lean's shell.
@@ -165,7 +165,7 @@ For just the current branch use `hugr-lean on --repo --branch`. Both install she
 startup blocks for your user. Eligibility follows the working directory and branch
 at command entry, including linked worktrees. Check `hugr-lean status --json`.
 Use `hugr-lean off --repo` to remove that rule or `hugr-lean off` to clear all rules.
-See [scope and cleanup](src/cli/MANUAL.md#git-scopes) before switching builds.
+See [scope and cleanup](https://github.com/gustavomhss/HuGR-Lean/blob/884e8c9e3d622133e1c8c5fd24021583ee73f568/src/cli/MANUAL.md#git-scopes) before switching builds.
 
 ### Enable Lean
 
