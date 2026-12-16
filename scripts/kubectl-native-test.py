@@ -254,6 +254,37 @@ class NativeClientDiagnostics(unittest.TestCase):
 
 
 class ProcessAndTransport(unittest.TestCase):
+    def test_ready_pid_is_invisible_until_the_write_completes(self):
+        emitter = importlib.import_module("kubectl-native-emitter")
+        write_text = Path.write_text
+        for mode in ("closed-after-start", "kill-during", "kill-after"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as root:
+                directory = Path(root)
+                config, area = directory / "config.json", directory / "run"
+                fixture = directory / "body"
+                fixture.write_bytes(b"x" * 80000)
+                replay.configure(config, area, fixture, mode)
+                (area / "release").touch()
+                ready = area / "ready"
+                observations = []
+
+                def paused_write(path, text, *args, **kwargs):
+                    # Deterministically give the reader its turn after creation,
+                    # before the PID bytes would reach the filesystem.
+                    if text == str(os.getpid()):
+                        path.touch(exist_ok=False)
+                        observations.append(ready.is_file())
+                    return write_text(path, text, *args, **kwargs)
+
+                with patch.dict(os.environ, {"KUBECTL_NATIVE_REPLAY_CONFIG": str(config)}), \
+                     patch.object(Path, "write_text", paused_write), patch.object(emitter, "write") as output, \
+                     patch.object(emitter.signal, "signal"):
+                    self.assertEqual(emitter.main(), 0)
+                self.assertEqual(observations, [False])
+                self.assertEqual(ready.read_text(), str(os.getpid()))
+                self.assertEqual(b"".join(call.args[1] for call in output.call_args_list if call.args[0] == 1),
+                                 fixture.read_bytes())
+
     def test_delayed_complete_reader_preserves_supplied_blocking_and_nonblocking_flags(self):
         with tempfile.TemporaryDirectory() as root:
             directory = Path(root)

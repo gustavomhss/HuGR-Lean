@@ -28,6 +28,14 @@ def write(fd, data):
         data = data[written:]
 
 
+def publish_ready(area):
+    # Readers poll for existence and immediately parse the PID. Publish it
+    # only after closing the file, in the same per-invocation directory.
+    pending = area / "ready.tmp"
+    pending.write_text(str(os.getpid()))
+    pending.replace(area / "ready")
+
+
 def descriptor_flags():
     values = {}
     for fd in range(3):
@@ -73,7 +81,7 @@ def main():
     (area / "original.stderr").write_bytes(error)
     if mode == "closed-after-start":
         journal(log, {"event": "gate-before-output"})
-        (area / "ready").write_text(str(os.getpid()))
+        publish_ready(area)
         deadline = time.monotonic() + 15
         while not (area / "release").is_file():
             assert time.monotonic() < deadline, "replay producer not released"
@@ -82,7 +90,7 @@ def main():
         split = min(32768, len(body) // 2)
         write(1, body[:split])
         journal(log, {"event": "gate", "prefixBytes": split})
-        (area / "ready").write_text(str(os.getpid()))
+        publish_ready(area)
         deadline = time.monotonic() + 15
         while not (area / "release").is_file():
             assert time.monotonic() < deadline, "replay producer not released"
