@@ -1,18 +1,36 @@
 # HuGR-Lean
 
-**Up to 98% fewer tokens in tool output.**
+**Read the summary. Search the full log.**
 
-Lean is a standalone CLI that filters repetitive output locally, with no
-extra model calls. You can query a saved report or recover the full original.
+HuGR Lean is a standalone CLI that gives your coding agent a summary of
+supported tool output and keeps the original log intact on your machine.
+It uses deterministic rules and makes no model calls.
 
-Lean 0.11.0 cut this [Node.js report](https://humangr.com/reference/engineering/lean-site-example/original.log)
-from **3,406 tokens to 54** (98.41% fewer). The [summary](https://humangr.com/reference/engineering/lean-site-example/lean.log)
-kept the count of 62 passing tests and total duration. Individual names and
-timings remain in the original.
+Did all 62 tests pass? The summary tells you. Did the test for old bookmarks
+run? Use [selective recall](#inspect-a-saved-report) to get just that result.
+You can also search for text, read the lines around an error, rank the slowest
+tests or retrieve the entire log byte for byte.
 
-**These numbers measure tool output only.** We count the full text before
-and after filtering. Model reasoning, replies and follow-up calls are outside
-that measurement.
+With Lean 0.15.0, set `id` to the ID from `filter --receipt`. Use it to
+query the same saved report until it expires. The first command below returns
+just the result for test 41 in the [example log](https://humangr.com/reference/engineering/lean-site-example/original.log).
+
+```sh
+hugr-lean recall "$id" --test "legacy bookmarks" --context 0
+hugr-lean recall "$id" --slowest 5
+hugr-lean recall "$id"
+```
+
+[Try the full workflow](#try-lean) with a small test suite, including a failure.
+
+**90%+ fewer tokens in this example.** In the Lean 0.11.0 replay of that
+Node.js report, the initial tool output went from **3,406 tokens to 54**
+(98.41% fewer). The [summary](https://humangr.com/reference/engineering/lean-site-example/lean.log)
+shows the pass count and total duration. The original lists every test name
+and timing.
+
+**These numbers measure tool output only.** Receipts, recall results, model
+reasoning, replies and follow-up calls are outside that measurement.
 
 [Try Lean](#try-lean) · [Run with Lean](#run-with-lean) · [Enable Lean](#enable-lean) · [Check your agent](#check-your-agent) · [Compare the outputs](https://humangr.com/orchestra/lean#showcase) · [Tool output benchmarks](#tool-output-benchmarks)
 
