@@ -139,8 +139,11 @@ still rejects both candidate and bundled manifest mutations. Prospective install
 kubectl checks separately verify the original historical manifest hashes against
 Git, allow only the exact reviewed test entrypoint changes and coherent version
 identities, require the installed manifest bytes to match the candidate, and keep
-all 14 other frozen source hashes strict. The prospective CLI admission accepts only the original entrypoint or the
-explicitly reviewed GH recall and literal-search compositions. It pins the
+all 14 other frozen source hashes strict. The prospective CLI admission accepts only the original entrypoint or
+explicitly reviewed compositions. The scoped activation and verified recovery
+variant pins the exact CLI, raw implementation and dependencies from
+[the integrated source](https://github.com/gustavomhss/HuGR-Lean/commit/884e8c9e3d622133e1c8c5fd24021583ee73f568).
+It retains the separate GH recall, literal-search and agent-check variants. It pins the
 complete CLI delta and imported recovery helpers, and admits only the reviewed
 raw-entry identities, including verified GraphQL storage with recall search.
 The receipt records the selected admission and raw-entry mode; unrelated CLI,
@@ -204,6 +207,39 @@ separately authorized recovery action. The archive is retained for 30 days by
 this workflow; maintain an independent release evidence record before it expires.
 Tag checks reduce accidental drift but cannot make two registries atomic or
 prevent a later authorized tag move.
+
+## 0.14.0 — 2026-12-15
+
+### Check local storage before upgrading
+
+Lean now verifies a local copy of the original before showing a shorter report
+unless that report has an exact inverse. This includes `hugr-lean filter`.
+A storage or verification failure leaves the original output intact.
+
+Records are local plaintext and may contain sensitive information. New records
+expire after 72 hours by default. Set `HUGR_LEAN_RAW_TTL_HOURS` to a positive
+integer or `never` to change that for future writes. The default 64 MiB store
+keeps unexpired records when full and declines new reductions that need storage.
+Use `hugr-lean raw list` to find a record, `hugr-lean recall ID --find TEXT` or
+`hugr-lean recall ID --lines A-B` to inspect part of it, and `hugr-lean raw get ID`
+for the complete original.
+
+The optional OpenCode adapter now defaults to `lossless` with verified storage.
+With `raw: false` it leaves output unchanged. Explicit `summarize` mode can
+shorten failed or unknown output.
+
+### Choose the activation scope
+
+Use `hugr-lean on --process -- <program>` for one process tree. Persistent
+`hugr-lean on --repo` and `hugr-lean on --repo --branch` install startup blocks
+and check the current repository or branch at command entry. Preview removal
+with `hugr-lean uninstall --dry-run`. Run `hugr-lean uninstall` before removing
+the npm package. Saved records remain unless you explicitly request `--purge`.
+
+The [native shell checks](https://github.com/gustavomhss/HuGR-Lean/blob/884e8c9e3d622133e1c8c5fd24021583ee73f568/docs/plans/NATIVE-SHELL-COVERAGE.md)
+show the limits of process activation. Stock Codex CLI 0.152.0 and OpenCode
+1.19.4 pinned to `/bin/sh` kept the full search result on macOS. OpenCode
+inheriting `SHELL` grouped the same result. Test the command inside your host.
 
 ## 0.13.0 — 2026-12-15
 

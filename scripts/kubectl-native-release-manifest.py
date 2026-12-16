@@ -137,6 +137,29 @@ AGENT_HUNKS = (
     (b'|version|doctor|on ', b'|version|doctor [--agent [--json]]|on '),
 )
 
+# The prospective 0.14.0 CLI is a separate, indivisible composition. Pin
+# the entry, raw implementation, changed execution modules and prior launcher
+# at 884e8c9e3d622133e1c8c5fd24021583ee73f568. No version-based admission.
+SCOPED_CLI_SHA256 = "ecc0a61afc036346f2be2d112251c4872a91564ab1cebc6433e2006b9fef3e7f"
+SCOPED_RAW_SHA256 = "b919155b16a0cc485c32548d7b9b6f123b37c72f61adfb549a107c47e3b6c4ef"
+SCOPED_DEPENDENCIES = {
+    "src/cli/activation-scope.ts": "419102803e4146596da7a95f52fceabc7caffddd6fe617003dfa3cccf0553ad2",
+    "src/cli/agent-check.ts": "aeb91be3dace0543f605560df848282e3358f0b8e3fe0139cb1ed9f9be86ea1b",
+    "src/cli/foreground-terminal.ts": "aa631411a93a0912b62828bf91b8359ed8356847634f199d9d4f8c2f91853fa3",
+    "src/cli/gh-actions.ts": "c30da6d8def38acda2482a4ad3b44807cb52f23094b72c29ca7dbdd2e295b502",
+    "src/cli/global-run.ts": "86f2b6bcd2291157eeeafdbf254ea6abcb0101c048b3a0acd9635d7c59fefce1",
+    "src/cli/global.ts": "859852d9e3e6bf7d2c20e6483108c979b87058dfd9530f204621a41e617653ba",
+    "src/cli/graphql.ts": "d04491c494741bf43a4f700d72fb7eaa39894cd51a4f422f053cbc08011a5df7",
+    "src/cli/installation.ts": "20b4158a330fd9e44d6b469d65c2eacf59abd7049c19a3ffb9d74dec05f4d415",
+    "src/cli/kubectl-native.ts": "8e2599e2756ae3a48977723988703d2e8b1797f1fd63bd136e89d2085680cb21",
+    "src/cli/launch.ts": "2a31259587e2db2273c21009c9d40a58700decbf5826e516116ef41c687d9c3b",
+    "src/cli/session-output.ts": "316a535b45856eedb68191e8cc21c144d7bcd80616230d19950906b6f90eddf7",
+    "src/cli/session.ts": "539929e12f8205ae68e2c23067ea0465216010ab37d1c858bbd93b6a2be16588",
+    "src/cli/shell-relay.ts": "85b195f4c079cfed6484fcecd466472b48da3b7e2c4eedd86139a891667605cd",
+    "src/cli/uninstall.ts": "75619cd8561ceb560897b3af496e96520573f2d64604810a14d040335df64059",
+    "src/core/structured-render.ts": "a991d1e6e5200257bd9befc8de6c614968f54df9716d29f7857c4800fed79ff4"
+}
+
 def git_blob(body):
     return hashlib.sha1(b"blob "+str(len(body)).encode()+b"\0"+body).hexdigest()
 
@@ -164,7 +187,18 @@ def expected_agent_cli(historical):
 def compare_cli(historical, current, recovery_helper, raw_entry=None, find_helper=None, agent_sources=None):
     mode = "historical-exact"
     receipt = {"historicalSha256":digest(historical), "candidateSha256":digest(current)}
-    if current != historical:
+    if receipt["candidateSha256"] == SCOPED_CLI_SHA256:
+        assert raw_entry is not None and digest(raw_entry) == SCOPED_RAW_SHA256, "scoped raw implementation differs"
+        assert agent_sources is not None, "missing scoped dependencies"
+        hashes = {k:digest(v) for k,v in agent_sources.items()}
+        assert hashes == SCOPED_DEPENDENCIES, "scoped dependencies differ"
+        assert find_helper is not None and git_blob(find_helper) == RECALL_FIND_HELPER_BLOB, "reviewed recall-find helper differs"
+        assert recovery_helper is not None and git_blob(recovery_helper) == GH_RECALL_HELPER_BLOB, "reviewed GH recall helper differs"
+        mode = "scoped-activation-and-verified-recovery"
+        receipt.update(agentDependencySha256=hashes, rawEntryMode="verified-recovery-configurable-retention",
+                       rawEntrySha256=digest(raw_entry), recallFindHelperSha256=digest(find_helper),
+                       ghRecallHelperSha256=digest(recovery_helper))
+    elif current != historical:
         if current == expected_gh_recall_cli(historical):
             assert git_blob(current) == GH_RECALL_ENTRY_BLOB, "reviewed CLI blob differs"
             mode = "gh-actions-recall-only"
@@ -199,8 +233,9 @@ def verify_release_cli(repository, freeze):
     helper = Path(repository)/GH_RECALL_HELPER
     raw_entry = Path(repository)/RAW_ENTRY
     find_helper = Path(repository)/RECALL_FIND_HELPER
+    dependencies = SCOPED_DEPENDENCIES if digest(current) == SCOPED_CLI_SHA256 else AGENT_DEPENDENCIES
     return compare_cli(historical,current,helper.read_bytes() if helper.is_file() else None,
                        raw_entry.read_bytes() if raw_entry.is_file() else None,
                        find_helper.read_bytes() if find_helper.is_file() else None,
-                       {k:(Path(repository)/k).read_bytes() for k in AGENT_DEPENDENCIES
+                       {k:(Path(repository)/k).read_bytes() for k in dependencies
                         if (Path(repository)/k).is_file()})

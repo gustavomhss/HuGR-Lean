@@ -24,7 +24,7 @@ distinguishes published artifacts, release candidates and the historical limitat
 
 ## Local recovery store
 
-- This development build stores originals locally by default for changed CLI,
+- Lean 0.14.0 stores originals locally by default for changed CLI,
   shell, terminal and adapter output. This includes standalone `filter`. A view
   with its own exact inverse can remain self-contained. Before delivering other
   replacements Lean verifies the original by reading it back. Failure leaves

@@ -151,9 +151,33 @@ class CLIAdmission(unittest.TestCase):
     def test_current_candidate_cli(self):
         freeze = json.loads((ROOT/"docs/benchmark/kubectl-pods-json-v2-k3-freeze.json").read_text())
         receipt = m.verify_release_cli(ROOT,freeze)
-        self.assertEqual(receipt["mode"],"recall-find-and-agent-check")
-        self.assertEqual(set(receipt["agentDependencySha256"]),set(m.AGENT_DEPENDENCIES))
-        self.assertEqual(receipt["rawEntryMode"],"graphql-verified-publication-and-recall-find")
+        self.assertEqual(receipt["mode"],"scoped-activation-and-verified-recovery")
+        self.assertEqual(receipt["agentDependencySha256"],m.SCOPED_DEPENDENCIES)
+        self.assertEqual(receipt["rawEntryMode"],"verified-recovery-configurable-retention")
+
+    def test_scoped_entry_requires_exact_recovery_and_activation_sources(self):
+        revision = "884e8c9e3d622133e1c8c5fd24021583ee73f568"
+        def merged(path):
+            return subprocess.check_output(["git","show",revision+":"+path],cwd=ROOT)
+        entry, raw = merged(m.CLI_ENTRY), merged(m.RAW_ENTRY)
+        sources = {path:merged(path) for path in m.SCOPED_DEPENDENCIES}
+        self.assertTrue(set(m.AGENT_DEPENDENCIES).issubset(sources))
+        def compare(current=entry, dependencies=sources, raw_entry=raw, **changes):
+            return self.compare_find(current, raw_entry=raw_entry, agent_sources=dependencies, **changes)
+        self.assertEqual(compare()["mode"],"scoped-activation-and-verified-recovery")
+        for name,body in sources.items():
+            for changed in ({k:v for k,v in sources.items() if k!=name},{**sources,name:body+b" "}):
+                with self.subTest(path=name), self.assertRaisesRegex(AssertionError,"scoped dependencies differ"):
+                    compare(dependencies=changed)
+        for operand in (b"await new RawStore().putVerified(text);",b"processOnly",b".recoverKubectlPodsJsonV2(args)"):
+            self.assertIn(operand,entry)
+            with self.assertRaisesRegex(AssertionError,"unreviewed frozen CLI delta"):
+                compare(entry.replace(operand,b""))
+        for changes in ({"raw_entry":self.graphql_raw_entry},{"raw_entry":raw+b" "},{"raw_entry":None},
+                        {"find_helper":None},{"recovery_helper":None},{"find_helper":self.find_helper+b" "},
+                        {"recovery_helper":self.helper+b" "}):
+            with self.assertRaises(AssertionError):
+                compare(**changes)
 
     def test_only_reviewed_graphql_recall_entry(self):
         export = b'export { recallFind, type RecallFindRange, type RecallFindResult } from "./recall-find.js";\n\n'
@@ -265,8 +289,8 @@ class FrozenSourceAdmission(unittest.TestCase):
                     compiled.write_bytes(b"// source-admission test placeholder\n")
             lean = package/"dist/cli/index.js"
             receipt = proof.frozen_sources(lean,True)
-            self.assertEqual(receipt["releaseCLIComparison"]["mode"],"recall-find-and-agent-check")
-            self.assertEqual(receipt["releaseCLIComparison"]["rawEntryMode"],"graphql-verified-publication-and-recall-find")
+            self.assertEqual(receipt["releaseCLIComparison"]["mode"],"scoped-activation-and-verified-recovery")
+            self.assertEqual(receipt["releaseCLIComparison"]["rawEntryMode"],"verified-recovery-configurable-retention")
             self.assertTrue(receipt["allFrozenNonManifestAndNonEntrySourceHashesMatch"])
             with self.assertRaisesRegex(AssertionError,"historical frozen source differs: src/cli/index.ts"):
                 proof.frozen_sources(lean,False)
