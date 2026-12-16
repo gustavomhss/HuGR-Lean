@@ -1,0 +1,86 @@
+name: Lean 0.15.0 installed archive across three systems
+on:
+  push:
+    branches: [codex/lean-015-consumer-6656ba9e]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  consume:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15-intel, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-package-6656ba9e96085023184f590b750b2e989be70404
+          path: incoming
+          github-token: ${{ github.token }}
+          run-id: 49826330285
+      - name: Verify the exact bytes and install as a consumer without source
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import { readFileSync } from "node:fs";
+          import assert from "node:assert/strict";
+          import { createHash } from "node:crypto";
+          const receipt = JSON.parse(readFileSync("incoming/package-provenance.json"));
+          assert.equal(receipt.source, "6656ba9e96085023184f590b750b2e989be70404");
+          assert.equal(receipt.run, "49826330285");
+          assert.equal(receipt.sha256,"d3e0ab9a63e1875ef30af8d444619262c1fff826691f0eaacbbfcccd282b0a35");
+          const buf=readFileSync("incoming/hugr-lean-0.15.0.tgz");
+          for (const hash of ["sha256","sha512"]) assert.equal(createHash(hash).update(buf).digest("hex"),receipt[hash]);
+          console.log(receipt.source,receipt.sha256,buf.length);
+          NODE
+          mkdir consumer
+          cd consumer
+          echo '{"name":"lean-archive-proof","private":true}' > package.json
+          npm install --ignore-scripts --no-fund --no-audit --include=optional ../incoming/hugr-lean-0.15.0.tgz
+      - name: Check one execution, exact argv and bytes, exit 37, reduction and recall
+        run: |
+          cd consumer
+          node --input-type=module <<'NODE'
+          import { spawnSync } from "node:child_process";
+          import { readFileSync, writeFileSync, realpathSync } from "node:fs";
+          import assert from "node:assert/strict";
+          import { resolve } from "node:path";
+          const pkg=name=>JSON.parse(readFileSync("node_modules/"+name+"/package.json"));
+          const lean=pkg("hugr-lean"), omni=pkg("hugr-omni");
+          assert.equal(lean.version,"0.15.0");
+          assert.equal(lean.dependencies["hugr-omni"],"0.1.0");
+          assert.equal(omni.version,"0.1.0");
+          const platform=Object.keys(omni.optionalDependencies).find(k=>k.includes(process.platform+"-"+process.arch) && !k.endsWith("musl"));
+          assert.ok(platform);
+          assert.equal(pkg(platform).version,"0.1.0");
+          const cwd=realpathSync.native(".");
+          const env={...process.env,HOME:cwd,USERPROFILE:cwd,XDG_CACHE_HOME:cwd,NO_COLOR:"1",FORCE_COLOR:undefined};
+          function exec(args,code=0,error=Buffer.alloc(0)) {
+            const r=spawnSync(process.execPath,[resolve("node_modules/hugr-lean",lean.bin["hugr-lean"]),...args],{env,timeout:30000});
+            assert.ifError(r.error);assert.equal(r.status,code,r.stderr.toString());assert.deepEqual(r.stderr,error);
+            return r.stdout;
+          }
+          assert.equal(exec(["--version"]).toString().trim(),"0.15.0");
+          const args=["a b","","$HOME","--","café 👋","*.ts"];
+          const probe='require("node:fs").appendFileSync("count","x");process.stdout.write(JSON.stringify(process.argv.slice(1)));process.stderr.write(Buffer.from([0,255,13,10]));process.exitCode=37';
+          assert.equal(exec(["run","--",process.execPath,"-e",probe,"--",...args],37,Buffer.from([0,255,13,10])).toString(),JSON.stringify(args));
+          assert.equal(readFileSync("count","utf8"),"x");
+          writeFileSync("orders.cjs",'for(let i=1;i<=12;i++)require("node:test")("checkout order "+i,()=>{});');
+          const view=exec(["run","--","node","--test","--test-reporter=spec","orders.cjs"]).toString();
+          const entries=JSON.parse(exec(["raw","list"]));
+          assert.equal(entries.length,1,view);
+          const original=exec(["recall",entries[0].id]).toString();
+          assert.match(original,/^✔ checkout order 1 /);
+          assert.match(original,/✔ checkout order 12 /);
+          assert.ok(original.includes("ℹ tests 12\nℹ suites 0\nℹ pass 12\nℹ fail 0\n"));
+          assert.equal(view,original.slice(original.indexOf("ℹ tests 12\n")));
+          console.log(JSON.stringify({platform,omni:omni.version,lean:lean.version,exitCode:37,executions:1,original:Buffer.byteLength(original),view:Buffer.byteLength(view)}));
+          NODE
