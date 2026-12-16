@@ -16,7 +16,7 @@ or stream ownership retains original output.
 - Recovery surface: `hugr-lean recall ID [--lines A-B | --find TEXT]`, `hugr-lean raw list`, `hugr-lean raw get ID`, and `hugr-lean raw purge`, each with optional `--directory PATH`.
 - `hugr-lean doctor` writes package/node/profile/default-directory JSON; `hugr-lean --version` or `version` writes package version. Neither establishes host compatibility.
 - Core owns filtering and RawStore owns persistence. The `filter` command consumes supplied observations.
-- `run -- PROGRAM [ARGS...]` executes a finite command through the published Omni package and shares the verified output path with `filter`.
+- `omni -- PROGRAM [ARGS...]` executes a finite command through a separately installed Omni package and shares the verified output path with `filter`.
 - `hugr-lean launch -- PROGRAM [ARGS...]` activates the collector through inherited `SHELL` and `PATH` shell lookup. See [native shell selection](MANUAL.md#native-shell-selection).
 - `hugr-lean-shell` delegates to the real shell and collects eligible command output outside the command's process group. See [native shell selection](MANUAL.md#native-shell-selection).
 - `captured-document.ts` selects complete-document reducers for runner and relay; `captured-shell.ts` owns the existing Linux Bash process/descriptor guard. `runner.ts` applies that guard to a selected literal command and keeps cancellation, native exit and delivery authority distinct from report selection.

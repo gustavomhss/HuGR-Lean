@@ -154,8 +154,8 @@ async function main(): Promise<void> {
     if (command === "doctor") await write(`${JSON.stringify({ version: current, node: process.version,
       profiles: profiles.map((profile) => profile.id), defaultRawDirectory: defaultRawDirectory(), pluginURL: new URL("../index.js", import.meta.url).href })}\n`);
     else await write(`${current}\n`);
-  } else if (command === "run") {
-    if (args[0] !== "--" || !args[1]) throw new Error("Usage: hugr-lean run -- <program> [args...]");
+  } else if (command === "omni") {
+    if (args[0] !== "--" || !args[1]) throw new Error("Usage: hugr-lean omni -- <program> [args...]");
     const { execute } = await import("./omni-executor.js");
     await execute(args.slice(1), INPUT_LIMIT, (bytes, literal) =>
       presentOutput(bytes, { command: literal, exitCode: 0, complete: true, terminal: false }));
@@ -187,7 +187,7 @@ async function main(): Promise<void> {
       process.stderr.write("hugr-lean: NODE_OPTIONS is set. Direct commands like rg keep their original output in this shell. Try the demo in a shell without NODE_OPTIONS.\n");
     }
   }
-  else throw new Error("Usage: hugr-lean --version|version|doctor [--agent [--json]]|on [--terminal | --process -- <program> [args...] | --repo [--branch [name]]]|off [--repo]|status [--json]|uninstall [--dry-run] [--purge]|terminal|run -- <program> [args...]|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|recover kubectl-pods-json < view.txt|raw list|get ID|purge [--directory path]|recall ID [--lines A-B | --find TEXT] [--directory path]");
+  else throw new Error("Usage: hugr-lean --version|version|doctor [--agent [--json]]|on [--terminal | --process -- <program> [args...] | --repo [--branch [name]]]|off [--repo]|status [--json]|uninstall [--dry-run] [--purge]|terminal|omni -- <program> [args...]|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|recover kubectl-pods-json < view.txt|raw list|get ID|purge [--directory path]|recall ID [--lines A-B | --find TEXT] [--directory path]");
 }
 
 main().catch((error: unknown) => {

@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Negative controls for prospective manifest admission; no historical bytes rewritten."""
-import copy
 import importlib
 import json
 from pathlib import Path
@@ -50,48 +49,6 @@ class Admission(unittest.TestCase):
         p,l=[json.loads((ROOT/name).read_bytes()) for name in ("package.json","package-lock.json")]
         receipt=self.compare(p,l)
         self.assertEqual(receipt["candidateVersion"],p["version"])
-        self.assertEqual(receipt["omniLockSha256"],m.OMNI_LOCK_SHA256)
-        self.assertEqual(p["dependencies"],{"hugr-omni":"0.1.0"})
-
-    def test_reviewed_omni_graph_only(self):
-        p,l=[json.loads((ROOT/name).read_bytes()) for name in ("package.json","package-lock.json")]
-        old=json.loads(self.historical["package-lock.json"])
-        added=set(l["packages"])-set(old["packages"])
-        self.assertEqual(len(added),9)
-        self.assertIn("node_modules/@gmhs/hugr-omni-win32-x64-msvc",added)
-        for key in sorted(added):
-            for field in ("integrity","resolved","version",None):
-                changed=copy.deepcopy(l)
-                if field is None:
-                    del changed["packages"][key]
-                else:
-                    changed["packages"][key][field]+="x"
-                with self.subTest(key=key,field=field), self.assertRaisesRegex(AssertionError,"unreviewed Omni lock"):
-                    self.compare(p,changed)
-        for edit in (
-            lambda a,b:a.update(dependencies={"hugr-omni":"^0.1.0"}),
-            lambda a,b:a["dependencies"].update(other="1"),
-            lambda a,b:a.pop("dependencies"),
-            lambda a,b:b["packages"][""].pop("dependencies"),
-            lambda a,b:b["packages"]["node_modules/hugr-omni"]["optionalDependencies"].clear(),
-            lambda a,b:b["packages"].update(extra={"version":"0.1.0"}),
-            lambda a,b:b["packages"]["node_modules/typescript"].update(version="0"),
-        ):
-            manifest,lock=copy.deepcopy(p),copy.deepcopy(l)
-            edit(manifest,lock)
-            with self.assertRaises(AssertionError):
-                self.compare(manifest,lock)
-
-    def test_omni_cli_and_package_cannot_be_mixed(self):
-        previous=subprocess.check_output(["git","show","884e8c9e3d622133e1c8c5fd24021583ee73f568:"+m.CLI_ENTRY],cwd=ROOT)
-        p,l=self.proposed("0.15.0")
-        original=Path.read_bytes
-        for replacements in ({ROOT/m.CLI_ENTRY:previous},
-                             {ROOT/"package.json":encode(p),ROOT/"package-lock.json":encode(l)}):
-            def read(path):
-                return replacements[path] if path in replacements else original(path)
-            with patch.object(Path,"read_bytes",read), self.assertRaisesRegex(AssertionError,"reviewed together"):
-                m.verify_release_manifests(ROOT,self.freeze,ROOT/"package.json")
 
     def test_unapproved_manifest_fields(self):
         for edit in (
@@ -194,19 +151,17 @@ class CLIAdmission(unittest.TestCase):
     def test_current_candidate_cli(self):
         freeze = json.loads((ROOT/"docs/benchmark/kubectl-pods-json-v2-k3-freeze.json").read_text())
         receipt = m.verify_release_cli(ROOT,freeze)
-        self.assertEqual(receipt["mode"],"omni-executor-and-verified-recovery")
-        self.assertEqual(receipt["agentDependencySha256"],m.OMNI_DEPENDENCIES)
+        self.assertEqual(receipt["mode"],"optional-command-and-verified-recovery")
+        self.assertEqual(receipt["agentDependencySha256"],m.OPTIONAL_DEPENDENCIES)
         self.assertEqual(receipt["rawEntryMode"],"verified-recovery-configurable-retention")
 
-    def test_executor_requires_reviewed_callers(self):
-        entry,raw=[(ROOT/path).read_bytes() for path in (m.CLI_ENTRY,m.RAW_ENTRY)]
-        sources={name:(ROOT/name).read_bytes() for name in m.OMNI_DEPENDENCIES}
-        for name,body in sources.items():
-            for changed in ({k:v for k,v in sources.items() if k!=name},{**sources,name:body+b" "}):
-                with self.subTest(path=name), self.assertRaisesRegex(AssertionError,"scoped dependencies differ"):
-                    self.compare_find(entry,raw_entry=raw,agent_sources=changed)
-        with self.assertRaisesRegex(AssertionError,"unreviewed frozen CLI delta"):
-            self.compare_find(entry+b" ",raw_entry=raw,agent_sources=sources)
+    def test_optional_command_cannot_replace_reviewed_sources(self):
+        entry = (ROOT/m.CLI_ENTRY).read_bytes()
+        raw = (ROOT/m.RAW_ENTRY).read_bytes()
+        sources = {k:(ROOT/k).read_bytes() for k in m.OPTIONAL_DEPENDENCIES}
+        for name in set(sources)-set(m.SCOPED_DEPENDENCIES):
+            with self.subTest(name=name), self.assertRaisesRegex(AssertionError,"scoped dependencies differ"):
+                self.compare_find(entry, raw_entry=raw, agent_sources={**sources,name:sources[name]+b" "})
 
     def test_scoped_entry_requires_exact_recovery_and_activation_sources(self):
         revision = "884e8c9e3d622133e1c8c5fd24021583ee73f568"
@@ -342,7 +297,7 @@ class FrozenSourceAdmission(unittest.TestCase):
                     compiled.write_bytes(b"// source-admission test placeholder\n")
             lean = package/"dist/cli/index.js"
             receipt = proof.frozen_sources(lean,True)
-            self.assertEqual(receipt["releaseCLIComparison"]["mode"],"omni-executor-and-verified-recovery")
+            self.assertEqual(receipt["releaseCLIComparison"]["mode"],"optional-command-and-verified-recovery")
             self.assertEqual(receipt["releaseCLIComparison"]["rawEntryMode"],"verified-recovery-configurable-retention")
             self.assertTrue(receipt["allFrozenNonManifestAndNonEntrySourceHashesMatch"])
             with self.assertRaisesRegex(AssertionError,"historical frozen source differs: src/cli/index.ts"):

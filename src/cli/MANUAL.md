@@ -26,7 +26,7 @@ hugr-lean raw get ID [--directory PATH]
 hugr-lean raw purge [--directory PATH]
 hugr-lean doctor
 hugr-lean doctor --agent [--json]
-hugr-lean run -- PROGRAM [ARGS...]
+hugr-lean omni -- PROGRAM [ARGS...]
 hugr-lean launch -- PROGRAM [ARGS...]
 hugr-lean on --process -- PROGRAM [ARGS...]
 hugr-lean on [--repo [--branch [NAME]]]
@@ -36,13 +36,16 @@ hugr-lean uninstall [--dry-run] [--purge]
 hugr-lean --version
 ```
 - For a source checkout, run `npm run build`, then `node dist/cli/index.js` with these arguments. The manifest declares bin `hugr-lean` at that compiled path; brackets above mark optional arguments.
-- `run --` uses `hugr-omni@0.1.0` from npm to start one noninteractive program with
+- `omni --` is optional. Install `hugr-omni` alongside Lean to enable it.
+  For global installations use `npm install -g hugr-omni@0.1.0` in the same prefix.
+  Without Omni the command fails before starting a child. Other Lean commands
+  do not import Omni. This command starts one noninteractive program with
   the supplied arguments, closed stdin and separate stdout and stderr. For example,
-  `hugr-lean run -- node --test --test-reporter=tap demo.cjs` runs a test file.
+  `hugr-lean omni -- node --test --test-reporter=tap demo.cjs` runs a test file.
   Only a complete, supported success with empty stderr and at most 4 MiB of output
   can be shortened. Lean must verify recovery first. Other output passes through.
-  When the main program exits, Lean waits up to one second for inherited
-  output pipes to close, then stops remaining descendants. If the deadline
+  After the main program exits, Lean allows one second for inherited pipes
+  to close, excluding time spent writing to the consumer. It then stops remaining descendants. If the deadline
   expires, Lean forwards the collected bytes without reducing the report.
   Keep optional packages enabled for the native binaries. No separate service
   setup is needed. Interactive sessions, native shell execution and `launch`

@@ -460,19 +460,19 @@ export async function runPackageSmoke({ root = ROOT, cli = true, opencode = fals
       // Node's module URL may retain Windows 8.3 spelling; compare OS-canonical file identity.
       assert.deepEqual({ ...doctorFacts, pluginURL: pathToFileURL(await realpath(fileURLToPath(pluginURL))).href }, { version: manifest.version, node: process.version,
         profiles: inspection.profileIds, defaultRawDirectory: path.join(temporary, "home", ".cache", "hugr-lean", "raw"), pluginURL: pathToFileURL(await realpath(path.join(installed, "dist", "index.js"))).href }, "Installed CLI doctor facts differ");
-      assert.equal(manifest.dependencies?.["hugr-omni"], "0.1.0", "Installed CLI must pin the published executor");
-      const omni = JSON.parse(await readFile(path.join(consumer, "node_modules/hugr-omni/package.json"), "utf8"));
-      assert.equal(omni.version, "0.1.0");
-      const literal = ["two words", "$HOME", "", "*.ts"];
-      const run = await isolatedProcess(process.execPath, [...nodeArgs, target, "run", "--", process.execPath, "-e",
-        'process.stdout.write(JSON.stringify(process.argv.slice(1))); process.stderr.write("diagnostic"); process.exitCode = 37;',
-        "--", ...literal], options);
-      assert.equal(run.code, 37, run.stderr);
-      assert.equal(run.stdout, JSON.stringify(literal));
-      assert.equal(run.stderr, "diagnostic");
-      cliProof = { status: "proved", shimVerified: true, target, version: version.stdout.trim(), doctor: doctorFacts,
-        executor: { name: omni.name, version: omni.version, exitCode: run.code, literalArgv: true, separateStreams: true },
-        releaseComplete: true };
+      for (const group of ["dependencies", "optionalDependencies", "peerDependencies", "bundledDependencies"]) {
+        assert.deepEqual(Object.keys(manifest[group] ?? {}), [], "Lean must install standalone: " + group);
+      }
+      await assert.rejects(access(path.join(consumer, "node_modules", "hugr-omni")), { code: "ENOENT" });
+      // In a fresh install the optional command must refuse before executing
+      // even a valid program. Never download an executor or retry natively.
+      const missing = await isolatedProcess(process.execPath, [...nodeArgs, target, "omni", "--", process.execPath,
+        "-e", 'require("node:fs").writeFileSync("unexpected-execution","ran")'], options);
+      assert.equal(missing.code, 1);
+      assert.equal(missing.stdout, "");
+      assert.match(missing.stderr, /requires a separate hugr-omni installation/);
+      await assert.rejects(access(path.join(consumer, "unexpected-execution")), { code: "ENOENT" });
+      cliProof = { status: "proved", shimVerified: true, target, version: version.stdout.trim(), doctor: doctorFacts, releaseComplete: true };
     }
     let host = { status: "not requested", releaseComplete: false };
     if (opencode) {

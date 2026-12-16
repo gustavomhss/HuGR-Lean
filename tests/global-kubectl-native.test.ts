@@ -8,7 +8,6 @@ import { after, before, test, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { kubectlNativeArgv, kubectlNativeSource } from "./kubectl-native-fixture.js";
-import { linkCliRuntime } from "./cli-build-runtime.js";
 
 const exec = promisify(execFile), project = fileURLToPath(new URL("..", import.meta.url));
 const supported = process.platform === "linux" && "execve" in process && existsSync("/bin/bash");
@@ -20,7 +19,6 @@ before(async () => {
   build = await mkdtemp(join(tmpdir(), "lean-kubectl-build-"));
   await writeFile(join(build, "package.json"), '{"type":"module"}\n');
   await exec(process.execPath, [join(project, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.build.json", "--outDir", build], { cwd: project });
-  await linkCliRuntime(build);
 });
 after(async () => { if (build) await rm(build, { recursive: true, force: true }); });
 

@@ -12,8 +12,8 @@ distinguishes published artifacts, release candidates and the historical limitat
 
 ## Data flow
 
-- `hugr-lean run --` executes the program you select with your user permissions.
-  It uses the npm package `hugr-omni@0.1.0` and the native binary for your platform.
+- The optional `hugr-lean omni --` command executes the program you select with your user permissions.
+  It loads a separately installed `hugr-omni` from the Lean installation and uses its native binary.
   The program can access the working directory and inherited environment.
   Only run programs you trust. Lean can save the original output as described below.
 - The OpenCode plugin rewrites tool-result text before the host sends it to the model. It makes

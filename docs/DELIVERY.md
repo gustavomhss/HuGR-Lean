@@ -3,7 +3,7 @@
 ## Current delivery
 
 [Lean 0.15.0](RELEASE.md#candidate-status) is an unpublished candidate.
-It adds `hugr-lean run --` for noninteractive commands through Omni 0.1.0.
+It adds the optional `hugr-lean omni --` command. Lean installs and runs independently.
 The [0.14.0 publication receipt](DISTRIBUTION.md#published-0140--artifact-identity)
 identifies the latest verified archive.
 

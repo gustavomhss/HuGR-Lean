@@ -1,18 +1,22 @@
 // Only finite, explicitly owned commands enter the supervisor. Native terminal,
 // relay and process-replacement paths require inherited descriptors or IPC.
 import { constants } from "node:os";
-import { run, spawn, type PipeChild, type Exit } from "hugr-omni";
+import type { PipeChild, Exit } from "hugr-omni";
 import { tokenizeCommand } from "../core/command.js";
 import { finishObserved } from "./runner.js";
 
-export async function runOwned(program: string, args: string[], options: {
-  timeoutMs: number; maxOutputBytes: number; env?: Record<string, string>;
-}) {
-  const result = await run(program, args, {
-    ...options, inheritEnv: options.env === undefined, text: false, graceMs: 0,
-  });
-  if (!result.success) throw new Error("Lean helper did not complete successfully");
-  return { stdout: Buffer.from(result.stdout), stderr: Buffer.from(result.stderr) };
+// Resolve only from the CLI installation. Never look for code in the
+// caller's working directory or try a second executor after launch.
+async function loadExecutor() {
+  try {
+    import.meta.resolve("hugr-omni");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ERR_MODULE_NOT_FOUND") throw error;
+    throw new Error("hugr-lean omni requires a separate hugr-omni installation alongside hugr-lean. For global installs, run npm install -g hugr-omni.");
+  }
+  const omni = await import("hugr-omni");
+  if (typeof omni.spawn !== "function") throw new Error("Installed hugr-omni lacks the required spawn API.");
+  return omni;
 }
 
 // A command string is only metadata for Lean's existing recognizers. Never
@@ -126,7 +130,8 @@ function finishCommand(result: Exit, interrupted?: NodeJS.Signals) {
 export async function execute(argv: string[], limit: number,
   present: (bytes: Buffer, command: string) => Promise<string | Buffer>) {
   const [program, ...args] = argv;
-  if (!program) throw new Error("Usage: hugr-lean run -- <program> [args...]");
+  if (!program) throw new Error("Usage: hugr-lean omni -- <program> [args...]");
+  const { spawn } = await loadExecutor();
   const command = literal(argv);
   const controller = new AbortController();
   let interrupted: NodeJS.Signals | undefined;

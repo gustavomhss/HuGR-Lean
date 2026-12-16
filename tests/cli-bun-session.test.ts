@@ -6,7 +6,6 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { linkCliRuntime } from "./cli-build-runtime.js";
 
 const supported = ["darwin", "linux"].includes(process.platform) && "execve" in process;
 const project = fileURLToPath(new URL("../", import.meta.url));
@@ -23,7 +22,6 @@ test("global Bun forwards both streams on failed, interrupted, incomplete, over-
   await writeFile(join(build, "package.json"), '{"type":"module"}\n');
   execFileSync(process.execPath, [join(project, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.build.json",
     "--outDir", build], { cwd: project });
-  await linkCliRuntime(build);
   await writeFile(join(bin, "bun"), `#!/usr/bin/env node
 const { writeSync } = require("node:fs");
 const { spawn } = require("node:child_process");
