@@ -1,15 +1,14 @@
 # HuGR-Lean
 
-**62 passing tests. From 3,406 tokens to 54.**
+**Up to 98% fewer tokens in tool output.**
 
-**Lean is a standalone CLI, available now.** It filters tool output locally
-using deterministic rules for each supported format. It makes no model calls
-and works without Orchestra, a beta invite or an agent plugin.
+Lean is a standalone CLI that filters repetitive output locally, with no
+extra model calls. You can query a saved report or recover the full original.
 
 Lean 0.11.0 cut this [Node.js report](https://humangr.com/reference/engineering/lean-site-example/original.log)
-by 98.41%. The [summary](https://humangr.com/reference/engineering/lean-site-example/lean.log)
-kept the pass count and total duration and omitted individual names and timings.
-A short search saved 28.57%. A failing Go test kept all 83 tokens.
+from **3,406 tokens to 54** (98.41% fewer). The [summary](https://humangr.com/reference/engineering/lean-site-example/lean.log)
+kept the count of 62 passing tests and total duration. Individual names and
+timings remain in the original.
 
 **These numbers measure tool output only.** We count the full text before
 and after filtering. Model reasoning, replies and follow-up calls are outside
@@ -314,19 +313,27 @@ failures in its default mode.
 
 ## Tool output benchmarks
 
-Each row compares the original output with the full text Lean returned for
-the same input. The savings depend on the format, the amount of repetition
-and the tokenizer. For example, Lean can show a file path once and keep all
-four matching lines. An unchanged result counts as zero savings.
+These five examples compare the complete tool output before and after
+filtering. Savings vary with the format, repetition and tokenizer.
 
 | Workload | Lean version | Original tokens | With Lean | Fewer tokens |
 | --- | --- | ---: | ---: | ---: |
 | Node.js · 62 passing tests · [original](https://humangr.com/reference/engineering/lean-site-example/original.log) and [summary](https://humangr.com/reference/engineering/lean-site-example/lean.log) | 0.11.0 | 3,406 | 54 | 98.41% |
-| [GitHub Actions](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49301811342/job/151712112551) · one jq matrix log, managed Linux Bash | 0.11.0 | 2,034,193 | 3,291 | 99.84% |
 | [Docker replicas](https://github.com/gustavomhss/HuGR-Lean/blob/4c1558e93c9f50858676545c84636342a61fa7fa/docs/benchmark/docker-replica-summary.md) · five explicit Linux Bash captures, two unchanged | 0.11.0 | 9,290 | 2,246 | 75.82% |
 | [Go tests](https://github.com/gustavomhss/HuGR-Lean/tree/v0.11.0/fixtures/utility/go/captures/cold) · verbose run with a skip | 0.11.0 | 746 | 185 | 75.20% |
 | [HTTP JSON](https://github.com/gustavomhss/HuGR-Lean/blob/v0.8.0/docs/benchmark/EXTENSION-RESULTS.md#http-json) · six historical responses | 0.7.0 dev · [PR #191](https://github.com/gustavomhss/HuGR-Lean/pull/191) | 67,281 | 16,381 | 75.65% |
 | [Kubernetes Pods](https://github.com/gustavomhss/HuGR-Lean/blob/v0.8.0/docs/benchmark/EXTENSION-RESULTS.md#kubernetes-pod-json) · cart, kubectl 1.37.0, historical | 0.7.0 dev · [a79d7560](https://github.com/gustavomhss/HuGR-Lean/blob/4c1558e93c9f50858676545c84636342a61fa7fa/docs/benchmark/kubectl-pods-json-v2-k3-r2-results-2026-12-07.md) | 39,161 | 9,269 | 76.33% |
+
+<details>
+<summary>View all benchmarks</summary>
+
+The four additional results below include a single large CI log, a second
+Kubernetes capture, a short search that kept every matching line and a failed
+Go test that Lean passed through unchanged.
+
+| Workload | Lean version | Original tokens | With Lean | Fewer tokens |
+| --- | --- | ---: | ---: | ---: |
+| [GitHub Actions](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49301811342/job/151712112551) · one jq matrix log, managed Linux Bash | 0.11.0 | 2,034,193 | 3,291 | 99.84% |
 | Kubernetes Pods · dispatch, kubectl 1.32.2, historical | 0.7.0 dev · a79d7560 | 35,987 | 11,833 | 67.12% |
 | [ripgrep](https://humangr.com/orchestra/lean#showcase) · four matches in one file | 0.11.0 | 63 | 45 | 28.57% |
 | [Go test failure](https://github.com/gustavomhss/HuGR-Lean/tree/v0.11.0/fixtures/utility/go/captures/failure) · original preserved | 0.11.0 | 83 | 83 | 0.00% |
@@ -351,6 +358,8 @@ across four historical captures.
 
 **Measured in bytes with Lean 0.11.0.** A [32-task grouped Turbo build](https://github.com/gustavomhss/HuGR-Lean/blob/4c1558e93c9f50858676545c84636342a61fa7fa/docs/PERFORMANCE-LEDGER.md#measured-records)
 went from 50,772 to 9,911 bytes of output, an 80.48% reduction.
+
+</details>
 
 <details>
 <summary><strong>Supporting study · Complete tasks with one model</strong></summary>

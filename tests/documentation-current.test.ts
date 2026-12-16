@@ -200,7 +200,6 @@ test("README headline is backed by full tool outputs and keeps byte counts separ
   });
   const intro = readme.split("## Try Lean")[0];
   assert.ok(intro);
-  assert.doesNotMatch(intro, /Up to [\d.]+%/i);
   assert.match(intro, /Lean 0\.11\.0 cut this \[Node\.js report\]/);
   assert.match(evidence, /Lean 0\.11\.0 core replay.*lean-core-0\.11\.0\.json\)\s+preserved all 249 failed outputs in 856 cases/);
   assert.match(evidence, /separate control.*protocol\.md/);
@@ -212,17 +211,28 @@ test("README headline is backed by full tool outputs and keeps byte counts separ
   assert.ok(nodeRate !== undefined && searchRate !== undefined);
   const cells = rows[node]?.split("|").map(cell => cell.trim());
   assert.ok(cells && cells[1]?.includes("62 passing tests"));
-  assert.equal(intro.split("\n")[2], `**62 passing tests. From ${cells[3]} tokens to ${cells[4]}.**`);
-  for (const rate of [nodeRate, searchRate]) {
-    assert.ok(intro.includes(rate.toFixed(2) + "%"), "intro must agree with the measured example");
+  assert.equal(intro.split("\n")[2], `**Up to ${Math.floor(nodeRate)}% fewer tokens in tool output.**`);
+  assert.ok(intro.includes(`${cells[3]} tokens to ${cells[4]}`));
+  assert.ok(intro.includes(nodeRate.toFixed(2) + "% fewer"));
+  const [highlights, extra, study] = evidence.split("<details>");
+  assert.ok(highlights && extra && study);
+  assert.equal(highlights.split("\n").filter(line => line.endsWith("% |")).length, 5);
+  for (const label of ["Node.js", "Docker replicas", "Go tests", "HTTP JSON", "Kubernetes Pods"]) {
+    assert.ok(highlights.includes(label));
   }
+  assert.ok(highlights.includes("· cart, kubectl"));
+  assert.match(extra, /^\s*<summary>View all benchmarks<\/summary>/);
+  assert.ok(extra.trimEnd().endsWith("</details>"));
+  for (const label of ["GitHub Actions", "· dispatch, kubectl", "ripgrep", "Go test failure"]) {
+    assert.ok(extra.includes(label));
+    assert.ok(!highlights.includes(label));
+  }
+  assert.ok(extra.includes(searchRate.toFixed(2) + "%") && extra.includes("83 | 83 | 0.00%"));
   assert.ok(rates.includes(0), "include unchanged output");
   assert.match(intro, /measure tool output only/i);
   assert.match(evidence, /99\.84% result[^.]*managed Linux Bash/);
   assert.match(evidence, /Direct non-interactive `gh`[^.]*keep the full log/);
-  const [outputs, study] = evidence.split("<details>");
-  assert.ok(outputs && study);
-  assert.doesNotMatch(intro + outputs, /41\.06%|18\.80%|7\.64%/);
+  assert.doesNotMatch(intro + highlights + extra, /41\.06%|18\.80%|7\.64%/);
   assert.match(study, /<summary>.*Supporting study.*<\/summary>/);
   assert.ok(study.includes("41.06% fewer") && study.includes("18.80%"));
   assert.ok(study.includes("8/8") && study.includes("4/8"));
