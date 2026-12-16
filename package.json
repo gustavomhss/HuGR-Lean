@@ -1,6 +1,6 @@
 {
   "name": "hugr-lean",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Deterministic tool-output summaries with local recovery, plus a standalone CLI and library",
   "keywords": [
     "opencode",
@@ -81,5 +81,8 @@
     "@types/node": "^22.0.0",
     "tsx": "^4.20.0",
     "typescript": "^5.9.0"
+  },
+  "dependencies": {
+    "hugr-omni": "0.1.0"
   }
 }

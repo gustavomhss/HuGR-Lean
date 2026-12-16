@@ -1,4 +1,3 @@
-import { execFile } from "node:child_process";
 import { accessSync, constants, statSync } from "node:fs";
 import { chmod, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -162,12 +161,10 @@ export async function buildPreservingEntry(output: string, directory: string, pr
   const input = output + ".c";
   await writeFile(input, declarations + "\n" + source, { mode: 0o600 });
   try {
-    // Node 22.17.1's util import opens stderr through its diagnostic color setup.
-    // This module is also loaded on native fallback; defer that I/O to activation.
-    const { promisify } = await import("node:util");
-    const exec = promisify(execFile);
-    await exec(compiler, ["-std=c11", "-O2", "-static", "-Wall", "-Wextra", "-Werror", input, "-o", output], {
-      env: { PATH: "/usr/bin:/bin", LC_ALL: "C", TMPDIR: dirname(output) }, timeout: 10_000, maxBuffer: 256 * 1024,
+    // Defer the executor until activation. The native fallback must not open descriptors.
+    const { runOwned } = await import("./omni-executor.js");
+    await runOwned(compiler, ["-std=c11", "-O2", "-static", "-Wall", "-Wextra", "-Werror", input, "-o", output], {
+      env: { PATH: "/usr/bin:/bin", LC_ALL: "C", TMPDIR: dirname(output) }, timeoutMs: 10_000, maxOutputBytes: 256 * 1024,
     });
     await chmod(output, 0o700);
     return true;

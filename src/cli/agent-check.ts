@@ -1,8 +1,6 @@
-import { execFile } from "node:child_process";
 import { readFile, realpath } from "node:fs/promises";
 import { delimiter, isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { promisify } from "node:util";
 import { tokenizeCommand } from "../core/command.js";
 import { currentActivation, globalDirectory } from "./global.js";
 import { resolveProgram, shimDirectory, supportsProcessReplacement } from "./launch.js";
@@ -85,8 +83,9 @@ export async function diagnoseAgent(): Promise<Report> {
     const lines = (await readFile(license, "utf8")).split("\n")
       .flatMap((line, i) => line.includes("Software") ? [`${i + 1}:${line}\n`] : []);
     if (lines.length !== 4) throw new Error("Unexpected sample");
-    const { stdout, stderr } = await promisify(execFile)(shell, ["-c", command],
-      { encoding: "buffer", timeout: 8000, killSignal: "SIGKILL", maxBuffer: 16384 });
+    const { runOwned } = await import("./omni-executor.js");
+    const { stdout, stderr } = await runOwned(shell, ["-c", command],
+      { timeoutMs: 8000, maxOutputBytes: 16384 });
     if (stderr.length === 0 && stdout.equals(Buffer.from(license + ":\n" + lines.join("")))) {
       return finish("Four matches shared one path in the child shell.", "Confirm the same result in the agent's usual tool.", "grouped");
     }

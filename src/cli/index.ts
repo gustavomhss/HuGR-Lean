@@ -76,7 +76,10 @@ async function filterStdin(options: FilterArguments): Promise<void> {
     throw error;
   }
   if (streaming) return;
-  const original = Buffer.concat(chunks, size);
+  await write(await presentOutput(Buffer.concat(chunks, size), options));
+}
+
+async function presentOutput(original: Buffer, options: FilterArguments): Promise<string | Buffer> {
   let output: string | Buffer = original;
   try {
     // Fatal decoding prevents malformed UTF-8 from being silently replaced. Keep BOMs.
@@ -94,7 +97,7 @@ async function filterStdin(options: FilterArguments): Promise<void> {
   } catch {
     // Decoding or filtering failures retain the original bytes.
   }
-  await write(output);
+  return output;
 }
 
 async function version(): Promise<string> {
@@ -151,6 +154,11 @@ async function main(): Promise<void> {
     if (command === "doctor") await write(`${JSON.stringify({ version: current, node: process.version,
       profiles: profiles.map((profile) => profile.id), defaultRawDirectory: defaultRawDirectory(), pluginURL: new URL("../index.js", import.meta.url).href })}\n`);
     else await write(`${current}\n`);
+  } else if (command === "run") {
+    if (args[0] !== "--" || !args[1]) throw new Error("Usage: hugr-lean run -- <program> [args...]");
+    const { execute } = await import("./omni-executor.js");
+    await execute(args.slice(1), INPUT_LIMIT, (bytes, literal) =>
+      presentOutput(bytes, { command: literal, exitCode: 0, complete: true, terminal: false }));
   } else if (command === "filter") await filterStdin(filterArguments(args));
   else if (command === "recover" && args[0] === "kubectl-pods-json-v2") await (await import("./kubectl-pods-json-v2-recover.js")).recoverKubectlPodsJsonV2(args);
   else if (command === "recover") await (await import("./kubectl-pods-json-recover.js")).recoverKubectlPodsJson(args);
@@ -179,7 +187,7 @@ async function main(): Promise<void> {
       process.stderr.write("hugr-lean: NODE_OPTIONS is set. Direct commands like rg keep their original output in this shell. Try the demo in a shell without NODE_OPTIONS.\n");
     }
   }
-  else throw new Error("Usage: hugr-lean --version|version|doctor [--agent [--json]]|on [--terminal | --process -- <program> [args...] | --repo [--branch [name]]]|off [--repo]|status [--json]|uninstall [--dry-run] [--purge]|terminal|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|recover kubectl-pods-json < view.txt|raw list|get ID|purge [--directory path]|recall ID [--lines A-B | --find TEXT] [--directory path]");
+  else throw new Error("Usage: hugr-lean --version|version|doctor [--agent [--json]]|on [--terminal | --process -- <program> [args...] | --repo [--branch [name]]]|off [--repo]|status [--json]|uninstall [--dry-run] [--purge]|terminal|run -- <program> [args...]|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered]|recover kubectl-pods-json < view.txt|raw list|get ID|purge [--directory path]|recall ID [--lines A-B | --find TEXT] [--directory path]");
 }
 
 main().catch((error: unknown) => {
