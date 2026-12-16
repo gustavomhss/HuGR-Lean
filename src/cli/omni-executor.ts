@@ -1,5 +1,6 @@
 // Only finite, explicitly owned commands enter the supervisor. Native terminal,
 // relay and process-replacement paths require inherited descriptors or IPC.
+import { constants } from "node:os";
 import { run, spawn, type PipeChild, type Exit } from "hugr-omni";
 import { tokenizeCommand } from "../core/command.js";
 import { finishObserved } from "./runner.js";
@@ -55,6 +56,44 @@ async function collect(child: PipeChild<Uint8Array>, limit: number) {
   }
 }
 
+// A successful root may leave a descendant holding the pipe. Give its final
+// writes a bounded window. Forced EOF never authorizes a shorter view.
+async function supervise(child: PipeChild<Uint8Array>, limit: number) {
+  const output = collect(child, limit);
+  const finish = child.wait().then(async exit => {
+    let timer: NodeJS.Timeout | undefined;
+    try {
+      const drained = await Promise.race([output.then(() => true), new Promise<false>(resolve => {
+        timer = setTimeout(() => resolve(false), 1000);
+      })]);
+      await child.stop();
+      return { exit, drained };
+    } finally { clearTimeout(timer); }
+  });
+  try {
+    const [bytes, status] = await Promise.all([output, finish]);
+    return { bytes, ...status };
+  } catch (error) {
+    await child.stop();
+    throw error;
+  }
+}
+
+function finishCommand(result: Exit, interrupted?: NodeJS.Signals) {
+  const signal = interrupted ?? result.signal;
+  if (signal && !Object.hasOwn(constants.signals, signal)) {
+    // Omni names otherwise unmapped POSIX signals SIG<number>. Node accepts
+    // the number for process.kill even when it lacks the symbolic name.
+    const numeric = /^SIG([1-9][0-9]?)$/.exec(signal);
+    if (!numeric || process.platform === "win32") throw new Error("Unknown child signal: " + signal);
+    const number = Number(numeric[1]);
+    process.exitCode = 128 + number;
+    process.kill(process.pid, number);
+    return;
+  }
+  finishObserved({ code: interrupted ? null : result.exitCode, signal: signal as NodeJS.Signals | null });
+}
+
 export async function execute(argv: string[], limit: number,
   present: (bytes: Buffer, command: string) => Promise<string | Buffer>) {
   const [program, ...args] = argv;
@@ -83,14 +122,9 @@ export async function execute(argv: string[], limit: number,
       process.exitCode = code === "NOT_FOUND" ? 127 : 126;
       return;
     }
-    // wait() covers the root only. Stop remaining descendants at root exit so
-    // a writer inherited by a grandchild cannot keep the output reader alive.
-    const finish = child.wait().then(async exit => { await child.stop(); return exit; });
-    const [exit, bytes] = await Promise.all([
-      finish, collect(child, command ? limit : 0).catch(error => { controller.abort(); throw error; }),
-    ]).catch(async error => { await child.stop(); throw error; });
+    const { exit, bytes, drained } = await supervise(child, command ? limit : 0);
     if (bytes) {
-      const output = command && exit.success && !interrupted ? await present(bytes, command) : bytes;
+      const output = command && drained && exit.success && !interrupted ? await present(bytes, command) : bytes;
       await write(process.stdout, interrupted ? bytes : output);
     }
     result = exit;
@@ -99,5 +133,5 @@ export async function execute(argv: string[], limit: number,
     process.stderr.off("error", cancelWrite);
     process.stdout.off("error", cancelWrite);
   }
-  finishObserved({ code: interrupted ? null : result.exitCode, signal: interrupted ?? (result.signal as NodeJS.Signals | null) });
+  finishCommand(result, interrupted);
 }

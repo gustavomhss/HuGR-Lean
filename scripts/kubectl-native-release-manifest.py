@@ -188,7 +188,7 @@ OMNI_DEPENDENCIES = {
     **SCOPED_DEPENDENCIES,
     "src/cli/agent-check.ts": "533f9b5a8637e32ad7623a44ab21221bece8682492f18a70d64f51073c50c09f",
     "src/cli/kubectl-bootstrap.ts": "b5fb1c5c10cf72c7e1423f62c4481f25358a713510df3de53609aef1c6ce06e5",
-    "src/cli/omni-executor.ts": "eb0f7e6832d578a3d02da555d95f37c1a386baf18d8af928a96c610521aa9fdd",
+    "src/cli/omni-executor.ts": "3b4f184b1b8c00de65b21c6e76e1e44e70251944e973d60041e436dd0b7762a1",
 }
 
 def git_blob(body):

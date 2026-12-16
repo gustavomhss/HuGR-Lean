@@ -41,6 +41,9 @@ hugr-lean --version
   `hugr-lean run -- node --test --test-reporter=tap demo.cjs` runs a test file.
   Only a complete, supported success with empty stderr and at most 4 MiB of output
   can be shortened. Lean must verify recovery first. Other output passes through.
+  When the main program exits, Lean waits up to one second for inherited
+  output pipes to close, then stops remaining descendants. If the deadline
+  expires, Lean forwards the collected bytes without reducing the report.
   Keep optional packages enabled for the native binaries. No separate service
   setup is needed. Interactive sessions, native shell execution and `launch`
   keep their existing contracts.
