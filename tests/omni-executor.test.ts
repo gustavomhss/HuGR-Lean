@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
+import { once } from "node:events";
 import { existsSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
+import { bounded, ownershipChannel } from "./process-readiness.js";
 
 const cli = fileURLToPath(new URL("../src/cli/index.ts", import.meta.url));
 const loader = new URL("../node_modules/tsx/dist/loader.mjs", import.meta.url).href;
@@ -17,7 +19,7 @@ function sandbox(t: TestContext) {
     HUGR_OMNI_ADDON: undefined, HUGR_OMNI_SUPERVISOR: undefined, HUGR_LEAN_RAW_TTL_HOURS: undefined };
   const invoke = (args: string[], extra: NodeJS.ProcessEnv = {}, input = "") => {
     const result = spawnSync(process.execPath, ["--import", loader, cli, ...args], {
-      cwd, env: { ...env, ...extra }, input, timeout: 30_000, maxBuffer: 8 * 1024 * 1024,
+      cwd, env: { ...env, ...extra }, input, timeout: 30_000, killSignal: "SIGKILL", maxBuffer: 24 * 1024 * 1024,
     });
     assert.ifError(result.error);
     return result;
@@ -30,7 +32,7 @@ function sandbox(t: TestContext) {
     assert.equal(result.stderr.length, 0);
     return result.stdout;
   };
-  return { cwd, run, read };
+  return { cwd, run, read, env };
 }
 
 test("run passes literal argv, cwd and environment once through the supervisor with closed stdin", t => {
@@ -66,9 +68,9 @@ test("run preserves separate binary streams and failing status without replay", 
   assert.equal(readFileSync(join(cwd, "count"), "utf8"), "x");
 });
 
-test("run streams past the capture budget without losing a prefix or tail", t => {
+test("run streams past both Lean and Omni capture budgets without losing a prefix or tail", t => {
   const { cwd, run } = sandbox(t);
-  const size = 4 * 1024 * 1024 + 731;
+  const size = 16 * 1024 * 1024 + 731;
   writeFileSync(join(cwd, "large.cjs"), `process.stdout.write(Buffer.alloc(${size}, "ab\\x00cd"))`);
   const result = run(["node", "large.cjs"]);
   assert.equal(result.status, 0, result.stderr.toString());
@@ -101,6 +103,8 @@ test("run preserves a child signal and final bytes on POSIX", { skip: process.pl
   assert.equal(result.stdout.toString(), "final bytes");
 });
 
+const progress = "✔ checkout (0.1ms)\r\n";
+const footer = "ℹ tests 1\r\nℹ suites 0\r\nℹ pass 1\r\nℹ fail 0\r\nℹ cancelled 0\r\nℹ skipped 0\r\nℹ todo 0\r\nℹ duration_ms 1\r\n";
 const report = ["node", "--test", "--test-reporter=spec", "orders.cjs"];
 
 test("run reduces a real successful Node report only after saving its recoverable original", t => {
@@ -123,8 +127,6 @@ test("run reduces a real successful Node report only after saving its recoverabl
 
 test("run leaves a reducible report byte-exact on stderr, failure or unavailable recovery", t => {
   const { cwd, run, read } = sandbox(t);
-  const progress = "✔ checkout (0.1ms)\r\n";
-  const footer = "ℹ tests 1\r\nℹ suites 0\r\nℹ pass 1\r\nℹ fail 0\r\nℹ cancelled 0\r\nℹ skipped 0\r\nℹ todo 0\r\nℹ duration_ms 1\r\n";
   // Fix the producer's bytes independently of its exit status and stderr.
   // The preload acts only in the node --test child, never the Lean process.
   writeFileSync(join(cwd, "orders.cjs"), "throw Error('fixture preload missing')");
@@ -151,3 +153,78 @@ test("run leaves a reducible report byte-exact on stderr, failure or unavailable
   assert.equal(entries.length, 1);
   assert.deepEqual(read(["recall", entries[0].id]), Buffer.from(progress + footer));
 });
+
+test("run drains an inherited late write and refuses reduction if a writer holds the pipe", t => {
+  const { cwd, run, read } = sandbox(t);
+  writeFileSync(join(cwd, "orders.cjs"), "throw Error('fixture preload missing')");
+  // Await the ready marker before allowing the test runner to start.
+  writeFileSync(join(cwd, "root.mjs"), `
+    import { spawn } from "node:child_process";
+    import { once } from "node:events";
+    import { writeSync } from "node:fs";
+    if (process.execArgv.includes("--test")) {
+      const writer = spawn(process.execPath, ["writer.cjs", String(process.pid)],
+        { stdio: ["ignore", "inherit", "inherit", "ipc"] });
+      const [message] = await once(writer, "message");
+      if (message !== "ready") process.exit(90);
+      writeSync(1, ${JSON.stringify(progress + footer)});
+      process.exit(0);
+    }
+  `);
+  // Synchronize on IPC close and actual root exit. In the held case only
+  // supervisor teardown should close the inherited descriptors.
+  writeFileSync(join(cwd, "writer.cjs"), `
+    const fs = require("node:fs");
+    const root = Number(process.argv[2]);
+    setTimeout(() => { fs.writeSync(2, "writer exceeded deadline"); process.exit(91); }, 10000);
+    process.once("disconnect", function afterRoot() {
+      try { process.kill(root, 0); } catch (error) {
+        if (error.code !== "ESRCH") throw error;
+        fs.writeFileSync(process.env.WRITER_MODE, "root exited");
+        if (process.env.WRITER_MODE === "late") {
+          fs.writeSync(1, "late bytes");
+          process.exit(0);
+        }
+        return;
+      }
+      setImmediate(afterRoot);
+    });
+    process.send("ready");
+  `);
+  for (const mode of ["late", "held"]) {
+    const result = run(report, { NODE_OPTIONS: "--import=./root.mjs", WRITER_MODE: mode });
+    assert.equal(result.status, 0, result.stderr.toString());
+    assert.equal(result.stderr.length, 0, result.stderr.toString());
+    assert.equal(readFileSync(join(cwd, mode), "utf8"), "root exited");
+    assert.deepEqual(result.stdout, Buffer.from(progress + footer + (mode === "late" ? "late bytes" : "")));
+  }
+  assert.equal(read(["raw", "list"]).toString(), "[]\n");
+});
+
+test("SIGTERM to the wrapper stops its live tree and preserves preceding output",
+  { skip: process.platform === "win32", timeout: 35_000 }, async t => {
+    const { cwd, env } = sandbox(t);
+    const peer = await ownershipChannel();
+    writeFileSync(join(cwd, "peer.cjs"), peer.source);
+    writeFileSync(join(cwd, "root.cjs"), `
+      require("node:fs").writeSync(1, "before cancellation");
+      require("node:child_process").spawn(process.execPath, ["peer.cjs"], { stdio: "inherit" });
+    `);
+    const wrapper = spawn(process.execPath, ["--import", loader, cli, "run", "--", "node", "root.cjs"],
+      { cwd, env, stdio: ["ignore", "pipe", "pipe"], timeout: 20_000, killSignal: "SIGKILL" });
+    const stdout: Buffer[] = [], stderr: Buffer[] = [];
+    wrapper.stdout.on("data", (chunk: Buffer) => stdout.push(chunk));
+    wrapper.stderr.on("data", (chunk: Buffer) => stderr.push(chunk));
+    const closed = once(wrapper, "close");
+    try {
+      await peer.ping();
+      assert.ok(wrapper.kill("SIGTERM"));
+      assert.deepEqual(await bounded(closed, "wrapper ignored SIGTERM"), [null, "SIGTERM"], Buffer.concat(stderr).toString());
+      await peer.closed();
+      assert.equal(Buffer.concat(stdout).toString(), "before cancellation");
+      assert.equal(Buffer.concat(stderr).length, 0);
+    } finally {
+      if (wrapper.exitCode === null && wrapper.signalCode === null) wrapper.kill("SIGKILL");
+      await peer.stop();
+    }
+  });
