@@ -29,13 +29,44 @@ function write(output: NodeJS.WriteStream, data: Uint8Array | string) {
   });
 }
 
-async function collect(child: PipeChild<Uint8Array>, limit: number) {
+// Charge only time spent waiting for the producer after root exit. Stopping
+// while stdout is blocked can force Omni to discard its buffered tail.
+function drainBudget() {
+  let expire!: (value: false) => void;
+  const expired = new Promise<false>(resolve => { expire = resolve; });
+  let timer: NodeJS.Timeout | undefined;
+  let remaining = 1000, started = 0, active = false, writing = false;
+  const resume = () => {
+    if (!active || writing) return;
+    started = performance.now();
+    if (remaining <= 0) expire(false);
+    else timer = setTimeout(() => expire(false), remaining);
+  };
+  const pause = () => {
+    if (!timer) return;
+    clearTimeout(timer);
+    timer = undefined;
+    remaining -= performance.now() - started;
+  };
+  return {
+    start() { active = true; resume(); return expired; },
+    end() { active = false; pause(); },
+    async send(stream: NodeJS.WriteStream, bytes: Uint8Array) {
+      writing = true;
+      pause();
+      try { await write(stream, bytes); }
+      finally { writing = false; resume(); }
+    },
+  };
+}
+
+async function collect(child: PipeChild<Uint8Array>, limit: number, budget: ReturnType<typeof drainBudget>) {
   let held: Buffer[] = [];
   let size = 0, lost = false, streaming = limit === 0;
   const flush = async () => {
     const chunks = held;
     held = [];
-    for (const chunk of chunks) await write(process.stdout, chunk);
+    for (const chunk of chunks) await budget.send(process.stdout, chunk);
   };
   try {
     for await (const { stream, data, lostBefore } of child.output) {
@@ -44,7 +75,7 @@ async function collect(child: PipeChild<Uint8Array>, limit: number) {
         streaming = true;
         await flush();
       }
-      if (streaming) await write(stream === "stderr" ? process.stderr : process.stdout, data);
+      if (streaming) await budget.send(stream === "stderr" ? process.stderr : process.stdout, data);
       else { held.push(Buffer.from(data)); size += data.length; }
     }
     const dropped = child.droppedBytes;
@@ -59,16 +90,14 @@ async function collect(child: PipeChild<Uint8Array>, limit: number) {
 // A successful root may leave a descendant holding the pipe. Give its final
 // writes a bounded window. Forced EOF never authorizes a shorter view.
 async function supervise(child: PipeChild<Uint8Array>, limit: number) {
-  const output = collect(child, limit);
+  const budget = drainBudget();
+  const output = collect(child, limit, budget);
   const finish = child.wait().then(async exit => {
-    let timer: NodeJS.Timeout | undefined;
     try {
-      const drained = await Promise.race([output.then(() => true), new Promise<false>(resolve => {
-        timer = setTimeout(() => resolve(false), 1000);
-      })]);
+      const drained = await Promise.race([output.then(() => true), budget.start()]);
       await child.stop();
       return { exit, drained };
-    } finally { clearTimeout(timer); }
+    } finally { budget.end(); }
   });
   try {
     const [bytes, status] = await Promise.all([output, finish]);
