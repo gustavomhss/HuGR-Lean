@@ -87,7 +87,10 @@ async function filterStdin(options: FilterArguments): Promise<void> {
       ...(options.scopeRef === undefined ? {} : { scopeRef: options.scopeRef }) }) : options.terminal ? filter({ source: "shell", command: options.command, output: text,
       termination, completeness, presentation: "terminal-rendered" }) : filterAutomatic({ source: "native", tool: "bash", args: { command: options.command },
       output: text, metadata: { exit: options.exitCode, truncated: !options.complete }, status: options.exitCode === 0 ? "success" : "unknown", completeness });
-    if (result.status === "reduced" || result.status === "normalized") output = result.replacement;
+    if (result.status === "reduced" || result.status === "normalized") {
+      await new RawStore().putVerified(text);
+      output = result.replacement;
+    }
   } catch {
     // Decoding or filtering failures retain the original bytes.
   }

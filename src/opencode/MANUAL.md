@@ -5,7 +5,7 @@ model. This gives the agent more room for its task as shell logs, file reads, se
 tool results accumulate. For shell-only use, see [standalone shell setup](../cli/MANUAL.md#native-shell-selection).
 
 Add `hugr-lean` to the existing `plugin` list in `opencode.json` and restart OpenCode. The default
-mode in this source tree is `lossless` with storage off. No recall tool is registered by default.
+mode in this source tree is `lossless` with verified local storage. No recall tool is registered by default.
 Published 0.13.0 still defaults to `summarize`. Pin both settings explicitly when using that release:
 
 ```json
@@ -32,13 +32,12 @@ in place of the package specifier. A local build can use the absolute `file:` UR
   bindings; equality is admitted. MCP retains the aggregate text cap described below. This is
   an adapter boundary, not a memory guarantee for the host or standalone `summarize()`.
   Invalid option keys/types disable plugin hook creation.
-- `raw` is off by default in lossless mode. Summarize mode enables a store by default.
-  Use `false` or `{ directory?, maxBytes?, ttlMs?, evict? }`, not `true`. `evict` defaults to true
-  in summarize mode and false for direct/lossless stores. See [raw manual](../raw/MANUAL.md).
-- In the conservative pipeline, an explicitly configured raw save occurs before replacement only
-  when both saved UTF-8 bytes `>= 1024` and saved fraction `>= 0.10`; smaller changes can reduce
-  without saving. That save alone does not append an ID. Lossy summaries always require a save
-  and recovery suffix, regardless of these material-change thresholds.
+- Both modes save the original before changing native output or joined MCP text.
+  A failed write or exact readback keeps the original. The default directory is
+  `~/.cache/hugr-lean/raw`. Use `hugr-lean raw list` then `hugr-lean raw get ID`.
+  Regular reductions have no receipt suffix. `raw: false` leaves all output alone.
+  Explicit store options are `{ directory?, maxBytes?, ttlMs?, evict? }`.
+  Eviction is off by default. See the [raw manual](../raw/MANUAL.md).
 - Command is `input.args.command` for `input.tool === "bash"`; safe-integer nonnegative `metadata.exit` is an exit fact, and only `metadata.truncated === false` means complete.
 - The conservative pipeline keeps presentation `unknown`; invalid/missing facts and nonzero exits preserve text through its filters. Do not use `metadata.output` preview or saved truncation paths to infer completeness.
 - Replacement must be nonempty, strictly smaller, and have matching UTF-8 metrics; reduced results need a profile ID. Exceptions, including required raw-save failure, retain original text; concurrent text changes are not overwritten.
@@ -75,17 +74,10 @@ remain until explicitly purged or cleaned up on access.
   because its automatic pipeline has already run. Structured-tool bindings are never summarized.
 - The adapter still analyzes an accepted profile presentation with the existing summarizer. If
   that analysis would have emitted a lossy summary and storage is enabled, it instead keeps the
-  full profile presentation and appends a recovery suffix for the complete original. It reuses
-  any ID saved by the opt-in material-save path. If presentation plus suffix is not strictly
-  smaller in UTF-8 bytes, or the required save fails, the original stays visible. `raw: false`
-  keeps the profile presentation without storage or suffix. Profiles that would not need a lossy
-  summary retain only the previous opt-in raw behavior, with no additional save or suffix.
-  This ordering applies only to the explicit legacy adapter API; it does not change native
-  process activation or standalone core calls.
-- A result classified as a lossy summary first stores the complete original (before any rewrite)
-  in a `RawStore` (`evict: true` unless overridden), then appends `recoveryLine(id)`. If storage
-  fails, the previous text stays on the ordinary fallback path; accepted profile presentations
-  use the original-preserving rule above. `raw: false` disables storage and lossy summaries. Published
+  full profile presentation and appends a recovery suffix for the complete original. The adapter saves the
+  source once, before any rewrite, even when the saving is small. A failed
+  write or readback, or a receipt that would erase the saving, keeps the
+  original visible. Published
   0.4.0 incorrectly classifies destructive CR cleanup as `rewritten`, with no required recovery.
   Its footer names `lean recall`; the current package emits
   `[full output: hugr-lean recall <id>]` and requires recovery for overwrite collapse. The actual

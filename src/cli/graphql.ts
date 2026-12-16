@@ -44,6 +44,7 @@ export function exactQueryFromPostArgs(args: readonly string[]): string | undefi
 
 function report(query: string): TerminalDocumentReport {
   return {
+    verifiedRecovery: true,
     async reduce(source) {
       try {
         // The inverse uses node:util. Loading it before native fallback can alter

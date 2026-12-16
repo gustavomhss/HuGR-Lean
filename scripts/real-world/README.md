@@ -16,8 +16,10 @@ named failures, never skipped cases or empty-success substitutes. Network setup 
 Capture stdout/stderr arrival order, actual exit/signal, complete-versus-timeout facts and command
 wall time. Preserve exact captured bytes and UTF-8 roundtrip; archive original/filtered output.
 One native execution per case measures capture duration, not command-runtime p95.
-Replay that same observation through compiled 0.2.0 core and raw-off adapter: 20 warmups, 100
-samples, p50/p95/mean. Verification and disk writes stay outside timed filter work.
+Replay that same observation through the compiled core and the explicit raw-off control
+for 20 warmups and 100 samples. The current raw-off control must return the complete original.
+Its timings only measure passthrough. Check reduced bytes separately with verified local storage
+outside timing. Use the standalone version 2 benchmark for adapter latency including local I/O.
 Actual-host scenarios separately verify model-visible results and upstream truncation.
 
 ## Oracles and verdict

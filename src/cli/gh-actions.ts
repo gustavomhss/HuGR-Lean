@@ -49,6 +49,7 @@ export function ghActionsTerminalReport(args: readonly string[], recovery?: Reco
   const selected = invocation(args);
   if (!selected) return;
   return {
+    verifiedRecovery: true,
     document: { maxBytes: inputLimit, idleMs: 2000, replyMs: 12000 },
     async reduce(original) {
       if (Buffer.byteLength(original, "utf8") > inputLimit) return;

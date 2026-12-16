@@ -43,8 +43,7 @@ The operation retains the existing raw/2 format, permissions and schema checks. 
 
 ## Publication, eviction and failure recovery
 
-- With `evict: true` (opt-in for direct `RawStore`; enabled by OpenCode summarize mode unless
-  overridden), victims are selected oldest-first without deleting them. The replacement is
+- With `evict: true` (opt-in for the store and adapter), victims are selected oldest-first without deleting them. The replacement is
   written, synced, closed and atomically published before unexpired victims are removed, all
   under the same cooperative lock. Failures before publication retain unexpired originals;
   ordinary expired-record cleanup can still occur. Unknown names are never eviction victims.

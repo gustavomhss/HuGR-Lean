@@ -11,12 +11,9 @@
   Mark acceptance only after the existing replacement/UTF-8/profile checks and required raw save;
   `normalized`, invalid replacements and passthrough keep the previous fallback. Recheck the
   [composition tests](../../tests/plugin-summary-composition.test.ts) and
-  [profile and pre-normalization recall controls](../../tests/recall.test.ts). Summary analysis still
-  triggers exact-original storage when it previously required recovery; append its receipt to the
-  full profile view and reuse an already saved ID. Equality/expansion or required-save failure must
-  retain the original; `raw: false` keeps the full profile view without storage. Profiles with no
-  summary trigger retain only previous opt-in persistence. This is a legacy adapter change, not
-  new native interception or installed-host qualification.
+  [profile and pre-normalization recall controls](../../tests/recall.test.ts). All changes
+  require verified storage. Disabling it keeps the original text. Summary analysis
+  still determines whether the profile needs a recall suffix.
 - Default `automatic` routing changes model-visible text for native glob/grep/read, eligible bash and MCP `content[]` text blocks without user configuration; MCP changes replace `output.content`, never `structuredContent` or non-text blocks. Run [automatic plugin tests](../../tests/automatic-plugin.test.ts) and [automatic core tests](../../tests/automatic-core.test.ts).
 - MCP argument snapshots affect admission for all automatic MCP profiles. Nested changes during raw persistence must suppress replacement; an initially unsupported or over-limit argument tree preserves the original before processing or saving. Run the nested-mutation, unchanged-control and bounded-argument cases in the automatic plugin tests. Never freeze or modify caller-owned argument objects.
 - Options are user configuration data; raw option/threshold changes affect local serialized records, save frequency, and replacement suppression on storage errors; run [raw tests](../../tests/raw.test.ts).

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { isDeepStrictEqual } from "node:util";
+import { withRecovery } from "../with-recovery.mjs";
 import { checkEvidence } from "./evidence.mjs";
 
 export const WARMUPS = 20, SAMPLES = 100;
@@ -37,11 +38,20 @@ export async function measureCapture(spec, capture, { filter, createAfterHook })
   const input = { tool: "bash", args: { command: capture.command } };
   const metadata = Object.freeze({ exit: capture.exitCode, truncated: capture.complete ? false : undefined, output: capture.output });
   const beforeInput = structuredClone(input), beforeMetadata = structuredClone(metadata);
+  // Preserve the historical timing field for the explicit no-storage control.
+  // Qualify the actual reduced bytes separately with the recovery path enabled.
+  await withRecovery(async options => {
+    const output = { title: spec.id, output: capture.output, metadata };
+    await createAfterHook(options)(input, output);
+    assert.equal(output.output, expected, `${spec.id}: ADAPTER_CORE_DISAGREE`);
+    assert.deepEqual(output, { title: spec.id, output: expected, metadata: beforeMetadata });
+    assert.deepEqual(input, beforeInput);
+  });
   const adapter = await sample(async () => {
     const output = { title: spec.id, output: capture.output, metadata };
     await hook(input, output); return output;
   }, (actual) => {
-    assert.equal(actual.output, expected, `${spec.id}: ADAPTER_CORE_DISAGREE`);
+    assert.equal(actual.output, capture.output, `${spec.id}: RAW_DISABLED_CHANGED_OUTPUT`);
     assert.ok(isDeepStrictEqual(input, beforeInput) && isDeepStrictEqual(actual.metadata, beforeMetadata), `${spec.id}: EXECUTION_FACTS_CHANGED`);
     assert.equal(actual.title, spec.id);
   }, true);

@@ -1,4 +1,5 @@
 // Native fixture utility only: no upstream execution, historical replay or latency sampling.
+import { withRecovery } from "./with-recovery.mjs";
 import { createHash } from "node:crypto";
 import { lstat, readFile, realpath } from "node:fs/promises";
 import path from "node:path";
@@ -68,9 +69,11 @@ export async function evaluateUtilityCorpus({ root, filter, createAfterHook }) {
         truncated: item.complete ? false : undefined, output: item.originalText,
       } };
       const inputBefore = structuredClone(input), outputBefore = structuredClone(output);
-      const hook = createAfterHook({ raw: false });
-      demand(typeof hook === "function", "INVALID_AFTER_HOOK", id);
-      await hook(input, output);
+      await withRecovery(async options => {
+        const hook = createAfterHook(options);
+        demand(typeof hook === "function", "INVALID_AFTER_HOOK", id);
+        await hook(input, output);
+      });
       demand(output.output === item.expectedText, "HOOK_GOLDEN_MISMATCH", id);
       demand(isDeepStrictEqual(input, inputBefore)
         && isDeepStrictEqual(output, { ...outputBefore, output: output.output }), "EXECUTION_FACTS_CHANGED", id);

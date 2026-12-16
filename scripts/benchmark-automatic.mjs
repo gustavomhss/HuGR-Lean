@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-/** Compiled automatic native-view latency: default filterAutomatic and raw-off createAfterHook, never a model-cost estimate. */
+/** Compiled automatic native-view latency: default filterAutomatic and verified recovery createAfterHook, never a model-cost estimate. */
+import { withRecoverySamples } from "./with-recovery.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { access, readFile } from "node:fs/promises";
@@ -315,7 +316,7 @@ export async function runAutomaticBenchmark() {
     for (const name of ONLY) assert.ok(known.some((family) => family.id === name) || cases.some((entry) => entry.name === name), `BENCH_ONLY: unknown case or family ${name}`);
     cases.splice(0, cases.length, ...cases.filter((entry) => ONLY.includes(entry.name) || ONLY.includes(entry.family)));
   }
-  const hook = createAfterHook({ raw: false }); // Actual compiled adapter, automatic default on; no injected engine or raw store.
+  const disabled = createAfterHook({ raw: false });
   const rows = [];
   for (const entry of cases) {
     const baseline = filterAutomatic(entry.observation); // Default options and registry.
@@ -323,32 +324,36 @@ export async function runAutomaticBenchmark() {
     const core = await measure(() => filterAutomatic(entry.observation), (result) => {
       assert.equal(checkCore(entry, result), expectedText, `${entry.name}: nondeterministic core result`);
     });
-    const adapter = await measure(async () => {
+    const off = entry.fresh();
+    await disabled(entry.input, off);
+    assert.equal(entry.visible(off), entry.observation.output);
+    entry.untouched(off, false);
+    const adapter = await withRecoverySamples(createAfterHook, hook => measure(async () => {
       const output = entry.fresh();
       await hook(entry.input, output);
       return output;
     }, (output) => {
       assert.equal(entry.visible(output), expectedText, `${entry.name}: adapter output differs from default core`);
       entry.untouched(output, baseline.status === "reduced");
-    }, true);
+    }, true));
     const budget = BUDGETS[entry.budgetClass];
     rows.push({ name: entry.name, family: entry.family, sizeClass: entry.sizeClass, carrier: entry.carrier, tool: entry.tool, source: entry.source,
       scale: entry.scale, intended: entry.expected, status: baseline.status, reason: baseline.reason, profile: baseline.profile ?? null,
       inputBytes: baseline.inputBytes, outputBytes: baseline.outputBytes, savedBytes: baseline.inputBytes - baseline.outputBytes,
       savingsPercent: baseline.inputBytes ? (1 - baseline.outputBytes / baseline.inputBytes) * 100 : 0,
-      core, adapterRawOff: adapter,
+      core, adapterVerified: adapter,
       budget: { class: entry.budgetClass, coreLimitMs: budget.core, adapterLimitMs: budget.adapter,
         coreP95Ms: core.wallMs.p95, adapterP95Ms: adapter.wallMs.p95,
         coreMet: core.wallMs.p95 <= budget.core, adapterMet: adapter.wallMs.p95 <= budget.adapter } });
   }
   const cpus = os.cpus();
-  return { schema: "hugr-lean/benchmark-automatic/1", recordedAt: new Date().toISOString(), commit: commit(),
+  return { schema: "hugr-lean/benchmark-automatic/2", recordedAt: new Date().toISOString(), commit: commit(),
     environment: { node: process.version, v8: process.versions.v8, platform: process.platform, arch: process.arch,
       os: { type: os.type(), release: os.release(), version: os.version() }, cpu: cpus[0]?.model ?? null, logicalCpus: cpus.length,
       memoryBytes: os.totalmem(), runner: { os: process.env.RUNNER_OS ?? null, arch: process.env.RUNNER_ARCH ?? null,
         image: process.env.ImageOS ?? null, imageVersion: process.env.ImageVersion ?? null, runId: process.env.GITHUB_RUN_ID ?? null } },
     method: { warmups: WARMUPS, samples: SAMPLES, percentiles: "nearest rank",
-      timing: "core: synchronous default filterAutomatic; adapter: fresh host result + awaited createAfterHook({raw:false}); no I/O/startup/model",
+      timing: "Core runs synchronously. Each adapter sample includes a fresh hook, empty local store and required write/readback. Cleanup and the disabled-store control run outside timing.",
       workloads: "real capture shapes scaled by whole records/replicas with unique ids/refs/paths to the largest size <= target UTF-8 bytes",
       budgets: "existing default-path p95 budgets (core 5/25 ms, adapter 10/35 ms at 256 KiB/1 MiB); reported only, never a failure",
       caveat: "glob/grep/ps sizes exceed what a host usually returns untruncated; they measure reducer cost on the admitted grammar" },

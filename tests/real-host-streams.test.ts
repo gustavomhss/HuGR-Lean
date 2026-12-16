@@ -99,7 +99,7 @@ for (const raw of [true, false]) for (const fails of [false, true]) {
         if (fails) throw injected;
         const input = { tool: "bash", callID: "mock-call", args: { command: scenario.command, description: "Local deterministic boundary probe", timeout: 30000 } };
         const output = { title: "mock title", output: text, metadata: { exit: 0, truncated: false, output: text } };
-        const rows = [{ kind: "loaded", hookPresent: true, options: { enabled: true, raw: false } },
+        const rows = [{ kind: "loaded", hookPresent: true, options: { enabled: true } },
           { kind: "before", input, boundary: output, originalSha256: createHash("sha256").update(text).digest("hex") },
           { kind: "after", input, boundary: output, hookElapsedMs: 0 }];
         await writeFile(path.join(directory, "observer.jsonl"), rows.map((row) => JSON.stringify(row)).join("\n"));

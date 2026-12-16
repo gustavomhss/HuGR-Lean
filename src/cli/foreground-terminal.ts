@@ -1,3 +1,4 @@
+import { RawStore } from "../raw/index.js";
 import { spawn, spawnSync } from "node:child_process";
 import { accessSync, constants, fstatSync } from "node:fs";
 import { constants as osConstants } from "node:os";
@@ -19,6 +20,8 @@ export type TerminalReport = {
 };
 export type TerminalDocumentReport = Omit<TerminalReport, "knownLine" | "reduce"> & {
   knownLine?: never;
+  /** The report verifies a stored original or a self-contained inverse itself. */
+  verifiedRecovery?: true;
   reduce(output: string): string | undefined | Promise<string | undefined>;
   document?: { maxBytes: number; idleMs: number; replyMs: number; stderr?: "inherit" };
 };
@@ -129,7 +132,12 @@ function relayOutput(report: TerminalReport) {
         let filtered: string | undefined;
         try {
           const original = Buffer.concat(chunks, size);
-          filtered = report.reduce(new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(original));
+          const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(original);
+          const candidate = report.reduce(text);
+          if (candidate !== undefined && Buffer.byteLength(candidate) < original.length) {
+            await new RawStore().putVerified(text);
+            filtered = candidate;
+          }
           if (filtered !== undefined && forwarded) {
             const bytes = Buffer.from(filtered);
             if (bytes.subarray(0, forwarded).equals(original.subarray(0, forwarded))) {
@@ -172,7 +180,14 @@ async function replyToDocument(reply: Duplex, chunks: readonly Buffer[], report:
         const original = Buffer.concat(chunks);
         const decoded = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(original);
         if (!Buffer.from(decoded, "utf8").equals(original)) { reply.end(); return false; }
-        const view = await Promise.race([Promise.resolve(report.reduce(decoded)), expired, cancelled]);
+        const reduce = async () => {
+          const candidate = await report.reduce(decoded);
+          if (candidate && !report.verifiedRecovery && Buffer.byteLength(candidate) < original.length) {
+            await new RawStore().putVerified(decoded);
+          }
+          return candidate;
+        };
+        const view = await Promise.race([reduce(), expired, cancelled]);
         abandoned = view === deadline;
         const bytes = view === undefined || view === deadline ? undefined : Buffer.from(view);
         if (bytes?.length && bytes.length < original.length) {

@@ -1,3 +1,4 @@
+import { RawStore } from "../raw/index.js";
 import type { filterAutomatic } from "../core/automatic.js";
 import { scanJson, scanned } from "../core/structured-json.js";
 
@@ -130,7 +131,7 @@ function readPacket(input: Record<string, unknown>, output: Record<string, unkno
 
 /** OpenCode 1.18.17 passes native decoded MCP content BEFORE host text joining/truncation. */
 export async function filterMcpResult(input: Record<string, unknown>, output: Record<string, unknown>,
-  process: typeof filterAutomatic, maxInputBytes: number | undefined, save?: (text: string) => Promise<unknown>): Promise<void> {
+  process: typeof filterAutomatic, maxInputBytes: number | undefined, save: (text: string) => Promise<unknown> = text => new RawStore().putVerified(text)): Promise<void> {
   const limit = maxInputBytes ?? 4 * 1024 * 1024;
   if (!Number.isSafeInteger(limit) || limit < 1024 * 1024 || limit > 16 * 1024 * 1024) return;
   const packet = readPacket(input, output, limit);
@@ -154,7 +155,7 @@ export async function filterMcpResult(input: Record<string, unknown>, output: Re
   const after = segments.map(({ index, text }) => candidates.get(index) ?? text).join("\n\n");
   const afterBytes = Buffer.byteLength(after, "utf8");
   if (afterBytes >= beforeBytes) return;
-  if (save && beforeBytes - afterBytes >= 1024 && (beforeBytes - afterBytes) / beforeBytes >= 0.1) await save(original);
+  await save(original);
   // Revalidate the live packet in full: the host may have changed anything while persistence awaited.
   // Commit only when it is still the same array, every slot is the validated block and all text is unchanged.
   const live = readPacket(input, output, limit);

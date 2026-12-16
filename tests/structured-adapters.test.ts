@@ -120,16 +120,16 @@ test("unsupported output and structured filter failures preserve text", async ()
   assert.equal(failed.output, original);
 });
 
-test("structured raw persistence keeps existing thresholds and failure preservation", async () => {
-  const stored: string[] = [], raw = { put: async (text: string) => { stored.push(text); return "id"; } };
+test("structured persistence covers small and large changes and preserves on failure", async () => {
+  const stored: string[] = [], raw = { putVerified: async (text: string) => { stored.push(text); return "id"; } };
   for (const text of [original, " ".repeat(2048) + cell]) {
     const output = native(text);
     await createAfterHook({ ...options, raw: {} }, { structuredFilter, raw })(input, output);
     assert.equal(output.output, cell);
   }
-  assert.deepEqual(stored, [" ".repeat(2048) + cell]);
+  assert.deepEqual(stored, [original, " ".repeat(2048) + cell]);
   const output = native(stored[0]);
-  await createAfterHook({ ...options, raw: {} }, { structuredFilter, raw: { put: async () => { throw new Error("store failure"); } } })(input, output);
+  await createAfterHook({ ...options, raw: {} }, { structuredFilter, raw: { putVerified: async () => { throw new Error("store failure"); } } })(input, output);
   assert.equal(output.output, stored[0]);
 });
 

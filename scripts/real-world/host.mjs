@@ -10,7 +10,7 @@ import { isolatedEnvironment, runProcess, runScenario } from "../opencode-bounda
 
 const SOURCE = "69607794cbb2a3ce6707a509777ac648aa859bdd";
 const HOST_VERSION = "1.18.17";
-const OPTIONS = { enabled: true, raw: false };
+const OPTIONS = { enabled: true };
 const TOOL_TIMEOUT = 30000;
 const issuedArguments = (command) => ({ command, description: "Local deterministic boundary probe", timeout: TOOL_TIMEOUT });
 const STAGED = "host-staged-café.txt", UNTRACKED = "host-untracked-🔥.txt";

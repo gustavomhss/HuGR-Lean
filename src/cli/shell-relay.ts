@@ -1,3 +1,4 @@
+import { RawStore } from "../raw/index.js";
 import { Socket } from "node:net";
 import type { Writable } from "node:stream";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -26,14 +27,30 @@ function decode(chunks: readonly Buffer[], size: number): string {
   return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(Buffer.concat(chunks, size));
 }
 
-function reduced(command: string, chunks: readonly Buffer[], size: number): string | undefined {
+// A single shared path and every numbered match can be expanded exactly.
+function exactSearch(original: string, view: string): boolean {
+  const at = view.indexOf("\n");
+  if (at < 1 || view[at - 1] !== ":" || !view.endsWith("\n")) return false;
+  const path = view.slice(0, at);
+  let offset = 0;
+  for (const row of view.slice(at + 1, -1).split("\n")) {
+    if (!/^\d+:/.test(row) || !original.startsWith(path + row + "\n", offset)) return false;
+    offset += path.length + row.length + 1;
+  }
+  return offset === original.length;
+}
+
+async function reduced(command: string, chunks: readonly Buffer[], size: number): Promise<string | undefined> {
   try {
     const output = decode(chunks, size);
     const argv = tokenizeCommand(command);
     if (argv && admitKubectlPodsJson(argv)) return kubectlPodsJsonTerminalReport(argv)?.reduce(output);
     const result = filter({ source: "shell", command, output, termination: { kind: "exited", code: 0 },
       completeness: "complete", presentation: "unknown" });
-    if ("replacement" in result) return result.replacement;
+    if ("replacement" in result) {
+      if (result.profile !== "rg" || !exactSearch(output, result.replacement)) await new RawStore().putVerified(output);
+      return result.replacement;
+    }
   } catch {
     // Invalid UTF-8 or a filtering failure leaves the original bytes intact.
   }
@@ -182,8 +199,12 @@ async function relay(command: string, replicaSummary: boolean) {
     if (!passthrough && bun && stderr) {
       let replacement: ReturnType<typeof filterBunSession>;
       try {
-        replacement = filterBunSession(command, { stdout: decode(buffered, bytes),
-          stderr: decode(bufferedStderr, errBytes) }, code, true);
+        const source = { stdout: decode(buffered, bytes), stderr: decode(bufferedStderr, errBytes) };
+        const candidate = filterBunSession(command, source, code, true);
+        for (const stream of ["stdout", "stderr"] as const) {
+          if (candidate?.[stream] !== undefined) await new RawStore().putVerified(source[stream]);
+        }
+        replacement = candidate;
       } catch {
         // Preserve original bytes on decode or reduction failure.
       }
@@ -207,7 +228,7 @@ async function relay(command: string, replicaSummary: boolean) {
           }
         } catch { /* Invalid encoding, storage or recovery failure retains native bytes. */ }
         finally { clearTimeout(timer); }
-      } else if (code === 0 && !document) replacement = reduced(command, buffered, bytes);
+      } else if (code === 0 && !document) replacement = await reduced(command, buffered, bytes);
       if (replacement === undefined) await flush();
       else await forward(stdout, process.stdout, replacement);
     }

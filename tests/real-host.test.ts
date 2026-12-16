@@ -41,7 +41,7 @@ function specimen(original: string, model: string, command = gitCase.command, ex
   const after = { ...structuredClone(before), output: model };
   return {
     result: { command, requests: 2, modelResult: { content: model }, tool: { callID: input.callID, state: { status: "completed", input: input.args, ...structuredClone(after) } } },
-    rows: [{ kind: "loaded", hookPresent: true, options: { enabled: true, raw: false } },
+    rows: [{ kind: "loaded", hookPresent: true, options: { enabled: true } },
       { kind: "before", input: structuredClone(input), boundary: structuredClone(before), originalSha256: sha(original) },
       { kind: "after", input: structuredClone(input), boundary: structuredClone(after), hookElapsedMs: 0.25 }],
   };
@@ -52,7 +52,7 @@ test("native Git calibrates reduction oracle; no-op hook, wrong original and evi
   try {
     const { original } = await nativeGit(root);
     const output = { title: "native unit title", output: original, metadata: { exit: 0, truncated: false, output: original } };
-    await createAfterHook({ enabled: true, raw: false })({ tool: "bash", args: { command: "git status" } }, output);
+    await createAfterHook({ enabled: true, raw: { directory: path.join(root, "raw") } })({ tool: "bash", args: { command: "git status" } }, output);
     assert.ok(Buffer.byteLength(output.output) < Buffer.byteLength(original), "Native Git positive control must really reduce");
     const good = specimen(original, output.output);
     const facts = host.verifyHostScenario(gitCase, good.result, good.rows);

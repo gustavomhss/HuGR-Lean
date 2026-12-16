@@ -90,7 +90,7 @@ test("low-benefit TAP keeps the normal original path with no store call or fabri
     let stores = 0;
     const output = { title: "host-owned", output: original, metadata };
     const input = { tool: "bash", args };
-    await createAfterHook({ mode: "summarize" }, { raw: { put: async () => { stores++; throw new Error("must not store unchanged output"); } } })(input, output);
+    await createAfterHook({ mode: "summarize" }, { raw: { putVerified: async () => { stores++; throw new Error("must not store unchanged output"); } } })(input, output);
     assert.equal(output.output, original);
     assert.equal(stores, 0);
     assert.equal(input.args, args);
@@ -105,7 +105,7 @@ test("eligible TAP preserves original on storage failure, disabled raw and lossl
   for (const options of [{}, { raw: false as const }, { mode: "lossless" as const }]) {
     let stores = 0;
     const output = { output: original, metadata };
-    await createAfterHook({ mode: "summarize", ...options }, { raw: { put: async () => { stores++; throw new Error("unavailable"); } } })(
+    await createAfterHook({ mode: "summarize", ...options }, { raw: { putVerified: async () => { stores++; throw new Error("unavailable"); } } })(
       { tool: "bash", args }, output);
     assert.equal(output.output, original);
     assert.equal(stores, Object.keys(options).length ? 0 : 1);

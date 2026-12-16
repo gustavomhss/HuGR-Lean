@@ -16,9 +16,8 @@ Local exact-string recovery, exposed through `hugr-lean/raw`; [index.ts](index.t
   cleanup failures. Automatic recovery needs a validated owner whose PID probe returns `ESRCH`,
   not an old timestamp; see [failure behavior](MANUAL.md#publication-eviction-and-failure-recovery).
 - POSIX checks current-user ownership and 0700/0600 modes; callers restrict directory ACLs on every OS. Mode checks do not establish extended-ACL isolation or defeat hostile directory swaps.
-- OpenCode summarize mode enables storage/eviction by default for lossy summaries. Lossless mode
-  keeps storage off unless explicitly configured and uses material-save thresholds. The standalone
-  `RawStore` defaults to no eviction; see [adapter manual](../opencode/MANUAL.md).
+- Both OpenCode modes verify local storage before changing text and default to
+  no eviction. See the [adapter manual](../opencode/MANUAL.md).
 - Records are unencrypted and may contain secrets. TTL/eviction is temporary retention, not an
   archive or secure erase. See [security guidance](../../SECURITY.md).
 
