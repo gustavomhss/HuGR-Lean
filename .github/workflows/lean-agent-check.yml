@@ -8,6 +8,14 @@ on:
         description: Run one bounded paired study with optional original reads
         type: boolean
         default: false
+      named:
+        description: Supplementary known-name tasks (requires selective and repository)
+        type: boolean
+        default: false
+      selective:
+        description: Compare frozen originals, full recall and selective recall using npm 0.15.0
+        type: boolean
+        default: false
       repository:
         description: Select public Lean repository reports instead of generated checkout reports
         type: boolean
@@ -89,8 +97,19 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: ${{ inputs.repository && '24.24.0' || '22.17.1' }}
+      - name: Verify published 0.15.0 and stage frozen public reports
+        if: inputs.selective
+        run: |
+          curl -fsSL https://registry.npmjs.org/hugr-lean/-/hugr-lean-0.15.0.tgz -o "$RUNNER_TEMP/lean.tgz"
+          echo "65f2dc8049ad99bd7b3186a8da726a69fc65b97e8093744005df2c8a77355781  $RUNNER_TEMP/lean.tgz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/lean.tgz" -C "$RUNNER_TEMP"
+          node scripts/agent-tasks/check.mjs
+          node scripts/agent-tasks/replay.mjs
+          node scripts/agent-tasks/check-selective.mjs "$RUNNER_TEMP/package/dist/cli/index.js"
+          mkdir "$RUNNER_TEMP/reports"
+          cp "docs/benchmark/agent-tasks/${{ inputs.repository && 'repository/' || '' }}captures.json" "$RUNNER_TEMP/reports/"
       - name: Capture public repository tests and compare both CLIs
-        if: inputs.repository
+        if: inputs.repository && !inputs.selective
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           npm run build
@@ -100,7 +119,7 @@ jobs:
           tar -xzf "$RUNNER_TEMP/cli.tgz" -C "$RUNNER_TEMP"
           node scripts/agent-tasks/capture-repository.mjs "$RUNNER_TEMP/reports" "$RUNNER_TEMP/package/dist/cli/index.js"
       - name: Capture published CLI reports and check accounting
-        if: ${{ !inputs.repository }}
+        if: ${{ !inputs.repository && !inputs.selective }}
         run: |
           cd "$RUNNER_TEMP"
           curl -fsSL https://registry.npmjs.org/hugr-lean/-/hugr-lean-0.11.0.tgz -o published.tgz
@@ -110,7 +129,7 @@ jobs:
           node "$GITHUB_WORKSPACE/scripts/agent-tasks/check.mjs"
           HUGR_LEAN_REAL_SHELL=/bin/bash node "$GITHUB_WORKSPACE/scripts/agent-tasks/prepare.mjs" "$RUNNER_TEMP/smoke"
       - name: Use frozen inputs for decision trials
-        if: ${{ !inputs.repository }}
+        if: ${{ !inputs.repository && !inputs.selective }}
         run: |
           mkdir "$RUNNER_TEMP/reports"
           mv "$RUNNER_TEMP/smoke" "$RUNNER_TEMP/reports/smoke"
@@ -118,7 +137,18 @@ jobs:
       - name: Collect paired decisions with optional original reads
         env:
           OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
-        run: node scripts/agent-tasks/collect.mjs "$RUNNER_TEMP/reports" ${{ inputs.repository && '--repository' || '--labeled' }}
+          NAMED: ${{ inputs.named }}
+          SELECTIVE: ${{ inputs.selective }}
+        run: |
+          extra=()
+          if [[ "$SELECTIVE" == true ]]; then
+            extra=(--selective "$RUNNER_TEMP/package/dist/cli/index.js")
+          fi
+          if [[ "$NAMED" == true ]]; then
+            test "$SELECTIVE" = true
+            extra+=(--named)
+          fi
+          node scripts/agent-tasks/collect.mjs "$RUNNER_TEMP/reports" ${{ inputs.repository && '--repository' || '--labeled' }} "${extra[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

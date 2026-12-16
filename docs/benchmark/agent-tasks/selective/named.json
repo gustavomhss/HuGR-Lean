@@ -1,0 +1,1298 @@
+{
+  "receipts": {
+    "core": {
+      "id": "f47baad039d421ae8d08dee7afff2fdf",
+      "line": "{\"id\":\"f47baad039d421ae8d08dee7afff2fdf\",\"recall\":\"hugr-lean recall f47baad039d421ae8d08dee7afff2fdf\",\"help\":\"hugr-lean recall --help\"}\n"
+    },
+    "boundaries": {
+      "id": "93f656e1dae325b0019beea7ca23228f",
+      "line": "{\"id\":\"93f656e1dae325b0019beea7ca23228f\",\"recall\":\"hugr-lean recall 93f656e1dae325b0019beea7ca23228f\",\"help\":\"hugr-lean recall --help\"}\n"
+    },
+    "candidate": {
+      "id": "8785dfe6e002f68294e3c9606874ba4e",
+      "line": "{\"id\":\"8785dfe6e002f68294e3c9606874ba4e\",\"recall\":\"hugr-lean recall 8785dfe6e002f68294e3c9606874ba4e\",\"help\":\"hugr-lean recall --help\"}\n"
+    }
+  },
+  "calls": {
+    "firstcore-1-selective-0": {
+      "requestSha256": "a2dc4b0aeb63aa5e1d883ee287b8c2a3d70c57e1f54cb389072de0fa88fcd276",
+      "id": "gen-1797448843-VJVEZyVueRGfa4pGYrCC",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 346,
+        "completion_tokens": 75,
+        "total_tokens": 421,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 62,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"query\":\"core\",\"test\":\"source slices preserve\"}",
+      "requestMs": 1857
+    },
+    "firstcore-1-selective-1": {
+      "requestSha256": "3919098e257727535421fbe31ed00584ff23a5e79235676b07c5ecaa1531c046",
+      "id": "gen-1797448847-XDiwc5nC2h6UezznkMyd",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 465,
+        "completion_tokens": 70,
+        "total_tokens": 535,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 56,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\":1.326061}",
+      "requestMs": 2463
+    },
+    "firstcore-1-original-0": {
+      "requestSha256": "58febd67c428689421def4db4a72ec2558a145e3db02907e08cbc8bc786805c6",
+      "id": "gen-1797448851-zmKNlBvfxJ9DWdv1mEYU",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 833,
+        "completion_tokens": 127,
+        "total_tokens": 960,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 112,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\": 1.326061}",
+      "requestMs": 4579
+    },
+    "firstcore-1-lean-0": {
+      "requestSha256": "0b5d28771ceac67dee39e60a460e3b8056cb90da7b37301bb884c69fc836b28f",
+      "id": "gen-1797448855-j1KslbP2DEmGLJTxDgbN",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 267,
+        "completion_tokens": 69,
+        "total_tokens": 336,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 62,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"original\":\"core\"}",
+      "requestMs": 2760
+    },
+    "firstcore-1-lean-1": {
+      "requestSha256": "31d137bf39567edf55d026566dc37c97b6bbe3e78ceb7e629ce4408d3c497643",
+      "id": "gen-1797448859-DExzAFsEEpFXEt55UfUA",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 930,
+        "completion_tokens": 131,
+        "total_tokens": 1061,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 116,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\": 1.326061}",
+      "requestMs": 2918
+    },
+    "lastcore-1-lean-0": {
+      "requestSha256": "035f33e8ee5d9ce3ab81cdbbe29d66ad09c004bfd9e6b2accfc23a3d6d681772",
+      "id": "gen-1797448863-7u4Dh4Nk6jDQeWg2ahzn",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 270,
+        "completion_tokens": 72,
+        "total_tokens": 342,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 65,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"original\":\"core\"}",
+      "requestMs": 2698
+    },
+    "lastcore-1-lean-1": {
+      "requestSha256": "9fd48703b86d34a8f75331aa3861ab0507149ea0f682c05c4415c7c6a836760c",
+      "id": "gen-1797448867-Suc4ozqZjmZCVtZcBGOe",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 933,
+        "completion_tokens": 132,
+        "total_tokens": 1065,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 117,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\": 0.198047}",
+      "requestMs": 3526
+    },
+    "lastcore-1-selective-0": {
+      "requestSha256": "a3fdf96c066bac620dcd8538decc5c65cbb6307e4198f31c612109824c037aec",
+      "id": "gen-1797448871-KiiFn9h5go2LO0Gbrslu",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 349,
+        "completion_tokens": 66,
+        "total_tokens": 415,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 50,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"query\":\"core\",\"test\":\"strictly smaller SGR baseline\"}",
+      "requestMs": 2291
+    },
+    "lastcore-1-selective-1": {
+      "requestSha256": "785cf668232149eaa7341a54615a31f95375179db8fd48a8490e31acc22f3d94",
+      "id": "gen-1797448875-T9bOiH3t7IWUJkaI8rrd",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 473,
+        "completion_tokens": 120,
+        "total_tokens": 593,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 106,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\":0.198047}",
+      "requestMs": 4755
+    },
+    "lastcore-1-original-0": {
+      "requestSha256": "31ed0aefd577e0544ffd0d63ba71b01eadd57db239349ca22a1d34eb215f8d1a",
+      "id": "gen-1797448880-whrbf5VrPK0zshuMkLxu",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 836,
+        "completion_tokens": 113,
+        "total_tokens": 949,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 99,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\":0.198047}",
+      "requestMs": 3043
+    },
+    "firstboundaries-1-original-0": {
+      "requestSha256": "02a9c3da18f402c8afc7db32cbf9977cbcbda665eed96394401a5a3b6cd5d0da",
+      "id": "gen-1797448884-D8BpbKwEOwmPMkV4iZn7",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 445,
+        "completion_tokens": 120,
+        "total_tokens": 565,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 106,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\": 1.70132}",
+      "requestMs": 4629
+    },
+    "firstboundaries-1-lean-0": {
+      "requestSha256": "c46fd3323fed216a360455276d710e6427393eb9423770a76c00a0c8053364c0",
+      "id": "gen-1797448889-jVSpY7xP1TuUc0W9Wzf2",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 274,
+        "completion_tokens": 82,
+        "total_tokens": 356,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 74,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"original\":\"boundaries\"}",
+      "requestMs": 2180
+    },
+    "firstboundaries-1-lean-1": {
+      "requestSha256": "23ab374f3df26e1680771b55aab1dd25570fc8976dbc24115ea4b511ae2dc4a9",
+      "id": "gen-1797448893-fvHZDIvNlTzeNis4s7z6",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 548,
+        "completion_tokens": 105,
+        "total_tokens": 653,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 91,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\": 1.70132}",
+      "requestMs": 3585
+    },
+    "firstboundaries-1-selective-0": {
+      "requestSha256": "8019a68f90310adee047c992982c4feb0b83ea183b02471a5b3845db9e2c1420",
+      "id": "gen-1797448897-KElmYppmcP4GOxXZYaJl",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 353,
+        "completion_tokens": 114,
+        "total_tokens": 467,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 98,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"query\":\"boundaries\",\"test\":\"literal invocations keep\"}",
+      "requestMs": 3695
+    },
+    "firstboundaries-1-selective-1": {
+      "requestSha256": "5b4da9b9b8fad5868bd76dd9e4d064811a96dc534a7df5254a399ec73b0a6c5a",
+      "id": "gen-1797448901-pjMuTVIGzN2ZfMTiNN15",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 469,
+        "completion_tokens": 67,
+        "total_tokens": 536,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 54,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\":1.70132}",
+      "requestMs": 2035
+    },
+    "lastboundaries-1-selective-0": {
+      "requestSha256": "8324143c4e632864f19af2595770c5500c02443dab28fc37995b6a0a652ab402",
+      "id": "gen-1797448905-5pmM6w4LxekAusmfwh4o",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 351,
+        "completion_tokens": 77,
+        "total_tokens": 428,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 63,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"query\":\"boundaries\",\"test\":\"generator scans only\"}",
+      "requestMs": 3325
+    },
+    "lastboundaries-1-selective-1": {
+      "requestSha256": "088a588cff1151cd2d4174366464d3538c58824274ba23ec42a0e9b400304624",
+      "id": "gen-1797448909-7rcDiSiohWrMRksGnCX5",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 466,
+        "completion_tokens": 121,
+        "total_tokens": 587,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 106,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\": 2.002978}",
+      "requestMs": 2602
+    },
+    "lastboundaries-1-lean-0": {
+      "requestSha256": "01e0f92ba0677cb037f2bd8a20d2e11e5f0d67b8f2bdad31021fdaace95680bc",
+      "id": "gen-1797448913-1vWlzLuHKICsd1iv2BjP",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 272,
+        "completion_tokens": 73,
+        "total_tokens": 345,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 65,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"original\":\"boundaries\"}",
+      "requestMs": 5188
+    },
+    "lastboundaries-1-lean-1": {
+      "requestSha256": "7412bf5609e962c7e8f8ca3be7fe40c1ee8c2702cd95a1db1c739e19fb02ebee",
+      "id": "gen-1797448918-V0hAhlgdxHH41KYxSUgv",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 546,
+        "completion_tokens": 192,
+        "total_tokens": 738,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 177,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\": 2.002978}",
+      "requestMs": 6588
+    },
+    "lastboundaries-1-original-0": {
+      "requestSha256": "ab74758e0cce7d5b8728e30b219e063a634659268778346e982ed3ff852f09b6",
+      "id": "gen-1797448925-4XGk66BHp9g06kwgETvU",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 443,
+        "completion_tokens": 123,
+        "total_tokens": 566,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 108,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\": 2.002978}",
+      "requestMs": 5446
+    },
+    "firstcore-2-lean-0": {
+      "requestSha256": "0b5d28771ceac67dee39e60a460e3b8056cb90da7b37301bb884c69fc836b28f",
+      "id": "gen-1797448930-xaOkIgF6Mcj9huZHNt9Z",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 267,
+        "completion_tokens": 69,
+        "total_tokens": 336,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 62,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"original\":\"core\"}",
+      "requestMs": 2306
+    },
+    "firstcore-2-lean-1": {
+      "requestSha256": "31d137bf39567edf55d026566dc37c97b6bbe3e78ceb7e629ce4408d3c497643",
+      "id": "gen-1797448934-hhIKgCxEIYmtOqA516kO",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 930,
+        "completion_tokens": 117,
+        "total_tokens": 1047,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 103,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\":1.326061}",
+      "requestMs": 3361
+    },
+    "firstcore-2-original-0": {
+      "requestSha256": "58febd67c428689421def4db4a72ec2558a145e3db02907e08cbc8bc786805c6",
+      "id": "gen-1797448938-BmjTzP0trtkpAxQ1jffX",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 833,
+        "completion_tokens": 127,
+        "total_tokens": 960,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 112,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\": 1.326061}",
+      "requestMs": 2468
+    },
+    "firstcore-2-selective-0": {
+      "requestSha256": "a2dc4b0aeb63aa5e1d883ee287b8c2a3d70c57e1f54cb389072de0fa88fcd276",
+      "id": "gen-1797448942-nLgWOITPELAiSNF8uNZz",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 346,
+        "completion_tokens": 77,
+        "total_tokens": 423,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 64,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"query\":\"core\",\"test\":\"source slices preserve\"}",
+      "requestMs": 2963
+    },
+    "firstcore-2-selective-1": {
+      "requestSha256": "3919098e257727535421fbe31ed00584ff23a5e79235676b07c5ecaa1531c046",
+      "id": "gen-1797448946-gAGAV8DCaGVVpjAFKRPp",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 465,
+        "completion_tokens": 94,
+        "total_tokens": 559,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 80,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\":1.326061}",
+      "requestMs": 3174
+    },
+    "lastcore-2-original-0": {
+      "requestSha256": "31ed0aefd577e0544ffd0d63ba71b01eadd57db239349ca22a1d34eb215f8d1a",
+      "id": "gen-1797448950-f8bhGT8KvcRZyhmTJNUV",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 836,
+        "completion_tokens": 106,
+        "total_tokens": 942,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 92,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\":0.198047}",
+      "requestMs": 2550
+    },
+    "lastcore-2-selective-0": {
+      "requestSha256": "a3fdf96c066bac620dcd8538decc5c65cbb6307e4198f31c612109824c037aec",
+      "id": "gen-1797448954-mD47q0TyVSCUFJHjc4pl",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 349,
+        "completion_tokens": 86,
+        "total_tokens": 435,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 70,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"query\":\"core\",\"test\":\"strictly smaller SGR baseline\"}",
+      "requestMs": 3339
+    },
+    "lastcore-2-selective-1": {
+      "requestSha256": "785cf668232149eaa7341a54615a31f95375179db8fd48a8490e31acc22f3d94",
+      "id": "gen-1797448958-ANXtmIFKPshfg2CfBJi1",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 473,
+        "completion_tokens": 115,
+        "total_tokens": 588,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 101,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\":0.198047}",
+      "requestMs": 4095
+    },
+    "lastcore-2-lean-0": {
+      "requestSha256": "035f33e8ee5d9ce3ab81cdbbe29d66ad09c004bfd9e6b2accfc23a3d6d681772",
+      "id": "gen-1797448962-Eq3ubovkvmG35ItrKpLJ",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 270,
+        "completion_tokens": 72,
+        "total_tokens": 342,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 65,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"original\":\"core\"}",
+      "requestMs": 2426
+    },
+    "lastcore-2-lean-1": {
+      "requestSha256": "9fd48703b86d34a8f75331aa3861ab0507149ea0f682c05c4415c7c6a836760c",
+      "id": "gen-1797448966-9fYplf9e4tmjKDigvNaa",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 933,
+        "completion_tokens": 132,
+        "total_tokens": 1065,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 117,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\": 0.198047}",
+      "requestMs": 3471
+    },
+    "firstboundaries-2-selective-0": {
+      "requestSha256": "8019a68f90310adee047c992982c4feb0b83ea183b02471a5b3845db9e2c1420",
+      "id": "gen-1797448970-L2e70XG6Own05IXz0OfF",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 353,
+        "completion_tokens": 80,
+        "total_tokens": 433,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 64,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"query\":\"boundaries\",\"test\":\"literal invocations keep\"}",
+      "requestMs": 3745
+    },
+    "firstboundaries-2-selective-1": {
+      "requestSha256": "5b4da9b9b8fad5868bd76dd9e4d064811a96dc534a7df5254a399ec73b0a6c5a",
+      "id": "gen-1797448974-yGVGaTIPeJM9PYbO6x0R",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 469,
+        "completion_tokens": 92,
+        "total_tokens": 561,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 78,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\": 1.70132}",
+      "requestMs": 5343
+    },
+    "firstboundaries-2-lean-0": {
+      "requestSha256": "c46fd3323fed216a360455276d710e6427393eb9423770a76c00a0c8053364c0",
+      "id": "gen-1797448979-7G9tbQ62w1vz24JbT5G8",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 274,
+        "completion_tokens": 95,
+        "total_tokens": 369,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 87,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"original\":\"boundaries\"}",
+      "requestMs": 2681
+    },
+    "firstboundaries-2-lean-1": {
+      "requestSha256": "23ab374f3df26e1680771b55aab1dd25570fc8976dbc24115ea4b511ae2dc4a9",
+      "id": "gen-1797448983-NoP60108SPElqXWNZir9",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 548,
+        "completion_tokens": 63,
+        "total_tokens": 611,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 50,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\":1.70132}",
+      "requestMs": 3166
+    },
+    "firstboundaries-2-original-0": {
+      "requestSha256": "02a9c3da18f402c8afc7db32cbf9977cbcbda665eed96394401a5a3b6cd5d0da",
+      "id": "gen-1797448987-t1qx0AMy0Ncu9IIG1dOA",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 445,
+        "completion_tokens": 120,
+        "total_tokens": 565,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 106,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\": 1.70132}",
+      "requestMs": 2334
+    },
+    "lastboundaries-2-original-0": {
+      "requestSha256": "ab74758e0cce7d5b8728e30b219e063a634659268778346e982ed3ff852f09b6",
+      "id": "gen-1797448991-kAWDDUxwbd0EEKqih7AL",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 443,
+        "completion_tokens": 124,
+        "total_tokens": 567,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 109,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\": 2.002978}",
+      "requestMs": 5029
+    },
+    "lastboundaries-2-lean-0": {
+      "requestSha256": "01e0f92ba0677cb037f2bd8a20d2e11e5f0d67b8f2bdad31021fdaace95680bc",
+      "id": "gen-1797448996-7YQMXczS1d3is0mclHEB",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 272,
+        "completion_tokens": 96,
+        "total_tokens": 368,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 88,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"original\":\"boundaries\"}",
+      "requestMs": 4476
+    },
+    "lastboundaries-2-lean-1": {
+      "requestSha256": "7412bf5609e962c7e8f8ca3be7fe40c1ee8c2702cd95a1db1c739e19fb02ebee",
+      "id": "gen-1797449001-O46FVv3118M88CAvKE8a",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 546,
+        "completion_tokens": 69,
+        "total_tokens": 615,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 55,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\":2.002978}",
+      "requestMs": 3456
+    },
+    "lastboundaries-2-selective-0": {
+      "requestSha256": "8324143c4e632864f19af2595770c5500c02443dab28fc37995b6a0a652ab402",
+      "id": "gen-1797449005-yNQoyReOLLuERAPJvWNn",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 351,
+        "completion_tokens": 114,
+        "total_tokens": 465,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 100,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"query\":\"boundaries\",\"test\":\"generator scans only\"}",
+      "requestMs": 5437
+    },
+    "lastboundaries-2-selective-1": {
+      "requestSha256": "088a588cff1151cd2d4174366464d3538c58824274ba23ec42a0e9b400304624",
+      "id": "gen-1797449010-oXHONKOgSGc0EAwLilcX",
+      "provider": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "usage": {
+        "prompt_tokens": 466,
+        "completion_tokens": 137,
+        "total_tokens": 603,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 122,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "content": "{\"ms\": 2.002978}",
+      "requestMs": 21722
+    }
+  }
+}

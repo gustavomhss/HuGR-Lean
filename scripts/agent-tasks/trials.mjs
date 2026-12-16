@@ -30,7 +30,7 @@ export function usage(u) {
   return { input: u.prompt_tokens, output: u.completion_tokens };
 }
 
-export async function trial(task, arm, captures, send, record, { labeled = false, instructions = system } = {}) {
+export async function trial(task, arm, captures, send, record, { labeled = false, instructions = system, lookup } = {}) {
   const messages = [{ role:'system', content:instructions }, { role:'user', content:task.question }];
   const read = (job, original) => {
     const data = captures[job];
@@ -56,6 +56,17 @@ export async function trial(task, arm, captures, send, record, { labeled = false
     let action;
     try { action = JSON.parse(reply.content); } catch { return 'invalid'; }
     if (action === null || typeof action !== 'object' || Array.isArray(action)) return 'invalid';
+    if (lookup && Object.hasOwn(action, 'query')) {
+      if (step === 3) return 'read-limit';
+      const job = action.query;
+      if (!record.reads.some(read => read.job === job)) return 'invalid';
+      const text = lookup(action);
+      if (text === undefined) return 'invalid';
+      messages.push({role:'assistant',content:reply.content},
+        {role:'user',content:job + ' | selected rows\n' + text});
+      record.reads.push({job, original:false, query:action, bytes:Buffer.byteLength(text)});
+      continue;
+    }
     const [key] = Object.keys(action);
     if (key !== 'read' && key !== 'original') {
       const required = task.required ?? (task.id === 'release' ? ['checkout','refunds'] : [task.start]);
