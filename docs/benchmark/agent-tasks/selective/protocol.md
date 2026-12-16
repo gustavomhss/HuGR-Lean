@@ -29,7 +29,11 @@ totals include instructions, replies, reasoning, requested rows, full rereads
 and repeated context. Local receipt counts are not added to provider totals.
 Report whether selective retrieval actually happened, even when unused.
 
-Use Meta Muse Ember 1.1 free via Meta on OpenRouter, temperature zero, 8,192
+The [initial Muse run](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49878876018/job/153708791324)
+stopped at HTTP 404 before receiving any generation. The free route had no
+endpoints. Keep that interruption separate and unscored. Start both cohorts
+from scratch on the same free Nvidia endpoint for all three conditions.
+Use `nvidia/nemotron-3-ultra-550b-a55b:free` via OpenRouter, temperature zero, 8,192
 completion tokens, four generations per trial and 48 calls maximum per cohort.
 Run four questions twice per condition, reversing all three arms on repetition
 two. Preserve the original versus Lean relative order. Rotate the position of
