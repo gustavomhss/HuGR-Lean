@@ -2,10 +2,10 @@
 
 ## Current delivery
 
-[Lean 0.15.0](RELEASE.md#candidate-status) is an unpublished candidate.
-It adds the optional `hugr-lean omni --` command. Lean installs and runs independently.
-The [0.14.0 publication receipt](DISTRIBUTION.md#published-0140--artifact-identity)
-identifies the latest verified archive.
+[Lean 0.15.0](RELEASE.md#current-publication--0150) is published on npm and GitHub.
+It adds selective recall, opt-in filter receipts and the optional `hugr-lean omni --`
+command. Lean installs and runs independently. The [publication receipt](DISTRIBUTION.md#published-0150--artifact-identity)
+identifies the verified archive and installed checks.
 
 ## Historical 0.12.1 publication
 
