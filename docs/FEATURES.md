@@ -1,7 +1,10 @@
 # Feature ledger
 
-**[Candidate 0.15.0](RELEASE.md#candidate-status)** · The optional `hugr-lean omni --` command
-uses a separately installed Omni for one noninteractive command. The candidate remains unpublished.
+**[Published 0.15.0](DISTRIBUTION.md#published-0150--artifact-identity)** ·
+[Selective recall](../README.md#inspect-a-saved-report) finds tests, error markers,
+reported durations and nearby lines in a saved original. `filter --receipt`
+identifies the report for that command. The optional `hugr-lean omni --` command
+uses a separately installed Omni for one noninteractive command.
 
 **[Published 0.14.0](DISTRIBUTION.md#published-0140--artifact-identity)** · Scoped activation, verified cleanup and local recovery
 with configurable 72-hour retention. See the [qualification plan](plans/LEAN-0140-QUALIFICATION.md).

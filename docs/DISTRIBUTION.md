@@ -2,12 +2,12 @@
 
 ## Current version and delivery source
 
-The unpublished 0.15.0 candidate keeps the standalone install. Standard CI and
+Lean 0.15.0 keeps the standalone install. Standard CI and
 release checks require no Omni installation, version, artifact or workflow.
 Users of the optional `omni` command install Omni separately in the same npm
 prefix or project. The two packages can be upgraded or removed independently.
 
-The latest verified publication is [v0.14.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.14.0). Run `hugr-lean doctor --agent` in
+The latest verified publication is [v0.15.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.15.0). Run `hugr-lean doctor --agent` in
 the agent’s normal shell tool and run the printed command in a separate call.
 The [repository study](benchmark/agent-tasks/repository/README.md) used the
 Node spec candidate. The [earlier CI studies](benchmark/agent-tasks/README.md)
@@ -15,6 +15,32 @@ used saved 0.11.0 reports.
 
 The [0.12.0 candidate](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49466968613)
 stopped at native CLI identity checks before publication. Its tag remains unchanged.
+
+## Published 0.15.0 — artifact identity
+
+- Tag [v0.15.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.15.0) points to [`b7c6ffd94ac14b995fa7c895ae97ac4189f11f47`](https://github.com/gustavomhss/HuGR-Lean/commit/b7c6ffd94ac14b995fa7c895ae97ac4189f11f47), tree `dd8593657a0babdfb81227c7103cfffa93162564`.
+- [Attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49852299080/attempts/1) passed Linux and Windows. GitHub [cancelled the macOS job](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49852299080/job/153614786456) before it acquired a runner. Packaging and publication were skipped.
+- [Attempt 2](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49852299080/attempts/2) resumed from the cancelled job on the same tag. It qualified the package, published it once and verified the registry download. [CI artifact 17029773489](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49852299080/artifacts/17029773489) has ZIP digest `sha256:67b5f380ffdde889592c1f54b7854f995b1b6a6316e15efc253f751e2c24f2d2`.
+- [npm hugr-lean@0.15.0](https://www.npmjs.com/package/hugr-lean/v/0.15.0) and [GitHub Release 485242003](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.15.0) served the same 471,668 bytes as the retained CI tarball.
+- Tarball SHA-256 `65f2dc8049ad99bd7b3186a8da726a69fc65b97e8093744005df2c8a77355781`.
+- [Registry metadata](https://registry.npmjs.org/hugr-lean/0.15.0) reports SHA-1 `063392af29af22f6897aa9037aa41c809899e251` and integrity `sha512-+PuWpF/W5dDA44XyFuesmexU4LdUt6bY0GLJOFMxLeN68ATAD15Vw12NU/ZV4MZDKeOXoQA3JdqB58S0aL6Img==`. The [provenance metadata](https://registry.npmjs.org/-/npm/v1/attestations/hugr-lean@0.15.0) matches the tarball, source commit, tag and workflow run.
+
+An isolated install of the registry archive on Intel macOS ran without Omni.
+On the [62-test TAP report](https://humangr.com/reference/engineering/lean-site-example/original.log),
+`filter --receipt` returned the same summary on stdout and the verified ID
+on stderr. With `o200k_base` the input measured 3,406 tokens, the summary
+54 and this optional receipt 62. The separate `--test "old protocol bookmarks" --context 0`
+reply measured 71 tokens. These counts cover the displayed data in this replay.
+They exclude prompts, model responses and the rest of the task.
+Queries by test name, reported duration, error marker, line and
+literal text left all 14,156 bytes intact. Both `recall` and `raw get`
+matched the input byte for byte. A nonzero exit preserved the full input
+and emitted no receipt.
+
+Twelve TAP and spec checks covered passing and failing runs on Node 22.17.1,
+24.24.0 and 26.15.0. Passing reports supplied their own recovery IDs.
+Failed reports passed through unchanged and were saved separately to test
+`lean_recall` against known errors. See the [query examples](https://github.com/gustavomhss/HuGR-Lean/blob/v0.15.0/README.md#inspect-a-saved-report).
 
 ## Published 0.14.0 — artifact identity
 
