@@ -1,6 +1,6 @@
 # Architecture and repository map
 
-This is a modular monolith: one MIT TypeScript package, zero runtime dependencies,
+This is a modular monolith: one MIT TypeScript package, one runtime dependency (`hugr-omni@0.1.0`),
 five production modules and two root compatibility/entrypoint files. Do not split
 it into services or separately deployed packages simply to reduce file counts.
 [Feature ledger](FEATURES.md) describes what is registered, native, research-only
@@ -166,8 +166,10 @@ after installing locked development dependencies. The normal root test suite run
 The architecture guard checks static imports/reexports (including import-equals), literal
 dynamic imports, local resolution, allowed module edges, full-path core composition seams,
 profile runtime imports into the named pure core helpers, runtime cycles and the pure-layer
-import boundary (named deterministic hash/IP functions only). External runtime imports must
-be explicit Node builtins; package aliases and absolute file imports are not alternate layer routes.
+import boundary (named deterministic hash/IP functions only). Only `src/cli/omni-executor.ts` imports the published `hugr-omni` package.
+Other external runtime imports must be explicit Node builtins. The CLI loads the executor on demand for
+supervised finite commands, the agent diagnostic and the optional activation compiler. Native shell and
+terminal paths retain their descriptor, IPC and process group contracts.
 The native CLI guard also rejects known harness-specific entry filenames and host hook,
 rewrite and policy protocol symbols. Mutation fixtures exercise these violations. This is a
 regression tripwire, not an exhaustive semantic detector. This is source analysis, not a sandbox or
