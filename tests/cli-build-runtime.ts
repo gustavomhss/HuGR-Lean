@@ -13,6 +13,6 @@ export async function linkCliRuntime(build: string): Promise<void> {
   assert.equal(omni.name, "hugr-omni");
   assert.equal(omni.version, lean.dependencies["hugr-omni"]);
   const modules = join(build, "node_modules");
-  await mkdir(modules);
-  await symlink(runtime, join(modules, "hugr-omni"), "dir");
+  await mkdir(modules, { recursive: true });
+  await symlink(runtime, join(modules, "hugr-omni"), process.platform === "win32" ? "junction" : "dir");
 }
