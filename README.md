@@ -388,7 +388,33 @@ went from 50,772 to 9,911 bytes of output, an 80.48% reduction.
 </details>
 
 <details>
-<summary><strong>Supporting study · Complete tasks with one model</strong></summary>
+<summary><strong>Supporting study · Complete task benchmarks</strong></summary>
+
+**Lean 0.15.0 · Nvidia Nemotron 3 Ultra.** We asked four questions twice
+per workload using the same saved reports. Each cell shows total model
+tokens and correct answers. Both summary groups could reopen the full
+report. The last group could also search by test name or literal text.
+
+| Workload | Full reports | Summary | Summary + queries |
+| --- | ---: | ---: | ---: |
+| Repository | 10,958 (8/8) | 8,337 (8/8) | 7,281 (6/8) |
+| Generated CI | 33,530 (8/8) | 12,251 (8/8) | 12,261 (7/8) |
+| Known name | 6,074 (8/8) | 9,649 (8/8) | 8,049 (8/8) |
+
+With full recall alone, the model got all eight answers right using **23.92%
+fewer tokens** on repository decisions and **63.46% fewer** on generated CI.
+With queries available, it submitted two empty test names and hit the read
+limit once while checking currency coverage. In a separate lookup of known test
+names, the model used all eight queries successfully. That took **16.58%
+fewer tokens** than reopening the original after a summary and **32.52%
+more** than starting with the full report.
+
+Totals include repeated context, reasoning and replies. The harness kept
+receipts out of the prompt. In one short report the summary took 52 tokens
+and the receipt another 59, exceeding the 79-token original if sent together.
+[See the questions, mistakes, receipts and replay](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/agent-tasks/selective/README.md).
+
+**Earlier studies with Meta Muse Ember 1.1**
 
 **Node spec in this repository · source build.** Four [actual test reports](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/benchmark/agent-tasks/repository/README.md)
 went from 1,028 to 444 tool output tokens (56.81% fewer). The failed report

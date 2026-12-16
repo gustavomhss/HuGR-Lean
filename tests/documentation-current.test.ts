@@ -311,3 +311,36 @@ test("uninstall instructions cover every startup block recognized by global acti
   assert.deepEqual(documented.sort(), markers.sort());
   assert.match(uninstall, /`hugr-lean preserving SHELL`.*Linux only/u);
 });
+
+test("0.15.0 task tables include every Nemotron call and show accuracy alongside totals", () => {
+  const dir = join(root, "docs/benchmark/agent-tasks/selective");
+  const guide = readFileSync(join(root, "README.md"), "utf8");
+  const results = readFileSync(join(dir, "README.md"), "utf8").split("## Decisions correct")[0]!;
+  const ids = new Set<string>();
+  type Call = { id: string; provider: string; model: string; usage: { cost: number; total_tokens: number } };
+  for (const [key, name] of Object.entries({ repository: "Repository", generated: "Generated CI", named: "Known name" })) {
+    const { calls }: { calls: Record<string, Call> } = JSON.parse(readFileSync(join(dir, key + ".json"), "utf8"));
+    const cells = [name];
+    for (const [arm, label] of Object.entries({ original: "Full", lean: "Summary", selective: "Queries" })) {
+      const group = Object.entries(calls).filter(([id]) => id.includes("-" + arm + "-"));
+      assert.equal(group.filter(([id]) => id.endsWith("-0")).length, 8);
+      let total = 0;
+      for (const [, call] of group) {
+        assert.ok(call.id && !ids.has(call.id));
+        ids.add(call.id);
+        assert.equal(call.provider, "Nvidia");
+        assert.equal(call.model, "nvidia/nemotron-3-ultra-550b-a55b:free");
+        assert.equal(call.usage.cost, 0);
+        total += call.usage.total_tokens;
+      }
+      const row = results.split("\n").find(line => line.startsWith(`| ${name} | ${label} |`));
+      assert.ok(row);
+      const fields = row.split("|").map(s => s.trim());
+      assert.match(fields[3]!, /^[0-8]\/8$/);
+      assert.equal(fields[6], total.toLocaleString("en-US"));
+      assert.equal(fields[7], String(group.length));
+      cells.push(`${fields[6]} (${fields[3]})`);
+    }
+    assert.ok(guide.includes("| " + cells.join(" | ") + " |"));
+  }
+});
