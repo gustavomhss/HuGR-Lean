@@ -17,10 +17,11 @@ in v0.8.0. See the [extension guide](../../docs/EXTENSIONS.md) for an isolated
 preview setup and [delivery status](../../docs/DELIVERY.md) for the release boundary.
 
 ```text
-hugr-lean filter --command 'cargo build' [--exit-code 0] [--complete] [--terminal-rendered]
+hugr-lean filter --command 'cargo build' [--exit-code 0] [--complete] [--terminal-rendered] [--receipt]
 hugr-lean filter --format json --exit-code 0 --complete
 hugr-lean filter --format accessibility-scope --scope-ref REF --exit-code 0 --complete
-hugr-lean recall ID [--lines A-B | --find TEXT] [--directory PATH]
+hugr-lean recall --help
+hugr-lean recall ID [--lines A-B | --find TEXT | --test NAME | --errors | --slowest N | --around LINE] [--context N] [--directory PATH]
 hugr-lean raw list [--directory PATH]
 hugr-lean raw get ID [--directory PATH]
 hugr-lean raw purge [--directory PATH]
@@ -71,6 +72,8 @@ hugr-lean --version
   Exit 2 means an unavailable raw get/recall. Doctor and version reject unsupported arguments.
 - Raw defaults are 64 MiB serialized records and 72-hour lazy TTL. Callers must restrict ACLs on every OS; see [raw manual](../raw/MANUAL.md) and [coverage](../../docs/COVERAGE.md) for the implemented-versus-installed evidence boundary.
 
+- In this build, `filter --receipt` writes a JSON line with `id`, `recall` and `help` on stderr after a verified save. It leaves stdout unchanged and emits no receipt on passthrough. Keep the streams separate. The ID belongs to this operation, even with concurrent writers. `doctor --agent` and its JSON `recovery` field describe discovery without reading any saved report.
+- `recall --help` lists selectors. Pick one. `--test NAME` matches literal parts of recognized test names. `--errors` shows diagnostic markers. `--around LINE` centers on a 1-based row. These and `--find` take `--context 0-100` (default 2). `--slowest 1-10` ranks reported times without surrounding lines. The [raw search contract](../raw/MANUAL.md#recall-and-privacy) lists supported formats and limits.
 - `recall ID` prints the stored original, or a 1-based inclusive `A-B`, `A-` or `A` line range.
 - In v0.9.0, `recall ID --find TEXT` searches a case-sensitive literal and returns a bounded JSON view with original line numbers and two context lines on either side. It is mutually exclusive with `--lines`; no regex or shell interpretation is used. See the [raw search contract](../raw/MANUAL.md#recall-and-privacy). A valid search with zero matches is different from an unavailable record; it does not establish that semantically related content is absent.
   A `gh-actions:ID` receipt selects `~/.cache/hugr-lean/gh-actions` automatically;

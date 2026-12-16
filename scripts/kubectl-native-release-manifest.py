@@ -170,6 +170,15 @@ OPTIONAL_DEPENDENCIES = {
     "src/cli/omni.d.ts": "1754bf336d76654d1db3b3da6b2b8d97be6cd15bce14b7c9124035fdc6323d14",
 }
 
+# Selective recall uses the same executor and record format, but the CLI,
+# query implementation and bounded JSON renderer must match as a unit.
+QUERY_CLI_SHA256 = "56e4624f08900f1c8f76550635ae78472d6c23065b0b3810fc7a4ab679b4d21f"
+QUERY_FIND_BLOB = "3999d11f1aec984b5ea5b6448a522de626389201"
+QUERY_DEPENDENCIES = {
+    **OPTIONAL_DEPENDENCIES,
+    "src/raw/recall-query.ts": "be4562606afc88eb4b893288aa6e8a742282145c3886c43342152f8f2ba88f30",
+}
+
 def git_blob(body):
     return hashlib.sha1(b"blob "+str(len(body)).encode()+b"\0"+body).hexdigest()
 
@@ -197,15 +206,20 @@ def expected_agent_cli(historical):
 def compare_cli(historical, current, recovery_helper, raw_entry=None, find_helper=None, agent_sources=None):
     mode = "historical-exact"
     receipt = {"historicalSha256":digest(historical), "candidateSha256":digest(current)}
-    optional = receipt["candidateSha256"] == OPTIONAL_CLI_SHA256
-    if optional or receipt["candidateSha256"] == SCOPED_CLI_SHA256:
+    candidate = receipt["candidateSha256"]
+    compositions = {
+        QUERY_CLI_SHA256: (QUERY_DEPENDENCIES, QUERY_FIND_BLOB, "optional-command-and-selective-recall"),
+        OPTIONAL_CLI_SHA256: (OPTIONAL_DEPENDENCIES, RECALL_FIND_HELPER_BLOB, "optional-command-and-verified-recovery"),
+        SCOPED_CLI_SHA256: (SCOPED_DEPENDENCIES, RECALL_FIND_HELPER_BLOB, "scoped-activation-and-verified-recovery"),
+    }
+    if candidate in compositions:
+        required, renderer, mode = compositions[candidate]
         assert raw_entry is not None and digest(raw_entry) == SCOPED_RAW_SHA256, "scoped raw implementation differs"
         assert agent_sources is not None, "missing scoped dependencies"
         hashes = {k:digest(v) for k,v in agent_sources.items()}
-        assert hashes == (OPTIONAL_DEPENDENCIES if optional else SCOPED_DEPENDENCIES), "scoped dependencies differ"
-        assert find_helper is not None and git_blob(find_helper) == RECALL_FIND_HELPER_BLOB, "reviewed recall-find helper differs"
+        assert hashes == required, "scoped dependencies differ"
+        assert find_helper is not None and git_blob(find_helper) == renderer, "reviewed recall-find helper differs"
         assert recovery_helper is not None and git_blob(recovery_helper) == GH_RECALL_HELPER_BLOB, "reviewed GH recall helper differs"
-        mode = "optional-command-and-verified-recovery" if optional else "scoped-activation-and-verified-recovery"
         receipt.update(agentDependencySha256=hashes, rawEntryMode="verified-recovery-configurable-retention",
                        rawEntrySha256=digest(raw_entry), recallFindHelperSha256=digest(find_helper),
                        ghRecallHelperSha256=digest(recovery_helper))
@@ -244,7 +258,8 @@ def verify_release_cli(repository, freeze):
     helper = Path(repository)/GH_RECALL_HELPER
     raw_entry = Path(repository)/RAW_ENTRY
     find_helper = Path(repository)/RECALL_FIND_HELPER
-    dependencies = {SCOPED_CLI_SHA256: SCOPED_DEPENDENCIES,
+    dependencies = {QUERY_CLI_SHA256: QUERY_DEPENDENCIES,
+                    SCOPED_CLI_SHA256: SCOPED_DEPENDENCIES,
                     OPTIONAL_CLI_SHA256: OPTIONAL_DEPENDENCIES}.get(digest(current), AGENT_DEPENDENCIES)
     return compare_cli(historical,current,helper.read_bytes() if helper.is_file() else None,
                        raw_entry.read_bytes() if raw_entry.is_file() else None,

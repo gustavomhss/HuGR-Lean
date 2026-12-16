@@ -3,7 +3,8 @@ import { filterStructured } from "../core/structured.js";
 import { filterAutomatic } from "../core/automatic.js";
 import { filterMcpResult } from "./automatic-mcp.js";
 import type { FilterResult, Observation } from "../core/types.js";
-import { RawStore, recallFind, recallLines } from "../raw/index.js";
+import { RawStore } from "../raw/index.js";
+import { recallQuery } from "../raw/recall-query.js";
 import { recoveryLine, summarize } from "../core/summarize.js";
 import { parseOptions, type PluginOptions } from "./config.js";
 
@@ -104,21 +105,24 @@ const SUMMARIZED = ["bash", "read", "webfetch"];
 /** OpenCode plugin tool; legacy JSON-schema args keep this package free of a zod dependency. */
 export function createRecallTool(store: Pick<RawStore, "get">) {
   return {
-    description: "Fetch the complete original output of a tool call that HuGR-Lean summarized. Use this lean_recall tool with the id from its last line `[full output: hugr-lean recall <id>]`, or run `hugr-lean recall <id>` in a shell. Optionally pass lines as a 1-based inclusive range like \"120-240\" (empty string for everything). Alternatively, find searches a case-sensitive literal from the task or visible output, returning JSON with original line numbers and 2 context lines, at most 10 ranges and 8192 bytes. Check status/truncated before treating results as complete; find and lines are mutually exclusive.",
+    description: "Use lean_recall with the ID from hugr-lean recall <id>. Pick one selector to inspect the original first. Search JSON includes line numbers and truncation status, up to 10 ranges and 8192 bytes. Omit selectors only for the complete original.",
     args: {
       id: { type: "string", description: "32 hex characters from the recovery line" },
       lines: { type: "string", description: "Optional line range such as 120-240, 120- or 120; empty for the whole output" },
-      find: { type: "string", description: "Optional literal text, 1-256 UTF-8 bytes without CR/LF; case-sensitive, not a regex. Cannot combine with lines." },
+      find: { type: "string", description: "Case-sensitive literal text (1-256 UTF-8 bytes)" },
+      test: { type: "string", description: "Literal substring of a TAP, Node spec, Go or Rust test name" },
+      errors: { type: "boolean", description: "Set true for diagnostic markers. No matches do not prove success." },
+      slowest: { type: "integer", description: "Top 1-10 timed Node TAP, Node spec or Go tests in milliseconds" },
+      around: { type: "integer", description: "Show the window around this 1-based source line" },
+      context: { type: "integer", description: "0-100 surrounding lines for find, test, errors or around (default 2)" },
     },
     async execute(args: unknown): Promise<string> {
-      const { id, lines, find } = isRecord(args) ? args : {};
-      if (typeof id !== "string") throw new TypeError("id is required");
-      if (lines !== undefined && typeof lines !== "string") throw new TypeError("lines must be a string");
-      if (find !== undefined && typeof find !== "string") throw new TypeError("find must be a string");
-      if (lines !== undefined && find !== undefined) throw new Error("find and lines are mutually exclusive");
+      if (!isRecord(args) || typeof args.id !== "string") throw new TypeError("id is required");
+      const { id, ...options } = args;
+      const select = recallQuery(options);
       const text = await store.get(id.trim());
       if (text === undefined) return "unavailable: the original expired or was evicted from the local store";
-      return find === undefined ? recallLines(text, lines) : recallFind(text, find);
+      return select(text);
     },
   };
 }

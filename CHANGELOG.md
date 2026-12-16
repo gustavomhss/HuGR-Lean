@@ -5,6 +5,11 @@ for verified archive identities. Dated sections describe each release.
 
 ## 0.15.0 — 2026-12-16
 
+- Inspect a saved report by test name, diagnostic marker, duration or nearby
+  lines with `--test`, `--errors`, `--slowest` and `--around`. Set `--context`
+  for surrounding lines. The original remains available for exact recall.
+- Get the verified record ID on stderr with `filter --receipt`. Discover
+  selectors in `recall --help`, `doctor --agent` and the existing `lean_recall` tool.
 - Add an optional `hugr-lean omni -- PROGRAM [ARGS...]` command for users who
   separately install Omni alongside Lean. Lean still installs with zero runtime
   dependencies. Existing activation, diagnostics, shell and filtering work on

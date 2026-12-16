@@ -35,9 +35,8 @@ If you’re upgrading from 0.13.0, standalone `filter` now saves the original wh
 
 ## Try Lean
 
-The examples pin `hugr-lean@0.15.0`.
-Until publication, use the [0.14.0 examples](https://github.com/gustavomhss/HuGR-Lean/blob/v0.14.0/README.md#try-lean)
-or replace `npx --yes hugr-lean@0.15.0` with the absolute path to your candidate CLI.
+The examples pin [hugr-lean@0.15.0](https://www.npmjs.com/package/hugr-lean/v/0.15.0).
+To look up individual tests later, see [Inspect a saved report](#inspect-a-saved-report).
 Deleting the demo directory leaves the originals in Lean’s local recovery store
 until they expire or you explicitly remove them.
 
@@ -171,7 +170,7 @@ at command entry, including linked worktrees. Check `hugr-lean status --json`.
 Use `hugr-lean off --repo` to remove that rule or `hugr-lean off` to clear all rules.
 See [scope and cleanup](https://github.com/gustavomhss/HuGR-Lean/blob/884e8c9e3d622133e1c8c5fd24021583ee73f568/src/cli/MANUAL.md#git-scopes) before switching builds.
 
-**Optional Omni integration (0.15.0 candidate).** To supervise one finite command,
+**Optional Omni integration (0.15.0).** To supervise one finite command,
 install Omni separately alongside Lean. For a global Lean installation, use the
 same npm prefix for both packages. For a project, install both in that project
 and use its local Lean executable.
@@ -404,18 +403,36 @@ tool response alone cannot predict total task usage.
 
 See the [exact command and platform coverage](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/COVERAGE.md)
 and the [extension guide](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/EXTENSIONS.md).
-For views without a receipt, use `hugr-lean raw list` to find saved IDs by time
-and size. Ask for the relevant lines before loading a large log.
+
+## Inspect a saved report
+
+Use the ID in the recovery footer. For a standalone pipeline, add `--receipt`
+to `hugr-lean filter`. When Lean shortens a report it prints the verified ID
+and recall command as one JSON line on stderr, leaving stdout unchanged.
+If there is no receipt, `hugr-lean raw list` lists IDs by time and size.
+Concurrent commands can save different reports, so check the ID before use.
+
+Selective recall and receipts are available from 0.15.0. Check
+`hugr-lean recall --help` or `hugr-lean doctor --agent` for available options.
+The older 0.14.0 CLI supports `--find TEXT` and `--lines`.
 
 ```sh
-hugr-lean recall ID --find "checkout 42"
+hugr-lean recall ID --test "checkout"
+hugr-lean recall ID --errors
+hugr-lean recall ID --slowest 5
+hugr-lean recall ID --around 249
+hugr-lean recall ID --find "checkout 42" --context 0
 hugr-lean recall ID --lines 240-244
 hugr-lean raw get ID > original.log
 ```
 
-Search returns up to ten ranges with two lines of context and a maximum
-of 8,192 bytes of JSON. Check `truncated` before relying on the results.
-Both selectors leave the complete original intact. Self-contained reversible
+Search returns up to ten ranges and 8,192 bytes of JSON. Use `--context 0`
+for just the matching rows. The default is two lines on each side. Check
+`truncated` before relying on the results. Error markers can miss failures.
+The slowest-test view ranks reported times from Node TAP, Node spec and Go
+in milliseconds. It returns just the ranked rows. [Query details](https://github.com/gustavomhss/HuGR-Lean/blob/v0.15.0/src/raw/MANUAL.md#recall-and-privacy).
+
+All selectors leave the complete original intact. Self-contained reversible
 views such as a grouped path with every match need no separate file. The
 [storage guide](SECURITY.md#local-recovery-store) explains the defaults and controls.
 
