@@ -1,6 +1,6 @@
 # Feature ledger
 
-**0.14.0 candidate** · Scoped activation, verified cleanup and local recovery
+**[Published 0.14.0](DISTRIBUTION.md#published-0140--artifact-identity)** · Scoped activation, verified cleanup and local recovery
 with configurable 72-hour retention. See the [qualification plan](plans/LEAN-0140-QUALIFICATION.md).
 
 **[Published 0.13.0](DISTRIBUTION.md#published-0130--artifact-identity)** · [Node spec](../src/profiles/MANUAL.md) retains the eight summary lines of complete flat passes. See the [repository study](benchmark/agent-tasks/repository/README.md) for output size and decision costs.

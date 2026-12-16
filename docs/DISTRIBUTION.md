@@ -2,7 +2,7 @@
 
 ## Current version and delivery source
 
-The latest verified publication is [v0.13.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.13.0). Run `hugr-lean doctor --agent` in
+The latest verified publication is [v0.14.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.14.0). Run `hugr-lean doctor --agent` in
 the agent’s normal shell tool and run the printed command in a separate call.
 The [repository study](benchmark/agent-tasks/repository/README.md) used the
 Node spec candidate. The [earlier CI studies](benchmark/agent-tasks/README.md)
@@ -10,6 +10,26 @@ used saved 0.11.0 reports.
 
 The [0.12.0 candidate](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49466968613)
 stopped at native CLI identity checks before publication. Its tag remains unchanged.
+
+## Published 0.14.0 — artifact identity
+
+- The tag points to [`c99767cce5a5c29fdb1d9f4b2305c49acf31393b`](https://github.com/gustavomhss/HuGR-Lean/commit/c99767cce5a5c29fdb1d9f4b2305c49acf31393b), tree `1b76f5e607e5d0530f7ca0bff1098d731c510190`. The [17-job rehearsal](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49694850883) passed on that commit.
+- [Attempt 1](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49699914309/attempts/1) stopped before publication. The [kubectl 1.32.2 Zsh check](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49699914309/job/153103954806) read an empty PID file while the replay fixture was writing it. The fixture fix in [#294](https://github.com/gustavomhss/HuGR-Lean/pull/294) is separate from this release.
+- [Attempt 2](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49699914309/attempts/2) passed the unchanged check and completed all 15 jobs using the original tag and archive. The workflow published once and verified the registry download.
+- [CI artifact 16955489196](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49699914309/artifacts/16955489196) has ZIP digest `sha256:d596659185d4dfaa0a5b8041958167ba0570a447685bc05f79e30d5ef8838513`.
+- [npm hugr-lean@0.14.0](https://www.npmjs.com/package/hugr-lean/v/0.14.0) and [GitHub Release 484187888](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.14.0) served the same 465,482 bytes as the retained CI tarball.
+- Tarball SHA-256 `f62e4383f414cace3e292117f4608f04d7c548d2de03e146cba27b04a8f9843a`.
+- [Registry metadata](https://registry.npmjs.org/hugr-lean/0.14.0) reports SHA-1 `19dff3ccfa2b26d337180ed9b5209cc9c1d0478f` and integrity `sha512-2I5MH7AcTK/wRFOg9eWto/rSbE4hDDYfHfZL6G3mo1HSy+ScI5LcJ18mR7YKTu4v5lZgd2L0Hw1IavDtDLmRfg==`. The [provenance metadata](https://registry.npmjs.org/-/npm/v1/attestations/hugr-lean@0.14.0) matches the tarball, tag commit and second attempt.
+
+An isolated install on Intel macOS displayed 73 bytes for a 124-byte Cargo
+report with UTF-8 text and CRLF endings. Search and line selection worked.
+Both `recall` and `raw get` returned all 124 bytes. The record had a 72-hour
+expiry. A failed command and an unavailable store each returned the full input.
+
+The [packaged demos](https://github.com/gustavomhss/HuGR-Lean/blob/v0.14.0/README.md#try-lean)
+ran in Bash with TAP on Node 22.17.1, 24.24.0 and 26.15.0 and with the default
+spec reporter on 24.24.0 and 26.15.0. All five trials shortened the passing
+report, stored its exact original and preserved the failed report byte for byte.
 
 ## Published 0.13.0 — artifact identity
 

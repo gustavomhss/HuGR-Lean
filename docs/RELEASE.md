@@ -5,7 +5,7 @@ Each `## X.Y.Z — date` section is the GitHub release body for tag `vX.Y.Z`
 not publication evidence; the distribution ledger records actual release receipts.
 Published sections retain their release-time claims, not verification of later changes.
 
-Version [v0.13.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.13.0) is published and verified. See the [publication receipt](DISTRIBUTION.md#published-0130--artifact-identity).
+Version [v0.14.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.14.0) is published and verified. See the [publication receipt](DISTRIBUTION.md#published-0140--artifact-identity).
 The [fixed-cohort comparison](benchmark/READABLE-REPORTS-REDUCTION.md) records the
 70.44% test-report and 71.79% IaC byte reductions with their individual exceptions.
 
@@ -19,7 +19,16 @@ In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavo
 repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
 environment name blank. The workflow publishes the verified tag with npm provenance.
 
-## Current publication — 0.13.0
+## Current publication — 0.14.0
+
+Run `npx --yes hugr-lean@0.14.0 --version` to check the published CLI.
+The [release workflow](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49699914309)
+stopped before publication on its first attempt. The failed native check passed
+on the unchanged tag on the second attempt. The workflow then published once
+and verified the registry download before creating the GitHub release.
+See the [archive and installed checks](DISTRIBUTION.md#published-0140--artifact-identity).
+
+## Historical 0.13.0 publication
 
 The [release workflow](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49625283296)
 qualified the archive, published it once, verified the registry download
