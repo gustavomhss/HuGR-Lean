@@ -228,3 +228,83 @@ test("SIGTERM to the wrapper stops its live tree and preserves preceding output"
       await peer.stop();
     }
   });
+
+test("time spent waiting for a slow Lean output consumer cannot exhaust the post-root drain window", t => {
+  const { cwd, env } = sandbox(t);
+  // Require this preload in Lean alone. Forward the first byte immediately
+  // but hold its completion callback until the descendant has written its tail.
+  writeFileSync(join(cwd, "consumer.cjs"), `
+    const fs = require("node:fs");
+    const write = process.stdout.write.bind(process.stdout);
+    process.stdout.write = (...args) => {
+      if (Buffer.from(args[0]).toString() !== "H") return write(...args);
+      process.stdout.write = write;
+      const done = args.pop();
+      if (typeof done !== "function") throw Error("missing consumer callback");
+      return write(...args, error => {
+        if (error) return done(error);
+        const port = Number(fs.readFileSync("writer.port", "utf8"));
+        const socket = require("node:net").connect(port, "127.0.0.1");
+        const deadline = setTimeout(() => { throw Error("missing late writer acknowledgement"); }, 10000);
+        socket.once("data", marker => {
+          if (marker.toString() !== "R") throw Error("missing root exit");
+          socket.once("data", ack => {
+            if (ack.toString() !== "W") throw Error("tail not written");
+            clearTimeout(deadline);
+            socket.end();
+            done();
+          });
+          // Both root exit and callback retention are established. This is
+          // the test stimulus, longer than the one-second writer grace.
+          setTimeout(() => socket.write("G"), 1500);
+        });
+      });
+    };
+  `);
+  writeFileSync(join(cwd, "root.cjs"), `
+    const writer = require("node:child_process").spawn(process.execPath, ["writer.cjs", String(process.pid)],
+      { stdio: ["ignore", "inherit", "inherit", "ipc"] });
+    writer.once("message", message => {
+      if (message !== "ready") process.exit(90);
+      require("node:fs").writeSync(1, "H");
+      process.exit(0);
+    });
+  `);
+  writeFileSync(join(cwd, "writer.cjs"), `
+    const fs = require("node:fs");
+    const server = require("node:net").createServer();
+    const deadline = setTimeout(() => { throw Error("consumer failed to resume"); }, 10000);
+    const root = Number(process.argv[2]);
+    const disconnected = new Promise(resolve => process.once("disconnect", resolve));
+    server.once("connection", socket => {
+      server.close();
+      socket.once("data", marker => {
+        if (marker.toString() !== "G") throw Error("missing consumer release");
+        fs.writeSync(1, Buffer.from([0, 255, 13, 10]));
+        socket.end("W");
+        clearTimeout(deadline);
+      });
+      disconnected.then(function afterRoot() {
+        try { process.kill(root, 0); } catch (error) {
+          if (error.code !== "ESRCH") throw error;
+          socket.write("R");
+          return;
+        }
+        setImmediate(afterRoot);
+      });
+    });
+    server.listen(0, "127.0.0.1", () => {
+      fs.writeFileSync("writer.port", String(server.address().port));
+      process.send("ready");
+    });
+  `);
+  // The last argument deliberately rules out literal command recognition,
+  // so even the single-byte prefix reaches the streaming consumer immediately.
+  const result = spawnSync(process.execPath, ["--require", "./consumer.cjs", "--import", loader, cli,
+    "run", "--", "node", "root.cjs", "stream me"],
+    { cwd, env, timeout: 25_000, killSignal: "SIGKILL" });
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr.toString());
+  assert.equal(result.stderr.length, 0, result.stderr.toString());
+  assert.deepEqual(result.stdout, Buffer.from([72, 0, 255, 13, 10]));
+});
