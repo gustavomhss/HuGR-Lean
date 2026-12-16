@@ -8,7 +8,6 @@ import { after, before, test, type TestContext } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import { RawStore } from "../src/raw/index.js";
-import { linkCliRuntime } from "./cli-build-runtime.js";
 
 const exec = promisify(execFile);
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -24,7 +23,6 @@ before(async () => {
   await writeFile(join(build, "LICENSE"), await readFile(join(root, "LICENSE")));
   const out = join(build, "dist");
   await exec(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.build.json", "--outDir", out], { cwd: root });
-  await linkCliRuntime(build);
   const { stageLaunchShims } = await import(pathToFileURL(join(out, "cli/launch.js")).href);
   await stageLaunchShims();
   cli = join(out, "cli/index.js");

@@ -7,7 +7,6 @@ import { dirname, join } from "node:path";
 import { after, before, test, type TestContext } from "node:test";
 import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
-import { linkCliRuntime } from "./cli-build-runtime.js";
 
 const posixOnly = { skip: process.platform === "win32" };
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -21,7 +20,6 @@ before(async () => {
   await writeFile(join(build, "package.json"), '{"type":"module"}\n');
   execFileSync(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.build.json",
     "--outDir", build], { cwd: root });
-  await linkCliRuntime(build);
 });
 after(async () => {
   if (build) await rm(build, { recursive: true, force: true });

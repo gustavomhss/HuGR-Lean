@@ -8,7 +8,6 @@ import { after, before, test, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { dockerBashContextSupported, runDockerTerminal } from "./docker-terminal-helper.js";
-import { linkCliRuntime } from "./cli-build-runtime.js";
 
 const exec = promisify(execFile);
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -42,7 +41,6 @@ before(async () => {
   build = await mkdtemp(join(tmpdir(), "hugr-lean-docker-build-"));
   await writeFile(join(build, "package.json"), '{"type":"module"}\n');
   await exec(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.build.json", "--outDir", build], { cwd: root });
-  await linkCliRuntime(build);
 });
 after(async () => { if (build) await rm(build, { recursive: true, force: true }); });
 

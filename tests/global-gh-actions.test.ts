@@ -8,7 +8,6 @@ import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { runDockerTerminal } from "./docker-terminal-helper.js";
-import { linkCliRuntime } from "./cli-build-runtime.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const supported = ["darwin", "linux"].includes(process.platform) && "execve" in process && existsSync("/usr/bin/ruby");
@@ -28,7 +27,6 @@ for (const shell of ["/bin/bash", "/bin/zsh"].filter(existsSync)) {
     await Promise.all([mkdir(home), mkdir(native), mkdir(build)]);
     await writeFile(join(build, "package.json"), '{"type":"module"}');
     execFileSync(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.build.json", "--outDir", build], { cwd: root });
-    await linkCliRuntime(build);
     const path = [native, dirname(process.execPath), "/usr/bin", "/bin"].join(":");
     const zsh = shell.endsWith("/zsh");
     const startup = "export PATH=" + quote(path) + "\nstty -echo\n" + (zsh

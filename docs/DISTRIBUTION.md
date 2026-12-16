@@ -2,10 +2,10 @@
 
 ## Current version and delivery source
 
-**0.15.0 is an unpublished candidate.** It depends on the published
-[hugr-omni@0.1.0](https://www.npmjs.com/package/hugr-omni/v/0.1.0).
-Source checks and installed candidate tests are separate from publication.
-See the [candidate notes](RELEASE.md#candidate-status).
+The unpublished 0.15.0 candidate keeps the standalone install. Standard CI and
+release checks require no Omni installation, version, artifact or workflow.
+Users of the optional `omni` command install Omni separately in the same npm
+prefix or project. The two packages can be upgraded or removed independently.
 
 The latest verified publication is [v0.14.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.14.0). Run `hugr-lean doctor --agent` in
 the agent’s normal shell tool and run the printed command in a separate call.
@@ -285,15 +285,15 @@ is repository documentation and is not automatically registered by npm install.
   [npm provenance](https://registry.npmjs.org/-/npm/v1/attestations/hugr-lean@0.4.0)
   identify the published artifact. The npm tarball matches the GitHub release asset digest.
 
-Lean supports Node 22+. Starting with the 0.15.0 candidate, npm resolves `hugr-omni@0.1.0` and its
-platform package for supervised CLI execution. OpenCode is needed for the plugin, not for the CLI, `hugr-lean/core` or
+The package is one MIT TypeScript/JavaScript package with zero runtime dependencies and Node
+22+ support. OpenCode is needed for the plugin, not for the CLI, `hugr-lean/core` or
 `hugr-lean/raw`. Installation and standalone examples are in the [README](../README.md).
 The root and `./server` exports are the OpenCode plugin; `./core` and `./raw` are library APIs.
 The installed command is `hugr-lean`, not `lean`.
 
 See the [installation instructions](../README.md#install) for current version pins.
-Add the package to the OpenCode plugin list to enable it. For offline tarball installation, first populate the npm cache with
-the pinned executor and platform dependency.
+Add the package to the OpenCode plugin list to enable it. The tarball installation uses npm
+to install the downloaded archive without contacting the registry.
 
 ## Verification boundary
 

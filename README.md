@@ -146,19 +146,8 @@ and the tools you want filtered on PATH. The search check needs `rg`.
 
 ### Run with Lean
 
-**Run one command.** With the new CLI installed, try this in a project
-that has a Node test file named `demo.cjs`.
-
-```sh
-hugr-lean run -- node --test --test-reporter=tap demo.cjs
-```
-
-Lean runs the program through [Omni](https://www.npmjs.com/package/hugr-omni/v/0.1.0)
-with closed stdin and separate stdout and stderr. It can shorten a complete
-successful report after verifying local recovery. A failed command, stderr
-output, an unknown format or output above 4 MiB keeps its original bytes.
-Use this for commands that finish without prompts. Keep npm optional
-dependencies enabled so Omni can load the native package for your platform.
+Lean works on its own. Filtering, activation, diagnostics and interactive
+sessions need no extra executor.
 
 **Start an interactive agent.** Use `hugr-lean launch -- <program> [args...]`.
 Only that process tree receives Lean's shell entries. This leaves your shell startup files
@@ -181,6 +170,22 @@ startup blocks for your user. Eligibility follows the working directory and bran
 at command entry, including linked worktrees. Check `hugr-lean status --json`.
 Use `hugr-lean off --repo` to remove that rule or `hugr-lean off` to clear all rules.
 See [scope and cleanup](https://github.com/gustavomhss/HuGR-Lean/blob/884e8c9e3d622133e1c8c5fd24021583ee73f568/src/cli/MANUAL.md#git-scopes) before switching builds.
+
+**Optional Omni integration (0.15.0 candidate).** To supervise one finite command,
+install Omni separately alongside Lean. For a global Lean installation, use the
+same npm prefix for both packages. For a project, install both in that project
+and use its local Lean executable.
+
+```sh
+npm install -g hugr-omni@0.1.0
+hugr-lean omni -- node --test --test-reporter=tap demo.cjs
+```
+
+Only `hugr-lean omni` loads Omni. Without it, this command reports how to install
+it and leaves the requested program untouched. There is no automatic download or
+fallback. The example runs with closed stdin and separate output streams. Lean
+verifies recovery before shortening a successful report. Failures, diagnostics,
+unrecognized formats and streams above 4 MiB retain their original bytes.
 
 ### Enable Lean
 

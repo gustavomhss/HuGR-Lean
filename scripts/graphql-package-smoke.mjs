@@ -1,6 +1,5 @@
 // Qualify the normally packed package, with no disposable runtime overlays.
 // Reuses the archived GraphQL corpus; actual requests stay on the local fixture server.
-import { primeOmniCache } from "./omni-offline-cache.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
@@ -57,7 +56,6 @@ try {
   await writeFile(join(out, packed[0].filename), packageBytes);
   await writeFile(join(out, "pack.json"), JSON.stringify(packed, null, 2) + "\n");
   await writeFile(join(consumer, "package.json"), '{"name":"graphql-package-consumer","private":true,"type":"module"}\n');
-  primeOmniCache(npmEnv, npm);
   await run(process.execPath, [npm, "install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", tarball],
     { cwd: consumer, env: npmEnv });
   const pkg = join(consumer, "node_modules/hugr-lean"), cli = join(pkg, "dist/cli/index.js");

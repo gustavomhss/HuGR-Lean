@@ -224,22 +224,18 @@ prevent a later authorized tag move.
 
 ## 0.15.0 — 2026-12-16
 
-### Run a command without activating your shell
+### Optional execution with Omni
 
-Use `hugr-lean run -- node --test --test-reporter=tap demo.cjs` for a single
-noninteractive test file. Lean passes the program and arguments to
-[hugr-omni@0.1.0](https://www.npmjs.com/package/hugr-omni/v/0.1.0).
-The command receives closed stdin and separate output streams. A complete,
-recognized report from a successful command can be shortened after Lean
-verifies local recovery. Failures, stderr output, unknown formats and output
-above 4 MiB keep their original bytes.
-
-Keep npm optional dependencies enabled for the platform-specific binaries.
-No separate Omni service activation is required. Continue using `launch` for
-interactive agents and `filter` for captured output.
+Lean still has zero runtime dependencies. Existing commands, including
+`doctor --agent`, activation, `launch` and `filter`, work independently of Omni.
 
 Once published, install this version with `npm install -g hugr-lean@0.15.0`.
-Check `hugr-lean --version` before using the new command.
+For supervised commands only, separately install `npm install -g hugr-omni@0.1.0`
+in the same npm prefix. Then try
+`hugr-lean omni -- node --test --test-reporter=tap demo.cjs`.
+Only this command loads Omni. Missing support stops before starting the program.
+The child receives closed stdin and separate output streams. Lean verifies local
+recovery before shortening a recognized successful report.
 
 ## 0.14.0 — 2026-12-15
 

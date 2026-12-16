@@ -3,13 +3,15 @@ import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import { existsSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { isAbsolute, join } from "node:path";
 import { test, type TestContext } from "node:test";
-import { fileURLToPath } from "node:url";
 import { bounded, ownershipChannel } from "./process-readiness.js";
 
-const cli = fileURLToPath(new URL("../src/cli/index.ts", import.meta.url));
-const loader = new URL("../node_modules/tsx/dist/loader.mjs", import.meta.url).href;
+// Deliberately outside the default *.test.ts partitions. Run against a
+// separately provisioned installation with both packages side by side.
+const entry = process.env.LEAN_OMNI_CLI;
+assert.ok(entry && isAbsolute(entry), "Set LEAN_OMNI_CLI to the installed Lean CLI entry");
+const cli: string = entry;
 
 function sandbox(t: TestContext) {
   const cwd = realpathSync.native(mkdtempSync(join(tmpdir(), "lean omni ")));
@@ -18,14 +20,14 @@ function sandbox(t: TestContext) {
     NODE_TEST_CONTEXT: undefined, NODE_OPTIONS: undefined, NO_COLOR: "1", FORCE_COLOR: undefined,
     HUGR_OMNI_ADDON: undefined, HUGR_OMNI_SUPERVISOR: undefined, HUGR_LEAN_RAW_TTL_HOURS: undefined };
   const invoke = (args: string[], extra: NodeJS.ProcessEnv = {}, input = "") => {
-    const result = spawnSync(process.execPath, ["--import", loader, cli, ...args], {
+    const result = spawnSync(process.execPath, [cli, ...args], {
       cwd, env: { ...env, ...extra }, input, timeout: 30_000, killSignal: "SIGKILL", maxBuffer: 24 * 1024 * 1024,
     });
     assert.ifError(result.error);
     return result;
   };
   const run = (args: string[], extra?: NodeJS.ProcessEnv, input?: string) =>
-    invoke(["run", "--", ...args], extra, input);
+    invoke(["omni", "--", ...args], extra, input);
   const read = (args: string[]) => {
     const result = invoke(args);
     assert.equal(result.status, 0, result.stderr.toString());
@@ -202,7 +204,7 @@ test("SIGTERM to the wrapper stops its live tree and preserves preceding output"
       require("node:fs").writeSync(1, "before cancellation");
       require("node:child_process").spawn(process.execPath, ["peer.cjs"], { stdio: "inherit" });
     `);
-    const wrapper = spawn(process.execPath, ["--import", loader, cli, "run", "--", "node", "root.cjs"],
+    const wrapper = spawn(process.execPath, [cli, "omni", "--", "node", "root.cjs"],
       { cwd, env, stdio: ["ignore", "pipe", "pipe"], timeout: 20_000, killSignal: "SIGKILL" });
     const stdout: Buffer[] = [], stderr: Buffer[] = [];
     wrapper.stdout.on("data", (chunk: Buffer) => stdout.push(chunk));
@@ -282,8 +284,8 @@ test("time spent waiting for a slow Lean output consumer cannot exhaust the post
   `);
   // The last argument deliberately rules out literal command recognition,
   // so even the single-byte prefix reaches the streaming consumer immediately.
-  const result = spawnSync(process.execPath, ["--require", "./consumer.cjs", "--import", loader, cli,
-    "run", "--", "node", "root.cjs", "stream me"],
+  const result = spawnSync(process.execPath, ["--require", "./consumer.cjs", cli,
+    "omni", "--", "node", "root.cjs", "stream me"],
     { cwd, env, timeout: 25_000, killSignal: "SIGKILL" });
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr.toString());

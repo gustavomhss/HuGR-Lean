@@ -1,5 +1,4 @@
 // Installed replay of the retained PR #246 real Turbo grouped capture.
-import { primeOmniCache } from "./omni-offline-cache.mjs";
 import assert from "node:assert/strict";
 import { verifySharedInventory } from "./turbo-shared-oracle.mjs";
 import { spawnSync } from "node:child_process";
@@ -42,7 +41,6 @@ try {
     archive = join(temp, JSON.parse(json.slice(json.lastIndexOf("\n[") + 1))[0].filename);
   }
   writeFileSync(join(consumer, "package.json"), '{"name":"turbo-proof","private":true}');
-  primeOmniCache(env);
   ok("npm", ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", archive], { cwd: consumer });
   const install = join(consumer, "node_modules/hugr-lean/dist/cli"), shell = join(install, "shell.js"), cli = join(install, "index.js");
   writeFileSync(join(bin, "turbo"), "#!" + process.execPath + "\n" + `const fs = require('node:fs');

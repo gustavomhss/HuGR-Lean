@@ -1,7 +1,6 @@
 // Test-only storage-owner barrier adapted from #246's MIT proof at
 // 61c9aff1a2d5b361f7930fe179283941f92dde14, scripts/structural-hybrid-native-qualification.mjs.
 // Exercise the actual installed shell/relay and RawStore publication, not a mock reducer.
-import { primeOmniCache } from "./omni-offline-cache.mjs";
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -42,7 +41,6 @@ try {
   const installEnv = { ...envBase, HOME: work };
   // npm installation diagnostics are not Docker producer stderr. Keep both
   // installer streams as evidence and require successful installation.
-  primeOmniCache(installEnv);
   const setup = spawnSync("npm", ["install", "--prefix", consumer, "--offline", "--ignore-scripts", "--no-audit", "--no-fund", archive],
     { cwd: work, env: installEnv, timeout: 20000, stdio: ["ignore", "pipe", "pipe"] });
   assert.ifError(setup.error);

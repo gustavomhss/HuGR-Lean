@@ -1,6 +1,5 @@
 #!/usr/bin/env node
 /** Package-plugin wiring against a native cargo fixture; real-host controls live in the boundary script. */
-import { primeOmniCache } from "./omni-offline-cache.mjs";
 import assert from "node:assert/strict";
 import { chmod, cp, mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
@@ -103,7 +102,6 @@ export async function preloadPackage({ env }, tarball, withoutServer = false) {
 export async function runPackageSmoke({ tarball = process.env.HUGR_TARBALL, withoutServer = process.env.HUGR_PACKAGE_PROBE_NO_SERVER === "1", keep = process.env.HUGR_KEEP_SMOKE === "1", ...options } = {}) {
   const packed = tarball ? undefined : await packLocalPackage();
   tarball = path.resolve(tarball ?? packed.tarball);
-  let seed;
   try {
     assert.ok((await stat(tarball)).isFile(), "Package-name proof requires a local tarball");
     let installation;
@@ -115,14 +113,7 @@ export async function runPackageSmoke({ tarball = process.env.HUGR_TARBALL, with
         hostVersion = version.stdout.trim();
         assert.equal(hostVersion, "1.18.17", "Package-name cache oracle is pinned to OpenCode 1.18.17");
       }
-      if (install) {
-        if (!seed) {
-          seed = await mkdtemp(path.join(tmpdir(), "lean-package-cache-"));
-          primeOmniCache(isolatedEnvironment(seed));
-        }
-        await cp(isolatedEnvironment(seed).npm_config_cache, context.env.npm_config_cache, { recursive: true });
-        installation = await preloadPackage(context, tarball, withoutServer);
-      }
+      if (install) installation = await preloadPackage(context, tarball, withoutServer);
       await cargoFixture(output, exit)(context);
     };
     const common = { ...options, keep, command: "cargo test" };
@@ -139,10 +130,7 @@ export async function runPackageSmoke({ tarball = process.env.HUGR_TARBALL, with
       assert.equal(result.tool.state.metadata.exit, exit);
     }
     return { status: "proved", route: "host-package-name", hostVersion, specifier: "hugr-lean", tupleOptions: "enabled true/false", installation, tarball, sha256: createHash("sha256").update(await readFile(tarball)).digest("hex"), inputBytes: Buffer.byteLength(CARGO, "utf8"), outputBytes: Buffer.byteLength(enabled.modelResult.content, "utf8"), preservedExits: [101, 0], sdkReuse: options.dependencies ?? process.env.HUGR_SMOKE_DEPS ?? null };
-  } finally {
-    if (seed) await rm(seed, { recursive: true, force: true });
-    if (packed && !keep) await rm(packed.root, { recursive: true, force: true });
-  }
+  } finally { if (packed && !keep) await rm(packed.root, { recursive: true, force: true }); }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

@@ -6,7 +6,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { linkCliRuntime } from "./cli-build-runtime.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const supported = process.platform === "linux" && "execve" in process && existsSync("/usr/bin/ruby");
@@ -171,7 +170,6 @@ test("foreground collectors preserve successful native signal handlers and rejec
     t.after(() => rm(build, { recursive: true, force: true }));
     await writeFile(join(build, "package.json"), '{"type":"module"}');
     execFileSync(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "-p", "tsconfig.build.json", "--outDir", build], { cwd: root });
-    await linkCliRuntime(build);
     const cli = join(build, "cli/index.js");
     await t.test("targeted and group SIGTERM/SIGINT preserve status, argv and exact bytes on both routes", () => {
       evidence(probe(cli, 0), true);
