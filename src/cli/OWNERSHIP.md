@@ -38,6 +38,6 @@ Accountable owner and review contact: `gustavomhss`; the lead assigns an indepen
 - Keep `--terminal-rendered`, raw-only `--directory`, exact stdout, and doctor package facts aligned with compiled-source tests; clean-installed package proof remains separate.
 - Follow [maintenance](MAINTENANCE.md), [manual](MANUAL.md), and [blast radius](BLAST_RADIUS.md); stop for lead review after green CI.
 
-The CLI owns the optional stdio transport in `mcp.ts` and tool arguments,
+The CLI owns the stdio transport in `mcp.ts` and tool arguments,
 paging and continuations in `mcp-recall.ts`. Raw owns record integrity and
 shared search semantics. Keep protocol imports lazy and independent of activation.

@@ -838,7 +838,7 @@ arbitrary-input token or provider economy claim.
 
 ## MCP recall
 
-See [setup and selectors](../../README.md#optional-mcp-recall). The explicit
+See [setup and selectors](../../README.md#mcp-recall). The explicit
 `mcp` subcommand accepts no flags. It reads one UTF-8 JSON-RPC message per line
 (up to 64 KiB before LF) and writes one line per response. Closing stdin stops it.
 It supports per-request 2026-07-28 metadata and discovery, and the 2025-11-25,

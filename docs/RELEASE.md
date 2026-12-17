@@ -227,7 +227,7 @@ prevent a later authorized tag move.
 ## 0.16.0 — 2026-12-17
 
 Use a trusted MCP client to query an original saved by Lean. Start the
-optional stdio server with `npx --yes hugr-lean@0.16.0 mcp`, or use
+stdio server with `npx --yes hugr-lean@0.16.0 mcp`, or use
 `hugr-lean mcp` with an installed copy. The CLI still works independently.
 No global activation or additional runtime dependency is required.
 
