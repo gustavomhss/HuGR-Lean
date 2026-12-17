@@ -2,12 +2,12 @@
 
 ## Current version and delivery source
 
-Lean 0.15.0 keeps the standalone install. Standard CI and
+Lean 0.16.0 keeps the standalone install. Standard CI and
 release checks require no Omni installation, version, artifact or workflow.
 Users of the optional `omni` command install Omni separately in the same npm
 prefix or project. The two packages can be upgraded or removed independently.
 
-The latest verified publication is [v0.15.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.15.0). Run `hugr-lean doctor --agent` in
+The latest verified publication is [v0.16.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.16.0). Run `hugr-lean doctor --agent` in
 the agent’s normal shell tool and run the printed command in a separate call.
 The [repository study](benchmark/agent-tasks/repository/README.md) used the
 Node spec candidate. The [earlier CI studies](benchmark/agent-tasks/README.md)
@@ -15,6 +15,23 @@ used saved 0.11.0 reports.
 
 The [0.12.0 candidate](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49466968613)
 stopped at native CLI identity checks before publication. Its tag remains unchanged.
+
+## Published 0.16.0 — artifact identity
+
+- Tag [v0.16.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.16.0) points to [`ce46bebc6da5408150cc2b3956a5f7ebef4d4b62`](https://github.com/gustavomhss/HuGR-Lean/commit/ce46bebc6da5408150cc2b3956a5f7ebef4d4b62), tree `d8a37eb8afd1c405cc6b04fcb09243d4181b9779`.
+- The [release workflow](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49963433520) passed on Linux, macOS and Windows. The [CI archive](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49963433520/artifacts/17076996453) contains 447 files verified against the source and build.
+- [npm hugr-lean@0.16.0](https://www.npmjs.com/package/hugr-lean/v/0.16.0), [GitHub Release 485788137](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.16.0) and the CI archive contained identical tarballs of 478,052 bytes.
+- Tarball SHA-256 `76824bf9c2b21f148b802921a47b51237106fb904aa98fdbf914684670ff2a1d`.
+- [Registry metadata](https://registry.npmjs.org/hugr-lean/0.16.0) reports SHA-1 `79181543e85534b91366169f63b35becd48a112e` and integrity `sha512-a6BTAATUzOoBpkKMeh2qfWolluHjrivVexK0uDWbkuMEO1Jma+ofrYhtX55CRO4KZmqLMhM0HYJ/cif4zJaIcg==`. Both matched the download. The registry lists [npm provenance](https://registry.npmjs.org/-/npm/v1/attestations/hugr-lean@0.16.0).
+
+An isolated install of the registry archive on Intel macOS returned version
+0.16.0. The MCP clients `@modelcontextprotocol/sdk@1.32.2` and
+`@modelcontextprotocol/client@2.5.0` each discovered only `lean_recall`.
+Both found test 41 on line 243 of the [62-test TAP report](https://humangr.com/reference/engineering/lean-site-example/original.log)
+and reconstructed all 14,156 bytes in four pages. Full recall also matched.
+Starting the server with `npx --yes hugr-lean@0.16.0 mcp` verified the
+test, errors, tail and page examples against a fresh six-test run.
+A direct CLI read of the same ID returned the complete original.
 
 ## Published 0.15.0 — artifact identity
 
