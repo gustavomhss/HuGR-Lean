@@ -177,17 +177,17 @@ test("README offers a standalone trial before disclosing and enabling shell chan
   }
 });
 
-test("optional MCP setup pins this package and names the local access boundary", () => {
+test("MCP setup pins this package and names the local access boundary", () => {
   const readme = readFileSync(join(root, "README.md"), "utf8");
   const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-  const section = readme.split("## Optional MCP recall\n")[1]?.split("\n## ")[0];
+  const section = readme.split("## MCP recall\n")[1]?.split("\n## ")[0];
   assert.ok(section);
   const config = JSON.parse(section.split("```json\n")[1]!.split("\n```")[0]!);
   assert.deepEqual(config.mcpServers, { lean: { command: "npx", args: ["--yes", "hugr-lean@" + version, "mcp"] } });
   for (const term of ["lean_recall", "trusted local MCP client", "across projects", "Complete original", "next"]) {
     assert.ok(section.includes(term), term);
   }
-  assert.doesNotMatch(section, /source build only/i);
+  assert.doesNotMatch(section, /source build only|optional MCP/i);
 });
 
 test("agent check describes the conservative OpenCode default consistently", () => {

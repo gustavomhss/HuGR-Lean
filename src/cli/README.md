@@ -29,5 +29,5 @@ or stream ownership retains original output.
 
 Read [ownership](OWNERSHIP.md), [maintenance](MAINTENANCE.md), [manual](MANUAL.md), [blast radius](BLAST_RADIUS.md), and [coverage](../../docs/COVERAGE.md).
 
-The optional [MCP server](MANUAL.md#mcp-recall) gives a client one tool
+The [MCP server](MANUAL.md#mcp-recall) gives a client one tool
 for querying a known receipt. Normal commands never start the server.

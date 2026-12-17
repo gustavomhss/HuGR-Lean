@@ -2,9 +2,10 @@
 
 ## Current delivery
 
-[Lean 0.15.0](RELEASE.md#current-publication--0150) is published on npm and GitHub.
-It adds selective recall, opt-in filter receipts and the optional `hugr-lean omni --`
-command. Lean installs and runs independently. The [publication receipt](DISTRIBUTION.md#published-0150--artifact-identity)
+[Lean 0.16.0](RELEASE.md#current-publication--0160) is published on npm and GitHub.
+The [MCP server](../README.md#mcp-recall) exposes one tool, `lean_recall`,
+for querying a saved original. The CLI still works independently.
+The [publication receipt](DISTRIBUTION.md#published-0160--artifact-identity)
 identifies the verified archive and installed checks.
 
 ## Historical 0.12.1 publication

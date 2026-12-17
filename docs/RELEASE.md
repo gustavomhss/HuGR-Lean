@@ -5,7 +5,7 @@ Each `## X.Y.Z — date` section is the GitHub release body for tag `vX.Y.Z`
 not publication evidence; the distribution ledger records actual release receipts.
 Published sections retain their release-time claims, not verification of later changes.
 
-Version [v0.15.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.15.0) is published and verified. See the [publication receipt](DISTRIBUTION.md#published-0150--artifact-identity).
+Version [v0.16.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.16.0) is published and verified. See the [publication receipt](DISTRIBUTION.md#published-0160--artifact-identity).
 The [fixed-cohort comparison](benchmark/READABLE-REPORTS-REDUCTION.md) records the
 70.44% test-report and 71.79% IaC byte reductions with their individual exceptions.
 
@@ -19,7 +19,14 @@ In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavo
 repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
 environment name blank. The workflow publishes the verified tag with npm provenance.
 
-## Current publication — 0.15.0
+## Current publication — 0.16.0
+
+Run `npx --yes hugr-lean@0.16.0 mcp --help` or see the [MCP setup](../README.md#mcp-recall).
+The [release workflow](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49963433520) published the checked archive to npm and GitHub.
+The [publication receipt](DISTRIBUTION.md#published-0160--artifact-identity)
+covers the archive identity, installed CLI and MCP client checks.
+
+## Historical 0.15.0 publication
 
 Run `npx --yes hugr-lean@0.15.0 recall --help` to inspect the query options.
 The [release workflow](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49852299080) published the verified archive to npm and GitHub.
@@ -227,7 +234,7 @@ prevent a later authorized tag move.
 ## 0.16.0 — 2026-12-17
 
 Use a trusted MCP client to query an original saved by Lean. Start the
-optional stdio server with `npx --yes hugr-lean@0.16.0 mcp`, or use
+stdio server with `npx --yes hugr-lean@0.16.0 mcp`, or use
 `hugr-lean mcp` with an installed copy. The CLI still works independently.
 No global activation or additional runtime dependency is required.
 

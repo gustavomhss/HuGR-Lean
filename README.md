@@ -32,7 +32,7 @@ and timing.
 **These numbers measure tool output only.** Receipts, recall results, model
 reasoning, replies and follow-up calls are outside that measurement.
 
-[Try Lean](#try-lean) · [MCP recall](#optional-mcp-recall) · [Run with Lean](#run-with-lean) · [Enable Lean](#enable-lean) · [Check your agent](#check-your-agent) · [Compare the outputs](https://humangr.com/orchestra/lean#showcase) · [Tool output benchmarks](#tool-output-benchmarks)
+[Try Lean](#try-lean) · [MCP recall](#mcp-recall) · [Run with Lean](#run-with-lean) · [Enable Lean](#enable-lean) · [Check your agent](#check-your-agent) · [Compare the outputs](https://humangr.com/orchestra/lean#showcase) · [Tool output benchmarks](#tool-output-benchmarks)
 
 The conservative filter keeps failed commands and unrecognized output intact.
 It only replaces output when the result is smaller and preserves the evidence
@@ -515,9 +515,9 @@ All selectors leave the complete original intact. Self-contained reversible
 views such as a grouped path with every match need no separate file. The
 [storage guide](SECURITY.md#local-recovery-store) explains the defaults and controls.
 
-## Optional MCP recall
+## MCP recall
 
-Lean 0.16.0 can serve saved logs to a trusted local MCP client. To try it
+Lean 0.16.0 includes an MCP server for querying saved logs from a trusted local MCP client. To try it
 without a global install, add this stdio server to a client that supports
 `mcpServers`. Keep any other servers in your configuration.
 
