@@ -224,6 +224,24 @@ this workflow; maintain an independent release evidence record before it expires
 Tag checks reduce accidental drift but cannot make two registries atomic or
 prevent a later authorized tag move.
 
+## 0.16.0 — 2026-12-17
+
+Use a trusted MCP client to query an original saved by Lean. Start the
+optional stdio server with `npx --yes hugr-lean@0.16.0 mcp`, or use
+`hugr-lean mcp` with an installed copy. The CLI still works independently.
+No global activation or additional runtime dependency is required.
+
+The server exposes one tool, `lean_recall`. Use an ID from `filter --receipt`
+with a test name, search term, error marker, timing query or line selection.
+Read the last lines with `tail`, or start at `offset` and pass the returned
+`next` object as the next call's arguments. Pages fit in 8 KiB of JSON before
+framing. A changed or unavailable original stops a continuation.
+
+An ID alone returns the full original. Plaintext logs can contain secrets.
+A client with an ID can read across projects under the same account and may
+forward results to a provider. Existing retention rules still apply.
+See the [configuration and examples](https://github.com/gustavomhss/HuGR-Lean/blob/v0.16.0/README.md#optional-mcp-recall).
+
 ## 0.15.0 — 2026-12-16
 
 ### Inspect a saved report
