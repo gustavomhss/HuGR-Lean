@@ -1,0 +1,67 @@
+name: MCP Registry
+on:
+  pull_request:
+    paths:
+      - server.json
+      - package.json
+      - scripts/mcp-publisher.sh
+      - .github/workflows/mcp-registry.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --import tsx --test tests/documentation-current.test.ts tests/mcp-recall.test.ts tests/release-entrypoints.test.ts
+      - run: python3 scripts/kubectl-native-release-manifest-test.py
+      - run: bash scripts/mcp-publisher.sh
+      - run: '"$RUNNER_TEMP/mcp-publisher" validate server.json'
+      - name: Match the released GitHub archive to npm before requesting OIDC
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(node -p 'require("./package.json").version')
+          test "$GITHUB_REF" = "refs/tags/v$version"
+          node scripts/release-tag.mjs "v$version"
+          bash scripts/release-assert-tag.sh "v$version" "$GITHUB_SHA"
+          file="hugr-lean-$version.tgz"
+          gh release download "v$version" --pattern "$file" --pattern "$file.sha256" --dir "$RUNNER_TEMP"
+          digest=$(cut -d' ' -f1 "$RUNNER_TEMP/$file.sha256")
+          bash scripts/npm-registry-readback.sh "$version" "$digest" "$RUNNER_TEMP/$file"
+          tar -xOf "$RUNNER_TEMP/$file" package/package.json | cmp - package.json
+
+  publish:
+    needs: validate
+    if: github.event_name == 'workflow_dispatch' && github.ref_type == 'tag' && github.repository == 'gustavomhss/HuGR-Lean'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    concurrency: mcp-registry-${{ github.ref }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: bash scripts/mcp-publisher.sh
+      - name: Publish only the checked tag to the official MCP Registry
+        run: |
+          set -euo pipefail
+          bash scripts/release-assert-tag.sh "$GITHUB_REF_NAME" "$GITHUB_SHA"
+          "$RUNNER_TEMP/mcp-publisher" wait-for-npm --timeout 5m server.json
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish --skip-existing server.json

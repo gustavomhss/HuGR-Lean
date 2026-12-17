@@ -54,6 +54,7 @@ class Admission(unittest.TestCase):
         for edit in (
             lambda p:p["scripts"].update(build="node other.mjs"),
             lambda p:p["scripts"].update(test="echo fake"),
+            lambda p:p.update(mcpName="io.github.other/hugr-lean"),
             lambda p:p.update(dependencies={"unknown":"1.0.0"}),
             lambda p:p["exports"].pop("./raw"),
             lambda p:p["files"].append("fixtures"),

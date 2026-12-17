@@ -3,6 +3,11 @@
 See the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
 for verified archive identities. Dated sections describe each release.
 
+## 0.16.1 — 2026-12-17
+
+- Add the npm ownership marker and versioned stdio configuration for the
+  official MCP Registry. The CLI and `lean_recall` behavior are unchanged.
+
 ## 0.16.0 — 2026-12-17
 
 - Expose saved reports to a trusted local MCP client with `hugr-lean mcp`.
