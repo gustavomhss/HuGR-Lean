@@ -91,7 +91,10 @@ test("selectors reuse CLI semantics with exact rows and no accidental full fallb
   }
   const actions = new RawStore({ directory: join(home, ".cache", "hugr-lean", "gh-actions") });
   const log = await actions.putVerified("job 1\njob 2\n");
-  assert.equal(await get({ id: "gh-actions:" + log, lines: "2" }), "job 2\n");
+  const receipt = { id: "gh-actions:" + log };
+  assert.equal(await get({ ...receipt, lines: "2" }), "job 2");
+  assert.equal(await get({ ...receipt, lines: "2-" }), "job 2\n");
+  assert.equal(await get(receipt), "job 1\njob 2\n");
   assert.equal((await tool({ id: log })).isError, true);
   assert.equal((await tool({ id: "gh-actions:" + id })).isError, true);
   const long = await store.putVerified(("match\na\n").repeat(25));

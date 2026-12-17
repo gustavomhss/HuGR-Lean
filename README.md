@@ -553,7 +553,7 @@ coordinates as [CLI recall](#inspect-a-saved-report) are available.
 | --- | --- |
 | `"find":"timeout"`, `"test":"checkout"`, `"errors":true` or `"around":12` | JSON matches with original line numbers. Optional `context` from 0 to 100, default 2. |
 | `"slowest":5` | JSON with up to 5 timed test rows. Accepts 1 to 10. |
-| `"lines":"5-8"` | Exact text for those lines. Also accepts a single line or an open range. |
+| `"lines":"5-8"` | CLI line selection. A closed range or single line excludes the final LF. An open range like `"5-"` retains the entire suffix. |
 | `"tail":20` | Last 20 lines, paged in source order. |
 | `"offset":1,"limit":40` | Page starting at line 1. Default limit 100. Limit and tail accept 1 to 2,000. |
 | `"ref":"…"` | Continue by passing the entire `next` object from a page as the tool arguments. |
