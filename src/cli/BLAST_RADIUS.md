@@ -48,3 +48,8 @@
 - Raw commands affect local `hugr-lean/raw/2` records, persisted writer expiry and purge; run [raw tests](../../tests/raw.test.ts), [expiry tests](../../tests/raw-ttl.test.ts) and CLI list/get/purge controls. Registry/manifest changes affect doctor JSON/profile IDs and version output.
 - Bin/build/export changes affect installation and plugin loading; keep the root plugin-only default and `hugr-lean/core`/`hugr-lean/raw` library subpaths intact. Compiled-entry evidence does not establish clean-installed package behavior; align [manual](MANUAL.md).
 - Pod JSON integration does not add network I/O to a reducer or fetch missing Events. It must leave unsupported commands and ambiguous process boundaries native. Recovery is self-contained; RawStore settings and credentials are not an admission shortcut. Report terminal, controlled-client and real-harness transport coverage independently.
+
+The explicit MCP process can return plaintext from any known local receipt
+in the default and GitHub Actions stores. Review ID validation, full-output
+opt-in by ID alone, client-visible errors and stable continuations before
+changing this boundary. No activation or native process capture depends on it.

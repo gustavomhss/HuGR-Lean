@@ -28,3 +28,6 @@ or stream ownership retains original output.
 - [package.json](../../package.json) declares both bins. `tests/cli.test.ts` and `tests/cli-shell.test.ts` exercise their compiled entry points.
 
 Read [ownership](OWNERSHIP.md), [maintenance](MAINTENANCE.md), [manual](MANUAL.md), [blast radius](BLAST_RADIUS.md), and [coverage](../../docs/COVERAGE.md).
+
+The optional [MCP server](MANUAL.md#mcp-recall) gives a client one tool
+for querying a known receipt. Normal commands never start the server.
