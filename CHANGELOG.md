@@ -3,6 +3,15 @@
 See the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
 for verified archive identities. Dated sections describe each release.
 
+## 0.16.0 — 2026-12-17
+
+- Expose saved reports to a trusted local MCP client with `hugr-lean mcp`.
+  The optional stdio server offers one tool, `lean_recall`. No shell activation
+  or extra runtime dependency is required.
+- Search with CLI selectors or read a log tail and bounded pages. Continuing
+  a page rechecks the receipt and original. Passing only the ID returns the
+  complete log. CLI recall and the existing storage policy are unchanged.
+
 ## 0.15.0 — 2026-12-16
 
 - Inspect a saved report by test name, diagnostic marker, duration or nearby

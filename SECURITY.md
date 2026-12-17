@@ -26,7 +26,7 @@ distinguishes published artifacts, release candidates and the historical limitat
   flow. CLI recall prints to stdout; callers decide where that output goes. Any process with
   filesystem access can also read the records; they are not accessible only through these tools.
 
-### Optional MCP server (source build)
+### Optional MCP server (0.16.0 and later)
 
 Only connect a trusted local client. The server uses stdio, with no listener,
 shell commands, file path arguments or store enumeration. A client that knows
