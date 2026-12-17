@@ -177,6 +177,20 @@ test("README offers a standalone trial before disclosing and enabling shell chan
   }
 });
 
+test("MCP Registry metadata selects the exact local npm CLI and its mcp subcommand", () => {
+  const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  const server = JSON.parse(readFileSync(join(root, "server.json"), "utf8"));
+  assert.equal(pkg.mcpName, "io.github.gustavomhss/hugr-lean");
+  assert.equal(server.name, pkg.mcpName);
+  assert.equal(server.version, pkg.version);
+  assert.equal(server.repository.url, "https://github.com/gustavomhss/HuGR-Lean");
+  assert.equal(server.remotes, undefined);
+  assert.deepEqual(server.packages, [{
+    registryType: "npm", identifier: pkg.name, version: pkg.version, runtimeHint: "npx",
+    transport: { type: "stdio" }, packageArguments: [{ type: "positional", value: "mcp" }],
+  }]);
+});
+
 test("MCP setup pins this package and names the local access boundary", () => {
   const readme = readFileSync(join(root, "README.md"), "utf8");
   const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));

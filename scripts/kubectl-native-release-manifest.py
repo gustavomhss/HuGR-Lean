@@ -18,7 +18,7 @@ def digest(body):
     return hashlib.sha256(body).hexdigest()
 
 def compare_manifests(historical, current, installed):
-    """Allow only version identities and the exact new developer-only test entrypoints."""
+    """Admit version identities, reviewed test scripts and the fixed MCP ownership marker."""
     assert installed == current["package.json"], "installed manifest differs from candidate"
     old = json.loads(historical["package.json"])
     new = json.loads(current["package.json"])
@@ -34,7 +34,9 @@ def compare_manifests(historical, current, installed):
     if new["scripts"] != old["scripts"]:
         expected["scripts"].update(REVIEWED_TEST_SCRIPTS)
         script_mode = "reviewed partition"
-    assert new == expected, "manifest changed outside release version / reviewed test entrypoints"
+    if "mcpName" in new:
+        expected["mcpName"] = "io.github.gustavomhss/hugr-lean"
+    assert new == expected, "manifest changed outside release version / reviewed test entrypoints / MCP name"
     assert old_lock["version"] == old_lock["packages"][""]["version"] == old["version"]
     assert old_lock["name"] == old_lock["packages"][""]["name"] == old["name"]
     expected_lock = copy.deepcopy(old_lock)

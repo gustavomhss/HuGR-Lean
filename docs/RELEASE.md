@@ -19,6 +19,18 @@ In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavo
 repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
 environment name blank. The workflow publishes the verified tag with npm provenance.
 
+## Publishing MCP metadata
+
+For each release, update both versions in [server.json](../server.json) alongside
+the npm manifest and lockfile. Keep the npm `mcpName` equal to the registry name.
+After the tagged release has verified npm and created its GitHub release, run
+`gh workflow run mcp-registry.yml --ref vX.Y.Z` with that exact tag. The
+[workflow](../.github/workflows/mcp-registry.yml) checks the GitHub release
+archive against npm, validates the manifest and uses GitHub OIDC to publish
+only the local stdio entry. It never publishes npm packages. Repeating this
+step accepts an identical active record. Confirm the exact registry version
+and run the advertised command before updating the distribution ledger.
+
 ## Current publication — 0.16.0
 
 Run `npx --yes hugr-lean@0.16.0 mcp --help` or see the [MCP setup](../README.md#mcp-recall).
@@ -230,6 +242,14 @@ separately authorized recovery action. The archive is retained for 30 days by
 this workflow; maintain an independent release evidence record before it expires.
 Tag checks reduce accidental drift but cannot make two registries atomic or
 prevent a later authorized tag move.
+
+## 0.16.1 — 2026-12-17
+
+The package now declares its MCP Registry identity, `io.github.gustavomhss/hugr-lean`.
+Run `npx --yes hugr-lean@0.16.1 mcp` to serve `lean_recall` locally over stdio.
+The [configuration guide](https://github.com/gustavomhss/HuGR-Lean/blob/v0.16.1/README.md#mcp-recall)
+covers selective retrieval, full replay and access to local logs. CLI behavior,
+storage defaults and runtime dependencies are unchanged.
 
 ## 0.16.0 — 2026-12-17
 
