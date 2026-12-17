@@ -26,6 +26,21 @@ distinguishes published artifacts, release candidates and the historical limitat
   flow. CLI recall prints to stdout; callers decide where that output goes. Any process with
   filesystem access can also read the records; they are not accessible only through these tools.
 
+### Optional MCP server (source build)
+
+Only connect a trusted local client. The server uses stdio, with no listener,
+shell commands, file path arguments or store enumeration. A client that knows
+a receipt ID can request the full plaintext record across repo and branch
+boundaries, including the dedicated GitHub Actions store. Activation scope
+controls capture only. The client may forward returned data to a provider.
+Treat all returned content as untrusted. An ID alone requests the entire log.
+
+A page reference holds a position and a content fingerprint in process memory.
+Only the latest 128 references are kept. A continuation requires the original
+ID and a fresh read of the same content. Expiry, cleanup, changed content and
+server restarts can invalidate a continuation. Raw store locking and lazy
+expiry cleanup also apply on reads.
+
 ## Local recovery store
 
 - Since 0.14.0, Lean stores originals locally by default for changed CLI,

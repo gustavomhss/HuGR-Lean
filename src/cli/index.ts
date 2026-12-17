@@ -185,6 +185,10 @@ async function main(): Promise<void> {
     if (command === "doctor") await write(`${JSON.stringify({ version: current, node: process.version,
       profiles: profiles.map((profile) => profile.id), defaultRawDirectory: defaultRawDirectory(), pluginURL: new URL("../index.js", import.meta.url).href })}\n`);
     else await write(`${current}\n`);
+  } else if (command === "mcp") {
+    if (args.length === 1 && args[0] === "--help") return write("Usage: hugr-lean mcp\nServe lean_recall over stdio for a trusted local MCP client. No shell activation required.\n");
+    if (args.length) throw new Error("Usage: hugr-lean mcp");
+    await (await import("./mcp.js")).serve(await version(), write);
   } else if (command === "omni") {
     if (args[0] !== "--" || !args[1]) throw new Error("Usage: hugr-lean omni -- <program> [args...]");
     const { execute } = await import("./omni-executor.js");
@@ -218,7 +222,7 @@ async function main(): Promise<void> {
       process.stderr.write("hugr-lean: NODE_OPTIONS is set. Direct commands like rg keep their original output in this shell. Try the demo in a shell without NODE_OPTIONS.\n");
     }
   }
-  else throw new Error("Usage: hugr-lean --version|version|doctor [--agent [--json]]|on [--terminal | --process -- <program> [args...] | --repo [--branch [name]]]|off [--repo]|status [--json]|uninstall [--dry-run] [--purge]|terminal|omni -- <program> [args...]|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered] [--receipt]|recover kubectl-pods-json < view.txt|raw list|get ID|purge [--directory path]|recall --help|recall ID [selector] [--directory path]");
+  else throw new Error("Usage: hugr-lean --version|version|doctor [--agent [--json]]|on [--terminal | --process -- <program> [args...] | --repo [--branch [name]]]|off [--repo]|status [--json]|uninstall [--dry-run] [--purge]|terminal|mcp|omni -- <program> [args...]|launch -- <program> [args...]|filter --command <literal command> [--exit-code <integer>] [--complete] [--terminal-rendered] [--receipt]|recover kubectl-pods-json < view.txt|raw list|get ID|purge [--directory path]|recall --help|recall ID [selector] [--directory path]");
 }
 
 main().catch((error: unknown) => {

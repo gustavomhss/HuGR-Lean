@@ -80,3 +80,8 @@ no harness-specific hook, adapter, command rewrite or policy bypass. Preserve pr
 execution and exact fallback; producer/harness names and env hints cannot authorize replacement.
 Run architecture guard and negative process tests before admitting a new route.
 File budget: target 400 LOC, allow 600, tolerate 750; above 750 split argument parsing from user I/O within this package. Reconcile [manual](MANUAL.md) with the actual implementation.
+
+For explicit MCP recall, run `node --import tsx --test tests/mcp-recall.test.ts`,
+then confirm both discovery and initialization clients against an installed
+tarball. Recheck unknown selectors, changed records, Unicode and CRLF at page
+boundaries. The release manifest pins the CLI, protocol and tool together.

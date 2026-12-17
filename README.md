@@ -32,7 +32,7 @@ and timing.
 **These numbers measure tool output only.** Receipts, recall results, model
 reasoning, replies and follow-up calls are outside that measurement.
 
-[Try Lean](#try-lean) · [Run with Lean](#run-with-lean) · [Enable Lean](#enable-lean) · [Check your agent](#check-your-agent) · [Compare the outputs](https://humangr.com/orchestra/lean#showcase) · [Tool output benchmarks](#tool-output-benchmarks)
+[Try Lean](#try-lean) · [MCP recall](#optional-mcp-recall) · [Run with Lean](#run-with-lean) · [Enable Lean](#enable-lean) · [Check your agent](#check-your-agent) · [Compare the outputs](https://humangr.com/orchestra/lean#showcase) · [Tool output benchmarks](#tool-output-benchmarks)
 
 The conservative filter keeps failed commands and unrecognized output intact.
 It only replaces output when the result is smaller and preserves the evidence
@@ -514,6 +514,63 @@ in milliseconds. It returns just the ranked rows. [Query details](https://github
 All selectors leave the complete original intact. Self-contained reversible
 views such as a grouped path with every match need no separate file. The
 [storage guide](SECURITY.md#local-recovery-store) explains the defaults and controls.
+
+## Optional MCP recall
+
+**Source build only.** The published 0.15.0 CLI already supports selective
+recall. To expose it to a trusted MCP client, run `npm ci && npm run build`
+in this checkout. Configure one stdio server in your client, for example:
+
+```json
+{
+  "mcpServers": {
+    "lean": {
+      "command": "node",
+      "args": ["/absolute/path/to/HuGR-Lean/dist/cli/index.js", "mcp"]
+    }
+  }
+}
+```
+
+With this build installed, the equivalent command is `hugr-lean mcp`.
+The server exposes one tool, **`lean_recall`**. It starts only when invoked.
+Shell activation, the standalone CLI and the OpenCode plugin work independently.
+Use a single provider of `lean_recall` if your client already has one.
+
+Run [Try Lean](#try-lean) under the same OS account. Pass the ID from
+`filter --receipt` on stderr or a recovery footer to the tool. For example,
+replace the sample ID below with the ID of the six-test run.
+
+```json
+{"id":"0123456789abcdef0123456789abcdef","test":"checkout 3","context":0}
+```
+
+The result contains the matching test line from that run. Use one selector
+per call. The same literal search, test names, errors, timings and source
+coordinates as [CLI recall](#inspect-a-saved-report) are available.
+
+| Arguments beside `id` | Returned text |
+| --- | --- |
+| `"find":"timeout"`, `"test":"checkout"`, `"errors":true` or `"around":12` | JSON matches with original line numbers. Optional `context` from 0 to 100, default 2. |
+| `"slowest":5` | JSON with up to 5 timed test rows. Accepts 1 to 10. |
+| `"lines":"5-8"` | CLI line selection. A closed range or single line excludes the final LF. An open range like `"5-"` retains the entire suffix. |
+| `"tail":20` | Last 20 lines, paged in source order. |
+| `"offset":1,"limit":40` | Page starting at line 1. Default limit 100. Limit and tail accept 1 to 2,000. |
+| `"ref":"…"` | Continue by passing the entire `next` object from a page as the tool arguments. |
+| No selector | Complete original, potentially large. A client can impose its own output limit. |
+
+Search JSON can report `no_match`, `truncated` or `oversized`. For a large
+match, switch to pages. Each page returns JSON with `offset`, `content`,
+`truncated` and, when more remains, `next`. Follow `next` even if a long
+line spans pages. Concatenate `content` without separators. The page JSON
+fits in 8,192 UTF-8 bytes before MCP framing. Lean reads the stored report
+locally for each call. Only the requested result goes to the client.
+
+The server can read original logs across projects under the same account by
+ID, including `gh-actions:` receipts. Logs may contain secrets or untrusted
+instructions. Check [storage and access](SECURITY.md#local-recovery-store)
+before enabling the server. Remove the client entry and stop the server to
+disconnect. Existing records keep their original retention deadlines.
 
 ## Use Lean with a coding agent
 

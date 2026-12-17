@@ -179,6 +179,14 @@ QUERY_DEPENDENCIES = {
     "src/raw/recall-query.ts": "be4562606afc88eb4b893288aa6e8a742282145c3886c43342152f8f2ba88f30",
 }
 
+# Explicit stdio recall is a separate command. Keep all previous pins intact.
+MCP_CLI_SHA256 = "de458cdcacad97d21bdc1db8b872446801950c623f4acf61a0e705185b54c375"
+MCP_DEPENDENCIES = {
+    **QUERY_DEPENDENCIES,
+    "src/cli/mcp.ts": "a46d999b19b0a0326b9844ffc23bc050249ac6d63fb101ceeff4aaf7da5209bb",
+    "src/cli/mcp-recall.ts": "7017643ef305f5738407997995f689d1cfb501cedffe8c438484e40a89dfda8a",
+}
+
 def git_blob(body):
     return hashlib.sha1(b"blob "+str(len(body)).encode()+b"\0"+body).hexdigest()
 
@@ -208,6 +216,7 @@ def compare_cli(historical, current, recovery_helper, raw_entry=None, find_helpe
     receipt = {"historicalSha256":digest(historical), "candidateSha256":digest(current)}
     candidate = receipt["candidateSha256"]
     compositions = {
+        MCP_CLI_SHA256: (MCP_DEPENDENCIES, QUERY_FIND_BLOB, "optional-mcp-recall"),
         QUERY_CLI_SHA256: (QUERY_DEPENDENCIES, QUERY_FIND_BLOB, "optional-command-and-selective-recall"),
         OPTIONAL_CLI_SHA256: (OPTIONAL_DEPENDENCIES, RECALL_FIND_HELPER_BLOB, "optional-command-and-verified-recovery"),
         SCOPED_CLI_SHA256: (SCOPED_DEPENDENCIES, RECALL_FIND_HELPER_BLOB, "scoped-activation-and-verified-recovery"),
@@ -258,7 +267,8 @@ def verify_release_cli(repository, freeze):
     helper = Path(repository)/GH_RECALL_HELPER
     raw_entry = Path(repository)/RAW_ENTRY
     find_helper = Path(repository)/RECALL_FIND_HELPER
-    dependencies = {QUERY_CLI_SHA256: QUERY_DEPENDENCIES,
+    dependencies = {MCP_CLI_SHA256: MCP_DEPENDENCIES,
+                    QUERY_CLI_SHA256: QUERY_DEPENDENCIES,
                     SCOPED_CLI_SHA256: SCOPED_DEPENDENCIES,
                     OPTIONAL_CLI_SHA256: OPTIONAL_DEPENDENCIES}.get(digest(current), AGENT_DEPENDENCIES)
     return compare_cli(historical,current,helper.read_bytes() if helper.is_file() else None,

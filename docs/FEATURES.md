@@ -1,5 +1,7 @@
 # Feature ledger
 
+**Source build** · [Optional MCP recall](../README.md#optional-mcp-recall) exposes a single stdio tool for a saved ID, including bounded pages and log tails.
+
 **[Published 0.15.0](DISTRIBUTION.md#published-0150--artifact-identity)** ·
 [Selective recall](../README.md#inspect-a-saved-report) finds tests, error markers,
 reported durations and nearby lines in a saved original. `filter --receipt`

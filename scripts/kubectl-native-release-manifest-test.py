@@ -151,13 +151,13 @@ class CLIAdmission(unittest.TestCase):
     def test_current_candidate_cli(self):
         freeze = json.loads((ROOT/"docs/benchmark/kubectl-pods-json-v2-k3-freeze.json").read_text())
         receipt = m.verify_release_cli(ROOT,freeze)
-        self.assertEqual(receipt["mode"],"optional-command-and-selective-recall")
-        self.assertEqual(receipt["agentDependencySha256"],m.QUERY_DEPENDENCIES)
+        self.assertEqual(receipt["mode"],"optional-mcp-recall")
+        self.assertEqual(receipt["agentDependencySha256"],m.MCP_DEPENDENCIES)
         self.assertEqual(receipt["rawEntryMode"],"verified-recovery-configurable-retention")
 
     def test_executor_requires_reviewed_callers(self):
         entry,raw=[(ROOT/path).read_bytes() for path in (m.CLI_ENTRY,m.RAW_ENTRY)]
-        sources={name:(ROOT/name).read_bytes() for name in m.QUERY_DEPENDENCIES}
+        sources={name:(ROOT/name).read_bytes() for name in m.MCP_DEPENDENCIES}
         renderer = (ROOT/m.RECALL_FIND_HELPER).read_bytes()
         for wrong in (None, self.find_helper, renderer+b" "):
             with self.assertRaisesRegex(AssertionError, "recall-find helper differs"):
@@ -168,6 +168,14 @@ class CLIAdmission(unittest.TestCase):
                     self.compare_find(entry,raw_entry=raw,agent_sources=changed,find_helper=renderer)
         with self.assertRaisesRegex(AssertionError,"unreviewed frozen CLI delta"):
             self.compare_find(entry+b" ",raw_entry=raw,agent_sources=sources,find_helper=renderer)
+
+    def test_previous_selective_cli_keeps_its_own_dependencies(self):
+        entry = subprocess.check_output(["git","show","3c1372595219bcd0d3f20e7ec809924ecd0a59c0:"+m.CLI_ENTRY],cwd=ROOT)
+        sources = {k:(ROOT/k).read_bytes() for k in m.QUERY_DEPENDENCIES}
+        receipt = self.compare_find(entry, raw_entry=(ROOT/m.RAW_ENTRY).read_bytes(), agent_sources=sources,
+                                    find_helper=(ROOT/m.RECALL_FIND_HELPER).read_bytes())
+        self.assertEqual(receipt["mode"],"optional-command-and-selective-recall")
+        self.assertEqual(receipt["agentDependencySha256"],m.QUERY_DEPENDENCIES)
 
     def test_previous_executor_keeps_its_own_dependencies(self):
         entry = subprocess.check_output(["git","show","72c93f71e90e4e24e8728ee453f5162b1d4231c0:"+m.CLI_ENTRY],cwd=ROOT)
@@ -316,7 +324,7 @@ class FrozenSourceAdmission(unittest.TestCase):
                     compiled.write_bytes(b"// source-admission test placeholder\n")
             lean = package/"dist/cli/index.js"
             receipt = proof.frozen_sources(lean,True)
-            self.assertEqual(receipt["releaseCLIComparison"]["mode"],"optional-command-and-selective-recall")
+            self.assertEqual(receipt["releaseCLIComparison"]["mode"],"optional-mcp-recall")
             self.assertEqual(receipt["releaseCLIComparison"]["rawEntryMode"],"verified-recovery-configurable-retention")
             self.assertTrue(receipt["allFrozenNonManifestAndNonEntrySourceHashesMatch"])
             with self.assertRaisesRegex(AssertionError,"historical frozen source differs: src/cli/index.ts"):

@@ -835,3 +835,24 @@ filter, global `lean on` configured SHELL and ordinary shell capture routes
 remain unchanged. See the bounded
 [replay qualification](../../docs/benchmark/docker-replica-summary.md); no
 arbitrary-input token or provider economy claim.
+
+## MCP recall
+
+See [setup and selectors](../../README.md#optional-mcp-recall). The explicit
+`mcp` subcommand accepts no flags. It reads one UTF-8 JSON-RPC message per line
+(up to 64 KiB before LF) and writes one line per response. Closing stdin stops it.
+It supports per-request 2026-07-28 metadata and discovery, and the 2025-11-25,
+2025-06-18, 2025-03-26 and 2024-11-05 initialization handshake. A tool result
+is one text block. Failed calls set `isError`. Invalid selectors never widen a read.
+
+The server accepts the standard local 32-character lowercase hex ID, optionally
+prefixed with `gh-actions:` for that separate store. There is no arbitrary directory
+selection or host activation. If a reference expires, start a new page from a
+known line. The CLI and its recovery format remain independent of MCP.
+
+Design reference only (no code copied): HuGR Orchestra, MIT, revision
+`0bd38d75de14573af074d1fa05457e7341f1c5ea`, under `packages/core/src/tool/`:
+`read.ts`, `read-select.ts`, `read-format-select.ts` and `read-references.ts`.
+Lean adapts the single-selector, log-tail and revision-bound continuation ideas
+to existing saved IDs. It uses session-local coordinates, no file paths,
+and lossless fragments for long rows.
