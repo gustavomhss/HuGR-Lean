@@ -11,7 +11,7 @@ run? Use [selective recall](#inspect-a-saved-report) to get just that result.
 You can also search for text, read the lines around an error, rank the slowest
 tests or retrieve the entire log byte for byte.
 
-With Lean 0.16.1, set `id` to the ID from `filter --receipt`. Use it to
+With Lean 0.16.0, set `id` to the ID from `filter --receipt`. Use it to
 query the same saved report until it expires. The first command below returns
 just the result for test 41 in the [example log](https://humangr.com/reference/engineering/lean-site-example/original.log).
 
@@ -41,7 +41,7 @@ Native filtering operates at the process boundary: one Lean wrapper, unchanged c
 no coding-agent hook, adapter or permission-policy changes. An unqualified output boundary
 keeps the original bytes. See the [native process contract](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/NATIVE-PROCESS-CONTRACT.md).
 
-**Lean 0.16.1 · local storage.** Before showing a shorter view, Lean must
+**Lean 0.16.0 · local storage.** Before showing a shorter view, Lean must
 be able to recover the original. The CLI saves changed reports in plaintext by
 default, including output piped into `filter`. The default retention period is
 **72 hours**. Set `HUGR_LEAN_RAW_TTL_HOURS=24` for one day, `168` for a week
@@ -52,7 +52,7 @@ If you’re upgrading from 0.13.0, standalone `filter` now saves the original wh
 
 ## Try Lean
 
-The examples pin [hugr-lean@0.16.1](https://www.npmjs.com/package/hugr-lean/v/0.16.1).
+The examples pin the published package [hugr-lean@0.16.0](https://www.npmjs.com/package/hugr-lean/v/0.16.0).
 To look up individual tests later, see [Inspect a saved report](#inspect-a-saved-report).
 Deleting the demo directory leaves the originals in Lean’s local recovery store
 until they expire or you explicitly remove them.
@@ -64,7 +64,7 @@ The demo keeps the optional JSON receipt on stderr separate from the summary.
 An agent can keep the ID locally and send only the requested rows to the model.
 
 **Why TAP?** Since Node 23, captured test output defaults to [`spec`](https://nodejs.org/docs/latest-v24.x/api/test.html#test-reporters).
-Lean 0.16.1 supports both formats. This example requests TAP so Node 22
+Lean 0.16.0 supports both formats. This example requests TAP so Node 22
 and newer print the same markers. To use the default format on Node 24
 or 26, expand the spec example below.
 
@@ -78,7 +78,7 @@ install and leaves your shell startup files unchanged.
   work=$(mktemp -d) && cd "$work" || exit 1
   printf '%s\n' 'const test = require("node:test")' \
     'for (let i=1; i<=6; i++) test("checkout " + i, () => {})' > demo.cjs
-  lean() { npx --yes hugr-lean@0.16.1 "$@"; }
+  lean() { npx --yes hugr-lean@0.16.0 "$@"; }
   for run in pass fail; do
     code=0
     node --test --test-reporter=tap demo.cjs > "$run.log" || code=$?
@@ -126,7 +126,7 @@ Look for `ℹ pass 6`, `Failure unchanged`, the third test and `Original verifie
   work=$(mktemp -d) && cd "$work" || exit 1
   printf '%s\n' 'const test = require("node:test")' \
     'for (let i=1; i<=6; i++) test("checkout " + i, () => {})' > demo.cjs
-  lean() { npx --yes hugr-lean@0.16.1 "$@"; }
+  lean() { npx --yes hugr-lean@0.16.0 "$@"; }
   for run in pass fail; do
     code=0
     node --test demo.cjs > "$run.log" || code=$?
@@ -152,7 +152,7 @@ Look for `ℹ pass 6`, `Failure unchanged`, the third test and `Original verifie
 )
 ```
 
-Lean 0.16.1 also accepts `node --test --test-reporter=spec`. It keeps
+Lean 0.16.0 also accepts `node --test --test-reporter=spec`. It keeps
 all eight summary lines for complete, flat runs of silent passes. Failures,
 diagnostics, nested suites, skipped tests and TODOs keep the whole report.
 
@@ -166,7 +166,7 @@ For Windows, use the [PowerShell example](https://humangr.com/orchestra/lean#try
 
 ```sh
 printf '%s\n' 'example.txt:1:lean-demo alpha' 'example.txt:2:lean-demo beta' |
-  npx --yes hugr-lean@0.16.1 filter \
+  npx --yes hugr-lean@0.16.0 filter \
     --command 'rg -n --with-filename lean-demo example.txt' --exit-code 0 --complete
 ```
 
@@ -517,23 +517,22 @@ views such as a grouped path with every match need no separate file. The
 
 ## MCP recall
 
-Lean exposes saved logs to a trusted local MCP client. Its MCP Registry
-identifier is `io.github.gustavomhss/hugr-lean`. To try it
-without a global install, add this stdio server to a client that supports
-`mcpServers`. Keep any other servers in your configuration.
+Lean exposes saved logs to a trusted local MCP client. To try it without a
+global install or an MCP Registry listing, add this stdio server to a client
+that supports `mcpServers`. Keep any other servers in your configuration.
 
 ```json
 {
   "mcpServers": {
     "lean": {
       "command": "npx",
-      "args": ["--yes", "hugr-lean@0.16.1", "mcp"]
+      "args": ["--yes", "hugr-lean@0.16.0", "mcp"]
     }
   }
 }
 ```
 
-With Lean 0.16.1 installed, use `hugr-lean` as the command and `["mcp"]` as
+With Lean 0.16.0 installed, use `hugr-lean` as the command and `["mcp"]` as
 the arguments. The server waits for requests on stdin.
 The server exposes one tool, **`lean_recall`**. It starts only when invoked.
 Shell activation, the standalone CLI and the OpenCode plugin work independently.
