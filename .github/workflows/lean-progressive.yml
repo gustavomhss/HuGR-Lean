@@ -1,0 +1,48 @@
+name: Progressive investigation offline preflight
+on:
+  push:
+    branches: [codex/lean-dot-four-arm]
+    paths:
+      - docs/benchmark/progressive/**
+      - scripts/agent-tasks/progressive/**
+      - .github/workflows/lean-progressive.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Check project and decision fixtures
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          node --import tsx --test tests/documentation-current.test.ts tests/mcp-recall.test.ts
+          python3 -B docs/benchmark/progressive/pack.py check
+      - name: Verify published executables and offline observations
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 2 https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-unknown-linux-musl.tar.gz -o rtk.tgz
+          echo 'de84bd34266d0bcf78b7a33c94e603611ad29df3eacf8cc24cec411466d141c9  rtk.tgz' | sha256sum -c -
+          tar xzf rtk.tgz rtk
+          npm pack hugr-lean@0.16.2 --ignore-scripts --silent
+          echo '4b413a1fd3480ac5d3eb74b82c118cd52abf6fca339060472dd7b46119ada994  hugr-lean-0.16.2.tgz' | sha256sum -c -
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund ./hugr-lean-0.16.2.tgz
+          export RTK="$RUNNER_TEMP/rtk" LEAN="$RUNNER_TEMP/tools/node_modules/.bin/hugr-lean"
+          cd "$GITHUB_WORKSPACE"
+          python3 -B docs/benchmark/progressive/pack.py build "$RUNNER_TEMP/pack"
+          python3 -B docs/benchmark/progressive/preflight.py "$RUNNER_TEMP/pack" | tee "$RUNNER_TEMP/preflight.log"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-pack
+          path: |
+            ${{ runner.temp }}/pack/
+            ${{ runner.temp }}/preflight.log
