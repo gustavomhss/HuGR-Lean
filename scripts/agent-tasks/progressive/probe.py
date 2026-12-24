@@ -20,7 +20,10 @@ PROBE_STATE=Path(os.environ["RUNNER_TEMP"])/"progressive-probe"
 CANDIDATES={
   "intellect4":{"model":"prime-intellect/intellect-4:free",
     "provider":"Prime Intellect","endpoint":"Prime Intellect | prime-intellect/intellect-4-20261218:free",
-    "tag_pattern":r"prime-intellect(?:/[a-z0-9-]+)*","reasoning_effort":"low"}
+    "tag_pattern":r"prime-intellect(?:/[a-z0-9-]+)*","reasoning_effort":"low"},
+  "lightning":{"model":"nvidia/nemotron-3.5-lightning:free",
+    "provider":"Nvidia","endpoint":"Nvidia | nvidia/nemotron-3.5-lightning-20260807:free",
+    "tag_pattern":r"nvidia/nvfp4","reasoning_effort":"low"}
 }
 PROVED_DRIVER="af4457d1038ea4630945cad4933924a3ade85af2"
 def public_catalog(model):
