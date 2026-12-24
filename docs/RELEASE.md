@@ -19,6 +19,17 @@ In the npm settings for `hugr-lean`, authorize GitHub Actions for owner `gustavo
 repository `HuGR-Lean`, and workflow `release.yml`. Enable `npm publish` and leave the
 environment name blank. The workflow publishes the verified tag with npm provenance.
 
+## macOS release capacity
+
+The release selects `macos-15-intel` when the preceding release run failed
+solely because GitHub could not allocate a hosted ARM64 runner. It requires
+both capacity annotations, no runner and zero steps. Other cases use
+`macos-latest`. All three platforms must pass the same checks as before.
+If allocation fails, confirm that npm has no such version, then dispatch
+`gh workflow run release.yml --ref vX.Y.Z -f tag=vX.Y.Z` for the same tag.
+A full dispatch runs the selector again. Retrying only the queued job keeps
+the original runner selection. Intel success certifies Intel only.
+
 ## Publishing MCP metadata
 
 For each release, update both versions in [server.json](../server.json) alongside
@@ -242,6 +253,13 @@ separately authorized recovery action. The archive is retained for 30 days by
 this workflow; maintain an independent release evidence record before it expires.
 Tag checks reduce accidental drift but cannot make two registries atomic or
 prevent a later authorized tag move.
+
+## 0.16.2 — 2026-12-24
+
+Use `npx --yes hugr-lean@0.16.2 mcp` to start the local stdio server.
+The MCP Registry identity is `io.github.gustavomhss/hugr-lean`.
+See [MCP recall](https://github.com/gustavomhss/HuGR-Lean/blob/v0.16.2/README.md#mcp-recall)
+for client setup and local log access. CLI behavior is unchanged from 0.16.0.
 
 ## 0.16.1 — 2026-12-17
 
