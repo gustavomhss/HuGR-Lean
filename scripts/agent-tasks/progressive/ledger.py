@@ -9,10 +9,10 @@ SOURCE = "15ddf6902977f17af616e0771efe8302eb81b218"
 MANIFEST = "ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471"
 PACK_RUN = 51665289906
 PACK_ARTIFACT = 17800352292
-MODEL = "z-ai/glm-5.3:free"
-PROVIDER = "Decart"
-ENDPOINT = "Decart | z-ai/glm-5.3-20260816:free"
-PROVIDER_TAG = "decart/fp4"
+MODEL = "particle-ai/particle-1:free"
+PROVIDER = "Particle AI"
+ENDPOINT = "Particle AI | particle-ai/particle-1-20261027:free"
+PROVIDER_TAG = "particle-ai/fp8"
 REASONING_EFFORT = "low"
 REQUEST = "scripts/agent-tasks/progressive/batch-request.json"
 

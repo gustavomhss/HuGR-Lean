@@ -27,7 +27,24 @@ class Wire:
             if auth: headers["Authorization"]="Bearer "+self.key
             conn.request("POST" if body is not None else "GET",path,bodybytes(body) if body is not None else None,headers)
             resp=conn.getresponse()
-            if resp.status!=200: raise Blocked("http_"+str(resp.status))
+            if resp.status!=200:
+                # Only bounded, machine-readable fields are retained. Never expose
+                # the error body, headers, credentials or any provider free text.
+                detail={"http_status":resp.status}
+                retry=resp.getheader("Retry-After","")
+                if retry.isdecimal() and len(retry)<10:detail["retry_after_seconds"]=int(retry)
+                raw=resp.read(32768)
+                try:
+                    e=json.loads(raw).get("error",{})
+                    if type(e.get("code")) is int:detail["error_code"]=e["code"]
+                    meta=e.get("metadata") or {}
+                    if meta.get("provider_name")==PROVIDER:detail["provider_identified"]=True
+                    msg=str(e.get("message","")).lower()
+                    if "rate-limit" in msg or "rate limit" in msg:
+                        detail["rate_limit_scope"]="upstream" if ("upstream" in msg or "provider" in msg) else "daily" if "daily" in msg else "unknown"
+                except (ValueError,TypeError,AttributeError):pass
+                self.last_http_error=detail
+                raise Blocked("http_"+str(resp.status))
             raw=resp.read(8*1024*1024+1)
             if len(raw)>8*1024*1024: raise Blocked("oversized_response")
             if self.key.encode() in raw: raise Blocked("sensitive_response")
@@ -45,6 +62,7 @@ class Wire:
         matches=[e for e in d.get("endpoints",[]) if e.get("provider_name")==PROVIDER and e.get("model_id")==MODEL]
         if len(matches)!=1:raise Blocked("provider_missing_or_ambiguous")
         e=matches[0];price=e.get("pricing",{})
+        log["route"]={k:e.get(k) for k in ("tag","name","model_id","provider_name","pricing","supported_parameters","context_length","max_completion_tokens","status","uptime_last_5m","uptime_last_30m")}
         if e.get("name")!=ENDPOINT or e.get("tag")!=PROVIDER_TAG: raise Blocked("endpoint_version_drift")
         # Validate all applicable price fields, not just text I/O; discount is not a price.
         if not {"prompt","completion"}<=set(price) or any(Decimal(str(v))!=0 for k,v in price.items() if k!="discount"):
@@ -74,7 +92,7 @@ class Wire:
                           "max_price":{"prompt":0,"completion":0,"request":0}},
               "messages":request["messages"],"tools":request["tools"]}
         if "tool_choice" in request: body["tool_choice"]=request["tool_choice"]
-        begin=time.monotonic()
+        begin=time.monotonic();self.last_http_error=None
         receipt={"request_hash":digest(body),"pacing_ms":round(wait*1000),"usage":None,"model":None,"provider":None}
         try:
             v,h=self.http("/api/v1/chat/completions",body,True)
@@ -94,6 +112,7 @@ class Wire:
             return {"message":c["message"],"receipt":receipt}
         except (Blocked,KeyError,IndexError,TypeError,ValueError) as e:
             receipt["provider_ms"]=round((time.monotonic()-begin)*1000)
+            if self.last_http_error:receipt["http_error"]=self.last_http_error
             return {"error":str(e) if isinstance(e,Blocked) else "invalid_provider_response","receipt":receipt}
     def diagnostic(self,log):
         tools=[{"type":"function","function":{"name":"echo_check","description":"Return a check value",

@@ -127,7 +127,10 @@ def make():
     if d: md+=["","Unscored diagnostic: "+d["status"]+" ("+d.get("reason","tool exchange verified")+")."]
     (dest/"report.md").write_text("\n".join(md)+"\n")
     print("\n".join(md))
-    if d:print("DIAGNOSTIC QUOTA",d.get("quota",{}),"calls",len(d.get("diagnostic_calls",[])))
+    if d:
+        print("DIAGNOSTIC QUOTA",d.get("quota",{}),"calls",len(d.get("diagnostic_calls",[])))
+        print("DIAGNOSTIC ROUTE",d.get("route",{}))
+        print("DIAGNOSTIC RECEIPTS",d.get("diagnostic_calls",[]))
     if plan["request"]["slot"] in live["outcomes"]:
         r=live["outcomes"][plan["request"]["slot"]]
         print("SLOT RESULT",r["slot"],r["status"],r["reason"],"phase verdicts",[(p["phase"],p["verdict"]) for p in r["phases"]],"totals",totals([r]))
