@@ -19,10 +19,15 @@ env:
   RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
 jobs:
   resolve:
+    permissions:
+      contents: read
+      actions: read
+      checks: read
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       candidate_sha: ${{ steps.resolve.outputs.candidate_sha }}
+      intel: ${{ steps.macos.outputs.intel }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -44,12 +49,18 @@ jobs:
           test "$GITHUB_SHA" = "$candidate"
           bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$candidate"
           echo "candidate_sha=$candidate" >> "$GITHUB_OUTPUT"
+      - name: Select macOS runner from previous allocation evidence
+        id: macos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release-macos.mjs >> "$GITHUB_OUTPUT"
   check:
     needs: resolve
     uses: ./.github/workflows/release-checks.yml
     with:
       candidate_sha: ${{ needs.resolve.outputs.candidate_sha }}
       linux_only: false
+      macos_intel: ${{ needs.resolve.outputs.intel == 'true' }}
   native:
     needs: [resolve, check]
     permissions:

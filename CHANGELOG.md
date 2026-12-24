@@ -3,6 +3,12 @@
 See the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
 for verified archive identities. Dated sections describe each release.
 
+## 0.16.2 — 2026-12-24
+
+- Add the npm ownership marker and stdio manifest for the MCP Registry.
+- Use the same macOS release suite on Intel after a verified ARM64 capacity
+  cancellation. The CLI, recovery and runtime dependencies are unchanged.
+
 ## 0.16.1 — 2026-12-17
 
 - Add the npm ownership marker and versioned stdio configuration for the

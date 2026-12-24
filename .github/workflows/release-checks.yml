@@ -5,6 +5,9 @@ on:
       candidate_sha:
         required: true
         type: string
+      macos_intel:
+        type: boolean
+        default: false
       linux_only:
         required: false
         type: boolean
@@ -24,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(inputs.linux_only && '["ubuntu-latest"]' || '["ubuntu-latest","macos-latest","windows-latest"]') }}
+        os: ${{ fromJSON(inputs.linux_only && '["ubuntu-latest"]' || inputs.macos_intel && '["ubuntu-latest","macos-15-intel","windows-latest"]' || '["ubuntu-latest","macos-latest","windows-latest"]') }}
     runs-on: ${{ matrix.os }}
     defaults:
       run:

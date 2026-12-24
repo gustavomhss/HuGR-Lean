@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - server.json
+      - .github/workflows/release.yml
+      - .github/workflows/release-checks.yml
+      - scripts/release-macos.mjs
+      - tests/release-macos.test.ts
       - package.json
       - scripts/mcp-publisher.sh
       - .github/workflows/mcp-registry.yml
@@ -24,7 +28,7 @@ jobs:
         with:
           node-version: 22.17.1
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: node --import tsx --test tests/documentation-current.test.ts tests/mcp-recall.test.ts tests/release-entrypoints.test.ts
+      - run: node --import tsx --test tests/documentation-current.test.ts tests/mcp-recall.test.ts tests/release-entrypoints.test.ts tests/release-macos.test.ts
       - run: python3 scripts/kubectl-native-release-manifest-test.py
       - run: bash scripts/mcp-publisher.sh
       - run: '"$RUNNER_TEMP/mcp-publisher" validate server.json'
