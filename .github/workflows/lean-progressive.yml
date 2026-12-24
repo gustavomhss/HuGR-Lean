@@ -8,6 +8,8 @@ on:
       - '!scripts/agent-tasks/progressive/batch-request.json'
       - '!scripts/agent-tasks/progressive/probe-request.json'
       - .github/workflows/lean-progressive-probe.yml
+      - .github/workflows/lean-progressive-matrix.yml
+      - '!scripts/agent-tasks/progressive/matrix-request.json'
       - .github/workflows/lean-progressive.yml
       - .github/workflows/lean-progressive-collect.yml
   workflow_dispatch:
@@ -53,6 +55,7 @@ jobs:
           export STUDY_MANIFEST_SHA256=ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471
           python3 -B docs/benchmark/progressive/preflight.py "$RUNNER_TEMP/qualified/pack" | tee "$RUNNER_TEMP/preflight.log"
           python3 -m py_compile scripts/agent-tasks/progressive/*.py
+          python3 -B scripts/agent-tasks/progressive/matrix.py selftest "$RUNNER_TEMP/qualified/pack"
           python3 -B scripts/agent-tasks/progressive/offline.py "$RUNNER_TEMP/qualified/pack" "$RUNNER_TEMP/offline-study"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

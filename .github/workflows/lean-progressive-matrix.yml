@@ -1,0 +1,604 @@
+name: Controlled paced matrix collection
+on:
+  push:
+    branches: [codex/lean-dot-four-arm]
+    paths: [scripts/agent-tasks/progressive/matrix-request.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: hugr-progressive-v1-serial
+  cancel-in-progress: false
+env:
+  STUDY_MANIFEST_SHA256: ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471
+jobs:
+  plan:
+    if: github.repository == 'gustavomhss/HuGR-Lean' && github.ref == 'refs/heads/codex/lean-dot-four-arm' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      mode: ${{ steps.plan.outputs.mode }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve and verify exact pack
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 51665289906 -n offline-pack -D "$RUNNER_TEMP/progressive-state/fixed" -R gustavomhss/HuGR-Lean
+          python3 -B docs/benchmark/progressive/pack.py verify "$RUNNER_TEMP/progressive-state/fixed/pack"
+      - name: Reconstruct legacy and matrix history; allocate untouched blocks
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py plan
+      - name: Reserve aggregate free quota without generation
+        if: steps.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py quota
+      - name: Persist immutable matrix plan
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-plan-${{ github.run_id }}
+          path: ${{ runner.temp }}/matrix-state/plan.json
+          retention-days: 90
+          if-no-files-found: error
+  worker:
+    needs: plan
+    name: shard-${{ matrix.shard }}
+    strategy:
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+      max-parallel: 20
+      fail-fast: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      MATRIX_SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify sealed immutable assignment and retrieve exact pack
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 51665289906 -n offline-pack -D "$RUNNER_TEMP/progressive-state/fixed" -R gustavomhss/HuGR-Lean
+          python3 -B docs/benchmark/progressive/pack.py verify "$RUNNER_TEMP/progressive-state/fixed/pack"
+          python3 -B scripts/agent-tasks/progressive/matrix.py setup
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify fixed released tools and native observations
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 2 https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-unknown-linux-musl.tar.gz -o rtk.tgz
+          echo 'de84bd34266d0bcf78b7a33c94e603611ad29df3eacf8cc24cec411466d141c9  rtk.tgz' | sha256sum -c -
+          tar xzf rtk.tgz rtk
+          npm pack hugr-lean@0.16.2 --ignore-scripts --silent
+          echo '4b413a1fd3480ac5d3eb74b82c118cd52abf6fca339060472dd7b46119ada994  hugr-lean-0.16.2.tgz' | sha256sum -c -
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund ./hugr-lean-0.16.2.tgz
+          export RTK="$RUNNER_TEMP/rtk" LEAN="$RUNNER_TEMP/tools/node_modules/.bin/hugr-lean"
+          echo "RTK=$RTK" >> "$GITHUB_ENV"
+          echo "LEAN=$LEAN" >> "$GITHUB_ENV"
+          cd "$GITHUB_WORKSPACE"
+          python3 -B docs/benchmark/progressive/preflight.py "$RUNNER_TEMP/progressive-state/fixed/pack"
+      - name: Validate shared UTC dispatch clock
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py clock
+      - name: Prepare matrix slot 0
+        id: p0
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py prepare 0
+      - name: Gate route and quota for slot 0
+        if: success() && steps.p0.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py diagnose
+      - name: Persist matrix diagnostic 0
+        if: always() && steps.p0.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-diagnostic-${{ github.run_id }}-${{ matrix.shard }}-0
+          path: ${{ runner.temp }}/progressive-state/diagnostic.json
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Persist matrix start 0
+        if: success() && steps.p0.outputs.active == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-start-${{ github.run_id }}-${{ matrix.shard }}-0
+          path: ${{ runner.temp }}/progressive-state/start.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify matrix start 0
+        if: success() && steps.p0.outputs.active == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py mark 0
+      - name: Deliberate secretless interruption 0
+        if: success() && steps.p0.outputs.active == 'yes' && steps.p0.outputs.crash == 'yes'
+        run: |
+          echo "Deliberate matrix fake interruption after durable start"
+          exit 42
+      - name: Run matrix fake 0
+        if: success() && steps.p0.outputs.active == 'yes' && needs.plan.outputs.mode == 'fake'
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py fake
+      - name: Run matrix scored 0
+        if: success() && steps.p0.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py score
+      - name: Find matrix outcome 0
+        if: always() && steps.p0.outputs.active == 'yes'
+        id: o0
+        run: |
+          if test -f "$RUNNER_TEMP/progressive-state/outcome.json"; then echo 'exists=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Persist matrix outcome 0
+        if: always() && steps.o0.outputs.exists == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-outcome-${{ github.run_id }}-${{ matrix.shard }}-0
+          path: ${{ runner.temp }}/progressive-state/outcome.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify matrix outcome 0
+        if: always() && steps.o0.outputs.exists == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py close 0
+      - name: Prepare matrix slot 1
+        id: p1
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py prepare 1
+      - name: Gate route and quota for slot 1
+        if: success() && steps.p1.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py diagnose
+      - name: Persist matrix diagnostic 1
+        if: always() && steps.p1.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-diagnostic-${{ github.run_id }}-${{ matrix.shard }}-1
+          path: ${{ runner.temp }}/progressive-state/diagnostic.json
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Persist matrix start 1
+        if: success() && steps.p1.outputs.active == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-start-${{ github.run_id }}-${{ matrix.shard }}-1
+          path: ${{ runner.temp }}/progressive-state/start.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify matrix start 1
+        if: success() && steps.p1.outputs.active == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py mark 1
+      - name: Deliberate secretless interruption 1
+        if: success() && steps.p1.outputs.active == 'yes' && steps.p1.outputs.crash == 'yes'
+        run: |
+          echo "Deliberate matrix fake interruption after durable start"
+          exit 42
+      - name: Run matrix fake 1
+        if: success() && steps.p1.outputs.active == 'yes' && needs.plan.outputs.mode == 'fake'
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py fake
+      - name: Run matrix scored 1
+        if: success() && steps.p1.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py score
+      - name: Find matrix outcome 1
+        if: always() && steps.p1.outputs.active == 'yes'
+        id: o1
+        run: |
+          if test -f "$RUNNER_TEMP/progressive-state/outcome.json"; then echo 'exists=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Persist matrix outcome 1
+        if: always() && steps.o1.outputs.exists == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-outcome-${{ github.run_id }}-${{ matrix.shard }}-1
+          path: ${{ runner.temp }}/progressive-state/outcome.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify matrix outcome 1
+        if: always() && steps.o1.outputs.exists == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py close 1
+      - name: Prepare matrix slot 2
+        id: p2
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py prepare 2
+      - name: Gate route and quota for slot 2
+        if: success() && steps.p2.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py diagnose
+      - name: Persist matrix diagnostic 2
+        if: always() && steps.p2.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-diagnostic-${{ github.run_id }}-${{ matrix.shard }}-2
+          path: ${{ runner.temp }}/progressive-state/diagnostic.json
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Persist matrix start 2
+        if: success() && steps.p2.outputs.active == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-start-${{ github.run_id }}-${{ matrix.shard }}-2
+          path: ${{ runner.temp }}/progressive-state/start.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify matrix start 2
+        if: success() && steps.p2.outputs.active == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py mark 2
+      - name: Deliberate secretless interruption 2
+        if: success() && steps.p2.outputs.active == 'yes' && steps.p2.outputs.crash == 'yes'
+        run: |
+          echo "Deliberate matrix fake interruption after durable start"
+          exit 42
+      - name: Run matrix fake 2
+        if: success() && steps.p2.outputs.active == 'yes' && needs.plan.outputs.mode == 'fake'
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py fake
+      - name: Run matrix scored 2
+        if: success() && steps.p2.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py score
+      - name: Find matrix outcome 2
+        if: always() && steps.p2.outputs.active == 'yes'
+        id: o2
+        run: |
+          if test -f "$RUNNER_TEMP/progressive-state/outcome.json"; then echo 'exists=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Persist matrix outcome 2
+        if: always() && steps.o2.outputs.exists == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-outcome-${{ github.run_id }}-${{ matrix.shard }}-2
+          path: ${{ runner.temp }}/progressive-state/outcome.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify matrix outcome 2
+        if: always() && steps.o2.outputs.exists == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py close 2
+      - name: Prepare matrix slot 3
+        id: p3
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py prepare 3
+      - name: Gate route and quota for slot 3
+        if: success() && steps.p3.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py diagnose
+      - name: Persist matrix diagnostic 3
+        if: always() && steps.p3.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-diagnostic-${{ github.run_id }}-${{ matrix.shard }}-3
+          path: ${{ runner.temp }}/progressive-state/diagnostic.json
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Persist matrix start 3
+        if: success() && steps.p3.outputs.active == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-start-${{ github.run_id }}-${{ matrix.shard }}-3
+          path: ${{ runner.temp }}/progressive-state/start.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify matrix start 3
+        if: success() && steps.p3.outputs.active == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py mark 3
+      - name: Deliberate secretless interruption 3
+        if: success() && steps.p3.outputs.active == 'yes' && steps.p3.outputs.crash == 'yes'
+        run: |
+          echo "Deliberate matrix fake interruption after durable start"
+          exit 42
+      - name: Run matrix fake 3
+        if: success() && steps.p3.outputs.active == 'yes' && needs.plan.outputs.mode == 'fake'
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py fake
+      - name: Run matrix scored 3
+        if: success() && steps.p3.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py score
+      - name: Find matrix outcome 3
+        if: always() && steps.p3.outputs.active == 'yes'
+        id: o3
+        run: |
+          if test -f "$RUNNER_TEMP/progressive-state/outcome.json"; then echo 'exists=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Persist matrix outcome 3
+        if: always() && steps.o3.outputs.exists == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-outcome-${{ github.run_id }}-${{ matrix.shard }}-3
+          path: ${{ runner.temp }}/progressive-state/outcome.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify matrix outcome 3
+        if: always() && steps.o3.outputs.exists == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py close 3
+      - name: Prepare matrix slot 4
+        id: p4
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py prepare 4
+      - name: Gate route and quota for slot 4
+        if: success() && steps.p4.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py diagnose
+      - name: Persist matrix diagnostic 4
+        if: always() && steps.p4.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-diagnostic-${{ github.run_id }}-${{ matrix.shard }}-4
+          path: ${{ runner.temp }}/progressive-state/diagnostic.json
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Persist matrix start 4
+        if: success() && steps.p4.outputs.active == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-start-${{ github.run_id }}-${{ matrix.shard }}-4
+          path: ${{ runner.temp }}/progressive-state/start.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify matrix start 4
+        if: success() && steps.p4.outputs.active == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py mark 4
+      - name: Deliberate secretless interruption 4
+        if: success() && steps.p4.outputs.active == 'yes' && steps.p4.outputs.crash == 'yes'
+        run: |
+          echo "Deliberate matrix fake interruption after durable start"
+          exit 42
+      - name: Run matrix fake 4
+        if: success() && steps.p4.outputs.active == 'yes' && needs.plan.outputs.mode == 'fake'
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py fake
+      - name: Run matrix scored 4
+        if: success() && steps.p4.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py score
+      - name: Find matrix outcome 4
+        if: always() && steps.p4.outputs.active == 'yes'
+        id: o4
+        run: |
+          if test -f "$RUNNER_TEMP/progressive-state/outcome.json"; then echo 'exists=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Persist matrix outcome 4
+        if: always() && steps.o4.outputs.exists == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-outcome-${{ github.run_id }}-${{ matrix.shard }}-4
+          path: ${{ runner.temp }}/progressive-state/outcome.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify matrix outcome 4
+        if: always() && steps.o4.outputs.exists == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py close 4
+      - name: Prepare matrix slot 5
+        id: p5
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py prepare 5
+      - name: Gate route and quota for slot 5
+        if: success() && steps.p5.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py diagnose
+      - name: Persist matrix diagnostic 5
+        if: always() && steps.p5.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-diagnostic-${{ github.run_id }}-${{ matrix.shard }}-5
+          path: ${{ runner.temp }}/progressive-state/diagnostic.json
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Persist matrix start 5
+        if: success() && steps.p5.outputs.active == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-start-${{ github.run_id }}-${{ matrix.shard }}-5
+          path: ${{ runner.temp }}/progressive-state/start.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify matrix start 5
+        if: success() && steps.p5.outputs.active == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py mark 5
+      - name: Deliberate secretless interruption 5
+        if: success() && steps.p5.outputs.active == 'yes' && steps.p5.outputs.crash == 'yes'
+        run: |
+          echo "Deliberate matrix fake interruption after durable start"
+          exit 42
+      - name: Run matrix fake 5
+        if: success() && steps.p5.outputs.active == 'yes' && needs.plan.outputs.mode == 'fake'
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py fake
+      - name: Run matrix scored 5
+        if: success() && steps.p5.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py score
+      - name: Find matrix outcome 5
+        if: always() && steps.p5.outputs.active == 'yes'
+        id: o5
+        run: |
+          if test -f "$RUNNER_TEMP/progressive-state/outcome.json"; then echo 'exists=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Persist matrix outcome 5
+        if: always() && steps.o5.outputs.exists == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-outcome-${{ github.run_id }}-${{ matrix.shard }}-5
+          path: ${{ runner.temp }}/progressive-state/outcome.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify matrix outcome 5
+        if: always() && steps.o5.outputs.exists == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py close 5
+      - name: Prepare matrix slot 6
+        id: p6
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py prepare 6
+      - name: Gate route and quota for slot 6
+        if: success() && steps.p6.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py diagnose
+      - name: Persist matrix diagnostic 6
+        if: always() && steps.p6.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-diagnostic-${{ github.run_id }}-${{ matrix.shard }}-6
+          path: ${{ runner.temp }}/progressive-state/diagnostic.json
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Persist matrix start 6
+        if: success() && steps.p6.outputs.active == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-start-${{ github.run_id }}-${{ matrix.shard }}-6
+          path: ${{ runner.temp }}/progressive-state/start.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify matrix start 6
+        if: success() && steps.p6.outputs.active == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py mark 6
+      - name: Deliberate secretless interruption 6
+        if: success() && steps.p6.outputs.active == 'yes' && steps.p6.outputs.crash == 'yes'
+        run: |
+          echo "Deliberate matrix fake interruption after durable start"
+          exit 42
+      - name: Run matrix fake 6
+        if: success() && steps.p6.outputs.active == 'yes' && needs.plan.outputs.mode == 'fake'
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py fake
+      - name: Run matrix scored 6
+        if: success() && steps.p6.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py score
+      - name: Find matrix outcome 6
+        if: always() && steps.p6.outputs.active == 'yes'
+        id: o6
+        run: |
+          if test -f "$RUNNER_TEMP/progressive-state/outcome.json"; then echo 'exists=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Persist matrix outcome 6
+        if: always() && steps.o6.outputs.exists == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-outcome-${{ github.run_id }}-${{ matrix.shard }}-6
+          path: ${{ runner.temp }}/progressive-state/outcome.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify matrix outcome 6
+        if: always() && steps.o6.outputs.exists == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py close 6
+      - name: Prepare matrix slot 7
+        id: p7
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py prepare 7
+      - name: Gate route and quota for slot 7
+        if: success() && steps.p7.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py diagnose
+      - name: Persist matrix diagnostic 7
+        if: always() && steps.p7.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-diagnostic-${{ github.run_id }}-${{ matrix.shard }}-7
+          path: ${{ runner.temp }}/progressive-state/diagnostic.json
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Persist matrix start 7
+        if: success() && steps.p7.outputs.active == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-start-${{ github.run_id }}-${{ matrix.shard }}-7
+          path: ${{ runner.temp }}/progressive-state/start.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify matrix start 7
+        if: success() && steps.p7.outputs.active == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py mark 7
+      - name: Deliberate secretless interruption 7
+        if: success() && steps.p7.outputs.active == 'yes' && steps.p7.outputs.crash == 'yes'
+        run: |
+          echo "Deliberate matrix fake interruption after durable start"
+          exit 42
+      - name: Run matrix fake 7
+        if: success() && steps.p7.outputs.active == 'yes' && needs.plan.outputs.mode == 'fake'
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py fake
+      - name: Run matrix scored 7
+        if: success() && steps.p7.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py score
+      - name: Find matrix outcome 7
+        if: always() && steps.p7.outputs.active == 'yes'
+        id: o7
+        run: |
+          if test -f "$RUNNER_TEMP/progressive-state/outcome.json"; then echo 'exists=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Persist matrix outcome 7
+        if: always() && steps.o7.outputs.exists == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-outcome-${{ github.run_id }}-${{ matrix.shard }}-7
+          path: ${{ runner.temp }}/progressive-state/outcome.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify matrix outcome 7
+        if: always() && steps.o7.outputs.exists == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/progressive/matrix.py close 7
+  aggregate:
+    needs: [plan, worker]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reconstruct and verify all durable records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 51665289906 -n offline-pack -D "$RUNNER_TEMP/progressive-state/fixed" -R gustavomhss/HuGR-Lean
+          python3 -B docs/benchmark/progressive/pack.py verify "$RUNNER_TEMP/progressive-state/fixed/pack"
+          python3 -B scripts/agent-tasks/progressive/matrix.py aggregate
+          cat "$RUNNER_TEMP/matrix-state/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain aggregate report and manifest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-report-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/matrix-state/report.json
+            ${{ runner.temp }}/matrix-state/report.md
+          retention-days: 90
+          if-no-files-found: error
