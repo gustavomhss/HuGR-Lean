@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import re
+import shlex
 import statistics
 import subprocess
 import tempfile
@@ -31,9 +32,7 @@ def run(args, env, data=b""):
 
 def replay(path, family, mode, home):
     receipt = json.loads((path / "receipt.json").read_bytes())
-    code = receipt["facts" if family == "pytest" else "exitCode"]
-    if isinstance(code, dict):
-        code = code["exitCode"]
+    code = (receipt["facts"] if family == "pytest" else receipt)["exitCode"]
     raw = (path / "original.log").read_bytes()
     key = family + "-" + path.name
     env = dict(PATH=os.environ["PATH"], HOME=home, XDG_DATA_HOME=home + "/data",
@@ -57,7 +56,8 @@ def replay(path, family, mode, home):
             else:
                 assert data == (out / f"{key}.{tool}.out").read_bytes(), key
             if tool == "lean" and data != raw:
-                lean_id = json.loads(err)["id"]
+                if not i:
+                    lean_id = json.loads(err)["id"]
     for tool, times in samples.items():
         row[tool].update(ms=times, median=statistics.median(times))
     if code:
@@ -79,6 +79,8 @@ def replay(path, family, mode, home):
         query = "passing_00_original_dependency"
         target = [s for s in raw.splitlines() if query.encode() in s]
         assert target and not row["lean"]["exact"]
+        for tool in commands:
+            assert query.encode() not in (out / f"{key}.{tool}.out").read_bytes()
         page, _, elapsed = run([lean, "recall", lean_id, "--find", query, "--context", "0"], env)
         got = "".join(r["text"] for r in json.loads(page)["ranges"]).encode().splitlines()
         assert got == target
@@ -97,3 +99,32 @@ for family, mode in (("cargo", "cargo-test"), ("go", "go-test"), ("pytest", "pyt
             rows.append(replay(file.parent, family, mode, home))
 assert len(rows) == 15 and sum(bool(r["exit"]) for r in rows) == 3
 (out / "report.json").write_text(json.dumps(rows, indent=2) + "\n")
+
+# Separate control: RTK can store output when *executing* cargo.
+# This is a fixture emitter, not a live Rust build or a timed comparison.
+
+controls = []
+for case in ("failure", "full", "lib", "warning"):
+    path = Path("fixtures/utility/cargo", case)
+    meta = json.loads((path / "receipt.json").read_bytes())
+    command = shlex.split(meta["command"])
+    raw = (path / "original.log").read_bytes()
+    with tempfile.TemporaryDirectory() as home:
+        emitter = Path(home, "cargo")
+        emitter.write_text('#!/bin/sh\nprintf "%s\\n" "$@" >argv\n/bin/cat "$LOG"\nexit "$CODE"\n')
+        emitter.chmod(0o700)
+        env = dict(HOME=home, PATH=home, LOG=str((path / "original.log").resolve()),
+                   CODE=str(meta["exitCode"]), NO_COLOR="1", DO_NOT_TRACK="1",
+                   RTK_TELEMETRY_DISABLED="1", LANG="C.UTF-8")
+        p = subprocess.run([rtk, *command], env=env, cwd=home, capture_output=True, timeout=30)
+        actual = Path(home, "argv").read_text().splitlines()
+        output = p.stdout + p.stderr
+        (out / f"cargo-{case}.wrapper").write_bytes(output)
+        hint = re.search(rb"rtk recall ([a-f0-9]+)", output)
+        record = dict(case=case, args=actual, exit=p.returncode, hint=bool(hint))
+        if hint:
+            full, _, _ = run([rtk, "recall", hint[1].decode(), "--full"], env)
+            record["verified"] = full == raw
+        controls.append(record)
+        print(record)
+(out / "wrapper.json").write_text(json.dumps(controls, indent=2) + "\n")
