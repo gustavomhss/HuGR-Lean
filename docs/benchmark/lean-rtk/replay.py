@@ -128,3 +128,17 @@ for case in ("failure", "full", "lib", "warning"):
         controls.append(record)
         print(record)
 (out / "wrapper.json").write_text(json.dumps(controls, indent=2) + "\n")
+
+# Compare stable facts only. Receipt IDs, timings and paths may change.
+reference = Path(__file__).with_name("report.json")
+if reference.exists():
+    prior = json.loads(reference.read_text())
+    assert len(prior) == len(rows)
+    for old, new in zip(prior, rows):
+        for key in ("case", "exit", "inputSHA256", "raw", "command"):
+            assert old[key] == new[key], key
+        for tool in ("lean", "rtk"):
+            for key in ("tokens", "exact", "listEmpty", "recallVerified"):
+                assert old[tool].get(key) == new[tool].get(key), (key, new["case"])
+    assert controls == json.loads(reference.with_name("wrapper.json").read_text())
+    assert (out / "lookup.json").read_bytes() == reference.with_name("lookup.json").read_bytes()
