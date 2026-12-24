@@ -117,7 +117,6 @@ class Session:
             if p.stderr:
                 try: receipt=json.loads(p.stderr); rid=receipt["id"]
                 except (ValueError,KeyError) as e: raise RuntimeError("invalid Lean receipt") from e
-                if self.run([self.lean,"recall",rid]).stdout!=raw: raise RuntimeError("Lean recovery mismatch")
                 self.receipts[rid]=job
             if out!=raw and not receipt: raise RuntimeError("missing Lean receipt")
         elif self.arm=="rtk":
@@ -131,9 +130,7 @@ class Session:
             wrapper_status=p.returncode; out=p.stdout+p.stderr
             hint=re.search(rb"rtk recall ([a-f0-9]+)",out)
             if hint:
-                rid=hint[1].decode(); receipt={"id":rid,"hint":"rtk recall "+rid}
-                recalled=self.run([self.rtk,"recall",rid,"--full"])
-                if recalled.returncode or recalled.stdout!=raw: raise RuntimeError("RTK recovery mismatch")
+                rid=hint[1].decode()
                 self.receipts[rid]=job
         return self.emit(job,route,out,{"command":command,"source_exit":code,"wrapper_exit":wrapper_status,
                                        "original_bytes":len(raw),"receipt":receipt})
@@ -146,7 +143,7 @@ class Session:
                schema("page","Read a later byte page of a returned result",{"result":STR,"offset":{"type":"integer","minimum":0}},["result","offset"]),
                schema("answer","Submit the final JSON answer to the current question",{"value":{"type":"object"}},["value"])]
         if self.arm.startswith("lean"):
-            items.append(schema("lean_cli","Use installed hugr-lean recall on a receipt. Choose one selector, or full.",{"id":STR,"lines":STR,"grep":STR,"test":STR,"diagnostic":STR,"timing":{"type":"boolean"},"context":{"type":"integer","minimum":0}},["id"]))
+            items.append(schema("lean_cli","Use installed hugr-lean recall on a receipt. Choose one selector, or full.",{"id":STR,"lines":STR,"find":STR,"test":STR,"errors":{"type":"boolean"},"slowest":INT,"around":INT,"context":{"type":"integer","minimum":0}},["id"]))
         if self.arm=="rtk":
             items.append(schema("rtk_recall","Use installed RTK recall: list stored receipts or recall by ID, with optional full, from, lines, grep.",{"id":STR,"list":{"type":"boolean"},"full":{"type":"boolean"},"from":INT,"lines":INT,"grep":STR}))
         if self.mcp:
@@ -208,13 +205,15 @@ class Session:
                 text="\n".join(x.get("text","") for x in reply.get("content",[]) if x.get("type")=="text")
                 return self.emit(job,name,text.encode(),{"status":int(bool(reply.get("isError")))})
             if name!="lean_cli": raise ValueError("unavailable MCP")
-            checked(a,("id","lines","grep","test","diagnostic","timing","context"),("id",))
+            checked(a,("id","lines","find","test","errors","slowest","around","context"),("id",))
             argv=[self.lean,"recall",rid]
-            for flag in ("lines","grep","test","diagnostic","timing","context"):
+            for flag in ("lines","find","test","errors","slowest","around","context"):
                 if flag in a:
                     argv.append("--"+flag)
-                    if flag=="timing":
-                        if a[flag] is not True: raise ValueError("invalid timing")
-                    else: argv.append(str(number(a[flag],0)) if flag=="context" else string(a[flag]))
+                    if flag=="errors":
+                        if a[flag] is not True: raise ValueError("invalid errors flag")
+                    elif flag=="context": argv.append(str(number(a[flag],0,100)))
+                    elif flag in ("around","slowest"): argv.append(str(number(a[flag],1,10 if flag=="slowest" else 1000000)))
+                    else: argv.append(string(a[flag]))
             p=self.run(argv); return self.emit(job,name,p.stdout+p.stderr,{"status":p.returncode})
         raise ValueError("unknown tool")
