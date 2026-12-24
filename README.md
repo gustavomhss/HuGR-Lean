@@ -519,8 +519,13 @@ views such as a grouped path with every match need no separate file. The
 
 Lean exposes saved logs to a trusted local MCP client. Find
 `io.github.gustavomhss/hugr-lean` in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.gustavomhss%2Fhugr-lean/versions/0.16.2).
-To try it without a
-global install or an MCP Registry listing, add this stdio server to a client
+You can also find [HuGR Lean on Glama](https://glama.ai/mcp/servers/gustavomhss/HuGR-Lean).
+
+Run the server on the same machine and under the same user account as the CLI
+to query your saved logs. A hosted container has its own storage and cannot
+read logs on your computer.
+
+For local setup without a global install, add this stdio server to a client
 that supports `mcpServers`. Keep any other servers in your configuration.
 
 ```json
