@@ -1,6 +1,6 @@
 # Controller implementation and acceptance plan
 
-Frozen before scored inference; this describes qualification gates, not results.
+Frozen before scored inference; this describes qualification gates, not results. The [pre-collection model amendment](model-amendment.md) supersedes the original Nvidia route in step 5; all other experimental constraints remain unchanged.
 Study source: 15ddf6902977f17af616e0771efe8302eb81b218; run 51665289906,
 artifact 17800352292, manifest ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471.
 

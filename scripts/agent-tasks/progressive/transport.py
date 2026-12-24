@@ -6,7 +6,7 @@ import os
 import signal
 import time
 from decimal import Decimal
-from ledger import MODEL,PROVIDER,digest,write
+from ledger import MODEL,PROVIDER,ENDPOINT,PROVIDER_TAG,REASONING_EFFORT,digest,write
 
 class Blocked(Exception): pass
 def bodybytes(v): return json.dumps(v,ensure_ascii=False,separators=(",",":"),allow_nan=False).encode()
@@ -45,10 +45,11 @@ class Wire:
         matches=[e for e in d.get("endpoints",[]) if e.get("provider_name")==PROVIDER and e.get("model_id")==MODEL]
         if len(matches)!=1:raise Blocked("provider_missing_or_ambiguous")
         e=matches[0];price=e.get("pricing",{})
+        if e.get("name")!=ENDPOINT or e.get("tag")!=PROVIDER_TAG: raise Blocked("endpoint_version_drift")
         # Validate all applicable price fields, not just text I/O; discount is not a price.
         if not {"prompt","completion"}<=set(price) or any(Decimal(str(v))!=0 for k,v in price.items() if k!="discount"):
             raise Blocked("nonzero_or_unconfirmed_pricing")
-        if (not {"tools","tool_choice"}<=set(e.get("supported_parameters",[])) or
+        if (not {"tools","tool_choice","reasoning","temperature","max_tokens"}<=set(e.get("supported_parameters",[])) or
             type(e.get("context_length")) is not int or e["context_length"]<1000000 or
             type(e.get("max_completion_tokens")) is not int or e["max_completion_tokens"]<4096):
             raise Blocked("unsupported_tools_or_context")
@@ -59,13 +60,17 @@ class Wire:
         remaining=quota.get("remaining")
         log.update(authenticated=True,quota={k:quota.get(k) for k in ("limit","remaining","used")})
         if type(remaining) is not int or remaining<required:raise Blocked("quota_insufficient_or_unknown")
+        if e.get("status")!=0:raise Blocked("route_status_not_healthy")
+        if not all(type(e.get(k)) in (int,float) for k in ("uptime_last_5m","uptime_last_30m")):
+            raise Blocked("unknown_route_uptime")
         if e.get("uptime_last_5m")==0 and e.get("uptime_last_30m")==0:
             raise Blocked("route_reports_zero_recent_uptime")
         return log
     def generate(self,request,max_tokens=4096):
         wait=max(0,self.last+4-time.monotonic());time.sleep(wait);self.last=time.monotonic()
         body={"model":MODEL,"temperature":0,"max_tokens":max_tokens,"stream":False,
-              "provider":{"only":["nvidia"],"allow_fallbacks":False,"require_parameters":True,
+              "reasoning":{"effort":REASONING_EFFORT},
+              "provider":{"only":[PROVIDER_TAG],"allow_fallbacks":False,"require_parameters":True,
                           "max_price":{"prompt":0,"completion":0,"request":0}},
               "messages":request["messages"],"tools":request["tools"]}
         if "tool_choice" in request: body["tool_choice"]=request["tool_choice"]
@@ -103,10 +108,15 @@ class Wire:
         if len(calls)!=1 or calls[0].get("function",{}).get("name")!="echo_check" or json.loads(calls[0]["function"]["arguments"])!={"value":"ready"}:
             raise Blocked("tool_diagnostic_failed")
         # Validate the tool result can be consumed on a follow-up message.
-        req["messages"].extend([{"role":"assistant","content":p["message"].get("content"),"tool_calls":calls},
+        assistant={"role":"assistant","content":p["message"].get("content"),"tool_calls":calls}
+        if p["message"].get("reasoning_details"):assistant["reasoning_details"]=p["message"]["reasoning_details"]
+        elif p["message"].get("reasoning"):assistant["reasoning"]=p["message"]["reasoning"]
+        req["messages"].extend([assistant,
                                 {"role":"tool","tool_call_id":calls[0]["id"],"content":"ready"},
                                 {"role":"user","content":"Reply with exactly ready."}])
         req["tool_choice"]="none";p=self.generate(req,max_tokens=512);log["diagnostic_calls"].append(p["receipt"])
         if "error" in p:raise Blocked(p["error"])
+        u=p["receipt"].get("usage") or {}
+        if not all(type(u.get(k)) is int and u[k]>0 for k in ("prompt_tokens","completion_tokens")):raise Blocked("diagnostic_usage_missing")
         if (p["message"].get("content") or "").strip().lower()!="ready":raise Blocked("tool_result_not_consumed")
         log["tool_exchange_verified"]=True

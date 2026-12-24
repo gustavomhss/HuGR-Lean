@@ -70,7 +70,48 @@ def ledger_test(rows):
     assert rejected(lambda:reconstruct(rows,[rec,rec2],[dict(done,start_digest="wrong")],"fake"))
     return {"orphan":rec["slot"],"next":rec2["slot"],"final_checkpoint":state["checkpoint"]}
 
+def transport_checks():
+    from transport import Wire, Blocked
+    from ledger import MODEL, PROVIDER, ENDPOINT, PROVIDER_TAG
+    from copy import deepcopy
+    endpoint={"name":ENDPOINT,"tag":PROVIDER_TAG,"model_id":MODEL,"provider_name":PROVIDER,
+        "pricing":{"prompt":"0","completion":"0"},"context_length":1048576,
+        "max_completion_tokens":4096,"supported_parameters":["tools","tool_choice","reasoning","temperature","max_tokens"],
+        "status":0,"uptime_last_5m":100,"uptime_last_30m":100}
+    w=Wire.__new__(Wire)
+    def simulate(e,remaining=12):
+        w.http=lambda path,body=None,auth=False: (
+          {"data":{"free_model_daily_requests":{"limit":50,"used":50-remaining,"remaining":remaining}}}
+          if path=="/api/v1/key" and auth else {"data":{"id":MODEL,"endpoints":[e]}}, "mock")
+        return w.gate(12,{})
+    assert simulate(endpoint)["authenticated"]
+    for patch,remaining,code in [
+        ({"name":"changed"},12,"endpoint_version_drift"),
+        ({"tag":"changed"},12,"endpoint_version_drift"),
+        ({"pricing":{"prompt":"0","completion":"0.01"}},12,"nonzero_or_unconfirmed_pricing"),
+        ({"uptime_last_5m":0,"uptime_last_30m":0},12,"route_reports_zero_recent_uptime"),
+        ({"status":1},12,"route_status_not_healthy"),
+        ({},11,"quota_insufficient_or_unknown")]:
+        try: simulate(dict(deepcopy(endpoint),**patch),remaining)
+        except Blocked as exc: assert str(exc)==code,(str(exc),code)
+        else: raise AssertionError("unsafe transport gate")
+    # Mock every byte of the diagnostic response; no authenticated transport.
+    packets=[]
+    def generate(req,max_tokens):
+        packets.append(deepcopy(req))
+        receipt={"usage":{"prompt_tokens":10,"completion_tokens":5,"cost":0}}
+        if len(packets)==1:
+            msg={"content":None,"reasoning_details":[{"type":"reasoning.encrypted","data":"test"}],
+                 "tool_calls":[{"id":"mock","function":{"name":"echo_check","arguments":'{"value":"ready"}'}}]}
+        else:
+            assert req["messages"][1]["reasoning_details"][0]["data"]=="test"
+            msg={"content":"ready"}
+        return {"message":msg,"receipt":receipt}
+    w.generate=generate;log={};w.diagnostic(log)
+    assert len(packets)==2 and log["tool_exchange_verified"]
+
 def checks(pack,rows):
+    transport_checks()
     original=("x"*(CAP-257)+"🔥"+"z"*500).encode()
     a,end=chunk(original,0,"job","r1"); b,after=chunk(original,end,"job","r1")
     assert len(a.encode())<=CAP and a.split("\n[HARNESS CUTOFF")[0].encode()+b.encode()==original and after==len(original)

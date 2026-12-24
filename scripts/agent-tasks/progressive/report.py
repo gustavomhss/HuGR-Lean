@@ -3,7 +3,7 @@ from collections import Counter,defaultdict
 from pathlib import Path
 from statistics import median
 import os
-from ledger import MANIFEST,read,write,slots,slot_id,reconstruct
+from ledger import MANIFEST,MODEL,PROVIDER,ENDPOINT,PROVIDER_TAG,REASONING_EFFORT,read,write,slots,slot_id,reconstruct
 from controller import frozen
 STATE=Path(os.environ["RUNNER_TEMP"])/"progressive-state"
 def known(values):
@@ -78,6 +78,7 @@ def make():
     live=modes["scored"]
     d=read(STATE/"diagnostic.json") if (STATE/"diagnostic.json").exists() else None
     report={"study":"progressive-four-arm-v1","driver":plan["driver"],"manifest":MANIFEST,
+            "model_contract":{"model":MODEL,"provider":PROVIDER,"name":ENDPOINT,"tag":PROVIDER_TAG,"reasoning_effort":REASONING_EFFORT},
             "qualified_pack":{"run":plan["pack_run"],"artifact":plan["pack_artifact"]},"offline_run":plan["offline_run"],
             "prior_batches":h["history"],"current_run":plan["run"],"unscored_diagnostic":d,
             "diagnostic_history":h["diagnostics"],"scored_ledger":live["ledger"],"next":{},
@@ -103,7 +104,8 @@ def make():
         "This is a replay on a frozen pack, not a demonstration of automatic activation in any host.",
         "The tables below exclude scripted runs and unscored diagnostics.","",
         f"Qualified input: run {plan['pack_run']}, artifact {plan['pack_artifact']}; manifest {MANIFEST}.",
-        f"Driver: {plan['driver']}. Offline qualification: {plan['offline_run']}. Collection run: {plan['run']}.",""]
+        f"Driver: {plan['driver']}. Offline qualification: {plan['offline_run']}. Collection run: {plan['run']}.",
+        f"Model contract: {MODEL}; {ENDPOINT}; {PROVIDER_TAG}; reasoning effort {REASONING_EFFORT}.",""]
     for c,data in report["cohorts"].items():
         md+=["## "+c,"","|Arm|Scheduled|Started|All phases submitted|Correct and grounded|Known cumulative tokens|Known cost|",
              "|---|---:|---:|---:|---:|---:|---:|"]
@@ -124,5 +126,10 @@ def make():
         md+=["Use full-schedule coverage and the JSON paired medians together. One run or an incomplete matched block is not evidence that an arm wins. Inspect cited observations in per-slot outcome artifacts before making product recommendations."]
     if d: md+=["","Unscored diagnostic: "+d["status"]+" ("+d.get("reason","tool exchange verified")+")."]
     (dest/"report.md").write_text("\n".join(md)+"\n")
+    print("\n".join(md))
+    if d:print("DIAGNOSTIC QUOTA",d.get("quota",{}),"calls",len(d.get("diagnostic_calls",[])))
+    if plan["request"]["slot"] in live["outcomes"]:
+        r=live["outcomes"][plan["request"]["slot"]]
+        print("SLOT RESULT",r["slot"],r["status"],r["reason"],"phase verdicts",[(p["phase"],p["verdict"]) for p in r["phases"]],"totals",totals([r]))
     print("SCORED STARTS",len(live["starts"]),"OUTCOMES",len(live["outcomes"]))
 if __name__=="__main__":make()

@@ -67,6 +67,7 @@ def trial(pack,row,provider,mode="scored"):
             # Preserve documented reasoning_details when required for follow-up, 
             # never persist private reasoning in artifacts or logs.
             if msg.get("reasoning_details"): assistant["reasoning_details"]=msg["reasoning_details"]
+            elif msg.get("reasoning"): assistant["reasoning"]=msg["reasoning"]
             messages.append(assistant)
             advance=False; answer=None
             if len(tool_calls)>12-output["tool_calls"]:
