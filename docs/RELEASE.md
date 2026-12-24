@@ -5,7 +5,7 @@ Each `## X.Y.Z — date` section is the GitHub release body for tag `vX.Y.Z`
 not publication evidence; the distribution ledger records actual release receipts.
 Published sections retain their release-time claims, not verification of later changes.
 
-Version [v0.16.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.16.0) is published and verified. See the [publication receipt](DISTRIBUTION.md#published-0160--artifact-identity).
+Version [v0.16.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.16.2) is published and verified. See the [publication receipt](DISTRIBUTION.md#published-0162--artifact-identity).
 The [fixed-cohort comparison](benchmark/READABLE-REPORTS-REDUCTION.md) records the
 70.44% test-report and 71.79% IaC byte reductions with their individual exceptions.
 
@@ -42,7 +42,13 @@ only the local stdio entry. It never publishes npm packages. Repeating this
 step accepts an identical active record. Confirm the exact registry version
 and run the advertised command before updating the distribution ledger.
 
-## Current publication — 0.16.0
+## Current publication — 0.16.2
+
+The [publication receipt](DISTRIBUTION.md#published-0162--artifact-identity)
+covers npm, GitHub and the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.gustavomhss%2Fhugr-lean/versions/0.16.2).
+See [MCP setup](../README.md#mcp-recall) for direct stdio configuration.
+
+## Historical 0.16.0 publication
 
 Run `npx --yes hugr-lean@0.16.0 mcp --help` or see the [MCP setup](../README.md#mcp-recall).
 The [release workflow](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49963433520) published the checked archive to npm and GitHub.

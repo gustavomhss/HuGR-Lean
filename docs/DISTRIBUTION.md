@@ -2,12 +2,12 @@
 
 ## Current version and delivery source
 
-Lean 0.16.0 keeps the standalone install. Standard CI and
+Lean 0.16.2 keeps the standalone install. Standard CI and
 release checks require no Omni installation, version, artifact or workflow.
 Users of the optional `omni` command install Omni separately in the same npm
 prefix or project. The two packages can be upgraded or removed independently.
 
-The latest verified publication is [v0.16.0](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.16.0). Run `hugr-lean doctor --agent` in
+The latest verified publication is [v0.16.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.16.2). Run `hugr-lean doctor --agent` in
 the agent’s normal shell tool and run the printed command in a separate call.
 The [repository study](benchmark/agent-tasks/repository/README.md) used the
 Node spec candidate. The [earlier CI studies](benchmark/agent-tasks/README.md)
@@ -15,6 +15,27 @@ used saved 0.11.0 reports.
 
 The [0.12.0 candidate](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49466968613)
 stopped at native CLI identity checks before publication. Its tag remains unchanged.
+
+## Published 0.16.2 — artifact identity
+
+The [0.16.1 release](https://github.com/gustavomhss/HuGR-Lean/actions/runs/50106196848)
+stopped before publication after five hosted ARM64 allocation cancellations.
+Its original tag remains unchanged.
+
+- [v0.16.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.16.2) points to [6bed8a3b48b596cb2071c9c533a148cc8a9d9716](https://github.com/gustavomhss/HuGR-Lean/commit/6bed8a3b48b596cb2071c9c533a148cc8a9d9716).
+- All 15 [release jobs](https://github.com/gustavomhss/HuGR-Lean/actions/runs/51503054834) passed. The [macOS job](https://github.com/gustavomhss/HuGR-Lean/actions/runs/51503054834/job/159166203386) ran on Intel. ARM64 remains unverified for this release.
+- [CI artifact 17734319516](https://github.com/gustavomhss/HuGR-Lean/actions/runs/51503054834/artifacts/17734319516), GitHub Release 495612697 and [npm](https://www.npmjs.com/package/hugr-lean/v/0.16.2) served identical 478,185-byte tarballs.
+- SHA-256 `4b413a1fd3480ac5d3eb74b82c118cd52abf6fca339060472dd7b46119ada994`. The [npm provenance](https://registry.npmjs.org/-/npm/v1/attestations/hugr-lean@0.16.2) references the same commit, run and archive. All 344 files under `dist/` matched 0.16.0 byte for byte.
+- [MCP publication](https://github.com/gustavomhss/HuGR-Lean/actions/runs/51508427079) used the release commit. The [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.gustavomhss%2Fhugr-lean/versions/0.16.2) reported `io.github.gustavomhss/hugr-lean` active and latest at verification.
+
+On Intel macOS, the published stdio configuration launched
+`npx --yes hugr-lean@0.16.2 mcp` and listed only `lean_recall`. The
+[62-test report](https://humangr.com/reference/engineering/lean-site-example/original.log)
+returned test 41 at line 243. Four pages, direct MCP recall and CLI recall
+each reproduced all 14,156 bytes. A nonzero exit preserved the full report.
+The first receipt parse encountered an npm update notice on stderr after
+the JSON. The isolated check used `npm_config_update_notifier=false`.
+Use the installed CLI directly when consuming receipt stderr as JSON.
 
 ## Published 0.16.0 — artifact identity
 
