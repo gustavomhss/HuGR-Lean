@@ -52,7 +52,7 @@ If you’re upgrading from 0.13.0, standalone `filter` now saves the original wh
 
 ## Try Lean
 
-The examples pin the package [hugr-lean@0.16.2](https://www.npmjs.com/package/hugr-lean/v/0.16.2).
+The examples pin the published package [hugr-lean@0.16.2](https://www.npmjs.com/package/hugr-lean/v/0.16.2).
 To look up individual tests later, see [Inspect a saved report](#inspect-a-saved-report).
 Deleting the demo directory leaves the originals in Lean’s local recovery store
 until they expire or you explicitly remove them.
@@ -517,7 +517,9 @@ views such as a grouped path with every match need no separate file. The
 
 ## MCP recall
 
-Lean exposes saved logs to a trusted local MCP client. To try it without a
+Lean exposes saved logs to a trusted local MCP client. Find
+`io.github.gustavomhss/hugr-lean` in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.gustavomhss%2Fhugr-lean/versions/0.16.2).
+To try it without a
 global install or an MCP Registry listing, add this stdio server to a client
 that supports `mcpServers`. Keep any other servers in your configuration.
 

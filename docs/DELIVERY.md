@@ -2,10 +2,10 @@
 
 ## Current delivery
 
-[Lean 0.16.0](RELEASE.md#current-publication--0160) is published on npm and GitHub.
+[Lean 0.16.2](RELEASE.md#current-publication--0162) is published on npm and GitHub.
 The [MCP server](../README.md#mcp-recall) exposes one tool, `lean_recall`,
 for querying a saved original. The CLI still works independently.
-The [publication receipt](DISTRIBUTION.md#published-0160--artifact-identity)
+The [publication receipt](DISTRIBUTION.md#published-0162--artifact-identity)
 identifies the verified archive and installed checks.
 
 ## Historical 0.12.1 publication
