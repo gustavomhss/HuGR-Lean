@@ -14,7 +14,7 @@ permissions:
 jobs:
   offline:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -50,8 +50,11 @@ jobs:
           export STUDY_MANIFEST_SHA256=ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471
           python3 -B docs/benchmark/progressive/preflight.py "$RUNNER_TEMP/qualified/pack" | tee "$RUNNER_TEMP/preflight.log"
           python3 -m py_compile scripts/agent-tasks/progressive/*.py
+          python3 -B scripts/agent-tasks/progressive/offline.py "$RUNNER_TEMP/qualified/pack" "$RUNNER_TEMP/offline-study"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: offline-qualification
           path: |
             ${{ runner.temp }}/preflight.log
+            ${{ runner.temp }}/offline-study/
