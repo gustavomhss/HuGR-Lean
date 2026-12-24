@@ -5,10 +5,12 @@ on:
     paths:
       - docs/benchmark/progressive/**
       - scripts/agent-tasks/progressive/**
+      - '!scripts/agent-tasks/progressive/batch-request.json'
       - .github/workflows/lean-progressive.yml
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   offline:
     runs-on: ubuntu-24.04
@@ -26,6 +28,13 @@ jobs:
           npm run typecheck
           node --import tsx --test tests/documentation-current.test.ts tests/mcp-recall.test.ts
           python3 -B docs/benchmark/progressive/pack.py check
+      - name: Download fixed qualified input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 51665289906 -n offline-pack -D "$RUNNER_TEMP/qualified" -R gustavomhss/HuGR-Lean
+          STUDY_MANIFEST_SHA256=ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471 python3 -B docs/benchmark/progressive/pack.py verify "$RUNNER_TEMP/qualified/pack"
       - name: Verify published executables and offline observations
         run: |
           set -euo pipefail
@@ -38,11 +47,11 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund ./hugr-lean-0.16.2.tgz
           export RTK="$RUNNER_TEMP/rtk" LEAN="$RUNNER_TEMP/tools/node_modules/.bin/hugr-lean"
           cd "$GITHUB_WORKSPACE"
-          python3 -B docs/benchmark/progressive/pack.py build "$RUNNER_TEMP/pack"
-          python3 -B docs/benchmark/progressive/preflight.py "$RUNNER_TEMP/pack" | tee "$RUNNER_TEMP/preflight.log"
+          export STUDY_MANIFEST_SHA256=ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471
+          python3 -B docs/benchmark/progressive/preflight.py "$RUNNER_TEMP/qualified/pack" | tee "$RUNNER_TEMP/preflight.log"
+          python3 -m py_compile scripts/agent-tasks/progressive/*.py
       - uses: actions/upload-artifact@v4
         with:
-          name: offline-pack
+          name: offline-qualification
           path: |
-            ${{ runner.temp }}/pack/
             ${{ runner.temp }}/preflight.log
