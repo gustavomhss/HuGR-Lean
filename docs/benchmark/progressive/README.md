@@ -12,7 +12,7 @@
 
 Use your own checkout of branch `codex/lean-dot-four-arm` based on `d0518999bdf4c6414a072c5cf52c20af04e8bb92`. Fetch and inspect the latest PR head first. The earlier [pipe replay](https://github.com/gustavomhss/HuGR-Lean/pull/310) is a separate draft. Do not merge it into this branch. Read AGENTS.md, PLAN.md and src/types.ts. Own only this directory, scripts/agent-tasks/progressive/ and .github/workflows/lean-progressive.yml. Keep proofs outside the checkout until reviewed.
 
-Preparation includes a frozen task definition, offline pack builder, deterministic judge, balanced schedule, input checks and a mutation test. No model has been called. Dot owns the agent driver, integration preflight, collection and reporting. The older [study](../selective/protocol.md) and scripts/agent-tasks/collect.mjs are references. They implement different arms. Do not dispatch the old workflow as this experiment.
+Preparation includes a frozen task definition, offline pack builder, deterministic judge, balanced schedule, input checks and a mutation test. No model has been called. Dot owns the agent driver, integration preflight, collection and reporting. The older [study](../agent-tasks/selective/protocol.md) and scripts/agent-tasks/collect.mjs are references. They implement different arms. Do not dispatch the old workflow as this experiment.
 
 From the repository root with Node 22.17.1 and Python 3.11+:
 
@@ -29,9 +29,10 @@ See [execution contract](protocol.md) and [task definitions](pack.py). The gener
 
 ## Reuse the qualified pack
 
-Download the successful workflow artifact once into an empty directory. Replace RUN_ID with the pinned run in the handoff. Compare the printed SHA-256 with the one recorded in that handoff, including before resuming a run. Never substitute a fresh build for a missing artifact.
+Download the successful workflow artifact once into an empty directory. Replace PINNED_DIGEST and RUN_ID with the pinned run in the handoff. Compare the printed SHA-256 with the one recorded in that handoff, including before resuming a run. Never substitute a fresh build for a missing artifact.
 
 ```sh
+export STUDY_MANIFEST_SHA256=PINNED_DIGEST
 evidence=$(mktemp -d)
 gh run download RUN_ID -n offline-pack -D "$evidence"
 python3 -B docs/benchmark/progressive/pack.py verify "$evidence/pack"

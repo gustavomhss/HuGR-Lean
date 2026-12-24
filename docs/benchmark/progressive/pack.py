@@ -125,14 +125,18 @@ def build(out):
 
 
 def verify(out):
-    manifest = json.loads((out/'manifest.json').read_text())
+    data = (out/'manifest.json').read_bytes()
+    digest = sha256(data).hexdigest()
+    if 'STUDY_MANIFEST_SHA256' in os.environ:
+        assert digest == os.environ['STUDY_MANIFEST_SHA256'], 'Unexpected study manifest'
+    manifest = json.loads(data)
     assert set(manifest) == {j for _,jobs,_ in TASKS+[STRESS] for j in jobs}
     for job, meta in manifest.items():
         raw = (out/(job+'.log')).read_bytes()
         assert len(raw)==meta['bytes'] and sha256(raw).hexdigest()==meta['sha256']
     for name,tasks in [('schedule',TASKS),('stress',[STRESS])]:
         assert json.loads((out/(name+'.json')).read_text()) == schedule(tasks)
-    print('Verified', len(manifest), 'inputs. Pin manifest SHA-256:',sha256((out/'manifest.json').read_bytes()).hexdigest())
+    print('Verified', len(manifest), 'inputs. Pin manifest SHA-256:',digest)
 
 
 def check():
