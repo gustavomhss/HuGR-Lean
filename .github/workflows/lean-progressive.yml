@@ -7,6 +7,7 @@ on:
       - scripts/agent-tasks/progressive/**
       - '!scripts/agent-tasks/progressive/batch-request.json'
       - .github/workflows/lean-progressive.yml
+      - .github/workflows/lean-progressive-collect.yml
   workflow_dispatch:
 permissions:
   contents: read
@@ -51,7 +52,7 @@ jobs:
           python3 -B docs/benchmark/progressive/preflight.py "$RUNNER_TEMP/qualified/pack" | tee "$RUNNER_TEMP/preflight.log"
           python3 -m py_compile scripts/agent-tasks/progressive/*.py
           python3 -B scripts/agent-tasks/progressive/offline.py "$RUNNER_TEMP/qualified/pack" "$RUNNER_TEMP/offline-study"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: offline-qualification

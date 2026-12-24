@@ -85,7 +85,7 @@ def checks(pack,rows):
             assert "error" in s.use("read_lines",{"job":"../anything","start":1,"end":50})
             assert "error" in s.use("page",{"result":"unseen","offset":0})
             if arm.startswith("lean"):
-                rid=v["receipt"]["id"]
+                rid=json.loads(v["receipt"])["id"]
                 p=s.use(route,{"id":rid,"test":"source slices","context":0})
                 assert p.get("status")==0 and "source slices" in p["text"]
                 assert s.use(route,{"id":rid,"directory":"/etc"}).get("error")
@@ -100,6 +100,16 @@ def checks(pack,rows):
     assert bad["status"]=="incorrect" and bad["calls"][0]["usage"] is None
     fake=Fake([tool("answer",value=frozen.TASKS[0][2][0][1])])
     wrong=trial(pack,rows[0],fake,"scored");assert wrong["status"]=="provider_interrupted" and wrong["reason"]=="route_drift"
+    coverage=next(r for r in rows if r["task"]=="coverage" and r["arm"]=="lean-cli")
+    unanswered=trial(pack,coverage,Fake([tool("answer",value=a) for _,a in frozen.TASKS[1][2]]),"fake")
+    assert unanswered["status"]=="unfounded" and unanswered["phases"][1]["verdict"]=="unfounded"
+    looping=trial(pack,rows[0],Fake([tool("search",job="core",query="tests")]*11),"fake")
+    assert looping["status"]=="incomplete" and len(looping["calls"])==10
+    def oversized(_):
+        m={"tool_calls":[{"id":str(i),"function":{"name":"page","arguments":"{}"}} for i in range(13)]}
+        return {"message":m,"receipt":{"usage":None}}
+    limited=trial(pack,rows[0],oversized,"fake")
+    assert limited["reason"]=="tool_budget" and limited["tool_calls"]==0
     # Alter disposable copy only: frozen verifier must refuse the changed input.
     import shutil
     with tempfile.TemporaryDirectory() as t:
@@ -130,6 +140,8 @@ def main(pack,out):
             if len(errs)<3: write(out/("first-fault-"+str(len(errs))+".json"),res)
     write(out/"scripted-qualification.json",{"mode":"fake","manifest":MANIFEST,"crash_recovery":resumed,"assignments":summary})
     write(out/"scored-ledger.json",{"mode":"scored","manifest":MANIFEST,"provider_calls":0,"assignments":reconstruct(rows,[],[],"scored")["ledger"]})
+    blank=reconstruct(rows,[],[],"scored")
+    print("EMPTY LEDGER",blank["next"],blank["checkpoint"])
     print("SCRIPTED ONLY",len(rows),"slots; discrepancies",len(errs),errs[:5])
     if errs:raise AssertionError("qualification discrepancy, no scoring")
 

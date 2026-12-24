@@ -70,6 +70,7 @@ def reconstruct(schedule, starts, outcomes, mode):
         if sid in s or req["nonce"] in nonces or not isinstance(rec["run"], int) or rec["attempt"] != 1:
             raise ValueError("duplicate or invalid start")
         nonces.add(req["nonce"]); s[sid] = rec
+    if len({r["driver"] for r in s.values()})>1: raise ValueError("driver drift within chain")
     for rec in outcomes:
         sid = rec.get("slot")
         if sid not in s or sid in o or rec.get("start_digest") != digest(s[sid]):

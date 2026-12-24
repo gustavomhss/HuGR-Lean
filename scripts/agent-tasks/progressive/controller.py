@@ -39,6 +39,8 @@ def trial(pack,row,provider,mode="scored"):
         messages=[{"role":"system","content":instructions},
                   {"role":"user","content":asjson({"jobs":task[1],"initial":obs,"question":task[2][0][0]})}]
         tools=session.tools(); phase=0
+        output["mcp_session"]={"initializations":int(bool(session.mcp)),"discoveries":int(bool(session.mcp)),
+                               "schema_digest":digest(tools),"schema_bytes":len(asjson(tools).encode())}
         for generation in range(1,11):
             if output["tool_calls"]>=12:
                 reason="tool_budget";break

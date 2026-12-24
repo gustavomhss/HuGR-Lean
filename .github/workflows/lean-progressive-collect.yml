@@ -1,0 +1,134 @@
+name: Controlled progressive collection
+on:
+  push:
+    branches: [codex/lean-dot-four-arm]
+    paths: [scripts/agent-tasks/progressive/batch-request.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: hugr-progressive-v1-serial
+  cancel-in-progress: false
+jobs:
+  one-slot:
+    if: github.repository == 'gustavomhss/HuGR-Lean' && github.ref == 'refs/heads/codex/lean-dot-four-arm' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      STUDY_MANIFEST_SHA256: ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve frozen input from exact qualifying run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 51665289906 -n offline-pack -D "$RUNNER_TEMP/progressive-state/fixed" -R gustavomhss/HuGR-Lean
+      - name: Verify request-only commit and recover checkpoint chain
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/progressive/guard.py qualify
+      - name: Checkout already qualified driver
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.gate.outputs.driver }}
+          persist-credentials: false
+      - name: Persist immutable plan
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: progressive-plan-${{ github.run_id }}
+          path: ${{ runner.temp }}/progressive-state/plan.json
+          if-no-files-found: error
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Qualify exact pack and released binaries
+        run: |
+          set -euo pipefail
+          python3 -B docs/benchmark/progressive/pack.py verify "$RUNNER_TEMP/progressive-state/fixed/pack"
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 2 https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-unknown-linux-musl.tar.gz -o rtk.tgz
+          echo 'de84bd34266d0bcf78b7a33c94e603611ad29df3eacf8cc24cec411466d141c9  rtk.tgz' | sha256sum -c -
+          tar xzf rtk.tgz rtk
+          npm pack hugr-lean@0.16.2 --ignore-scripts --silent
+          echo '4b413a1fd3480ac5d3eb74b82c118cd52abf6fca339060472dd7b46119ada994  hugr-lean-0.16.2.tgz' | sha256sum -c -
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund ./hugr-lean-0.16.2.tgz
+          export RTK="$RUNNER_TEMP/rtk" LEAN="$RUNNER_TEMP/tools/node_modules/.bin/hugr-lean"
+          echo "RTK=$RTK" >> "$GITHUB_ENV"; echo "LEAN=$LEAN" >> "$GITHUB_ENV"
+          cd "$GITHUB_WORKSPACE"
+          python3 -B docs/benchmark/progressive/preflight.py "$RUNNER_TEMP/progressive-state/fixed/pack"
+      - name: Unscored transport preflight
+        if: steps.gate.outputs.mode == 'diagnostic' || steps.gate.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/progressive/batch.py diagnostic
+      - name: Persist unscored diagnostic
+        if: always() && (steps.gate.outputs.mode == 'diagnostic' || steps.gate.outputs.mode == 'scored')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: progressive-diagnostic-${{ github.run_id }}
+          path: ${{ runner.temp }}/progressive-state/diagnostic.json
+          if-no-files-found: warn
+      - name: Persist immutable start
+        id: marked
+        if: success() && (steps.gate.outputs.mode == 'fake' || steps.gate.outputs.mode == 'scored')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: progressive-start-${{ github.run_id }}
+          path: ${{ runner.temp }}/progressive-state/start.json
+          if-no-files-found: error
+      - name: Verify published start
+        if: success() && (steps.gate.outputs.mode == 'fake' || steps.gate.outputs.mode == 'scored')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B scripts/agent-tasks/progressive/guard.py confirm
+          touch "$RUNNER_TEMP/progressive-state/start-verified"
+      - name: Interrupt first secretless rehearsal after durable start
+        if: success() && steps.gate.outputs.mode == 'fake' && steps.gate.outputs.crash == 'yes'
+        run: |
+          echo "Deliberate crash after verified immutable start. Do not rerun this slot."
+          exit 42
+      - name: Run scripted assignment
+        if: success() && steps.gate.outputs.mode == 'fake'
+        run: python3 -B scripts/agent-tasks/progressive/batch.py fake
+      - name: Run scored assignment
+        if: success() && steps.gate.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/progressive/batch.py scored
+      - name: Detect outcome
+        if: always()
+        id: result
+        run: |
+          if test -f "$RUNNER_TEMP/progressive-state/outcome.json"; then echo 'exists=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Persist outcome
+        if: always() && steps.result.outputs.exists == 'yes'
+        id: saved
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: progressive-outcome-${{ github.run_id }}
+          path: ${{ runner.temp }}/progressive-state/outcome.json
+          if-no-files-found: error
+      - name: Prepare sanitized report
+        if: always() && steps.gate.outcome == 'success'
+        env:
+          SAVED: ${{ steps.saved.outcome }}
+          START_SAVED: ${{ steps.marked.outcome }}
+        run: |
+          if test "$START_SAVED" = success; then touch "$RUNNER_TEMP/progressive-state/start-persisted"; fi
+          if test "$SAVED" = success; then touch "$RUNNER_TEMP/progressive-state/outcome-uploaded"; fi
+          python3 -B scripts/agent-tasks/progressive/report.py
+          cat "$RUNNER_TEMP/progressive-state/reports/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Persist report
+        if: always() && steps.gate.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: progressive-report-${{ github.run_id }}
+          path: ${{ runner.temp }}/progressive-state/reports/
+          if-no-files-found: error
