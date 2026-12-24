@@ -12,30 +12,29 @@ def extract(events,job):
     pages=defaultdict(dict); texts=[]
     for event in events:
         r=event.get("response",{})
-        if r.get("job")!=job or r.get("status",0)!=0: continue
+        if r.get("job")!=job or r.get("status",0)!=0 or "result" not in r: continue
         text=r.get("text","").split("\n[HARNESS CUTOFF",1)[0]
         pages[r["result"]][r["offset"]]=text
-        texts.append(text)
-        try:
-            parsed=json.loads(text)
-            def strings(v):
-                if isinstance(v,str): texts.append(v)
-                elif isinstance(v,dict):
-                    for x in v.values(): strings(x)
-                elif isinstance(v,list):
-                    for x in v: strings(x)
-            strings(parsed)
-        except (ValueError,TypeError): pass
-    # Merge contiguous visible pages so a UTF-8 or line split isn't penalized twice.
+    # A JSON selector may echo model-supplied query text: only actual returned
+    # content/ranges are evidence, never query, id, receipt, reasons or errors.
+    def add(text):
+        if not text.lstrip().startswith("{"):
+            texts.append(text); return
+        try: obj=json.loads(text)
+        except ValueError: return
+        if not isinstance(obj,dict): return
+        if isinstance(obj.get("content"),str): texts.append(obj["content"])
+        for row in obj.get("ranges",[]):
+            if isinstance(row,dict) and isinstance(row.get("text"),str): texts.append(row["text"])
     for result in pages.values():
         pos=None; buf=""
         for start,text in sorted(result.items()):
             if start==pos: buf+=text
             else:
-                if buf: texts.append(buf)
+                if buf: add(buf)
                 buf=text
             pos=start+len(text.encode())
-        if buf: texts.append(buf)
+        if buf: add(buf)
     return texts
 
 def has(texts, pattern):
@@ -105,7 +104,22 @@ def phase(task, step, expected, events, pack):
     if name=="slowest":
         # Ranking needs all recorded individual timings, not just the top five
         # values guessed or found in incomplete pages.
-        timings=all(witnesses(j,r"^\s*duration_ms:\s*\d") for j in jobs)
+        def ranked(j):
+            all_rows=[line for line in raw(j).splitlines() if re.match(r"^✔ .*\([\d.]+ms\)$",line)]
+            if not all_rows: return False
+            visible=seen[j]
+            if all(literal(visible,line) for line in all_rows): return True
+            # The native top-N result is itself valid evidence of the order:
+            # require a successful actual native top-5-or-more query for this
+            # job, and verify the five expected per-job rows were delivered.
+            top=sorted(all_rows,key=lambda x:float(re.search(r"\(([\d.]+)ms\)$",x)[1]),reverse=True)[:5]
+            for e in events:
+                req=e.get("request",{}); r=e.get("response",{})
+                if (e.get("route") in ("lean_cli","lean_recall") and r.get("job")==j
+                    and r.get("status",0)==0 and type(req.get("slowest")) is int and req["slowest"]>=5):
+                    if all(literal(visible,row) for row in top): return True
+            return False
+        timings=all(ranked(j) for j in jobs)
         if step==0: return timings and all(any(literal(seen[j],n) for j in jobs) for n in expected["ms"])
         return timings and literal(seen[expected["job"]],expected["title"])
     if name=="audit":
