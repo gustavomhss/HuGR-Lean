@@ -90,8 +90,10 @@ def checks(pack,rows):
                 assert p.get("status")==0 and "source slices" in p["text"]
                 assert s.use(route,{"id":rid,"directory":"/etc"}).get("error")
                 if arm=="lean-mcp":
-                    page=s.use(route,{"id":rid,"offset":0,"limit":1})
+                    page=s.use(route,{"id":rid,"offset":1,"limit":1})
                     assert page.get("status")==0
+                    nxt=json.loads(page["text"])["next"]
+                    assert s.use(route,nxt).get("status")==0
             if arm=="rtk": assert s.use("rtk_recall",{"list":True}).get("status")==0
         finally:s.close()
     bad=trial(pack,rows[0],Fake([tool("answer",value={})]),"fake")
