@@ -6,6 +6,8 @@ on:
       - docs/benchmark/progressive/**
       - scripts/agent-tasks/progressive/**
       - '!scripts/agent-tasks/progressive/batch-request.json'
+      - '!scripts/agent-tasks/progressive/probe-request.json'
+      - .github/workflows/lean-progressive-probe.yml
       - .github/workflows/lean-progressive.yml
       - .github/workflows/lean-progressive-collect.yml
   workflow_dispatch:
