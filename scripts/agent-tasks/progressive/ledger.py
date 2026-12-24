@@ -9,10 +9,10 @@ SOURCE = "15ddf6902977f17af616e0771efe8302eb81b218"
 MANIFEST = "ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471"
 PACK_RUN = 51665289906
 PACK_ARTIFACT = 17800352292
-MODEL = "particle-ai/particle-1:free"
-PROVIDER = "Particle AI"
-ENDPOINT = "Particle AI | particle-ai/particle-1-20261027:free"
-PROVIDER_TAG = "particle-ai/fp8"
+MODEL = "nvidia/nemotron-3.5-lightning:free"
+PROVIDER = "Nvidia"
+ENDPOINT = "Nvidia | nvidia/nemotron-3.5-lightning-20260807:free"
+PROVIDER_TAG = "nvidia/nvfp4"
 REASONING_EFFORT = "low"
 REQUEST = "scripts/agent-tasks/progressive/batch-request.json"
 

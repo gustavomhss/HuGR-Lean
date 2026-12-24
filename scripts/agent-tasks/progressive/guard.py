@@ -11,7 +11,7 @@ import subprocess
 import sys
 import zipfile
 from ledger import (STUDY,SOURCE,MANIFEST,PACK_RUN,PACK_ARTIFACT,REQUEST,slots,read,write,
-                    request,reconstruct,start,slot_id,digest)
+                    request,reconstruct,start,slot_id,digest,MODEL,PROVIDER,ENDPOINT,PROVIDER_TAG,REASONING_EFFORT)
 REPO="gustavomhss/HuGR-Lean"; BRANCH="codex/lean-dot-four-arm"; RID=1409168048
 WF=".github/workflows/lean-progressive-collect.yml"
 OFFLINE=".github/workflows/lean-progressive.yml"
@@ -98,6 +98,24 @@ def previous(rows,shas,current):
     proved=(len(fake_s)>=2 and f["ledger"][0]["status"]=="interrupted" and f["ledger"][1]["status"]=="complete"
             and fake_s[0]["run"]!=fake_s[1]["run"])
     return f,live,proved,prior,diags
+def candidate_proof():
+    runid=51674300181
+    run=api("actions/runs/"+str(runid))
+    must(run["status"]=="completed" and run["conclusion"]=="success" and run["run_attempt"]==1
+         and run["head_sha"]=="5d31c842be7fc53ce6015af8b0abacba07776cb9" and run["head_branch"]==BRANCH
+         and run["repository"]["id"]==RID,"candidate proof run mismatch")
+    art=artifacts(runid)["candidate-diagnostic-"+str(runid)]
+    must(art["id"]==17804223230 and art["digest"]=="sha256:025d773bcbc8e2c6dea2e0c5f3dbe3e82c630eaacfca7b6ec74880a210d7e590","candidate proof artifact mismatch")
+    d=archive(art,"probe.json");c=d["contract"]
+    must(d["status"]=="ok" and d["tool_exchange_verified"] and d["authenticated"] and d["scored_starts"]==0
+         and (c["model"],c["provider"],c["endpoint"],c["tag"],c["reasoning_effort"])==(MODEL,PROVIDER,ENDPOINT,PROVIDER_TAG,REASONING_EFFORT)
+         and len(d["diagnostic_calls"])==2,"candidate proof contract mismatch")
+    for call in d["diagnostic_calls"]:
+        must(call["model"]==MODEL and call["provider"]==PROVIDER and call["usage"]["cost"]==0
+             and type(call["usage"]["prompt_tokens"]) is int and call["usage"]["prompt_tokens"]>0
+             and type(call["usage"]["completion_tokens"]) is int and call["usage"]["completion_tokens"]>0,
+             "candidate proof receipt mismatch")
+    return {"run":runid,"artifact":art["id"],"digest":art["digest"]}
 def qualify():
     must(os.environ.get("GITHUB_REPOSITORY")==REPO and os.environ.get("GITHUB_REF")=="refs/heads/"+BRANCH and
          os.environ.get("GITHUB_EVENT_NAME")=="push" and os.environ.get("GITHUB_RUN_ATTEMPT")=="1","untrusted invocation")
@@ -116,12 +134,13 @@ def qualify():
     shas=git("log","--reverse","--first-parent","--format=%H",SOURCE+".."+before,"--",REQUEST).splitlines()
     fake,live,proved,hist,diags=previous(rows,shas,req)
     if mode!="fake":must(proved,"no cross-run secretless proof for this driver")
+    candidate=candidate_proof()
     state=fake if mode=="fake" else live
     must(req["previous"]==state["checkpoint"] and req["slot"]==state["next"],"not the next verified untouched slot")
     rid=int(os.environ["GITHUB_RUN_ID"]);STATE.mkdir(exist_ok=True)
     plan={"request":req,"run":rid,"driver":driver,"schedule_digest":digest(rows),"assignments":rows,
           "pack_run":PACK_RUN,"pack_artifact":PACK_ARTIFACT,"offline_run":offline[0]["id"],"manifest":MANIFEST,
-          "cross_run_proved":proved}
+          "cross_run_proved":proved,"candidate_proof":candidate}
     write(STATE/"plan.json",plan);write(STATE/"history.json",{"scored":live,"fake":fake,"history":hist,"diagnostics":diags})
     if mode!="diagnostic":write(STATE/"start.json",start(rows,state,req,rid,1,mode))
     with open(os.environ["GITHUB_OUTPUT"],"a") as f:

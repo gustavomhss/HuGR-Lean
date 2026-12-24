@@ -79,7 +79,7 @@ def make():
     d=read(STATE/"diagnostic.json") if (STATE/"diagnostic.json").exists() else None
     report={"study":"progressive-four-arm-v1","driver":plan["driver"],"manifest":MANIFEST,
             "model_contract":{"model":MODEL,"provider":PROVIDER,"name":ENDPOINT,"tag":PROVIDER_TAG,"reasoning_effort":REASONING_EFFORT},
-            "qualified_pack":{"run":plan["pack_run"],"artifact":plan["pack_artifact"]},"offline_run":plan["offline_run"],
+            "qualified_pack":{"run":plan["pack_run"],"artifact":plan["pack_artifact"]},"offline_run":plan["offline_run"],"candidate_proof":plan.get("candidate_proof"),
             "prior_batches":h["history"],"current_run":plan["run"],"unscored_diagnostic":d,
             "diagnostic_history":h["diagnostics"],"scored_ledger":live["ledger"],"next":{},
             "cohorts":{},"phase_curves":{}}
@@ -105,7 +105,8 @@ def make():
         "The tables below exclude scripted runs and unscored diagnostics.","",
         f"Qualified input: run {plan['pack_run']}, artifact {plan['pack_artifact']}; manifest {MANIFEST}.",
         f"Driver: {plan['driver']}. Offline qualification: {plan['offline_run']}. Collection run: {plan['run']}.",
-        f"Model contract: {MODEL}; {ENDPOINT}; {PROVIDER_TAG}; reasoning effort {REASONING_EFFORT}.",""]
+        f"Model contract: {MODEL}; {ENDPOINT}; {PROVIDER_TAG}; reasoning effort {REASONING_EFFORT}.",
+        f"Unscored prior candidate proof: {plan.get('candidate_proof')}.",""]
     for c,data in report["cohorts"].items():
         md+=["## "+c,"","|Arm|Scheduled|Started|All phases submitted|Correct and grounded|Known cumulative tokens|Known cost|",
              "|---|---:|---:|---:|---:|---:|---:|"]
