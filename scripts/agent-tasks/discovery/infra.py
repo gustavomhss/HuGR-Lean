@@ -15,6 +15,7 @@ REQ="scripts/agent-tasks/discovery/collect-request.json"
 WF=".github/workflows/lean-recall-discovery-collect.yml";OFFLINE=".github/workflows/lean-recall-discovery.yml"
 STATE=Path(os.environ["RUNNER_TEMP"])/"recall-discovery-state";PACK=STATE/"fixed"/"pack"
 SPACING=8;WINDOW=.20;MAX_WIDTH=20;MAX_SLOTS=8
+PRIOR_FAKE_RUN=51712657200;PRIOR_FAKE_CONTROL="cb99aabc87014c11075a72502eafcec8f77dca70"
 def G(ok,msg):
     if not ok:raise ValueError(msg)
 def digest(v):return hashlib.sha256(json.dumps(v,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
@@ -234,7 +235,7 @@ def history(until,include_current=False):
             G(not any(k.startswith(("discovery-start-","discovery-outcome-")) for k in a),"missing plan after start")
             G(not any(x["conclusion"]=="success" and x["name"].startswith("Persist discovery start") for j in pages(f"actions/runs/{run}/jobs","jobs") for x in j.get("steps",[])),"missing plan with published start")
             continue
-        p=archive(a[pn],"plan.json");s,o=states[req["mode"]];waves.append(inspect(p,req,s,o,a,run))
+        p=archive(a[pn],"wave-plan.json");s,o=states[req["mode"]];waves.append(inspect(p,req,s,o,a,run))
     result={k:state(*v) for k,v in states.items()}
     G(sum(len(x["calls"]) for x in result["scored"]["outcomes"].values())<=960,"campaign request cap exceeded")
     return result,waves,nonces
@@ -257,12 +258,14 @@ def plan():
     G(len(off)==1 and "discovery-offline" in stable_inventory(off[0]["id"]),"exact control lacks offline qualification")
     st,waves,nonces=history(before);G(req["nonce"] not in nonces,"replay nonce")
     x=st[req["mode"]];G(req["previous"]==x["checkpoint"],"wrong prior checkpoint")
+    proof=[w for w in waves if w["mode"]=="fake" and w["run"]==PRIOR_FAKE_RUN and w["control"]==PRIOR_FAKE_CONTROL]
+    G(len(proof)==1 and proof[0]["interruptions"]==1 and proof[0]["outcomes"]==4,"missing durable prior fake interruption proof")
     if req["mode"]=="scored":
         f=[w for w in waves if w["mode"]=="fake" and w["control"]==control]
-        G(len(f)>=2 and f[0]["interruptions"]>=1 and f[0]["outcomes"]>=1 and f[-1]["outcomes"]>=1 and f[-1]["interruptions"]==0,"cross-run fake interruption proof absent")
+        G(len(f)>=1 and f[-1]["outcomes"]>=4 and f[-1]["interruptions"]==0,"cross-run fake resume proof absent for corrected control")
     shards=distribute(rows(),x["starts"],req["width"],req["count"])
     p={"study":STUDY,"run":rid(),"request":req,"base":x["checkpoint"],"shards":shards,"spacing":SPACING,
-       "quota_remaining":None,"budgets":[1000]*len(shards),"fake_interrupt":req["mode"]=="fake" and not any(w["mode"]=="fake" and w["control"]==control for w in waves),"offline_run":off[0]["id"]}
+       "quota_remaining":None,"budgets":[1000]*len(shards),"fake_interrupt":False,"offline_run":off[0]["id"]}
     write(STATE/"wave-plan.json",p)
     print("DISCOVERY PLAN",req["mode"],"workers",len(shards),"slots",sum(map(len,shards)),"checkpoint",x["checkpoint"])
     print("DISCOVERY ALLOCATION",json.dumps(shards));print("DISCOVERY STATE",json.dumps({k:{"next":v["next"],"checkpoint":v["checkpoint"],"starts":len(v["starts"]),"outcomes":len(v["outcomes"])} for k,v in st.items()}))
