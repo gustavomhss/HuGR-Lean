@@ -1,0 +1,72 @@
+name: Progressive investigation offline preflight
+on:
+  push:
+    branches: [codex/lean-dot-four-arm]
+    paths:
+      - docs/benchmark/progressive/**
+      - scripts/agent-tasks/progressive/**
+      - '!scripts/agent-tasks/progressive/batch-request.json'
+      - '!scripts/agent-tasks/progressive/probe-request.json'
+      - .github/workflows/lean-progressive-probe.yml
+      - .github/workflows/lean-progressive-matrix.yml
+      - '!scripts/agent-tasks/progressive/matrix-request.json'
+      - .github/workflows/lean-progressive.yml
+      - .github/workflows/lean-progressive-collect.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify versioned sanitized final audit exports
+        run: |
+          if test -f docs/benchmark/progressive/final-SHA256SUMS; then
+            cd docs/benchmark/progressive
+            sha256sum -c final-SHA256SUMS
+          fi
+      - name: Check project and decision fixtures
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          node --import tsx --test tests/documentation-current.test.ts tests/mcp-recall.test.ts
+          python3 -B docs/benchmark/progressive/pack.py check
+      - name: Download fixed qualified input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 51665289906 -n offline-pack -D "$RUNNER_TEMP/qualified" -R gustavomhss/HuGR-Lean
+          STUDY_MANIFEST_SHA256=ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471 python3 -B docs/benchmark/progressive/pack.py verify "$RUNNER_TEMP/qualified/pack"
+      - name: Verify published executables and offline observations
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 2 https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-unknown-linux-musl.tar.gz -o rtk.tgz
+          echo 'de84bd34266d0bcf78b7a33c94e603611ad29df3eacf8cc24cec411466d141c9  rtk.tgz' | sha256sum -c -
+          tar xzf rtk.tgz rtk
+          npm pack hugr-lean@0.16.2 --ignore-scripts --silent
+          echo '4b413a1fd3480ac5d3eb74b82c118cd52abf6fca339060472dd7b46119ada994  hugr-lean-0.16.2.tgz' | sha256sum -c -
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund ./hugr-lean-0.16.2.tgz
+          export RTK="$RUNNER_TEMP/rtk" LEAN="$RUNNER_TEMP/tools/node_modules/.bin/hugr-lean"
+          cd "$GITHUB_WORKSPACE"
+          export STUDY_MANIFEST_SHA256=ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471
+          python3 -B docs/benchmark/progressive/preflight.py "$RUNNER_TEMP/qualified/pack" | tee "$RUNNER_TEMP/preflight.log"
+          python3 -m py_compile scripts/agent-tasks/progressive/*.py
+          python3 -B scripts/agent-tasks/progressive/matrix.py selftest "$RUNNER_TEMP/qualified/pack"
+          python3 -B scripts/agent-tasks/progressive/offline.py "$RUNNER_TEMP/qualified/pack" "$RUNNER_TEMP/offline-study"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: offline-qualification
+          path: |
+            ${{ runner.temp }}/preflight.log
+            ${{ runner.temp }}/offline-study/

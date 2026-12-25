@@ -1,0 +1,42 @@
+name: Progressive final audit (no inference)
+on:
+  push:
+    branches: [codex/lean-dot-four-arm]
+    paths: [docs/benchmark/progressive/final-audit-request.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: hugr-progressive-v1-serial
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.repository == 'gustavomhss/HuGR-Lean' && github.ref == 'refs/heads/codex/lean-dot-four-arm' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      STUDY_MANIFEST_SHA256: ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Read and validate frozen input, immutable journals and final aggregate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 51665289906 -n offline-pack -D "$RUNNER_TEMP/progressive-state/fixed" -R gustavomhss/HuGR-Lean
+          python3 -B docs/benchmark/progressive/pack.py verify "$RUNNER_TEMP/progressive-state/fixed/pack"
+          python3 -B scripts/agent-tasks/progressive/final-audit.py
+          cd "$RUNNER_TEMP/progressive-final-audit"
+          sha256sum -c final-SHA256SUMS
+          cat final-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain sanitized final report and evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: final-audit-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/progressive-final-audit/
+          retention-days: 90
+          if-no-files-found: error
