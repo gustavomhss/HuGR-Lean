@@ -95,3 +95,16 @@ assert not assess(task,"Y",proof,pack,msg)["any_json"]
 assert trial(pack,rows[0],lambda _:{"error":"simulated"},scripted=True)["reason"]=="provider_interrupted"
 (out/"scripted-only.json").write_text(json.dumps(summary)+"\n")
 print("128 assignments, 192 phases per channel, 4 control parity checks, negative and mutation checks passed. Zero inference.")
+
+from campaign import public_fact
+assert public_fact("large","X","10000 passed, 0 failed.")==dict(passed=10000,failed=0)
+assert public_fact("coverage","Y","named check (1.215076ms)")==dict(title="named check",ms=1.215076)
+assert public_fact("large","Y","not test 7641") is None
+assert public_fact("large","Y","test 7641 or 7642") is None
+assert public_fact("large","Y","Test #7641.")==answer
+assert public_fact("large","Y",'```json\n{"ordinal":7641}\n```')==answer
+assert assess(task,"Y",proof,pack,dict(content="7641"))["fact_grounded"] is False
+proof[0]["response"]["text"]="ok 7641 - legacy bookmarks\n"
+sample=assess(task,"Y",proof,pack,dict(content="7641"))
+assert sample["fact_grounded"] and not sample["any_json"] and not sample["strict"]
+print("Restricted public fact checks passed.")

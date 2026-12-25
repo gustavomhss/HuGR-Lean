@@ -1,5 +1,6 @@
 """Conversation qualification. No networking. Import the pinned #311 controller via PYTHONPATH."""
 import json
+import re
 from pathlib import Path
 import controller as ref
 
@@ -54,6 +55,29 @@ def decode(text):
         return None
 
 
+def public_fact(task_name, key, text):
+    """Secondary narrow full-string grammar. Unknown prose stays unclassified."""
+    if not isinstance(text,str):
+        return None
+    t=text.strip()
+    fenced=re.fullmatch(r"`{3}(?:json)?\s*(\{.*\})\s*`{3}",t,re.S)
+    if fenced:
+        return decode(fenced[1])
+    if key=="X":
+        m=re.fullmatch(r"([0-9]{1,9}) passed,? ([0-9]{1,9}) failed\.?",t,re.I)
+        if m:
+            return dict(passed=int(m[1]),failed=int(m[2]))
+    elif task_name=="large":
+        m=re.fullmatch(r"(?:test\s*)?#?([0-9]{1,9})\.?",t,re.I)
+        if m:
+            return dict(ordinal=int(m[1]))
+    elif task_name=="coverage":
+        m=re.fullmatch(r"([^\r\n]+) \(([0-9]{1,8}\.[0-9]{1,12})\s*ms\)\.?",t)
+        if m:
+            return dict(title=m[1],ms=float(m[2]))
+    return None
+
+
 def assess(task, key, events, pack, message):
     index = "XY".index(key)
     expected = task[2][index][1]
@@ -79,7 +103,10 @@ def assess(task, key, events, pack, message):
         type(candidate[k]) is type(v) for k,v in expected.items())
     exact = shape and ref.strict(candidate,expected)
     seen = bool(ref.evidence.phase(task,index,expected,events,pack))
+    secondary = public_fact(task[0],key,text) if channel=="other_text" else candidate
+    fact = ref.strict(secondary,expected) if isinstance(secondary,dict) else None
     return dict(key=key,channel=channel,submitted=valid,shape=shape,exact=exact,
+                fact_match=fact,fact_grounded=(fact and seen) if fact is not None else None,
                 grounded=seen,strict=valid and exact and seen,any_json=exact and seen,
                 text_present=isinstance(text,str) and bool(text.strip()), mixed=len(calls)>len(answers))
 
