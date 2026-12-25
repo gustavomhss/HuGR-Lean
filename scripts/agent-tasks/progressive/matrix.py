@@ -6,6 +6,10 @@ import re
 import sys
 import time
 import http.client
+import io
+import subprocess
+import zipfile
+from urllib.parse import quote
 from pathlib import Path
 from email.utils import parsedate_to_datetime
 from collections import defaultdict,Counter
@@ -86,14 +90,99 @@ def check_plan(p,req,rows,s,r):
     G(p["spacing"]==SPACING and p["manifest"]==MANIFEST and p["driver"]==DRIVER and len(p["budgets"])==len(p["shards"]),"plan route/protocol mismatch")
     if req["mode"]=="scored":
         G(type(p["quota_remaining"]) is int and all(type(b) is int and b>=12 for b in p["budgets"]) and sum(p["budgets"])<=p["quota_remaining"]-12,"unsafe reserve")
-def confirm_artifact(name,filename,r,wait=True):
-    # Readback retry is metadata only, never a generation. Fail closed before score.
-    end=time.monotonic()+60
+class ArtifactPending(Exception):
+    """Only a 404 or not-yet-indexed exact name can enter bounded readback wait."""
+def gh_read(path,deadline):
+    left=deadline-time.monotonic()
+    G(left>0,"artifact readback deadline")
+    r=subprocess.run(["gh","api","repos/"+guard.REPO+"/"+path],capture_output=True,timeout=min(30,left),check=False)
+    if r.returncode:
+        if re.search(rb"HTTP 404\b",r.stderr):raise ArtifactPending("artifact HTTP 404")
+        # Do not retry quota denial, 403, auth, timeout or an arbitrary failure.
+        raise ValueError("artifact API read failed: "+str(r.returncode))
+    return r.stdout
+def wait_read(fn,seconds=90):
+    deadline=time.monotonic()+seconds;attempt=0
     while True:
-        arts=guard.artifacts(r)
-        if name in arts:return guard.archive(arts[name],filename),arts[name]
-        if not wait or time.monotonic()>=end:raise ValueError("published artifact not indexed: "+name)
-        time.sleep(3)
+        try:return fn(deadline)
+        except ArtifactPending as e:
+            attempt+=1
+            if time.monotonic()+3>deadline:raise ValueError("artifact readback not available by deadline: "+str(e)) from None
+            print("ARTIFACT READBACK PENDING",str(e),"attempt",attempt,flush=True)
+            time.sleep(3)
+def artifact_identity(m):
+    v=m.get("workflow_run") or {}
+    G(type(m["id"]) is int and m["id"]>0 and type(m["name"]) is str
+      and re.fullmatch("sha256:[a-f0-9]{64}",m.get("digest","")) and not m.get("expired",True)
+      and v.get("repository_id")==guard.RID and v.get("head_repository_id")==guard.RID
+      and v.get("head_branch")==guard.BRANCH,"invalid/expired artifact identity")
+    return (m["id"],m["name"],m["digest"],m["size_in_bytes"],m["expires_at"],v.get("id"),v.get("head_sha"))
+def normalize_sha(s):
+    if re.fullmatch("[a-f0-9]{64}",s):return "sha256:"+s
+    G(bool(re.fullmatch("sha256:[a-f0-9]{64}",s)),"missing upload digest")
+    return s
+def merge_rows(items,runid):
+    # Exact repetition of an ID/name/digest is pagination overlap, not an extra artifact.
+    # Conflicting immutable identity is never merged or retried.
+    out={};by_id={}
+    for m in items:
+        key=artifact_identity(m)
+        G(key[-2]==runid,"artifact belongs to other run")
+        if m["name"] in out:G(artifact_identity(out[m["name"]])==key,"conflicting artifact name")
+        if m["id"] in by_id:G(by_id[m["id"]]==key,"conflicting artifact ID")
+        out[m["name"]]=m;by_id[m["id"]]=key
+    return out
+def inventory_once(runid):
+    totals=set();items=[]
+    for page in range(1,101):
+        v=guard.api(f"actions/runs/{runid}/artifacts?per_page=100&page={page}")
+        totals.add(v["total_count"]);items+=v["artifacts"]
+        if len(v["artifacts"])<100:break
+    else:raise ValueError("artifact pagination limit")
+    merged=merge_rows(items,runid)
+    if len(totals)!=1 or len(merged)!=next(iter(totals)):return None
+    return merged
+def stable_inventory(runid):
+    # Historical/aggregate use only, when workers have stopped writing. Count and
+    # identity must match in two complete independent passes. No mutable snapshot
+    # is trusted merely because duplicate exact rows were removed.
+    prior=None
+    for _ in range(4):
+        data=inventory_once(runid)
+        if data is not None:
+            identity={k:artifact_identity(v) for k,v in data.items()}
+            if identity==prior:return data
+            prior=identity
+        else:prior=None
+        time.sleep(2)
+    raise ValueError("artifact inventory not stable and complete")
+def verify_zip(meta,filename,blob):
+    G("sha256:"+hashlib.sha256(blob).hexdigest()==meta["digest"],"artifact digest mismatch")
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        infos=z.infolist()
+        G(len(infos)==1 and infos[0].filename==filename and infos[0].file_size<24*1024*1024,"invalid checkpoint layout")
+        return json.loads(z.read(infos[0]))
+def matrix_archive(meta,filename):
+    artifact_identity(meta)
+    return wait_read(lambda end:verify_zip(meta,filename,gh_read(f"actions/artifacts/{meta['id']}/zip",end)))
+def confirm_artifact(name,filename,r,prefix):
+    # Use the exact upload-action output ID and SHA, never a full mutable paginated
+    # inventory on a live wave. Check named index with an exact name filter, so a
+    # truly conflicting same-name artifact cannot be silently accepted.
+    aid_s=os.environ.get(prefix+"_ID","");sha=normalize_sha(os.environ.get(prefix+"_SHA",""))
+    G(bool(re.fullmatch("[1-9][0-9]*",aid_s)),"missing upload artifact ID");aid=int(aid_s)
+    def check(end):
+        m=json.loads(gh_read(f"actions/artifacts/{aid}",end));key=artifact_identity(m)
+        G(key[0]==aid and key[1]==name and key[2]==sha and key[-2]==r and key[-1]==os.environ["GITHUB_SHA"],"upload artifact metadata conflicts with expected ID/name/digest/run")
+        v=json.loads(gh_read(f"actions/runs/{r}/artifacts?name={quote(name,safe='')}&per_page=100",end))
+        rows=v["artifacts"]
+        if not rows and v["total_count"]==0:raise ArtifactPending("exact-name artifact not yet indexed")
+        G(all(x.get("name")==name for x in rows),"artifact name filter mismatch")
+        G(v["total_count"]==1 and len(rows)==1 and artifact_identity(rows[0])==key,"conflicting exact artifact name")
+        content=verify_zip(m,filename,gh_read(f"actions/artifacts/{aid}/zip",end))
+        print("ARTIFACT ID READBACK VERIFIED",name,aid,sha,flush=True)
+        return content,m
+    return wait_read(check)
 def inspect_wave(p,req,rows,ss,oo,art,runid):
     G(p["base"]==checkpoint(ss,oo),"matrix prior checkpoint mismatch")
     check_plan(p,req,rows,ss,runid)
@@ -105,11 +194,11 @@ def inspect_wave(p,req,rows,ss,oo,art,runid):
             if sn not in art:
                 G(on not in art,"outcome without start");closed=True;continue
             G(not closed and sid not in ss and sid not in seen,"out of order/duplicate matrix start")
-            rec=guard.archive(art[sn],"start.json")
+            rec=matrix_archive(art[sn],"start.json")
             G(rec==expected_start(p,i,n,ls,lo),"matrix start record mismatch")
             ls.append(rec);seen.add(sid);new_s.append(rec)
             if on in art:
-                v=guard.archive(art[on],"outcome.json")
+                v=matrix_archive(art[on],"outcome.json")
                 G(v["slot"]==sid and v["start_digest"]==digest(rec) and v["driver"]==DRIVER
                     and v["status"] in ("complete","incorrect","unfounded","provider_interrupted","incomplete","harness_fault"),"matrix outcome mismatch")
                 lo.append(v);new_o.append(v)
@@ -127,7 +216,7 @@ def inspect_wave(p,req,rows,ss,oo,art,runid):
                 G(a_name(m[1],runid,i,int(m[2])) in art,"persisted matrix artifact missing")
     for x in new_s:ss[x["slot"]]=x
     for x in new_o:oo[x["slot"]]=x
-    return {"run":runid,"mode":req["mode"],"starts":len(new_s),"outcomes":len(new_o),
+    return {"run":runid,"mode":req["mode"],"control":req["control"],"starts":len(new_s),"outcomes":len(new_o),"interruptions":len(new_s)-len(new_o),
         "artifacts":[{"name":n,"id":v["id"],"digest":v.get("digest"),"expires_at":v.get("expires_at")} for n,v in art.items() if n.startswith("matrix-")]}
 def history(rows,until,include_current=False):
     old,h,d=legacy(rows);states={"scored":(dict(old["starts"]),dict(old["outcomes"])),"fake":({}, {})};waves=[];nonces=set()
@@ -137,13 +226,13 @@ def history(rows,until,include_current=False):
         G(req["nonce"] not in nonces,"replayed wave nonce");nonces.add(req["nonce"])
         rs=guard.match_runs(sha,WF);G(len(rs)==1,"missing/duplicate wave run")
         r=rs[0];runid=r["id"];G(r["run_attempt"]==1 and (r["status"]=="completed" or (include_current and runid==rid())),"unfinished/re-run wave")
-        art=guard.artifacts(runid);pn=a_name("plan",runid)
+        art=stable_inventory(runid);pn=a_name("plan",runid)
         if pn not in art:
             G(not any(x.startswith(("matrix-start-","matrix-outcome-")) for x in art),"missing wave plan")
             js=guard.pages(f"actions/runs/{runid}/jobs","jobs")
             G(not any(st["conclusion"]=="success" and st["name"].startswith("Persist matrix start") for j in js for st in j.get("steps",[])),"missing prior plan after start")
             continue
-        p=guard.archive(art[pn],"plan.json");s,o=states[req["mode"]]
+        p=matrix_archive(art[pn],"plan.json");s,o=states[req["mode"]]
         wave=inspect_wave(p,req,rows,s,o,art,runid);waves.append(wave)
     return {k:state_from(rows,*v) for k,v in states.items()},waves,h,d,nonces
 def verify_invocation():
@@ -167,15 +256,16 @@ def plan():
     G(req["nonce"] not in nonces,"replayed wave nonce")
     state=states[req["mode"]];G(req["previous"]==state["checkpoint"],"wrong matrix checkpoint")
     if req["mode"]=="scored":
-        f=[w for w in waves if w["mode"]=="fake"]
-        G(len(f)>=2 and any(v["status"]=="interrupted" for v in states["fake"]["ledger"]) and sum(w["outcomes"] for w in f)>=4 and f[-1]["outcomes"]>=1,"matrix cross-run fake proof absent")
+        f=[w for w in waves if w["mode"]=="fake" and w["control"]==control]
+        G(len(f)>=2 and f[0]["interruptions"]>=1 and f[0]["outcomes"]>=1 and f[-1]["outcomes"]>=1,"matrix cross-run fake proof absent for this control revision")
     shards=distribute(rows,state["starts"],req["width"],req["count"])
     ROOT.mkdir(parents=True,exist_ok=True)
     p={"run":rid(),"request":req,"driver":DRIVER,"manifest":MANIFEST,"base":state["checkpoint"],"shards":shards,
-       "spacing":SPACING,"quota_remaining":None,"budgets":[1000]*len(shards),"fake_interrupt":req["mode"]=="fake" and not state["starts"],
+       "spacing":SPACING,"quota_remaining":None,"budgets":[1000]*len(shards),"fake_interrupt":req["mode"]=="fake" and not any(w["mode"]=="fake" and w["control"]==control for w in waves),
        "legacy_checkpoint":LEGACY_CHECKPOINT,"control_offline":off[0]["id"]}
     write(ROOT/"plan.json",p)
     print("MATRIX PLAN",req["mode"],"shards",len(shards),"slots",sum(map(len,shards)),"base",state["checkpoint"])
+    print("MATRIX ALLOCATION",json.dumps(shards))
     print("MATRIX STATE",json.dumps({k:{n:v[n] for n in ("next","checkpoint")} for k,v in states.items()}))
     with open(os.environ["GITHUB_OUTPUT"],"a") as f:
         print("matrix="+json.dumps({"shard":list(range(len(shards)))}),file=f)
@@ -190,7 +280,7 @@ def quota():
     write(ROOT/"plan.json",p)
     print("MATRIX QUOTA",rem,"reserved",sum(p["budgets"]),"workers",len(counts),"budgets",p["budgets"])
 def setup():
-    p,a=confirm_artifact(a_name("plan",rid()),"plan.json",rid())
+    p,a=confirm_artifact(a_name("plan",rid()),"plan.json",rid(),"MATRIX_PLAN")
     G(p["request"]==read(REQ) and p["run"]==rid() and 0<=shard()<len(p["shards"]),"wrong sealed plan")
     ROOT.mkdir(parents=True,exist_ok=True)
     write(ROOT/"plan.json",p);write(ROOT/"local.json",{"starts":[],"outcomes":[],"used":0})
@@ -210,15 +300,15 @@ def prepare(n):
         print("crash="+("yes" if active and p["fake_interrupt"] and i==0 and n==0 else "no"),file=f)
 def mark(n):
     p=read(ROOT/"plan.json");l=read(ROOT/"local.json");rec=read(STATE/"start.json")
-    a,m=confirm_artifact(a_name("start",rid(),shard(),n),"start.json",rid())
+    a,m=confirm_artifact(a_name("start",rid(),shard(),n),"start.json",rid(),"MATRIX_START")
     G(a==rec and a==expected_start(p,shard(),n,l["starts"],l["outcomes"]),"unverified matrix start")
     if p["request"]["mode"]=="scored":
-        diag,_=confirm_artifact(a_name("diagnostic",rid(),shard(),n),"diagnostic.json",rid())
+        diag,_=confirm_artifact(a_name("diagnostic",rid(),shard(),n),"diagnostic.json",rid(),"MATRIX_DIAG")
         G(diag==read(STATE/"diagnostic.json") and diag["status"]=="ok" and diag["tool_exchange_verified"],"unverified matrix diagnostic")
     l["starts"].append(rec);write(ROOT/"local.json",l)
     print("MATRIX IMMUTABLE START VERIFIED",rec["slot"],m["id"])
 def close(n):
-    l=read(ROOT/"local.json");v=read(STATE/"outcome.json");a,m=confirm_artifact(a_name("outcome",rid(),shard(),n),"outcome.json",rid())
+    l=read(ROOT/"local.json");v=read(STATE/"outcome.json");a,m=confirm_artifact(a_name("outcome",rid(),shard(),n),"outcome.json",rid(),"MATRIX_OUTCOME")
     G(v==a and len(l["starts"])==n+1 and v["start_digest"]==digest(l["starts"][-1]),"unverified matrix outcome")
     l["outcomes"].append(v);write(ROOT/"local.json",l)
     print("MATRIX OUTCOME VERIFIED",v["slot"],v["status"],"generations",len(v["calls"]),"tokens",report.totals([v])["cumulative_tokens"],"cost",report.totals([v])["cost"],"artifact",m["id"])
@@ -280,7 +370,7 @@ def aggregate():
     s=states["scored"];fake=states["fake"]
     results={"study":STUDY,"manifest":MANIFEST,"driver":DRIVER,"legacy_checkpoint":LEGACY_CHECKPOINT,"waves":waves,
       "legacy_runs":h,"diagnostics":d,"scored_ledger":s["ledger"],"scored_checkpoint":s["checkpoint"],"fake_checkpoint":fake["checkpoint"],
-      "next":{"scored":s["next"],"fake":fake["next"]},"epochs":{},"outcomes":{}}
+      "next":{"scored":s["next"],"fake":fake["next"]},"untouched_slots":[x["slot"] for x in s["ledger"] if x["status"]=="unstarted"],"epochs":{},"outcomes":{}}
     for sid,r in s["outcomes"].items():
         results["outcomes"][sid]={"run":r["run"],"status":r["status"],"reason":r["reason"],"phases":r["phases"],"totals":report.totals([r])}
     legacy_rows=rows[:12];matrix_rows=rows[12:]
@@ -305,8 +395,44 @@ def aggregate():
             for a,v in data["arms"].items():md.append(f"{a}: scheduled {v['scheduled']}, started {v['starts']}, correct {v['qualified_correct']}, tokens {v['cumulative_tokens']}, cost {v['cost']}")
     md.append("Artifacts are immutable and retention-limited; report.json lists artifact IDs, digests and expiration dates. Preserve before expiration.")
     (ROOT/"report.md").write_text("\n".join(md)+"\n")
-    print("\n".join(md));print("MATRIX NEXT",s["next"],s["checkpoint"],"FAKE",fake["next"],fake["checkpoint"])
+    print("\n".join(md));print("MATRIX UNTOUCHED",json.dumps(results["untouched_slots"]));print("MATRIX NEXT",s["next"],s["checkpoint"],"FAKE",fake["next"],fake["checkpoint"])
+def readback_selftest():
+    from unittest.mock import patch
+    base={"id":1,"name":"a","digest":"sha256:"+"1"*64,"expired":False,"size_in_bytes":100,
+      "expires_at":"2027-03-24T00:00:00Z","workflow_run":{"id":7,"repository_id":guard.RID,
+      "head_repository_id":guard.RID,"head_branch":guard.BRANCH,"head_sha":"a"*40}}
+    def rejects(fn):
+        try:fn()
+        except ValueError:return
+        raise AssertionError("integrity error was accepted")
+    assert len(merge_rows([base,dict(base)],7))==1
+    rejects(lambda:merge_rows([base,dict(base,id=2)],7))
+    rejects(lambda:merge_rows([base,dict(base,name="b")],7))
+    rejects(lambda:merge_rows([base,dict(base,digest="sha256:"+"2"*64)],7))
+    rejects(lambda:merge_rows([dict(base,expired=True)],7))
+    metas=[dict(base,id=i,name=str(i)) for i in range(1,102)]
+    def pages(path):
+        page=int(path.rsplit("=",1)[1]);return {"total_count":101,"artifacts":metas[:100] if page==1 else metas[99:]}
+    with patch.object(guard,"api",side_effect=pages),patch.object(time,"sleep"):
+        assert len(stable_inventory(7))==101
+    def changing(path):
+        page=int(path.rsplit("=",1)[1]);return {"total_count":101,"artifacts":metas[:100] if page==1 else metas[99:100]}
+    with patch.object(guard,"api",side_effect=changing),patch.object(time,"sleep"):
+        rejects(lambda:stable_inventory(7))
+    with patch.object(subprocess,"run",side_effect=[subprocess.CompletedProcess([],1,b"",b"gh: Not Found (HTTP 404)"),subprocess.CompletedProcess([],0,b"ok",b"")]),patch.object(time,"sleep"):
+        assert wait_read(lambda t:gh_read("actions/artifacts/1/zip",t))==b"ok"
+    with patch.object(subprocess,"run",return_value=subprocess.CompletedProcess([],1,b"",b"gh: Forbidden (HTTP 403)")) as spy:
+        rejects(lambda:wait_read(lambda t:gh_read("actions/artifacts/1/zip",t)))
+        assert spy.call_count==1
+    buf=io.BytesIO()
+    with zipfile.ZipFile(buf,"w") as z:z.writestr("start.json",'{"ok":true}')
+    raw=buf.getvalue();m=dict(base,digest="sha256:"+hashlib.sha256(raw).hexdigest())
+    assert verify_zip(m,"start.json",raw)=={"ok":True}
+    rejects(lambda:verify_zip(base,"start.json",raw))
+    rejects(lambda:verify_zip(m,"different.json",raw))
+    print("MATRIX READBACK SECRETLESS: overlap accepted only for exact identity and full stable count, conflicts/expiry/digest/403 rejected, bounded 404 recovery passed")
 def selftest():
+    readback_selftest()
     rows=slots(Path(sys.argv[2]));m={slot_id(r):(r["cohort"],r["task"],r["repetition"]) for r in rows};x=distribute(rows,{},20,144);G(sum(map(len,x))==144 and len(x)==20 and all(len(z)<=8 for z in x),"bad matrix distribution")
     for ids in x:
         for i in range(0,len(ids),4):G(len({m[s] for s in ids[i:i+4]})==1,"split block")
