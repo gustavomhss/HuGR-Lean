@@ -5,6 +5,7 @@ on:
     paths:
       - docs/benchmark/discovery/**
       - scripts/agent-tasks/discovery/**
+      - '!scripts/agent-tasks/discovery/collect-request.json'
       - .github/workflows/lean-recall-discovery*.yml
 permissions:
   contents: read
@@ -52,9 +53,11 @@ jobs:
           export PYTHONPATH="$GITHUB_WORKSPACE/reference/scripts/agent-tasks/progressive"
           export STUDY_MANIFEST_SHA256=ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471
           python3 -B scripts/agent-tasks/discovery/check.py "$RUNNER_TEMP/pack" "$RUNNER_TEMP/qualification"
+          python3 -B scripts/agent-tasks/discovery/qualify.py
           cd "$RUNNER_TEMP/qualification"
+          echo "328eb9220367d9c19504cf3d6d0ef8159276e092b8acc352fb4f992e3a985db9  schedule.json" | sha256sum -c -
           sha256sum *.json | tee SHA256SUMS
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: discovery-offline
           path: ${{ runner.temp }}/qualification/
