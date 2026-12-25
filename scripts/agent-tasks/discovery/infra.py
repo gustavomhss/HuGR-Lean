@@ -270,4 +270,6 @@ def plan():
         print("matrix="+json.dumps({"shard":list(range(len(shards)))}),file=f);print("mode="+req["mode"],file=f)
 if __name__=="__main__":
     if sys.argv[1:]==["plan"]:plan()
+    elif sys.argv[1:]==["verify-pack"]:
+        study.v1.frozen.verify(PACK);rows();print("DISCOVERY FIXED PACK AND SCHEDULE VERIFIED")
     else:raise ValueError("unknown infra command")

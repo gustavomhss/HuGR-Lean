@@ -47,7 +47,7 @@ jobs:
           echo '84d5cda6a9491408fc25880263b5abb8d45d09939c376602c4a041911a946a8e  pack.zip' | sha256sum -c -
           unzip -q pack.zip
           cd "$GITHUB_WORKSPACE"
-          python3 -B reference/docs/benchmark/progressive/pack.py verify "$RUNNER_TEMP/recall-discovery-state/fixed/pack"
+          python3 -B scripts/agent-tasks/discovery/infra.py verify-pack
       - name: Verify request, qualified controller, immutable history and schedule
         id: plan
         env:
@@ -104,7 +104,7 @@ jobs:
           echo '84d5cda6a9491408fc25880263b5abb8d45d09939c376602c4a041911a946a8e  pack.zip' | sha256sum -c -
           unzip -q pack.zip
           cd "$GITHUB_WORKSPACE"
-          python3 -B reference/docs/benchmark/progressive/pack.py verify "$RUNNER_TEMP/recall-discovery-state/fixed/pack"
+          python3 -B scripts/agent-tasks/discovery/infra.py verify-pack
           python3 -B scripts/agent-tasks/discovery/collect.py setup
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -702,7 +702,7 @@ jobs:
           echo '84d5cda6a9491408fc25880263b5abb8d45d09939c376602c4a041911a946a8e  pack.zip' | sha256sum -c -
           unzip -q pack.zip
           cd "$GITHUB_WORKSPACE"
-          python3 -B reference/docs/benchmark/progressive/pack.py verify "$RUNNER_TEMP/recall-discovery-state/fixed/pack"
+          python3 -B scripts/agent-tasks/discovery/infra.py verify-pack
           python3 -B scripts/agent-tasks/discovery/analyze.py
           cat "$RUNNER_TEMP/recall-discovery-state/reports/report.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Persist sanitized discovery report
