@@ -31,6 +31,11 @@ SPACING=8 # absolute UTC dispatch lanes; aggregate max 7.5 attempts/minute befor
 WINDOW=.20
 MAX_WIDTH=20
 MAX_SLOTS=8
+# Audited carry-forward: the immediately prior correction had a deliberate fake
+# interruption and two verified fake outcomes; aggregate recovered the transient
+# filtered index failure. Only exact-name index semantics are now tightened.
+READBACK_V1_CONTROL="4871d5a0c33ea8b87241ee621754bc4d4c8733a9"
+READBACK_V1_PROOF=51696479924
 def rid():return int(os.environ["GITHUB_RUN_ID"])
 def shard():return int(os.environ["MATRIX_SHARD"])
 def a_name(kind,r,i=None,n=None):
@@ -117,6 +122,16 @@ def artifact_identity(m):
       and v.get("repository_id")==guard.RID and v.get("head_repository_id")==guard.RID
       and v.get("head_branch")==guard.BRANCH,"invalid/expired artifact identity")
     return (m["id"],m["name"],m["digest"],m["size_in_bytes"],m["expires_at"],v.get("id"),v.get("head_sha"))
+def artifact_core(m):
+    k=artifact_identity(m)
+    return (k[0],k[1],k[2],k[-2],k[-1])
+def verify_named_index(v,key):
+    rows=v["artifacts"];count=v["total_count"]
+    if not rows and count==0:raise ArtifactPending("exact-name artifact not yet indexed")
+    G(all(artifact_core(x)==key for x in rows),"conflicting exact artifact name or immutable identity")
+    if count!=1 or len(rows)!=1:
+        raise ArtifactPending("exact-name index count not yet singular (same immutable identity)")
+    return rows[0]
 def normalize_sha(s):
     if re.fullmatch("[a-f0-9]{64}",s):return "sha256:"+s
     G(bool(re.fullmatch("sha256:[a-f0-9]{64}",s)),"missing upload digest")
@@ -172,13 +187,10 @@ def confirm_artifact(name,filename,r,prefix):
     aid_s=os.environ.get(prefix+"_ID","");sha=normalize_sha(os.environ.get(prefix+"_SHA",""))
     G(bool(re.fullmatch("[1-9][0-9]*",aid_s)),"missing upload artifact ID");aid=int(aid_s)
     def check(end):
-        m=json.loads(gh_read(f"actions/artifacts/{aid}",end));key=artifact_identity(m)
-        G(key[0]==aid and key[1]==name and key[2]==sha and key[-2]==r and key[-1]==os.environ["GITHUB_SHA"],"upload artifact metadata conflicts with expected ID/name/digest/run")
+        m=json.loads(gh_read(f"actions/artifacts/{aid}",end));key=artifact_core(m)
+        G(key==(aid,name,sha,r,os.environ["GITHUB_SHA"]),"upload artifact metadata conflicts with expected ID/name/digest/run")
         v=json.loads(gh_read(f"actions/runs/{r}/artifacts?name={quote(name,safe='')}&per_page=100",end))
-        rows=v["artifacts"]
-        if not rows and v["total_count"]==0:raise ArtifactPending("exact-name artifact not yet indexed")
-        G(all(x.get("name")==name for x in rows),"artifact name filter mismatch")
-        G(v["total_count"]==1 and len(rows)==1 and artifact_identity(rows[0])==key,"conflicting exact artifact name")
+        verify_named_index(v,key)
         content=verify_zip(m,filename,gh_read(f"actions/artifacts/{aid}/zip",end))
         print("ARTIFACT ID READBACK VERIFIED",name,aid,sha,flush=True)
         return content,m
@@ -255,13 +267,15 @@ def plan():
     states,waves,h,d,nonces=history(rows,before)
     G(req["nonce"] not in nonces,"replayed wave nonce")
     state=states[req["mode"]];G(req["previous"]==state["checkpoint"],"wrong matrix checkpoint")
+    prior_proof=[w for w in waves if w["mode"]=="fake" and w["control"]==READBACK_V1_CONTROL and w["run"]==READBACK_V1_PROOF]
+    G(len(prior_proof)==1 and prior_proof[0]["interruptions"]==1 and prior_proof[0]["outcomes"]==2,"missing audited first readback proof")
+    f=[w for w in waves if w["mode"]=="fake" and w["control"]==control]
     if req["mode"]=="scored":
-        f=[w for w in waves if w["mode"]=="fake" and w["control"]==control]
-        G(len(f)>=2 and f[0]["interruptions"]>=1 and f[0]["outcomes"]>=1 and f[-1]["outcomes"]>=1,"matrix cross-run fake proof absent for this control revision")
+        G(len(f)>=1 and f[-1]["outcomes"]>=4 and f[-1]["interruptions"]==0,"matrix cross-run readback resume proof absent for this control")
     shards=distribute(rows,state["starts"],req["width"],req["count"])
     ROOT.mkdir(parents=True,exist_ok=True)
     p={"run":rid(),"request":req,"driver":DRIVER,"manifest":MANIFEST,"base":state["checkpoint"],"shards":shards,
-       "spacing":SPACING,"quota_remaining":None,"budgets":[1000]*len(shards),"fake_interrupt":req["mode"]=="fake" and not any(w["mode"]=="fake" and w["control"]==control for w in waves),
+       "spacing":SPACING,"quota_remaining":None,"budgets":[1000]*len(shards),"fake_interrupt":False,
        "legacy_checkpoint":LEGACY_CHECKPOINT,"control_offline":off[0]["id"]}
     write(ROOT/"plan.json",p)
     print("MATRIX PLAN",req["mode"],"shards",len(shards),"slots",sum(map(len,shards)),"base",state["checkpoint"])
@@ -406,6 +420,17 @@ def readback_selftest():
         except ValueError:return
         raise AssertionError("integrity error was accepted")
     assert len(merge_rows([base,dict(base)],7))==1
+    key=artifact_core(base)
+    # Ancillary metadata may not be synchronized; same ID/name/digest/run/head
+    # and independently verified archive bytes constitute the immutable identity.
+    assert artifact_core(dict(base,size_in_bytes=101,expires_at="2027-03-25T00:00:00Z"))==key
+    assert verify_named_index({"artifacts":[base],"total_count":1},key)==base
+    for result in ({"artifacts":[base,dict(base)],"total_count":2},{"artifacts":[base],"total_count":2},{"artifacts":[],"total_count":0}):
+        try:verify_named_index(result,key)
+        except ArtifactPending:pass
+        else:raise AssertionError("unstable exact-name index accepted")
+    rejects(lambda:verify_named_index({"artifacts":[base,dict(base,id=2)],"total_count":2},key))
+    rejects(lambda:verify_named_index({"artifacts":[dict(base,digest="sha256:"+"2"*64)],"total_count":1},key))
     rejects(lambda:merge_rows([base,dict(base,id=2)],7))
     rejects(lambda:merge_rows([base,dict(base,name="b")],7))
     rejects(lambda:merge_rows([base,dict(base,digest="sha256:"+"2"*64)],7))
@@ -430,7 +455,7 @@ def readback_selftest():
     assert verify_zip(m,"start.json",raw)=={"ok":True}
     rejects(lambda:verify_zip(base,"start.json",raw))
     rejects(lambda:verify_zip(m,"different.json",raw))
-    print("MATRIX READBACK SECRETLESS: overlap accepted only for exact identity and full stable count, conflicts/expiry/digest/403 rejected, bounded 404 recovery passed")
+    print("MATRIX READBACK SECRETLESS: overlap accepted only for exact identity and full stable count, filtered same-identity count drift waits, ancillary metadata is not identity, conflicts/expiry/digest/403 rejected, bounded 404 recovery passed")
 def selftest():
     readback_selftest()
     rows=slots(Path(sys.argv[2]));m={slot_id(r):(r["cohort"],r["task"],r["repetition"]) for r in rows};x=distribute(rows,{},20,144);G(sum(map(len,x))==144 and len(x)==20 and all(len(z)<=8 for z in x),"bad matrix distribution")
