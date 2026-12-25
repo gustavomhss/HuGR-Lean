@@ -1,0 +1,62 @@
+# Adapted from .github/workflows/lean-recall-discovery.yml, HuGR-Lean 724e00ab19a0d67befe73c21a5ebd3def0a21db2 (MIT). Changed branch, paths, check and artifact.
+name: Conversation qualification offline
+on:
+  push:
+    branches: [codex/lean-conversation-qualification]
+    paths:
+      - docs/benchmark/conversation/**
+      - scripts/agent-tasks/conversation/**
+      - .github/workflows/lean-conversation-qualification*.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          node --import tsx --test tests/documentation-current.test.ts tests/mcp-recall.test.ts
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9fa34a154b4771bcae4b0a8bbd0059212778d180
+          path: reference
+          persist-credentials: false
+          sparse-checkout: |
+            docs/benchmark/progressive
+            scripts/agent-tasks/progressive
+      - name: Fetch immutable input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"
+          gh api repos/gustavomhss/HuGR-Lean/actions/artifacts/17800352292/zip >pack.zip
+          echo '84d5cda6a9491408fc25880263b5abb8d45d09939c376602c4a041911a946a8e  pack.zip' | sha256sum -c -
+          unzip -q pack.zip
+      - name: Run scripted conversation trials on the published CLI
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          npm pack hugr-lean@0.16.2 --ignore-scripts --silent
+          echo '4b413a1fd3480ac5d3eb74b82c118cd52abf6fca339060472dd7b46119ada994  hugr-lean-0.16.2.tgz' | sha256sum -c -
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund ./hugr-lean-0.16.2.tgz
+          export LEAN="$RUNNER_TEMP/tools/node_modules/.bin/hugr-lean" RTK=/bin/false
+          cd "$GITHUB_WORKSPACE"
+          export PYTHONPATH="$GITHUB_WORKSPACE/reference/scripts/agent-tasks/progressive"
+          export STUDY_MANIFEST_SHA256=ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471
+          python3 -B scripts/agent-tasks/conversation/check.py "$RUNNER_TEMP/pack" "$RUNNER_TEMP/qualification"
+          cd "$RUNNER_TEMP/qualification"
+          sha256sum *.json | tee SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: conversation-offline
+          path: ${{ runner.temp }}/qualification/
+          if-no-files-found: error
