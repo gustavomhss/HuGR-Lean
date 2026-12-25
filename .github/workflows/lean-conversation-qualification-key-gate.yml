@@ -1,0 +1,46 @@
+name: Conversation dedicated quota gate (read only)
+on:
+  push:
+    branches: [codex/lean-conversation-qualification]
+    paths: [docs/benchmark/conversation/dedicated-gate-request.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: hugr-conversation-v1
+  cancel-in-progress: false
+jobs:
+  verify-route:
+    if: github.repository == 'gustavomhss/HuGR-Lean' && github.ref == 'refs/heads/codex/lean-conversation-qualification' && github.actor == 'gustavomhss' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: ${{ github.workspace }}/reference/scripts/agent-tasks/progressive
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9fa34a154b4771bcae4b0a8bbd0059212778d180
+          path: reference
+          persist-credentials: false
+          sparse-checkout: |
+            docs/benchmark/progressive
+            scripts/agent-tasks/progressive
+      - name: Verify owner request and fixed controller boundary (no credential)
+        run: python3 -B scripts/agent-tasks/conversation/dedicated-gate.py verify
+      - name: Authenticate and inspect quota and fixed endpoint without inference
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_CONVERSATION_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/conversation/dedicated-gate.py gate
+      - name: Persist safe route and quota metadata only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: conversation-dedicated-gate-${{ github.run_id }}
+          path: ${{ runner.temp }}/conversation-dedicated-gate/gate-result.json
+          retention-days: 90
+          if-no-files-found: warn
