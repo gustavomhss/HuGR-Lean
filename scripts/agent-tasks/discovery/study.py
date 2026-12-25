@@ -1,6 +1,5 @@
 """Controller-side transformations only. Import with the pinned progressive directory on PYTHONPATH."""
 from copy import deepcopy
-from pathlib import Path
 import json
 import controller as v1
 
@@ -51,14 +50,15 @@ def trial(pack, row, provider, mode="scored"):
     delivered = []
     def forward(request):
         visible = present(request, row)
-        delivered.append(dict(request_hash=v1.digest(visible),
+        delivered.append(dict(presentation_hash=v1.digest(visible),
                               schema_bytes=len(v1.asjson(visible["tools"]).encode()),
                               message_bytes=len(v1.asjson(visible["messages"]).encode()),
                               schema_digest=v1.digest(visible["tools"])))
         return provider(visible)
     result = v1.trial(pack, row, forward, mode)
     for call, actual in zip(result["calls"], delivered, strict=True):
-        call["before_presentation"] = {k:call[k] for k in actual if k in call}
+        # Keep the authenticated transport's body hash separate from the visible conversation.
+        call["before_presentation"] = {k:call[k] for k in ("schema_bytes","message_bytes")}
         call.update(actual)
     if delivered:
         result["mcp_session"].update({k:delivered[0][k] for k in ("schema_digest","schema_bytes")})
@@ -68,9 +68,11 @@ def trial(pack, row, provider, mode="scored"):
 def metrics(result):
     events = result["events"]
     attempts = [e for e in events if e["route"] in NATIVE]
-    selective = [e for e in attempts if set(e.get("request") or {}) - {"id"}]
+    selective = [e for e in attempts if set(e.get("request") or {}) &
+                 {"test","find","errors","lines","slowest","around"}]
+    success = [e for e in selective if e["response"].get("status")==0]
     first = next((e["route"] for e in events if e["route"] not in ("initial","open_job")), None)
-    return dict(slot=result["slot"], first=first, native=len(attempts), selective=len(selective),
+    return dict(slot=result["slot"], first=first, selective_ok=len(success), native=len(attempts), selective=len(selective),
                 grounded=[p["grounded"] for p in result["phases"]],
                 submitted=[p["answer"] is not None for p in result["phases"]],
                 status=result["status"])

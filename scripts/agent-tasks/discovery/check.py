@@ -2,7 +2,7 @@
 import json, sys, os
 from pathlib import Path
 from collections import Counter
-from study import schedule, trial, metrics, present, v1, NATIVE, DESCRIPTION
+from study import schedule, trial, metrics, v1, NATIVE, DESCRIPTION
 
 if not __debug__ or os.getenv("OPENROUTER_API_KEY"):
     raise SystemExit("offline checks require assertions and no inference key")
@@ -63,7 +63,7 @@ summary=[]
 for row in rows:
     result=trial(pack,row,fake(row),"offline")
     m=metrics(result)
-    assert m["status"]=="complete" and m["selective"]==(2 if row["task"]=="slowest" else 1), m
+    assert m["status"]=="complete" and m["selective_ok"]==m["selective"]==(2 if row["task"]=="slowest" else 1), m
     assert not result["eligible_for_comparison"]
     summary.append(m)
 for row in [r for r in rows if r["task"]=="large" and r["repetition"]==1]:
