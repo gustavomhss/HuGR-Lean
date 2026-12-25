@@ -27,6 +27,12 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22.17.1
+      - name: Verify versioned sanitized final audit exports
+        run: |
+          if test -f docs/benchmark/progressive/final-SHA256SUMS; then
+            cd docs/benchmark/progressive
+            sha256sum -c final-SHA256SUMS
+          fi
       - name: Check project and decision fixtures
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
