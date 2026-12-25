@@ -6,6 +6,7 @@ on:
     paths:
       - docs/benchmark/conversation/**
       - scripts/agent-tasks/conversation/**
+      - '!scripts/agent-tasks/conversation/collect-request.json'
       - .github/workflows/lean-conversation-qualification*.yml
 permissions:
   contents: read
@@ -18,6 +19,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22.17.1
@@ -37,7 +39,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cd "$RUNNER_TEMP"
+          mkdir -p "$RUNNER_TEMP/conversation-qualification-state/fixed"
+          cd "$RUNNER_TEMP/conversation-qualification-state/fixed"
           gh api repos/gustavomhss/HuGR-Lean/actions/artifacts/17800352292/zip >pack.zip
           echo '84d5cda6a9491408fc25880263b5abb8d45d09939c376602c4a041911a946a8e  pack.zip' | sha256sum -c -
           unzip -q pack.zip
@@ -52,10 +55,17 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           export PYTHONPATH="$GITHUB_WORKSPACE/reference/scripts/agent-tasks/progressive"
           export STUDY_MANIFEST_SHA256=ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471
-          python3 -B scripts/agent-tasks/conversation/check.py "$RUNNER_TEMP/pack" "$RUNNER_TEMP/qualification"
+          python3 -B scripts/agent-tasks/conversation/check.py "$RUNNER_TEMP/conversation-qualification-state/fixed/pack" "$RUNNER_TEMP/qualification"
+          python3 -B scripts/agent-tasks/conversation/qualify.py
           cd "$RUNNER_TEMP/qualification"
           sha256sum *.json | tee SHA256SUMS
-      - uses: actions/upload-artifact@v4
+      - name: Read-only conversation history reconciliation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: ${{ github.workspace }}/reference/scripts/agent-tasks/progressive
+          STUDY_MANIFEST_SHA256: ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471
+        run: python3 -B scripts/agent-tasks/conversation/infra.py audit-history
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: conversation-offline
           path: ${{ runner.temp }}/qualification/
