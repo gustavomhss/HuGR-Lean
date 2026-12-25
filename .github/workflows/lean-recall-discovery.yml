@@ -1,0 +1,90 @@
+name: Recall discovery offline
+on:
+  push:
+    branches: [codex/lean-recall-discovery]
+    paths:
+      - docs/benchmark/discovery/**
+      - scripts/agent-tasks/discovery/**
+      - '!scripts/agent-tasks/discovery/collect-request.json'
+      - .github/workflows/lean-recall-discovery*.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          node --import tsx --test tests/documentation-current.test.ts tests/mcp-recall.test.ts
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9fa34a154b4771bcae4b0a8bbd0059212778d180
+          path: reference
+          persist-credentials: false
+          sparse-checkout: |
+            docs/benchmark/progressive
+            scripts/agent-tasks/progressive
+      - name: Fetch immutable input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"
+          gh api repos/gustavomhss/HuGR-Lean/actions/artifacts/17800352292/zip >pack.zip
+          echo '84d5cda6a9491408fc25880263b5abb8d45d09939c376602c4a041911a946a8e  pack.zip' | sha256sum -c -
+          unzip -q pack.zip
+      - name: Run scripted discovery trials on the published CLI and MCP
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          npm pack hugr-lean@0.16.2 --ignore-scripts --silent
+          echo '4b413a1fd3480ac5d3eb74b82c118cd52abf6fca339060472dd7b46119ada994  hugr-lean-0.16.2.tgz' | sha256sum -c -
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund ./hugr-lean-0.16.2.tgz
+          export LEAN="$RUNNER_TEMP/tools/node_modules/.bin/hugr-lean" RTK=/bin/false
+          cd "$GITHUB_WORKSPACE"
+          export PYTHONPATH="$GITHUB_WORKSPACE/reference/scripts/agent-tasks/progressive"
+          export STUDY_MANIFEST_SHA256=ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471
+          python3 -B scripts/agent-tasks/discovery/check.py "$RUNNER_TEMP/pack" "$RUNNER_TEMP/qualification"
+          python3 -B scripts/agent-tasks/discovery/qualify.py
+          cd "$RUNNER_TEMP/qualification"
+          echo "328eb9220367d9c19504cf3d6d0ef8159276e092b8acc352fb4f992e3a985db9  schedule.json" | sha256sum -c -
+          sha256sum *.json | tee SHA256SUMS
+      - name: Read-only discovery history reconciliation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: ${{ github.workspace }}/reference/scripts/agent-tasks/progressive
+          STUDY_MANIFEST_SHA256: ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471
+        run: python3 -B scripts/agent-tasks/discovery/infra.py audit-history
+      - name: Verify durable discovery metrics (when delivered)
+        run: |
+          set -euo pipefail
+          if test -f docs/benchmark/discovery/results/SHA256SUMS; then
+            cd docs/benchmark/discovery/results
+            sha256sum -c SHA256SUMS
+            python3 - <<'PY'
+          import csv
+          with open("slots.csv", newline="", encoding="utf-8") as f:
+              rows = list(csv.DictReader(f))
+          assert len(rows) == len({r["slot"] for r in rows}) == 96
+          assert sum(r["status"] == "complete" for r in rows) == 13
+          assert sum(r["status"] == "provider_interrupted" for r in rows) == 3
+          with open("phases.csv", newline="", encoding="utf-8") as f:
+              phases = list(csv.DictReader(f))
+          assert len(phases) == len({(r["slot"], r["phase"]) for r in phases}) == 192
+          print("DURABLE DISCOVERY METRICS VERIFIED: 96 unique slots, 192 phases")
+          PY
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-offline
+          path: ${{ runner.temp }}/qualification/
+          if-no-files-found: error
