@@ -58,3 +58,7 @@ Primary endpoint is the fraction of scheduled trials in which at least one nativ
 For each phase show evidence delivered before submission, structured submission, exactness, strict grounded success and finish reason. A missing answer stays missing even if evidence was present. Do not infer free-text correctness. Show actual cumulative input plus completion, schema overhead, repeated context, tool calls, bytes and time. Never double-count cached or reasoning tokens. Missing usage is unknown. Include unsuccessful work and separately show complete matched successes with denominators.
 
 Within each task/interface block report B−A, D−C, C−A, D−B and interaction (D−C)−(B−A). Average matched contrasts equally and show raw counts, missing blocks and order strata. Four repetitions are exploratory. More recall calls alone are insufficient to recommend a product change. Do not alter this design mid-study. Short IDs, renamed tools and alternative submission formats belong to separate follow-ups.
+
+## Final review
+
+Collection complete: 96 unique scored starts and outcomes, no untouched slots. See [final delivery and recommendations](final-delivery.md) and [audited results](results/final-report.md). No further model calls are needed.
