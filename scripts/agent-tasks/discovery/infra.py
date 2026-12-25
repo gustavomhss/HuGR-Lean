@@ -245,6 +245,10 @@ def verify_invocation():
     G(ev["repository"]["id"]==RID and ev["sender"]["login"]==ACTOR and ev["after"]==sha and not ev.get("forced") and git("rev-parse","HEAD")==sha and git("show","-s","--format=%P",sha)==before,"not an owner-authorized single request commit")
     G(git("diff","--name-only",before,sha)==REQ,"request must be the sole change")
     return sha,before
+def audit_history():
+    st,waves,_=history(git("rev-parse","HEAD"))
+    for k,v in st.items():print("DISCOVERY VERIFIED CHECKPOINT",k,v["next"],v["checkpoint"],"starts",len(v["starts"]),"outcomes",len(v["outcomes"]))
+
 def plan():
     G(not os.environ.get("OPENROUTER_API_KEY"),"secret in planner")
     sha,before=verify_invocation();req=read(REQ);check_request(req);control=req["control"]
@@ -273,6 +277,7 @@ def plan():
         print("matrix="+json.dumps({"shard":list(range(len(shards)))}),file=f);print("mode="+req["mode"],file=f)
 if __name__=="__main__":
     if sys.argv[1:]==["plan"]:plan()
+    elif sys.argv[1:]==["audit-history"]:audit_history()
     elif sys.argv[1:]==["verify-pack"]:
         study.v1.frozen.verify(PACK);rows();print("DISCOVERY FIXED PACK AND SCHEDULE VERIFIED")
     else:raise ValueError("unknown infra command")
