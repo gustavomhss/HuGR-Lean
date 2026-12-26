@@ -1,0 +1,60 @@
+name: Native Dot Astra R02 external audit and exact candidate replay
+on:
+  push:
+    branches: [codex/lean-dot-astra-r02-review]
+    paths: ['scripts/agent-tasks/dot-astra-r02/audit.py','.github/workflows/lean-dot-astra-r02-audit.yml','docs/benchmark/dot-astra-r02/report.md','docs/benchmark/dot-astra-r02/results/SHA256SUMS']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: gustavomhss/hugr-orchestra
+          ref: ea3e3d732a793d7fa0662f59844a4b0996c57851
+          path: source-base
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/checkout@v4
+        with:
+          repository: gustavomhss/hugr-orchestra
+          ref: 5eeb46918250bbff8bd9765ed133c98e7e6f80b7
+          path: source-fix
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - name: Reconstruct artifact ZIPs and independently regrade exact candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export BENCH_BUN="$(command -v bun)"
+          python3 scripts/agent-tasks/dot-astra-r02/audit.py
+      - name: Verify versioned audit invariants and checksums
+        run: |
+          if test -f docs/benchmark/dot-astra-r02/results/audit.json; then
+            python3 - <<'PY'
+          import json
+          a=json.load(open("audit-output/audit.json"))
+          b=json.load(open("docs/benchmark/dot-astra-r02/results/audit.json"))
+          for d in (a,b):
+              for k in ("public","hidden","typecheck"):
+                  for key in ("ms","bytes","sha256"):
+                      d["replay"][k].pop(key,None)
+          assert a==b
+          PY
+            sha256sum -c docs/benchmark/dot-astra-r02/results/SHA256SUMS
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dot-astra-r02-independent-audit-${{ github.run_id }}
+          path: audit-output/audit.json
+          if-no-files-found: error
+          retention-days: 90
