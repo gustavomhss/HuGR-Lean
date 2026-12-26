@@ -66,8 +66,8 @@ def wait_proxy(name,dir,mode):
         time.sleep(.8)
     raise RuntimeError("gateway_not_ready")
 def start_gateway(label,mode,required=0):
-    p=WORK/(label+"-gateway");p.mkdir();name="lean-competency-"+label
-    argv=["docker","run","-d","--name",name,"--network","bridge" if mode=="live" else NET,"--read-only","--cap-drop","ALL","--security-opt","no-new-privileges","--pids-limit","64","--memory","256m","-e","MODE="+mode,"-e","REQUIRED_QUOTA="+str(required),"-v",str(ROOT/"gateway.py")+":/gateway.py:ro","-v",str(ROOT/"front.mjs")+":/front.mjs:ro","-v",str(p)+":/receipts:rw"]
+    p=WORK/(label+"-gateway");p.mkdir();run(["sudo","chown","1000:1000",str(p)]);name="lean-competency-"+label
+    argv=["docker","run","-d","--name",name,"--network","bridge" if mode=="live" else NET,"--read-only","--cap-drop","ALL","--security-opt","no-new-privileges","--user","1000:1000","--pids-limit","64","--memory","256m","-e","MODE="+mode,"-e","REQUIRED_QUOTA="+str(required),"-v",str(ROOT/"gateway.py")+":/gateway.py:ro","-v",str(ROOT/"front.mjs")+":/front.mjs:ro","-v",str(p)+":/receipts:rw"]
     if mode=="live":
         check(bool(os.environ.get("OPENROUTER_API_KEY")),"secret_not_in_trusted_gate")
         argv+=["-e","OPENROUTER_API_KEY"]
