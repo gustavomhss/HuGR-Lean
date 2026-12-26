@@ -44,9 +44,10 @@ def combine(content,snippet):
         G(content.count(anchor)==1,"visible board anchor drift")
         return content.replace(anchor,s+anchor)
     if snippet=="board-hidden.ts":
-        anchor='      expect(made.type).not.toBe("error")\n'
+        anchor='      expect(made.type).not.toBe("error")\n      const creation = (yield* board.activity("BTA")).find((entry) => entry.action === "issue.create")!\n'
         G(content.count(anchor)==1,"hidden board anchor drift")
-        return content.replace(anchor,anchor+s)
+        first,rest=anchor.split("\n",1)
+        return content.replace(anchor,first+"\n"+s+rest)
     if snippet.startswith("patch-"):
         anchor='  it.live("rejects an add target that appears during permission approval"'
         G(content.count(anchor)==1,"patch test anchor changed")
