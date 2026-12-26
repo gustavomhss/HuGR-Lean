@@ -1,0 +1,310 @@
+{
+  "head": "3aab43e323dc33563e27a0f8a6361436d309491e",
+  "lean": {
+    "started": false
+  },
+  "manifest": [
+    {
+      "digest": "sha256:4ff101bdb03feb9f4e37251edd0f40bb6f9adcc9acf1a8dd715fd1eb49da4602",
+      "expires_at": "2027-03-26T18:20:47Z",
+      "id": 17928341341,
+      "name": "flint-competency-raw-start-51988983187",
+      "size": 777
+    },
+    {
+      "digest": "sha256:4bb01f208eda6bafee6cd6637d7847f266832f6cc155d1c839a9ea2e203fc07d",
+      "expires_at": "2027-03-26T18:20:47Z",
+      "id": 17928201660,
+      "name": "flint-competency-final-51988983187",
+      "size": 4687
+    },
+    {
+      "digest": "sha256:bb4f7ab71a45367e695f32034828fcae2b83030dcb8c2822b8fb119cfc6553af",
+      "expires_at": "2027-03-26T18:20:47Z",
+      "id": 17927779650,
+      "name": "flint-competency-qualification-51988983187",
+      "size": 2464
+    },
+    {
+      "digest": "sha256:cfe5f9ea4a751ebf3c3068c3839999596e93fde23dbfb081f0b90550ab2bd531",
+      "expires_at": "2027-03-26T18:20:47Z",
+      "id": 17926929933,
+      "name": "flint-competency-raw-outcome-51988983187",
+      "size": 1490
+    }
+  ],
+  "qualification": {
+    "baseline": {
+      "hidden": {
+        "cancelled": 0,
+        "exit": 1,
+        "fail": 10,
+        "pass": 2,
+        "skip": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "f5ebaa1ad5e9509515b81c9fe60b04f191e152a84e419b0d66ad3629c9bf8a21",
+        "tests": 12
+      },
+      "passed": false,
+      "public": {
+        "cancelled": 0,
+        "exit": 1,
+        "fail": 1,
+        "pass": 12,
+        "skip": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "ddef12dfa832afe654b96a25e24105a828db7a1534eb59a0c547ebbb597fa7df",
+        "tests": 13
+      },
+      "typecheck": 0
+    },
+    "controls": {
+      "lean": {
+        "bytes_after": 187,
+        "bytes_before": 3085,
+        "model_bound_hash": "2ebcc0e59aa83a9f30832c8b31a0b43bbdc7c8386cdbb8c5120ab0dc5af43922",
+        "recovery_verified": true,
+        "tool_counts": {
+          "bash": {
+            "completed": 1,
+            "other": 0
+          },
+          "edit": {
+            "completed": 1,
+            "other": 0
+          }
+        }
+      },
+      "raw": {
+        "bytes_after": 3085,
+        "bytes_before": 3085,
+        "model_bound_hash": "f461e58516602ca8ab9c9a68f15359604f42d9ea30059840853a2e41ad70d92e",
+        "recovery_verified": false,
+        "tool_counts": {
+          "bash": {
+            "completed": 1,
+            "other": 0
+          },
+          "edit": {
+            "completed": 1,
+            "other": 0
+          }
+        }
+      }
+    },
+    "reference": {
+      "hidden": {
+        "cancelled": 0,
+        "exit": 0,
+        "fail": 0,
+        "pass": 12,
+        "skip": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "f7c8615a62f1282553fc6935e49ded5df02926e99afbad9f14e8f035fce5be11",
+        "tests": 12
+      },
+      "passed": true,
+      "public": {
+        "cancelled": 0,
+        "exit": 0,
+        "fail": 0,
+        "pass": 13,
+        "skip": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "f688e7c40c0fa222afeb00f324b60c2407c5419cc477fcee90abca0898768c0b",
+        "tests": 13
+      },
+      "typecheck": 0
+    }
+  },
+  "raw": {
+    "actual_outbound": 4,
+    "attempts": [
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798309522-HO3K8Y0rzJ9muvKK6wH1",
+        "model": "recursive/flint-v1.1:free",
+        "number": 1,
+        "provider": "Recursive",
+        "provider_ms": 4744,
+        "tool_messages": [],
+        "tool_names": [
+          "bash",
+          "bash"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 49,
+          "cost": 0,
+          "prompt_tokens": 5679,
+          "total_tokens": 5728
+        }
+      },
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798309527-pRtv9UmWb7rRq5fbv8Rd",
+        "model": "recursive/flint-v1.1:free",
+        "number": 2,
+        "provider": "Recursive",
+        "provider_ms": 1897,
+        "tool_messages": [
+          {
+            "bytes": 717,
+            "sha256": "8f421980a15e8610426f147746d4a89320ebd70124eb61f12b2ff629caae8eb5"
+          },
+          {
+            "bytes": 3295,
+            "sha256": "f2c5f480b2fe73764728d100e19d507b70bf788e2614cd064f9f4bc90f8f0155"
+          }
+        ],
+        "tool_names": [
+          "bash"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 37,
+          "cost": 0,
+          "prompt_tokens": 6744,
+          "total_tokens": 6781
+        }
+      },
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798309532-Lwon0G07I1cb5tS6FMCN",
+        "model": "recursive/flint-v1.1:free",
+        "number": 3,
+        "provider": "Recursive",
+        "provider_ms": 2379,
+        "tool_messages": [
+          {
+            "bytes": 717,
+            "sha256": "8f421980a15e8610426f147746d4a89320ebd70124eb61f12b2ff629caae8eb5"
+          },
+          {
+            "bytes": 3295,
+            "sha256": "f2c5f480b2fe73764728d100e19d507b70bf788e2614cd064f9f4bc90f8f0155"
+          },
+          {
+            "bytes": 127,
+            "sha256": "c4716ee05139743aae12b4040f2684cedf218e4eff58aa3483759e8a80739c51"
+          }
+        ],
+        "tool_names": [
+          "read",
+          "read",
+          "read"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 50,
+          "cost": 0,
+          "prompt_tokens": 6822,
+          "total_tokens": 6872
+        }
+      },
+      {
+        "blocked": "TimeoutError",
+        "number": 4,
+        "provider_ms": 150019,
+        "tool_messages": [
+          {
+            "bytes": 717,
+            "sha256": "8f421980a15e8610426f147746d4a89320ebd70124eb61f12b2ff629caae8eb5"
+          },
+          {
+            "bytes": 3295,
+            "sha256": "f2c5f480b2fe73764728d100e19d507b70bf788e2614cd064f9f4bc90f8f0155"
+          },
+          {
+            "bytes": 127,
+            "sha256": "c4716ee05139743aae12b4040f2684cedf218e4eff58aa3483759e8a80739c51"
+          },
+          {
+            "bytes": 13142,
+            "sha256": "0b753f61fbb63ceb3a8b11d417079973dd8468971cc993e9e8cecde7d39a9bb7"
+          },
+          {
+            "bytes": 13025,
+            "sha256": "20d4c96a88c22e5acae6921fdb6e86c030c50a00aec0bce02f6565ae34eb6e3f"
+          },
+          {
+            "bytes": 914,
+            "sha256": "4b2a18ad6e13152e791d48396f44db44a6e81a1c4548d559cf3d84f5e563f364"
+          }
+        ],
+        "type": "call"
+      }
+    ],
+    "edit_observed": false,
+    "gate": {
+      "quota": {
+        "limit": 1000,
+        "remaining": 98,
+        "used": 902
+      },
+      "required": 60,
+      "route": {
+        "context_length": 262144,
+        "max_completion_tokens": 235929,
+        "model_id": "recursive/flint-v1.1:free",
+        "name": "Recursive | recursive/flint-v1.1-20261202:free",
+        "pricing": {
+          "completion": "0",
+          "discount": 0,
+          "prompt": "0"
+        },
+        "provider_name": "Recursive",
+        "status": 0,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "stop",
+          "seed",
+          "tools",
+          "response_format",
+          "logprobs",
+          "top_logprobs"
+        ],
+        "supports_tool_choice": {
+          "auto": true,
+          "function": true,
+          "none": true,
+          "required": true
+        },
+        "tag": "recursive/bf16",
+        "uptime_last_1d": 87.91666666666667,
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100
+      },
+      "status": "ready",
+      "type": "gate"
+    },
+    "local_refusals": 0,
+    "passed": false,
+    "public_success_reaches_model": false,
+    "scope_valid": false,
+    "seconds": 167.596,
+    "tool_counts": {
+      "bash": {
+        "completed": 3,
+        "other": 0
+      },
+      "read": {
+        "completed": 3,
+        "other": 0
+      }
+    },
+    "usage": {
+      "actual_outbound": 4,
+      "known_cost": 0,
+      "known_tokens": 19381,
+      "unknown_usage": 1
+    }
+  },
+  "run": 51988983187,
+  "scored": 0,
+  "verified": true
+}
