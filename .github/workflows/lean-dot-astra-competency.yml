@@ -1,0 +1,50 @@
+name: Native Dot Astra competency deterministic grader
+on:
+  push:
+    branches: [codex/lean-dot-astra-competency]
+    paths: ['scripts/agent-tasks/dot-astra-competency/**','.github/workflows/lean-dot-astra-competency.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dot-astra-competency
+  cancel-in-progress: false
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: mode
+        run: |
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          mode=$(python3 -c 'import json; print(json.load(open("scripts/agent-tasks/dot-astra-competency/request.json"))["mode"])')
+          test "$mode" = offline || test "$mode" = public || test "$mode" = grade || test "$mode" = stopped
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.mode.outputs.mode != 'stopped'
+        with:
+          repository: gustavomhss/hugr-orchestra
+          ref: 28862868f160dfd9c077a0cd2cb0db4b1873c146
+          path: source-base
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/checkout@v4
+        if: steps.mode.outputs.mode != 'stopped'
+        with:
+          repository: gustavomhss/hugr-orchestra
+          ref: c51905f036a3f3857d10fb8b71a55b2daa1acd15
+          path: source-fix
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Deterministic pristine baseline/reference or external candidate evaluation
+        if: steps.mode.outputs.mode != 'stopped'
+        run: python3 scripts/agent-tasks/dot-astra-competency/grader.py
+      - uses: actions/upload-artifact@v4
+        if: steps.mode.outputs.mode != 'stopped' && always()
+        with:
+          name: dot-astra-${{ steps.mode.outputs.mode }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/dot-astra-competency/results/
+          if-no-files-found: error
+          retention-days: 90

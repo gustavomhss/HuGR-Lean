@@ -1,0 +1,55 @@
+[
+  {
+    "id": "orch-genesis-deletion",
+    "repo": "gustavomhss/hugr-orchestra",
+    "pr": 2060,
+    "base": "28862868f160dfd9c077a0cd2cb0db4b1873c146",
+    "fixed": "c51905f036a3f3857d10fb8b71a55b2daa1acd15",
+    "language": "python",
+    "cwd": "modules/atlas/harness/gates",
+    "title": "Verify documentary deletion against regular baseline and exact absent target",
+    "prompt": "Genesis preparation sees an authorized documentary maintenance row whose source was deleted and currently compares the tombstone with an entry of an absent file, rejecting valid maintenance. Only accept a documentary deletion with a regular baseline Git blob and successful exact proof of target absence. Do not turn absence into consent for changing runtime bindings: existing references or input keys still require transport review. Reject nonregular baseline or present target, incomplete/malformed identity, missing Git evidence and nonliteral paths; preserve mixed live source refresh and all existing authority contracts. Fix the preparation behavior, not the plan data or stored generation.",
+    "write_roots": [
+      "modules/atlas/harness/gates/genesis_prepare.py"
+    ],
+    "reference_sources": [
+      "modules/atlas/harness/gates/genesis_prepare.py"
+    ],
+    "visible": [
+      {
+        "target": "modules/atlas/harness/gates/benchmark_visible_genesis.py",
+        "snippet": "genesis-visible.py"
+      }
+    ],
+    "oracle": [
+      {
+        "ref": "modules/atlas/harness/gates/test_genesis_delta.py",
+        "target": "modules/atlas/harness/gates/benchmark_oracle_genesis.py",
+        "snippet": "genesis-hidden.py"
+      }
+    ],
+    "repro": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "benchmark_visible_genesis"
+    ],
+    "regression": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "benchmark_visible_genesis",
+      "test_genesis_delta"
+    ],
+    "grade": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "benchmark_oracle_genesis"
+    ],
+    "qualification_min_tests": 12
+  }
+]
