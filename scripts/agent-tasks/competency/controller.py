@@ -39,9 +39,11 @@ def setup_workspace(path,source=None,hidden=False):
     if hidden:shutil.copyfile(ROOT/"hidden.ts",path/"tests/competency-hidden.test.ts")
     run(["sudo","chown","-R","1000:1000",str(path)])
 def tap(command,path):
-    d=docker_base(path,True)+["-e","PATH="+ENV["PATH"],IMAGE,"bash","-c",command]
+    d=docker_base(path,True)+["-e","PATH="+ENV["PATH"],"-e","TMPDIR=/tmp","-e","HOME=/tmp","-e","XDG_CACHE_HOME=/tmp",IMAGE,"bash","-c",command]
     p=run(d,timeout=180,check_ok=False);s=p.stdout.decode(errors="replace")
     v={"exit":p.returncode,"stdout_sha256":sha(p.stdout),"stderr_sha256":sha(p.stderr)}
+    if not s and p.returncode:
+        v["infra_error_codes"]=sorted(set(re.findall(r"\b(?:EACCES|EROFS|ENOENT|EPERM|ENOSPC|ERR_[A-Z_]+)\b",p.stderr.decode(errors="replace"))))
     for key in ("tests","pass","fail","skip","cancelled"):
         m=re.findall(r"^# "+key+r" (\d+)\s*$",s,re.M);v[key]=int(m[-1]) if m else None
     return v
