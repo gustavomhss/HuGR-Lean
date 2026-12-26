@@ -265,16 +265,12 @@
       }
     ],
     "repro": [
-      "node",
-      "--import",
       "tsx",
       "--test",
       "--test-reporter=tap",
       "tests/benchmark-visible-json.test.ts"
     ],
     "regression": [
-      "node",
-      "--import",
       "tsx",
       "--test",
       "--test-reporter=tap",
@@ -283,8 +279,6 @@
       "tests/profile-json-layout.test.ts"
     ],
     "grade": [
-      "node",
-      "--import",
       "tsx",
       "--test",
       "--test-reporter=tap",
@@ -336,16 +330,12 @@
       }
     ],
     "repro": [
-      "node",
-      "--import",
       "tsx",
       "--test",
       "--test-reporter=tap",
       "tests/benchmark-visible-tap.test.ts"
     ],
     "regression": [
-      "node",
-      "--import",
       "tsx",
       "--test",
       "--test-reporter=tap",
@@ -354,8 +344,6 @@
       "tests/recall.test.ts"
     ],
     "grade": [
-      "node",
-      "--import",
       "tsx",
       "--test",
       "--test-reporter=tap",

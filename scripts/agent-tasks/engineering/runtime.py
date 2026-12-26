@@ -89,7 +89,7 @@ def env_for(t):
     return {"CI":"true","GITHUB_ACTIONS":"false","NO_COLOR":"1","FORCE_COLOR":"0","TZ":"UTC","LANG":"C.UTF-8","HOME":"/tmp/home",
       "PYTHONDONTWRITEBYTECODE":"1","PYTHONUNBUFFERED":"1","ORCHESTRA_OMNI_CONTROL":"declared",
       "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER":"0","ORCHESTRA_INHERIT_CREDENTIALS":"0","ORCHESTRA_DISABLE_MODELS_FETCH":"true",
-      "PATH":"/bench-bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"}
+      "PATH":"/bench-bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/work/node_modules/.bin"}
 def run(t,root,image,argv,*,cwd=None,install=False,timeout=180):
     """Only allowlisted host-selected argv. No shell, model or secret in container."""
     root=Path(root).resolve();name="hugr-eng-"+uuid.uuid4().hex[:16]

@@ -40,7 +40,7 @@ class Context:
         self.mcp=MCP([self.lean,"mcp"],self.env,self.home) if arm=="lean-mcp" else None
         self.commands={};self.results={};self.receipts={};self.metrics=[]
         self.shims=self.home/"shims";self.shims.mkdir()
-        for exe in ("node","bun","python3"):
+        for exe in ("node","bun","python3","tsx"):
             # Copy trusted bridge instead of symlink so argv[0] is actual command name.
             target=self.shims/exe;target.write_bytes((r.ROOT/"bridge.py").read_bytes());target.chmod(0o700)
     def close(self):
