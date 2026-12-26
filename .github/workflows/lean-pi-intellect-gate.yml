@@ -1,0 +1,26 @@
+name: Lean Pi INTELLECT-4 read-only eligibility
+on:
+  push:
+    branches: [codex/lean-pi-intellect-competency]
+    paths: ['scripts/agent-tasks/competency-pi-intellect/gate.py', '.github/workflows/lean-pi-intellect-gate.yml']
+permissions:
+  contents: read
+jobs:
+  get-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read exact endpoint and account-wide free quota (no inference)
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 scripts/agent-tasks/competency-pi-intellect/gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pi-intellect-read-only-gate-${{ github.run_id }}
+          path: gate-evidence/gate.json
+          if-no-files-found: error
+          retention-days: 90
