@@ -1,0 +1,421 @@
+[
+  {
+    "id": "orch-patch-settlement",
+    "repo": "gustavomhss/hugr-orchestra",
+    "pr": 2047,
+    "base": "13466883654c47f52a194e7030372a346ca04add",
+    "fixed": "aec14dddc1482725d579b40795ee9cb141bdd289",
+    "language": "bun",
+    "cwd": "packages/core",
+    "title": "A stale multi-file patch must fail normally without leaving an unknown recovery outcome",
+    "prompt": "A real multi-file edit attempted a second hunk whose expected context did not exist. No file should be partly written, but the tool failure left the session recovery journal in an unknown outcome and prevented a corrected edit. Fix the expected pre-write mismatch path so the registered patch tool records a normal typed failure, including the relevant context, and subsequent valid edits can proceed. Preserve permissions, atomic validation before writes, existing diagnostics for missing context/lines/end anchors, and the existing distinction between normal rejection and unexpected defects/interruptions. Do not change the runtime recovery policy or test infrastructure.",
+    "write_roots": [
+      "packages/core/src/"
+    ],
+    "reference_sources": [
+      "packages/core/src/patch.ts",
+      "packages/core/src/tool/apply-patch.ts"
+    ],
+    "visible": [
+      {
+        "base": "packages/core/test/tool-apply-patch.test.ts",
+        "target": "packages/core/test/benchmark-visible-patch.test.ts",
+        "snippet": "patch-visible.ts"
+      }
+    ],
+    "oracle": [
+      {
+        "ref": "packages/core/test/tool-apply-patch.test.ts",
+        "target": "packages/core/test/benchmark-oracle-patch.test.ts",
+        "snippet": "patch-hidden.ts"
+      },
+      {
+        "ref": "packages/core/test/session-runner-patch.test.ts",
+        "target": "packages/core/test/benchmark-oracle-session.test.ts"
+      },
+      {
+        "ref": "packages/core/test/session-runner-fixture.ts",
+        "target": "packages/core/test/session-runner-fixture.ts"
+      }
+    ],
+    "repro": [
+      "bun",
+      "test",
+      "test/benchmark-visible-patch.test.ts",
+      "--timeout",
+      "30000",
+      "-t",
+      "stale second hunk"
+    ],
+    "regression": [
+      "bun",
+      "test",
+      "test/benchmark-visible-patch.test.ts",
+      "--timeout",
+      "30000"
+    ],
+    "grade": [
+      "bun",
+      "test",
+      "test/benchmark-oracle-patch.test.ts",
+      "test/benchmark-oracle-session.test.ts",
+      "--timeout",
+      "30000"
+    ],
+    "qualification_min_tests": 20
+  },
+  {
+    "id": "orch-response-accounting",
+    "repo": "gustavomhss/hugr-orchestra",
+    "pr": 2050,
+    "base": "7258cddc98241c7494dc1f1aa752c9dea3c8179a",
+    "fixed": "67005b3734e8d03e9d15c6193892896d9303f7f3",
+    "language": "bun",
+    "cwd": "packages/llm",
+    "title": "Normalize Responses token/cache counters and bounded component attribution",
+    "prompt": "Responses usage can contain explicit cache-write counts (including zero) and per-item/request-field attribution. The adapter currently miscounts noncached input or discards meaningful detail. Preserve disjoint input, cache read/write, output and reasoning counts without double-counting nested content. Aggregate valid top-level item/request-field counters into bounded component categories (messages, reasoning, functionItems, instructions, tools, other, unattributed); no item IDs or nested attribution retained. Reject inconsistent or malformed optional attribution without invalidating otherwise valid response usage. Keep explicit zero, preserve total and metadata behavior, and do not alter actual model requests. Scope is the provider adapter and usage/schema types, not session persistence.",
+    "write_roots": [
+      "packages/llm/src/",
+      "packages/schema/src/"
+    ],
+    "reference_sources": [
+      "packages/llm/src/protocols/openai-responses.ts",
+      "packages/llm/src/protocols/utils/response-attribution.ts",
+      "packages/llm/src/schema/events.ts",
+      "packages/schema/src/llm.ts"
+    ],
+    "visible": [
+      {
+        "base": "packages/llm/test/provider/openai-responses.test.ts",
+        "target": "packages/llm/test/provider/benchmark-visible-responses.test.ts",
+        "snippet": "responses-visible.ts"
+      }
+    ],
+    "oracle": [
+      {
+        "ref": "packages/llm/test/provider/openai-responses.test.ts",
+        "target": "packages/llm/test/provider/benchmark-oracle-responses.test.ts",
+        "snippet": "responses-hidden.ts"
+      }
+    ],
+    "repro": [
+      "bun",
+      "test",
+      "test/provider/benchmark-visible-responses.test.ts",
+      "--timeout",
+      "30000",
+      "-t",
+      "explicit written cache"
+    ],
+    "regression": [
+      "bun",
+      "test",
+      "test/provider/benchmark-visible-responses.test.ts",
+      "--timeout",
+      "30000"
+    ],
+    "grade": [
+      "bun",
+      "test",
+      "test/provider/benchmark-oracle-responses.test.ts",
+      "--timeout",
+      "30000"
+    ],
+    "qualification_min_tests": 40
+  },
+  {
+    "id": "orch-context-navigation",
+    "repo": "gustavomhss/hugr-orchestra",
+    "pr": 2071,
+    "base": "a40521cbd0e057ccc9b932a6d3f22fdf03da857e",
+    "fixed": "7fc94dfc373e84a410eaae680146a0ee80f894ee",
+    "language": "bun",
+    "cwd": "packages/core",
+    "title": "Respect exact admitted tools and one useful prerequisite in the context budget selector",
+    "prompt": "A narrow advisory context budget can spend an unnecessary inference reopening an admitted skill loader or a cheap relevant prerequisite. Update the context-budget tool selector to prefer one admitted anchor dependency while preserving exact identities and meaningfully matching admitted MCP catalog labels. Role priority should resolve broad ties only, never replace explicit intent. Preserve explicit opened schemas, authorization boundary, capacity and deterministic order. Scope is the selector itself; don't widen tool registration or change the caller's authorization policies.",
+    "write_roots": [
+      "packages/core/src/session/"
+    ],
+    "reference_sources": [
+      "packages/core/src/session/context-budget.ts"
+    ],
+    "visible": [
+      {
+        "base": "packages/core/test/context-budget.test.ts",
+        "target": "packages/core/test/benchmark-visible-budget.test.ts",
+        "snippet": "budget-visible.ts"
+      }
+    ],
+    "oracle": [
+      {
+        "ref": "packages/core/test/context-budget.test.ts",
+        "target": "packages/core/test/benchmark-oracle-budget.test.ts",
+        "snippet": "budget-hidden.ts"
+      }
+    ],
+    "repro": [
+      "bun",
+      "test",
+      "test/benchmark-visible-budget.test.ts",
+      "--timeout",
+      "30000",
+      "-t",
+      "preferred broad tie"
+    ],
+    "regression": [
+      "bun",
+      "test",
+      "test/benchmark-visible-budget.test.ts",
+      "--timeout",
+      "30000"
+    ],
+    "grade": [
+      "bun",
+      "test",
+      "test/benchmark-oracle-budget.test.ts",
+      "--timeout",
+      "30000"
+    ],
+    "qualification_min_tests": 8
+  },
+  {
+    "id": "orch-genesis-deletion",
+    "repo": "gustavomhss/hugr-orchestra",
+    "pr": 2060,
+    "base": "28862868f160dfd9c077a0cd2cb0db4b1873c146",
+    "fixed": "c51905f036a3f3857d10fb8b71a55b2daa1acd15",
+    "language": "python",
+    "cwd": "modules/atlas/harness/gates",
+    "title": "Verify documentary deletion against regular baseline and exact absent target",
+    "prompt": "Genesis preparation sees an authorized documentary maintenance row whose source was deleted and currently compares the tombstone with an entry of an absent file, rejecting valid maintenance. Only accept a documentary deletion with a regular baseline Git blob and successful exact proof of target absence. Do not turn absence into consent for changing runtime bindings: existing references or input keys still require transport review. Reject nonregular baseline or present target, incomplete/malformed identity, missing Git evidence and nonliteral paths; preserve mixed live source refresh and all existing authority contracts. Fix the preparation behavior, not the plan data or stored generation.",
+    "write_roots": [
+      "modules/atlas/harness/gates/genesis_prepare.py",
+      "modules/atlas/harness/gates/genesis_delta.py",
+      "modules/atlas/harness/gates/genesis_freshness.py"
+    ],
+    "reference_sources": [
+      "modules/atlas/harness/gates/genesis_prepare.py"
+    ],
+    "visible": [
+      {
+        "target": "modules/atlas/harness/gates/benchmark_visible_genesis.py",
+        "snippet": "genesis-visible.py"
+      }
+    ],
+    "oracle": [
+      {
+        "ref": "modules/atlas/harness/gates/test_genesis_delta.py",
+        "target": "modules/atlas/harness/gates/benchmark_oracle_genesis.py",
+        "snippet": "genesis-hidden.py"
+      }
+    ],
+    "repro": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "benchmark_visible_genesis"
+    ],
+    "regression": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "benchmark_visible_genesis",
+      "test_genesis_delta"
+    ],
+    "grade": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "benchmark_oracle_genesis"
+    ],
+    "qualification_min_tests": 12
+  },
+  {
+    "id": "lean-json-reference",
+    "repo": "gustavomhss/HuGR-Lean",
+    "pr": 255,
+    "base": "81995cfec5d834f6c752f3d977c7949ccc12aa83",
+    "fixed": "e27719dc352e56bd78217698eecbbbf113b13c65",
+    "language": "node",
+    "cwd": ".",
+    "title": "Prevent literal JSON identifiers colliding with generated @N reference labels",
+    "prompt": "The JSON reference presentation can emit a reference named @N while a decoded original JSON string or key (including escaped, nested or array values) already has exactly that name. This makes the view ambiguous. Refuse the reference transformation when an actually emitted label collides; preserve literal originals. Do not blanket-disable compaction: noncolliding reference-shaped strings, row-only and derived frames without emitted object references, large numeric lexemes, ordering and nested structures must retain the existing lossless behavior. Focus on the JSON reference presentation, not other unrelated changes in the historical delivery.",
+    "write_roots": [
+      "src/"
+    ],
+    "reference_sources": [
+      "src/profiles/json-references.ts"
+    ],
+    "visible": [
+      {
+        "target": "tests/benchmark-visible-json.test.ts",
+        "snippet": "json-visible.ts"
+      }
+    ],
+    "oracle": [
+      {
+        "ref": "tests/json-references.test.ts",
+        "target": "tests/benchmark-oracle-json.test.ts",
+        "snippet": "json-hidden.ts"
+      }
+    ],
+    "repro": [
+      "node",
+      "--import",
+      "tsx",
+      "--test",
+      "--test-reporter=tap",
+      "tests/benchmark-visible-json.test.ts"
+    ],
+    "regression": [
+      "node",
+      "--import",
+      "tsx",
+      "--test",
+      "--test-reporter=tap",
+      "tests/benchmark-visible-json.test.ts",
+      "tests/recall.test.ts",
+      "tests/combined.test.ts"
+    ],
+    "grade": [
+      "node",
+      "--import",
+      "tsx",
+      "--test",
+      "--test-reporter=tap",
+      "tests/benchmark-oracle-json.test.ts",
+      "tests/recall.test.ts",
+      "tests/combined.test.ts"
+    ],
+    "qualification_min_tests": 10
+  },
+  {
+    "id": "lean-tap-admission",
+    "repo": "gustavomhss/HuGR-Lean",
+    "pr": 271,
+    "base": "9cf600113cab9a8693077e5eb8a35202c3bd0716",
+    "fixed": "3e5c93bddbc405eab094830e57e8823b348a3308",
+    "language": "node",
+    "cwd": ".",
+    "title": "Keep mixed failure TAP verbatim when net display savings are marginal",
+    "prompt": "A real five-test mixed-failure transcript was summarized by omitting two passing identities despite only marginal display savings. Preserve the original when a complete supported failed TAP summary saves less than 1024 UTF-8 bytes OR less than 10% of the original after including the actual recovery suffix. At exactly both thresholds the existing eligible representation remains valid. No store call or fabricated receipt for unchanged output. Preserve large beneficial summaries, literal failures, footer and exact raw recovery, and do not weaken parser or failure admission. Focus on the admission decision, not a rewrite of the grammar. Use the existing unchanged-result contract with the low-benefit reason shell_tap_low_benefit for this policy.",
+    "write_roots": [
+      "src/"
+    ],
+    "reference_sources": [
+      "src/core/summarize.ts"
+    ],
+    "visible": [
+      {
+        "target": "tests/benchmark-visible-tap.test.ts",
+        "snippet": "tap-visible.ts"
+      }
+    ],
+    "oracle": [
+      {
+        "ref": "scripts/tap-economics-fixtures.mjs",
+        "target": "scripts/tap-economics-fixtures.mjs"
+      },
+      {
+        "ref": "scripts/tap-economics-fixtures.d.mts",
+        "target": "scripts/tap-economics-fixtures.d.mts"
+      },
+      {
+        "ref": "tests/tap-economics.test.ts",
+        "target": "tests/benchmark-oracle-tap.test.ts",
+        "snippet": "tap-hidden.ts"
+      },
+      {
+        "ref": "tests/summarize-preservation.test.ts",
+        "target": "tests/benchmark-oracle-preservation.test.ts"
+      }
+    ],
+    "repro": [
+      "node",
+      "--import",
+      "tsx",
+      "--test",
+      "--test-reporter=tap",
+      "tests/benchmark-visible-tap.test.ts"
+    ],
+    "regression": [
+      "node",
+      "--import",
+      "tsx",
+      "--test",
+      "--test-reporter=tap",
+      "tests/benchmark-visible-tap.test.ts",
+      "tests/tap-summary.test.ts",
+      "tests/recall.test.ts"
+    ],
+    "grade": [
+      "node",
+      "--import",
+      "tsx",
+      "--test",
+      "--test-reporter=tap",
+      "tests/benchmark-oracle-tap.test.ts",
+      "tests/benchmark-oracle-preservation.test.ts",
+      "tests/tap-summary.test.ts",
+      "tests/recall.test.ts"
+    ],
+    "qualification_min_tests": 15
+  },
+  {
+    "id": "pilot-ready-pid",
+    "repo": "gustavomhss/HuGR-Lean",
+    "pr": 294,
+    "base": "c74d0bb7ffcc6b05d789156c585d8912d9e5bccb",
+    "fixed": "4291167020e3fac5a782e845098affbbf56d9a77",
+    "language": "python",
+    "cwd": "scripts",
+    "title": "Publish replay readiness atomically only after writing the PID",
+    "prompt": "A replay reader polls for readiness and immediately parses the producer PID. It can observe the ready file before bytes are written. Ensure the visible marker is published only when the complete PID has been written and closed, in the same invocation directory, for all relevant replay modes. Keep output bytes, timings, release gate, mode behavior and readers unchanged. No cluster or network use is required.",
+    "write_roots": [
+      "scripts/kubectl-native-emitter.py",
+      "scripts/kubectl-native-common.py",
+      "scripts/kubectl-native-replay.py"
+    ],
+    "reference_sources": [
+      "scripts/kubectl-native-emitter.py"
+    ],
+    "visible": [
+      {
+        "target": "scripts/benchmark_visible_ready.py",
+        "snippet": "ready-visible.py"
+      }
+    ],
+    "oracle": [
+      {
+        "target": "scripts/benchmark_oracle_ready.py",
+        "snippet": "ready-hidden.py"
+      }
+    ],
+    "repro": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "benchmark_visible_ready"
+    ],
+    "regression": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "benchmark_visible_ready"
+    ],
+    "grade": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "benchmark_oracle_ready"
+    ],
+    "qualification_min_tests": 3,
+    "pilot": true
+  }
+]
