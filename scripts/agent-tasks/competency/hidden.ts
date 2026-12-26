@@ -6,19 +6,21 @@ function report(rows:string[], start=1, suffix="") {
 }
 for (const [rows,suffix,cap] of [
   [["⚙".repeat(3000)], "", 120],
-  [["z".repeat(6000),"tiny"], "", 400],
-  [["one","two","three"], "\n<system-reminder>"+"required ".repeat(1500)+"</system-reminder>", 600],
-  [["one","two"], "", 0],
+  [["z".repeat(6000),...Array.from({length:100},(_,i)=>"body "+i+" "+"e".repeat(96))], "", 400],
+  [Array.from({length:120},(_,i)=>"row "+i+" "+"z".repeat(70)), "\n<system-reminder>"+"required ".repeat(1500)+"</system-reminder>", 600],
+  [Array.from({length:100},(_,i)=>"row "+i+" "+"z".repeat(60)), "", 0],
 ] as const) test("unsatisfiable whole-row cap "+cap,()=> {
   const original=report([...rows],1,suffix);
   const result=summarize({tool:"read",output:original},{readCapBytes:cap});
   assert.equal(result.status,"unchanged");
+  assert.equal(result.reason,"read_cap_unsatisfiable");
   assert.equal(result.outputBytes,Buffer.byteLength(original));
 });
 for(const start of [1, 99_999_997, Number.MAX_SAFE_INTEGER-200]) for(const keep of [true,false]) test(`unicode cap ${start} retain numbers ${keep}`,()=>{
   const rows=Array.from({length:100},(_,i)=>`const u${i} = "${"🧭é".repeat(9)}";`);
   const suffix="\n<system-reminder>Keep this exact.</system-reminder>";
-  const original=report(rows,start,suffix), cap=890;
+  const original=report(rows,start,suffix);
+  for(let cap=800;cap<=950;cap++) {
   const r=summarize({tool:"read",output:original},{readCapBytes:cap,readLineNumbers:keep});
   assert.equal(r.status,"summarized");
   if(r.status!=="summarized") return;
@@ -30,8 +32,9 @@ for(const start of [1, 99_999_997, Number.MAX_SAFE_INTEGER-200]) for(const keep 
   for (const line of rows.slice(0,count)) assert.ok(r.replacement.includes(line));
   assert.ok(!r.replacement.includes(rows[count]!));
   assert.ok(!r.replacement.includes("\ufffd"));
+  }
 });
 for(const start of [0,Number.MAX_SAFE_INTEGER]) test(`refuse invalid line interval ${start}`,()=>{
-  const r=summarize({tool:"read",output:report(["one","two","three"],start)},{readCapBytes:100});
+  const r=summarize({tool:"read",output:report(Array.from({length:80},(_,i)=>"line "+i+" "+"q".repeat(60)),start)},{readCapBytes:800});
   assert.equal(r.status,"unchanged");
 });

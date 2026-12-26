@@ -18,15 +18,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
       - id: request
         name: Inspect pinned request
         shell: bash
         run: |
           test "$GITHUB_RUN_ATTEMPT" = 1
           mode=$(python3 -c 'import json; print(json.load(open("scripts/agent-tasks/competency/request.json"))["mode"])')
-          test "$mode" = offline || test "$mode" = live
+          test "$mode" = offline || test "$mode" = live || test "$mode" = stopped
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
       - name: Secretless real OpenCode qualification and independent oracle
+        if: steps.request.outputs.mode != 'stopped'
         run: python3 scripts/agent-tasks/competency/controller.py qualify
       - name: Persist qualification
         if: always()

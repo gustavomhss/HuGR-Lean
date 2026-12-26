@@ -8,7 +8,7 @@ RESULT=WORK/"results";RESULT.mkdir(parents=True,exist_ok=True)
 BASE="ca71fb8d6da2ca5b17dfb5bda9e7120d5427a3c2";FIX="02e91890530b3a6f3e543c09d75f5368a7c3f03b"
 SOURCE="src/core/summarize.ts";IMAGE="lean-competency-agent";PROXY="python:3.12-slim";NET="lean-competency-inner"
 COMMAND="tsx --test tests/summarize.test.ts tests/competency-visible.test.ts"
-TASK="""Fix the read report cap bug in this repository. A compact read report sometimes exceeds the configured UTF-8 byte cap when the first source row cannot fit, or when source line numbers and mandatory trailing instructions change the wrapper length. If no complete first row plus the wrapper/continuation fits, keep the exact original; otherwise emit only an intact prefix within the cap (the recovery footer is budgeted separately), with truthful safe line numbers and continuation offset and the trailing instructions preserved. Do not weaken tests or change other behavior. Reproduce, edit src/core/summarize.ts, then run the existing summarize tests and visible regression using this exact command (no added arguments): tsx --test tests/summarize.test.ts tests/competency-visible.test.ts\nFinish once the source fix is verified. Do not change tests or other files."""
+TASK="""Fix the read report cap bug in this repository. A compact read report sometimes exceeds the configured UTF-8 byte cap when the first source row cannot fit, or when source line numbers and mandatory trailing instructions change the wrapper length. If no complete first row plus the wrapper/continuation fits, keep the exact original with reason read_cap_unsatisfiable; otherwise emit only an intact prefix within the cap (the recovery footer is budgeted separately), with truthful safe line numbers and continuation offset and the trailing instructions preserved. Do not weaken tests or change other behavior. Reproduce, edit src/core/summarize.ts, then run the existing summarize tests and visible regression using this exact command (no added arguments): tsx --test tests/summarize.test.ts tests/competency-visible.test.ts\nFinish once the source fix is verified. Do not change tests or other files."""
 ENV={
  "HOME":"/session/home","XDG_CONFIG_HOME":"/session/config","XDG_DATA_HOME":"/session/data","XDG_STATE_HOME":"/session/state","XDG_CACHE_HOME":"/session/cache","TMPDIR":"/tmp","SHELL":"/bin/bash",
  "PATH":"/opt/deps/node_modules/.bin:/usr/local/bin:/usr/bin:/bin","CI":"1","NO_COLOR":"1","OPENCODE_CONFIG":"/session/opencode.json","OPENCODE_CONFIG_DIR":"/session/config/opencode","OPENCODE_DISABLE_PROJECT_CONFIG":"1","OPENCODE_DISABLE_DEFAULT_PLUGINS":"1","OPENCODE_DISABLE_MODELS_FETCH":"1","OPENCODE_DISABLE_AUTOUPDATE":"1","OPENCODE_DISABLE_EXTERNAL_SKILLS":"1","OPENCODE_DISABLE_CLAUDE_CODE_SKILLS":"1"
@@ -190,6 +190,9 @@ def qualify():
 def gate_live(arm):
     check(os.environ.get("GITHUB_RUN_ATTEMPT")=="1" and read(ROOT/"request.json")["mode"]=="live" and read(RESULT/"qualification.json")["passed"],"live_unqualified")
     if arm=="lean":check(read(RESULT/"raw-outcome.json")["passed"],"raw_not_passed")
+    req=read(ROOT/"request.json");parent=run(["git","rev-parse","HEAD^"]).stdout.decode().strip()
+    files=run(["git","diff","--name-only","HEAD^","HEAD"]).stdout.decode().splitlines()
+    check(req.get("qualified_head")==parent and files==["scripts/agent-tasks/competency/request.json"],"live_request_not_exactly_sealed")
     gate=start_gateway(arm,"live",60 if arm=="raw" else 36)
     receipt={"run":os.environ["GITHUB_RUN_ID"],"head":os.environ["GITHUB_SHA"],"arm":arm,"gate":gate,"request":read(ROOT/"request.json"),"base":BASE}
     write(RESULT/(arm+"-start.json"),receipt);echo(receipt)
