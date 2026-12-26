@@ -83,7 +83,7 @@ def gate(required):
         out["route"]={k:p.get(k) for k in ("name","tag","provider_name","model_id","context_length","status","uptime_last_5m","uptime_last_30m","uptime_last_1d","pricing","supported_parameters","supports_tool_choice","max_completion_tokens")}
         if p["name"]!=ENDPOINT or p["tag"]!=TAG or p["status"]!=0 or min(p["uptime_last_5m"],p["uptime_last_30m"])<90:raise ValueError("route_unhealthy_or_drift")
         if not {"prompt","completion"}<=set(price) or any(Decimal(str(v))!=0 for k,v in price.items() if k!="discount"):raise ValueError("price_nonzero_unknown")
-        if p["context_length"]<262144 or p.get("max_completion_tokens",0)<8192 or not {"tools","temperature","max_tokens"}<=set(p["supported_parameters"]) or not (p.get("supports_tool_choice") or {}).get("auto"):raise ValueError("unsupported")
+        if p["context_length"]<262144 or p.get("max_completion_tokens",0)<8192 or not {"tools","temperature","top_p","reasoning_effort","max_tokens"}<=set(p["supported_parameters"]) or not (p.get("supports_tool_choice") or {}).get("auto"):raise ValueError("unsupported")
         d,e=wire("/api/v1/key",auth=True)
         if e:raise ValueError("auth_http_"+str(e["http"]))
         q=d["data"]["free_model_daily_requests"];out["quota"]={k:q.get(k) for k in ("limit","remaining","used")}
@@ -184,7 +184,7 @@ class Handler(BaseHTTPRequestHandler):
         USED+=1;receipt={"type":"call","number":USED,"tool_messages":hashes}
         log({"type":"outbound_start","number":USED})
         try:
-            out={"model":MODEL,"messages":data["messages"],"temperature":0,"reasoning_effort":"high","max_tokens":8192,"stream":True,"usage":{"include":True},"provider":{"only":[TAG],"allow_fallbacks":False,"require_parameters":True,"max_price":{"prompt":0,"completion":0,"request":0}}}
+            out={"model":MODEL,"messages":data["messages"],"temperature":1.0,"top_p":0.95,"reasoning_effort":"high","max_tokens":8192,"stream":True,"usage":{"include":True},"provider":{"only":[TAG],"allow_fallbacks":False,"require_parameters":True,"max_price":{"prompt":0,"completion":0,"request":0}}}
             if "tools" in data:out["tools"]=data["tools"]
             tick=time.monotonic();response,err=streaming_wire(out,receipt);receipt["provider_ms"]=round((time.monotonic()-tick)*1000)
             if err:
