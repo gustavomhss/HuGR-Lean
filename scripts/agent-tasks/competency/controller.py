@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parent
 WORK=Path(os.environ["RUNNER_TEMP"])/"lean-opencode-competency"
 RESULT=WORK/"results";RESULT.mkdir(parents=True,exist_ok=True)
 BASE="ca71fb8d6da2ca5b17dfb5bda9e7120d5427a3c2";FIX="02e91890530b3a6f3e543c09d75f5368a7c3f03b"
-SOURCE="src/core/summarize.ts";IMAGE="lean-competency-agent";PROXY="python:3.12-slim";NET="lean-competency-inner"
+SOURCE="src/core/summarize.ts";IMAGE="lean-competency-agent";PROXY=IMAGE;NET="lean-competency-inner"
 COMMAND="tsx --test tests/summarize.test.ts tests/competency-visible.test.ts"
 TASK="""Fix the read report cap bug in this repository. A compact read report sometimes exceeds the configured UTF-8 byte cap when the first source row cannot fit, or when source line numbers and mandatory trailing instructions change the wrapper length. If no complete first row plus the wrapper/continuation fits, keep the exact original with reason read_cap_unsatisfiable; otherwise emit only an intact prefix within the cap (the recovery footer is budgeted separately), with truthful safe line numbers and continuation offset and the trailing instructions preserved. Do not weaken tests or change other behavior. Reproduce, edit src/core/summarize.ts, then run the existing summarize tests and visible regression using this exact command (no added arguments): tsx --test tests/summarize.test.ts tests/competency-visible.test.ts\nFinish once the source fix is verified. Do not change tests or other files."""
 ENV={
@@ -61,17 +61,17 @@ def wait_proxy(name,dir,mode):
         p=run(["docker","inspect","-f","{{.State.Running}}",name],check_ok=False)
         if p.stdout.strip()!=b"true":break
         if mode=="mock":
-            p=run(["docker","exec",name,"python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8091/health',timeout=2).read()"],check_ok=False)
+            p=run(["docker","exec",name,"python3","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8092/health',timeout=2).read()"],check_ok=False)
             if p.returncode==0:return {"status":"mock"}
         time.sleep(.8)
     raise RuntimeError("gateway_not_ready")
 def start_gateway(label,mode,required=0):
     p=WORK/(label+"-gateway");p.mkdir();name="lean-competency-"+label
-    argv=["docker","run","-d","--name",name,"--network","bridge" if mode=="live" else NET,"--read-only","--cap-drop","ALL","--security-opt","no-new-privileges","--pids-limit","64","--memory","256m","-e","MODE="+mode,"-e","REQUIRED_QUOTA="+str(required),"-v",str(ROOT/"gateway.py")+":/gateway.py:ro","-v",str(p)+":/receipts:rw"]
+    argv=["docker","run","-d","--name",name,"--network","bridge" if mode=="live" else NET,"--read-only","--cap-drop","ALL","--security-opt","no-new-privileges","--pids-limit","64","--memory","256m","-e","MODE="+mode,"-e","REQUIRED_QUOTA="+str(required),"-v",str(ROOT/"gateway.py")+":/gateway.py:ro","-v",str(ROOT/"front.mjs")+":/front.mjs:ro","-v",str(p)+":/receipts:rw"]
     if mode=="live":
         check(bool(os.environ.get("OPENROUTER_API_KEY")),"secret_not_in_trusted_gate")
         argv+=["-e","OPENROUTER_API_KEY"]
-    argv += [PROXY,"python","-B","/gateway.py"]
+    argv += [PROXY,"bash","-c","python3 -B /gateway.py & exec node /front.mjs"]
     run(argv)
     if mode=="live":run(["docker","network","connect","--alias",name,NET,name])
     try:return wait_proxy(name,p,mode)
@@ -92,7 +92,7 @@ def sandbox_session(label,arm,reference=False,mock=False):
         shutil.rmtree(session/d,ignore_errors=True);(session/d).mkdir()
     ipv4=run(["docker","inspect","--format",'{{(index .NetworkSettings.Networks "lean-competency-inner").IPAddress}}', "lean-competency-"+label]).stdout.decode().strip()
     check(re.fullmatch(r"\d+\.\d+\.\d+\.\d+",ipv4),"gateway_ipv4_missing")
-    write(session/"opencode.json",config("http://"+ipv4+":8091/v1"))
+    write(session/"opencode.json",config("http://"+ipv4+":8092/v1"))
     run(["sudo","chown","-R","1000:1000",str(session)])
     name="lean-competency-agent-"+label
     argv=docker_base(w,False,NET)+["--name",name,"-v",str(session)+":/session:rw","-v",str(session)+":/prime:rw"]
@@ -100,7 +100,7 @@ def sandbox_session(label,arm,reference=False,mock=False):
     # Neither the gateway secret nor external network is in the agent container.
     p=run(argv+[IMAGE,"bash","-c","test -z \"$OPENROUTER_API_KEY\" && test ! -e /var/run/docker.sock && ! curl -fsS --max-time 2 https://example.com >/dev/null 2>&1"],check_ok=False)
     check(p.returncode==0,"sandbox_isolation")
-    p=run(argv+[IMAGE,"curl","-fsS","--max-time","5","http://"+ipv4+":8091/health"],check_ok=False)
+    p=run(argv+[IMAGE,"curl","-fsS","--max-time","5","http://"+ipv4+":8092/health"],check_ok=False)
     check(p.returncode==0,"isolated_gateway_unreachable")
     t=time.monotonic()
     try:proc=run(argv+[IMAGE,"opencode","run","--format","json","--agent","build","--model","pilot/"+MODEL,"--title","Competency holdout", "Run the scripted local tool control." if mock else TASK],timeout=180 if mock else 900,check_ok=False)
@@ -175,14 +175,13 @@ def qualify():
     ref=ref.replace(anchor,'      if (read && "reason" in read) return unchanged(read.reason);\n'+anchor)
     (WORK/"reference.ts").write_text(ref)
     build=WORK/"image";build.mkdir()
-    for n in ("Dockerfile","hook.mjs","gateway.py","settings.py"):shutil.copyfile(ROOT/n,build/n)
+    for n in ("Dockerfile","hook.mjs","gateway.py","settings.py","front.mjs"):shutil.copyfile(ROOT/n,build/n)
     for n in ("package.json","package-lock.json"):shutil.copyfile(b/n,build/n)
     print("COMPETENCY BUILD pinned OpenCode and Lean; no provider key",flush=True)
     proc=subprocess.run(["docker","build","--progress=plain","-t",IMAGE,str(build)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=600)
     # Build logs may contain npm output but no model responses or secret. Retain only status/tail on failure.
     if proc.returncode:
         print(proc.stdout.decode(errors="replace")[-6000:],flush=True);raise RuntimeError("image_build")
-    run(["docker","pull",PROXY],timeout=180)
     run(["docker","network","create","--internal",NET])
     image=run(["docker","image","inspect","--format={{.Id}}",IMAGE]).stdout.decode().strip()
     proxyimage=run(["docker","image","inspect","--format={{.Id}}",PROXY]).stdout.decode().strip()
