@@ -5,6 +5,7 @@ on:
     paths:
       - 'scripts/agent-tasks/competency/audit.py'
       - '.github/workflows/lean-opencode-competency-audit.yml'
+      - 'docs/benchmark/opencode-competency/**'
 permissions:
   actions: read
   contents: read
@@ -20,6 +21,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/agent-tasks/competency/audit.py
+      - name: Confirm versioned audit and delivery checksums
+        shell: bash
+        run: |
+          if test -f docs/benchmark/opencode-competency/results/audit.json; then
+            cmp audit-output/audit.json docs/benchmark/opencode-competency/results/audit.json
+            sha256sum docs/benchmark/opencode-competency/results/audit.json docs/benchmark/opencode-competency/stopped-report.md
+            if test -f docs/benchmark/opencode-competency/results/SHA256SUMS; then sha256sum -c docs/benchmark/opencode-competency/results/SHA256SUMS; fi
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: competency-stopped-audit-${{ github.run_id }}
