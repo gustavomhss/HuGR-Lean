@@ -160,7 +160,11 @@ def sandbox_session(label,arm,reference=False,mock=False,deny=False):
         if ev.get("type")=="tool_use":
             part=ev.get("part",{});key=str(part.get("tool","unknown"))
             if re.fullmatch(r"[a-zA-Z0-9_-]{1,50}",key):
-                d=tool_counts.setdefault(key,{"completed":0,"other":0});d["completed" if part.get("state",{}).get("status")=="completed" else "other"]+=1
+                state=part.get("state",{});d=tool_counts.setdefault(key,{"completed":0,"other":0});d["completed" if state.get("status")=="completed" else "other"]+=1
+                if deny and key=="bash" and state.get("status")!="completed":
+                    msg=str(state.get("error",state.get("status","")))
+                    print("NATIVE NEGATIVE SHELL ERROR",msg[:500],flush=True)
+                    low=msg.lower();permission_error=permission_error or any(k in low for k in ("permission","denied","reject","not allowed","not permitted","blocked","prohibited")) or "rule" in low and "prevent" in low
     def records(path):
         if not path.exists():return []
         return [json.loads(x) for x in path.read_text().splitlines() if x.strip()]

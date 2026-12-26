@@ -166,7 +166,8 @@ class Handler(BaseHTTPRequestHandler):
             rec={"type":"mock","request":MOCK,"tool_messages":hashes,"tool_names":[t["function"]["name"] for t in msg.get("tool_calls",[])],"finish":finish}
             if MODE=="deny" and MOCK>1:
                 texts=[str(x.get("content","")).lower() for x in data["messages"] if x.get("role")=="tool"]
-                rec["denial_observed"]=any("permission" in t and any(k in t for k in ("denied","reject","not allowed")) for t in texts)
+                rec["denial_observed"]=any(any(k in t for k in ("permission","denied","reject","not allowed","not permitted","blocked","prohibited")) or "rule" in t and "prevent" in t for t in texts)
+                if texts:print("LOCAL NEGATIVE PERMISSION CONTROL",texts[-1][:500],flush=True)
             log(rec)
             return self.emit(data,{"id":"mock-"+str(MOCK),"created":0,"model":MODEL,"object":"chat.completion","choices":[{"index":0,"message":msg,"finish_reason":finish}],"usage":{"prompt_tokens":10,"completion_tokens":10,"total_tokens":20,"cost":0}})
         if data.get("stream") is not True:
