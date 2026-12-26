@@ -1,0 +1,142 @@
+{
+  "rtk": {
+    "finish": {
+      "utc": "2026-12-26T21:03:51.576Z",
+      "reason": "solver_finished",
+      "candidate_sha256": "ae10a0c7fdadf210119d1051df0bbfa79d9826d4f648c8305695c8eb709aded6",
+      "action": {
+        "action": "finish",
+        "summary": "Implemented decoded original key/value collision detection against actual object-reference labels in the selected frame, accounting for pruned derived definitions. All 11 public tests passed and independent review approved the candidate."
+      }
+    },
+    "review": {
+      "start_utc": "2026-12-26T21:01:03.240Z",
+      "prompt_sha256": "e69ca8a5abad99a57a3e52db9622c20c61b2ad9b5df0da9bc088f5be04a3dea0",
+      "prompt_bytes": 5958,
+      "candidate_sha256": "ae10a0c7fdadf210119d1051df0bbfa79d9826d4f648c8305695c8eb709aded6",
+      "model": "gpt-6.2-astra",
+      "reasoning": "high",
+      "fork_turns": "none",
+      "job": "test1",
+      "result": {
+        "action": "review_result",
+        "findings": [
+          "No concrete contract violation found. Collision checks use decoded scalar values and object key names across the entire original tree, and only labels emitted in the selected frame are considered. Derived frames correctly exclude unused reference labels; existing rendering and numeric lexeme preservation remain unchanged."
+        ],
+        "recommendation": "Approve the candidate. The reported public tests pass; no further changes are required based on this review."
+      },
+      "end_utc": "2026-12-26T21:03:27.444Z"
+    },
+    "public": [
+      {
+        "run": 52007567664,
+        "head": "1b4bd50fcdff90d40e9886aedd9db109bbd02026",
+        "sha": "ae10a0c7fdadf210119d1051df0bbfa79d9826d4f648c8305695c8eb709aded6",
+        "counts": {
+          "failed": 0,
+          "passed": 11,
+          "skipped": 0,
+          "tests": 11
+        }
+      }
+    ]
+  },
+  "raw": {
+    "finish": {
+      "utc": "2026-12-26T21:17:49.286Z",
+      "reason": "native_turn_failed_max_output_tokens",
+      "candidate_sha256": "3d5224ad15dfad61b405dbe067a6049fbb2dda64d47ed9674e0fa57c33edfa34",
+      "action": {
+        "action": "runtime_error",
+        "error": "Incomplete response returned, reason: max_output_tokens",
+        "summary": "Native solver returned no valid next action after second source read; no edits, no public tests."
+      }
+    },
+    "review": null,
+    "public": []
+  },
+  "lean-cli": {
+    "finish": {
+      "utc": "2026-12-26T21:02:09.879Z",
+      "reason": "solver_finished",
+      "candidate_sha256": "3456daf997f26ca18e2f6a856aa658ca54eca71f19327df7d56344a87ec44465",
+      "action": {
+        "action": "finish",
+        "summary": "Implemented exact decoded-label collision detection using the definitions emitted by the selected frame, scanning all original keys and string values, including nested and escaped literals. Frames without emitted reference definitions and existing token rendering are unchanged. All 11 public tests passed; independent reviewer approved with no concrete defect."
+      }
+    },
+    "review": {
+      "start_utc": "2026-12-26T20:58:55.717Z",
+      "prompt_sha256": "1d6e54255a4277f86becd0c2fbef75ee98beb62e6e4debedb3add1f2d7893106",
+      "prompt_bytes": 3307,
+      "candidate_sha256": "3456daf997f26ca18e2f6a856aa658ca54eca71f19327df7d56344a87ec44465",
+      "model": "gpt-6.2-astra",
+      "reasoning": "high",
+      "fork_turns": "none",
+      "job": "test1",
+      "result": {
+        "action": "review_result",
+        "findings": [
+          "No concrete defect found. The candidate tracks definitions emitted by the selected layout and compares their exact @N labels against decoded keys and string values throughout the original JSON tree. Frames without emitted @N definitions retain existing behavior; numeric lexemes, ordering and rendering are unchanged."
+        ],
+        "recommendation": "Approve. Use the remaining test opportunity to verify escaped and nested collisions, noncolliding reference-shaped literals, and row-only or derived frames without emitted @N definitions."
+      },
+      "end_utc": "2026-12-26T21:01:34.783Z"
+    },
+    "public": [
+      {
+        "run": 52007539632,
+        "head": "dd93a7f2bea76c61bc1c9c3f7b2bcd448ab279a8",
+        "sha": "3456daf997f26ca18e2f6a856aa658ca54eca71f19327df7d56344a87ec44465",
+        "counts": {
+          "failed": 0,
+          "passed": 11,
+          "skipped": 0,
+          "tests": 11
+        }
+      }
+    ]
+  },
+  "lean-mcp": {
+    "finish": {
+      "utc": "2026-12-26T21:01:11.478Z",
+      "reason": "solver_finished",
+      "candidate_sha256": "51d7e1b1a5be7d25e8b449f5b831a4ad994049937f9adcc15e06d0c17542ef51",
+      "action": {
+        "action": "finish",
+        "summary": "Implemented exact collision checks on decoded original JSON keys and string values against references emitted by the selected layout. Preserved noncolliding and reference-free layouts without altering token rendering. Public regression: 11/11 passed; independent review approved."
+      }
+    },
+    "review": {
+      "start_utc": "2026-12-26T20:57:46.697Z",
+      "prompt_sha256": "d3084bbc0411b7b35879194138c27aeaa8b57fb9167c36629a3ee8a9186044b4",
+      "prompt_bytes": 3415,
+      "candidate_sha256": "51d7e1b1a5be7d25e8b449f5b831a4ad994049937f9adcc15e06d0c17542ef51",
+      "model": "gpt-6.2-astra",
+      "reasoning": "high",
+      "fork_turns": "none",
+      "job": "test1",
+      "result": {
+        "action": "review_result",
+        "findings": [
+          "No concrete contract violation found. The collision check traverses decoded original keys and string values, including nested arrays and values omitted by factoring. It compares exact labels from the selected layout's emitted definitions, so unrelated reference-shaped literals and layouts without emitted @ definitions remain eligible."
+        ],
+        "recommendation": "Approve the implementation. If the remaining test budget is used, prioritize escaped literal/key collisions, noncolliding @N literals, and a derived layout that omits an otherwise selected @ definition."
+      },
+      "end_utc": "2026-12-26T21:00:55.324Z"
+    },
+    "public": [
+      {
+        "run": 52007500055,
+        "head": "8c7083b3c326b502e0eb6751176453bd4388b0d6",
+        "sha": "51d7e1b1a5be7d25e8b449f5b831a4ad994049937f9adcc15e06d0c17542ef51",
+        "counts": {
+          "failed": 0,
+          "passed": 11,
+          "skipped": 0,
+          "tests": 11
+        }
+      }
+    ]
+  }
+}
