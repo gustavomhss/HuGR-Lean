@@ -1,8 +1,22 @@
 {
-  "mode": "public",
+  "mode": "grade",
   "task": "opaque-R02",
-  "nonce": "r02-public-1",
+  "nonce": "r02-hidden-grade-1",
   "ordinal": 1,
   "baseline_sha256": "8e5705412a557fccc4479f64145eca516b4137a00514e32885b2a790cfc30a1a",
-  "candidate_sha256": "ce023b3dea13b5e46e170fd2edd74b725911818b3874812d767b1ffc28c88401"
+  "candidate_sha256": "ce023b3dea13b5e46e170fd2edd74b725911818b3874812d767b1ffc28c88401",
+  "expected_public": {
+    "failed": 0,
+    "passed": 8,
+    "skipped": 0,
+    "tests": 8
+  },
+  "expected_hidden": {
+    "failed": 0,
+    "passed": 8,
+    "skipped": 0,
+    "tests": 8
+  },
+  "public_run": 52004763765,
+  "solver_finished_utc": "2026-12-26T20:37:03.566Z"
 }
