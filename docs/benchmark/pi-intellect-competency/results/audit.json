@@ -1,0 +1,644 @@
+{
+  "control_manifest": {
+    "lean": {
+      "after": 5549,
+      "before": 6647,
+      "code": 0,
+      "command": "workspace_manifest",
+      "complete": true,
+      "filter_bytes": 5484,
+      "filter_exit": 0,
+      "mode": "lean",
+      "raw_sha256": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0",
+      "recall_sha256": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0",
+      "receipt_has_id": true,
+      "recovered": true,
+      "shown_sha256": "6dde9b64e7bfadfe1edd00db9ff12caad2e371832f91522bbab9f3587285f541",
+      "tool": "bash"
+    },
+    "raw": {
+      "after": 6647,
+      "before": 6647,
+      "code": 0,
+      "command": "workspace_manifest",
+      "complete": true,
+      "mode": "raw",
+      "raw_sha256": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0",
+      "recovered": false,
+      "shown_sha256": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0",
+      "tool": "bash"
+    }
+  },
+  "head": "79a7ff88ac09ec006110aa7c4e94e77458280ca0",
+  "lean": {
+    "started": false
+  },
+  "manifest": [
+    {
+      "digest": "sha256:a9231ec61112e0b42005fa155090325158807fb8c5df273f8aceacb7bb7c07d6",
+      "expires_at": "2027-03-26T19:54:05Z",
+      "id": 17932667178,
+      "name": "pi-intellect-qualification-52000161053",
+      "size": 1803
+    },
+    {
+      "digest": "sha256:a03533f70c1fdbdab8492182dfe9cacb41e1a8bb2c94a3bfd9a50bc655f9c062",
+      "expires_at": "2027-03-26T19:54:05Z",
+      "id": 17932587455,
+      "name": "pi-intellect-raw-outcome-52000161053",
+      "size": 2037
+    },
+    {
+      "digest": "sha256:40677d4c9fd36c7203d5d42d1c4ea2af062a4cce28e74778d75110caf35d1239",
+      "expires_at": "2027-03-26T19:54:05Z",
+      "id": 17932581764,
+      "name": "pi-intellect-final-52000161053",
+      "size": 7846
+    },
+    {
+      "digest": "sha256:efe9e1f018675dd0b30297fe8a7ffc8de9e4e0a4311f6da7998037d48091e2a1",
+      "expires_at": "2027-03-26T19:54:05Z",
+      "id": 17931993445,
+      "name": "pi-intellect-raw-start-52000161053",
+      "size": 729
+    }
+  ],
+  "qualification": {
+    "base": "a40521cbd0e057ccc9b932a6d3f22fdf03da857e",
+    "base_tree": "998f0a40ef1b1001ca36349ff96ef783a454d2a0",
+    "baseline": {
+      "hidden": {
+        "bytes": 4786,
+        "counts": {
+          "failed": 3,
+          "passed": 18,
+          "skipped": 0,
+          "tests": 21
+        },
+        "exit": 1,
+        "ms": 331,
+        "sha256": "5f0d7f3036cbf257c8d4772ec682cc8878bf36badd42b8dee359b664245a3a15",
+        "success": false,
+        "timeout": false,
+        "truncated": false,
+        "valid": true
+      },
+      "oracle_hashes": {
+        "packages/core/test/benchmark-oracle-budget.test.ts": "20b7c9eec4beb395991a234e4d692391c30cdef12b6d27b6409805f95ccb17a8"
+      },
+      "passed": false,
+      "public": {
+        "bytes": 2996,
+        "counts": {
+          "failed": 1,
+          "passed": 18,
+          "skipped": 0,
+          "tests": 19
+        },
+        "exit": 1,
+        "ms": 502,
+        "sha256": "32bea57fdde6ed9e6d467662b757de278fb297ab2208c5d1c4d55a9c344fefe0",
+        "success": false,
+        "timeout": false,
+        "truncated": false,
+        "valid": true
+      },
+      "source_sha256": "eb3301972293a96958f66bf371a6af5d6a6bdb541e3612979a8d25533bc0d7d6",
+      "typecheck": {
+        "bytes": 16,
+        "exit": 0,
+        "ms": 36298,
+        "sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+        "timeout": false,
+        "truncated": false
+      }
+    },
+    "dependency": {
+      "install": {
+        "bytes": 592,
+        "exit": 0,
+        "ms": 26542,
+        "sha256": "08a34df8dd12cac7bf73abe7455db868a1bf6368ec273c0baeda4259f8be4720",
+        "timeout": false,
+        "truncated": false
+      },
+      "lock": {
+        "bun.lock": "31a668f86f21b3ee00aa6f88a03f9de1e3b9714783abab00334b76df3f1283f4",
+        "bunfig.toml": "ed50f5745fbcb845251debe79cc464a2142c62cf17a013c2a29de38bf248f158",
+        "package.json": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0"
+      }
+    },
+    "fixed": "7fc94dfc373e84a410eaae680146a0ee80f894ee",
+    "mock-deny": {
+      "hook_receipts": [],
+      "manifest_reaches_model": false,
+      "passed": true,
+      "public_success_reaches_model": false,
+      "reduction_reaches_model": false,
+      "tool_counts": {
+        "bash": {
+          "completed": 0,
+          "other": 1
+        }
+      }
+    },
+    "mock-lean": {
+      "hook_receipts": [
+        {
+          "after": 5549,
+          "before": 6647,
+          "code": 0,
+          "command": "workspace_manifest",
+          "complete": true,
+          "filter_bytes": 5484,
+          "filter_exit": 0,
+          "mode": "lean",
+          "raw_sha256": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0",
+          "recall_sha256": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0",
+          "receipt_has_id": true,
+          "recovered": true,
+          "shown_sha256": "6dde9b64e7bfadfe1edd00db9ff12caad2e371832f91522bbab9f3587285f541",
+          "tool": "bash"
+        },
+        {
+          "after": 2248,
+          "before": 2248,
+          "code": 0,
+          "command": "public_tests",
+          "complete": true,
+          "filter_bytes": 2248,
+          "filter_exit": 0,
+          "mode": "lean",
+          "raw_sha256": "19e2e27fffa9fb3804cf315d77726b89b9982bc63b02d8bb6a138f2e060c0d72",
+          "recovered": false,
+          "shown_sha256": "19e2e27fffa9fb3804cf315d77726b89b9982bc63b02d8bb6a138f2e060c0d72",
+          "tool": "bash"
+        }
+      ],
+      "manifest_reaches_model": true,
+      "passed": true,
+      "public_success_reaches_model": true,
+      "reduction_reaches_model": true,
+      "tool_counts": {
+        "bash": {
+          "completed": 2,
+          "other": 0
+        },
+        "edit": {
+          "completed": 1,
+          "other": 0
+        }
+      }
+    },
+    "mock-raw": {
+      "hook_receipts": [
+        {
+          "after": 6647,
+          "before": 6647,
+          "code": 0,
+          "command": "workspace_manifest",
+          "complete": true,
+          "mode": "raw",
+          "raw_sha256": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0",
+          "recovered": false,
+          "shown_sha256": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0",
+          "tool": "bash"
+        },
+        {
+          "after": 2248,
+          "before": 2248,
+          "code": 0,
+          "command": "public_tests",
+          "complete": true,
+          "mode": "raw",
+          "raw_sha256": "c095f9f0e4d2d2869d7b63aaf1865da9763ebf111a1b217313d81284cbd082fa",
+          "recovered": false,
+          "shown_sha256": "c095f9f0e4d2d2869d7b63aaf1865da9763ebf111a1b217313d81284cbd082fa",
+          "tool": "bash"
+        }
+      ],
+      "manifest_reaches_model": true,
+      "passed": true,
+      "public_success_reaches_model": true,
+      "reduction_reaches_model": false,
+      "tool_counts": {
+        "bash": {
+          "completed": 2,
+          "other": 0
+        },
+        "edit": {
+          "completed": 1,
+          "other": 0
+        }
+      }
+    },
+    "passed": true,
+    "pi_image": "sha256:718971a814ed89e1f0c734e4ee2fb3f494a1d85b78890c392f73d0acd3740750",
+    "public_fixture": {
+      "packages/core/test/benchmark-visible-budget.test.ts": "421dbc844a29cb85986135bfbf8b27565236c2a7e7f651b64af0a9f991256f51"
+    },
+    "reference": {
+      "hidden": {
+        "bytes": 2456,
+        "counts": {
+          "failed": 0,
+          "passed": 21,
+          "skipped": 0,
+          "tests": 21
+        },
+        "exit": 0,
+        "ms": 308,
+        "sha256": "b82da2dfbed52bb7f4c54310f2afd89071a8d88867d1c8c219ca498588a354e8",
+        "success": true,
+        "timeout": false,
+        "truncated": false,
+        "valid": true
+      },
+      "oracle_hashes": {
+        "packages/core/test/benchmark-oracle-budget.test.ts": "20b7c9eec4beb395991a234e4d692391c30cdef12b6d27b6409805f95ccb17a8"
+      },
+      "passed": true,
+      "public": {
+        "bytes": 2248,
+        "counts": {
+          "failed": 0,
+          "passed": 19,
+          "skipped": 0,
+          "tests": 19
+        },
+        "exit": 0,
+        "ms": 324,
+        "sha256": "86e6c54e3551d55e6d0982faeb9a70f44b6ff17f81b014d80b4cf8a538293627",
+        "success": true,
+        "timeout": false,
+        "truncated": false,
+        "valid": true
+      },
+      "source_sha256": "0d222d250c6ae2982681682cc50eabda4666b5f387918687e557c20b707e127a",
+      "typecheck": {
+        "bytes": 16,
+        "exit": 0,
+        "ms": 38608,
+        "sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+        "timeout": false,
+        "truncated": false
+      }
+    },
+    "runtime_image": "node@sha256:37ff334612f77d8f999c10af8797727b731629c26f2e83caa6af390998bdc49c",
+    "versions": "1.12.0\n0.16.2"
+  },
+  "raw": {
+    "arm": "raw",
+    "base_unchanged": true,
+    "candidate_sha256": "eb3301972293a96958f66bf371a6af5d6a6bdb541e3612979a8d25533bc0d7d6",
+    "diagnostic_classes": [],
+    "edit_observed": false,
+    "event_count": 89,
+    "gateway": [
+      {
+        "quota": {
+          "limit": 1000,
+          "remaining": 70,
+          "used": 930
+        },
+        "required": 60,
+        "route": {
+          "context_length": 1048576,
+          "max_completion_tokens": 131072,
+          "model_id": "prime-intellect/intellect-4:free",
+          "name": "PrimeIntellect | prime-intellect/intellect-4-20261218:free",
+          "pricing": {
+            "completion": "0",
+            "discount": 0,
+            "prompt": "0"
+          },
+          "provider_name": "PrimeIntellect",
+          "status": 0,
+          "supported_parameters": [
+            "reasoning",
+            "include_reasoning",
+            "tools",
+            "tool_choice",
+            "parallel_tool_calls",
+            "response_format",
+            "structured_outputs",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "logprobs",
+            "top_logprobs",
+            "reasoning_effort"
+          ],
+          "supports_tool_choice": {
+            "auto": true,
+            "function": true,
+            "none": true,
+            "required": true
+          },
+          "tag": "primeintellect/mxfp8",
+          "uptime_last_1d": 100,
+          "uptime_last_30m": 100,
+          "uptime_last_5m": 100
+        },
+        "status": "ready",
+        "type": "gate"
+      },
+      {
+        "number": 1,
+        "type": "outbound_start"
+      },
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798315038-IuazGpD7xrWudePxju88",
+        "model": "prime-intellect/intellect-4:free",
+        "number": 1,
+        "provider": "PrimeIntellect",
+        "provider_ms": 535,
+        "stream_trace": {
+          "content_events": 6,
+          "first_content_ms": 315,
+          "first_data_ms": 315,
+          "generation_id_header": "gen-1798315038-IuazGpD7xrWudePxju88",
+          "headers_ms": 315,
+          "http_status": 200,
+          "last_content_ms": 516,
+          "last_data_ms": 529,
+          "response_bytes": 3691,
+          "sse_comments": 0,
+          "sse_events": 8,
+          "stream_sha256": "763d03670f7f6cc33e3b57fb70af0b687a9627bade258ca92412faf2c3ac15e4",
+          "terminal_done": true,
+          "transport_elapsed_ms": 534
+        },
+        "tool_messages": [],
+        "tool_names": [
+          "bash",
+          "find"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 48,
+          "cost": 0,
+          "prompt_tokens": 2089,
+          "total_tokens": 2137
+        }
+      },
+      {
+        "number": 2,
+        "type": "outbound_start"
+      },
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798315043-2qSzZ220gPEk4Gg9Ombb",
+        "model": "prime-intellect/intellect-4:free",
+        "number": 2,
+        "provider": "PrimeIntellect",
+        "provider_ms": 1786,
+        "stream_trace": {
+          "content_events": 7,
+          "first_content_ms": 1587,
+          "first_data_ms": 1587,
+          "generation_id_header": "gen-1798315043-2qSzZ220gPEk4Gg9Ombb",
+          "headers_ms": 1587,
+          "http_status": 200,
+          "last_content_ms": 1773,
+          "last_data_ms": 1781,
+          "response_bytes": 4117,
+          "sse_comments": 0,
+          "sse_events": 9,
+          "stream_sha256": "a09d961307ec32683f27f26df14b18eea787e2a44a48037c15d25c40b0bcce12",
+          "terminal_done": true,
+          "transport_elapsed_ms": 1785
+        },
+        "tool_messages": [
+          {
+            "bytes": 6647,
+            "sha256": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0"
+          },
+          {
+            "bytes": 241,
+            "sha256": "13b37bfd2d47559f935aeb2ec3216e08653cf48454689344e5d5c689332e704b"
+          }
+        ],
+        "tool_names": [
+          "read",
+          "find"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 56,
+          "cost": 0,
+          "prompt_tokens": 4846,
+          "total_tokens": 4902
+        }
+      },
+      {
+        "number": 3,
+        "type": "outbound_start"
+      },
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798315048-UfYea5hUpyWhBygvOvCN",
+        "model": "prime-intellect/intellect-4:free",
+        "number": 3,
+        "provider": "PrimeIntellect",
+        "provider_ms": 2030,
+        "stream_trace": {
+          "content_events": 11,
+          "first_content_ms": 1671,
+          "first_data_ms": 1671,
+          "generation_id_header": "gen-1798315048-UfYea5hUpyWhBygvOvCN",
+          "headers_ms": 1669,
+          "http_status": 200,
+          "last_content_ms": 2004,
+          "last_data_ms": 2023,
+          "response_bytes": 5894,
+          "sse_comments": 0,
+          "sse_events": 13,
+          "stream_sha256": "887a863bc0f00144834f59b47585dc211468ec049ce869b3066564de92ffbf64",
+          "terminal_done": true,
+          "transport_elapsed_ms": 2030
+        },
+        "tool_messages": [
+          {
+            "bytes": 6647,
+            "sha256": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0"
+          },
+          {
+            "bytes": 241,
+            "sha256": "13b37bfd2d47559f935aeb2ec3216e08653cf48454689344e5d5c689332e704b"
+          },
+          {
+            "bytes": 7868,
+            "sha256": "eb3301972293a96958f66bf371a6af5d6a6bdb541e3612979a8d25533bc0d7d6"
+          },
+          {
+            "bytes": 241,
+            "sha256": "13b37bfd2d47559f935aeb2ec3216e08653cf48454689344e5d5c689332e704b"
+          }
+        ],
+        "tool_names": [
+          "bash"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 63,
+          "cost": 0,
+          "prompt_tokens": 7041,
+          "total_tokens": 7104
+        }
+      },
+      {
+        "number": 4,
+        "type": "outbound_start"
+      },
+      {
+        "blocked": "upstream_http",
+        "fault": {
+          "http": 429,
+          "rate_scope": "upstream",
+          "retry_after_seconds": 1,
+          "upstream_provider_identified": true
+        },
+        "number": 4,
+        "provider_ms": 156,
+        "stream_trace": {
+          "generation_id_header": "gen-1798315053-UBpBUj2UG2BtcRZjXpVY",
+          "headers_ms": 155,
+          "http_status": 429,
+          "transport_elapsed_ms": 156
+        },
+        "tool_messages": [
+          {
+            "bytes": 6647,
+            "sha256": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0"
+          },
+          {
+            "bytes": 241,
+            "sha256": "13b37bfd2d47559f935aeb2ec3216e08653cf48454689344e5d5c689332e704b"
+          },
+          {
+            "bytes": 7868,
+            "sha256": "eb3301972293a96958f66bf371a6af5d6a6bdb541e3612979a8d25533bc0d7d6"
+          },
+          {
+            "bytes": 241,
+            "sha256": "13b37bfd2d47559f935aeb2ec3216e08653cf48454689344e5d5c689332e704b"
+          },
+          {
+            "bytes": 1673,
+            "sha256": "3fc61acdb4245ea04b62f01b08c58f70b17b7d46918246740d2f88604eceda25"
+          }
+        ],
+        "type": "call"
+      }
+    ],
+    "hook_receipts": [
+      {
+        "after": 6647,
+        "before": 6647,
+        "code": 0,
+        "command": "workspace_manifest",
+        "complete": true,
+        "mode": "raw",
+        "raw_sha256": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0",
+        "recovered": false,
+        "shown_sha256": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0",
+        "tool": "bash"
+      }
+    ],
+    "manifest_reaches_model": true,
+    "mock": false,
+    "model_events_errors": 1,
+    "name": "raw",
+    "passed": false,
+    "process_exit": 0,
+    "public_success_reaches_model": false,
+    "reduction_reaches_model": false,
+    "scope_valid": false,
+    "seconds": 15.781,
+    "shutdown": null,
+    "terminal_stop": false,
+    "tool_counts": {
+      "bash": {
+        "completed": 2,
+        "other": 0
+      },
+      "find": {
+        "completed": 0,
+        "other": 2
+      },
+      "read": {
+        "completed": 1,
+        "other": 0
+      }
+    },
+    "usage": {
+      "actual_outbound": 4,
+      "known_cost": 0,
+      "known_tokens": 14143,
+      "unknown_usage": 1
+    }
+  },
+  "raw_start": {
+    "arm": "raw",
+    "gate": {
+      "quota": {
+        "limit": 1000,
+        "remaining": 70,
+        "used": 930
+      },
+      "required": 60,
+      "route": {
+        "context_length": 1048576,
+        "max_completion_tokens": 131072,
+        "model_id": "prime-intellect/intellect-4:free",
+        "name": "PrimeIntellect | prime-intellect/intellect-4-20261218:free",
+        "pricing": {
+          "completion": "0",
+          "discount": 0,
+          "prompt": "0"
+        },
+        "provider_name": "PrimeIntellect",
+        "status": 0,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "tools",
+          "tool_choice",
+          "parallel_tool_calls",
+          "response_format",
+          "structured_outputs",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "logprobs",
+          "top_logprobs",
+          "reasoning_effort"
+        ],
+        "supports_tool_choice": {
+          "auto": true,
+          "function": true,
+          "none": true,
+          "required": true
+        },
+        "tag": "primeintellect/mxfp8",
+        "uptime_last_1d": 100,
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100
+      },
+      "status": "ready",
+      "type": "gate"
+    },
+    "head": "79a7ff88ac09ec006110aa7c4e94e77458280ca0",
+    "request": {
+      "mode": "live",
+      "nonce": "pi-intellect-competency-one-free-pair-01",
+      "prepared_head": "7f00093f5b0b94962f61c61b5de99c2873d9900a"
+    },
+    "run": "52000161053"
+  },
+  "run": 52000161053,
+  "scored": 0,
+  "verified": true
+}
