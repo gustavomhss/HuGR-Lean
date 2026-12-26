@@ -74,6 +74,48 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}/reference/scripts/agent-tasks/progressive
           STUDY_MANIFEST_SHA256: ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471
         run: python3 -B scripts/agent-tasks/hybrid/infra.py audit-history
+      - name: Verify durable final metrics and frozen accounting
+        if: hashFiles('docs/benchmark/hybrid/results/SHA256SUMS') != ''
+        run: |
+          set -euo pipefail
+          cd docs/benchmark/hybrid/results
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import csv, hashlib, re
+          from collections import Counter
+          from pathlib import Path
+          from decimal import Decimal
+          def read(name):
+              with open(name,newline="",encoding="utf-8") as f:return list(csv.DictReader(f))
+          sums=dict((n,h) for h,n in (l.split("  ",1) for l in Path("SHA256SUMS").read_text().splitlines()))
+          assert len(sums)==14 and set(sums)=={p.name for p in Path(".").iterdir() if p.name!="SHA256SUMS"}
+          slots,ph=read("slots.csv"),read("phases.csv")
+          assert len(slots)==len({r["slot"] for r in slots})==256
+          assert all(r["start"]==r["outcome"]=="True" for r in slots)
+          assert Counter(r["status"] for r in slots)=={"complete":164,"strict_failed":90,"provider_interrupted":2}
+          assert Counter(r["arm"] for r in slots)==dict.fromkeys("ABCDEFGH",32)
+          assert sum(r["any_json_complete"]=="True" for r in slots)==248
+          assert len(ph)==len({(r["slot"],r["phase"]) for r in ph})==384
+          assert Counter(r["arm"] for r in ph)==dict.fromkeys("ABCDEFGH",48)
+          count=lambda k:sum(r[k]=="True" for r in ph)
+          assert (count("recorded"),count("grounded"),count("strict"),count("any_json"),count("fact_grounded"))==(381,381,273,374,374)
+          assert sum(r["any_json"]=="True" and r["strict"]=="False" for r in ph)==101
+          assert sum(int(r["generations"]) for r in ph)==721
+          assert sum(int(r["total_tokens_sum"] or 0) for r in ph)==1314529
+          assert sum(int(r["total_tokens_unknown"]) for r in ph)==2
+          assert sum(Decimal(r["cost_sum"] or 0) for r in ph)==0
+          assert sum(int(r["cost_unknown"]) for r in ph)==2
+          assert sum(int(r["native_attempts"]) for r in ph)==0
+          assert sum(int(r["generic_attempts"]) for r in ph)==314
+          assert sum(int(r["tool_errors"]) for r in ph)==0
+          assert Counter(r["transport_error"] for r in ph if r["transport_error"])=={"http_502":2}
+          bad=read("fact-mismatches.csv")
+          assert len(bad)==7 and sum(r["shape"]=="True" and r["exact"]=="False" for r in bad)==1
+          man=read("artifact-manifest.csv")
+          assert len(man)==len({r["artifact_id"] for r in man})==832
+          assert all(re.fullmatch("sha256:[0-9a-f]{64}",r["digest"]) for r in man)
+          print("HYBRID DURABLE RESULTS VERIFIED: 256/256 slots, 381/384 observed phases, 374 grounded precise JSON, 273 strict; 14 files and 832 artifact identities")
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: hybrid-offline
