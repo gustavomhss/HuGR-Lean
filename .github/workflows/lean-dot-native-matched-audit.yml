@@ -1,0 +1,52 @@
+name: Native Dot matched block independent artifact and candidate audit
+on:
+  push:
+    branches: [codex/lean-dot-native-matched]
+    paths: ['scripts/agent-tasks/dot-native-matched/audit.py','.github/workflows/lean-dot-native-matched-audit.yml','docs/benchmark/dot-native-matched/report.md','docs/benchmark/dot-native-matched/results/SHA256SUMS']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 81995cfec5d834f6c752f3d977c7949ccc12aa83
+          path: source-base
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e27719dc352e56bd78217698eecbbbf113b13c65
+          path: source-fix
+          persist-credentials: false
+      - name: Verify immutable artifact ZIPs, exact capture and all candidate tests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/dot-native-matched/audit.py
+      - name: Verify invariant replay and all versioned checksums
+        run: |
+          if test -f docs/benchmark/dot-native-matched/results/audit.json; then
+            python3 - <<'PY'
+          import json
+          a=json.load(open("audit-output/audit.json"))
+          b=json.load(open("docs/benchmark/dot-native-matched/results/audit.json"))
+          for d in (a,b):
+              for arm in d["replay"].values():
+                  for key in ("public","hidden","typecheck"):
+                      for k in ("ms","bytes","sha256"):
+                          arm[key].pop(k,None)
+          assert a==b
+          PY
+            sha256sum -c docs/benchmark/dot-native-matched/results/SHA256SUMS
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dot-native-matched-independent-audit-${{ github.run_id }}
+          path: audit-output/audit.json
+          if-no-files-found: error
+          retention-days: 90
