@@ -100,6 +100,9 @@ def run(t,root,image,argv,*,cwd=None,install=False,timeout=180):
           "--mount",f"type=bind,source={root},target=/work"+("" if install else ",readonly"),
           "--workdir","/work"+("/"+(cwd or t["cwd"]) if (cwd or t["cwd"])!="." else "")]
     for k,v in env_for(t).items():args+=["--env",k+"="+v]
+    # Bun cold extraction is larger than the 2 GiB test tmpfs. Use the trusted
+    # workspace disk only during installation; remove cache before any test.
+    if install:args+=["--env","BUN_INSTALL_CACHE_DIR=/work/.bench-install-cache/bun","--env","npm_config_cache=/work/.bench-install-cache/npm"]
     if t["language"]=="bun":
         bun=Path(os.environ["BENCH_BUN"]).resolve()
         G(bun.is_file(),"Bun missing")
@@ -134,7 +137,10 @@ def install(t,root,image):
     before=lock_identity(root,t)
     if t["language"]=="python":return {"lock":before,"install":None}
     argv=["npm","ci","--ignore-scripts","--no-audit","--no-fund"] if t["language"]=="node" else ["bun","install","--frozen-lockfile","--ignore-scripts"]
+    cache=Path(root)/".bench-install-cache"
+    G(not cache.exists(),"unexpected dependency cache")
     r,b=run(t,root,image,argv,cwd=".",install=True,timeout=1200)
+    if cache.exists():shutil.rmtree(cache)
     if r["exit"] or r["timeout"] or r["truncated"]:
         print("INSTALL BLOCKED",r,b[-8000:].decode(errors="replace"),flush=True);raise ValueError("locked dependency install failed")
     G(lock_identity(root,t)==before,"install changed dependency manifests")
