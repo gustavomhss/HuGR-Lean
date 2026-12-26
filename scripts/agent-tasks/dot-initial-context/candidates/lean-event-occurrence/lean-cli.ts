@@ -4,7 +4,7 @@ import type { Piece, Span } from "../core/types.js";
 
 const KEYS = ["time", "level", "source", "message", "details"] as const;
 
-/** Ordered event view. Each '=' represents exactly one lexical repetition. */
+/** Ordered event view. Every occurrence retains its original value spans. */
 export const reduceEvents: StructuredReducer = (output) => {
   const root = parseJson(output);
   if (root?.kind !== "array" || root.items.length === 0) return undefined;
@@ -29,18 +29,12 @@ export const reduceEvents: StructuredReducer = (output) => {
       pieces.push({ text: "\n" });
     }
     const cells = row.entries.map(entry => compactPieces(entry.value));
-    const lexical = cells.map(cell => cell.map(piece => Array.isArray(piece)
-      ? output.slice(piece[0], piece[1]) : (piece as { readonly text: string }).text).join("")).join("\t");
-    if (lexical === previous) pieces.push({ text: "=" }, { text: "\n" });
-    else {
-      cells.forEach((cell, index) => {
-        if (index) pieces.push({ text: "\t" });
-        pieces.push(...cell);
-        required.push(...valueSpans(row.entries[index]!.value));
-      });
-      pieces.push({ text: "\n" });
-    }
-    previous = lexical;
+    cells.forEach((cell, index) => {
+      if (index) pieces.push({ text: "\t" });
+      pieces.push(...cell);
+      required.push(...valueSpans(row.entries[index]!.value));
+    });
+    pieces.push({ text: "\n" });
   }
   return { pieces, required };
 };
