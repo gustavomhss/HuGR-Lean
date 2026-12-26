@@ -64,8 +64,16 @@ jobs:
           export PYTHONPATH="$GITHUB_WORKSPACE/reference/scripts/agent-tasks/progressive"
           export STUDY_MANIFEST_SHA256=ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471
           python3 -B scripts/agent-tasks/hybrid/check.py "$RUNNER_TEMP/hybrid-qualification-state/fixed/pack" "$RUNNER_TEMP/qualification"
+          python3 -B scripts/agent-tasks/hybrid/qualify.py
           cd "$RUNNER_TEMP/qualification"
+          echo "b97794e8bcda573845b4197d36ba8e538dfb6a56b8ae4e119f9296475bee83d2  schedule.json" | sha256sum -c -
           sha256sum *.json | tee SHA256SUMS
+      - name: Read-only hybrid ledger reconciliation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: ${{ github.workspace }}/reference/scripts/agent-tasks/progressive
+          STUDY_MANIFEST_SHA256: ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471
+        run: python3 -B scripts/agent-tasks/hybrid/infra.py audit-history
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: hybrid-offline
