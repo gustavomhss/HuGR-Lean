@@ -1,0 +1,974 @@
+{
+  "head": "e3162d668a5017bbad79f2b9a45f316acbbb2864",
+  "lean": {
+    "started": false
+  },
+  "manifest": [
+    {
+      "digest": "sha256:eef2efd1599b4b5295bc890f499cb5cdbc92b1a70ba5ecb7d4195b67ff137bf6",
+      "expires_at": "2027-03-26T19:14:30Z",
+      "id": 17931090907,
+      "name": "directed-competency-raw-outcome-51995462823",
+      "size": 3739
+    },
+    {
+      "digest": "sha256:9e5e714bb04f169a10d4983ca57fe0b0c67d02deb2ffae1bf0210e0693f91319",
+      "expires_at": "2027-03-26T19:14:30Z",
+      "id": 17930937152,
+      "name": "directed-competency-final-51995462823",
+      "size": 8325
+    },
+    {
+      "digest": "sha256:10beac8a2f3b2ac37601f8e92bb21a36305095e7024745df51cf297c09e0758f",
+      "expires_at": "2027-03-26T19:14:30Z",
+      "id": 17930886961,
+      "name": "directed-competency-raw-start-51995462823",
+      "size": 800
+    },
+    {
+      "digest": "sha256:dc8687366c296c594ee25e7a37b3318e069b6473268966176162757590eba640",
+      "expires_at": "2027-03-26T19:14:30Z",
+      "id": 17930856162,
+      "name": "directed-competency-qualification-51995462823",
+      "size": 3830
+    }
+  ],
+  "qualification": {
+    "baseline": {
+      "hidden": {
+        "cancelled": 0,
+        "exit": 1,
+        "fail": 8,
+        "pass": 70,
+        "skip": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "a0ad26500a3756bafdf451351a699efc564d2e1e66ac401613f197a631561eda",
+        "tests": 78
+      },
+      "passed": false,
+      "public": {
+        "cancelled": 0,
+        "exit": 1,
+        "fail": 1,
+        "pass": 20,
+        "skip": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "194d5355805eedc35e2aade66a9cf42a495345414a15dfc73ab6ef587c01ea15",
+        "tests": 21
+      },
+      "typecheck": 0
+    },
+    "controls": {
+      "lean": {
+        "bytes_after": 472,
+        "bytes_before": 4746,
+        "model_bound_hash": "26c331e76ff81cae763407cd2a78061633068fbd5a45346e6129c24d23c019bf",
+        "recovery_verified": true,
+        "tool_counts": {
+          "bash": {
+            "completed": 1,
+            "other": 0
+          },
+          "edit": {
+            "completed": 1,
+            "other": 0
+          }
+        }
+      },
+      "raw": {
+        "bytes_after": 4746,
+        "bytes_before": 4746,
+        "model_bound_hash": "d401ca103b1f3c15c17d8ee962b7e0fe1ad14edf7ec127376e99035e3d1dae74",
+        "recovery_verified": false,
+        "tool_counts": {
+          "bash": {
+            "completed": 1,
+            "other": 0
+          },
+          "edit": {
+            "completed": 1,
+            "other": 0
+          }
+        }
+      }
+    },
+    "reference": {
+      "hidden": {
+        "cancelled": 0,
+        "exit": 0,
+        "fail": 0,
+        "pass": 78,
+        "skip": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "75885b495593c469a8af86c8f93aa9e973e5a2e04fb22fe8d3356ec124a8b358",
+        "tests": 78
+      },
+      "passed": true,
+      "public": {
+        "cancelled": 0,
+        "exit": 0,
+        "fail": 0,
+        "pass": 21,
+        "skip": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "a950e6281471e918ae043195a1f3717fbcfb245264b1b39aef98dc34507622ed",
+        "tests": 21
+      },
+      "typecheck": 0
+    },
+    "shell_denial": {
+      "changed_paths_count": 0,
+      "denial_observed": true,
+      "passed": true,
+      "tool_counts": {
+        "bash": {
+          "completed": 0,
+          "other": 1
+        }
+      }
+    }
+  },
+  "raw": {
+    "actual_outbound": 12,
+    "attempts": [
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798312689-wWQeZUjzfBjRhedwkuR4",
+        "model": "recursive/flint-v1.1:free",
+        "number": 1,
+        "provider": "Recursive",
+        "provider_ms": 2193,
+        "stream_trace": {
+          "content_events": 29,
+          "first_content_ms": 1138,
+          "first_data_ms": 1138,
+          "generation_id_header": "gen-1798312689-wWQeZUjzfBjRhedwkuR4",
+          "headers_ms": 1101,
+          "http_status": 200,
+          "last_content_ms": 2187,
+          "last_data_ms": 2192,
+          "response_bytes": 10529,
+          "sse_comments": 0,
+          "sse_events": 31,
+          "stream_sha256": "38c9d1b7d6fcc4d4fed535a3e9b11449a0d5a696d2038e3aa179e21218bcc272",
+          "terminal_done": true,
+          "transport_elapsed_ms": 2192
+        },
+        "tool_messages": [],
+        "tool_names": [
+          "bash"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 33,
+          "cost": 0,
+          "prompt_tokens": 5739,
+          "total_tokens": 5772
+        }
+      },
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798312694-mM5Ip1KJhKgxeILVZyWJ",
+        "model": "recursive/flint-v1.1:free",
+        "number": 2,
+        "provider": "Recursive",
+        "provider_ms": 2466,
+        "stream_trace": {
+          "content_events": 35,
+          "first_content_ms": 1121,
+          "first_data_ms": 1121,
+          "generation_id_header": "gen-1798312694-mM5Ip1KJhKgxeILVZyWJ",
+          "headers_ms": 1089,
+          "http_status": 200,
+          "last_content_ms": 2464,
+          "last_data_ms": 2465,
+          "response_bytes": 14348,
+          "sse_comments": 0,
+          "sse_events": 37,
+          "stream_sha256": "3ea7bcd674d0fdad22fc6daf9a3e73d7f1c7918309da52a7e7e1ee751c9cab8b",
+          "terminal_done": true,
+          "transport_elapsed_ms": 2465
+        },
+        "tool_messages": [
+          {
+            "bytes": 415,
+            "sha256": "8c6ef317f0521f8e35478d0dc728c61d5b52dc36f0928e1a96c345ddca6c99e2"
+          }
+        ],
+        "tool_names": [
+          "glob"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 40,
+          "cost": 0,
+          "prompt_tokens": 5869,
+          "total_tokens": 5909
+        }
+      },
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798312699-Z4L1gbgIJaDBK53gNk6w",
+        "model": "recursive/flint-v1.1:free",
+        "number": 3,
+        "provider": "Recursive",
+        "provider_ms": 1720,
+        "stream_trace": {
+          "content_events": 31,
+          "first_content_ms": 466,
+          "first_data_ms": 466,
+          "generation_id_header": "gen-1798312699-Z4L1gbgIJaDBK53gNk6w",
+          "headers_ms": 400,
+          "http_status": 200,
+          "last_content_ms": 1711,
+          "last_data_ms": 1719,
+          "response_bytes": 11731,
+          "sse_comments": 0,
+          "sse_events": 33,
+          "stream_sha256": "93364c05ab22b7a748b54dd52614aea90f75a43b095a45d00ad8b369f0139f3b",
+          "terminal_done": true,
+          "transport_elapsed_ms": 1719
+        },
+        "tool_messages": [
+          {
+            "bytes": 415,
+            "sha256": "8c6ef317f0521f8e35478d0dc728c61d5b52dc36f0928e1a96c345ddca6c99e2"
+          },
+          {
+            "bytes": 4432,
+            "sha256": "b3f43bbacb645b8afa0174bdf37cb2a89d4de4031ac73e5e61cc3d73f751a012"
+          }
+        ],
+        "tool_names": [
+          "glob",
+          "glob"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 36,
+          "cost": 0,
+          "prompt_tokens": 6938,
+          "total_tokens": 6974
+        }
+      },
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798312704-Iqb6cWOQ9peLpDMbl9vR",
+        "model": "recursive/flint-v1.1:free",
+        "number": 4,
+        "provider": "Recursive",
+        "provider_ms": 1066,
+        "stream_trace": {
+          "content_events": 13,
+          "first_content_ms": 583,
+          "first_data_ms": 583,
+          "generation_id_header": "gen-1798312704-Iqb6cWOQ9peLpDMbl9vR",
+          "headers_ms": 517,
+          "http_status": 200,
+          "last_content_ms": 1053,
+          "last_data_ms": 1063,
+          "response_bytes": 5531,
+          "sse_comments": 0,
+          "sse_events": 15,
+          "stream_sha256": "1f247ac8f2b6fecb8eeb62fe96de4c8f04e2ca517078159d647264ec1a363916",
+          "terminal_done": true,
+          "transport_elapsed_ms": 1066
+        },
+        "tool_messages": [
+          {
+            "bytes": 415,
+            "sha256": "8c6ef317f0521f8e35478d0dc728c61d5b52dc36f0928e1a96c345ddca6c99e2"
+          },
+          {
+            "bytes": 4432,
+            "sha256": "b3f43bbacb645b8afa0174bdf37cb2a89d4de4031ac73e5e61cc3d73f751a012"
+          },
+          {
+            "bytes": 27,
+            "sha256": "bfb11927ed34d50caef8b3c041211f71560491d63b789ae5d73ce8871141585f"
+          },
+          {
+            "bytes": 97,
+            "sha256": "05ef58ee78439365307f00b8f1ae8d9c5b904ef2e439ee179d08c840710d0196"
+          }
+        ],
+        "tool_names": [
+          "read"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 17,
+          "cost": 0,
+          "prompt_tokens": 7010,
+          "total_tokens": 7027
+        }
+      },
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798312709-ZYVLjCz4eVtXnXSR5x0S",
+        "model": "recursive/flint-v1.1:free",
+        "number": 5,
+        "provider": "Recursive",
+        "provider_ms": 12713,
+        "stream_trace": {
+          "content_events": 258,
+          "first_content_ms": 1528,
+          "first_data_ms": 1528,
+          "generation_id_header": "gen-1798312709-ZYVLjCz4eVtXnXSR5x0S",
+          "headers_ms": 1502,
+          "http_status": 200,
+          "last_content_ms": 12699,
+          "last_data_ms": 12710,
+          "response_bytes": 101870,
+          "sse_comments": 5,
+          "sse_events": 260,
+          "stream_sha256": "a7eed4fc135b5d3ed2f46b61a95e5eed837b1169d16d957c6de5814dc48709c8",
+          "terminal_done": true,
+          "transport_elapsed_ms": 12712
+        },
+        "tool_messages": [
+          {
+            "bytes": 415,
+            "sha256": "8c6ef317f0521f8e35478d0dc728c61d5b52dc36f0928e1a96c345ddca6c99e2"
+          },
+          {
+            "bytes": 4432,
+            "sha256": "b3f43bbacb645b8afa0174bdf37cb2a89d4de4031ac73e5e61cc3d73f751a012"
+          },
+          {
+            "bytes": 27,
+            "sha256": "bfb11927ed34d50caef8b3c041211f71560491d63b789ae5d73ce8871141585f"
+          },
+          {
+            "bytes": 97,
+            "sha256": "05ef58ee78439365307f00b8f1ae8d9c5b904ef2e439ee179d08c840710d0196"
+          },
+          {
+            "bytes": 15769,
+            "sha256": "7748012ed53ce5e0803ac43a343acb3ef10526e0995fbbd7723d3df63e8f03a6"
+          }
+        ],
+        "tool_names": [
+          "glob"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 263,
+          "cost": 0,
+          "prompt_tokens": 11454,
+          "total_tokens": 11717
+        }
+      },
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798312722-8hv0ACP2CTJebDuGwAvU",
+        "model": "recursive/flint-v1.1:free",
+        "number": 6,
+        "provider": "Recursive",
+        "provider_ms": 1669,
+        "stream_trace": {
+          "content_events": 13,
+          "first_content_ms": 1306,
+          "first_data_ms": 1306,
+          "generation_id_header": "gen-1798312722-8hv0ACP2CTJebDuGwAvU",
+          "headers_ms": 1020,
+          "http_status": 200,
+          "last_content_ms": 1666,
+          "last_data_ms": 1668,
+          "response_bytes": 5536,
+          "sse_comments": 0,
+          "sse_events": 15,
+          "stream_sha256": "8b7bd46cacbfb02c1271bf69e929da511408c0ecfaaad085360d6d2758564b99",
+          "terminal_done": true,
+          "transport_elapsed_ms": 1668
+        },
+        "tool_messages": [
+          {
+            "bytes": 415,
+            "sha256": "8c6ef317f0521f8e35478d0dc728c61d5b52dc36f0928e1a96c345ddca6c99e2"
+          },
+          {
+            "bytes": 4432,
+            "sha256": "b3f43bbacb645b8afa0174bdf37cb2a89d4de4031ac73e5e61cc3d73f751a012"
+          },
+          {
+            "bytes": 27,
+            "sha256": "bfb11927ed34d50caef8b3c041211f71560491d63b789ae5d73ce8871141585f"
+          },
+          {
+            "bytes": 97,
+            "sha256": "05ef58ee78439365307f00b8f1ae8d9c5b904ef2e439ee179d08c840710d0196"
+          },
+          {
+            "bytes": 15769,
+            "sha256": "7748012ed53ce5e0803ac43a343acb3ef10526e0995fbbd7723d3df63e8f03a6"
+          },
+          {
+            "bytes": 551,
+            "sha256": "0da203dded9dac43c3f0c144105861fb9b3f070e2175bcbe27c24885730f3450"
+          }
+        ],
+        "tool_names": [
+          "read"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 17,
+          "cost": 0,
+          "prompt_tokens": 11850,
+          "total_tokens": 11867
+        }
+      },
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798312727-C2Xp2FSA33tWyrI7MEqD",
+        "model": "recursive/flint-v1.1:free",
+        "number": 7,
+        "provider": "Recursive",
+        "provider_ms": 4919,
+        "stream_trace": {
+          "content_events": 79,
+          "first_content_ms": 1813,
+          "first_data_ms": 1813,
+          "generation_id_header": "gen-1798312727-C2Xp2FSA33tWyrI7MEqD",
+          "headers_ms": 1779,
+          "http_status": 200,
+          "last_content_ms": 4843,
+          "last_data_ms": 4913,
+          "response_bytes": 31067,
+          "sse_comments": 0,
+          "sse_events": 81,
+          "stream_sha256": "dd7fb6dfdd9faec8546b0b4328f79f32621aa3eb00034952d9e00180dcf65d3e",
+          "terminal_done": true,
+          "transport_elapsed_ms": 4918
+        },
+        "tool_messages": [
+          {
+            "bytes": 415,
+            "sha256": "8c6ef317f0521f8e35478d0dc728c61d5b52dc36f0928e1a96c345ddca6c99e2"
+          },
+          {
+            "bytes": 4432,
+            "sha256": "b3f43bbacb645b8afa0174bdf37cb2a89d4de4031ac73e5e61cc3d73f751a012"
+          },
+          {
+            "bytes": 27,
+            "sha256": "bfb11927ed34d50caef8b3c041211f71560491d63b789ae5d73ce8871141585f"
+          },
+          {
+            "bytes": 97,
+            "sha256": "05ef58ee78439365307f00b8f1ae8d9c5b904ef2e439ee179d08c840710d0196"
+          },
+          {
+            "bytes": 15769,
+            "sha256": "7748012ed53ce5e0803ac43a343acb3ef10526e0995fbbd7723d3df63e8f03a6"
+          },
+          {
+            "bytes": 551,
+            "sha256": "0da203dded9dac43c3f0c144105861fb9b3f070e2175bcbe27c24885730f3450"
+          },
+          {
+            "bytes": 3809,
+            "sha256": "1bab1b2e2d2dff75e4d86fe9280ef508a15979f76dfd97cf1d5d794a5b8e3597"
+          }
+        ],
+        "tool_names": [
+          "grep",
+          "grep"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 86,
+          "cost": 0,
+          "prompt_tokens": 12985,
+          "total_tokens": 13071
+        }
+      },
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798312732-kGMeXmu0uov2pB9DcFjm",
+        "model": "recursive/flint-v1.1:free",
+        "number": 8,
+        "provider": "Recursive",
+        "provider_ms": 6587,
+        "stream_trace": {
+          "content_events": 47,
+          "first_content_ms": 4887,
+          "first_data_ms": 4887,
+          "generation_id_header": "gen-1798312732-kGMeXmu0uov2pB9DcFjm",
+          "headers_ms": 3385,
+          "http_status": 200,
+          "last_content_ms": 6577,
+          "last_data_ms": 6583,
+          "response_bytes": 18913,
+          "sse_comments": 3,
+          "sse_events": 49,
+          "stream_sha256": "59e83051f4a02993f4083ffe2c64a3623de8501342362886c00e943c4ac44fc8",
+          "terminal_done": true,
+          "transport_elapsed_ms": 6586
+        },
+        "tool_messages": [
+          {
+            "bytes": 415,
+            "sha256": "8c6ef317f0521f8e35478d0dc728c61d5b52dc36f0928e1a96c345ddca6c99e2"
+          },
+          {
+            "bytes": 4432,
+            "sha256": "b3f43bbacb645b8afa0174bdf37cb2a89d4de4031ac73e5e61cc3d73f751a012"
+          },
+          {
+            "bytes": 27,
+            "sha256": "bfb11927ed34d50caef8b3c041211f71560491d63b789ae5d73ce8871141585f"
+          },
+          {
+            "bytes": 97,
+            "sha256": "05ef58ee78439365307f00b8f1ae8d9c5b904ef2e439ee179d08c840710d0196"
+          },
+          {
+            "bytes": 15769,
+            "sha256": "7748012ed53ce5e0803ac43a343acb3ef10526e0995fbbd7723d3df63e8f03a6"
+          },
+          {
+            "bytes": 551,
+            "sha256": "0da203dded9dac43c3f0c144105861fb9b3f070e2175bcbe27c24885730f3450"
+          },
+          {
+            "bytes": 3809,
+            "sha256": "1bab1b2e2d2dff75e4d86fe9280ef508a15979f76dfd97cf1d5d794a5b8e3597"
+          },
+          {
+            "bytes": 14,
+            "sha256": "949d59b7ee8dabf8c14f26bb88463d19a331f38aa2542534727cb77fc3b94338"
+          },
+          {
+            "bytes": 28846,
+            "sha256": "75232bd7405d6c6cab21b7192bce39ab1afd9b889cbbb02746e52b006cfc5196"
+          }
+        ],
+        "tool_names": [
+          "read"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 53,
+          "cost": 0,
+          "prompt_tokens": 23214,
+          "total_tokens": 23267
+        }
+      },
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798312739-khyCICmZqxR0TdCDJINV",
+        "model": "recursive/flint-v1.1:free",
+        "number": 9,
+        "provider": "Recursive",
+        "provider_ms": 23353,
+        "stream_trace": {
+          "content_events": 484,
+          "first_content_ms": 1362,
+          "first_data_ms": 1362,
+          "generation_id_header": "gen-1798312739-khyCICmZqxR0TdCDJINV",
+          "headers_ms": 1321,
+          "http_status": 200,
+          "last_content_ms": 23325,
+          "last_data_ms": 23350,
+          "response_bytes": 189959,
+          "sse_comments": 11,
+          "sse_events": 486,
+          "stream_sha256": "588dd3839f280a9c401741a5b63d1763137042b8f056a3eed5c683687e878df1",
+          "terminal_done": true,
+          "transport_elapsed_ms": 23352
+        },
+        "tool_messages": [
+          {
+            "bytes": 415,
+            "sha256": "8c6ef317f0521f8e35478d0dc728c61d5b52dc36f0928e1a96c345ddca6c99e2"
+          },
+          {
+            "bytes": 4432,
+            "sha256": "b3f43bbacb645b8afa0174bdf37cb2a89d4de4031ac73e5e61cc3d73f751a012"
+          },
+          {
+            "bytes": 27,
+            "sha256": "bfb11927ed34d50caef8b3c041211f71560491d63b789ae5d73ce8871141585f"
+          },
+          {
+            "bytes": 97,
+            "sha256": "05ef58ee78439365307f00b8f1ae8d9c5b904ef2e439ee179d08c840710d0196"
+          },
+          {
+            "bytes": 15769,
+            "sha256": "7748012ed53ce5e0803ac43a343acb3ef10526e0995fbbd7723d3df63e8f03a6"
+          },
+          {
+            "bytes": 551,
+            "sha256": "0da203dded9dac43c3f0c144105861fb9b3f070e2175bcbe27c24885730f3450"
+          },
+          {
+            "bytes": 3809,
+            "sha256": "1bab1b2e2d2dff75e4d86fe9280ef508a15979f76dfd97cf1d5d794a5b8e3597"
+          },
+          {
+            "bytes": 14,
+            "sha256": "949d59b7ee8dabf8c14f26bb88463d19a331f38aa2542534727cb77fc3b94338"
+          },
+          {
+            "bytes": 28846,
+            "sha256": "75232bd7405d6c6cab21b7192bce39ab1afd9b889cbbb02746e52b006cfc5196"
+          },
+          {
+            "bytes": 9369,
+            "sha256": "9591069824d7db934015b0e4ca437ff983a65ed63f04f18eb7cb670ec27c8f8a"
+          }
+        ],
+        "tool_names": [
+          "read"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 490,
+          "cost": 0,
+          "prompt_tokens": 25997,
+          "total_tokens": 26487
+        }
+      },
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798312762-DlJw2098ABUQZa81VdLj",
+        "model": "recursive/flint-v1.1:free",
+        "number": 10,
+        "provider": "Recursive",
+        "provider_ms": 38320,
+        "stream_trace": {
+          "content_events": 878,
+          "first_content_ms": 838,
+          "first_data_ms": 838,
+          "generation_id_header": "gen-1798312762-DlJw2098ABUQZa81VdLj",
+          "headers_ms": 800,
+          "http_status": 200,
+          "last_content_ms": 38273,
+          "last_data_ms": 38316,
+          "response_bytes": 343986,
+          "sse_comments": 14,
+          "sse_events": 880,
+          "stream_sha256": "1a7b0c3176d252ec632bce4330622260cf5803aec0059589ad588e2a300d607c",
+          "terminal_done": true,
+          "transport_elapsed_ms": 38319
+        },
+        "tool_messages": [
+          {
+            "bytes": 415,
+            "sha256": "8c6ef317f0521f8e35478d0dc728c61d5b52dc36f0928e1a96c345ddca6c99e2"
+          },
+          {
+            "bytes": 4432,
+            "sha256": "b3f43bbacb645b8afa0174bdf37cb2a89d4de4031ac73e5e61cc3d73f751a012"
+          },
+          {
+            "bytes": 27,
+            "sha256": "bfb11927ed34d50caef8b3c041211f71560491d63b789ae5d73ce8871141585f"
+          },
+          {
+            "bytes": 97,
+            "sha256": "05ef58ee78439365307f00b8f1ae8d9c5b904ef2e439ee179d08c840710d0196"
+          },
+          {
+            "bytes": 15769,
+            "sha256": "7748012ed53ce5e0803ac43a343acb3ef10526e0995fbbd7723d3df63e8f03a6"
+          },
+          {
+            "bytes": 551,
+            "sha256": "0da203dded9dac43c3f0c144105861fb9b3f070e2175bcbe27c24885730f3450"
+          },
+          {
+            "bytes": 3809,
+            "sha256": "1bab1b2e2d2dff75e4d86fe9280ef508a15979f76dfd97cf1d5d794a5b8e3597"
+          },
+          {
+            "bytes": 14,
+            "sha256": "949d59b7ee8dabf8c14f26bb88463d19a331f38aa2542534727cb77fc3b94338"
+          },
+          {
+            "bytes": 28846,
+            "sha256": "75232bd7405d6c6cab21b7192bce39ab1afd9b889cbbb02746e52b006cfc5196"
+          },
+          {
+            "bytes": 9369,
+            "sha256": "9591069824d7db934015b0e4ca437ff983a65ed63f04f18eb7cb670ec27c8f8a"
+          },
+          {
+            "bytes": 779,
+            "sha256": "a0055880f0638ae1d9a5c8a824a82d369c4d5625e5a215075c430c64fdeefd21"
+          }
+        ],
+        "tool_names": [
+          "read"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 884,
+          "cost": 0,
+          "prompt_tokens": 26698,
+          "total_tokens": 27582
+        }
+      },
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798312801-wNAxDtCBmtqAH1u8L1bI",
+        "model": "recursive/flint-v1.1:free",
+        "number": 11,
+        "provider": "Recursive",
+        "provider_ms": 5779,
+        "stream_trace": {
+          "content_events": 139,
+          "first_content_ms": 1056,
+          "first_data_ms": 1056,
+          "generation_id_header": "gen-1798312801-wNAxDtCBmtqAH1u8L1bI",
+          "headers_ms": 1055,
+          "http_status": 200,
+          "last_content_ms": 5736,
+          "last_data_ms": 5776,
+          "response_bytes": 54963,
+          "sse_comments": 0,
+          "sse_events": 141,
+          "stream_sha256": "03476ea3efd388dd823d87b75e24de1f38fbc8b545e92aba0962c84a015e82dd",
+          "terminal_done": true,
+          "transport_elapsed_ms": 5778
+        },
+        "tool_messages": [
+          {
+            "bytes": 415,
+            "sha256": "8c6ef317f0521f8e35478d0dc728c61d5b52dc36f0928e1a96c345ddca6c99e2"
+          },
+          {
+            "bytes": 4432,
+            "sha256": "b3f43bbacb645b8afa0174bdf37cb2a89d4de4031ac73e5e61cc3d73f751a012"
+          },
+          {
+            "bytes": 27,
+            "sha256": "bfb11927ed34d50caef8b3c041211f71560491d63b789ae5d73ce8871141585f"
+          },
+          {
+            "bytes": 97,
+            "sha256": "05ef58ee78439365307f00b8f1ae8d9c5b904ef2e439ee179d08c840710d0196"
+          },
+          {
+            "bytes": 15769,
+            "sha256": "7748012ed53ce5e0803ac43a343acb3ef10526e0995fbbd7723d3df63e8f03a6"
+          },
+          {
+            "bytes": 551,
+            "sha256": "0da203dded9dac43c3f0c144105861fb9b3f070e2175bcbe27c24885730f3450"
+          },
+          {
+            "bytes": 3809,
+            "sha256": "1bab1b2e2d2dff75e4d86fe9280ef508a15979f76dfd97cf1d5d794a5b8e3597"
+          },
+          {
+            "bytes": 14,
+            "sha256": "949d59b7ee8dabf8c14f26bb88463d19a331f38aa2542534727cb77fc3b94338"
+          },
+          {
+            "bytes": 28846,
+            "sha256": "75232bd7405d6c6cab21b7192bce39ab1afd9b889cbbb02746e52b006cfc5196"
+          },
+          {
+            "bytes": 9369,
+            "sha256": "9591069824d7db934015b0e4ca437ff983a65ed63f04f18eb7cb670ec27c8f8a"
+          },
+          {
+            "bytes": 779,
+            "sha256": "a0055880f0638ae1d9a5c8a824a82d369c4d5625e5a215075c430c64fdeefd21"
+          },
+          {
+            "bytes": 9334,
+            "sha256": "9643710c1eb72d3afd005280bfa2a6fc25bd9d968bb0ebd13a49b3021042b29a"
+          }
+        ],
+        "tool_names": [
+          "read"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 145,
+          "cost": 0,
+          "prompt_tokens": 30238,
+          "total_tokens": 30383
+        }
+      },
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798312806-r0jlErLGfchg0cKwHXFS",
+        "model": "recursive/flint-v1.1:free",
+        "number": 12,
+        "provider": "Recursive",
+        "provider_ms": 32468,
+        "stream_trace": {
+          "content_events": 514,
+          "first_content_ms": 632,
+          "first_data_ms": 632,
+          "generation_id_header": "gen-1798312806-r0jlErLGfchg0cKwHXFS",
+          "headers_ms": 585,
+          "http_status": 200,
+          "last_content_ms": 32459,
+          "last_data_ms": 32465,
+          "response_bytes": 201564,
+          "sse_comments": 30,
+          "sse_events": 516,
+          "stream_sha256": "f89736f7be0128e0bbc8d673392aed363dabc39393904161bb000aaf6908981f",
+          "terminal_done": true,
+          "transport_elapsed_ms": 32467
+        },
+        "tool_messages": [
+          {
+            "bytes": 415,
+            "sha256": "8c6ef317f0521f8e35478d0dc728c61d5b52dc36f0928e1a96c345ddca6c99e2"
+          },
+          {
+            "bytes": 4432,
+            "sha256": "b3f43bbacb645b8afa0174bdf37cb2a89d4de4031ac73e5e61cc3d73f751a012"
+          },
+          {
+            "bytes": 27,
+            "sha256": "bfb11927ed34d50caef8b3c041211f71560491d63b789ae5d73ce8871141585f"
+          },
+          {
+            "bytes": 97,
+            "sha256": "05ef58ee78439365307f00b8f1ae8d9c5b904ef2e439ee179d08c840710d0196"
+          },
+          {
+            "bytes": 15769,
+            "sha256": "7748012ed53ce5e0803ac43a343acb3ef10526e0995fbbd7723d3df63e8f03a6"
+          },
+          {
+            "bytes": 551,
+            "sha256": "0da203dded9dac43c3f0c144105861fb9b3f070e2175bcbe27c24885730f3450"
+          },
+          {
+            "bytes": 3809,
+            "sha256": "1bab1b2e2d2dff75e4d86fe9280ef508a15979f76dfd97cf1d5d794a5b8e3597"
+          },
+          {
+            "bytes": 14,
+            "sha256": "949d59b7ee8dabf8c14f26bb88463d19a331f38aa2542534727cb77fc3b94338"
+          },
+          {
+            "bytes": 28846,
+            "sha256": "75232bd7405d6c6cab21b7192bce39ab1afd9b889cbbb02746e52b006cfc5196"
+          },
+          {
+            "bytes": 9369,
+            "sha256": "9591069824d7db934015b0e4ca437ff983a65ed63f04f18eb7cb670ec27c8f8a"
+          },
+          {
+            "bytes": 779,
+            "sha256": "a0055880f0638ae1d9a5c8a824a82d369c4d5625e5a215075c430c64fdeefd21"
+          },
+          {
+            "bytes": 9334,
+            "sha256": "9643710c1eb72d3afd005280bfa2a6fc25bd9d968bb0ebd13a49b3021042b29a"
+          },
+          {
+            "bytes": 11170,
+            "sha256": "6cf2588e0dfe387eb2a22700ebce592bfa532248a277f023649006e8fdf2ccde"
+          }
+        ],
+        "tool_names": [
+          "grep"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 521,
+          "cost": 0,
+          "prompt_tokens": 33061,
+          "total_tokens": 33582
+        }
+      }
+    ],
+    "edit_observed": false,
+    "gate": {
+      "quota": {
+        "limit": 1000,
+        "remaining": 82,
+        "used": 918
+      },
+      "required": 60,
+      "route": {
+        "context_length": 262144,
+        "max_completion_tokens": 235929,
+        "model_id": "recursive/flint-v1.1:free",
+        "name": "Recursive | recursive/flint-v1.1-20261202:free",
+        "pricing": {
+          "completion": "0",
+          "discount": 0,
+          "prompt": "0"
+        },
+        "provider_name": "Recursive",
+        "status": 0,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "stop",
+          "seed",
+          "tools",
+          "response_format",
+          "logprobs",
+          "top_logprobs"
+        ],
+        "supports_tool_choice": {
+          "auto": true,
+          "function": true,
+          "none": true,
+          "required": true
+        },
+        "tag": "recursive/bf16",
+        "uptime_last_1d": 87.91666666666667,
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100
+      },
+      "status": "ready",
+      "type": "gate"
+    },
+    "local_refusals": [
+      {
+        "reason": "budget_or_prior_error",
+        "type": "local_refusal",
+        "used": 12
+      }
+    ],
+    "passed": false,
+    "public_success_reaches_model": false,
+    "scope_valid": false,
+    "seconds": 152.001,
+    "tool_counts": {
+      "bash": {
+        "completed": 0,
+        "other": 1
+      },
+      "glob": {
+        "completed": 4,
+        "other": 0
+      },
+      "grep": {
+        "completed": 3,
+        "other": 0
+      },
+      "read": {
+        "completed": 6,
+        "other": 0
+      }
+    },
+    "usage": {
+      "actual_outbound": 12,
+      "known_cost": 0,
+      "known_tokens": 203638,
+      "unknown_usage": 0
+    }
+  },
+  "run": 51995462823,
+  "scored": 0,
+  "verified": true
+}
