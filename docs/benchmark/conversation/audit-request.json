@@ -1,0 +1,52 @@
+{
+  "study": "conversation-v1",
+  "mode": "final",
+  "collection_head": "ea47e8c64f77fcb5cb4c0932bce5a40402c6d62a",
+  "checkpoint": "8515334023fea5b94748e686f2223881f20bca0c4b6c4b66603fcbce9c04debc",
+  "starts": 128,
+  "outcomes": 128,
+  "recorded": 191,
+  "aggregate_run": 51868402792,
+  "reports": {
+    "51737741714": {
+      "artifact": 17829993864,
+      "sha256": "sha256:734342e984541f79a92e08558f79340aeac79e6b717daeedb21cfc97c05fac1f"
+    },
+    "51741972654": {
+      "artifact": 17832860062,
+      "sha256": "sha256:1e0256b03397238bb981c65a2a5da26dee035d22b90546edafe0aeeb130b488c"
+    },
+    "51745887812": {
+      "artifact": 17832638247,
+      "sha256": "sha256:6a5ca6e926f1b8204bb9657bc181328ab4e8736b691b15ad47bb2ed20366237b"
+    },
+    "51747834818": {
+      "artifact": 17833308798,
+      "sha256": "sha256:f5b8ede5261690d7c18ee719e5bce69527c21dc8b796c82011359ec49d545582"
+    },
+    "51749814623": {
+      "artifact": 17835291661,
+      "sha256": "sha256:7a622be90e71cd1cf50fb45be1bad2e572e15ad6dd68632792f402875a80df78"
+    },
+    "51868402792": {
+      "artifact": 17881636981,
+      "sha256": "sha256:66f08cbe15422c5341f956674d8fda33a497f61b9e3ec9b069c830b562380eab"
+    }
+  },
+  "auxiliary": [
+    {
+      "scope": "interim-secretless-audit",
+      "run": 51809391140,
+      "name": "conversation-audit-51809391140",
+      "artifact": 17857666916,
+      "sha256": "sha256:8212018d0005146bd83341b08daff716f4a827217e1ba3c72957d066979f7edc"
+    },
+    {
+      "scope": "read-only-dedicated-quota-gate",
+      "run": 51848345010,
+      "name": "conversation-dedicated-gate-51848345010",
+      "artifact": 17873290563,
+      "sha256": "sha256:c7c78523507695e7c863f3af870a5e279a554dd317ade2154875d52063064cc2"
+    }
+  ]
+}
