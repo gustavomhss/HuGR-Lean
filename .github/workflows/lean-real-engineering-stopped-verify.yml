@@ -1,0 +1,36 @@
+name: Real engineering stopped-results verification (offline)
+on:
+  push:
+    branches: [codex/lean-real-engineering]
+    paths: [docs/benchmark/engineering/results/SHA256SUMS]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: hugr-real-engineering-v1
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'gustavomhss/HuGR-Lean' && github.ref == 'refs/heads/codex/lean-real-engineering' && github.actor == 'gustavomhss' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9fa34a154b4771bcae4b0a8bbd0059212778d180
+          path: reference
+          persist-credentials: false
+          sparse-checkout: scripts/agent-tasks/progressive
+      - name: Check versioned results checksum, restore, original journals and both independent regrades
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: ${{ github.workspace }}/reference/scripts/agent-tasks/progressive
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/agent-tasks/engineering/*.py
+          (cd docs/benchmark/engineering/results && sha256sum -c SHA256SUMS)
+          python3 -B scripts/agent-tasks/engineering/verify_stopped.py

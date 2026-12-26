@@ -1,0 +1,189 @@
+{
+  "study": "real-engineering-v1",
+  "checkpoint": "b8d8039a7970dbe41db83a72d750bc4fac08beb5c974ddce0615b31fb4355d58",
+  "integrity": true,
+  "pilot": [
+    {
+      "arm": "raw",
+      "candidate_files": [],
+      "commands": [],
+      "fault": null,
+      "generations": 5,
+      "grade_counts": {
+        "failed": 3,
+        "passed": 0,
+        "skipped": 0,
+        "tests": 3
+      },
+      "grade_valid": true,
+      "graded": true,
+      "objections": [],
+      "replay_counts": {
+        "failed": 3,
+        "passed": 0,
+        "skipped": 0,
+        "tests": 3
+      },
+      "replay_diagnostics": {
+        "failing_test_names": [
+          "test_closed_after_start_other_payload (benchmark_oracle_ready.IndependentReadyTests.test_closed_after_start_other_payload)",
+          "test_kill_after_different_boundary (benchmark_oracle_ready.IndependentReadyTests.test_kill_after_different_boundary)",
+          "test_kill_during_large_mixed_payload (benchmark_oracle_ready.IndependentReadyTests.test_kill_during_large_mixed_payload)"
+        ],
+        "marker_visible_during_write": true
+      },
+      "replay_equal": true,
+      "replay_success": false,
+      "slot": "engineering-v1-pilot-ready-pid-r0-raw",
+      "status": "not_solved",
+      "termination": "natural_end",
+      "tool_counts": {
+        "list_files": 1,
+        "read_file": 6,
+        "search_source": 1
+      },
+      "tool_errors": {}
+    },
+    {
+      "arm": "rtk",
+      "candidate_files": [],
+      "commands": [
+        {
+          "adapter_fault": null,
+          "counts": {
+            "failed": 1,
+            "passed": 0,
+            "skipped": 0,
+            "tests": 1
+          },
+          "native_full_verified": true,
+          "native_receipt": true,
+          "profile": "repro",
+          "raw_bytes": 927,
+          "shown_bytes": 184,
+          "source_exit": 1,
+          "transformed": true
+        }
+      ],
+      "fault": null,
+      "generations": 13,
+      "grade_counts": {
+        "failed": 3,
+        "passed": 0,
+        "skipped": 0,
+        "tests": 3
+      },
+      "grade_valid": true,
+      "graded": true,
+      "objections": [],
+      "replay_counts": {
+        "failed": 3,
+        "passed": 0,
+        "skipped": 0,
+        "tests": 3
+      },
+      "replay_diagnostics": {
+        "failing_test_names": [
+          "test_closed_after_start_other_payload (benchmark_oracle_ready.IndependentReadyTests.test_closed_after_start_other_payload)",
+          "test_kill_after_different_boundary (benchmark_oracle_ready.IndependentReadyTests.test_kill_after_different_boundary)",
+          "test_kill_during_large_mixed_payload (benchmark_oracle_ready.IndependentReadyTests.test_kill_during_large_mixed_payload)"
+        ],
+        "marker_visible_during_write": true
+      },
+      "replay_equal": true,
+      "replay_success": false,
+      "slot": "engineering-v1-pilot-ready-pid-r0-rtk",
+      "status": "not_solved",
+      "termination": "natural_end",
+      "tool_counts": {
+        "list_files": 1,
+        "read_file": 6,
+        "rtk_recall": 1,
+        "run_tests": 1,
+        "search_source": 5
+      },
+      "tool_errors": {}
+    },
+    {
+      "arm": "lean-mcp",
+      "candidate_files": [],
+      "commands": [],
+      "fault": null,
+      "generations": 6,
+      "grade_counts": {
+        "failed": 3,
+        "passed": 0,
+        "skipped": 0,
+        "tests": 3
+      },
+      "grade_valid": true,
+      "graded": true,
+      "objections": [],
+      "replay_counts": {
+        "failed": 3,
+        "passed": 0,
+        "skipped": 0,
+        "tests": 3
+      },
+      "replay_diagnostics": {
+        "failing_test_names": [
+          "test_closed_after_start_other_payload (benchmark_oracle_ready.IndependentReadyTests.test_closed_after_start_other_payload)",
+          "test_kill_after_different_boundary (benchmark_oracle_ready.IndependentReadyTests.test_kill_after_different_boundary)",
+          "test_kill_during_large_mixed_payload (benchmark_oracle_ready.IndependentReadyTests.test_kill_during_large_mixed_payload)"
+        ],
+        "marker_visible_during_write": true
+      },
+      "replay_equal": true,
+      "replay_success": false,
+      "slot": "engineering-v1-pilot-ready-pid-r0-lean-mcp",
+      "status": "not_solved",
+      "termination": "natural_end",
+      "tool_counts": {
+        "list_files": 1,
+        "read_file": 4,
+        "search_source": 2
+      },
+      "tool_errors": {}
+    },
+    {
+      "arm": "lean-cli",
+      "candidate_files": [],
+      "commands": [],
+      "fault": null,
+      "generations": 3,
+      "grade_counts": {
+        "failed": 3,
+        "passed": 0,
+        "skipped": 0,
+        "tests": 3
+      },
+      "grade_valid": true,
+      "graded": true,
+      "objections": [],
+      "replay_counts": {
+        "failed": 3,
+        "passed": 0,
+        "skipped": 0,
+        "tests": 3
+      },
+      "replay_diagnostics": {
+        "failing_test_names": [
+          "test_closed_after_start_other_payload (benchmark_oracle_ready.IndependentReadyTests.test_closed_after_start_other_payload)",
+          "test_kill_after_different_boundary (benchmark_oracle_ready.IndependentReadyTests.test_kill_after_different_boundary)",
+          "test_kill_during_large_mixed_payload (benchmark_oracle_ready.IndependentReadyTests.test_kill_during_large_mixed_payload)"
+        ],
+        "marker_visible_during_write": true
+      },
+      "replay_equal": true,
+      "replay_success": false,
+      "slot": "engineering-v1-pilot-ready-pid-r0-lean-cli",
+      "status": "not_solved",
+      "termination": "natural_end",
+      "tool_counts": {
+        "list_files": 1,
+        "read_file": 3
+      },
+      "tool_errors": {}
+    }
+  ]
+}

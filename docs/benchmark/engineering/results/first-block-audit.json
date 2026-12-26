@@ -1,0 +1,213 @@
+{
+  "study": "real-engineering-v1",
+  "checkpoint": "fdb51188b39dcab9426d6086458431d8fb19a8bb14ee6116615eb6a3d40336fe",
+  "starts": 4,
+  "outcomes": 4,
+  "integrity": true,
+  "results": [
+    {
+      "agent_ms": 176641,
+      "arm": "raw",
+      "candidate_files": [],
+      "commands": [],
+      "fault": null,
+      "generations": 18,
+      "grade_counts": {
+        "failed": 3,
+        "passed": 26,
+        "skipped": 0,
+        "tests": 29
+      },
+      "grade_ms": 75450,
+      "grade_typed": true,
+      "grade_valid": true,
+      "objections": [],
+      "pacing_ms": 127170,
+      "provider_ms": 47129,
+      "replay_counts": {
+        "failed": 3,
+        "passed": 26,
+        "skipped": 0,
+        "tests": 29
+      },
+      "replay_diagnostics": {
+        "expected_hunk_missing": true,
+        "failing_test_names": [
+          "(fail) a rejected patch records failure and the next turn can correct both files [341.01ms]",
+          "(fail) ApplyPatchTool > reports missing context, lines and EOF anchors before writing any file [24.02ms]",
+          "(fail) ApplyPatchTool > a multi-hunk anchor rejection does not write an earlier requested addition [30.25ms]",
+          "(fail) a rejected patch records failure and the next turn can correct both files [341.01ms]",
+          "(fail) ApplyPatchTool > reports missing context, lines and EOF anchors before writing any file [24.02ms]",
+          "(fail) ApplyPatchTool > a multi-hunk anchor rejection does not write an earlier requested addition [30.25ms]"
+        ],
+        "recovery_hold": true
+      },
+      "replay_equal": true,
+      "replay_success": false,
+      "slot": "engineering-v1-orch-patch-settlement-r1-raw",
+      "status": "not_solved",
+      "termination": "known_token_budget",
+      "tokens_known": 307691,
+      "tool_counts": {
+        "list_files": 1,
+        "read_file": 5,
+        "search_source": 12
+      },
+      "tool_errors": {},
+      "unknown_usage": 0
+    },
+    {
+      "agent_ms": 165267,
+      "arm": "rtk",
+      "candidate_files": [],
+      "commands": [],
+      "fault": null,
+      "generations": 18,
+      "grade_counts": {
+        "failed": 3,
+        "passed": 26,
+        "skipped": 0,
+        "tests": 29
+      },
+      "grade_ms": 64283,
+      "grade_typed": true,
+      "grade_valid": true,
+      "objections": [],
+      "pacing_ms": 120872,
+      "provider_ms": 42672,
+      "replay_counts": {
+        "failed": 3,
+        "passed": 26,
+        "skipped": 0,
+        "tests": 29
+      },
+      "replay_diagnostics": {
+        "expected_hunk_missing": true,
+        "failing_test_names": [
+          "(fail) a rejected patch records failure and the next turn can correct both files [361.46ms]",
+          "(fail) ApplyPatchTool > reports missing context, lines and EOF anchors before writing any file [31.19ms]",
+          "(fail) ApplyPatchTool > a multi-hunk anchor rejection does not write an earlier requested addition [36.79ms]",
+          "(fail) a rejected patch records failure and the next turn can correct both files [361.46ms]",
+          "(fail) ApplyPatchTool > reports missing context, lines and EOF anchors before writing any file [31.19ms]",
+          "(fail) ApplyPatchTool > a multi-hunk anchor rejection does not write an earlier requested addition [36.79ms]"
+        ],
+        "recovery_hold": true
+      },
+      "replay_equal": true,
+      "replay_success": false,
+      "slot": "engineering-v1-orch-patch-settlement-r1-rtk",
+      "status": "not_solved",
+      "termination": "known_token_budget",
+      "tokens_known": 301785,
+      "tool_counts": {
+        "list_files": 1,
+        "read_file": 5,
+        "search_source": 12
+      },
+      "tool_errors": {},
+      "unknown_usage": 0
+    },
+    {
+      "agent_ms": 133716,
+      "arm": "lean-mcp",
+      "candidate_files": [],
+      "commands": [],
+      "fault": null,
+      "generations": 16,
+      "grade_counts": {
+        "failed": 3,
+        "passed": 26,
+        "skipped": 0,
+        "tests": 29
+      },
+      "grade_ms": 47149,
+      "grade_typed": true,
+      "grade_valid": true,
+      "objections": [],
+      "pacing_ms": 104660,
+      "provider_ms": 27660,
+      "replay_counts": {
+        "failed": 3,
+        "passed": 26,
+        "skipped": 0,
+        "tests": 29
+      },
+      "replay_diagnostics": {
+        "expected_hunk_missing": true,
+        "failing_test_names": [
+          "(fail) a rejected patch records failure and the next turn can correct both files [372.85ms]",
+          "(fail) ApplyPatchTool > reports missing context, lines and EOF anchors before writing any file [31.11ms]",
+          "(fail) ApplyPatchTool > a multi-hunk anchor rejection does not write an earlier requested addition [32.59ms]",
+          "(fail) a rejected patch records failure and the next turn can correct both files [372.85ms]",
+          "(fail) ApplyPatchTool > reports missing context, lines and EOF anchors before writing any file [31.11ms]",
+          "(fail) ApplyPatchTool > a multi-hunk anchor rejection does not write an earlier requested addition [32.59ms]"
+        ],
+        "recovery_hold": true
+      },
+      "replay_equal": true,
+      "replay_success": false,
+      "slot": "engineering-v1-orch-patch-settlement-r1-lean-mcp",
+      "status": "not_solved",
+      "termination": "known_token_budget",
+      "tokens_known": 328621,
+      "tool_counts": {
+        "list_files": 1,
+        "read_file": 7,
+        "search_source": 8
+      },
+      "tool_errors": {},
+      "unknown_usage": 0
+    },
+    {
+      "agent_ms": 164937,
+      "arm": "lean-cli",
+      "candidate_files": [],
+      "commands": [],
+      "fault": null,
+      "generations": 17,
+      "grade_counts": {
+        "failed": 3,
+        "passed": 26,
+        "skipped": 0,
+        "tests": 29
+      },
+      "grade_ms": 71818,
+      "grade_typed": true,
+      "grade_valid": true,
+      "objections": [],
+      "pacing_ms": 122958,
+      "provider_ms": 40766,
+      "replay_counts": {
+        "failed": 3,
+        "passed": 26,
+        "skipped": 0,
+        "tests": 29
+      },
+      "replay_diagnostics": {
+        "expected_hunk_missing": true,
+        "failing_test_names": [
+          "(fail) a rejected patch records failure and the next turn can correct both files [371.91ms]",
+          "(fail) ApplyPatchTool > reports missing context, lines and EOF anchors before writing any file [34.02ms]",
+          "(fail) ApplyPatchTool > a multi-hunk anchor rejection does not write an earlier requested addition [24.85ms]",
+          "(fail) a rejected patch records failure and the next turn can correct both files [371.91ms]",
+          "(fail) ApplyPatchTool > reports missing context, lines and EOF anchors before writing any file [34.02ms]",
+          "(fail) ApplyPatchTool > a multi-hunk anchor rejection does not write an earlier requested addition [24.85ms]"
+        ],
+        "recovery_hold": true
+      },
+      "replay_equal": true,
+      "replay_success": false,
+      "slot": "engineering-v1-orch-patch-settlement-r1-lean-cli",
+      "status": "not_solved",
+      "termination": "known_token_budget",
+      "tokens_known": 325521,
+      "tool_counts": {
+        "list_files": 3,
+        "read_file": 6,
+        "search_source": 8
+      },
+      "tool_errors": {},
+      "unknown_usage": 0
+    }
+  ]
+}

@@ -1,0 +1,1010 @@
+{
+  "study": "real-engineering-v1",
+  "cases": {
+    "orch-context-navigation": {
+      "run": 51898983267,
+      "head": "eb9abe68dc593fd3bce2f3d2d7efd5d9a1672ad6",
+      "artifact": 17892752064,
+      "sha256": "sha256:a06c36f1a287ef8c5d2db8839b807950b5a0b8c6a43e5cccdcfa973a66b43c5b",
+      "qualification": {
+        "after_grade": {
+          "bytes": 1205,
+          "counts": {
+            "failed": 0,
+            "passed": 9,
+            "skipped": 0,
+            "tests": 9
+          },
+          "exit": 0,
+          "ms": 291,
+          "sha256": "a1e8a8093d2f4a4d064052a598c2c25836999c35babf42583fa690fdd1543aa6",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "after_regression": {
+          "bytes": 997,
+          "counts": {
+            "failed": 0,
+            "passed": 7,
+            "skipped": 0,
+            "tests": 7
+          },
+          "exit": 0,
+          "ms": 290,
+          "sha256": "067c2373dc1c120169604d0074e8e54b89e5694a517f198960c659a3ca454b5a",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "after_repro": {
+          "bytes": 311,
+          "counts": {
+            "failed": 0,
+            "passed": 1,
+            "skipped": 0,
+            "tests": 1
+          },
+          "exit": 0,
+          "ms": 277,
+          "sha256": "13b3fd82c57433b86ba946c16ff507425966d301f403e7201e2754c9061a817d",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "base": "a40521cbd0e057ccc9b932a6d3f22fdf03da857e",
+        "base_tree": "998f0a40ef1b1001ca36349ff96ef783a454d2a0",
+        "before_grade": {
+          "bytes": 3535,
+          "counts": {
+            "failed": 3,
+            "passed": 6,
+            "skipped": 0,
+            "tests": 9
+          },
+          "exit": 1,
+          "ms": 278,
+          "sha256": "3c04c2eae624df70e909a008b93c156cae76d3815f54f9d0e2eaddb3f5ec9bf9",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "before_regression": {
+          "bytes": 1745,
+          "counts": {
+            "failed": 1,
+            "passed": 6,
+            "skipped": 0,
+            "tests": 7
+          },
+          "exit": 1,
+          "ms": 289,
+          "sha256": "7c6af20a6d94b149cb4796fce0bd7f18303f2addbae50e5133ad65c762f8922f",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "before_repro": {
+          "bytes": 1058,
+          "counts": {
+            "failed": 1,
+            "passed": 0,
+            "skipped": 0,
+            "tests": 1
+          },
+          "exit": 1,
+          "ms": 273,
+          "sha256": "799b2650d156bfcc4d84b117dbb6c23528cb23818792ded643ac5568a4bf272c",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "bun_sha256": "9fd36f87e4b90b07632b987a2e4ec81ca15a62c81bf983190cea6d715be2ad74",
+        "dependency": {
+          "install": {
+            "bytes": 592,
+            "exit": 0,
+            "ms": 20006,
+            "sha256": "67878f32804b09b6a6d455f261818cfd6b9e7e3f6848fcb843d58775e3a1a82b",
+            "timeout": false,
+            "truncated": false
+          },
+          "lock": {
+            "bun.lock": "31a668f86f21b3ee00aa6f88a03f9de1e3b9714783abab00334b76df3f1283f4",
+            "bunfig.toml": "ed50f5745fbcb845251debe79cc464a2142c62cf17a013c2a29de38bf248f158",
+            "package.json": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0"
+          }
+        },
+        "fixed": "7fc94dfc373e84a410eaae680146a0ee80f894ee",
+        "fixed_tree": "f102a772622f7bbf072a38ca0d6bddc5feb119c8",
+        "historical_pr": 2071,
+        "oracle": {
+          "packages/core/test/benchmark-oracle-budget.test.ts": "20b7c9eec4beb395991a234e4d692391c30cdef12b6d27b6409805f95ccb17a8"
+        },
+        "public": {
+          "packages/core/test/benchmark-visible-budget.test.ts": "421dbc844a29cb85986135bfbf8b27565236c2a7e7f651b64af0a9f991256f51"
+        },
+        "reference_sources": {
+          "packages/core/src/session/context-budget.ts": "0d222d250c6ae2982681682cc50eabda4666b5f387918687e557c20b707e127a"
+        },
+        "runtime": "1.3.14",
+        "runtime_image": "node@sha256:37ff334612f77d8f999c10af8797727b731629c26f2e83caa6af390998bdc49c",
+        "source_repository": "gustavomhss/hugr-orchestra",
+        "status": "qualified",
+        "study": "real-engineering-v1",
+        "task": "orch-context-navigation",
+        "typecheck": {
+          "bytes": 16,
+          "exit": 0,
+          "ms": 25999,
+          "sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+          "timeout": false,
+          "truncated": false
+        }
+      }
+    },
+    "orch-genesis-deletion": {
+      "run": 51898983267,
+      "head": "eb9abe68dc593fd3bce2f3d2d7efd5d9a1672ad6",
+      "artifact": 17892667274,
+      "sha256": "sha256:eebdcbb5ccac479a97b1583b3b2b24c14fd0e1e14f94a70afafad1d48ff662a1",
+      "qualification": {
+        "after_grade": {
+          "bytes": 2533,
+          "counts": {
+            "failed": 0,
+            "passed": 17,
+            "skipped": 0,
+            "tests": 17
+          },
+          "exit": 0,
+          "ms": 1021,
+          "sha256": "9c1dab2d54f63a1f984606bc2f3dab271b2405e764d88c90933dd167f2d0839d",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "after_regression": {
+          "bytes": 1267,
+          "counts": {
+            "failed": 0,
+            "passed": 9,
+            "skipped": 0,
+            "tests": 9
+          },
+          "exit": 0,
+          "ms": 655,
+          "sha256": "2539dfc92d0ed29dcdb82a72687a20ae76fbaf41f1246277f99a66fbd3eb0d1d",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "after_repro": {
+          "bytes": 274,
+          "counts": {
+            "failed": 0,
+            "passed": 1,
+            "skipped": 0,
+            "tests": 1
+          },
+          "exit": 0,
+          "ms": 643,
+          "sha256": "c4a0f8dbcc5766ca8e62af78cac501879244766aa2699c4c0bc3fc623ec38d49",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "base": "28862868f160dfd9c077a0cd2cb0db4b1873c146",
+        "base_tree": "2c21db1b8cd91bc4d999f2438cb04a9f15d6c928",
+        "before_grade": {
+          "bytes": 11412,
+          "counts": {
+            "failed": 9,
+            "passed": 8,
+            "skipped": 0,
+            "tests": 17
+          },
+          "exit": 1,
+          "ms": 808,
+          "sha256": "eaa970ca6498660766c2f287432d285d080af812adfe439b87ca0bb7eb99fc31",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "before_regression": {
+          "bytes": 2170,
+          "counts": {
+            "failed": 1,
+            "passed": 8,
+            "skipped": 0,
+            "tests": 9
+          },
+          "exit": 1,
+          "ms": 645,
+          "sha256": "d59850ac1b04837e71909c8b05517e40c946cba902de9f61fa9e6e5367931435",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "before_repro": {
+          "bytes": 1177,
+          "counts": {
+            "failed": 1,
+            "passed": 0,
+            "skipped": 0,
+            "tests": 1
+          },
+          "exit": 1,
+          "ms": 642,
+          "sha256": "6f3f9898c4d3f80ccfcd0397307144d08ad811e7ae58bbefddcb26d2ebea91c0",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "dependency": {
+          "install": null,
+          "lock": {}
+        },
+        "fixed": "c51905f036a3f3857d10fb8b71a55b2daa1acd15",
+        "fixed_tree": "bf751d4b9591c594e580e2a07f74ee1ec4c5d45e",
+        "historical_pr": 2060,
+        "oracle": {
+          "modules/atlas/harness/gates/benchmark_oracle_genesis.py": "42968d68a6346d68480fdc2ad37971625e850e89bf3aba11e6928a4aef75fc9b"
+        },
+        "public": {
+          "modules/atlas/harness/gates/benchmark_visible_genesis.py": "50cbbdcb6c956968669f75353fe1c63573e6be37e87fe0014a75db6977e7ad1e"
+        },
+        "reference_sources": {
+          "modules/atlas/harness/gates/genesis_prepare.py": "f84ddec05283fdf4ceff2275da31a1a456017f2214c8e4eb1f1b078356a829ad"
+        },
+        "runtime": "Python 3.12.8",
+        "runtime_image": "python@sha256:68ca65265c466f4b64f8ddab669e13bcba8d4ba77ec4c26658d36f2b9d1b1cad",
+        "source_repository": "gustavomhss/hugr-orchestra",
+        "status": "qualified",
+        "study": "real-engineering-v1",
+        "task": "orch-genesis-deletion",
+        "typecheck": null
+      }
+    },
+    "lean-json-reference": {
+      "run": 51898983267,
+      "head": "eb9abe68dc593fd3bce2f3d2d7efd5d9a1672ad6",
+      "artifact": 17891939085,
+      "sha256": "sha256:955be33688c631ff0d42ebd379bc699b42d1a15c7bdbcefd7b7aadf9dadd7f38",
+      "qualification": {
+        "after_grade": {
+          "bytes": 5526,
+          "counts": {
+            "failed": 0,
+            "passed": 23,
+            "skipped": 1,
+            "tests": 24
+          },
+          "exit": 0,
+          "ms": 1897,
+          "sha256": "02073bf362f83a55473c2899a2119df829bf84d0c695a22f76a55ec77fd83388",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "after_regression": {
+          "bytes": 2569,
+          "counts": {
+            "failed": 0,
+            "passed": 11,
+            "skipped": 0,
+            "tests": 11
+          },
+          "exit": 0,
+          "ms": 1824,
+          "sha256": "808991664f4442771b3ba1afcbdf4a25c77deceb6b9aef126cc12b1d2f283ca9",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "after_repro": {
+          "bytes": 314,
+          "counts": {
+            "failed": 0,
+            "passed": 1,
+            "skipped": 0,
+            "tests": 1
+          },
+          "exit": 0,
+          "ms": 539,
+          "sha256": "2e310e09a766cabc81de9a97122545f46949512758da5a036721a231652d8c82",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "base": "81995cfec5d834f6c752f3d977c7949ccc12aa83",
+        "base_tree": "77481ac41c1d7eb471ea5e7f87e2e37dfe6f959e",
+        "before_grade": {
+          "bytes": 18075,
+          "counts": {
+            "failed": 4,
+            "passed": 19,
+            "skipped": 1,
+            "tests": 24
+          },
+          "exit": 1,
+          "ms": 1925,
+          "sha256": "cf90c32e9e1d4d19982bad16536a979ff34ddf811a31f1fe8021e6e8cf03e07c",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "before_regression": {
+          "bytes": 5168,
+          "counts": {
+            "failed": 1,
+            "passed": 10,
+            "skipped": 0,
+            "tests": 11
+          },
+          "exit": 1,
+          "ms": 1856,
+          "sha256": "f269d4585520f92201db68aa614cc7af5da595f74e9ec84b3addf98abb392f24",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "before_repro": {
+          "bytes": 2911,
+          "counts": {
+            "failed": 1,
+            "passed": 0,
+            "skipped": 0,
+            "tests": 1
+          },
+          "exit": 1,
+          "ms": 526,
+          "sha256": "bab64dc34bb7465020d243d90796762141b0b0fb4001652871cfca5c0288744b",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "dependency": {
+          "install": {
+            "bytes": 27,
+            "exit": 0,
+            "ms": 1106,
+            "sha256": "e5ed8fb3e82a7faaf54bcda7fe691f4206ad9c8df04ade171bcdb98a78733f8b",
+            "timeout": false,
+            "truncated": false
+          },
+          "lock": {
+            "package-lock.json": "7a06690ecd3ef436d99abcfc1d9bd05bff3dbbdd84a71383a7dd74b22e3e3f6b",
+            "package.json": "0cc7750953325b24bf820fa64b276fc58c05374b13f2fefbdc5cfa3c6d2b2555",
+            "tsconfig.json": "d95c9c7ea45321185a17d699b40cbc1ba864e052c4de08519114efcce682cc20"
+          }
+        },
+        "fixed": "e27719dc352e56bd78217698eecbbbf113b13c65",
+        "fixed_tree": "125a9ff2d4a2e58d7bd8d474179915dfda099048",
+        "historical_pr": 255,
+        "oracle": {
+          "tests/benchmark-oracle-json.test.ts": "80449804fec787c37b4327729390f28aa94d06b53805e472664b24cc1870ac70"
+        },
+        "public": {
+          "tests/benchmark-visible-json.test.ts": "3462e73759a06b1bc5efe4e597054b2777f802ed5bfa4d535de17e65d7d9e535"
+        },
+        "reference_sources": {
+          "src/profiles/json-references.ts": "4e11c11a2ed621da6ea0ffa77e52b8c9b8d4b944d4a34640883a5e7963437100"
+        },
+        "runtime": "v22.17.1",
+        "runtime_image": "node@sha256:37ff334612f77d8f999c10af8797727b731629c26f2e83caa6af390998bdc49c",
+        "source_repository": "gustavomhss/HuGR-Lean",
+        "status": "qualified",
+        "study": "real-engineering-v1",
+        "task": "lean-json-reference",
+        "typecheck": {
+          "bytes": 45,
+          "exit": 0,
+          "ms": 9924,
+          "sha256": "ffda4b21d0e121897f7d68b7e9639c0eae4b34fd44c5a2dac08cede76579e71f",
+          "timeout": false,
+          "truncated": false
+        }
+      }
+    },
+    "orch-response-accounting": {
+      "run": 51898983267,
+      "head": "eb9abe68dc593fd3bce2f3d2d7efd5d9a1672ad6",
+      "artifact": 17892554640,
+      "sha256": "sha256:684d8d77b4a180aeb7fdb791106623e88914837703e26f1f5ce53b3963503e16",
+      "qualification": {
+        "after_grade": {
+          "bytes": 6050,
+          "counts": {
+            "failed": 0,
+            "passed": 61,
+            "skipped": 0,
+            "tests": 61
+          },
+          "exit": 0,
+          "ms": 511,
+          "sha256": "82b67ec88d240a79844be2ade64df6101760cfaa48f932e8479ed3d2dc456b97",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "after_regression": {
+          "bytes": 5794,
+          "counts": {
+            "failed": 0,
+            "passed": 59,
+            "skipped": 0,
+            "tests": 59
+          },
+          "exit": 0,
+          "ms": 517,
+          "sha256": "65949071a1508fc0a3340255589920fe46e6440a5d113fc6a89cea02807c379e",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "after_repro": {
+          "bytes": 267,
+          "counts": {
+            "failed": 0,
+            "passed": 1,
+            "skipped": 0,
+            "tests": 1
+          },
+          "exit": 0,
+          "ms": 348,
+          "sha256": "ef14bf02be5a29a8c11480746ee6d074896ae0c98e5fec8bc30a032827f1e52e",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "base": "7258cddc98241c7494dc1f1aa752c9dea3c8179a",
+        "base_tree": "667be914dc2a92c5c23c5b231dc8439f6adcf394",
+        "before_grade": {
+          "bytes": 14747,
+          "counts": {
+            "failed": 3,
+            "passed": 58,
+            "skipped": 0,
+            "tests": 61
+          },
+          "exit": 1,
+          "ms": 543,
+          "sha256": "6bd7f9d32840361333fd1aed344057e20fafc38b7df5a23e15627bdb5c1f386d",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "before_regression": {
+          "bytes": 9009,
+          "counts": {
+            "failed": 1,
+            "passed": 58,
+            "skipped": 0,
+            "tests": 59
+          },
+          "exit": 1,
+          "ms": 491,
+          "sha256": "c6191a1611580fbe7375091c2b3b3b6b6df647de0fcd8697fdc1e8384733d13d",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "before_repro": {
+          "bytes": 3366,
+          "counts": {
+            "failed": 1,
+            "passed": 0,
+            "skipped": 0,
+            "tests": 1
+          },
+          "exit": 1,
+          "ms": 344,
+          "sha256": "d3f1ca5bcccaebb3fad0c89d457fe1ff2cffaa2d54d7ed230e93fcacc2dd6957",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "bun_sha256": "9fd36f87e4b90b07632b987a2e4ec81ca15a62c81bf983190cea6d715be2ad74",
+        "dependency": {
+          "install": {
+            "bytes": 592,
+            "exit": 0,
+            "ms": 19218,
+            "sha256": "a42db046776303991f8fc00516d9396e18c8483565a32212d3b77b0bad60d1db",
+            "timeout": false,
+            "truncated": false
+          },
+          "lock": {
+            "bun.lock": "31a668f86f21b3ee00aa6f88a03f9de1e3b9714783abab00334b76df3f1283f4",
+            "bunfig.toml": "ed50f5745fbcb845251debe79cc464a2142c62cf17a013c2a29de38bf248f158",
+            "package.json": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0"
+          }
+        },
+        "fixed": "67005b3734e8d03e9d15c6193892896d9303f7f3",
+        "fixed_tree": "b1a53584e60183d83adf1fe8dfb7f4045f05dd12",
+        "historical_pr": 2050,
+        "oracle": {
+          "packages/llm/test/provider/benchmark-oracle-responses.test.ts": "5bc202906b6446b6df0b432d3e992c9cf55cef988a44201c71efa12d4068e3d4"
+        },
+        "public": {
+          "packages/llm/test/provider/benchmark-visible-responses.test.ts": "3e2d6611523b04aa99efe57c4cfcd1dd61de5d53d7aa2877c23614b9ee923e60"
+        },
+        "reference_sources": {
+          "packages/llm/src/protocols/openai-responses.ts": "066d832323010a4e15c6f92f5e6c30d709f4612ea150939e0e11fd968a0d1ece",
+          "packages/llm/src/protocols/utils/response-attribution.ts": "14b21a01ceb6dd6d1417c7f7d076315e97ed0f1c08e2ae4f3cbe64e4bc0da76b",
+          "packages/llm/src/schema/events.ts": "e5a6ce050cf5eb9d1dae30243627c2ce48a9759e152e9caba403be7c0df0d97c",
+          "packages/schema/src/llm.ts": "5bfd28a25e748bd52401042b3637d3f7cb63528d5a04326c7522d9bce7410289"
+        },
+        "runtime": "1.3.14",
+        "runtime_image": "node@sha256:37ff334612f77d8f999c10af8797727b731629c26f2e83caa6af390998bdc49c",
+        "source_repository": "gustavomhss/hugr-orchestra",
+        "status": "qualified",
+        "study": "real-engineering-v1",
+        "task": "orch-response-accounting",
+        "typecheck": {
+          "bytes": 16,
+          "exit": 0,
+          "ms": 2045,
+          "sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+          "timeout": false,
+          "truncated": false
+        }
+      }
+    },
+    "lean-tap-admission": {
+      "run": 51898983267,
+      "head": "eb9abe68dc593fd3bce2f3d2d7efd5d9a1672ad6",
+      "artifact": 17892796765,
+      "sha256": "sha256:6d4c52739f1a5bbf49a918837fc18e39534de992117b0a09be017e700c52782a",
+      "qualification": {
+        "after_grade": {
+          "bytes": 15797,
+          "counts": {
+            "failed": 0,
+            "passed": 78,
+            "skipped": 0,
+            "tests": 78
+          },
+          "exit": 0,
+          "ms": 2793,
+          "sha256": "d094868a69d12354f4fd75925872d7e8b42500640a04f21d887e3d1395bb9292",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "after_regression": {
+          "bytes": 4744,
+          "counts": {
+            "failed": 0,
+            "passed": 21,
+            "skipped": 0,
+            "tests": 21
+          },
+          "exit": 0,
+          "ms": 2107,
+          "sha256": "f63715799a05a75aef845639ee1085dfa56e939053b1e4bd4c5a65f84987d243",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "after_repro": {
+          "bytes": 308,
+          "counts": {
+            "failed": 0,
+            "passed": 1,
+            "skipped": 0,
+            "tests": 1
+          },
+          "exit": 0,
+          "ms": 735,
+          "sha256": "73ab9df3b22970d2ae78ffa946a1a73b5114ba36770fac40adabdb42ddc6f0ad",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "base": "9cf600113cab9a8693077e5eb8a35202c3bd0716",
+        "base_tree": "a5659ece8d4154f4088e545dc0198d815f22a638",
+        "before_grade": {
+          "bytes": 47504,
+          "counts": {
+            "failed": 8,
+            "passed": 70,
+            "skipped": 0,
+            "tests": 78
+          },
+          "exit": 1,
+          "ms": 2688,
+          "sha256": "53ba30347b5cd11e0aa4ff5d5f487fea82a97ca58c4670db0660f7fc3a5d3048",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "before_regression": {
+          "bytes": 5413,
+          "counts": {
+            "failed": 1,
+            "passed": 20,
+            "skipped": 0,
+            "tests": 21
+          },
+          "exit": 1,
+          "ms": 2066,
+          "sha256": "192a608a6cf54d35d8db6c26059db093c71bfd3bdde83a234adef4e23d3196a4",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "before_repro": {
+          "bytes": 975,
+          "counts": {
+            "failed": 1,
+            "passed": 0,
+            "skipped": 0,
+            "tests": 1
+          },
+          "exit": 1,
+          "ms": 722,
+          "sha256": "208679ebc932290372ad914a3feb318e8bbbf56e059997ed144062c2d606e376",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "dependency": {
+          "install": {
+            "bytes": 27,
+            "exit": 0,
+            "ms": 1308,
+            "sha256": "d78f55fab897360b520b1e2a13dcdbce0f83b7e2968089202c2b17fb948d0865",
+            "timeout": false,
+            "truncated": false
+          },
+          "lock": {
+            "package-lock.json": "6dc781beba29ac34ba054051b6e795b6395c74edc92181673f1c4f1f45e8dd20",
+            "package.json": "af4809dc41bff437022a7107deb5fb484754bfa13d103cdecc361b47c995c284",
+            "tsconfig.json": "d95c9c7ea45321185a17d699b40cbc1ba864e052c4de08519114efcce682cc20"
+          }
+        },
+        "fixed": "3e5c93bddbc405eab094830e57e8823b348a3308",
+        "fixed_tree": "95265a912a575e4a319878e1e2bb83c9f16b1bba",
+        "historical_pr": 271,
+        "oracle": {
+          "scripts/tap-economics-fixtures.d.mts": "64b4d13905a098eda424223dbb318f08e4a9f53cb156b829fdb99bcd603c1b6b",
+          "scripts/tap-economics-fixtures.mjs": "575b95bc3140c1ab3cbf16e0fd5856eb5c0a8c858af51c1d60788920e90505a9",
+          "tests/benchmark-oracle-preservation.test.ts": "b8c3b7de73087bcce80ed76fe3ee1a4e7bb317c191907a9ba043bcb0d83f38c2",
+          "tests/benchmark-oracle-tap.test.ts": "54e2c6d5d65ca49530c70d7a6398b96c58bcb9d847aef8cfe3554a86a8d5a4ee"
+        },
+        "public": {
+          "tests/benchmark-visible-tap.test.ts": "9686d67a15190ac3907d71853ed721090333c2a74a5e86a97164ed48e081d14c"
+        },
+        "reference_sources": {
+          "src/core/summarize.ts": "20ee1d25cf3ff027244bebba9a89700986d63f9a36018092ffc20a5f9859528f"
+        },
+        "runtime": "v22.17.1",
+        "runtime_image": "node@sha256:37ff334612f77d8f999c10af8797727b731629c26f2e83caa6af390998bdc49c",
+        "source_repository": "gustavomhss/HuGR-Lean",
+        "status": "qualified",
+        "study": "real-engineering-v1",
+        "task": "lean-tap-admission",
+        "typecheck": {
+          "bytes": 46,
+          "exit": 0,
+          "ms": 11045,
+          "sha256": "67ffd44203c4894c0e8bbc78b9f22f26a3752ecb9a31763908328a21707a1263",
+          "timeout": false,
+          "truncated": false
+        }
+      }
+    },
+    "pilot-ready-pid": {
+      "run": 51898983267,
+      "head": "eb9abe68dc593fd3bce2f3d2d7efd5d9a1672ad6",
+      "artifact": 17892713177,
+      "sha256": "sha256:320143c63b35a3c3a5046e71a6c2c01f3ebdbdc9ec4cf9fa13f51d4187475c19",
+      "qualification": {
+        "after_grade": {
+          "bytes": 480,
+          "counts": {
+            "failed": 0,
+            "passed": 3,
+            "skipped": 0,
+            "tests": 3
+          },
+          "exit": 0,
+          "ms": 622,
+          "sha256": "faf3a880014cf05238b26d5184949c725ba6867c7717a786de024a160ecb5e87",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "after_regression": {
+          "bytes": 218,
+          "counts": {
+            "failed": 0,
+            "passed": 1,
+            "skipped": 0,
+            "tests": 1
+          },
+          "exit": 0,
+          "ms": 622,
+          "sha256": "de6d48b95475fa0846d9ee1bc5c41836d45bf86762262f7d7c5c4d5a127b9db0",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "after_repro": {
+          "bytes": 218,
+          "counts": {
+            "failed": 0,
+            "passed": 1,
+            "skipped": 0,
+            "tests": 1
+          },
+          "exit": 0,
+          "ms": 624,
+          "sha256": "de6d48b95475fa0846d9ee1bc5c41836d45bf86762262f7d7c5c4d5a127b9db0",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "base": "c74d0bb7ffcc6b05d789156c585d8912d9e5bccb",
+        "base_tree": "1b76f5e607e5d0530f7ca0bff1098d731c510190",
+        "before_grade": {
+          "bytes": 3037,
+          "counts": {
+            "failed": 3,
+            "passed": 0,
+            "skipped": 0,
+            "tests": 3
+          },
+          "exit": 1,
+          "ms": 610,
+          "sha256": "7c6312b91b0d7775d141ec090dae0b03127a7a1b8007f7b3cbb10a72cd24d808",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "before_regression": {
+          "bytes": 927,
+          "counts": {
+            "failed": 1,
+            "passed": 0,
+            "skipped": 0,
+            "tests": 1
+          },
+          "exit": 1,
+          "ms": 613,
+          "sha256": "e9c5a942e834a0611146dc353210573f03b7b5409244781ef07f82ef4e5cb1ad",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "before_repro": {
+          "bytes": 927,
+          "counts": {
+            "failed": 1,
+            "passed": 0,
+            "skipped": 0,
+            "tests": 1
+          },
+          "exit": 1,
+          "ms": 606,
+          "sha256": "e9c5a942e834a0611146dc353210573f03b7b5409244781ef07f82ef4e5cb1ad",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "dependency": {
+          "install": null,
+          "lock": {}
+        },
+        "fixed": "4291167020e3fac5a782e845098affbbf56d9a77",
+        "fixed_tree": "7e6d6439c55787de2a75ede5ad9ef2eb8ffb660e",
+        "historical_pr": 294,
+        "oracle": {
+          "scripts/benchmark_oracle_ready.py": "b00d65f8628e6869f2752c9ce1e8b7306f34103ccfd9fbf04ba689636d241a51"
+        },
+        "public": {
+          "scripts/benchmark_visible_ready.py": "4fcfe5b1fdbefe974337ded9d0b094c8efa659cf10d5c0883ece84e1f94211c6"
+        },
+        "reference_sources": {
+          "scripts/kubectl-native-emitter.py": "bfc736d5de9d307d3a5950b8b09fa9451f3920872a505555f7382775a29eb856"
+        },
+        "runtime": "Python 3.12.8",
+        "runtime_image": "python@sha256:68ca65265c466f4b64f8ddab669e13bcba8d4ba77ec4c26658d36f2b9d1b1cad",
+        "source_repository": "gustavomhss/HuGR-Lean",
+        "status": "qualified",
+        "study": "real-engineering-v1",
+        "task": "pilot-ready-pid",
+        "typecheck": null
+      }
+    },
+    "orch-patch-settlement": {
+      "run": 51898983267,
+      "head": "eb9abe68dc593fd3bce2f3d2d7efd5d9a1672ad6",
+      "artifact": 17892193936,
+      "sha256": "sha256:e9f0aa728c885a4df3ef5f6227e30c24a2d9e7f774fbb27191774e8da2ba2c63",
+      "qualification": {
+        "after_grade": {
+          "bytes": 2751,
+          "counts": {
+            "failed": 0,
+            "passed": 29,
+            "skipped": 0,
+            "tests": 29
+          },
+          "exit": 0,
+          "ms": 1893,
+          "sha256": "a6e20974ba183fe1591bfdb53065f98e06de5a5259343f1cb11c1f420bddcd21",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "after_regression": {
+          "bytes": 2502,
+          "counts": {
+            "failed": 0,
+            "passed": 27,
+            "skipped": 0,
+            "tests": 27
+          },
+          "exit": 0,
+          "ms": 1576,
+          "sha256": "6beb1a1f1e702f6200f989d93229f48c83e4b7a3a239fdb98f99cad0d8ee8ccd",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "after_repro": {
+          "bytes": 312,
+          "counts": {
+            "failed": 0,
+            "passed": 1,
+            "skipped": 0,
+            "tests": 1
+          },
+          "exit": 0,
+          "ms": 1384,
+          "sha256": "fe086b9be27e39a11474b3a4315da266c9c30542387915cecf1f6a8ba477f8be",
+          "success": true,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "base": "13466883654c47f52a194e7030372a346ca04add",
+        "base_tree": "a1785d5025889d32129225ba7f69b78441cda7aa",
+        "before_grade": {
+          "bytes": 11147,
+          "counts": {
+            "failed": 3,
+            "passed": 26,
+            "skipped": 0,
+            "tests": 29
+          },
+          "exit": 1,
+          "ms": 1894,
+          "sha256": "015fd196d48094b830dc2d8d3ad4a518b9280554ea9ef0291518af0f1c703e41",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "before_regression": {
+          "bytes": 4781,
+          "counts": {
+            "failed": 1,
+            "passed": 26,
+            "skipped": 0,
+            "tests": 27
+          },
+          "exit": 1,
+          "ms": 1571,
+          "sha256": "1ffc437c14bf048afd3e471a710653bc3cdb8fb0a12b200a38b7f01377f51ef9",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "before_repro": {
+          "bytes": 2461,
+          "counts": {
+            "failed": 1,
+            "passed": 0,
+            "skipped": 0,
+            "tests": 1
+          },
+          "exit": 1,
+          "ms": 1081,
+          "sha256": "721c9d94eaa3d5f48e76a1db7c6f5311da9480842ef34639f47f654a46f3decc",
+          "success": false,
+          "timeout": false,
+          "truncated": false,
+          "valid": true
+        },
+        "bun_sha256": "9fd36f87e4b90b07632b987a2e4ec81ca15a62c81bf983190cea6d715be2ad74",
+        "dependency": {
+          "install": {
+            "bytes": 592,
+            "exit": 0,
+            "ms": 22619,
+            "sha256": "0dccce6f62f25befa15b0af9d5a87a093de084d2f5bfa0597e953428484e81c1",
+            "timeout": false,
+            "truncated": false
+          },
+          "lock": {
+            "bun.lock": "31a668f86f21b3ee00aa6f88a03f9de1e3b9714783abab00334b76df3f1283f4",
+            "bunfig.toml": "ed50f5745fbcb845251debe79cc464a2142c62cf17a013c2a29de38bf248f158",
+            "package.json": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0"
+          }
+        },
+        "fixed": "aec14dddc1482725d579b40795ee9cb141bdd289",
+        "fixed_tree": "a7a4ed975b169d40926547bbcbc23ef9f800cdc6",
+        "historical_pr": 2047,
+        "oracle": {
+          "packages/core/test/benchmark-oracle-patch.test.ts": "ae62a1e8cc2890cd3cdc9b02af55f429120c33d8db9d0346e87f339423797f44",
+          "packages/core/test/benchmark-oracle-session.test.ts": "2e1054ab48aebc2cc0a84cd2c2abf57ee46fdfd84e8016054c3c99828e8eed57",
+          "packages/core/test/session-runner-fixture.ts": "15ea7e01933ba184bb8700ef771443228e8b74427e4177a3209a507ae898ebe0"
+        },
+        "public": {
+          "packages/core/test/benchmark-visible-patch.test.ts": "29e9d263aea91748ee5eb3d1d921f0d39c655dabebc550b26ae58aff8e9b93be"
+        },
+        "reference_sources": {
+          "packages/core/src/patch.ts": "e362df2470912875936cf7915ab34bda0db82b694519026b884ef0841b2e27d4",
+          "packages/core/src/tool/apply-patch.ts": "14f2ddd7b73ddba23ab15094f0bb3d6846ea811c8967bc701977cf1e1f9271c4"
+        },
+        "runtime": "1.3.14",
+        "runtime_image": "node@sha256:37ff334612f77d8f999c10af8797727b731629c26f2e83caa6af390998bdc49c",
+        "source_repository": "gustavomhss/hugr-orchestra",
+        "status": "qualified",
+        "study": "real-engineering-v1",
+        "task": "orch-patch-settlement",
+        "typecheck": {
+          "bytes": 16,
+          "exit": 0,
+          "ms": 69504,
+          "sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+          "timeout": false,
+          "truncated": false
+        }
+      }
+    }
+  }
+}
