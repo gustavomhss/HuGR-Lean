@@ -1,0 +1,300 @@
+{
+  "head": "0c53505867ef8b77b02d80043edcd9092896ae47",
+  "lean": {
+    "started": false
+  },
+  "manifest": [
+    {
+      "digest": "sha256:9dacbc69c810ddef583666b10685d69451cf4589f23fa287d38a7c2b25d63b9e",
+      "expires_at": "2027-03-26T16:05:24Z",
+      "id": 17922191495,
+      "name": "nemotron-competency-final-51972586812",
+      "size": 4608
+    },
+    {
+      "digest": "sha256:5e3c07c985d5e5f513a1820f8dc8e7ebe6e65dc12f9f7e1b824ad02c18723fbd",
+      "expires_at": "2027-03-26T16:05:24Z",
+      "id": 17922056082,
+      "name": "nemotron-competency-raw-start-51972586812",
+      "size": 702
+    },
+    {
+      "digest": "sha256:0ace6bbb405b5ef89bfcb3fbcfd550c3d0a0488dfa245997824bea538c449192",
+      "expires_at": "2027-03-26T16:05:24Z",
+      "id": 17922051196,
+      "name": "nemotron-competency-qualification-51972586812",
+      "size": 2470
+    },
+    {
+      "digest": "sha256:42370e8df0d5d0954f380504f6dfd4d3284eeff23880cd6a135b3c34c6f0861f",
+      "expires_at": "2027-03-26T16:05:24Z",
+      "id": 17921249449,
+      "name": "nemotron-competency-raw-outcome-51972586812",
+      "size": 1480
+    }
+  ],
+  "qualification": {
+    "baseline": {
+      "hidden": {
+        "cancelled": 0,
+        "exit": 1,
+        "fail": 10,
+        "pass": 2,
+        "skip": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "a1809db003e6c90b38c5bd874a4a8d4c54ad419668b2192d4eb383261c8fd1d0",
+        "tests": 12
+      },
+      "passed": false,
+      "public": {
+        "cancelled": 0,
+        "exit": 1,
+        "fail": 1,
+        "pass": 12,
+        "skip": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "fd8df29413e861d2156c953b3cebca6f157fb5758d57904602efeca9bca5c3fe",
+        "tests": 13
+      },
+      "typecheck": 0
+    },
+    "controls": {
+      "lean": {
+        "bytes_after": 187,
+        "bytes_before": 3085,
+        "model_bound_hash": "6098ca96c1c46525c40ca3292d00985196154dd0c4d006f1a83b28921a75db08",
+        "recovery_verified": true,
+        "tool_counts": {
+          "bash": {
+            "completed": 1,
+            "other": 0
+          },
+          "edit": {
+            "completed": 1,
+            "other": 0
+          }
+        }
+      },
+      "raw": {
+        "bytes_after": 3084,
+        "bytes_before": 3084,
+        "model_bound_hash": "14f293a7b871fcad9685fdcb382f7851eb727de91e95f69fce37168dccb64ae8",
+        "recovery_verified": false,
+        "tool_counts": {
+          "bash": {
+            "completed": 1,
+            "other": 0
+          },
+          "edit": {
+            "completed": 1,
+            "other": 0
+          }
+        }
+      }
+    },
+    "reference": {
+      "hidden": {
+        "cancelled": 0,
+        "exit": 0,
+        "fail": 0,
+        "pass": 12,
+        "skip": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "5507dd61a5fb9a50fae9edddbe566c507f3bb92438967712602b9aaf5dd5e97a",
+        "tests": 12
+      },
+      "passed": true,
+      "public": {
+        "cancelled": 0,
+        "exit": 0,
+        "fail": 0,
+        "pass": 13,
+        "skip": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "d1935930268130e14fc639237213c573e7383943057ea9249e93dbb50e8f45ec",
+        "tests": 13
+      },
+      "typecheck": 0
+    }
+  },
+  "raw": {
+    "actual_outbound": 4,
+    "attempts": [
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798301374-AgHB6XXeBZ6HPd5mnaDD",
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "number": 1,
+        "provider": "Nvidia",
+        "provider_ms": 1280,
+        "tool_messages": [],
+        "tool_names": [
+          "read"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 68,
+          "cost": 0,
+          "prompt_tokens": 6166,
+          "total_tokens": 6234
+        }
+      },
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798301379-SCCjkqqoUBYeihN49Vkt",
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "number": 2,
+        "provider": "Nvidia",
+        "provider_ms": 1503,
+        "tool_messages": [
+          {
+            "bytes": 321,
+            "sha256": "61b84c24a4653d0d1d4d0b5216bb276a8dcb0ae4d1049f8e34817c071df87ab0"
+          }
+        ],
+        "tool_names": [
+          "read",
+          "read",
+          "read"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 93,
+          "cost": 0,
+          "prompt_tokens": 6349,
+          "total_tokens": 6442
+        }
+      },
+      {
+        "finish": "tool_calls",
+        "id": "gen-1798301384-zGMPK38PrNKUZwePEqqL",
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "number": 3,
+        "provider": "Nvidia",
+        "provider_ms": 2458,
+        "tool_messages": [
+          {
+            "bytes": 321,
+            "sha256": "61b84c24a4653d0d1d4d0b5216bb276a8dcb0ae4d1049f8e34817c071df87ab0"
+          },
+          {
+            "bytes": 133,
+            "sha256": "5dbe4ff574ab5899d975e911d473e0c3e311f162b7843d588019921949655a1b"
+          },
+          {
+            "bytes": 3017,
+            "sha256": "cacb4202ec7362560a823266a85ccc06192f6ba450aebfa74c4e96d7d132d583"
+          },
+          {
+            "bytes": 2495,
+            "sha256": "9dc2c9d98a9ed3d164cfc0cb381e736cfff79c37154fd7744b20f9d2bb907841"
+          }
+        ],
+        "tool_names": [
+          "read",
+          "read",
+          "read"
+        ],
+        "type": "call",
+        "usage": {
+          "completion_tokens": 114,
+          "cost": 0,
+          "prompt_tokens": 8215,
+          "total_tokens": 8329
+        }
+      },
+      {
+        "blocked": "TimeoutError",
+        "number": 4,
+        "tool_messages": [
+          {
+            "bytes": 321,
+            "sha256": "61b84c24a4653d0d1d4d0b5216bb276a8dcb0ae4d1049f8e34817c071df87ab0"
+          },
+          {
+            "bytes": 133,
+            "sha256": "5dbe4ff574ab5899d975e911d473e0c3e311f162b7843d588019921949655a1b"
+          },
+          {
+            "bytes": 3017,
+            "sha256": "cacb4202ec7362560a823266a85ccc06192f6ba450aebfa74c4e96d7d132d583"
+          },
+          {
+            "bytes": 2495,
+            "sha256": "9dc2c9d98a9ed3d164cfc0cb381e736cfff79c37154fd7744b20f9d2bb907841"
+          },
+          {
+            "bytes": 13142,
+            "sha256": "0b753f61fbb63ceb3a8b11d417079973dd8468971cc993e9e8cecde7d39a9bb7"
+          },
+          {
+            "bytes": 13025,
+            "sha256": "20d4c96a88c22e5acae6921fdb6e86c030c50a00aec0bce02f6565ae34eb6e3f"
+          },
+          {
+            "bytes": 914,
+            "sha256": "4b2a18ad6e13152e791d48396f44db44a6e81a1c4548d559cf3d84f5e563f364"
+          }
+        ],
+        "type": "call"
+      }
+    ],
+    "edit_observed": false,
+    "gate": {
+      "quota": {
+        "limit": 1000,
+        "remaining": 102,
+        "used": 898
+      },
+      "required": 60,
+      "route": {
+        "context_length": 1000000,
+        "model_id": "nvidia/nemotron-3.5-lightning:free",
+        "name": "Nvidia | nvidia/nemotron-3.5-lightning-20260807:free",
+        "pricing": {
+          "completion": "0",
+          "discount": 0,
+          "prompt": "0"
+        },
+        "provider_name": "Nvidia",
+        "status": 0,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "temperature",
+          "max_tokens",
+          "seed",
+          "top_p",
+          "tools",
+          "tool_choice"
+        ],
+        "tag": "nvidia/nvfp4",
+        "uptime_last_1d": 100,
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100
+      },
+      "status": "ready",
+      "type": "gate"
+    },
+    "local_refusals": 5,
+    "passed": false,
+    "public_success_reaches_model": false,
+    "scope_valid": false,
+    "seconds": 237.168,
+    "tool_counts": {
+      "read": {
+        "completed": 7,
+        "other": 0
+      }
+    },
+    "usage": {
+      "actual_outbound": 4,
+      "known_cost": 0,
+      "known_tokens": 21005,
+      "unknown_usage": 1
+    }
+  },
+  "run": 51972586812,
+  "scored": 0,
+  "verified": true
+}
