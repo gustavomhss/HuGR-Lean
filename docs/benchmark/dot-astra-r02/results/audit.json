@@ -1,0 +1,348 @@
+{
+  "grade": {
+    "base": "ea3e3d732a793d7fa0662f59844a4b0996c57851",
+    "base_tree": "c7968579baf4fd7185a8c29662424ce622136a25",
+    "candidate_sha256": "ce023b3dea13b5e46e170fd2edd74b725911818b3874812d767b1ffc28c88401",
+    "dependency": {
+      "install": {
+        "bytes": 592,
+        "exit": 0,
+        "ms": 30021,
+        "sha256": "fe436ce59d175e961058f2d9c0a715b5f97f067649a4e961abfda178caafc550",
+        "timeout": false,
+        "truncated": false
+      },
+      "lock": {
+        "bun.lock": "31a668f86f21b3ee00aa6f88a03f9de1e3b9714783abab00334b76df3f1283f4",
+        "bunfig.toml": "ed50f5745fbcb845251debe79cc464a2142c62cf17a013c2a29de38bf248f158",
+        "package.json": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0"
+      }
+    },
+    "head": "4172e6f721fe0107559a878f898fb9556744bb6d",
+    "hidden": {
+      "bytes": 970,
+      "counts": {
+        "failed": 0,
+        "passed": 8,
+        "skipped": 0,
+        "tests": 8
+      },
+      "exit": 0,
+      "ms": 2139,
+      "sha256": "1e475d297a3e9e84708a94dd156b693c451ec01907c4f20ce4ac1eab6dce1319",
+      "success": true,
+      "timeout": false,
+      "truncated": false,
+      "valid": true
+    },
+    "image": "node@sha256:37ff334612f77d8f999c10af8797727b731629c26f2e83caa6af390998bdc49c",
+    "mode": "grade",
+    "oracle": {
+      "packages/core/test/benchmark-oracle-board.test.ts": "755ed1a52971b76644c2c4e7006aa3030f7cec58f6b46256c509fa0852af9e7e"
+    },
+    "passed": true,
+    "patch_sha256": "e472091bcf462dbc0aaad30f83f9d6bdd1c766a1cc2e9ed4fc6a1caf489eb90e",
+    "public": {
+      "bytes": 971,
+      "counts": {
+        "failed": 0,
+        "passed": 8,
+        "skipped": 0,
+        "tests": 8
+      },
+      "exit": 0,
+      "ms": 2205,
+      "sha256": "210ad68698f90c4731e68f2bb3bb62554b750d63ee1c272fd860d311457801a7",
+      "success": true,
+      "timeout": false,
+      "truncated": false,
+      "valid": true
+    },
+    "public_fixture": {
+      "packages/core/test/benchmark-visible-board.test.ts": "71df9e50c498521dcf0b6cd640c59e55b54c8f72228def22e1031e68301a6a20"
+    },
+    "public_passed": true,
+    "request": {
+      "baseline_sha256": "8e5705412a557fccc4479f64145eca516b4137a00514e32885b2a790cfc30a1a",
+      "candidate_sha256": "ce023b3dea13b5e46e170fd2edd74b725911818b3874812d767b1ffc28c88401",
+      "expected_hidden": {
+        "failed": 0,
+        "passed": 8,
+        "skipped": 0,
+        "tests": 8
+      },
+      "expected_public": {
+        "failed": 0,
+        "passed": 8,
+        "skipped": 0,
+        "tests": 8
+      },
+      "mode": "grade",
+      "nonce": "r02-hidden-grade-1",
+      "ordinal": 1,
+      "public_run": 52004763765,
+      "solver_finished_utc": "2026-12-26T20:37:03.566Z",
+      "task": "opaque-R02"
+    },
+    "run": "52005295586",
+    "source_sha256": "8e5705412a557fccc4479f64145eca516b4137a00514e32885b2a790cfc30a1a",
+    "typecheck": {
+      "bytes": 16,
+      "exit": 0,
+      "ms": 58622,
+      "sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+      "timeout": false,
+      "truncated": false
+    }
+  },
+  "manifest": [
+    {
+      "digest": "sha256:b8406ccbfddb1f4da54f79a14e43d757bef9f3d8914a0087c104a1d64f2e29b5",
+      "expires_at": "2027-03-26T20:27:01Z",
+      "head": "ae56b3294889307510d1171916b888e24c40f5b4",
+      "id": 17933444898,
+      "name": "dot-astra-r02-offline-52004079092",
+      "run": 52004079092,
+      "size": 1299
+    },
+    {
+      "digest": "sha256:8b76f2291ebe9c5d838bbd1437577451d6e5661f808c9e76d239f271852a64d0",
+      "expires_at": "2027-03-26T20:32:48Z",
+      "head": "aae133793763345c9138f681c7717746c207278b",
+      "id": 17933669845,
+      "name": "dot-astra-r02-public-52004763765",
+      "run": 52004763765,
+      "size": 1549
+    },
+    {
+      "digest": "sha256:d0036df173983e6991b09f923a3e175db3c8aec781b84092afd084a8fc168316",
+      "expires_at": "2027-03-26T20:37:17Z",
+      "head": "4172e6f721fe0107559a878f898fb9556744bb6d",
+      "id": 17933962353,
+      "name": "dot-astra-r02-grade-52005295586",
+      "run": 52005295586,
+      "size": 1277
+    }
+  ],
+  "native_agent": {
+    "count": 2,
+    "model_requested": "gpt-6.2-astra",
+    "reviewer_count": 1,
+    "solver_count": 1,
+    "total_model_tokens": null
+  },
+  "public": {
+    "base": "ea3e3d732a793d7fa0662f59844a4b0996c57851",
+    "base_tree": "c7968579baf4fd7185a8c29662424ce622136a25",
+    "candidate_sha256": "ce023b3dea13b5e46e170fd2edd74b725911818b3874812d767b1ffc28c88401",
+    "dependency": {
+      "install": {
+        "bytes": 592,
+        "exit": 0,
+        "ms": 28243,
+        "sha256": "24b776a6ca3455a22e15c44ca07be88ed6239315c1caa53230f1ba5f605276e3",
+        "timeout": false,
+        "truncated": false
+      },
+      "lock": {
+        "bun.lock": "31a668f86f21b3ee00aa6f88a03f9de1e3b9714783abab00334b76df3f1283f4",
+        "bunfig.toml": "ed50f5745fbcb845251debe79cc464a2142c62cf17a013c2a29de38bf248f158",
+        "package.json": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0"
+      }
+    },
+    "head": "aae133793763345c9138f681c7717746c207278b",
+    "image": "node@sha256:37ff334612f77d8f999c10af8797727b731629c26f2e83caa6af390998bdc49c",
+    "mode": "public",
+    "patch_sha256": "e472091bcf462dbc0aaad30f83f9d6bdd1c766a1cc2e9ed4fc6a1caf489eb90e",
+    "public": {
+      "bytes": 971,
+      "counts": {
+        "failed": 0,
+        "passed": 8,
+        "skipped": 0,
+        "tests": 8
+      },
+      "exit": 0,
+      "ms": 2225,
+      "sha256": "373b443ec966553fe492bb383151ac20da689790389650354eaa442ccb550c27",
+      "success": true,
+      "timeout": false,
+      "truncated": false,
+      "valid": true
+    },
+    "public_fixture": {
+      "packages/core/test/benchmark-visible-board.test.ts": "71df9e50c498521dcf0b6cd640c59e55b54c8f72228def22e1031e68301a6a20"
+    },
+    "public_passed": true,
+    "request": {
+      "baseline_sha256": "8e5705412a557fccc4479f64145eca516b4137a00514e32885b2a790cfc30a1a",
+      "candidate_sha256": "ce023b3dea13b5e46e170fd2edd74b725911818b3874812d767b1ffc28c88401",
+      "mode": "public",
+      "nonce": "r02-public-1",
+      "ordinal": 1,
+      "task": "opaque-R02"
+    },
+    "run": "52004763765",
+    "solver_output_truncated": false,
+    "source_sha256": "8e5705412a557fccc4479f64145eca516b4137a00514e32885b2a790cfc30a1a"
+  },
+  "qualification": {
+    "base": "ea3e3d732a793d7fa0662f59844a4b0996c57851",
+    "base_tree": "c7968579baf4fd7185a8c29662424ce622136a25",
+    "baseline_hidden": {
+      "bytes": 11419,
+      "counts": {
+        "failed": 2,
+        "passed": 6,
+        "skipped": 0,
+        "tests": 8
+      },
+      "exit": 1,
+      "ms": 1294,
+      "sha256": "b758e554b544c6fc842fea374899500645d171f9b4af6224a84ba37e8e46b1c1",
+      "success": false,
+      "timeout": false,
+      "truncated": false,
+      "valid": true
+    },
+    "baseline_public": {
+      "bytes": 5424,
+      "counts": {
+        "failed": 1,
+        "passed": 7,
+        "skipped": 0,
+        "tests": 8
+      },
+      "exit": 1,
+      "ms": 1343,
+      "sha256": "3327f5926d8faca013a59244c4d927a6c376f4e4978c2bfa0410d2734e706406",
+      "success": false,
+      "timeout": false,
+      "truncated": false,
+      "valid": true
+    },
+    "dependency": {
+      "install": {
+        "bytes": 591,
+        "exit": 0,
+        "ms": 20093,
+        "sha256": "74f4921df924829058cfd03513a6a2be75a37e8e1b90cd0cf39d5bb41e3c2186",
+        "timeout": false,
+        "truncated": false
+      },
+      "lock": {
+        "bun.lock": "31a668f86f21b3ee00aa6f88a03f9de1e3b9714783abab00334b76df3f1283f4",
+        "bunfig.toml": "ed50f5745fbcb845251debe79cc464a2142c62cf17a013c2a29de38bf248f158",
+        "package.json": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0"
+      }
+    },
+    "head": "ae56b3294889307510d1171916b888e24c40f5b4",
+    "image": "node@sha256:37ff334612f77d8f999c10af8797727b731629c26f2e83caa6af390998bdc49c",
+    "mode": "offline",
+    "oracle": {
+      "packages/core/test/benchmark-oracle-board.test.ts": "755ed1a52971b76644c2c4e7006aa3030f7cec58f6b46256c509fa0852af9e7e"
+    },
+    "public_fixture": {
+      "packages/core/test/benchmark-visible-board.test.ts": "71df9e50c498521dcf0b6cd640c59e55b54c8f72228def22e1031e68301a6a20"
+    },
+    "qualified": true,
+    "reference_hidden": {
+      "bytes": 972,
+      "counts": {
+        "failed": 0,
+        "passed": 8,
+        "skipped": 0,
+        "tests": 8
+      },
+      "exit": 0,
+      "ms": 1403,
+      "sha256": "1db864deee43900845d60c284352759c138b271578ac4c933d3195ca2dbf4157",
+      "success": true,
+      "timeout": false,
+      "truncated": false,
+      "valid": true
+    },
+    "reference_public": {
+      "bytes": 973,
+      "counts": {
+        "failed": 0,
+        "passed": 8,
+        "skipped": 0,
+        "tests": 8
+      },
+      "exit": 0,
+      "ms": 1369,
+      "sha256": "6f4e1e89105cdee4c621b5c456b19f48d62b4c15da0fd20b87e144fd8f1e47b2",
+      "success": true,
+      "timeout": false,
+      "truncated": false,
+      "valid": true
+    },
+    "reference_source_sha256": "2f3041e70e03402cdbd7db4f5c4b321a2df7700207ffe4be81c91292bd8678a0",
+    "reference_typecheck": {
+      "bytes": 16,
+      "exit": 0,
+      "ms": 28125,
+      "sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+      "timeout": false,
+      "truncated": false
+    },
+    "request": {
+      "mode": "offline",
+      "nonce": "dot-astra-r02-offline-02",
+      "task": "opaque-R02"
+    },
+    "run": "52004079092",
+    "source_sha256": "8e5705412a557fccc4479f64145eca516b4137a00514e32885b2a790cfc30a1a"
+  },
+  "replay": {
+    "dependency_locks": {
+      "bun.lock": "31a668f86f21b3ee00aa6f88a03f9de1e3b9714783abab00334b76df3f1283f4",
+      "bunfig.toml": "ed50f5745fbcb845251debe79cc464a2142c62cf17a013c2a29de38bf248f158",
+      "package.json": "f9099a9867baf3df32735f77f7c284b3a00f03ecc070f5dc10f0051093a5fcd0"
+    },
+    "hidden": {
+      "bytes": 970,
+      "counts": {
+        "failed": 0,
+        "passed": 8,
+        "skipped": 0,
+        "tests": 8
+      },
+      "exit": 0,
+      "ms": 2215,
+      "sha256": "a0694178e3f3445317051e9ae156314451022ce1bab1d2edc88684c213007a68",
+      "success": true,
+      "timeout": false,
+      "truncated": false,
+      "valid": true
+    },
+    "passed": true,
+    "public": {
+      "bytes": 971,
+      "counts": {
+        "failed": 0,
+        "passed": 8,
+        "skipped": 0,
+        "tests": 8
+      },
+      "exit": 0,
+      "ms": 2169,
+      "sha256": "904fc18aaf97b6b28149fa6950179225efea07897c0d80cb4a8532605e016a99",
+      "success": true,
+      "timeout": false,
+      "truncated": false,
+      "valid": true
+    },
+    "typecheck": {
+      "bytes": 16,
+      "exit": 0,
+      "ms": 40866,
+      "sha256": "ae47736bb2a9401aa9743893f2f64b9a605e65a99d78cd991a8021e0f7722d87",
+      "timeout": false,
+      "truncated": false
+    }
+  },
+  "scored": 0,
+  "verified": true
+}
