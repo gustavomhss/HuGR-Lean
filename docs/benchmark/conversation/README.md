@@ -59,3 +59,7 @@ Report the following separately for every phase.
 - Report schema and message overhead, observed prompt plus completion tokens, stop conditions, calls, tool errors, provider wait, pacing and elapsed time. Use attempt-level usage, no double counting of reasoning or cache. Separate budgets exhausted from stop and failures. The ended status denotes phase boundaries only. Require every scheduled phase to be strictly correct for conversation success.
 
 Conclude whether the same facts are lost at retrieval, public response, submission or judging. State unresolved alternatives. A position effect includes accumulated history and evidence. Do not infer private reasoning, generalize to all models, revise #311/#312 scores or claim an improvement from changing the denominator. Deliver the 128-slot ledger, 192-phase table, reproducible analysis, matched comparisons, exact workflow links and artifact digests in this draft PR. Leave for review.
+
+## Final review
+
+Completed: 128 unique scored starts and outcomes, 192 scheduled phases, 191 observed and one preserved transport interruption. See [final delivery and eleven answers](final-delivery.md), [independently audited metrics](results/audit-summary.md), and [checksums](results/SHA256SUMS). No more inference is needed.

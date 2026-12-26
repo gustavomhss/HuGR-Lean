@@ -65,6 +65,34 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}/reference/scripts/agent-tasks/progressive
           STUDY_MANIFEST_SHA256: ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471
         run: python3 -B scripts/agent-tasks/conversation/infra.py audit-history
+      - name: Verify durable conversation metrics (when delivered)
+        run: |
+          set -euo pipefail
+          if test -f docs/benchmark/conversation/results/SHA256SUMS; then
+            cd docs/benchmark/conversation/results
+            sha256sum -c SHA256SUMS
+            python3 - <<'PY'
+          import csv
+          def rows(path):
+              with open(path, newline="", encoding="utf-8") as f:
+                  return list(csv.DictReader(f))
+          slots, phases = rows("slots.csv"), rows("phases.csv")
+          assert len(slots) == len({r["slot"] for r in slots}) == 128
+          assert len(phases) == len({(r["slot"],r["phase"]) for r in phases}) == 192
+          assert all(r["start"] == r["outcome"] == "True" for r in slots)
+          assert sum(r["status"] == "complete" for r in slots) == 84
+          assert sum(r["status"] == "provider_interrupted" for r in slots) == 1
+          assert sum(r["recorded"] == "True" for r in phases) == 191
+          assert sum(r["grounded"] == "True" for r in phases) == 191
+          assert sum(r["strict"] == "True" for r in phases) == 141
+          assert sum(r["any_json"] == "True" for r in phases) == 187
+          assert sum(r["channel"] == "text_object" for r in phases) == 50
+          assert len(rows("pending.csv")) == 0
+          bad = rows("fact-mismatches.csv")
+          assert len(bad) == 4 and all(r["shape"] == "False" and r["channel"] == "text_object" for r in bad)
+          print("DURABLE CONVERSATION METRICS VERIFIED: 128 slots, 192 phases, zero pending; 191 observed, 141 strict, 187 grounded JSON")
+          PY
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: conversation-offline
