@@ -1,0 +1,27 @@
+name: Lean streaming competency read-only usage reconciliation
+on:
+  push:
+    branches: [codex/lean-opencode-stream-competency]
+    paths:
+      - 'scripts/agent-tasks/competency-stream/reconcile.py'
+      - '.github/workflows/lean-opencode-stream-reconcile.yml'
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: GET only already interrupted generation metadata, no inference
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 scripts/agent-tasks/competency-stream/reconcile.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stream-readonly-reconciliation-${{ github.run_id }}
+          path: reconcile-output/reconciliation.json
+          if-no-files-found: error
+          retention-days: 90
