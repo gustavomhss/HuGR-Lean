@@ -10,7 +10,7 @@ COPY settings.py gateway.py /opt/pilot/
 ENV HOME=/prime/home XDG_CONFIG_HOME=/prime/config XDG_DATA_HOME=/prime/data XDG_STATE_HOME=/prime/state XDG_CACHE_HOME=/prime/cache TMPDIR=/prime/tmp SHELL=/bin/bash NO_COLOR=1 CI=1 OPENCODE_CONFIG=/prime/opencode.json OPENCODE_CONFIG_DIR=/prime/config/opencode OPENCODE_DISABLE_PROJECT_CONFIG=1 OPENCODE_DISABLE_DEFAULT_PLUGINS=1 OPENCODE_DISABLE_MODELS_FETCH=1 OPENCODE_DISABLE_AUTOUPDATE=1 OPENCODE_DISABLE_EXTERNAL_SKILLS=1 OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1
 USER 1000:1000
 WORKDIR /prime/work
-RUN python3 /opt/pilot/settings.py /prime/opencode.json http://127.0.0.1:8091/v1 no-plugin && \
+RUN python3 /opt/pilot/settings.py /prime/opencode.json http://127.0.0.1:8091/v1 plugin && \
     (MODE=prime RECEIPT_DIR=/prime/tmp PORT=8091 python3 /opt/pilot/gateway.py >/prime/tmp/prime-server.log 2>&1 & P=$!; sleep 1; \
     timeout 120 opencode run --format json --agent build --model pilot/z-ai/glm-5.3:free --title "Local SDK primer" "Reply done" >/prime/tmp/prime-client.log 2>&1; C=$?; kill "$P" || true; \
     test "$C" = 0 && grep -q '"type":"mock"' /prime/tmp/gateway.jsonl) && rm -rf /prime/data/* /prime/state/* /prime/tmp/*

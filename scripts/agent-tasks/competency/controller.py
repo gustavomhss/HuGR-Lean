@@ -10,8 +10,8 @@ SOURCE="src/core/summarize.ts";IMAGE="lean-competency-agent";PROXY="python:3.12-
 COMMAND="tsx --test tests/summarize.test.ts tests/competency-visible.test.ts"
 TASK="""Fix the read report cap bug in this repository. A compact read report sometimes exceeds the configured UTF-8 byte cap when the first source row cannot fit, or when source line numbers and mandatory trailing instructions change the wrapper length. If no complete first row plus the wrapper/continuation fits, keep the exact original with reason read_cap_unsatisfiable; otherwise emit only an intact prefix within the cap (the recovery footer is budgeted separately), with truthful safe line numbers and continuation offset and the trailing instructions preserved. Do not weaken tests or change other behavior. Reproduce, edit src/core/summarize.ts, then run the existing summarize tests and visible regression using this exact command (no added arguments): tsx --test tests/summarize.test.ts tests/competency-visible.test.ts\nFinish once the source fix is verified. Do not change tests or other files."""
 ENV={
- "HOME":"/session/home","XDG_CONFIG_HOME":"/session/config","XDG_DATA_HOME":"/session/data","XDG_STATE_HOME":"/session/state","XDG_CACHE_HOME":"/session/cache","TMPDIR":"/tmp","SHELL":"/bin/bash",
- "PATH":"/opt/deps/node_modules/.bin:/usr/local/bin:/usr/bin:/bin","CI":"1","NO_COLOR":"1","OPENCODE_CONFIG":"/session/opencode.json","OPENCODE_CONFIG_DIR":"/session/config/opencode","OPENCODE_DISABLE_PROJECT_CONFIG":"1","OPENCODE_DISABLE_DEFAULT_PLUGINS":"1","OPENCODE_DISABLE_MODELS_FETCH":"1","OPENCODE_DISABLE_AUTOUPDATE":"1","OPENCODE_DISABLE_EXTERNAL_SKILLS":"1","OPENCODE_DISABLE_CLAUDE_CODE_SKILLS":"1"
+ "HOME":"/prime/home","XDG_CONFIG_HOME":"/prime/config","XDG_DATA_HOME":"/prime/data","XDG_STATE_HOME":"/prime/state","XDG_CACHE_HOME":"/prime/cache","TMPDIR":"/tmp","SHELL":"/bin/bash",
+ "PATH":"/opt/deps/node_modules/.bin:/usr/local/bin:/usr/bin:/bin","CI":"1","NO_COLOR":"1","OPENCODE_CONFIG":"/prime/opencode.json","OPENCODE_CONFIG_DIR":"/prime/config/opencode","OPENCODE_DISABLE_PROJECT_CONFIG":"1","OPENCODE_DISABLE_DEFAULT_PLUGINS":"1","OPENCODE_DISABLE_MODELS_FETCH":"1","OPENCODE_DISABLE_AUTOUPDATE":"1","OPENCODE_DISABLE_EXTERNAL_SKILLS":"1","OPENCODE_DISABLE_CLAUDE_CODE_SKILLS":"1"
 }
 def sha(b):return hashlib.sha256(b).hexdigest()
 def write(path,v):
@@ -93,13 +93,15 @@ def sandbox_session(label,arm,reference=False,mock=False):
     write(session/"opencode.json",config("http://lean-competency-"+label+":8091/v1"))
     run(["sudo","chown","-R","1000:1000",str(session)])
     name="lean-competency-agent-"+label
-    argv=docker_base(w,False,NET)+["--name",name,"-v",str(session)+":/session:rw"]
+    argv=docker_base(w,False,NET)+["--name",name,"-v",str(session)+":/session:rw","-v",str(session)+":/prime:rw"]
     for k,v in dict(ENV,PILOT_ARM=arm).items():argv += ["-e",k+"="+v]
     # Neither the gateway secret nor external network is in the agent container.
     p=run(argv+[IMAGE,"bash","-c","test -z \"$OPENROUTER_API_KEY\" && test ! -e /var/run/docker.sock && ! curl -fsS --max-time 2 https://example.com >/dev/null 2>&1"],check_ok=False)
     check(p.returncode==0,"sandbox_isolation")
+    p=run(argv+[IMAGE,"curl","-fsS","--max-time","5","http://lean-competency-"+label+":8091/health"],check_ok=False)
+    check(p.returncode==0,"isolated_gateway_unreachable")
     t=time.monotonic()
-    try:proc=run(argv+[IMAGE,"opencode","run","--format","json","--agent","build","--model","pilot/"+MODEL,"--title","Competency holdout", "Run the scripted local tool control." if mock else TASK],timeout=900,check_ok=False)
+    try:proc=run(argv+[IMAGE,"opencode","run","--format","json","--agent","build","--model","pilot/"+MODEL,"--title","Competency holdout", "Run the scripted local tool control." if mock else TASK],timeout=180 if mock else 900,check_ok=False)
     except subprocess.TimeoutExpired:
         run(["docker","rm","-f",name],check_ok=False);proc=None
     finally:run(["docker","rm","-f",name],check_ok=False)
@@ -108,7 +110,11 @@ def sandbox_session(label,arm,reference=False,mock=False):
     for line in (proc.stdout.splitlines() if proc else []):
         try:ev=json.loads(line)
         except ValueError:continue
-        if ev.get("type")=="error":errors+=1
+        if ev.get("type")=="error":
+            errors+=1
+            if mock:
+                err=ev.get("error") or ev.get("part",{}).get("error") or {}
+                if isinstance(err,dict):print("MOCK LOCAL ERROR",str(err.get("name",""))[:100],str((err.get("data") or {}).get("message",err.get("message","")))[:500],flush=True)
         if ev.get("type")=="tool_use":
             part=ev.get("part",{});key=str(part.get("tool","unknown"))
             if re.fullmatch(r"[a-zA-Z0-9_-]{1,50}",key):
@@ -128,6 +134,7 @@ def sandbox_session(label,arm,reference=False,mock=False):
     after=index(w);changed=sorted(k for k in initial.keys()|after.keys() if after.get(k)!=initial.get(k))
     receipt={"name":label,"arm":arm,"mock":mock,"process_exit":proc.returncode if proc else None,"seconds":elapsed,"model_events_errors":errors,"tool_counts":tool_counts,"changed_paths_count":len(changed),"public_success_reaches_model":public_seen,"reduction_reaches_model":reduced_seen,"gateway":gh,"hook_receipts":hooks}
     starts=[r for r in gh if r.get("type")=="outbound_start"];calls=[r for r in gh if r.get("type")=="call"];mockcalls=[r for r in gh if r.get("type")=="mock"]
+    if mock:echo({"local_mock_requests":mockcalls,"hook_receipts":hooks})
     receipt["usage"]={"actual_outbound":len(starts),"known_tokens":sum((r.get("usage") or {}).get("total_tokens") or 0 for r in calls),"known_cost":sum((r.get("usage") or {}).get("cost") or 0 for r in calls),"unknown_usage":len(starts)-sum(type((r.get("usage") or {}).get("total_tokens")) is int for r in calls)}
     provider_good=len(starts)==len(calls) and len(starts)<=24 and len(starts)>0 and not any("blocked" in r for r in calls) and not any(r.get("type")=="local_refusal" for r in gh)
     edit_seen=any(tool_counts.get(k,{}).get("completed",0)>0 for k in ("edit","write","apply_patch","patch"))

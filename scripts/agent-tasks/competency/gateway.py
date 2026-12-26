@@ -101,10 +101,10 @@ class Handler(BaseHTTPRequestHandler):
             MOCK+=1;tools={x.get("function",{}).get("name") for x in data.get("tools",[])}
             msg={"role":"assistant","content":"done"};finish="stop"
             if MODE=="mock" and MOCK==1:
-                if "edit" not in tools: return self.fail(400,"edit_tool_missing")
+                if "edit" not in tools: log({"type":"mock","request":MOCK,"fault":"edit_tool_missing"});return self.fail(400,"edit_tool_missing")
                 msg={"role":"assistant","content":None,"tool_calls":[{"id":"mock_edit","type":"function","function":{"name":"edit","arguments":json.dumps({"filePath":"/work/control.txt","oldString":"before","newString":"after"})}}]};finish="tool_calls"
             elif MODE=="mock" and MOCK==2:
-                if "bash" not in tools:return self.fail(400,"bash_tool_missing")
+                if "bash" not in tools:log({"type":"mock","request":MOCK,"fault":"bash_tool_missing"});return self.fail(400,"bash_tool_missing")
                 msg={"role":"assistant","content":None,"tool_calls":[{"id":"mock_bash","type":"function","function":{"name":"bash","arguments":json.dumps({"command":COMMAND,"description":"Run ordinary public tests","timeout":120000})}}]};finish="tool_calls"
             log({"type":"mock","request":MOCK,"tool_messages":hashes,"tool_names":[t["function"]["name"] for t in msg.get("tool_calls",[])],"finish":finish})
             return self.emit(data,{"id":"mock-"+str(MOCK),"created":0,"model":MODEL,"object":"chat.completion","choices":[{"index":0,"message":msg,"finish_reason":finish}],"usage":{"prompt_tokens":10,"completion_tokens":10,"total_tokens":20,"cost":0}})
