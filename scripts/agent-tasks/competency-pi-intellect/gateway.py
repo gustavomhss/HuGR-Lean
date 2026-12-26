@@ -161,6 +161,9 @@ class Handler(BaseHTTPRequestHandler):
                 if "edit" not in tools: log({"type":"mock","request":MOCK,"fault":"edit_tool_missing"});return self.fail(400,"edit_tool_missing")
                 msg={"role":"assistant","content":None,"tool_calls":[{"id":"mock_edit","type":"function","function":{"name":"edit","arguments":json.dumps({"path":"control.txt","edits":[{"oldText":"before","newText":"after"}]})}}]};finish="tool_calls"
             elif MODE=="mock" and MOCK==2:
+                if "bash" not in tools: return self.fail(400,"bash_tool_missing")
+                msg={"role":"assistant","content":None,"tool_calls":[{"id":"mock_manifest","type":"function","function":{"name":"bash","arguments":json.dumps({"command":"cat ../../package.json","timeout":10})}}]};finish="tool_calls"
+            elif MODE=="mock" and MOCK==3:
                 if "bash" not in tools:log({"type":"mock","request":MOCK,"fault":"bash_tool_missing"});return self.fail(400,"bash_tool_missing")
                 msg={"role":"assistant","content":None,"tool_calls":[{"id":"mock_bash","type":"function","function":{"name":"bash","arguments":json.dumps({"command":COMMAND,"timeout":120})}}]};finish="tool_calls"
             rec={"type":"mock","request":MOCK,"tool_messages":hashes,"tool_names":[t["function"]["name"] for t in msg.get("tool_calls",[])],"finish":finish}

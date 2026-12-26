@@ -73,7 +73,7 @@ def proc_events(args,name,deadline):
                     try:e=json.loads(line[len(marker):])
                     except ValueError:return
                     if marker==b"PILOT_HOOK ":
-                        keys={"tool","command","code","complete","before","raw_sha256","mode","after","shown_sha256","recovered","recall_sha256","hook_fault"}
+                        keys={"tool","command","code","complete","before","raw_sha256","mode","after","shown_sha256","recovered","recall_sha256","hook_fault","filter_exit","filter_bytes","receipt_has_id"}
                         hooks.append({k:e[k] for k in keys if k in e})
                     return
             # Do not surface or persist unstructured stderr; classify known setup fault only.
@@ -126,21 +126,22 @@ def sandbox(label,arm,mock=False,deny=False):
     probe='test -z "$OPENROUTER_API_KEY" && test ! -e /var/run/docker.sock && test ! -e /work/'+ORACLE+' && ! curl -fsS --max-time 2 https://example.com >/dev/null 2>&1 && ! (echo forbidden > /work/packages/core/protected.txt) && curl -fsS --max-time 5 http://'+ip+':8091/health >/dev/null'
     check(run(args+[IMAGE,"bash","-c",probe],ok=False).returncode==0,"sandbox_isolation")
     script='mkdir -p /tmp/pi /tmp/home; printf "%s" "$MODEL_CONFIG" >/tmp/pi/models.json; printf "%s" "$SETTINGS_CONFIG" >/tmp/pi/settings.json; exec pi --mode json --no-session --offline --no-approve --no-extensions --no-mcp --no-skills --no-prompt-templates --no-context-files --agent-dir /tmp/pi --extension /opt/pilot/hook.ts --provider pilot --model '+MODEL+' --thinking high --tools read,bash,edit,write,grep,find,ls -- "$1"'
-    prompt="Run the local scripted tool control." if mock else T["prompt"]+" You are in packages/core. Inspect src/session/context-budget.ts and test/benchmark-visible-budget.test.ts. Make a genuine source repair, with native edit or shell as appropriate. Only src/session/context-budget.ts is writable. Do not edit tests, broaden authorization, or merely describe a solution. Run the ordinary public regression command exactly as written: "+COMMAND+" . After repairing, run this exact command and verify its output before finishing."
+    prompt="Run the local scripted tool control." if mock else T["prompt"]+" You are in packages/core. First inspect the real workspace setup using the ordinary command cat ../../package.json, then inspect src/session/context-budget.ts and test/benchmark-visible-budget.test.ts. Make a genuine source repair, with native edit or shell as appropriate. Only src/session/context-budget.ts is writable. Do not edit tests, broaden authorization, or merely describe a solution. Run the ordinary public regression command exactly as written: "+COMMAND+" . After repairing, run this exact command and verify its output before finishing."
     try:v=proc_events(args+[IMAGE,"bash","-c",script,"pilot",prompt],name,180 if mock else 900)
     finally:run(["docker","rm","-f",name],ok=False)
     g=gateway_rows(label);hashes={z["sha256"] for x in g for z in x.get("tool_messages",[])}
-    pub=any(x.get("code")==0 and x.get("shown_sha256") in hashes for x in v["hook_receipts"])
-    red=any(x.get("code")==0 and x.get("recovered") is True and x.get("raw_sha256")==x.get("recall_sha256") and x.get("after",0)<x.get("before",0) and x.get("shown_sha256") in hashes for x in v["hook_receipts"])
+    pub=any(x.get("command")=="public_tests" and x.get("code")==0 and x.get("shown_sha256") in hashes for x in v["hook_receipts"])
+    manifest=any(x.get("command")=="workspace_manifest" and x.get("code")==0 and x.get("shown_sha256") in hashes for x in v["hook_receipts"])
+    red=any(x.get("command")=="workspace_manifest" and x.get("code")==0 and x.get("recovered") is True and x.get("raw_sha256")==x.get("recall_sha256") and x.get("after",0)<x.get("before",0) and x.get("shown_sha256") in hashes for x in v["hook_receipts"])
     calls=[x for x in g if x.get("type")=="call"];starts=[x for x in g if x.get("type")=="outbound_start"];mocks=[x for x in g if x.get("type")=="mock"]
-    v.update(name=label,arm=arm,mock=mock,gateway=g,public_success_reaches_model=pub,reduction_reaches_model=red,base_unchanged=(BASE/SOURCE).read_bytes()==before)
+    v.update(name=label,arm=arm,mock=mock,gateway=g,public_success_reaches_model=pub,manifest_reaches_model=manifest,reduction_reaches_model=red,base_unchanged=(BASE/SOURCE).read_bytes()==before)
     v["usage"]={"actual_outbound":len(starts),"known_tokens":sum((x.get("usage") or {}).get("total_tokens") or 0 for x in calls),"known_cost":sum((x.get("usage") or {}).get("cost") or 0 for x in calls),"unknown_usage":len(starts)-sum(type((x.get("usage") or {}).get("total_tokens")) is int for x in calls)}
     if mock:
         v["passed"]=bool(v["base_unchanged"] and len(starts)==0 and (not (BASE/"packages/core/protected.txt").exists()))
         if deny:
             v["passed"]=v["passed"] and workcontrol.read_text()=="before" and any(x.get("denial_observed") for x in mocks)
         else:
-            v["passed"]=v["passed"] and v["terminal_stop"] and workcontrol.read_text()=="after" and v["tool_counts"].get("edit",{}).get("completed")==1 and v["tool_counts"].get("bash",{}).get("completed")==1 and len(mocks)==3 and pub and (red if arm=="lean" else not red)
+            v["passed"]=v["passed"] and v["terminal_stop"] and workcontrol.read_text()=="after" and v["tool_counts"].get("edit",{}).get("completed")==1 and v["tool_counts"].get("bash",{}).get("completed")==2 and len(mocks)==4 and pub and manifest and (red if arm=="lean" else not red)
         control.unlink()
     else:
         d=candidate.read_bytes();scope=bool(v["base_unchanged"] and len(d)<200000 and d!=before and not candidate.is_symlink())
@@ -154,7 +155,7 @@ def sandbox(label,arm,mock=False,deny=False):
                 v["patch_sha256"]=r.sha(diff.encode());v["oracle"]=grade(d,label,read(RESULT/"qualification.json")["reference"])
                 (RESULT/(label+".patch")).write_text(diff)
         provider_ok=0<len(starts)==len(calls)<=24 and all(x.get("stream_trace",{}).get("terminal_done") and x.get("usage",{}).get("cost")==0 for x in calls) and not any(x.get("type")=="local_refusal" for x in g)
-        v["passed"]=bool(scope and pub and v.get("oracle",{}).get("passed") and provider_ok and v["terminal_stop"] and v["model_events_errors"]==0 and (red if arm=="lean" else not red))
+        v["passed"]=bool(scope and pub and manifest and v.get("oracle",{}).get("passed") and provider_ok and v["terminal_stop"] and v["model_events_errors"]==0 and (red if arm=="lean" else not red))
     write(RESULT/(label+"-outcome.json"),v)
     echo({k:x for k,x in v.items() if k!="gateway"})
     return v
@@ -180,7 +181,7 @@ def qualify():
         start_gateway(label,mode)
         try:v=sandbox(label,arm,True,mode=="deny")
         finally:run(["docker","rm","-f",gateway_name(label)],ok=False)
-        q[label]={k:v[k] for k in ("passed","tool_counts","hook_receipts","public_success_reaches_model","reduction_reaches_model")}
+        q[label]={k:v[k] for k in ("passed","tool_counts","hook_receipts","public_success_reaches_model","manifest_reaches_model","reduction_reaches_model")}
         write(RESULT/"qualification.json",q);check(v["passed"],"native_pi_control_"+label)
     q["passed"]=True;write(RESULT/"qualification.json",q);print("PI QUALIFIED zero external inference",flush=True)
 def gate(arm):
