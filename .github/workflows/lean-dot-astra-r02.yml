@@ -1,0 +1,56 @@
+name: Native Dot Astra R02 deterministic review competency
+on:
+  push:
+    branches: [codex/lean-dot-astra-r02-review]
+    paths: ['scripts/agent-tasks/dot-astra-r02/**','.github/workflows/lean-dot-astra-r02.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dot-astra-r02
+  cancel-in-progress: false
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: mode
+        run: |
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          mode=$(python3 -c 'import json; print(json.load(open("scripts/agent-tasks/dot-astra-r02/request.json"))["mode"])')
+          test "$mode" = offline || test "$mode" = public || test "$mode" = grade || test "$mode" = stopped
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.mode.outputs.mode != 'stopped'
+        with:
+          repository: gustavomhss/hugr-orchestra
+          ref: ea3e3d732a793d7fa0662f59844a4b0996c57851
+          path: source-base
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/checkout@v4
+        if: steps.mode.outputs.mode != 'stopped'
+        with:
+          repository: gustavomhss/hugr-orchestra
+          ref: 5eeb46918250bbff8bd9765ed133c98e7e6f80b7
+          path: source-fix
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: oven-sh/setup-bun@v2
+        if: steps.mode.outputs.mode != 'stopped'
+        with:
+          bun-version: 1.3.14
+      - name: Deterministic isolated baseline/reference or candidate tests
+        if: steps.mode.outputs.mode != 'stopped'
+        run: |
+          export BENCH_BUN="$(command -v bun)"
+          python3 scripts/agent-tasks/dot-astra-r02/grader.py
+      - uses: actions/upload-artifact@v4
+        if: steps.mode.outputs.mode != 'stopped' && always()
+        with:
+          name: dot-astra-r02-${{ steps.mode.outputs.mode }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/dot-astra-r02/results/
+          if-no-files-found: error
+          retention-days: 90

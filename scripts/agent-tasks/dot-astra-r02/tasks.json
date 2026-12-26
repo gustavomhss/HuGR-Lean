@@ -1,0 +1,48 @@
+[
+  {
+    "id": "orch-board-handoff",
+    "repo": "gustavomhss/hugr-orchestra",
+    "pr": 2017,
+    "base": "ea3e3d732a793d7fa0662f59844a4b0996c57851",
+    "fixed": "5eeb46918250bbff8bd9765ed133c98e7e6f80b7",
+    "language": "bun",
+    "cwd": "packages/core",
+    "title": "Return reliable typed read handoff for issue writes",
+    "prompt": "An issue-writing tool produces an issue object with a numeric number, but an agent must reconstruct arguments for the next read; real workflows sometimes pass a quoted number and fail before dispatch. On every successful create or update that actually returns an issue, include a board_read object containing the validated input project and the returned issue number as a JSON integer. Declare that field in the tool output schema, with the correct required inner types and optional presence when no issue is returned. Preserve all existing WriteResult fields, error propagation, writer attribution, role permissions and strict rejection of quoted number by board_read. Caller-supplied extra fields must never supply or override the computed handoff. This is a suggested input only and must never execute the read or confer additional authorization. Update only the tool registration/description file, not the schema package, board state, tests or playbook.",
+    "write_roots": [
+      "packages/core/src/board/tools.ts"
+    ],
+    "reference_sources": [
+      "packages/core/src/board/tools.ts"
+    ],
+    "visible": [
+      {
+        "base": "packages/core/test/board-tools.test.ts",
+        "target": "packages/core/test/benchmark-visible-board.test.ts",
+        "snippet": "board-visible.ts"
+      }
+    ],
+    "oracle": [
+      {
+        "ref": "packages/core/test/board-tools.test.ts",
+        "target": "packages/core/test/benchmark-oracle-board.test.ts",
+        "snippet": "board-hidden.ts"
+      }
+    ],
+    "regression": [
+      "bun",
+      "test",
+      "test/benchmark-visible-board.test.ts",
+      "--timeout",
+      "30000"
+    ],
+    "grade": [
+      "bun",
+      "test",
+      "test/benchmark-oracle-board.test.ts",
+      "--timeout",
+      "30000"
+    ],
+    "qualification_min_tests": 8
+  }
+]
