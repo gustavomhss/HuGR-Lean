@@ -1,0 +1,55 @@
+name: Native Dot Astra external audit and exact candidate replay
+on:
+  push:
+    branches: [codex/lean-dot-astra-competency]
+    paths: ['scripts/agent-tasks/dot-astra-competency/audit.py','.github/workflows/lean-dot-astra-audit.yml','docs/benchmark/dot-astra-competency/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: gustavomhss/hugr-orchestra
+          ref: 28862868f160dfd9c077a0cd2cb0db4b1873c146
+          path: source-base
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/checkout@v4
+        with:
+          repository: gustavomhss/hugr-orchestra
+          ref: c51905f036a3f3857d10fb8b71a55b2daa1acd15
+          path: source-fix
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Reconstruct immutable artifact ZIPs and regrade exact candidate (no inference)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/agent-tasks/dot-astra-competency/audit.py
+      - name: Verify versioned invariant evidence and checksums
+        run: |
+          if test -f docs/benchmark/dot-astra-competency/results/audit.json; then
+            python3 - <<'PY'
+          import json
+          a=json.load(open("audit-output/audit.json"))
+          b=json.load(open("docs/benchmark/dot-astra-competency/results/audit.json"))
+          for d in (a,b):
+              for k in ("public","hidden"):
+                  for key in ("ms","bytes","sha256"):d["replay"][k].pop(key,None)
+          assert a==b
+          PY
+            sha256sum docs/benchmark/dot-astra-competency/results/{audit.json,broker-ledger.json,metrics.json,start.json} docs/benchmark/dot-astra-competency/report.md
+            if test -f docs/benchmark/dot-astra-competency/results/SHA256SUMS; then sha256sum -c docs/benchmark/dot-astra-competency/results/SHA256SUMS; fi
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dot-astra-independent-audit-${{ github.run_id }}
+          path: audit-output/audit.json
+          if-no-files-found: error
+          retention-days: 90
