@@ -68,9 +68,10 @@ def tool_hashes(messages):
             if isinstance(v,str):result.append({"sha256":sha(v),"bytes":len(v.encode())})
     return result
 class Handler(BaseHTTPRequestHandler):
+    protocol_version="HTTP/1.1"
     def log_message(self,*x):pass
     def send(self,status,data,typ="application/json"):
-        self.send_response(status);self.send_header("Content-Type",typ);self.send_header("Content-Length",str(len(data)));self.end_headers()
+        self.send_response(status);self.send_header("Content-Type",typ);self.send_header("Content-Length",str(len(data)));self.send_header("Connection","close");self.end_headers();self.close_connection=True
         try:self.wfile.write(data)
         except (BrokenPipeError,ConnectionResetError):pass
     def reply(self,data,status=200):self.send(status,json.dumps(data,separators=(",",":")).encode())
@@ -90,13 +91,27 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         global USED,KNOWN,BLOCKED,LAST,MOCK
         if self.path.split("?")[0] not in ("/v1/chat/completions","/chat/completions"):return self.fail(404,"forbidden")
+        if MODE!="live":log({"type":"mock_http","path":self.path.split("?")[0][:100],"length":self.headers.get("Content-Length"),"transfer":self.headers.get("Transfer-Encoding")})
         try:
-            n=int(self.headers.get("Content-Length","0"))
-            if not 0<n<=8*1024*1024:raise ValueError()
-            data=json.loads(self.rfile.read(n))
+            if self.headers.get("Transfer-Encoding","").lower()=="chunked":
+                chunks=[];total=0
+                while True:
+                    n=int(self.rfile.readline(100).split(b";",1)[0].strip(),16)
+                    if n==0:self.rfile.readline(4096);break
+                    total+=n
+                    if n<0 or total>8*1024*1024:raise ValueError()
+                    chunks.append(self.rfile.read(n));self.rfile.read(2)
+                payload=b"".join(chunks)
+            else:
+                n=int(self.headers.get("Content-Length","0"))
+                if not 0<n<=8*1024*1024:raise ValueError()
+                payload=self.rfile.read(n)
+            data=json.loads(payload)
             if data.get("model")!=MODEL or type(data.get("messages"))!=list:raise ValueError()
             hashes=tool_hashes(data["messages"])
-        except Exception:return self.fail(400,"invalid_local_request")
+        except Exception as e:
+            if MODE!="live":log({"type":"mock_http","fault":"invalid_local_request","class":type(e).__name__})
+            return self.fail(400,"invalid_local_request")
         if MODE!="live":
             MOCK+=1;tools={x.get("function",{}).get("name") for x in data.get("tools",[])}
             msg={"role":"assistant","content":"done"};finish="stop"
