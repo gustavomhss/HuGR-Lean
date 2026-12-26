@@ -1,0 +1,54 @@
+name: Native Dot two-task independent audit
+on:
+  push:
+    branches: [codex/lean-dot-initial-context]
+    paths: ['scripts/agent-tasks/dot-initial-context/audit.py','.github/workflows/lean-dot-initial-context-audit.yml','docs/benchmark/dot-initial-context/results/**','docs/benchmark/dot-initial-context/report.md']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  independent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - task: lean-tap-admission
+            base: 9cf600113cab9a8693077e5eb8a35202c3bd0716
+            fixed: 3e5c93bddbc405eab094830e57e8823b348a3308
+          - task: lean-event-occurrence
+            base: 624da70d48e601b9e602790db987ecf7e57284d3
+            fixed: 172f2deac511aae6f9ddcef0c2c01fee7ae735af
+    env:
+      TASK_ID: ${{ matrix.task }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ matrix.base }}
+          path: source-base
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ matrix.fixed }}
+          path: source-fix
+          persist-credentials: false
+      - name: Verify immutable original artifacts and independently replay exact candidates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/dot-initial-context/audit.py
+      - name: Verify sealed report checksums if present
+        run: |
+          if test -f docs/benchmark/dot-initial-context/results/SHA256SUMS; then
+            sha256sum -c docs/benchmark/dot-initial-context/results/SHA256SUMS
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dot-initial-context-audit-${{ matrix.task }}-${{ github.run_id }}
+          path: audit-output/audit.json
+          if-no-files-found: error
+          retention-days: 90
