@@ -13,7 +13,7 @@ WORKDIR /prime/work
 RUN python3 /opt/pilot/settings.py /prime/opencode.json http://127.0.0.1:8092/v1 plugin && \
     (MODE=prime RECEIPT_DIR=/prime/tmp PORT=8091 python3 /opt/pilot/gateway.py >/prime/tmp/prime-server.log 2>&1 & P=$!; \
     node /opt/pilot/front.mjs >/prime/tmp/prime-front.log 2>&1 & N=$!; sleep 1; \
-    timeout 100 opencode run --format json --agent build --model pilot/z-ai/glm-5.3:free --title "Local SDK primer" "Reply done" >/prime/tmp/prime-client.log 2>&1; C=$?; kill "$P" "$N" || true; \
-    if ! (test "$C" = 0 && grep -q '"type":"mock"' /prime/tmp/gateway.jsonl); then echo "LOCAL PRIME ONLY"; tail -c 2000 /prime/tmp/prime-client.log; tail -c 2000 /prime/tmp/prime-server.log; cat /prime/tmp/gateway.jsonl || true; exit 1; fi) && rm -rf /prime/data/* /prime/state/* /prime/tmp/*
+    timeout -k 5 150 opencode run --format json --agent build --model pilot/z-ai/glm-5.3:free --title "Local SDK primer" "Reply done" >/prime/tmp/prime-client.log 2>&1 & O=$!; for j in $(seq 1 150); do if grep -q '"reason":"stop"' /prime/tmp/prime-client.log || ! kill -0 "$O" 2>/dev/null; then break; fi; sleep 1; done; kill "$O" 2>/dev/null || true; wait "$O" || true; kill "$P" "$N" || true; \
+    if ! (grep -q '"type":"mock"' /prime/tmp/gateway.jsonl && grep -q '"reason":"stop"' /prime/tmp/prime-client.log && ! grep -q '"type":"error"' /prime/tmp/prime-client.log); then echo "LOCAL PRIME ONLY"; tail -c 2000 /prime/tmp/prime-client.log; tail -c 2000 /prime/tmp/prime-server.log; cat /prime/tmp/gateway.jsonl || true; exit 1; fi) && rm -rf /prime/data/* /prime/state/* /prime/tmp/*
 USER root
 RUN chmod -R a+rX /prime /opt/pilot

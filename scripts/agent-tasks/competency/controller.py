@@ -1,5 +1,5 @@
 """One fixed public holdout, secretless qualification, then at most two non-scored sessions."""
-import difflib,hashlib,json,os,re,shutil,subprocess,sys,time
+import difflib,hashlib,json,os,re,selectors,shutil,subprocess,sys,time
 from pathlib import Path
 from settings import config,MODEL
 ROOT=Path(__file__).resolve().parent
@@ -78,6 +78,39 @@ def start_gateway(label,mode,required=0):
     except Exception:
         if (p/"gate.json").exists():write(RESULT/(label+"-gate.json"),read(p/"gate.json"))
         run(["docker","rm","-f",name],check_ok=False);raise
+def native_run(argv,name,deadline):
+    # Observe actual terminal session events; do not wait for unrelated CLI/relay shutdown.
+    from types import SimpleNamespace
+    p=subprocess.Popen(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    s=selectors.DefaultSelector();s.register(p.stdout,selectors.EVENT_READ,"out");s.register(p.stderr,selectors.EVENT_READ,"err")
+    out=bytearray();partial=b"";t=time.monotonic();terminal=None;stopped=None
+    while s.get_map():
+        now=time.monotonic()
+        if now-t>deadline or terminal is not None and now-terminal>5 and p.poll() is None:
+            stopped="terminal_shutdown" if terminal is not None else "elapsed_deadline"
+            run(["docker","rm","-f",name],check_ok=False);p.terminate()
+            try:p.wait(timeout=5)
+            except subprocess.TimeoutExpired:p.kill()
+            break
+        for key,_ in s.select(.25):
+            chunk=os.read(key.fd,65536)
+            if not chunk:s.unregister(key.fileobj);continue
+            if key.data!="out":continue
+            out.extend(chunk)
+            partial+=chunk
+            while b"\n" in partial:
+                line,partial=partial.split(b"\n",1)
+                try:e=json.loads(line)
+                except ValueError:continue
+                if e.get("type")=="step_finish" and e.get("part",{}).get("reason")=="stop":terminal=time.monotonic()
+            if len(out)>16*1024*1024:
+                stopped="event_limit";run(["docker","rm","-f",name],check_ok=False);p.terminate();break
+        if stopped:break
+    s.close()
+    if p.poll() is None:
+        try:p.wait(timeout=5)
+        except subprocess.TimeoutExpired:p.kill();p.wait()
+    return SimpleNamespace(stdout=bytes(out),returncode=p.returncode,shutdown=stopped)
 def sandbox_session(label,arm,reference=False,mock=False):
     w=WORK/(label+"-workspace");setup_workspace(w,(WORK/"reference.ts").read_bytes() if reference else None)
     if mock:
@@ -92,26 +125,26 @@ def sandbox_session(label,arm,reference=False,mock=False):
         shutil.rmtree(session/d,ignore_errors=True);(session/d).mkdir()
     ipv4=run(["docker","inspect","--format",'{{(index .NetworkSettings.Networks "lean-competency-inner").IPAddress}}', "lean-competency-"+label]).stdout.decode().strip()
     check(re.fullmatch(r"\d+\.\d+\.\d+\.\d+",ipv4),"gateway_ipv4_missing")
-    write(session/"opencode.json",config("http://"+ipv4+":8092/v1"))
+    write(session/"opencode.json",config("http://127.0.0.1:8092/v1"))
     run(["sudo","chown","-R","1000:1000",str(session)])
     name="lean-competency-agent-"+label
     argv=docker_base(w,False,NET)+["--name",name,"-v",str(session)+":/session:rw","-v",str(session)+":/prime:rw"]
-    for k,v in dict(ENV,PILOT_ARM=arm).items():argv += ["-e",k+"="+v]
+    for k,v in dict(ENV,PILOT_ARM=arm,PILOT_UPSTREAM_HOST=ipv4,PILOT_UPSTREAM_PORT="8092",PILOT_BIND="127.0.0.1").items():argv += ["-e",k+"="+v]
     # Neither the gateway secret nor external network is in the agent container.
     p=run(argv+[IMAGE,"bash","-c","test -z \"$OPENROUTER_API_KEY\" && test ! -e /var/run/docker.sock && ! curl -fsS --max-time 2 https://example.com >/dev/null 2>&1"],check_ok=False)
     check(p.returncode==0,"sandbox_isolation")
     p=run(argv+[IMAGE,"curl","-fsS","--max-time","5","http://"+ipv4+":8092/health"],check_ok=False)
     check(p.returncode==0,"isolated_gateway_unreachable")
     t=time.monotonic()
-    try:proc=run(argv+[IMAGE,"opencode","run","--format","json","--agent","build","--model","pilot/"+MODEL,"--title","Competency holdout", "Run the scripted local tool control." if mock else TASK],timeout=180 if mock else 900,check_ok=False)
-    except subprocess.TimeoutExpired:
-        run(["docker","rm","-f",name],check_ok=False);proc=None
+    relay='node /opt/pilot/front.mjs & relay=$!; trap "kill $relay 2>/dev/null || true" EXIT; for k in $(seq 1 20); do curl -fsS --max-time 2 http://127.0.0.1:8092/health >/dev/null && break; sleep 0.3; done; opencode run --format json --agent build --model pilot/z-ai/glm-5.3:free --title "Competency holdout" "$1"'
+    try:proc=native_run(argv+[IMAGE,"bash","-c",relay,"pilot","Run the scripted local tool control." if mock else TASK],name,180 if mock else 900)
     finally:run(["docker","rm","-f",name],check_ok=False)
     elapsed=round(time.monotonic()-t,3)
-    events=[];tool_counts={};errors=0
+    events=[];tool_counts={};errors=0;terminal_stop=False
     for line in (proc.stdout.splitlines() if proc else []):
         try:ev=json.loads(line)
         except ValueError:continue
+        if ev.get("type")=="step_finish" and ev.get("part",{}).get("reason")=="stop":terminal_stop=True
         if ev.get("type")=="error":
             errors+=1
             if mock:
@@ -134,7 +167,7 @@ def sandbox_session(label,arm,reference=False,mock=False):
     public_seen=any(x.get("code")==0 and x.get("shown_sha256") in toolhash for x in hooks)
     reduced_seen=any(x.get("code")==0 and x.get("recovered") is True and x.get("raw_sha256")==x.get("recall_sha256") and x.get("after",0)<x.get("before",0) and x.get("shown_sha256") in toolhash for x in hooks)
     after=index(w);changed=sorted(k for k in initial.keys()|after.keys() if after.get(k)!=initial.get(k))
-    receipt={"name":label,"arm":arm,"mock":mock,"process_exit":proc.returncode if proc else None,"seconds":elapsed,"model_events_errors":errors,"tool_counts":tool_counts,"changed_paths_count":len(changed),"public_success_reaches_model":public_seen,"reduction_reaches_model":reduced_seen,"gateway":gh,"hook_receipts":hooks}
+    receipt={"name":label,"arm":arm,"mock":mock,"process_exit":proc.returncode if proc else None,"seconds":elapsed,"shutdown":getattr(proc,"shutdown",None),"model_events_errors":errors,"terminal_stop":terminal_stop,"tool_counts":tool_counts,"changed_paths_count":len(changed),"public_success_reaches_model":public_seen,"reduction_reaches_model":reduced_seen,"gateway":gh,"hook_receipts":hooks}
     starts=[r for r in gh if r.get("type")=="outbound_start"];calls=[r for r in gh if r.get("type")=="call"];mockcalls=[r for r in gh if r.get("type")=="mock"]
     if mock:
         echo({"local_mock_requests":mockcalls,"local_http":[x for x in gh if x.get("type")=="mock_http"],"hook_receipts":hooks})
@@ -143,7 +176,7 @@ def sandbox_session(label,arm,reference=False,mock=False):
     provider_good=len(starts)==len(calls) and len(starts)<=24 and len(starts)>0 and not any("blocked" in r for r in calls) and not any(r.get("type")=="local_refusal" for r in gh)
     edit_seen=any(tool_counts.get(k,{}).get("completed",0)>0 for k in ("edit","write","apply_patch","patch"))
     if mock:
-        receipt["passed"]=proc is not None and proc.returncode==0 and errors==0 and changed==["control.txt"] and (w/"control.txt").read_text()=="after" and edit_seen and len(mockcalls)==3 and public_seen and (reduced_seen if arm=="lean" else not reduced_seen)
+        receipt["passed"]=terminal_stop and errors==0 and changed==["control.txt"] and (w/"control.txt").read_text()=="after" and edit_seen and len(mockcalls)==3 and public_seen and (reduced_seen if arm=="lean" else not reduced_seen)
     else:
         candidate=w/SOURCE;scope=(changed==[SOURCE] and candidate.is_file() and not candidate.is_symlink() and candidate.stat().st_size<100000)
         receipt["scope_valid"]=scope;receipt["edit_observed"]=edit_seen
@@ -157,7 +190,7 @@ def sandbox_session(label,arm,reference=False,mock=False):
             if scope:
                 grader=WORK/(label+"-grader");setup_workspace(grader,replacement,True);receipt["oracle"]=grade(grader)
                 receipt["patch_sha256"]=sha(patch.encode());(RESULT/(label+".patch")).write_text(patch)
-        receipt["passed"]=bool(scope and edit_seen and public_seen and receipt.get("oracle",{}).get("passed") and provider_good and errors==0 and proc and proc.returncode==0 and (reduced_seen if arm=="lean" else not reduced_seen))
+        receipt["passed"]=bool(scope and edit_seen and public_seen and receipt.get("oracle",{}).get("passed") and provider_good and errors==0 and terminal_stop and (reduced_seen if arm=="lean" else not reduced_seen))
     write(RESULT/(label+"-outcome.json"),receipt);echo({k:v for k,v in receipt.items() if k not in ("gateway","hook_receipts")})
     return receipt
 def qualify():
