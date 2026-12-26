@@ -29,7 +29,7 @@ def prompt(t):
 def minimal_receipt(p):
     return {k:v for k,v in (p.get("receipt") or {}).items() if k in ("request_hash","response_hash","request_id","usage","model","provider","stop_reason","provider_ms","pacing_ms","http_error","engineering_lane")}
 def trial(pool,row,provider):
-    ws=pool.new();ctx=None;calls=[];events=[];gen=0;tools_used=0;test_runs=0;known=0
+    attempt_begin=time.monotonic();ws=pool.new();workspace_ms=round((time.monotonic()-attempt_begin)*1000);ctx=None;calls=[];events=[];gen=0;tools_used=0;test_runs=0;known=0
     stopped="generation_cap";failure=None;patch=[];grade=None;receipt_verify_ms=0
     begin=time.monotonic()
     try:
@@ -42,7 +42,10 @@ def trial(pool,row,provider):
             mbytes=len(json_bytes(messages));sbytes=len(json_bytes(objects))
             if mbytes+sbytes>MAX_REQUEST_BYTES:stopped="request_byte_budget";break
             gen=n
-            packet=provider(req);receipt=minimal_receipt(packet)
+            try:packet=provider(req)
+            except (RuntimeError,ValueError,KeyError,TypeError,OSError,TimeoutError,RecursionError,subprocess.SubprocessError):packet={"error":"provider_call_unverified","receipt":{}}
+            if type(packet) is not dict:packet={"error":"provider_call_unverified","receipt":{}}
+            receipt=minimal_receipt(packet)
             usage=receipt.get("usage") or {};tok=usage.get("total_tokens")
             if type(tok) is int and tok>=0:known+=tok
             call={"generation":n,"message_bytes":mbytes,"schema_bytes":sbytes,**receipt,"tool_count":0}
@@ -92,6 +95,7 @@ def trial(pool,row,provider):
         verify=time.monotonic();ctx.verify_receipts();receipt_verify_ms=round((time.monotonic()-verify)*1000)
     except (RuntimeError,ValueError,KeyError,TypeError,OSError,TimeoutError,RecursionError,subprocess.SubprocessError) as exc:
         stopped="harness_fault";failure="driver_"+type(exc).__name__
+    agent_ms=round((time.monotonic()-begin)*1000)
     # Grade independently even if provider stopped or token budget reached. No
     # new request, no oracle feedback; this is not an answer-channel metric.
     try:
@@ -109,4 +113,4 @@ def trial(pool,row,provider):
     return {"assignment":row,"status":"solved" if grade and grade["success"] else "not_solved" if grade else "unadjudicated",
             "termination":stopped,"fault":failure,"generations":gen,"tool_calls":tools_used,"public_test_runs":test_runs,
             "calls":calls,"events":events,"commands":tests,"grade":grade,
-            "receipt_verify_ms":receipt_verify_ms,"patch_sha256":r.digest(patch),"changed_files":len(patch),"elapsed_ms":round((time.monotonic()-begin)*1000)},patch
+            "workspace_ms":workspace_ms,"agent_ms":agent_ms,"receipt_verify_ms":receipt_verify_ms,"patch_sha256":r.digest(patch),"changed_files":len(patch),"elapsed_ms":round((time.monotonic()-attempt_begin)*1000)},patch

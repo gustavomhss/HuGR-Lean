@@ -25,6 +25,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          python3 -m py_compile scripts/agent-tasks/engineering/*.py
           python3 -B scripts/agent-tasks/engineering/verify_pack.py
           python3 - <<'PY'
           import json,os

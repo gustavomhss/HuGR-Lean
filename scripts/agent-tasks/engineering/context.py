@@ -55,8 +55,21 @@ class Context:
         return {"job":job,"result":key,"text":view,"bytes":len(data),"offset":offset,
                 "next_offset":end if end<len(data) else None,**(extra or {})}
     def observe(self,profile):
+        self.inflight={"profile":profile,"begin":time.monotonic()}
+        try:return self._observe(profile)
+        except (ValueError,RuntimeError,OSError,TimeoutError,KeyError,TypeError,subprocess.SubprocessError) as exc:
+            v=self.inflight;rec=v.get("record",{});raw=v.get("raw")
+            self.metrics.append({"job":v.get("job","unverified"),"profile":profile,"adapter_fault":type(exc).__name__,
+                "source_exit":rec.get("exit"),"wrapper_exit":None,"raw_bytes":rec.get("bytes"),
+                "shown_bytes":None,"raw_sha256":rec.get("sha256"),"shown_sha256":None,
+                "transformed":None,"native_receipt":None,"native_full_verified":None,
+                "test_ms":rec.get("ms"),"adapter_ms":max(0,round((time.monotonic()-v["begin"])*1000)-(rec.get("ms") or 0)),
+                "timeout":rec.get("timeout"),"truncated":rec.get("truncated"),"counts":r.parse_tests(self.t,raw) if raw is not None else None})
+            raise
+        finally:self.inflight=None
+    def _observe(self,profile):
         r.G(profile in ("repro","regression"),"unknown public test")
-        argv=self.t[profile];job="j"+str(len(self.commands)+1);beg=time.monotonic()
+        argv=self.t[profile];job="j"+str(len(self.commands)+1);beg=time.monotonic();self.inflight["job"]=job
         if self.arm=="rtk":
             d=self.home/job;d.mkdir();cfg=d/"config.json"
             r.write(cfg,dict(task=self.t["id"],root=str(self.root),image=self.image,argv=argv,directory=str(d)))
@@ -67,7 +80,7 @@ class Context:
             # shim executes the same sandbox argv once and records original bytes.
             p=self.subprocess([self.rtk,"test",*argv],env=env,timeout=350)
             r.G((d/"invoked").exists() and (d/"receipt.json").exists() and (d/"raw.bin").exists(),"RTK failed single live-command proof")
-            record=json.loads((d/"receipt.json").read_text());raw=(d/"raw.bin").read_bytes()
+            record=json.loads((d/"receipt.json").read_text());raw=(d/"raw.bin").read_bytes();self.inflight.update(record=record,raw=raw)
             r.G(record["sha256"]==r.sha(raw) and record["bytes"]==len(raw),"bridge original mismatch")
             r.G(p.returncode==(record["exit"] if 0<=record["exit"]<=255 else 1),"RTK exit mismatch")
             shown=p.stdout+p.stderr
@@ -76,7 +89,7 @@ class Context:
             if rid:self.receipts[rid]=job
             wrapper=p.returncode
         else:
-            record,raw=r.run(self.t,self.root,self.image,argv,timeout=300)
+            record,raw=r.run(self.t,self.root,self.image,argv,timeout=300);self.inflight.update(record=record,raw=raw)
             shown=raw;rid=None;wrapper=record["exit"]
             if self.arm.startswith("lean") and not (record["timeout"] or record["truncated"]):
                 r.G(record["exit"]>=0,"invalid raw exit")
@@ -161,10 +174,14 @@ class Context:
     def verify_receipts(self):
         # Secretless verification after conversation is stopped, never an extra model observation.
         for m in self.metrics:
+            if m["job"] not in self.commands:continue
             rid=self.commands[m["job"]]["receipt"]
             if not rid:continue
             try:
-                if self.arm=="rtk":p=self.subprocess([self.rtk,"recall",rid,"--full"])
-                else:p=self.subprocess([self.lean,"recall",rid])
-                m["native_full_verified"]=p.returncode==0 and p.stdout==self.commands[m["job"]]["raw"]
-            except (OSError,subprocess.TimeoutExpired):m["native_full_verified"]=False
+                if self.arm=="lean-mcp":
+                    _,body,status=self.native("lean_recall",{"id":rid})
+                    m["native_full_verified"]=status==0 and body==self.commands[m["job"]]["raw"]
+                else:
+                    p=self.subprocess([self.rtk,"recall",rid,"--full"] if self.arm=="rtk" else [self.lean,"recall",rid])
+                    m["native_full_verified"]=p.returncode==0 and p.stdout==self.commands[m["job"]]["raw"]
+            except (OSError,ValueError,RuntimeError,KeyError,TypeError,subprocess.SubprocessError):m["native_full_verified"]=False
