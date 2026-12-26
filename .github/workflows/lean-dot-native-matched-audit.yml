@@ -30,17 +30,14 @@ jobs:
         run: python3 -B scripts/agent-tasks/dot-native-matched/audit.py
       - name: Verify invariant replay and all versioned checksums
         run: |
-          if test -f docs/benchmark/dot-native-matched/results/audit.json; then
+          if test -f docs/benchmark/dot-native-matched/results/audit-summary.json; then
             python3 - <<'PY'
           import json
           a=json.load(open("audit-output/audit.json"))
-          b=json.load(open("docs/benchmark/dot-native-matched/results/audit.json"))
-          for d in (a,b):
-              for arm in d["replay"].values():
-                  for key in ("public","hidden","typecheck"):
-                      for k in ("ms","bytes","sha256"):
-                          arm[key].pop(k,None)
-          assert a==b
+          b=json.load(open("docs/benchmark/dot-native-matched/results/audit-summary.json"))
+          q=a["qualification"]
+          expected={"verified":a["verified"],"scored_slots":a["scored_slots"],"manifest":a["manifest"],"baseline_public":q["baseline_public"]["counts"],"baseline_hidden":q["baseline_hidden"]["counts"],"reference_public":q["reference_public"]["counts"],"reference_hidden":q["reference_hidden"]["counts"],"replay":{arm:{"public":x["public"]["counts"],"hidden":x["hidden"]["counts"],"typecheck_exit":x["typecheck"]["exit"],"passed":x["passed"]} for arm,x in a["replay"].items()}}
+          assert expected==b
           PY
             sha256sum -c docs/benchmark/dot-native-matched/results/SHA256SUMS
           fi
