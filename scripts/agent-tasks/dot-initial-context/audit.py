@@ -131,6 +131,23 @@ def main():
     out={"verified":True,"task_id":TASK,"artifact_count":len(rows),"scored_slots":4,"grades":{arm:{"candidate_sha256":grades[arm]["candidate_sha256"],"public":replay[arm]["public"]["counts"],"hidden":replay[arm]["hidden"]["counts"],"typecheck_exit":replay[arm]["typecheck"]["exit"],"passed":replay[arm]["passed"]} for arm in ARMS},"initial_native_recall_verified":sum(v["native_full_verified"] is True for i in initial.values() for a,v in i["views"].items() if a.startswith("lean")),"public_test_attempts":sum(map(len,public.values())),"native_model_requested":"gpt-6.2-astra","total_model_tokens":None}
     summary=Path(__file__).resolve().parent.parent.parent.parent/"docs/benchmark/dot-initial-context/results"/(TASK+"-audit-summary.json")
     if summary.exists():assert json.loads(summary.read_text())==out
+    metrics=summary.parent/"metrics.csv"
+    if metrics.exists():
+        import csv
+        with metrics.open() as f: data=[v for v in csv.DictReader(f) if v["task_id"]==TASK]
+        assert len(data)==4 and {v["arm"] for v in data}==set(ARMS)
+        for v in data:
+            arm=v["arm"]
+            get=lambda k:int(v[k])
+            assert v["candidate_sha256"]==out["grades"][arm]["candidate_sha256"]
+            assert (v["external_pass"]=="true")==out["grades"][arm]["passed"]
+            assert get("solver_reads")<=8 and get("reviewer_reads")+get("reviewer_extra_outputs")+get("reviewer_recalls")<=4
+            assert 1<=get("solver_tests")<=2 and get("edited")<=4
+            assert get("solver_extra_outputs")+get("solver_recalls")<=4 and get("elapsed_s")<=1800
+            assert get("measured_input_bytes")==get("solver_prompt_bytes")+get("review_prompt_bytes")+get("broker_response_bytes")
+            assert get("measured_input_bytes")==get("body_bytes_exposed_total")+get("solver_source_read_bytes")+get("reviewer_source_read_bytes")+get("total_nonbody_nonread_bytes")
+            assert get("body_bytes_exposed_total")==get("initial_body_first_page_bytes")+get("test_body_first_page_bytes")+get("review_test_body_first_page_bytes")
+            assert get("solver_tests")==len(public[arm])
     Path("audit-output").mkdir(exist_ok=True);Path("audit-output/audit.json").write_text(json.dumps(out,indent=2,sort_keys=True)+"\n")
     print("DOT BLOCK AUDIT",json.dumps(out,sort_keys=True),flush=True)
 if __name__=="__main__":main()
