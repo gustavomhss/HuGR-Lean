@@ -1,0 +1,73 @@
+# Adapted from HuGR-Lean #313 at 3f72410e87924a5fd52792fc84cbce2d9a616cd1 (MIT), .github/workflows/lean-conversation-qualification.yml.
+name: Hybrid qualification offline
+on:
+  push:
+    branches: [codex/lean-hybrid-qualification]
+    paths:
+      - docs/benchmark/hybrid/**
+      - scripts/agent-tasks/hybrid/**
+      - '!scripts/agent-tasks/hybrid/collect-request.json'
+      - .github/workflows/lean-hybrid-qualification*.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          node --import tsx --test tests/documentation-current.test.ts tests/mcp-recall.test.ts
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9fa34a154b4771bcae4b0a8bbd0059212778d180
+          path: reference
+          persist-credentials: false
+          sparse-checkout: |
+            docs/benchmark/progressive
+            scripts/agent-tasks/progressive
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3f72410e87924a5fd52792fc84cbce2d9a616cd1
+          path: reference313
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/agent-tasks/conversation
+      - name: Fetch immutable input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/hybrid-qualification-state/fixed"
+          cd "$RUNNER_TEMP/hybrid-qualification-state/fixed"
+          gh api repos/gustavomhss/HuGR-Lean/actions/artifacts/17800352292/zip >pack.zip
+          echo '84d5cda6a9491408fc25880263b5abb8d45d09939c376602c4a041911a946a8e  pack.zip' | sha256sum -c -
+          unzip -q pack.zip
+      - name: Prove frozen design, exact comparator and both channels without model
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          npm pack hugr-lean@0.16.2 --ignore-scripts --silent
+          echo '4b413a1fd3480ac5d3eb74b82c118cd52abf6fca339060472dd7b46119ada994  hugr-lean-0.16.2.tgz' | sha256sum -c -
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund ./hugr-lean-0.16.2.tgz
+          export LEAN="$RUNNER_TEMP/tools/node_modules/.bin/hugr-lean" RTK=/bin/false
+          cd "$GITHUB_WORKSPACE"
+          export PYTHONPATH="$GITHUB_WORKSPACE/reference/scripts/agent-tasks/progressive"
+          export STUDY_MANIFEST_SHA256=ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471
+          python3 -B scripts/agent-tasks/hybrid/check.py "$RUNNER_TEMP/hybrid-qualification-state/fixed/pack" "$RUNNER_TEMP/qualification"
+          cd "$RUNNER_TEMP/qualification"
+          sha256sum *.json | tee SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hybrid-offline
+          path: ${{ runner.temp }}/qualification/
+          if-no-files-found: error
