@@ -1,0 +1,39 @@
+name: Evidence Atlas final frozen evidence and focused preservation tests
+on:
+  push:
+    branches: [codex/lean-evidence-atlas]
+    paths: ['docs/benchmark/evidence-atlas/results/**','docs/benchmark/evidence-atlas/report.md','scripts/agent-tasks/evidence-atlas/verify_delivery.py']
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Reconcile immutable delivery and reject evidence mutations
+        run: |
+          (cd docs/benchmark/evidence-atlas/results && sha256sum -c SHA256SUMS)
+          python3 -B scripts/agent-tasks/evidence-atlas/verify_delivery.py
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Offline structure, typecheck and focused preservation tests (no inference)
+        run: |
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" env -i PATH="$PATH" HOME="$HOME" LANG=C.UTF-8 CI=1 GITHUB_WORKSPACE="$GITHUB_WORKSPACE" ATLAS_PARENT_NETNS="$(readlink /proc/self/ns/net)" bash -euc '
+            python3 -c "import os,socket;assert os.readlink(\"/proc/self/ns/net\")!=os.environ[\"ATLAS_PARENT_NETNS\"];assert sorted(x[1] for x in socket.if_nameindex())==[\"lo\"]"
+            npm run structure
+            npm run typecheck
+            node --import tsx --test tests/recall.test.ts tests/profile-selection.test.ts
+            npm run build
+          '
