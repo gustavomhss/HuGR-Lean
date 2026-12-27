@@ -1,0 +1,1349 @@
+{
+  "schema": "lean-evidence-atlas-plan-v1",
+  "sources": [
+    {
+      "id": "uuid",
+      "repo": "google/uuid",
+      "tag": "v1.6.0",
+      "commit": "0f11ee6918f41a04c201eceeadf612a377bc7fbc",
+      "language": "go"
+    },
+    {
+      "id": "cmp",
+      "repo": "google/go-cmp",
+      "tag": "v0.7.0",
+      "commit": "9b12f366a942ebc7254abc7f32ca05068b455fb7",
+      "language": "go"
+    },
+    {
+      "id": "snappy",
+      "repo": "golang/snappy",
+      "tag": "v1.0.0",
+      "commit": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8",
+      "language": "go"
+    },
+    {
+      "id": "sync",
+      "repo": "golang/sync",
+      "tag": "v0.16.0",
+      "commit": "7fad2c9213e0821bd78435a9c106806f2fc383f1",
+      "language": "go"
+    },
+    {
+      "id": "itsdangerous",
+      "repo": "pallets/itsdangerous",
+      "tag": "2.2.0",
+      "commit": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd",
+      "language": "python"
+    },
+    {
+      "id": "click",
+      "repo": "pallets/click",
+      "tag": "8.1.8",
+      "commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+      "language": "python"
+    },
+    {
+      "id": "memchr",
+      "repo": "BurntSushi/memchr",
+      "tag": "2.7.5",
+      "commit": "3962118774ac511580c5b40fd14323e31629fa52",
+      "language": "rust"
+    },
+    {
+      "id": "rustlog",
+      "repo": "rust-lang/log",
+      "tag": "0.4.27",
+      "commit": "35161d0d25838a62d518dabe1e34e84b607446b3",
+      "language": "rust"
+    },
+    {
+      "id": "undici",
+      "repo": "nodejs/undici",
+      "tag": "v6.21.3",
+      "commit": "da0e823ac0e89390256d61c429df0cf236afb79e",
+      "language": "node"
+    },
+    {
+      "id": "bats",
+      "repo": "bats-core/bats-core",
+      "tag": "v1.12.0",
+      "commit": "713504bc0224a19b3d7c7958c18dc07f64f54b44",
+      "language": "shell"
+    },
+    {
+      "id": "logdx",
+      "repo": "eyuansu62/LogDx",
+      "tag": "main",
+      "commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "language": "archived-ci",
+      "license": "CC-BY-4.0; Bowen Qin / LogDx"
+    }
+  ],
+  "slots": [
+    {
+      "id": "uuid-tests-1",
+      "source": "uuid",
+      "stratum": "tests",
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-v",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "uuid-tests-2",
+      "source": "uuid",
+      "stratum": "tests",
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-v",
+        "-run",
+        "TestRandomUUID",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "uuid-build-1",
+      "source": "uuid",
+      "stratum": "build",
+      "argv": [
+        "go",
+        "build",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "uuid-build-2",
+      "source": "uuid",
+      "stratum": "build",
+      "argv": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "uuid-structured-1",
+      "source": "uuid",
+      "stratum": "structured",
+      "argv": [
+        "go",
+        "list",
+        "-json",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "uuid-structured-2",
+      "source": "uuid",
+      "stratum": "structured",
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-json",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "uuid-search-1",
+      "source": "uuid",
+      "stratum": "search",
+      "argv": [
+        "git",
+        "log",
+        "-20",
+        "--oneline"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "uuid-search-2",
+      "source": "uuid",
+      "stratum": "search",
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-F",
+        "func ",
+        "--",
+        "*.go"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "uuid-small-1",
+      "source": "uuid",
+      "stratum": "small",
+      "argv": [
+        "git",
+        "rev-parse",
+        "--short",
+        "HEAD"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "uuid-small-2",
+      "source": "uuid",
+      "stratum": "small",
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "cmp-tests-1",
+      "source": "cmp",
+      "stratum": "tests",
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-v",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "cmp-tests-2",
+      "source": "cmp",
+      "stratum": "tests",
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-v",
+        "./cmp"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "cmp-build-1",
+      "source": "cmp",
+      "stratum": "build",
+      "argv": [
+        "go",
+        "build",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "cmp-build-2",
+      "source": "cmp",
+      "stratum": "build",
+      "argv": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "cmp-structured-1",
+      "source": "cmp",
+      "stratum": "structured",
+      "argv": [
+        "go",
+        "list",
+        "-json",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "cmp-structured-2",
+      "source": "cmp",
+      "stratum": "structured",
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-json",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "cmp-search-1",
+      "source": "cmp",
+      "stratum": "search",
+      "argv": [
+        "git",
+        "log",
+        "-20",
+        "--oneline"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "cmp-search-2",
+      "source": "cmp",
+      "stratum": "search",
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-F",
+        "func ",
+        "--",
+        "*.go"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "cmp-small-1",
+      "source": "cmp",
+      "stratum": "small",
+      "argv": [
+        "git",
+        "rev-parse",
+        "--short",
+        "HEAD"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "cmp-small-2",
+      "source": "cmp",
+      "stratum": "small",
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "snappy-tests-1",
+      "source": "snappy",
+      "stratum": "tests",
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-v",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "snappy-tests-2",
+      "source": "snappy",
+      "stratum": "tests",
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-v",
+        "-run",
+        "TestDecode",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "snappy-build-1",
+      "source": "snappy",
+      "stratum": "build",
+      "argv": [
+        "go",
+        "build",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "snappy-build-2",
+      "source": "snappy",
+      "stratum": "build",
+      "argv": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "snappy-structured-1",
+      "source": "snappy",
+      "stratum": "structured",
+      "argv": [
+        "go",
+        "list",
+        "-json",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "snappy-structured-2",
+      "source": "snappy",
+      "stratum": "structured",
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-json",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "snappy-search-1",
+      "source": "snappy",
+      "stratum": "search",
+      "argv": [
+        "git",
+        "log",
+        "-20",
+        "--oneline"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "snappy-search-2",
+      "source": "snappy",
+      "stratum": "search",
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-F",
+        "func ",
+        "--",
+        "*.go"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "snappy-small-1",
+      "source": "snappy",
+      "stratum": "small",
+      "argv": [
+        "git",
+        "rev-parse",
+        "--short",
+        "HEAD"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "snappy-small-2",
+      "source": "snappy",
+      "stratum": "small",
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "sync-tests-1",
+      "source": "sync",
+      "stratum": "tests",
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-v",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "sync-tests-2",
+      "source": "sync",
+      "stratum": "tests",
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-v",
+        "./errgroup"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "sync-build-1",
+      "source": "sync",
+      "stratum": "build",
+      "argv": [
+        "go",
+        "build",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "sync-build-2",
+      "source": "sync",
+      "stratum": "build",
+      "argv": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "sync-structured-1",
+      "source": "sync",
+      "stratum": "structured",
+      "argv": [
+        "go",
+        "list",
+        "-json",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "sync-structured-2",
+      "source": "sync",
+      "stratum": "structured",
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-json",
+        "./..."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "sync-search-1",
+      "source": "sync",
+      "stratum": "search",
+      "argv": [
+        "git",
+        "log",
+        "-20",
+        "--oneline"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "sync-search-2",
+      "source": "sync",
+      "stratum": "search",
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-F",
+        "func ",
+        "--",
+        "*.go"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "sync-small-1",
+      "source": "sync",
+      "stratum": "small",
+      "argv": [
+        "git",
+        "rev-parse",
+        "--short",
+        "HEAD"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "sync-small-2",
+      "source": "sync",
+      "stratum": "small",
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "itsdangerous-tests-1",
+      "source": "itsdangerous",
+      "stratum": "tests",
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-v",
+        "tests"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "itsdangerous-tests-2",
+      "source": "itsdangerous",
+      "stratum": "tests",
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests",
+        "-k",
+        "serializer"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "itsdangerous-build-1",
+      "source": "itsdangerous",
+      "stratum": "build",
+      "argv": [
+        "python",
+        "-m",
+        "compileall",
+        "src"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "itsdangerous-build-2",
+      "source": "itsdangerous",
+      "stratum": "build",
+      "argv": [
+        "python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-deps",
+        "--no-build-isolation",
+        "--wheel-dir",
+        "atlas-wheels",
+        "."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "itsdangerous-structured-1",
+      "source": "itsdangerous",
+      "stratum": "structured",
+      "argv": [
+        "python",
+        "-m",
+        "pip",
+        "list",
+        "--format=json"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "itsdangerous-structured-2",
+      "source": "itsdangerous",
+      "stratum": "structured",
+      "argv": [
+        "python",
+        "-m",
+        "pip",
+        "inspect",
+        "--local"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "itsdangerous-search-1",
+      "source": "itsdangerous",
+      "stratum": "search",
+      "argv": [
+        "git",
+        "log",
+        "-20",
+        "--oneline"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "itsdangerous-search-2",
+      "source": "itsdangerous",
+      "stratum": "search",
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-F",
+        "def ",
+        "--",
+        "*.py"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "itsdangerous-small-1",
+      "source": "itsdangerous",
+      "stratum": "small",
+      "argv": [
+        "git",
+        "rev-parse",
+        "--short",
+        "HEAD"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "itsdangerous-small-2",
+      "source": "itsdangerous",
+      "stratum": "small",
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "click-tests-1",
+      "source": "click",
+      "stratum": "tests",
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-v",
+        "tests"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "click-tests-2",
+      "source": "click",
+      "stratum": "tests",
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-v",
+        "tests/test_basic.py"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "click-build-1",
+      "source": "click",
+      "stratum": "build",
+      "argv": [
+        "python",
+        "-m",
+        "compileall",
+        "src"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "click-build-2",
+      "source": "click",
+      "stratum": "build",
+      "argv": [
+        "python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-deps",
+        "--no-build-isolation",
+        "--wheel-dir",
+        "atlas-wheels",
+        "."
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "click-structured-1",
+      "source": "click",
+      "stratum": "structured",
+      "argv": [
+        "python",
+        "-m",
+        "pip",
+        "list",
+        "--format=json"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "click-structured-2",
+      "source": "click",
+      "stratum": "structured",
+      "argv": [
+        "python",
+        "-m",
+        "pip",
+        "inspect",
+        "--local"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "click-search-1",
+      "source": "click",
+      "stratum": "search",
+      "argv": [
+        "git",
+        "log",
+        "-20",
+        "--oneline"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "click-search-2",
+      "source": "click",
+      "stratum": "search",
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-F",
+        "def ",
+        "--",
+        "*.py"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "click-small-1",
+      "source": "click",
+      "stratum": "small",
+      "argv": [
+        "git",
+        "rev-parse",
+        "--short",
+        "HEAD"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "click-small-2",
+      "source": "click",
+      "stratum": "small",
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "memchr-tests-1",
+      "source": "memchr",
+      "stratum": "tests",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--lib"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "memchr-tests-2",
+      "source": "memchr",
+      "stratum": "tests",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--doc"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "memchr-build-1",
+      "source": "memchr",
+      "stratum": "build",
+      "argv": [
+        "cargo",
+        "check",
+        "--locked"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "memchr-build-2",
+      "source": "memchr",
+      "stratum": "build",
+      "argv": [
+        "cargo",
+        "build",
+        "--locked"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "memchr-structured-1",
+      "source": "memchr",
+      "stratum": "structured",
+      "argv": [
+        "cargo",
+        "metadata",
+        "--locked",
+        "--no-deps",
+        "--format-version",
+        "1"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "memchr-structured-2",
+      "source": "memchr",
+      "stratum": "structured",
+      "argv": [
+        "git",
+        "ls-tree",
+        "-r",
+        "--long",
+        "HEAD"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "memchr-search-1",
+      "source": "memchr",
+      "stratum": "search",
+      "argv": [
+        "git",
+        "log",
+        "-20",
+        "--oneline"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "memchr-search-2",
+      "source": "memchr",
+      "stratum": "search",
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-F",
+        "fn ",
+        "--",
+        "*.rs"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "memchr-small-1",
+      "source": "memchr",
+      "stratum": "small",
+      "argv": [
+        "git",
+        "rev-parse",
+        "--short",
+        "HEAD"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "memchr-small-2",
+      "source": "memchr",
+      "stratum": "small",
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "rustlog-tests-1",
+      "source": "rustlog",
+      "stratum": "tests",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--lib"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "rustlog-tests-2",
+      "source": "rustlog",
+      "stratum": "tests",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--doc"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "rustlog-build-1",
+      "source": "rustlog",
+      "stratum": "build",
+      "argv": [
+        "cargo",
+        "check",
+        "--locked"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "rustlog-build-2",
+      "source": "rustlog",
+      "stratum": "build",
+      "argv": [
+        "cargo",
+        "build",
+        "--locked"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "rustlog-structured-1",
+      "source": "rustlog",
+      "stratum": "structured",
+      "argv": [
+        "cargo",
+        "metadata",
+        "--locked",
+        "--no-deps",
+        "--format-version",
+        "1"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "rustlog-structured-2",
+      "source": "rustlog",
+      "stratum": "structured",
+      "argv": [
+        "git",
+        "ls-tree",
+        "-r",
+        "--long",
+        "HEAD"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "rustlog-search-1",
+      "source": "rustlog",
+      "stratum": "search",
+      "argv": [
+        "git",
+        "log",
+        "-20",
+        "--oneline"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "rustlog-search-2",
+      "source": "rustlog",
+      "stratum": "search",
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-F",
+        "fn ",
+        "--",
+        "*.rs"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "rustlog-small-1",
+      "source": "rustlog",
+      "stratum": "small",
+      "argv": [
+        "git",
+        "rev-parse",
+        "--short",
+        "HEAD"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "rustlog-small-2",
+      "source": "rustlog",
+      "stratum": "small",
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "undici-tests-1",
+      "source": "undici",
+      "stratum": "tests",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "test/fetch/headers.js"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "undici-tests-2",
+      "source": "undici",
+      "stratum": "tests",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "test/fetch/request.js"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "undici-build-1",
+      "source": "undici",
+      "stratum": "build",
+      "argv": [
+        "node",
+        "--check",
+        "lib/web/fetch/headers.js"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "undici-build-2",
+      "source": "undici",
+      "stratum": "build",
+      "argv": [
+        "npm",
+        "pack",
+        "--dry-run",
+        "--ignore-scripts"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "undici-structured-1",
+      "source": "undici",
+      "stratum": "structured",
+      "argv": [
+        "npm",
+        "pack",
+        "--dry-run",
+        "--ignore-scripts",
+        "--json"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "undici-structured-2",
+      "source": "undici",
+      "stratum": "structured",
+      "argv": [
+        "git",
+        "ls-tree",
+        "-r",
+        "--long",
+        "HEAD"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "undici-search-1",
+      "source": "undici",
+      "stratum": "search",
+      "argv": [
+        "git",
+        "log",
+        "-20",
+        "--oneline"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "undici-search-2",
+      "source": "undici",
+      "stratum": "search",
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-F",
+        "function ",
+        "--",
+        "*.js"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "undici-small-1",
+      "source": "undici",
+      "stratum": "small",
+      "argv": [
+        "git",
+        "rev-parse",
+        "--short",
+        "HEAD"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "undici-small-2",
+      "source": "undici",
+      "stratum": "small",
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "bats-tests-1",
+      "source": "bats",
+      "stratum": "tests",
+      "argv": [
+        "bash",
+        "bin/bats",
+        "--formatter",
+        "tap",
+        "test/bats.bats"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "bats-tests-2",
+      "source": "bats",
+      "stratum": "tests",
+      "argv": [
+        "bash",
+        "bin/bats",
+        "--formatter",
+        "tap",
+        "test/formatter.bats"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "bats-build-1",
+      "source": "bats",
+      "stratum": "build",
+      "argv": [
+        "bash",
+        "-n",
+        "bin/bats"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "bats-build-2",
+      "source": "bats",
+      "stratum": "build",
+      "argv": [
+        "npm",
+        "pack",
+        "--dry-run",
+        "--ignore-scripts"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "bats-structured-1",
+      "source": "bats",
+      "stratum": "structured",
+      "argv": [
+        "npm",
+        "pack",
+        "--dry-run",
+        "--ignore-scripts",
+        "--json"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "bats-structured-2",
+      "source": "bats",
+      "stratum": "structured",
+      "argv": [
+        "git",
+        "ls-tree",
+        "-r",
+        "--long",
+        "HEAD"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "bats-search-1",
+      "source": "bats",
+      "stratum": "search",
+      "argv": [
+        "git",
+        "log",
+        "-20",
+        "--oneline"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "bats-search-2",
+      "source": "bats",
+      "stratum": "search",
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-F",
+        "@test",
+        "--",
+        "*.bats"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "bats-small-1",
+      "source": "bats",
+      "stratum": "small",
+      "argv": [
+        "git",
+        "rev-parse",
+        "--short",
+        "HEAD"
+      ],
+      "kind": "native_command_capture"
+    },
+    {
+      "id": "bats-small-2",
+      "source": "bats",
+      "stratum": "small",
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "kind": "native_command_capture"
+    }
+  ],
+  "archived_failure_selection": {
+    "source": "logdx",
+    "count": 20,
+    "seed": "HuGR-Evidence-Atlas-20261227-v1",
+    "method": "unique case_id and raw SHA, eligible public github_actions metadata, non-security, <=2097152 bytes, strict UTF-8, credential screen; sort SHA256(seed + case_id), first 20; duplicates/exclusions logged; no treated output",
+    "route": "cat archived raw log, exit 0 is read status, original job failure metadata only"
+  },
+  "maxBytes": 2097152,
+  "commandTimeoutSeconds": 240,
+  "plannedCount": 120
+}
