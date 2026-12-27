@@ -12,7 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          fetch-depth: 2
           persist-credentials: false
+      - name: Verify exact frozen candidate product and test tree
+        run: |
+          candidate=$(python3 -c 'import json;print(json.load(open("docs/benchmark/lean-launch-bats/full-check.request.json"))["candidate"])')
+          test "$(git rev-parse HEAD^)" = "$candidate"
+          git diff --exit-code "$candidate" -- src/ tests/ scripts/ package.json package-lock.json CHANGELOG.md
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22.17.1
@@ -27,7 +33,13 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          fetch-depth: 2
           persist-credentials: false
+      - name: Verify exact frozen candidate product and test tree
+        run: |
+          candidate=$(python3 -c 'import json;print(json.load(open("docs/benchmark/lean-launch-bats/full-check.request.json"))["candidate"])')
+          test "$(git rev-parse HEAD^)" = "$candidate"
+          git diff --exit-code "$candidate" -- src/ tests/ scripts/ package.json package-lock.json CHANGELOG.md
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22.17.1
@@ -44,3 +56,36 @@ jobs:
             ip link set lo up
             exec setpriv --reuid="$1" --regid="$2" --clear-groups env -i PATH="$3" HOME="$4" LANG=C.UTF-8 CI=1 LEAN_DIAG_PARENT_NS="$5" bash scripts/agent-tasks/lean-launch-bats/general-check.sh
           ' bash "$(id -u)" "$(id -g)" "$PATH" "$HOME" "$(readlink /proc/self/ns/net)"
+  curl-control:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: base
+            ref: d0518999bdf4c6414a072c5cf52c20af04e8bb92
+          - label: candidate
+            ref: 79ae48cb1333a64106978ffe3e670269906acd3e
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Native local proof prerequisites
+        run: |
+          if ! command -v strace >/dev/null || ! command -v rg >/dev/null || ! test -x /usr/bin/ruby || ! test -x /bin/zsh; then
+            sudo apt-get update -qq
+            sudo apt-get install -y strace ripgrep ruby zsh
+          fi
+      - name: Same focused curl-terminal control, base vs candidate, loopback only
+        run: |
+          test "$(git rev-parse HEAD)" = '${{ matrix.ref }}'
+          sudo -n unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$1" --regid="$2" --clear-groups env -i PATH="$3" HOME="$4" LANG=C.UTF-8 CI=1 node --import tsx --test --test-name-pattern "$5" tests/json-references.test.ts
+          ' bash "$(id -u)" "$(id -g)" "$PATH" "$HOME" 'lean on compacts the same interactive curl and bypasses pipes, files, errors and unsupported calls'
