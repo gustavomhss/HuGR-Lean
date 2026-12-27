@@ -1,0 +1,3 @@
+# Deterministic native Dot output economy replay
+
+This independent benchmark will reuse only the original verified #326 public fixture/candidate-output artifact captures. No new agents or inference, no hidden test content, no private transcript. #326 remains untouched. First freeze and verify the exact public tokenizer package; then replay the same original bytes and exit/argv across Raw, RTK and both Lean adapters, count exact UTF-8 text messages using pinned o200k_base (not the native Astra tokenizer or billing), and publish only sanitized aggregate metrics and hashes. Original #326 task costs remain reconstructed bytes per fix; this replay measures output payload economy, not engineering-agent behavior. No production changes, merge or release.

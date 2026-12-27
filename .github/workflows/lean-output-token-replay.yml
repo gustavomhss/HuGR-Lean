@@ -1,0 +1,35 @@
+name: Native Dot matched output token replay
+on:
+  push:
+    branches: [codex/lean-output-token-replay]
+    paths: ['.github/workflows/lean-output-token-replay.yml','scripts/agent-tasks/dot-output-token-replay/**','docs/benchmark/dot-output-token-replay/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  tokenizer-pin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Resolve and verify exact public tokenizer package before replay
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          npm pack @dqbd/tiktoken@1.0.22 --ignore-scripts --json > tokenizer-pack.json
+          node - <<'JS'
+          const fs=require('fs'),crypto=require('crypto'),r=JSON.parse(fs.readFileSync('tokenizer-pack.json'))[0],b=fs.readFileSync(r.filename);
+          const sha256=crypto.createHash('sha256').update(b).digest('hex'),integrity='sha512-'+crypto.createHash('sha512').update(b).digest('base64');
+          if(r.name!=='@dqbd/tiktoken'||r.version!=='1.0.22'||r.integrity!==integrity)throw Error('package identity');
+          console.log('TOKENIZER PIN '+JSON.stringify({name:r.name,version:r.version,filename:r.filename,sha256,integrity,node:process.version}));
+          JS
+          mkdir -p token-tools
+          npm install --prefix "$RUNNER_TEMP/token-tools" --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/dqbd-tiktoken-1.0.22.tgz"
+          node - <<'JS'
+          const t=require(process.env.RUNNER_TEMP+'/token-tools/node_modules/@dqbd/tiktoken');
+          const e=t.get_encoding('o200k_base');
+          console.log('TOKENIZER SMOKE '+JSON.stringify({encoding:'o200k_base',empty:e.encode('').length,ascii:e.encode('hello world').length,unicode:e.encode('revisão 🚀').length}));
+          e.free();
+          JS
