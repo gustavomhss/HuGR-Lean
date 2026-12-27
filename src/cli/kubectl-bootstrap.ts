@@ -269,6 +269,12 @@ static int strip_alias_paths(const char *root) {
     int managed = (key == strlen(bash) && !memcmp(start, bash, key)) ||
                   (key == strlen(sh) && !memcmp(start, sh, key));
     if (!managed) {
+      char *component = len ? strndup(start,len) : strdup(".");
+      if (!component) { free(kept); free(bash); free(sh); return 0; }
+      managed = same_file_path(component,bash) || same_file_path(component,sh);
+      free(component);
+    }
+    if (!managed) {
       if (count++) kept[offset++] = ':';
       memcpy(kept + offset, start, len); offset += len;
     }

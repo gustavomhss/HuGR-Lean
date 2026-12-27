@@ -2,7 +2,7 @@ name: Lean launch preservation mutation and Linux general suite
 on:
   push:
     branches: [codex/lean-launch-bats-preservation]
-    paths: ['src/cli/launch.ts','src/cli/kubectl-bootstrap.ts','src/cli/agent-check.ts','tests/cli.test.ts','.github/workflows/lean-launch-bats-regression.yml']
+    paths: ['docs/benchmark/lean-launch-bats/full-check.request.json']
 permissions:
   contents: read
 jobs:

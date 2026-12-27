@@ -161,10 +161,15 @@ test("a PATH shell and nested launcher preserve the original SHELL selector", la
 });
 
 test("PATH aliases still run the native shell when launch metadata is missing or Node cannot load the collector", launchHost, async (t) => {
-  const { run } = await sandbox(t, { LC_ALL: "C", SHELL: "/bin/sh", PATH: "/usr/bin:/bin" });
+  const { directory, run } = await sandbox(t, { LC_ALL: "C", SHELL: "/bin/sh", PATH: "/usr/bin:/bin" });
   exact(await run(["launch", "--", "sh", "-c", `printf '%s' "$0"`]), "sh");
   const scrub = `first=\${PATH%%:*}; rest=\${PATH#*:}; exec env -i PATH="$first//:$rest" bash -c 'printf native-shell'`;
   exact(await run(["launch", "--", "/bin/sh", "-c", scrub]), "native-shell");
+  if (process.platform === "linux") {
+    const alias = join(directory, "alias-directory");
+    const symlinkScrub = 'first=${PATH%%:*}; rest=${PATH#*:}; ln -s "$first" "$1"; exec env -i PATH="$1//:$rest" bash -c "printf native-symlink"';
+    exact(await run(["launch", "--", "/bin/sh", "-c", symlinkScrub, "-", alias]), "native-symlink");
+  }
   exact(await run(["launch", "--", "/bin/sh", "-c", `NODE_CHANNEL_FD=bad exec sh -c 'printf native-shell'`]), "native-shell");
   exact(await run(["launch", "--", "/bin/sh", "-c", `NODE_OPTIONS=--no-warnings exec sh -c 'printf "%s" "$0"'`]), "sh");
 });
@@ -248,7 +253,7 @@ test("launch keeps an explicit Node runtime context native rather than capturing
 test("launch preserves an inherited ignored signal at the native alias", { skip: process.platform !== "linux" || !("execve" in process) }, async t => {
   const { run } = await sandbox(t, { SHELL: "/bin/bash", LC_ALL: "C", SHELLOPTS: undefined, BASHOPTS: undefined,
     PATH: [dirname(process.execPath), "/usr/bin", "/bin"].join(delimiter) });
-  const command = "trap '' PIPE; exec bash -c 'kill -s PIPE $; printf survived'";
+  const command = "trap '' PIPE; exec bash -c 'kill -s PIPE $$; printf survived'";
   exact(await run(["launch", "--", "/bin/bash", "-c", command]), "survived");
 });
 
