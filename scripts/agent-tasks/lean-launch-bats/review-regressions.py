@@ -54,6 +54,21 @@ def inner(case, arm, wd):
             args = [name,b"-c",b"printf '%s' \"$1\"", b"-", b"\xff"]
             return run(args,env,cwd,executable=real)
         return run([name,b"--noprofile",b"--norc",b"-c",b"printf '%s:' \"$0\"; if shopt -q login_shell; then printf login; else printf normal; fi"],env,cwd,executable=real)
+    if case in ("long-path-component","long-path-with-file-alias"):
+        # glibc skips a component exceeding PATH_MAX and continues searching.
+        # Keep the long and unrelated alias directory text in the child PATH.
+        retained="x"*5000+":/usr/bin:/bin"
+        if case=="long-path-with-file-alias":
+            d=cwd/"long-alias";d.mkdir(exist_ok=True)
+            f=d/"bash"
+            if f.is_symlink() or f.exists():f.unlink()
+            f.symlink_to(os.fsdecode(target))
+            retained=str(d)+":"+retained
+        clean={b"PATH":os.fsencode(retained),b"LC_ALL":b"C.UTF-8"}
+        argv=[b"bash",b"-c",b"printf '%s:%s' long-native \"$PATH\""]
+        if arm=="raw":return run([b"/usr/bin/env",*argv],clean,cwd)
+        clean[b"PATH"]=os.fsencode(str(P(os.fsdecode(target)).parent)+":")+clean[b"PATH"]
+        return run(argv,clean,cwd,timeout=2,executable=target)
     if case in ("empty-path-component","text-exec"):
         # POSIX empty PATH component searches the current directory; the
         # interpreter observes the exact script path spelling. For ENOEXEC
@@ -102,14 +117,14 @@ def emit_inner():
 
 def main():
     a=argparse.ArgumentParser()
-    a.add_argument("--cli",required=True); a.add_argument("--mode",choices=["base","current","candidate"],required=True)
+    a.add_argument("--cli",required=True); a.add_argument("--mode",choices=["base","current","c7","candidate"],required=True)
     a.add_argument("--out",required=True);a.add_argument("--case",default=None)
     args=a.parse_args()
     assert os.readlink("/proc/self/ns/net")!=os.environ["LEAN_DIAG_PARENT_NS"]
     assert sorted(x[1] for x in socket.if_nameindex())==["lo"]
     assert not any(x.split()[1]=="00000000" for x in open("/proc/net/route").read().splitlines()[1:] if len(x.split())>1)
     cli=str(P(args.cli).absolute());script=str(P(__file__).resolve())
-    cases=list(ENV_CASES)+["custom-argv0","login-argv0","ordinary-argv0","invalid-argv","file-alias","distinct-target","aliases-only","empty-path-component","text-exec"]
+    cases=list(ENV_CASES)+["custom-argv0","login-argv0","ordinary-argv0","invalid-argv","file-alias","distinct-target","aliases-only","empty-path-component","text-exec","long-path-component","long-path-with-file-alias"]
     if args.case: assert args.case in cases;cases=[args.case]
     rows=[]
     with tempfile.TemporaryDirectory(prefix="lean-review-") as tmp:

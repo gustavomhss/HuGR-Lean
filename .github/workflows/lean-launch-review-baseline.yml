@@ -17,6 +17,8 @@ jobs:
             ref: d0518999bdf4c6414a072c5cf52c20af04e8bb92
           - mode: current
             ref: 4b970929a28e52cfc340c5b0268a7219e9d02458
+          - mode: c7
+            ref: d227d193d6fec9324edf5cc627732107f29838fe
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
