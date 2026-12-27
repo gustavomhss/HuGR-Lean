@@ -1,0 +1,1309 @@
+{
+  "schema": 1,
+  "candidate": "5d41f9e5d9ffa0ba1bcbd9d740d15731615ac68f",
+  "rehearsal": 52163198664,
+  "conclusion": "success",
+  "archive": {
+    "sha256": "77b0a0afa7033da27fff90836ac29f131868fe0eb43c5cd9fe1bb7c165458a11",
+    "compressed_bytes": 2555420,
+    "unpacked_bytes": 6657707,
+    "files": 474,
+    "helpers": {
+      "x64": {
+        "schema": 2,
+        "arch": "x64",
+        "libc": {
+          "family": "glibc",
+          "version": "2.39"
+        },
+        "bytes": 799552,
+        "sha256": "455531bd1e505a2bfdbd6626afe2615c0b81693816438e1a7077adb33c9d936a"
+      },
+      "arm64": {
+        "schema": 2,
+        "arch": "arm64",
+        "libc": {
+          "family": "glibc",
+          "version": "2.39"
+        },
+        "bytes": 709328,
+        "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747"
+      }
+    },
+    "native_notice_files": 19
+  },
+  "source_index": {
+    "candidate": "5d41f9e5d9ffa0ba1bcbd9d740d15731615ac68f",
+    "complete": true,
+    "durable_delivery_verified": false,
+    "kit_bytes": 142435309,
+    "kit_sha256": "96ee8c62c35e049983c642fd4c7e8b92f2b28374981941f59f8fbf4c51b131d3",
+    "materialization_verified": true,
+    "schema": 1,
+    "signed_index_all": true,
+    "source_original_bytes": 252772269,
+    "source_unique_bytes": 141489427,
+    "sources": [
+      {
+        "archive": "https://archive.ubuntu.com/ubuntu",
+        "directory": "binutils-9aab4830e785",
+        "earlier_failures": [
+          {
+            "current": "Reading package lists...\nW: Unable to read /etc/apt/-/ - DirectoryExists (2: No such file or directory)\nE: Can not find version '2.42-4ubuntu2.11' of package 'binutils'\nE: Unable to find a source package for binutils\n"
+          }
+        ],
+        "file_inventory": [
+          {
+            "bytes": 10152,
+            "file": "binutils_2.42-4ubuntu2.11.dsc",
+            "sha256": "353f6b47a29fe41d7c7c0bca64953173e958d428f5e78b22ee54793b7927006c"
+          },
+          {
+            "bytes": 213140,
+            "file": "binutils_2.42-4ubuntu2.11.debian.tar.xz",
+            "sha256": "4b829127ac487f2442eb4e6744a8c3262d0c353334c72d4aaf91475fa2412041"
+          },
+          {
+            "bytes": 27567160,
+            "file": "binutils_2.42.orig.tar.xz",
+            "sha256": "f6e4d41fd5fc778b06b7891457b3620da5ecea1006c6a4a41ae998109f85a800"
+          }
+        ],
+        "keyring": {
+          "bytes": 3607,
+          "sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31"
+        },
+        "method": "authenticated-apt-snapshot",
+        "publication_records": [
+          {
+            "date_published": "2026-11-26T21:56:44.012827+00:00",
+            "date_superseded": "2026-12-17T09:31:39.480248+00:00",
+            "self_link": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/18986173",
+            "status": "Superseded"
+          },
+          {
+            "date_published": "2026-11-26T19:31:09.829345+00:00",
+            "date_superseded": "2026-12-14T14:38:44.585150+00:00",
+            "self_link": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/18986057",
+            "status": "Superseded"
+          }
+        ],
+        "signed_index_verified": true,
+        "snapshot": "20261127T095644Z",
+        "source": "binutils",
+        "version": "2.42-4ubuntu2.11"
+      },
+      {
+        "archive": "https://archive.ubuntu.com/ubuntu",
+        "directory": "gcc-13-feb26e119f36",
+        "earlier_failures": [
+          {
+            "current": "Reading package lists...\nW: Unable to read /etc/apt/-/ - DirectoryExists (2: No such file or directory)\nE: Can not find version '13.3.0-6ubuntu2~24.04.1' of package 'gcc-13'\nE: Unable to find a source package for gcc-13\n"
+          }
+        ],
+        "file_inventory": [
+          {
+            "bytes": 39540,
+            "file": "gcc-13_13.3.0-6ubuntu2~24.04.1.dsc",
+            "sha256": "86b4012c312ac13e3e092877719a62a5b5dbab082ae7e9680780a25c6a13ddc6"
+          },
+          {
+            "bytes": 646156,
+            "file": "gcc-13_13.3.0-6ubuntu2~24.04.1.debian.tar.xz",
+            "sha256": "5523658f272ad6d15a83b6e26d178fbd5cb7709ec7ce2ca52b0c843e19c228e3"
+          },
+          {
+            "bytes": 92761021,
+            "file": "gcc-13_13.3.0.orig.tar.gz",
+            "sha256": "3b85d91bf38d1b858d9d01134f4046b3359731968ed4e6e912d29717a35d1a46"
+          }
+        ],
+        "keyring": {
+          "bytes": 3607,
+          "sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31"
+        },
+        "method": "authenticated-apt-snapshot",
+        "publication_records": [
+          {
+            "date_published": "2026-02-26T13:46:14.383123+00:00",
+            "date_superseded": "2026-12-11T17:11:44.440270+00:00",
+            "self_link": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/18137224",
+            "status": "Superseded"
+          },
+          {
+            "date_published": "2026-02-16T17:31:39.315898+00:00",
+            "date_superseded": "2026-12-17T09:31:39.480248+00:00",
+            "self_link": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/18118167",
+            "status": "Superseded"
+          },
+          {
+            "date_published": "2026-02-12T20:08:56.356659+00:00",
+            "date_superseded": "2026-02-17T02:34:25.617435+00:00",
+            "self_link": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/18109781",
+            "status": "Deleted"
+          }
+        ],
+        "signed_index_verified": true,
+        "snapshot": "20260227T014614Z",
+        "source": "gcc-13",
+        "version": "13.3.0-6ubuntu2~24.04.1"
+      },
+      {
+        "archive": "https://archive.ubuntu.com/ubuntu",
+        "directory": "gcc-13-1704c984aacd",
+        "file_inventory": [
+          {
+            "bytes": 39535,
+            "file": "gcc-13_13.3.0-6ubuntu2~24.04.2.dsc",
+            "sha256": "ecb2742f6afe4629ea8302c7d7def886c43104bd452005b612cd141cba9096c4"
+          },
+          {
+            "bytes": 646848,
+            "file": "gcc-13_13.3.0-6ubuntu2~24.04.2.debian.tar.xz",
+            "sha256": "462b17f6abc53ae532da3c363272a7f769a074104e20d65e6359f69e9dba3ca5"
+          },
+          {
+            "bytes": 92761021,
+            "file": "gcc-13_13.3.0.orig.tar.gz",
+            "sha256": "3b85d91bf38d1b858d9d01134f4046b3359731968ed4e6e912d29717a35d1a46"
+          }
+        ],
+        "keyring": {
+          "bytes": 3607,
+          "sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31"
+        },
+        "method": "authenticated-apt-current",
+        "signed_index_verified": true,
+        "snapshot": null,
+        "source": "gcc-13",
+        "version": "13.3.0-6ubuntu2~24.04.2"
+      },
+      {
+        "archive": "https://archive.ubuntu.com/ubuntu",
+        "directory": "glibc-c1babadfbbe0",
+        "earlier_failures": [
+          {
+            "current": "Reading package lists...\nW: Unable to read /etc/apt/-/ - DirectoryExists (2: No such file or directory)\nE: Can not find version '2.39-0ubuntu8.12' of package 'glibc'\nE: Unable to find a source package for glibc\n"
+          }
+        ],
+        "file_inventory": [
+          {
+            "bytes": 9391,
+            "file": "glibc_2.39-0ubuntu8.12.dsc",
+            "sha256": "2dd63e1aef4623627bd67c1b8479baa585a68e98f27d2d4fe60d7cde57bcf7fc"
+          },
+          {
+            "bytes": 506308,
+            "file": "glibc_2.39-0ubuntu8.12.debian.tar.xz",
+            "sha256": "cc7cf38a3060a282011e83c946b6cec1aebe9b04e21e133449abe28340a710f6"
+          },
+          {
+            "bytes": 18520988,
+            "file": "glibc_2.39.orig.tar.xz",
+            "sha256": "f77bd47cf8170c57365ae7bf86696c118adb3b120d3259c64c502d3dc1e2d926"
+          },
+          {
+            "bytes": 833,
+            "file": "glibc_2.39.orig.tar.xz.asc",
+            "sha256": "2cce427ef7933c17379f5514e4f0ccf8dffae5bf8c72f0f7e0bf8b8401f34be5"
+          }
+        ],
+        "keyring": {
+          "bytes": 3607,
+          "sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31"
+        },
+        "method": "authenticated-apt-snapshot",
+        "publication_records": [
+          {
+            "date_published": "2026-11-12T20:32:54.330991+00:00",
+            "date_superseded": "2026-12-09T00:02:05.120148+00:00",
+            "self_link": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/18949219",
+            "status": "Superseded"
+          },
+          {
+            "date_published": "2026-11-12T18:29:39.811831+00:00",
+            "date_superseded": "2026-12-08T17:48:37.531953+00:00",
+            "self_link": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/18948536",
+            "status": "Superseded"
+          }
+        ],
+        "signed_index_verified": true,
+        "snapshot": "20261113T083254Z",
+        "source": "glibc",
+        "version": "2.39-0ubuntu8.12"
+      },
+      {
+        "archive": "https://archive.ubuntu.com/ubuntu",
+        "directory": "glibc-7b2f568542e8",
+        "earlier_failures": [
+          {
+            "current": "Reading package lists...\nW: Unable to read /etc/apt/-/ - DirectoryExists (2: No such file or directory)\nE: Can not find version '2.39-0ubuntu8.13' of package 'glibc'\nE: Unable to find a source package for glibc\n"
+          }
+        ],
+        "file_inventory": [
+          {
+            "bytes": 9391,
+            "file": "glibc_2.39-0ubuntu8.13.dsc",
+            "sha256": "94247f84ef4e06270320dfffbc608d7fefa5f3afa5426a1699e87ca9aedbe28b"
+          },
+          {
+            "bytes": 518964,
+            "file": "glibc_2.39-0ubuntu8.13.debian.tar.xz",
+            "sha256": "55f770650ed35a69b68cb8cf4d3bbc7e6e14d98855c6ff25540a37682c334be8"
+          },
+          {
+            "bytes": 18520988,
+            "file": "glibc_2.39.orig.tar.xz",
+            "sha256": "f77bd47cf8170c57365ae7bf86696c118adb3b120d3259c64c502d3dc1e2d926"
+          },
+          {
+            "bytes": 833,
+            "file": "glibc_2.39.orig.tar.xz.asc",
+            "sha256": "2cce427ef7933c17379f5514e4f0ccf8dffae5bf8c72f0f7e0bf8b8401f34be5"
+          }
+        ],
+        "keyring": {
+          "bytes": 3607,
+          "sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31"
+        },
+        "method": "authenticated-apt-snapshot",
+        "publication_records": [
+          {
+            "date_published": "2026-12-08T23:40:28.093780+00:00",
+            "date_superseded": "2026-12-24T00:22:05.970911+00:00",
+            "self_link": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/19025421",
+            "status": "Superseded"
+          },
+          {
+            "date_published": "2026-12-08T17:45:10.124599+00:00",
+            "date_superseded": "2026-12-23T21:49:08.719523+00:00",
+            "self_link": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/19024844",
+            "status": "Superseded"
+          }
+        ],
+        "signed_index_verified": true,
+        "snapshot": "20261209T114028Z",
+        "source": "glibc",
+        "version": "2.39-0ubuntu8.13"
+      }
+    ],
+    "unique_source_files": 14
+  },
+  "source_kit_audit": {
+    "sha256": "96ee8c62c35e049983c642fd4c7e8b92f2b28374981941f59f8fbf4c51b131d3",
+    "bytes": 142435309,
+    "verified_members": 41,
+    "source_blobs": 14,
+    "instructions": {
+      "README.md": {
+        "sha256": "d1e7bbfbdd3920e2e9f878b5ae6ab10dd16d8dceabbadb09dd8b7655f9025bc0",
+        "bytes": 1128
+      },
+      "materialize_sources.py": {
+        "sha256": "6994aa1276279ebd82e5201567d2b8be96755f264a6214e1b767b3393ebf3006",
+        "bytes": 1320
+      }
+    }
+  },
+  "builder_provenance": [
+    {
+      "arch": "x64",
+      "bridge_files": {
+        "bridge": {
+          "bytes": 799552,
+          "sha256": "455531bd1e505a2bfdbd6626afe2615c0b81693816438e1a7077adb33c9d936a"
+        },
+        "bridge.c": {
+          "bytes": 13697,
+          "sha256": "5c29a1b74f5e01cb92fe8492ee499dbd7a1e6934dce9eb8657b0ee8bbb2c0295"
+        },
+        "bridge.map": {
+          "bytes": 675296,
+          "sha256": "d728b29dd0d898b9ed517acf14551c1e9f1aabf8808238feea5b6ce518f08180"
+        },
+        "bridge.o": {
+          "bytes": 15984,
+          "sha256": "365e05ed785c3405429de34b252c79a1772665f41ac85f2fe95b45e0af5f5888"
+        }
+      },
+      "candidate": "5d41f9e5d9ffa0ba1bcbd9d740d15731615ac68f",
+      "libc": "glibc 2.39",
+      "linked_inputs": [
+        {
+          "bytes": 1792,
+          "linker_path": "/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crt1.o",
+          "owner": "libc6-dev:amd64",
+          "resolved": "/usr/lib/x86_64-linux-gnu/crt1.o",
+          "sha256": "5cfb30db1d2c92a9a818f6c015ad7fcd6519afaa1b88148e831504fe6e299479"
+        },
+        {
+          "bytes": 1192,
+          "linker_path": "/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o",
+          "owner": "libc6-dev:amd64",
+          "resolved": "/usr/lib/x86_64-linux-gnu/crti.o",
+          "sha256": "077ccb6c68db1794da3ee262c4a16a3c6f8e902845dd0829110ad4b7065e5aa3"
+        },
+        {
+          "bytes": 760,
+          "linker_path": "/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o",
+          "owner": "libc6-dev:amd64",
+          "resolved": "/usr/lib/x86_64-linux-gnu/crtn.o",
+          "sha256": "a2266079f95b84ccc2162ebbf279bcd78858a748aa1882e0bdb912316c76a58f"
+        },
+        {
+          "bytes": 6136856,
+          "linker_path": "/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/libc.a",
+          "owner": "libc6-dev:amd64",
+          "resolved": "/usr/lib/x86_64-linux-gnu/libc.a",
+          "sha256": "7f94d4d055e5a9f95328bcf9dc38ae42ee77bec6bb8284980f738860afef3b8f"
+        },
+        {
+          "bytes": 2968,
+          "linker_path": "/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginT.o",
+          "owner": "libgcc-13-dev:amd64",
+          "resolved": "/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginT.o",
+          "sha256": "42171a80795909e1a0743f71c60b503ff2951ed40bf94cae9ca55c324a8cc26a"
+        },
+        {
+          "bytes": 1168,
+          "linker_path": "/usr/lib/gcc/x86_64-linux-gnu/13/crtend.o",
+          "owner": "libgcc-13-dev:amd64",
+          "resolved": "/usr/lib/gcc/x86_64-linux-gnu/13/crtend.o",
+          "sha256": "9c8b2caad195193301ef072895dc89bea1d23371d4c19accd821debe27773063"
+        },
+        {
+          "bytes": 3093656,
+          "linker_path": "/usr/lib/gcc/x86_64-linux-gnu/13/libgcc.a",
+          "owner": "libgcc-13-dev:amd64",
+          "resolved": "/usr/lib/gcc/x86_64-linux-gnu/13/libgcc.a",
+          "sha256": "d9376c55f97863a4e5fbb6c6beca2591b319bf786f3a7ca56da8964c5662171f"
+        },
+        {
+          "bytes": 66708,
+          "linker_path": "/usr/lib/gcc/x86_64-linux-gnu/13/libgcc_eh.a",
+          "owner": "libgcc-13-dev:amd64",
+          "resolved": "/usr/lib/gcc/x86_64-linux-gnu/13/libgcc_eh.a",
+          "sha256": "f853cbbf842ff8714cc8dd986e2fd5bb309d34d490b0707203223ee4d52c76bc"
+        }
+      ],
+      "manifest": {
+        "arch": "x64",
+        "bytes": 799552,
+        "libc": {
+          "family": "glibc",
+          "version": "2.39"
+        },
+        "schema": 2,
+        "sha256": "455531bd1e505a2bfdbd6626afe2615c0b81693816438e1a7077adb33c9d936a"
+      },
+      "notices": [
+        {
+          "bytes": 1795,
+          "file": "binutils-x86-64-linux-gnu.copyright",
+          "package": "binutils-x86-64-linux-gnu",
+          "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "bytes": 69100,
+          "file": "gcc-13-x86-64-linux-gnu.copyright",
+          "package": "gcc-13-x86-64-linux-gnu",
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "bytes": 26462,
+          "file": "libc6-dev_amd64.copyright",
+          "package": "libc6-dev:amd64",
+          "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+        },
+        {
+          "bytes": 69100,
+          "file": "libgcc-13-dev_amd64.copyright",
+          "package": "libgcc-13-dev:amd64",
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "bytes": 26530,
+          "file": "common-LGPL-2.1",
+          "package": "standard-license-text",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+        },
+        {
+          "bytes": 18092,
+          "file": "common-GPL-2",
+          "package": "standard-license-text",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+        },
+        {
+          "bytes": 35149,
+          "file": "common-GPL-3",
+          "package": "standard-license-text",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "packages": [
+        {
+          "arch": "amd64",
+          "binary": "binutils-x86-64-linux-gnu",
+          "source": "binutils",
+          "source_version": "2.42-4ubuntu2.11",
+          "version": "2.42-4ubuntu2.11"
+        },
+        {
+          "arch": "amd64",
+          "binary": "gcc-13-x86-64-linux-gnu",
+          "source": "gcc-13",
+          "source_version": "13.3.0-6ubuntu2~24.04.1",
+          "version": "13.3.0-6ubuntu2~24.04.1"
+        },
+        {
+          "arch": "amd64",
+          "binary": "libc6-dev:amd64",
+          "source": "glibc",
+          "source_version": "2.39-0ubuntu8.12",
+          "version": "2.39-0ubuntu8.12"
+        },
+        {
+          "arch": "amd64",
+          "binary": "libgcc-13-dev:amd64",
+          "source": "gcc-13",
+          "source_version": "13.3.0-6ubuntu2~24.04.1",
+          "version": "13.3.0-6ubuntu2~24.04.1"
+        }
+      ],
+      "publication": "blocked until durable corresponding-source delivery and license review",
+      "relink": {
+        "command": "cc -static bridge.o -o bridge.relinked",
+        "exact": true
+      },
+      "schema": 1,
+      "source_requirements": [
+        {
+          "source": "binutils",
+          "version": "2.42-4ubuntu2.11"
+        },
+        {
+          "source": "gcc-13",
+          "version": "13.3.0-6ubuntu2~24.04.1"
+        },
+        {
+          "source": "glibc",
+          "version": "2.39-0ubuntu8.12"
+        }
+      ],
+      "synthetic_linker_inputs": [],
+      "toolchain": {
+        "cc": {
+          "bytes": 1023032,
+          "linker_path": "/usr/bin/x86_64-linux-gnu-gcc-13",
+          "owner": "gcc-13-x86-64-linux-gnu",
+          "resolved": "/usr/bin/x86_64-linux-gnu-gcc-13",
+          "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26"
+        },
+        "cc_version": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "ld": {
+          "bytes": 1359128,
+          "linker_path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "owner": "binutils-x86-64-linux-gnu",
+          "resolved": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "sha256": "53573e462af34c7f18048f8f497cc1c8ce586ce398148f40e222d33b58459abb"
+        },
+        "ld_version": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+        "target": "x86_64-linux-gnu"
+      }
+    },
+    {
+      "arch": "arm64",
+      "bridge_files": {
+        "bridge": {
+          "bytes": 709328,
+          "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747"
+        },
+        "bridge.c": {
+          "bytes": 13697,
+          "sha256": "5c29a1b74f5e01cb92fe8492ee499dbd7a1e6934dce9eb8657b0ee8bbb2c0295"
+        },
+        "bridge.map": {
+          "bytes": 511810,
+          "sha256": "c546486d32d3c80e07a26ac22eae20815f419c218f0eb487afc9bb3bd278d096"
+        },
+        "bridge.o": {
+          "bytes": 16808,
+          "sha256": "8aa16720824398e64d8da78ba3b40e2aa3c5450c82d88320d078fe34bb499572"
+        }
+      },
+      "candidate": "5d41f9e5d9ffa0ba1bcbd9d740d15731615ac68f",
+      "libc": "glibc 2.39",
+      "linked_inputs": [
+        {
+          "bytes": 1968,
+          "linker_path": "/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crt1.o",
+          "owner": "libc6-dev:arm64",
+          "resolved": "/usr/lib/aarch64-linux-gnu/crt1.o",
+          "sha256": "332a510b4afece51376517d3c9b3d5a210e27c38a73cf946bf0daac3dfc4e724"
+        },
+        {
+          "bytes": 1328,
+          "linker_path": "/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crti.o",
+          "owner": "libc6-dev:arm64",
+          "resolved": "/usr/lib/aarch64-linux-gnu/crti.o",
+          "sha256": "93bb05d2d87f3464fd89a70d26d8ed29f0797e4b97a60786a2724a7e3ffbeba5"
+        },
+        {
+          "bytes": 872,
+          "linker_path": "/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crtn.o",
+          "owner": "libc6-dev:arm64",
+          "resolved": "/usr/lib/aarch64-linux-gnu/crtn.o",
+          "sha256": "1c741c1f9499461b6f1e531e21fc5f86a216cc5d0c49d18bdcf97d7d922342d5"
+        },
+        {
+          "bytes": 5248350,
+          "linker_path": "/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/libc.a",
+          "owner": "libc6-dev:arm64",
+          "resolved": "/usr/lib/aarch64-linux-gnu/libc.a",
+          "sha256": "0af1a93a63c336c8d4d6ef7f3210d075fbf145b2450cc0e86299c74ce8c14550"
+        },
+        {
+          "bytes": 3832,
+          "linker_path": "/usr/lib/gcc/aarch64-linux-gnu/13/crtbeginT.o",
+          "owner": "libgcc-13-dev:arm64",
+          "resolved": "/usr/lib/gcc/aarch64-linux-gnu/13/crtbeginT.o",
+          "sha256": "e97cf24ae3b8048d4803559da03966991903191558ea2d6b66df5fabf7b8f346"
+        },
+        {
+          "bytes": 1416,
+          "linker_path": "/usr/lib/gcc/aarch64-linux-gnu/13/crtend.o",
+          "owner": "libgcc-13-dev:arm64",
+          "resolved": "/usr/lib/gcc/aarch64-linux-gnu/13/crtend.o",
+          "sha256": "0a40b961a38e132e41f8b199d918a175d4a68b8a08b7187187687a958a8bd1fb"
+        },
+        {
+          "bytes": 3099922,
+          "linker_path": "/usr/lib/gcc/aarch64-linux-gnu/13/libgcc.a",
+          "owner": "libgcc-13-dev:arm64",
+          "resolved": "/usr/lib/gcc/aarch64-linux-gnu/13/libgcc.a",
+          "sha256": "4bc354241987926aa0489ba1d925e8b10356556323307944f08209f370a28ad6"
+        },
+        {
+          "bytes": 53884,
+          "linker_path": "/usr/lib/gcc/aarch64-linux-gnu/13/libgcc_eh.a",
+          "owner": "libgcc-13-dev:arm64",
+          "resolved": "/usr/lib/gcc/aarch64-linux-gnu/13/libgcc_eh.a",
+          "sha256": "ba85797b21e8eb241afccce977b0b2ca607a9764e3ae15bb966415824a8ee8a4"
+        }
+      ],
+      "manifest": {
+        "arch": "arm64",
+        "bytes": 709328,
+        "libc": {
+          "family": "glibc",
+          "version": "2.39"
+        },
+        "schema": 2,
+        "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747"
+      },
+      "notices": [
+        {
+          "bytes": 1795,
+          "file": "binutils-aarch64-linux-gnu.copyright",
+          "package": "binutils-aarch64-linux-gnu",
+          "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "bytes": 69100,
+          "file": "gcc-13-aarch64-linux-gnu.copyright",
+          "package": "gcc-13-aarch64-linux-gnu",
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "bytes": 26462,
+          "file": "libc6-dev_arm64.copyright",
+          "package": "libc6-dev:arm64",
+          "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+        },
+        {
+          "bytes": 69100,
+          "file": "libgcc-13-dev_arm64.copyright",
+          "package": "libgcc-13-dev:arm64",
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "bytes": 26530,
+          "file": "common-LGPL-2.1",
+          "package": "standard-license-text",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+        },
+        {
+          "bytes": 18092,
+          "file": "common-GPL-2",
+          "package": "standard-license-text",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+        },
+        {
+          "bytes": 35149,
+          "file": "common-GPL-3",
+          "package": "standard-license-text",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "packages": [
+        {
+          "arch": "arm64",
+          "binary": "binutils-aarch64-linux-gnu",
+          "source": "binutils",
+          "source_version": "2.42-4ubuntu2.11",
+          "version": "2.42-4ubuntu2.11"
+        },
+        {
+          "arch": "arm64",
+          "binary": "gcc-13-aarch64-linux-gnu",
+          "source": "gcc-13",
+          "source_version": "13.3.0-6ubuntu2~24.04.2",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        {
+          "arch": "arm64",
+          "binary": "libc6-dev:arm64",
+          "source": "glibc",
+          "source_version": "2.39-0ubuntu8.13",
+          "version": "2.39-0ubuntu8.13"
+        },
+        {
+          "arch": "arm64",
+          "binary": "libgcc-13-dev:arm64",
+          "source": "gcc-13",
+          "source_version": "13.3.0-6ubuntu2~24.04.2",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        }
+      ],
+      "publication": "blocked until durable corresponding-source delivery and license review",
+      "relink": {
+        "command": "cc -static bridge.o -o bridge.relinked",
+        "exact": true
+      },
+      "schema": 1,
+      "source_requirements": [
+        {
+          "source": "binutils",
+          "version": "2.42-4ubuntu2.11"
+        },
+        {
+          "source": "gcc-13",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        {
+          "source": "glibc",
+          "version": "2.39-0ubuntu8.13"
+        }
+      ],
+      "synthetic_linker_inputs": [
+        "linker stubs"
+      ],
+      "toolchain": {
+        "cc": {
+          "bytes": 990040,
+          "linker_path": "/usr/bin/aarch64-linux-gnu-gcc-13",
+          "owner": "gcc-13-aarch64-linux-gnu",
+          "resolved": "/usr/bin/aarch64-linux-gnu-gcc-13",
+          "sha256": "12e0b13fbf7cdf59370787d592b893331513482b1b4dd8a860f5bd96c9cd4cad"
+        },
+        "cc_version": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "ld": {
+          "bytes": 1710520,
+          "linker_path": "/usr/bin/aarch64-linux-gnu-ld.bfd",
+          "owner": "binutils-aarch64-linux-gnu",
+          "resolved": "/usr/bin/aarch64-linux-gnu-ld.bfd",
+          "sha256": "aac012933892966dfa15721410d78f79a8f90a67df939b1a0dd9fbe4c9f7c142"
+        },
+        "ld_version": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+        "target": "aarch64-linux-gnu"
+      }
+    }
+  ],
+  "lanes": [
+    {
+      "lane": "linux-x64",
+      "job_id": 161301517325,
+      "conclusion": "success",
+      "status": "completed",
+      "expected": "active",
+      "consumer": {
+        "candidate": "5d41f9e5d9ffa0ba1bcbd9d740d15731615ac68f",
+        "archiveSha256": "77b0a0afa7033da27fff90836ac29f131868fe0eb43c5cd9fe1bb7c165458a11",
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.17.1",
+        "libc": "2.39",
+        "expected": "active",
+        "smoke": true,
+        "launch": {
+          "expected": "active",
+          "verified": true
+        },
+        "checks": {
+          "helpers": {
+            "x64": {
+              "sha256": "455531bd1e505a2bfdbd6626afe2615c0b81693816438e1a7077adb33c9d936a",
+              "bytes": 799552
+            },
+            "arm64": {
+              "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747",
+              "bytes": 709328
+            }
+          },
+          "notices": 18,
+          "positive": "captured",
+          "receiptCount": 1,
+          "exactRecall": true,
+          "rawBytes": 119,
+          "viewBytes": 72
+        },
+        "new_model_calls": 0
+      },
+      "bats": {
+        "raw": {
+          "diagnostic": [],
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 488,
+          "stdout_sha256": "0ebe55bb1ef786b863d9e4934fa2b6db225bdfad8bc747d844193071cb95859f"
+        },
+        "launch": {
+          "diagnostic": [],
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 488,
+          "stdout_sha256": "0ebe55bb1ef786b863d9e4934fa2b6db225bdfad8bc747d844193071cb95859f"
+        },
+        "exact_streams_exit": true,
+        "activation_verified": true,
+        "function_contract": {
+          "exact": true,
+          "launch": {
+            "diagnostic": [],
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 26,
+            "stdout_sha256": "e9d605cdc5d45b14860e6b9e0b30a9d30b5e1d9949c7cfd3f5559b55d3d4bc3e"
+          },
+          "raw": {
+            "diagnostic": [],
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 26,
+            "stdout_sha256": "e9d605cdc5d45b14860e6b9e0b30a9d30b5e1d9949c7cfd3f5559b55d3d4bc3e"
+          }
+        },
+        "positive_capture": {
+          "exact_recall": true,
+          "receipt_count": 1,
+          "reduced": true,
+          "view": {
+            "diagnostic": [],
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 72,
+            "stdout_sha256": "7a7c5f339ce35cb7811e73ee64d146487d7e72eb2090f8175330980b4fb58593"
+          }
+        },
+        "cross_arch": {
+          "active_route": true,
+          "genuine_entry": true,
+          "metadata_free_exact": true
+        },
+        "fallback_controls": [
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "missing",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "wrong_arch",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "bad_digest",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "wrong_libc",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "wrong_libc_version",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "wrong_schema",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "foreign_elf_same_digest",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          }
+        ],
+        "manifest_restored": true,
+        "source_unchanged": true,
+        "no_receipt_for_native_passthrough": true
+      },
+      "review": {
+        "pass": 25,
+        "total": 25,
+        "libc": "glibc 2.39",
+        "failed": []
+      }
+    },
+    {
+      "lane": "linux-arm64",
+      "job_id": 161301517366,
+      "conclusion": "success",
+      "status": "completed",
+      "expected": "active",
+      "consumer": {
+        "candidate": "5d41f9e5d9ffa0ba1bcbd9d740d15731615ac68f",
+        "archiveSha256": "77b0a0afa7033da27fff90836ac29f131868fe0eb43c5cd9fe1bb7c165458a11",
+        "platform": "linux",
+        "arch": "arm64",
+        "node": "v22.17.1",
+        "libc": "2.39",
+        "expected": "active",
+        "smoke": true,
+        "launch": {
+          "expected": "active",
+          "verified": true
+        },
+        "checks": {
+          "helpers": {
+            "x64": {
+              "sha256": "455531bd1e505a2bfdbd6626afe2615c0b81693816438e1a7077adb33c9d936a",
+              "bytes": 799552
+            },
+            "arm64": {
+              "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747",
+              "bytes": 709328
+            }
+          },
+          "notices": 18,
+          "positive": "captured",
+          "receiptCount": 1,
+          "exactRecall": true,
+          "rawBytes": 119,
+          "viewBytes": 72
+        },
+        "new_model_calls": 0
+      },
+      "bats": {
+        "raw": {
+          "diagnostic": [],
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 488,
+          "stdout_sha256": "0ebe55bb1ef786b863d9e4934fa2b6db225bdfad8bc747d844193071cb95859f"
+        },
+        "launch": {
+          "diagnostic": [],
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 488,
+          "stdout_sha256": "0ebe55bb1ef786b863d9e4934fa2b6db225bdfad8bc747d844193071cb95859f"
+        },
+        "exact_streams_exit": true,
+        "activation_verified": true,
+        "function_contract": {
+          "exact": true,
+          "launch": {
+            "diagnostic": [],
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 26,
+            "stdout_sha256": "e9d605cdc5d45b14860e6b9e0b30a9d30b5e1d9949c7cfd3f5559b55d3d4bc3e"
+          },
+          "raw": {
+            "diagnostic": [],
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 26,
+            "stdout_sha256": "e9d605cdc5d45b14860e6b9e0b30a9d30b5e1d9949c7cfd3f5559b55d3d4bc3e"
+          }
+        },
+        "positive_capture": {
+          "exact_recall": true,
+          "receipt_count": 1,
+          "reduced": true,
+          "view": {
+            "diagnostic": [],
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 72,
+            "stdout_sha256": "7a7c5f339ce35cb7811e73ee64d146487d7e72eb2090f8175330980b4fb58593"
+          }
+        },
+        "cross_arch": {
+          "active_route": true,
+          "genuine_entry": true,
+          "metadata_free_exact": true
+        },
+        "fallback_controls": [
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "missing",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "wrong_arch",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "bad_digest",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "wrong_libc",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "wrong_libc_version",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "wrong_schema",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "foreign_elf_same_digest",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          }
+        ],
+        "manifest_restored": true,
+        "source_unchanged": true,
+        "no_receipt_for_native_passthrough": true
+      },
+      "review": {
+        "pass": 25,
+        "total": 25,
+        "libc": "glibc 2.39",
+        "failed": []
+      }
+    },
+    {
+      "lane": "macos-intel",
+      "job_id": 161301517353,
+      "conclusion": "success",
+      "status": "completed",
+      "expected": "active",
+      "consumer": {
+        "candidate": "5d41f9e5d9ffa0ba1bcbd9d740d15731615ac68f",
+        "archiveSha256": "77b0a0afa7033da27fff90836ac29f131868fe0eb43c5cd9fe1bb7c165458a11",
+        "platform": "darwin",
+        "arch": "x64",
+        "node": "v22.17.1",
+        "libc": null,
+        "expected": "active",
+        "smoke": true,
+        "launch": {
+          "expected": "active",
+          "verified": true
+        },
+        "checks": {
+          "helpers": {
+            "x64": {
+              "sha256": "455531bd1e505a2bfdbd6626afe2615c0b81693816438e1a7077adb33c9d936a",
+              "bytes": 799552
+            },
+            "arm64": {
+              "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747",
+              "bytes": 709328
+            }
+          },
+          "notices": 18,
+          "positive": "captured",
+          "receiptCount": 1,
+          "exactRecall": true,
+          "rawBytes": 119,
+          "viewBytes": 72
+        },
+        "new_model_calls": 0
+      }
+    },
+    {
+      "lane": "macos-arm64",
+      "job_id": 161301517368,
+      "conclusion": "success",
+      "status": "completed",
+      "expected": "active",
+      "consumer": {
+        "candidate": "5d41f9e5d9ffa0ba1bcbd9d740d15731615ac68f",
+        "archiveSha256": "77b0a0afa7033da27fff90836ac29f131868fe0eb43c5cd9fe1bb7c165458a11",
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v22.17.1",
+        "libc": null,
+        "expected": "active",
+        "smoke": true,
+        "launch": {
+          "expected": "active",
+          "verified": true
+        },
+        "checks": {
+          "helpers": {
+            "x64": {
+              "sha256": "455531bd1e505a2bfdbd6626afe2615c0b81693816438e1a7077adb33c9d936a",
+              "bytes": 799552
+            },
+            "arm64": {
+              "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747",
+              "bytes": 709328
+            }
+          },
+          "notices": 18,
+          "positive": "captured",
+          "receiptCount": 1,
+          "exactRecall": true,
+          "rawBytes": 119,
+          "viewBytes": 72
+        },
+        "new_model_calls": 0
+      }
+    },
+    {
+      "lane": "windows-x64",
+      "job_id": 161301517327,
+      "conclusion": "success",
+      "status": "completed",
+      "expected": "standalone",
+      "consumer": {
+        "candidate": "5d41f9e5d9ffa0ba1bcbd9d740d15731615ac68f",
+        "archiveSha256": "77b0a0afa7033da27fff90836ac29f131868fe0eb43c5cd9fe1bb7c165458a11",
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.17.1",
+        "libc": null,
+        "expected": "standalone",
+        "smoke": true,
+        "launch": {
+          "expected": "standalone",
+          "verified": true
+        },
+        "checks": {
+          "helpers": {
+            "x64": {
+              "sha256": "455531bd1e505a2bfdbd6626afe2615c0b81693816438e1a7077adb33c9d936a",
+              "bytes": 799552
+            },
+            "arm64": {
+              "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747",
+              "bytes": 709328
+            }
+          },
+          "notices": 18,
+          "positive": "N/A standalone"
+        },
+        "new_model_calls": 0
+      }
+    },
+    {
+      "lane": "alpine-x64",
+      "job_id": 161301517300,
+      "conclusion": "success",
+      "status": "completed",
+      "expected": "fallback",
+      "consumer": {
+        "candidate": "5d41f9e5d9ffa0ba1bcbd9d740d15731615ac68f",
+        "archiveSha256": "77b0a0afa7033da27fff90836ac29f131868fe0eb43c5cd9fe1bb7c165458a11",
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.17.1",
+        "libc": null,
+        "expected": "fallback",
+        "smoke": true,
+        "launch": {
+          "expected": "fallback",
+          "verified": true
+        },
+        "checks": {
+          "helpers": {
+            "x64": {
+              "sha256": "455531bd1e505a2bfdbd6626afe2615c0b81693816438e1a7077adb33c9d936a",
+              "bytes": 799552
+            },
+            "arm64": {
+              "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747",
+              "bytes": 709328
+            }
+          },
+          "notices": 18,
+          "positive": "native passthrough",
+          "receiptCount": 0,
+          "exactNative": true
+        },
+        "new_model_calls": 0
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 17997039689,
+      "name": "lean-release-5d41f9e5d9ffa0ba1bcbd9d740d15731615ac68f-1",
+      "digest": "sha256:69fb270ea68acf6fbe4a7796222fe25893e8118fd1e3277e222b8ffacac5a0b5",
+      "size_in_bytes": 2548696,
+      "expires_at": "2027-01-03T19:59:21Z"
+    },
+    {
+      "id": 17997104491,
+      "name": "native-consumer-alpine-x64-1",
+      "digest": "sha256:bb79ca6871b01d8c646f209392c522911f40d9e4e262445347ed1ec225516e37",
+      "size_in_bytes": 558,
+      "expires_at": "2027-01-03T19:59:43Z"
+    },
+    {
+      "id": 17996927738,
+      "name": "native-consumer-linux-arm64-1",
+      "digest": "sha256:8a07f665905f89f5032c5122190b45fc9a46d56c6dccab8e858b8c184ab7bc8f",
+      "size_in_bytes": 3213,
+      "expires_at": "2027-01-03T20:00:39Z"
+    },
+    {
+      "id": 17997048709,
+      "name": "native-consumer-linux-x64-1",
+      "digest": "sha256:6c32982fac613ded6c569289972924a8cea612c6380914e02e67d463f6629216",
+      "size_in_bytes": 3216,
+      "expires_at": "2027-01-03T20:00:07Z"
+    },
+    {
+      "id": 17998110071,
+      "name": "native-consumer-macos-arm64-1",
+      "digest": "sha256:3912ae2dd68460570acccd8d1d9b816344170fa9b8f2a8fa622fa3f77db7d5f0",
+      "size_in_bytes": 566,
+      "expires_at": "2027-01-03T20:00:34Z"
+    },
+    {
+      "id": 17997098580,
+      "name": "native-consumer-macos-intel-1",
+      "digest": "sha256:e59676aeef8b81714185397e62174f89238081cb99f019dd38a95cb262e33297",
+      "size_in_bytes": 564,
+      "expires_at": "2027-01-03T20:00:59Z"
+    },
+    {
+      "id": 17996384140,
+      "name": "native-consumer-windows-x64-1",
+      "digest": "sha256:a317267a22546a7b98e66580e5cd8af8ed2952a20464355ce476b7af6c5b7610",
+      "size_in_bytes": 531,
+      "expires_at": "2027-01-03T20:00:01Z"
+    },
+    {
+      "id": 17996144475,
+      "name": "native-launch-helper-arm64-1",
+      "digest": "sha256:88226a55bf380acefe8c495fc3ecddf61cbd3b77d21e3f67e36162afe0b9940f",
+      "size_in_bytes": 1318284,
+      "expires_at": "2027-01-03T19:57:50Z"
+    },
+    {
+      "id": 17997785815,
+      "name": "native-launch-helper-x64-1",
+      "digest": "sha256:3781814ef72118c001770a8c248b3ae08e29d14c2b0cdbd4a56640e23decee39",
+      "size_in_bytes": 1560929,
+      "expires_at": "2027-01-03T19:57:43Z"
+    },
+    {
+      "id": 17997506000,
+      "name": "native-launch-source-index-1",
+      "digest": "sha256:6b6e33eab5d3b2f73dab72f65ba3bc69507ffcd860a1e0870ea7ed524d0973cb",
+      "size_in_bytes": 2152,
+      "expires_at": "2027-01-03T19:58:47Z"
+    },
+    {
+      "id": 17997376296,
+      "name": "native-launch-source-kit-1",
+      "digest": "sha256:acdcee60438013f6f134213b130210b77816cfbe5a90f634c7a0876f944732ba",
+      "size_in_bytes": 142435471,
+      "expires_at": "2027-01-03T19:58:48Z"
+    }
+  ],
+  "all_six_qualified": true,
+  "durable_delivery_verified": false,
+  "new_model_calls": 0,
+  "independent_review": {
+    "scope": "bounded distribution preparation, exact qualified candidate and artifact audit",
+    "disposition": "approved technical scope",
+    "remaining_concrete_p0_p2": 0,
+    "release_approved": false,
+    "durable_license_delivery_approved": false
+  },
+  "provenance": {
+    "base": "44e53dff5ae2c856fc014070f2296b013c82a563",
+    "first_rehearsal_failed_run": 52162910080,
+    "preflight": 52161298715,
+    "focal": 52161795907,
+    "exact_runtime_first_candidate": "9205f7bae3e220c1c4fca82b820d529d511dbcaa",
+    "audit_head": "da5a48365312800558c96a9aa69145463d4a1647",
+    "audit_run": 52163814527,
+    "audit_job": 161302676089,
+    "release_hold": "before trusted publishing; durable source delivery not established",
+    "audit_artifacts": [
+      {
+        "id": 17996593889,
+        "name": "native-distribution-audit-52163198664",
+        "digest": "sha256:8ea98fc3dc9d22a930882b2fb8ffb91578bb445367fd1fd922037efe8f8b7b0f",
+        "size_in_bytes": 7084,
+        "expires_at": "2027-01-03T20:02:36Z"
+      }
+    ]
+  },
+  "limits": [
+    "No release/merge/publication or external inference",
+    "Ubuntu x64/arm64 glibc 2.39 qualified only; matching is not patch-level/privilege/universal libc guarantee",
+    "Mac existing route; Windows standalone; Alpine native fallback only",
+    "Temporary source/relink kit expires 2027-01-03; durable reviewed legal delivery required",
+    "Actual static glibc/compiler/linker inputs have newer Ubuntu patches; rebuild and requalify before release",
+    "No exact follow-up full general/retained/release-native suite; curl separate; no waivers"
+  ]
+}
