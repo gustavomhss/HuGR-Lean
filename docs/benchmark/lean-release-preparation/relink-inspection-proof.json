@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "causal_focal": 52179103045,
+  "job_proofs": [
+    {
+      "id": 161352035917,
+      "before": {
+        "bytes": 799704,
+        "sha256": "435d34c6c54c13ef9c51ce5a807cfb83ae71660edc4f37f74044a9730db6cbd6"
+      },
+      "legacy_after": {
+        "bytes": 799704,
+        "sha256": "c0202438b751bcb7b0ca9a4e36100d5978bb515fa6fbbafb72590998fef45927"
+      },
+      "fixed_after": {
+        "bytes": 799704,
+        "sha256": "435d34c6c54c13ef9c51ce5a807cfb83ae71660edc4f37f74044a9730db6cbd6"
+      }
+    },
+    {
+      "id": 161352036370,
+      "before": {
+        "bytes": 709496,
+        "sha256": "806f9bd26a1717175ef55b3c66f1e7c0078bef94a6ae3ed3b2ccf99215b6d7c0"
+      },
+      "legacy_after": {
+        "bytes": 709496,
+        "sha256": "43708a915583c5b4114a6678910812fa20dd0719265d067815db35eba3dfe85e"
+      },
+      "fixed_after": {
+        "bytes": 709496,
+        "sha256": "806f9bd26a1717175ef55b3c66f1e7c0078bef94a6ae3ed3b2ccf99215b6d7c0"
+      }
+    }
+  ],
+  "downloaded_zip_audits": [
+    {
+      "id": 18004411053,
+      "sha256": "bfdb4ff1036868345445a58bd680f3b6d7b7ebf092e0c7f39b29a87e62c7622e",
+      "bytes": 3557,
+      "members": [
+        "relink-bats.json",
+        "relink-review.json",
+        "relink.json"
+      ],
+      "arch": "x64",
+      "modified_helper": {
+        "bytes": 799704,
+        "sha256": "435d34c6c54c13ef9c51ce5a807cfb83ae71660edc4f37f74044a9730db6cbd6"
+      },
+      "original_helper": {
+        "bytes": 799552,
+        "sha256": "3926b51153edf62b4bbc03ad08382a6401f43cbe4527c0feeb147b66ba169c63"
+      },
+      "bats_exact_bytes": 488,
+      "guards": 7,
+      "cross": 3,
+      "controls": 25,
+      "exact_recall": true
+    },
+    {
+      "id": 18002933077,
+      "sha256": "777be635f7af3436d9353d0c8c682079bab8c4347cef9e9a236804355d8ce8fa",
+      "bytes": 3558,
+      "members": [
+        "relink-bats.json",
+        "relink-review.json",
+        "relink.json"
+      ],
+      "arch": "arm64",
+      "modified_helper": {
+        "bytes": 709496,
+        "sha256": "806f9bd26a1717175ef55b3c66f1e7c0078bef94a6ae3ed3b2ccf99215b6d7c0"
+      },
+      "original_helper": {
+        "bytes": 709328,
+        "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747"
+      },
+      "bats_exact_bytes": 488,
+      "guards": 7,
+      "cross": 3,
+      "controls": 25,
+      "exact_recall": true
+    }
+  ],
+  "first_full_terminal": {
+    "run": 52178360146,
+    "counts": {
+      "success": 12,
+      "failure": 2,
+      "skipped": 5
+    },
+    "jobs": [
+      {
+        "id": 161349667896,
+        "name": "freeze",
+        "conclusion": "success"
+      },
+      {
+        "id": 161350121400,
+        "name": "mutation (argv0)",
+        "conclusion": "success"
+      },
+      {
+        "id": 161350121448,
+        "name": "mutation (production)",
+        "conclusion": "success"
+      },
+      {
+        "id": 161350121465,
+        "name": "mutation (bats)",
+        "conclusion": "success"
+      },
+      {
+        "id": 161350121501,
+        "name": "mutation (utf8)",
+        "conclusion": "success"
+      },
+      {
+        "id": 161350121504,
+        "name": "mutation (self-alias)",
+        "conclusion": "success"
+      },
+      {
+        "id": 161350121516,
+        "name": "mutation (duplicate)",
+        "conclusion": "success"
+      },
+      {
+        "id": 161350121561,
+        "name": "canonical / general (ubuntu-24.04)",
+        "conclusion": "success"
+      },
+      {
+        "id": 161350121563,
+        "name": "canonical / general (windows-latest)",
+        "conclusion": "success"
+      },
+      {
+        "id": 161350121565,
+        "name": "canonical / retained",
+        "conclusion": "success"
+      },
+      {
+        "id": 161350121578,
+        "name": "canonical / general (macos-15-intel)",
+        "conclusion": "success"
+      },
+      {
+        "id": 161350121609,
+        "name": "canonical / native-build / builders (x64, ubuntu-24.04)",
+        "conclusion": "failure"
+      },
+      {
+        "id": 161350121687,
+        "name": "canonical / native-build / builders (arm64, ubuntu-24.04-arm)",
+        "conclusion": "failure"
+      },
+      {
+        "id": 161350121702,
+        "name": "mutation (curl)",
+        "conclusion": "success"
+      },
+      {
+        "id": 161350935328,
+        "name": "canonical / native-build / sources",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 161361600197,
+        "name": "canonical / pack",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 161361600474,
+        "name": "stage-source",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 161361600625,
+        "name": "canonical / native-consumers",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 161361601406,
+        "name": "native",
+        "conclusion": "skipped"
+      }
+    ]
+  }
+}
