@@ -1,5 +1,7 @@
 # Linux process launch: preserve inherited Bash functions (Bats regression)
 
+> Historical C5 Bats qualification. Independent review identified additional preservation defects; see the review-control record and subsequent qualification before deciding on this draft. This file describes the original sealed C5, not a final review approval.
+
 ## Scope and verdict
 
 Independent product-correction draft [#336](https://github.com/gustavomhss/HuGR-Lean/pull/336). This is the concrete launcher incompatibility observed in Evidence Atlas [#334 M2](https://github.com/gustavomhss/HuGR-Lean/actions/runs/52141434791), not a filter expansion, another benchmark, a Bats-specific exception or a claim of lower agent cost. No external inference, product release, global setup or alteration of previous evidence. Only Linux native process-launch boundary and its diagnostic route inventory change; existing core/profile/reducer/recovery code, permission policies and global activation semantics remain in place.

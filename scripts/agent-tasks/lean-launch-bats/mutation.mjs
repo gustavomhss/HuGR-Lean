@@ -5,8 +5,8 @@ import { createHash } from "node:crypto";
 
 const path = "src/cli/kubectl-bootstrap.ts", original = readFileSync(path);
 const text = original.toString("utf8");
-const needle = "!unsafe_environment(1) &&\n      ordinary_environment_names()";
-const replacement = "(!unsafe_environment(1) || argc > 0) &&\n      (ordinary_environment_names() || argc > 0)";
+const needle = "!unsafe_environment(1) &&\n      ordinary_environment()";
+const replacement = "(!unsafe_environment(1) || argc > 0) &&\n      (ordinary_environment() || argc > 0)";
 assert.equal(text.split(needle).length, 2, "Exactly one launch guard mutation must engage");
 const mutated = text.replace(needle,replacement);
 const testName = "launch exported functions remain native without a recovery receipt";

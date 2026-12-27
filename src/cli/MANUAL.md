@@ -776,6 +776,15 @@ Launch leaves the original shell selection in place if the parent exports `SHELL
 `BASHOPTS`. On Linux, the package-local entries use a static native bootstrap built with the
 existing optional compiler during package build. It checks inherited shell functions, startup
 options, runtime options, descriptors and signal state before any shell or Node bridge runs.
+For nested invocations, the native bridge admits only uniquely named, UTF-8-roundtrippable
+environment values and its existing literal argv subset. Malformed POSIX byte values or
+duplicate environment names retain native execution. The exact conventional
+`NODE_ENV=production` data setting remains eligible; other unqualified Node startup settings
+keep native execution. Custom explicit SHELL argv0 (including login markers) is retained.
+With launch metadata absent, the bridge removes only its own PATH directories and skips
+individual file aliases to its own native helpers during lookup, retaining unrelated directories.
+This is an unprivileged package entry; secure-execution or mismatched real/effective identity
+is unsupported and refused. Local helper hashes are consistency checks, not authentication.
 Unqualified child invocations execute the native shell with its original environment and output;
 no reduction or receipt is claimed for that path. If a matching, integrity-checked Linux helper
 is absent, launch retains the native process environment rather than install an unsafe shell

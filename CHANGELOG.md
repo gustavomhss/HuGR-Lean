@@ -5,7 +5,7 @@ for verified archive identities. Dated sections describe each release.
 
 ## Unreleased
 
-- Preserve exported Bash functions and native shell startup state in the Linux process launcher; unqualified or unavailable preserving entries keep native execution instead of losing state. The installed matching helper retains existing qualified capture.
+- Preserve exported Bash functions, opaque inherited environment bytes and custom shell identity in the Linux process launcher; avoid recursive helper file aliases during native PATH fallback; unqualified or unavailable preserving entries keep native execution instead of losing state. The installed matching helper retains existing qualified capture.
 
 ## 0.16.2 — 2026-12-24
 

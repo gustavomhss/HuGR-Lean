@@ -27,6 +27,31 @@ jobs:
         run: |
           sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" env -i PATH="$PATH" HOME="$HOME" LANG=C.UTF-8 CI=1 node scripts/agent-tasks/lean-launch-bats/mutation.mjs
           git diff --exit-code -- src/cli/kubectl-bootstrap.ts
+  review-mutation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [utf8, duplicate, argv0, self-alias, production]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact frozen candidate product and test tree
+        run: |
+          candidate=$(python3 -c 'import json;print(json.load(open("docs/benchmark/lean-launch-bats/full-check.request.json"))["candidate"])')
+          test "$(git rev-parse HEAD^)" = "$candidate"
+          git diff --exit-code "$candidate" -- src/ tests/ scripts/ package.json package-lock.json CHANGELOG.md
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Reject isolated review mutation and restore exact source
+        run: |
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" env -i PATH="$PATH" HOME="$HOME" LANG=C.UTF-8 CI=1 node scripts/agent-tasks/lean-launch-bats/review-mutation.mjs "${{ matrix.mode }}"
+          git diff --exit-code -- src/cli/kubectl-bootstrap.ts
   general:
     runs-on: ubuntu-24.04
     timeout-minutes: 40

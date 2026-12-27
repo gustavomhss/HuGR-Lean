@@ -37,13 +37,18 @@ jobs:
       - name: Offline installed CLI, Bats parity, positive capture, exact recall and fallback
         run: |
           sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" env -i PATH="$PATH" HOME="$RUNNER_TEMP" LANG=C.UTF-8 LEAN_DIAG_PARENT_NS="$(readlink /proc/self/ns/net)" python3 -B scripts/agent-tasks/lean-launch-bats/qualify.py --cli "$RUNNER_TEMP/lean-consumer/node_modules/.bin/hugr-lean" --source "$RUNNER_TEMP/bats-source" --out "$RUNNER_TEMP/bats-candidate.json"
+      - name: Installed review controls (opaque bytes, argv0, exact PATH and production)
+        run: |
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" env -i PATH="$PATH" HOME="$RUNNER_TEMP" LANG=C.UTF-8 LEAN_DIAG_PARENT_NS="$(readlink /proc/self/ns/net)" python3 -B scripts/agent-tasks/lean-launch-bats/review-regressions.py --cli "$RUNNER_TEMP/lean-consumer/node_modules/.bin/hugr-lean" --mode candidate --out "$RUNNER_TEMP/review-candidate.json"
       - name: Existing installed package smoke (no host/model)
         run: sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" env -i PATH="$PATH" HOME="$HOME" LANG=C.UTF-8 CI=1 npm run smoke
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: lean-bats-candidate-${{ github.run_id }}
-          path: ${{ runner.temp }}/bats-candidate.json
+          path: |
+            ${{ runner.temp }}/bats-candidate.json
+            ${{ runner.temp }}/review-candidate.json
           if-no-files-found: warn
           retention-days: 90
   focal:

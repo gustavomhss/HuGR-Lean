@@ -276,6 +276,92 @@ test("launch does not select a different executable when its native target loses
   assert.deepEqual(JSON.parse(result.stdout.toString()), {status:126,stdout:"",denied:true,executed:false});
 });
 
+// Review fixtures inject POSIX bytes and custom argv0 only AFTER the Node
+// launch command has replaced itself. The same fixture runs on installed tarballs.
+const linuxReviewHost = { skip: process.platform !== "linux" || !("execve" in process) };
+async function reviewSandbox(t: TestContext) {
+  const variables: NodeJS.ProcessEnv = { SHELL: "/bin/bash", LC_ALL: "C.UTF-8", SHELLOPTS: undefined,
+    BASHOPTS: undefined, BASH_ENV: undefined, NODE_OPTIONS: undefined, NODE_ENV: undefined };
+  const { directory, run } = await sandbox(t, variables);
+  variables.PATH = [directory, dirname(process.execPath), "/usr/bin", "/bin"].join(delimiter);
+  await writeFile(join(directory, "cargo"), "#!/usr/bin/python3\nimport os,sys\nopen(os.environb[b'LEAN_BYTE_RECORD'],'wb').write(os.environb[b'LEAN_BYTE_PROBE'])\nsys.stdout.buffer.write(" +
+    JSON.stringify(cargo) + ".encode('utf-8'))\n", { mode: 0o700 });
+  const store = new RawStore({ directory: join(directory, ".cache", "hugr-lean", "raw") });
+  async function observe(which: string, arm = "launch") {
+    const record = join(directory, "record");
+    await rm(record, { force: true });
+    const r = await run(["launch","--","/usr/bin/python3",join(root,"scripts/agent-tasks/lean-launch-bats/review-regressions.py"),
+      "--inner",which,arm,directory]);
+    assert.equal(r.code,0,r.stderr); assert.equal(r.stderr,"");
+    const row = JSON.parse(r.stdout.toString()) as {status: number | "timeout", stdout: string, stderr: string};
+    return { code: row.status, stdout: Buffer.from(row.stdout,"hex"), stderr: Buffer.from(row.stderr,"hex"),
+      record: await readFile(record).catch(() => undefined) };
+  }
+  return { observe, store };
+}
+
+test("launch validates native environment bytes before Node", linuxReviewHost, async t => {
+  const { observe, store } = await reviewSandbox(t);
+  const invalid = [[0xff],[0xc0,0xaf],[0xed,0xa0,0x80],[0xf4,0x90,0x80,0x80],[0xe2,0x82]];
+  for (const [i, bytes] of invalid.entries()) {
+    const raw = await observe("invalid-"+i,"raw");
+    assert.deepEqual(raw.record,Buffer.from(bytes));
+    assert.deepEqual(await observe("invalid-"+i),raw);
+    assert.deepEqual(raw.stdout,Buffer.from(cargo));
+  }
+  assert.deepEqual(await store.list(),[]);
+  const valid = await observe("valid-utf8","raw");
+  const reduced = await observe("valid-utf8");
+  assert.equal(reduced.code,0); assert.deepEqual(reduced.stdout,Buffer.from(summary));
+  assert.deepEqual(reduced.record,valid.record);
+  const records = await store.list(); assert.equal(records.length,1);
+  assert.equal(await store.get(records[0]!.id),cargo);
+});
+
+test("launch rejects duplicate native environment names before Node", linuxReviewHost, async t => {
+  const { observe, store } = await reviewSandbox(t);
+  const raw = await observe("duplicate-env","raw");
+  assert.equal(raw.code,0);
+  assert.deepEqual(await observe("duplicate-env"),raw);
+  assert.deepEqual(raw.stdout,Buffer.from(cargo));
+  assert.deepEqual(await store.list(),[]);
+});
+
+test("launch permits production data but keeps other Node startup settings native", linuxReviewHost, async t => {
+  const { observe, store } = await reviewSandbox(t);
+  for (const name of ["node-options","node-context"]) {
+    assert.deepEqual(await observe(name),await observe(name,"raw"));
+    assert.deepEqual(await store.list(),[]);
+  }
+  const raw = await observe("production","raw"), reduced = await observe("production");
+  assert.equal(reduced.code,0); assert.deepEqual(reduced.stdout,Buffer.from(summary));
+  assert.deepEqual(reduced.record,raw.record);
+  const records = await store.list(); assert.equal(records.length,1);
+  assert.equal(await store.get(records[0]!.id),cargo);
+});
+
+test("launch preserves custom SHELL argv0 and login identity", linuxReviewHost, async t => {
+  const { observe, store } = await reviewSandbox(t);
+  for (const name of ["custom-argv0","login-argv0","ordinary-argv0","invalid-argv"]) {
+    const raw = await observe(name,"raw");
+    assert.equal(raw.code,0); assert.equal(raw.stderr.length,0);
+    assert.deepEqual(await observe(name),raw);
+  }
+  assert.deepEqual(await store.list(),[]);
+});
+
+test("metadata-free launch skips helper file aliases without dropping distinct PATH directories", linuxReviewHost, async t => {
+  const { observe, store } = await reviewSandbox(t);
+  for (const name of ["file-alias","distinct-target"]) {
+    const raw = await observe(name,"raw");
+    assert.equal(raw.code,0);
+    assert.deepEqual(await observe(name),raw);
+  }
+  const none = await observe("aliases-only");
+  assert.equal(none.code,127); assert.equal(none.stdout.length,0);
+  assert.deepEqual(await store.list(),[]);
+});
+
 test("compiled version and doctor report package facts from an isolated cwd", async (t) => {
   const { directory, run } = await sandbox(t);
   const { version } = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));

@@ -26,7 +26,8 @@ static int unsafe_environment(int launch) {
       if (launch && (!strcmp(*item, "SHELLOPTS=") || !strcmp(*item, "BASHOPTS=") ||
           !strcmp(*item, "BASH_ENV=") || !strcmp(*item, "NODE_OPTIONS=") ||
           !strcmp(*item, "NODE_V8_COVERAGE=") || !strcmp(*item, "NODE_DEBUG=") ||
-          !strcmp(*item, "NODE_DEBUG_NATIVE=") || !strcmp(*item, "NODE_REDIRECT_WARNINGS="))) continue;
+          !strcmp(*item, "NODE_DEBUG_NATIVE=") || !strcmp(*item, "NODE_REDIRECT_WARNINGS=") ||
+          !strcmp(*item, "NODE_ENV=production"))) continue;
       return 1;
     }
   }
@@ -214,14 +215,47 @@ static int executable_file(const char *path) {
       S_ISREG(info.st_mode) && access(path, X_OK) == 0;
 }
 
-static int ordinary_environment_names(void) {
+// Node represents the environment as Unicode strings and unique property
+// names. Validate the entire envp before starting it: malformed UTF-8 cannot
+// round-trip, and duplicate names cannot be represented by process.env.
+static int valid_utf8(const unsigned char *p) {
+  while (*p) {
+    unsigned char first = *p++;
+    if (first <= 0x7f) continue;
+    unsigned char low = 0x80, high = 0xbf;
+    int more;
+    if (first >= 0xc2 && first <= 0xdf) more = 1;
+    else if (first >= 0xe0 && first <= 0xef) {
+      more = 2;
+      if (first == 0xe0) low = 0xa0;
+      if (first == 0xed) high = 0x9f;
+    } else if (first >= 0xf0 && first <= 0xf4) {
+      more = 3;
+      if (first == 0xf0) low = 0x90;
+      if (first == 0xf4) high = 0x8f;
+    } else return 0;
+    if (*p < low || *p > high) return 0;
+    ++p;
+    for (int i = 1; i < more; ++i, ++p)
+      if (*p < 0x80 || *p > 0xbf) return 0;
+  }
+  return 1;
+}
+
+static int ordinary_environment(void) {
+  size_t count = 0;
   for (char **item = environ; *item; ++item) {
-    const unsigned char *p = (const unsigned char *)*item;
+    // Bound duplicate detection; unusually large environments stay native.
+    if (++count > 1024) return 0;
+    const unsigned char *start = (const unsigned char *)*item, *p = start;
     if (!((*p >= 'A' && *p <= 'Z') || (*p >= 'a' && *p <= 'z') || *p == '_')) return 0;
     for (; *p && *p != '='; ++p)
       if (!((*p >= 'A' && *p <= 'Z') || (*p >= 'a' && *p <= 'z') ||
             (*p >= '0' && *p <= '9') || *p == '_')) return 0;
-    if (*p != '=') return 0;
+    if (*p != '=' || !valid_utf8(p + 1)) return 0;
+    size_t name_length = (size_t)(p - start);
+    for (char **prior = environ; prior < item; ++prior)
+      if (strcspn(*prior, "=") == name_length && !memcmp(*prior, start, name_length)) return 0;
   }
   return 1;
 }
@@ -241,6 +275,7 @@ static int same_file_path(const char *a, const char *b) {
 // Match the existing metadata-free native fallback: remove only this
 // package's alias directories, including repeated trailing slashes.
 static int managed_target(const char *target, const char *root) {
+  if (same_file_path(target, "/proc/self/exe")) return 1;
   const char *suffixes[] = {"/bash/bash","/sh/sh","/shell/shell"};
   for (size_t i=0;i<sizeof suffixes/sizeof suffixes[0];++i) {
     char *path=concat(root,suffixes[i]);
@@ -294,6 +329,38 @@ static int native_exec(const char *target, char **argv) {
   return error == ENOENT ? 127 : 126;
 }
 
+// Native search after metadata-free fallback. Keep unrelated PATH components:
+// only skip a candidate that actually resolves to one of our launch helpers.
+// In particular, a FILE symlink in an otherwise unrelated directory must not
+// re-execute the bridge forever. Preserve execvp's search and ENOEXEC behavior.
+static int native_path_exec(const char *name, char **argv, const char *root) {
+  const char *path = getenv("PATH");
+  if (!path) path = "/usr/bin:/bin";
+  int denied = 0, error = ENOENT;
+  for (const char *start = path;;) {
+    const char *end = strchr(start, ':');
+    size_t len = end ? (size_t)(end - start) : strlen(start);
+    char *component = len ? strndup(start, len) : strdup(".");
+    char *prefix = component ? concat(component, "/") : NULL;
+    char *candidate = prefix ? concat(prefix, name) : NULL;
+    free(component); free(prefix);
+    if (!candidate) { error = ENOMEM; break; }
+    if (!managed_target(candidate, root)) {
+      execvp(candidate, argv);
+      error = errno;
+      if (error == EACCES) denied = 1;
+      else if (error != ENOENT && error != ENOTDIR && error != ESTALE &&
+               error != ENODEV && error != ETIMEDOUT) { free(candidate); goto failed; }
+    }
+    free(candidate);
+    if (!end) { error = denied ? EACCES : ENOENT; break; }
+    start = end + 1;
+  }
+failed:
+  dprintf(STDERR_FILENO, "%s: %s\n", name, strerror(error));
+  return error == ENOENT ? 127 : 126;
+}
+
 // Construct collector-only metadata without modifying the original environment.
 // If execve fails, the producer has not started and native fallback inherits
 // exactly the old environment, descriptors, arguments and signal dispositions.
@@ -319,6 +386,9 @@ static void enter_collector(const char *node, const char *collector, const char 
 }
 
 int main(int argc, char **argv) {
+  // The package entry is an unprivileged executable, not a privileged
+  // dispatcher. Never transfer an elevated or secure-execution identity.
+  if (getauxval(AT_SECURE) || getuid() != geteuid() || getgid() != getegid()) return 126;
   const char *execfn = (const char *)getauxval(AT_EXECFN);
   char *entry = execfn ? realpath(execfn, NULL) : NULL;
   if (!entry || argc < 1) return 126;
@@ -337,29 +407,33 @@ int main(int argc, char **argv) {
   *slash = 0; slash = strrchr(root,'/');
   if (!slash) return 126;
   *slash = 0;
+  int ordinary_argv0 = shell_entry ? (!strcmp(argv[0],execfn) || !strcmp(argv[0],entry)) : !strcmp(argv[0],name);
   const char *target = getenv(key);
   if (!target || !*target) {
     // Metadata-free aliases delegate using the caller's actual remaining PATH,
     // not an invented alternative executable.
-    if (shell_entry) { argv[0] = "/bin/sh"; return native_exec("/bin/sh",argv); }
+    if (shell_entry) {
+      if (ordinary_argv0) argv[0] = "/bin/sh";
+      return native_exec("/bin/sh",argv);
+    }
     if (!strip_alias_paths(root)) return 127;
-    return native_exec(name,argv);
+    return native_path_exec(name,argv,root);
   }
   // Nonempty but malformed metadata must not select some different program.
   if (target[0] != '/' || managed_target(target,root)) return 126;
   const char *node = getenv("HUGR_LEAN_LAUNCH_NODE");
   const char *collector = getenv("HUGR_LEAN_LAUNCH_COLLECTOR");
-  int ordinary_argv0 = shell_entry ? (!strcmp(argv[0],execfn) || !strcmp(argv[0],entry)) : !strcmp(argv[0],name);
   int literal = ascii(target);
   for (int i=1;i<argc;++i) if (!ascii(argv[i])) literal=0;
   if (ordinary_argv0 && literal && executable_file(target) && !unsafe_environment(1) &&
-      ordinary_environment_names() && ordinary_signals() && ordinary_descriptors() &&
+      ordinary_environment() && ordinary_signals() && ordinary_descriptors() &&
       executable_file(node) && collector && collector[0]=='/' && access(collector,R_OK)==0) {
     enter_collector(node,collector,target,shell_entry ? "" : name,argc,argv);
   }
   // Exact native fallback before Bash, Dash or Node can consume the environment.
-  // The explicit SHELL entry historically delegates with the native shell argv0.
-  if (shell_entry) argv[0]=(char *)target;
+  // Translate only the ordinary explicit SHELL alias; custom argv0 and
+  // login-shell markers belong to the caller and must survive native exec.
+  if (shell_entry && ordinary_argv0) argv[0]=(char *)target;
   return native_exec(target,argv);
 }
 `;
