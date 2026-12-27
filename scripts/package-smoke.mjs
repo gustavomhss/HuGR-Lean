@@ -369,7 +369,9 @@ export function assertPlainFileURL(value) {
   return url;
 }
 
-export async function runPackageSmoke({ root = ROOT, cli = true, opencode = false, archive } = {}) {
+export async function runPackageSmoke({ root = ROOT, cli = true, opencode = false, archive, expectedLaunch } = {}) {
+  const launchExpectation = expectedLaunch ?? (process.platform === "linux" || process.platform === "darwin" ? "active" : "standalone");
+  assert.ok(["active", "fallback", "standalone"].includes(launchExpectation), "Explicit launch expectation required");
   if (opencode) assert.ok(process.env.OPENCODE_BIN, "--opencode requires OPENCODE_BIN; missing host is a failure");
   const cases = await readCorpus(root);
   const source = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
@@ -438,19 +440,31 @@ export async function runPackageSmoke({ root = ROOT, cli = true, opencode = fals
       await access(executable);
       const target = path.resolve(installed, manifest.bin["hugr-lean"]);
       assert.ok(inside(installed, target) && (await lstat(target)).isFile(), "Installed CLI bin mapping must name a shipped file");
+      let launchProof = { expected: launchExpectation, verified: false };
       if (process.platform === "win32") {
         const shim = (await readFile(executable, "utf8")).replaceAll("\\", "/");
         assert.ok(shim.includes(`/hugr-lean/${path.relative(installed, target).replaceAll("\\", "/")}`), "Installed Windows CLI shim differs from bin mapping");
+        assert.equal(launchExpectation, "standalone", "Windows native launch not claimed");
+        launchProof = { expected: launchExpectation, verified: true };
       } else {
         assert.equal(await realpath(executable), await realpath(target), "Installed CLI shim differs from bin mapping");
         const shim = await command(executable, ["--version"], { ...options, timeout: 30000 });
         assert.equal(shim.stdout.trim(), manifest.version, "Installed CLI shim version differs");
         if ((process.platform === "darwin" || process.platform === "linux") && typeof process.execve === "function") {
-          const launch = await command(executable, ["launch", "--", process.execPath, "-p", "process.env.SHELL"], options);
-          const routes = process.platform === "linux" ? [`native/${process.arch}/shell/shell`] : ["shell/shell", "dash/shell/shell"];
-          const shells = routes.map((file) => path.join(installed, "dist/cli/launch-shells", file));
-          const installedShells = await Promise.all(shells.map((shell) => realpath(shell)));
-          assert.ok(installedShells.includes(await realpath(launch.stdout.trim())), "Installed launch did not activate the package shell");
+          const facts = "JSON.stringify({shell: process.env.SHELL ?? null, path: process.env.PATH ?? null})";
+          const raw = await command(process.execPath, ["-p", facts], options);
+          const launch = await command(executable, ["launch", "--", process.execPath, "-p", facts], options);
+          const observed = JSON.parse(launch.stdout);
+          if (launchExpectation === "fallback") {
+            assert.deepEqual(observed, JSON.parse(raw.stdout), "Native fallback changed SHELL/PATH");
+          } else {
+            assert.equal(launchExpectation, "active", "POSIX launch lane must state active/fallback");
+            const routes = process.platform === "linux" ? [`native/${process.arch}/shell/shell`] : ["shell/shell", "dash/shell/shell"];
+            const shells = routes.map((file) => path.join(installed, "dist/cli/launch-shells", file));
+            const installedShells = await Promise.all(shells.map((shell) => realpath(shell)));
+            assert.ok(installedShells.includes(await realpath(observed.shell)), "Installed launch did not activate the package shell");
+          }
+          launchProof = { expected: launchExpectation, verified: true };
         }
       }
       const version = await command(process.execPath, [...nodeArgs, target, "--version"], { ...options, timeout: 30000 });
@@ -473,7 +487,7 @@ export async function runPackageSmoke({ root = ROOT, cli = true, opencode = fals
       assert.equal(missing.stdout, "");
       assert.match(missing.stderr, /requires a separate hugr-omni installation/);
       await assert.rejects(access(path.join(consumer, "unexpected-execution")), { code: "ENOENT" });
-      cliProof = { status: "proved", shimVerified: true, target, version: version.stdout.trim(), doctor: doctorFacts, releaseComplete: true };
+      cliProof = { status: "proved", shimVerified: true, target, version: version.stdout.trim(), doctor: doctorFacts, launch: launchProof, releaseComplete: true };
     }
     let host = { status: "not requested", releaseComplete: false };
     if (opencode) {

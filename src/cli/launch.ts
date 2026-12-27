@@ -1,4 +1,4 @@
-import { accessSync, constants, readFileSync, realpathSync, statSync } from "node:fs";
+import { accessSync, constants, readFileSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { chmod, copyFile, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { endianness, userInfo } from "node:os";
@@ -8,15 +8,32 @@ import { fileURLToPath } from "node:url";
 const aliases = ["bash", "sh"] as const;
 type Alias = typeof aliases[number];
 export const shimDirectory = (name: Alias | "shell", dash = false): URL => new URL(`./launch-shells/${dash ? "dash/" : ""}${name}/`, import.meta.url);
-const nativeRoot = new URL(`./launch-shells/native/${process.arch}/`, import.meta.url);
-const nativeDirectory = (name: Alias | "shell"): URL => new URL(`${name}/`, nativeRoot);
+const nativeArchitectures = ["x64", "arm64"] as const;
+const qualifiedLibc = "2.39";
+const nativeRootFor = (arch: string): URL => new URL(`./launch-shells/native/${arch}/`, import.meta.url);
+const nativeRoot = nativeRootFor(process.arch);
+const nativeDirectory = (name: Alias | "shell", arch: string = process.arch): URL => new URL(`${name}/`, nativeRootFor(arch));
 const nativeNames = ["shell", ...aliases] as const;
-const nativePath = (name: Alias | "shell"): string => fileURLToPath(new URL(name, nativeDirectory(name)));
+const nativePath = (name: Alias | "shell", arch: string = process.arch): string => fileURLToPath(new URL(name, nativeDirectory(name, arch)));
+
+// Read only the runtime header; never log or export the diagnostic report.
+function glibcRuntimeVersion(): string | undefined {
+  if (process.platform !== "linux") return;
+  try {
+    const report = process.report?.getReport() as { header?: { glibcVersionRuntime?: unknown } } | undefined;
+    const version = report?.header?.glibcVersionRuntime;
+    return typeof version === "string" && /^\d+\.\d+$/.test(version) ? version : undefined;
+  } catch { return; }
+}
+
+function qualifiedBuildHost(): boolean {
+  return nativeArchitectures.some(arch => arch === process.arch) && glibcRuntimeVersion() === qualifiedLibc;
+}
 const targetKey = (name: Alias): string => `HUGR_LEAN_LAUNCH_${name.toUpperCase()}`;
 const collector = fileURLToPath(new URL("./shell.js", import.meta.url));
 
 /** Stage package-local entry points. Only the launcher adds them to a child's environment. */
-export async function stageLaunchShims(): Promise<void> {
+export async function stageLaunchShims(nativeEvidenceDirectory?: string): Promise<void> {
   await Promise.all([false, true].flatMap((dash) => (["shell", ...aliases] as const).map(async (name) => {
     const directory = shimDirectory(name, dash);
     const shim = new URL(name, directory);
@@ -70,21 +87,34 @@ exec "$HUGR_LEAN_LAUNCH_NODE" "$HUGR_LEAN_LAUNCH_COLLECTOR" "$@"
 `);
     await chmod(shim, 0o755);
   })));
-  if (process.platform === "linux") await stageNativeLaunchShims();
+  if (process.platform === "linux") await stageNativeLaunchShims(nativeEvidenceDirectory);
 }
 
 /** Build-time only: the installed package uses a matching, verified native entry. */
-async function stageNativeLaunchShims(): Promise<void> {
+async function stageNativeLaunchShims(nativeEvidenceDirectory?: string): Promise<void> {
   const root = fileURLToPath(nativeRoot);
+  const manifest = join(root, "manifest.json");
+  if (!qualifiedBuildHost()) {
+    await rm(manifest, { force: true });
+    if (nativeEvidenceDirectory) throw new Error("Native build evidence requires qualified Linux architecture and glibc");
+    return;
+  }
   await mkdir(root, { recursive: true });
   const staging = await mkdtemp(join(root, ".build-"));
-  const manifest = join(root, "manifest.json");
+  const unavailable = async () => {
+    await rm(manifest, { force: true });
+    if (nativeEvidenceDirectory) throw new Error("Required native helper build failed");
+  };
   try {
     const { buildLaunchPreservingEntry } = await import("./kubectl-bootstrap.js");
     const helper = join(staging, "bridge");
-    if (!await buildLaunchPreservingEntry(helper)) { await rm(manifest, { force: true }); return; }
+    if (!await buildLaunchPreservingEntry(helper)) { await unavailable(); return; }
     const bytes = await readFile(helper);
-    if (!compatibleNative(bytes)) { await rm(manifest, { force: true }); return; }
+    if (!compatibleNative(bytes)) { await unavailable(); return; }
+    if (nativeEvidenceDirectory) {
+      await mkdir(nativeEvidenceDirectory, { recursive: true });
+      for (const suffix of ["", ".c", ".o", ".map"]) await copyFile(helper + suffix, join(nativeEvidenceDirectory, "bridge" + suffix));
+    }
     for (const name of nativeNames) {
       const path = nativePath(name), pending = join(staging, name);
       await mkdir(nativeDirectory(name), { recursive: true });
@@ -94,24 +124,26 @@ async function stageNativeLaunchShims(): Promise<void> {
       await rename(pending, path);
     }
     const pending = join(staging, "manifest.json");
-    await writeFile(pending, JSON.stringify({ schema: 1, arch: process.arch, bytes: bytes.length, sha256: createHash("sha256").update(bytes).digest("hex") }) + "\n");
+    await writeFile(pending, JSON.stringify({ schema: 2, arch: process.arch, libc: { family: "glibc", version: qualifiedLibc }, bytes: bytes.length, sha256: createHash("sha256").update(bytes).digest("hex") }) + "\n");
     await rename(pending, manifest);
   } finally { await rm(staging, { recursive: true, force: true }); }
 }
 
 function compatibleNative(bytes: Buffer): boolean {
-  const machines: Record<string, number> = { x64: 62, ia32: 3, arm64: 183, arm: 40, ppc64: 21, s390x: 22, riscv64: 243, loong64: 258 };
+  const machines: Record<string, number> = { x64: 62, arm64: 183 };
   const machine = machines[process.arch];
   if (machine === undefined || bytes.length < 20 || !bytes.subarray(0, 4).equals(Buffer.from([0x7f, 0x45, 0x4c, 0x46]))) return false;
   const little = endianness() === "LE";
-  const elfClass = process.arch === "ia32" || process.arch === "arm" ? 1 : 2;
+  const elfClass = 2;
   return bytes[4] === elfClass && bytes[5] === (little ? 1 : 2) && (little ? bytes.readUInt16LE(18) : bytes.readUInt16BE(18)) === machine;
 }
 
 function qualifiedNativeLaunch(): boolean {
+  if (!qualifiedBuildHost()) return false;
   try {
     const m = JSON.parse(readFileSync(new URL("manifest.json", nativeRoot), "utf8"));
-    if (m.schema !== 1 || m.arch !== process.arch || !/^[a-f0-9]{64}$/.test(m.sha256)) return false;
+    if (m.schema !== 2 || m.arch !== process.arch || m.libc?.family !== "glibc" ||
+        m.libc?.version !== qualifiedLibc || !/^[a-f0-9]{64}$/.test(m.sha256)) return false;
     return nativeNames.every((name) => {
       const path = nativePath(name);
       if (!executable(path)) return false;
@@ -138,18 +170,31 @@ function executable(file: string): boolean {
   }
 }
 
-export function resolveProgram(name: string, directories: readonly string[], exclude?: string): string | undefined {
+function ownedPath(path: string, known: readonly string[]): boolean {
+  const absolute = resolve(path);
+  if (known.some(candidate => absolute === resolve(candidate))) return true;
+  try {
+    const actual = statSync(path || ".");
+    return known.some(candidate => {
+      try { const own = statSync(candidate); return actual.dev === own.dev && actual.ino === own.ino; }
+      catch { return false; }
+    });
+  } catch { return false; }
+}
+
+export function resolveProgram(name: string, directories: readonly string[], exclude?: string | readonly string[]): string | undefined {
   const locations = name.includes("/") ? [name] : directories.map((directory) => directory ? `${directory}/${name}` : name);
-  let excluded: ReturnType<typeof statSync> | undefined;
-  if (exclude) {
-    try { excluded = statSync(exclude); } catch { /* No installed shim to skip yet. */ }
-  }
+  // Keep the existing inode exclusion semantics for other callers.
+  const exclusions = typeof exclude === "string" ? [exclude] : exclude ?? [];
+  const excluded = exclusions.flatMap(candidate => {
+    try { return [statSync(candidate)]; } catch { return []; }
+  });
   return locations.find((file) => {
     if (!executable(file)) return false;
-    if (!excluded) return true;
+    if (!excluded.length) return true;
     try {
       const stat = statSync(file);
-      return stat.dev !== excluded.dev || stat.ino !== excluded.ino;
+      return excluded.every(own => stat.dev !== own.dev || stat.ino !== own.ino);
     } catch { return false; }
   });
 }
@@ -196,42 +241,47 @@ export function launch(args: readonly string[]): never {
   const shellShim = fileURLToPath(new URL("shell", selectedDirectory("shell")));
   const paths = aliases.map((name) => ({ name, directory: resolve(fileURLToPath(selectedDirectory(name))) }));
   const oldPaths = (process.env.PATH ?? "/usr/bin:/bin").split(delimiter);
-  const managed = new Set([
-    ...[false, true].flatMap((variant) => aliases.map((name) => resolve(fileURLToPath(shimDirectory(name, variant))))),
-    ...aliases.map((name) => resolve(fileURLToPath(nativeDirectory(name)))),
-  ]);
-  const managedShells = [false, true].map((variant) => fileURLToPath(new URL("shell", shimDirectory("shell", variant))));
-  managedShells.push(nativePath("shell"));
-  const basePaths = oldPaths.filter((directory) => !managed.has(resolve(directory)));
+  const managed = [
+    ...[false, true].flatMap((variant) => aliases.map((name) => fileURLToPath(shimDirectory(name, variant)))),
+    ...nativeArchitectures.flatMap(arch => aliases.map(name => fileURLToPath(nativeDirectory(name, arch)))),
+  ];
+  const managedFiles = [
+    ...[false, true].flatMap(variant => nativeNames.map(name => fileURLToPath(new URL(name, shimDirectory(name, variant))))),
+    ...nativeArchitectures.flatMap(arch => nativeNames.map(name => nativePath(name, arch))),
+  ];
+  const basePaths = oldPaths.filter((directory) => !ownedPath(directory, managed));
   const firstRelative = basePaths.findIndex((directory) => !isAbsolute(directory));
   // A relative entry can acquire a new winner when the harness starts a tool in another directory.
   const stablePaths = firstRelative < 0 ? basePaths : basePaths.slice(0, firstRelative);
-  const entry = resolveProgram(program, basePaths);
+  const entry = resolveProgram(program, basePaths, program.includes("/") ? undefined : managedFiles);
   if (!entry) throw new Error(`Executable not found: ${program}`);
   const inherited = process.env.SHELL;
-  const inheritedManaged = inherited !== undefined && managedShells.includes(inherited);
+  const inheritedManaged = inherited !== undefined && ownedPath(inherited, managedFiles);
+  const savedShell = process.env.HUGR_LEAN_LAUNCH_SHELL;
+  const originalShell = inheritedManaged
+    ? (savedShell && isAbsolute(savedShell) && executable(savedShell) && !ownedPath(savedShell, managedFiles) ? savedShell : defaultShell())
+    : inherited;
+  const nativeEnv = { ...process.env };
+  if (basePaths.length !== oldPaths.length) nativeEnv.PATH = basePaths.join(delimiter);
+  if (inheritedManaged) nativeEnv.SHELL = originalShell;
   // A shell-language shim cannot safely inspect a future nested Bash environment.
   // If the matching native entry is unavailable, keep the original invocation native.
   if (linux && !qualifiedNativeLaunch()) {
-    const env = { ...process.env };
-    if (basePaths.length !== oldPaths.length) env.PATH = basePaths.join(delimiter);
-    if (inheritedManaged) env.SHELL = process.env.HUGR_LEAN_LAUNCH_SHELL || defaultShell();
-    return replaceProcess(entry, [program, ...parameters], env);
+    return replaceProcess(entry, [program, ...parameters], nativeEnv);
   }
   if (process.env.SHELLOPTS || process.env.BASHOPTS) {
-    return replaceProcess(entry, [program, ...parameters], process.env);
+    return replaceProcess(entry, [program, ...parameters], nativeEnv);
   }
 
-  const realShell = (inheritedManaged ? process.env.HUGR_LEAN_LAUNCH_SHELL : inherited) || defaultShell();
-  if (!isAbsolute(realShell) || !executable(realShell) ||
-      [collector, ...managedShells].some((path) => executable(path) && realpathSync(realShell) === realpathSync(path))) {
+  const realShell = originalShell || defaultShell();
+  if (!isAbsolute(realShell) || !executable(realShell) || ownedPath(realShell, [collector, ...managedFiles])) {
     throw new Error("SHELL must name a different executable using an absolute path");
   }
 
   const env = Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => entry[1] !== undefined));
   const prefix: string[] = [];
   for (const { name, directory } of paths) {
-    const original = resolveProgram(name, stablePaths);
+    const original = resolveProgram(name, stablePaths, managedFiles);
     if (!original) continue;
     accessSync(resolve(directory, name), constants.X_OK);
     env[targetKey(name)] = original;

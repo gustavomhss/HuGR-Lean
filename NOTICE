@@ -70,3 +70,14 @@ ship those upstream implementations, complete native logs or private recovery
 records. Public benchmark excerpts remain subject to their original provenance
 and applicable third-party terms; repository availability is not a blanket
 license to redistribute arbitrary workflow output.
+
+Native Linux process-launch distribution: the original generated bridge source is
+HuGR-Lean MIT material. The distributed static ELF incorporates native Ubuntu
+library/startup/runtime objects under their respective licenses, including GNU
+libc's LGPL terms. The canonical artifact includes the exact per-architecture
+provenance and notices under licenses/native-launch/. The corresponding source
+packages (including vendor patches), actual linked object, generated C, linker
+map and relink recipe are separate native source/relink kits. Do not publish a
+binary release without durable access to the exact corresponding materials and
+an applicable license delivery route; temporary CI evidence does not establish
+legal compliance. Do not assume the MIT project license relicenses linked code.

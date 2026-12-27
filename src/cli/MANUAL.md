@@ -793,8 +793,12 @@ is unsupported and refused. Local helper hashes are consistency checks, not auth
 Unqualified child invocations execute the native shell with its original environment and output;
 no reduction or receipt is claimed for that path. If a matching, integrity-checked Linux helper
 is absent, launch retains the native process environment rather than install an unsafe shell
-interposition. Build/install qualification requires the matching helper; cross-architecture
-archives need their own native build proof. On macOS the existing shell entries remain unchanged;
+interposition. The canonical distribution stages separately built x64 and arm64 helpers in one archive. Linux
+activation additionally requires the exact qualified glibc runtime header/manifest version (2.39);
+unknown, nonmatching or musl runtime selects original execution. Both known package-owned architecture
+routes are excluded when restoring prior PATH/SHELL; unrelated directories are retained. This does not
+repair arbitrary user-created aliases outside package-owned directories. Build/install qualification
+requires evidence for each shipped architecture and the same archive on each consumer. On macOS the existing shell entries remain unchanged;
 select the original shell by absolute path for per-call Bash startup options on non-Dash hosts.
 Standard Node startup signal handling applies to the launcher. A missing
 executable is reported before launch. On Node versions that abort

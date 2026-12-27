@@ -1,0 +1,44 @@
+name: Native distribution focused source qualification
+on:
+  push:
+    branches: [codex/lean-launch-multiplatform-distribution]
+    paths: ['src/cli/launch.ts','src/cli/kubectl-bootstrap.ts','scripts/build.mjs','scripts/package-smoke.mjs','scripts/agent-tasks/lean-launch-bats/qualify.py','.github/workflows/lean-launch-distribution-focal.yml']
+permissions:
+  contents: read
+jobs:
+  focused:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Exact native build and retained link inputs
+        run: |
+          test "$(node -p process.arch)" = "${{ matrix.arch }}"
+          npm run structure
+          npm run typecheck
+          HUGR_LEAN_NATIVE_BUILD_EVIDENCE="$RUNNER_TEMP/native-build" npm run build
+          cat "dist/cli/launch-shells/native/${{ matrix.arch }}/manifest.json"
+          sha256sum "$RUNNER_TEMP/native-build/bridge" "$RUNNER_TEMP/native-build/bridge.o" "$RUNNER_TEMP/native-build/bridge.c" "$RUNNER_TEMP/native-build/bridge.map"
+          file "$RUNNER_TEMP/native-build/bridge"
+      - name: Offline focused native preservation and local installed smoke
+        run: |
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" env -i PATH="$PATH" HOME="$HOME" LANG=C.UTF-8 CI=1 bash -euc '
+            node --import tsx --test tests/cli.test.ts
+            node --import tsx --test tests/cli-shell.test.ts
+            node --import tsx --test tests/recall.test.ts tests/profile-selection.test.ts
+            npm run smoke
+          '
