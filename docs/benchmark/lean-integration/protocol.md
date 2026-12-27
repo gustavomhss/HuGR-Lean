@@ -66,3 +66,35 @@ local host mock, archived/public fixture retrieval and deterministic tests do
 not invoke external models. The only package archive for these and six
 installed consumers is the canonical pack, not the temporary general smoke
 archives. No publish job is invoked by the qualification workflow.
+
+## Q2 ambient positive-fixture correction (before Q3)
+
+Q2 52166080337 Linux general completed with 3298 tests: 3286 pass, 8
+skipped, 4 failed, 0 cancelled. The four are activation-lifecycle's first
+two grouping positives, CLI inherited SHELL/PATH capture and agent check
+grouping. Curl passed. The actual outputs were native bytes, not corrupted.
+
+Causal focused diagnostic [52167684031](https://github.com/gustavomhss/HuGR-Lean/actions/runs/52167684031)
+used exact Q2 checkout and patched native inputs. It measured only descriptor
+numbers/types, signal disposition/mask and presence counts of runtime flags.
+Both literal and full environment caller probes saw fd142 and fd145 FIFOs
+in the ambient case; no blocked/ignored signals or startup flag presence.
+The six same tests included these four positives, an explicit extra-descriptor
+and Bash-startup-once negative, and Git-rule tests with their own descriptor
+control. Ambient 2/6 pass reproduced precisely the four failures. Closing
+only inherited descriptors >2 (FD-only, preserving environment) gave 6/6;
+env-only retained the FIFOs and gave 1/6, while env-and-FD cleanup gave 5/6
+(a negative differed). These last two modes are retained as observations,
+not selected for qualification.
+
+Q3 changes only the Linux CI positive fixture caller for the *unchanged*
+general test partition and source archive smoke. Its child closes inherited
+extra descriptors before exec, using the exact verified FD-only procedure;
+the parent Actions shell, environment, standard descriptors, all test cases
+and product native preservation rules remain unchanged. Explicit negative
+fixtures still introduce their own FD3/142 and must pass exact passthrough
+tests. This corrects an unqualified CI test caller, not a product guard,
+filter or capture policy. Mac and Windows invocation remains unchanged.
+Q2's successful native toolchain/relink and source kit are recorded but
+not relabeled as Q3 evidence. Canonical artifacts must bind the exact Q3
+commit; rebuild from the same pinned authenticated revisions.
