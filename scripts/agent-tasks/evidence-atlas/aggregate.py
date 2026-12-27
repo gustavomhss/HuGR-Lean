@@ -23,6 +23,8 @@ def stats(rows):
        "zero_marker_observations":sum(r["labels"]==0 for r in m),"zero_diagnostic_observations":sum(r["diagnostic_labels"]==0 for r in m),
        "fully_exact_original_available":sum(r["full_original_status"] in ("already_available","exact_native_recovery") for r in m),
        "availability":dict(Counter(r["full_original_status"] for r in m)),"receipt_discovery":dict(Counter(r["receipt_discoverability"] for r in m)),
+       "discovery_probes":sum("discovery_probe" in r for r in m),"discovery_probe_tokens":sm(lambda r:r.get("discovery_probe",{}).get("tokens",0)),
+       "unsuccessful_discovery_probes":sum("discovery_probe" in r and not r["discovery_probe"]["receipt_found"] for r in m),"unsuccessful_discovery_probe_tokens":sm(lambda r:r.get("discovery_probe",{}).get("tokens",0) if not r.get("receipt_available") else 0),
        "body_exact":sum(r["body_exact_raw"] for r in m),"presentation_exact":sum(r["presentation_exact_raw"] for r in m),
        "initial_all_markers":sum(r["labels"]>0 and r["labels"]==r["initial_visible"] for r in m),
        "initial_all_diagnostics":sum(r["diagnostic_labels"]>0 and r["diagnostic_labels"]==r["initial_diagnostic_visible"] for r in m)}

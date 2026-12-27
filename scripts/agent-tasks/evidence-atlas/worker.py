@@ -1,5 +1,5 @@
 """Measure immutable observation treatments. Only sanitized values written."""
-import argparse,json,os,pathlib,re,socket,subprocess,tempfile,sys
+import argparse,json,os,pathlib,re,shlex,socket,subprocess,tempfile,sys
 from collections import Counter
 from rubric import facts,visible,diagnostic,sha,compact,eligible
 from adapters import Context,Ineligible
@@ -37,7 +37,7 @@ def op_result(ctx,policy,cue,tok,labels,initial,ic):
     discovery=None;dt=0
     if ctx.listing:
         args,p,t=ctx.listing
-        disc_req=tok.count("ctx sift recall --list".encode());disc_resp=tok.count((p.stdout+p.stderr))
+        disc_req=tok.count(shlex.join([P(args[0]).name,*args[1:]]).encode());disc_resp=tok.count(p.stdout+p.stderr)
         discovery={"request":disc_req,"response":disc_resp,"exit":p.returncode,"seconds":t}
         dt=disc_req["tokens"]+disc_resp["tokens"]
     body=initial|hv;diags={f["sha256"] for f in diagnostic(labels)}
@@ -70,7 +70,10 @@ def analyze(arm,tools,raw,row,tok):
             if body!=raw:
                 try:ctx.find_receipt(view)
                 except (Ineligible,UnicodeError):pass
-            base["receipt_available"]=bool(ctx.receipt or ctx.receipt_file);base["receipt_discoverability"]="listing" if ctx.listing else "visible" if base["receipt_available"] else "none"
+            base["receipt_available"]=bool(ctx.receipt or ctx.receipt_file);base["receipt_discoverability"]=("listing" if base["receipt_available"] else "listing_no_receipt") if ctx.listing else "visible" if base["receipt_available"] else "none"
+            if ctx.listing:
+                q,p,t=ctx.listing;request=tok.count(shlex.join([P(q[0]).name,*q[1:]]).encode());response=tok.count(p.stdout+p.stderr)
+                base["discovery_probe"]={"request":request,"response":response,"exit":p.returncode,"seconds":t,"receipt_found":base["receipt_available"],"tokens":request["tokens"]+response["tokens"]}
             if body==raw:base["full_original_status"]="already_available"
             elif not base["receipt_available"]:base["full_original_status"]="no_qualified_native_retrieval"
             else:base["full_original_status"]="not_verified"

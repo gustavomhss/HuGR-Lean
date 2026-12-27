@@ -118,15 +118,20 @@ sys.stdout.buffer.flush();sys.exit(cfg['exit'])
         if self.arm=="rtk":
             m=re.search(r"\brtk recall ([a-f0-9]{8,64})\b",view)
             if m:self.receipt=m[1]
+            else:
+                args=[self.binary,"recall","--list"];q,t=self.call(args);self.listing=(args,q,t)
+                # Pinned RTK list_entries prints HASH header then one 16-hex leading column per entry.
+                ids=re.findall(r"(?m)^([a-f0-9]{16})\\s+",q.stdout.decode(errors="strict"))
+                if q.returncode==0 and len(ids)==1:self.receipt=ids[0]
         elif self.arm=="sift":
             m=re.search(r"\bctx sift recall ([A-Za-z0-9_-]{6,100})",view)
             if m:self.receipt=m[1]
             else:
-                p,t=self.call([self.binary,"sift","recall","--list"])
+                args=[self.binary,"sift","recall","--list"];p,t=self.call(args);self.listing=(args,p,t)
                 lines=p.stdout.decode(errors="strict").strip().splitlines()
                 if p.returncode==0 and len(lines)==1 and re.fullmatch(r"[A-Za-z0-9_-]{6,100}",lines[0].split("\t")[0]):
                     self.receipt=lines[0].split("\t")[0]
-                    self.listing=([self.binary,"sift","recall","--list"],p,t)
+
         elif self.arm in ("cca","trs","l0"):
             if self.arm=="cca":
                 m=re.search(r"fallback raw_ref:\s*([^\]\r\n]+)\]",view)
