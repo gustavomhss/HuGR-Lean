@@ -485,7 +485,8 @@ test/typecheck criteria. Only public test-output presentation was treated.
 | Lean CLI 0.16.2 | 2/2 | 39,672.5 |
 | Lean MCP 0.16.2 | 2/2 | 21,505.5 |
 
-All eight attempts are counted, including the CLI's intermediate failed test.
+All eight task attempts are counted; the CLI's intermediate failed public-test
+output is included in the traffic totals.
 These are reconstructed incoming broker bytes, including independent review,
 not actual model tokens or billing. RTK had lower solver-only traffic than Lean
 MCP (17,226 vs. 23,918 bytes); reviewer and source-read choices explain part of
@@ -504,9 +505,10 @@ fragments across four failing captures; Lean and Raw kept those literals on the
 first page. All four RTK failure receipts and all 13 Lean transformed captures
 per interface recovered the original exactly. The common broker also retained
 the original. Conditional recovery of missing failure diagnostics sometimes
-erased or reversed RTK's initial proxy-token advantage; if every original was
-required, Raw was cheaper in these fixed sequences. These are conditional costs,
-not new agent behavior or evidence of irreversible loss.
+erased or reversed RTK's initial proxy-token advantage. If every original was
+required, Raw had the lowest aggregate proxy cost within each of the three
+completed-trace groups; Raw tied with both Lean views on the interrupted prefix.
+These are conditional costs, not new agent behavior or evidence of irreversible loss.
 
 The [earlier one-task experiment](https://github.com/gustavomhss/HuGR-Lean/blob/b1010713f544f20f604f9d89fa6f314967b79c71/docs/benchmark/dot-native-matched/report.md)
 recorded three fixes and one Raw runtime interruption before the Raw/Lean
