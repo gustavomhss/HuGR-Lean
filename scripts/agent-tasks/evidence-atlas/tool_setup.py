@@ -18,10 +18,10 @@ def isolated(cmd,env,cwd,timeout=45):
 def prove_namespace(home):
     env={"PATH":os.environ["PATH"],"HOME":str(home),"LANG":"C.UTF-8"}
     host=os.readlink("/proc/self/ns/net")
-    p=isolated(["python3","-c","import os;print(os.readlink('/proc/self/ns/net'));print(','.join(sorted(os.listdir('/sys/class/net'))))"],env,home)
+    p=isolated(["python3","-c","import os,socket,json;print(json.dumps({'ns':os.readlink('/proc/self/ns/net'),'ifaces':sorted(x[1] for x in socket.if_nameindex()),'routes':open('/proc/net/route').read().splitlines()[1:]}))"],env,home)
     if p.returncode!=0:raise RuntimeError("offline namespace unavailable")
-    lines=p.stdout.decode().strip().splitlines()
-    if len(lines)!=2 or lines[0]==host or lines[1]!="lo":raise RuntimeError("offline namespace not isolated")
+    proof=json.loads(p.stdout)
+    if proof['ns']==host or proof['ifaces']!=['lo'] or any(r.split()[1]=='00000000' for r in proof['routes'] if len(r.split())>1):raise RuntimeError("offline namespace not isolated")
 def npm_tar(pkg,ver,root,env):
     p=invoke(["npm","pack",pkg+"@"+ver,"--pack-destination",str(root),"--json","--ignore-scripts"],root,env)
     x=json.loads(p.stdout);assert len(x)==1
