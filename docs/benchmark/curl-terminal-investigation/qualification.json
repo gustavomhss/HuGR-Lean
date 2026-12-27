@@ -1,0 +1,68 @@
+{
+  "schema": "curl-terminal-fixture-qualification-v1",
+  "base": "d0518999bdf4c6414a072c5cf52c20af04e8bb92",
+  "candidate": "af5d582ab035705580fb83641dc4b98ae1e1d416",
+  "diagnostic": {
+    "run": 52160937578,
+    "job": 161293465725,
+    "head": "080622da862bbe3486c09828713390ea45e748a8",
+    "artifact_id": 17995379061,
+    "artifact_digest": "sha256:32bd0992ab5ec425859002cf26a1d25c8298363c2a6a1c2f366e2a650abdc49b"
+  },
+  "historical_base_full": {
+    "run": 52156430025,
+    "job": 161279064864,
+    "tests": 3292,
+    "pass": 3286,
+    "skip": 5,
+    "fail": 1,
+    "sole_failure": "ValueError: not enough values to unpack (expected 1, got 0) at broker, = children(terminal.job)"
+  },
+  "qualification": {
+    "run": 52161238926,
+    "focal": {
+      "job": 161294431047,
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "negative": {
+        "native_curl": true,
+        "child_count": 0,
+        "prefix_bytes": 75903,
+        "exact_output": true,
+        "status": 0
+      }
+    },
+    "mutation": {
+      "job": 161294430823,
+      "red": "original ValueError reproduced",
+      "restored": "pass",
+      "source_sha256": "e6d30684a93b6ce878ed11c88d1508c796120d501e6e1e57a73d6a41028b5626"
+    },
+    "general": {
+      "job": 161294607088,
+      "structure": "pass",
+      "typecheck": "pass",
+      "build": "pass",
+      "tests": 3292,
+      "pass": 3287,
+      "skip": 5,
+      "fail": 0,
+      "cancelled": 0,
+      "curl_test": 957
+    },
+    "output": {
+      "bytes": 324501,
+      "sha256": "0b20c70e67a495849655f98445fda240ced078380c1fb745cdd010da70afdffe",
+      "normal_status": 0,
+      "native_error_status": 22,
+      "killed_collector_status": 137,
+      "exact": [
+        "kill-during-transfer",
+        "kill-after-curl-exit",
+        "pipe",
+        "redirect"
+      ]
+    }
+  }
+}
