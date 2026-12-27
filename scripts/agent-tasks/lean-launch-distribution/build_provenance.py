@@ -43,19 +43,22 @@ def native_file(raw):
 def tool(raw):
     p=P(raw) if "/" in raw else P(shutil.which(raw,path=ENV["PATH"]) or "")
     return native_file(str(p.resolve(strict=True)))
-def link_inputs(path):
-    actual=set();objects=0
+def link_inputs(path,arch):
+    actual=set();objects=0;synthetic=[]
     for line in path.read_text(encoding="utf-8").splitlines():
         m=re.match(r"^\s*LOAD\s+(.+?)\s*$",line)
         if m:
             name=m.group(1)
             if P(name).name=="bridge.o":objects+=1;continue
+            # AArch64 GNU ld emits a synthetic fake input for generated stubs,
+            # not a filesystem object. Preserve its exact label and tool identity.
+            if arch=="arm64" and name=="linker stubs":synthetic.append(name);continue
             require(P(name).is_absolute(),"Unknown relative linker input: "+name)
             actual.add(name)
         m=re.match(r"^\s*(/[^\s()]+\.a)\([^)]+\)",line)
         if m:actual.add(m.group(1))
     require(objects==1 and actual,"Missing actual bridge object or linked inputs")
-    return [native_file(x) for x in sorted(actual)]
+    return [native_file(x) for x in sorted(actual)],synthetic
 def copy_notices(packages,out):
     out.mkdir()
     rows=[]
@@ -86,13 +89,14 @@ def main():
         f=build/name
         digest(f);shutil.copy2(f,kit/name)
     bridge={name:digest(kit/name) for name in ("bridge.c","bridge.o","bridge.map","bridge")}
-    linked=link_inputs(kit/"bridge.map")
+    linked,synthetic=link_inputs(kit/"bridge.map",arch)
     require(any(P(x["resolved"]).name=="libc.a" for x in linked),"Actual static libc absent")
     cc=tool("/usr/bin/cc");ld=tool(run(["/usr/bin/cc","-print-prog-name=ld"]).strip())
     names=sorted({x["owner"] for x in [*linked,cc,ld]})
     packages=[package(x) for x in names]
-    linked_owners={x["owner"] for x in linked}
-    required=sorted({(p["source"],p["source_version"]) for p in packages if p["binary"] in linked_owners or p["binary"].split(":")[0] in linked_owners})
+    # Exact linked source packages plus compiler/linker sources for relink and
+    # any linker-generated stubs; deduplicate identical source payloads later.
+    required=sorted({(p["source"],p["source_version"]) for p in packages})
     require(any(x[0]=="glibc" for x in required),"No corresponding glibc source identity")
     notices=copy_notices(packages,out/"notices")
     run(["/usr/bin/cc","-static","bridge.o","-o","bridge.relinked"],cwd=kit)
@@ -105,7 +109,7 @@ def main():
         require(digest(native/name/name)==bridge["bridge"],"Helper copy differs from actual link")
     shutil.copytree(native,out/"native"/arch)
     facts={"schema":1,"candidate":args.candidate,"arch":arch,"libc":"glibc 2.39",
-           "manifest":manifest,"bridge_files":bridge,"linked_inputs":linked,"packages":packages,
+           "manifest":manifest,"bridge_files":bridge,"linked_inputs":linked,"synthetic_linker_inputs":synthetic,"packages":packages,
            "source_requirements":[{"source":s,"version":v} for s,v in required],
            "toolchain":{"cc":cc,"ld":ld,"cc_version":run(["/usr/bin/cc","--version"]).splitlines()[0],
                         "ld_version":run([ld["resolved"],"--version"]).splitlines()[0],
@@ -114,5 +118,5 @@ def main():
            "publication":"blocked until durable corresponding-source delivery and license review"}
     write_json(out/"build-provenance.json",facts)
     print("NATIVE BUILD "+json.dumps({"candidate":args.candidate,"arch":arch,"manifest":manifest,
-           "source_requirements":facts["source_requirements"],"relink_exact":True,"linked_inputs":len(linked)},separators=(",",":")),flush=True)
+           "source_requirements":facts["source_requirements"],"relink_exact":True,"linked_inputs":len(linked),"synthetic_linker_inputs":synthetic},separators=(",",":")),flush=True)
 if __name__=="__main__":main()

@@ -179,7 +179,8 @@ def main():
     proofs=[validate_builder(builders/("native-launch-helper-"+arch),arch,args.candidate) for arch in ARCHES]
     pairs=sorted(source_pairs(proofs));require(pairs,"No linked source requirements")
     with tempfile.TemporaryDirectory(prefix="native-source-material-") as td:
-        temp=P(td);kit=temp/"kit";kit.mkdir();sources=kit/"sources";sources.mkdir()
+        temp=P(td);kit=temp/"kit";kit.mkdir();sources=temp/"downloads";sources.mkdir()
+        blobs=kit/"sources"/"blobs";blobs.mkdir(parents=True)
         records=[]
         try:current=AptSource(temp/"current")
         except Exception as e:current=None;print("Current signed archive unavailable: "+str(e)[-300:])
@@ -188,6 +189,13 @@ def main():
             name=source+"-"+hashlib.sha256(version.encode()).hexdigest()[:12]
             record=obtain(source,version,sources/name,sub,current)
             records.append({"source":source,"version":version,"directory":name,**record})
+            # Ubuntu patch revisions often share the same upstream tarball.
+            # Store each distinct source file by content hash once; retain
+            # every exact DSC filename/size/hash in the source inventory.
+            for f in record["file_inventory"]:
+                blob=blobs/f["sha256"]
+                if not blob.exists():shutil.copyfile(sources/name/f["file"],blob)
+                require(file_facts(blob)=={"sha256":f["sha256"],"bytes":f["bytes"]},"Source blob mismatch")
             print("NATIVE SOURCE "+json.dumps({"source":source,"version":version,"method":record["method"],"files":len(record["file_inventory"])},separators=(",",":")),flush=True)
         # Complete exact generated source, actual object, map, notices and linked
         # package provenance for both architectures; not a runtime dependency.
@@ -199,9 +207,17 @@ def main():
             shutil.copytree(src/"notices",dst/"notices")
             shutil.copyfile(src/"build-provenance.json",dst/"build-provenance.json")
         write_json(kit/"sources.json",{"candidate":args.candidate,"sources":records})
+        (kit/"materialize_sources.py").write_text("#!/usr/bin/env python3\n\"\"\"Materialize each exact Ubuntu source directory from verified content blobs.\"\"\"\nimport hashlib,json,pathlib,re,shutil,sys\nP=pathlib.Path\nroot=P(__file__).resolve().parent\nout=P(sys.argv[1]).absolute()\nif out.exists():raise ValueError(\"Output must not exist\")\nout.mkdir()\ndata=json.loads((root/\"sources.json\").read_text())\ndef facts(p):\n    h=hashlib.sha256()\n    with p.open(\"rb\") as f:\n        for b in iter(lambda:f.read(1048576),b\"\"):h.update(b)\n    return {\"sha256\":h.hexdigest(),\"bytes\":p.stat().st_size}\nfor row in data[\"sources\"]:\n    name=row[\"directory\"]\n    if not re.fullmatch(r\"[a-z0-9][a-z0-9+.-]*-[0-9a-f]{12}\",name):raise ValueError(\"Unsafe source directory\")\n    dest=out/name;dest.mkdir()\n    for f in row[\"file_inventory\"]:\n        n=f[\"file\"];sha=f[\"sha256\"]\n        if not re.fullmatch(r\"[A-Za-z0-9][A-Za-z0-9.+_~-]*\",n) or not re.fullmatch(r\"[0-9a-f]{64}\",sha):raise ValueError(\"Unsafe source file\")\n        blob=root/\"sources\"/\"blobs\"/sha\n        expected={\"sha256\":sha,\"bytes\":f[\"bytes\"]}\n        if blob.is_symlink() or facts(blob)!=expected:raise ValueError(\"Source blob differs\")\n        shutil.copyfile(blob,dest/n)\n        if facts(dest/n)!=expected:raise ValueError(\"Materialized source differs\")\nprint(\"Exact source directories materialized:\",len(data[\"sources\"]))\n")
+        # Exercise the actual consumer reconstruction and independently
+        # recheck the DSC inventory for every reconstructed source package.
+        run(["python3",str(kit/"materialize_sources.py"),str(temp/"materialized")],ENV,timeout=180)
+        for row in records:
+            require(verify_source(temp/"materialized"/row["directory"],row["source"],row["version"])==row["file_inventory"],
+                    "Reconstructed source package inventory differs")
         (kit/"README.md").write_text(
             "# Exact native source/relink evidence (unpublished rehearsal)\n\n"
-            "Source package identities and vendor patch archives are in sources.json and sources/. "
+            "Source package identities and vendor patch archives are in sources.json and content-addressed sources/blobs/. "
+            "Run python3 materialize_sources.py /new/source-dir to reconstruct every complete DSC source directory; this reconstruction was exercised and verified. "
             "Each builders/<arch>/build-provenance.json names the actual linked input packages/toolchain "
             "and hashes. In an isolated matching native Ubuntu 24.04 environment, install those exact "
             "binary package versions from authenticated archive/snapshot, then run "
@@ -215,7 +231,10 @@ def main():
         require(facts["bytes"]<=200*1024*1024,"Source evidence kit exceeds bounded rehearsal storage budget")
         idx={"schema":1,"candidate":args.candidate,"complete":True,"sources":records,
              "kit_sha256":facts["sha256"],"kit_bytes":facts["bytes"],"durable_delivery_verified":False,
-             "signed_index_all":all(x["signed_index_verified"] for x in records)}
+             "signed_index_all":all(x["signed_index_verified"] for x in records),
+             "materialization_verified":True,"unique_source_files":len(list(blobs.iterdir())),
+             "source_unique_bytes":sum(p.stat().st_size for p in blobs.iterdir()),
+             "source_original_bytes":sum(f["bytes"] for r in records for f in r["file_inventory"])}
         write_json(out/"source-index.json",idx)
         print("NATIVE SOURCE KIT "+json.dumps({"candidate":args.candidate,"kit_sha256":facts["sha256"],"kit_bytes":facts["bytes"],"source_packages":len(records),"signed_index_all":idx["signed_index_all"],"durable_delivery_verified":False},separators=(",",":")),flush=True)
 if __name__=="__main__":main()

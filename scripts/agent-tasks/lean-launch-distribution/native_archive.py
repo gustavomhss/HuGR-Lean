@@ -82,6 +82,7 @@ def validate_source_index(index,proofs,candidate):
         require(r.get("file_inventory") and any(x["file"].endswith(".dsc") for x in r["file_inventory"]),"Missing corresponding DSC inventory")
         for f in r["file_inventory"]:
             require(SHA.fullmatch(f["sha256"]) and type(f["bytes"]) is int and f["bytes"]>=0,"Invalid source checksum")
+    require(index.get("materialization_verified") is True and type(index.get("source_unique_bytes")) is int and type(index.get("source_original_bytes")) is int and 0<index["source_unique_bytes"]<=index["source_original_bytes"],"Source materialization/dedup proof missing")
     require(index.get("durable_delivery_verified") is False,"Rehearsal must not claim durable delivery")
 def assemble(builders,index_path,checkout,candidate):
     require(CANDIDATE.fullmatch(candidate),"Invalid candidate identity")
