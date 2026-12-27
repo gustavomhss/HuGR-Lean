@@ -110,3 +110,7 @@ same verified artifacts, not rebuild after acceptance:
 The future release order and real public readback/approval gate require
 independent review and explicit authorization; this preparation intentionally
 contains no command that creates a tag, release, changes settings or publishes.
+
+## First full candidate and relink inspection regression
+
+Run [52178360146](https://github.com/gustavomhss/HuGR-Lean/actions/runs/52178360146) on `349d3dd5f0398ea16a90c900780820f12eb13168` failed both native builder standalone modified-recipe verification steps after the authenticated build and byte-exact original link passed. The check compared the recipe's manifest after invoking objcopy with no output operand. The causal hypothesis is that section dumping rewrites the inspected executable in place. A focused two-architecture regression replays that exact failed checker over retained Q4 builder bytes, demonstrates the digest change, then directs section inspection to a distinct disposable output, asserts the recipe binary itself did not change, and validates the installed actual recipe output with the previous Q4 package under the same guard/recall fixtures. The failing run is preserved. No product or guard changes; the recipe and its exact digest check remain unchanged.

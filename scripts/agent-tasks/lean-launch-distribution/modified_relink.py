@@ -75,15 +75,22 @@ def main():
     map_body=mapfile.read_text()
     require(re.search(re.escape(str(modlib))+r"\("+re.escape(member)+r"\)",map_body),"Modified libc member not actually linked")
     require(not re.search(re.escape(str(libc))+r"\(",map_body),"Original libc still selected")
-    note=work/"recovered-note";run(["/usr/bin/objcopy","--dump-section",".note.hugr_relink="+str(note),linked])
+    # objcopy with no output operand rewrites its input (even when only
+    # dumping a section). Inspect into a distinct disposable output and
+    # prove that the delivered recipe executable remains byte-identical.
+    new=facts(linked)
+    note=work/"recovered-note";inspection=work/"section-inspection-output"
+    run(["/usr/bin/objcopy","--dump-section",".note.hugr_relink="+str(note),linked,inspection])
+    require(facts(linked)==new,"Section inspection altered recipe executable")
     require(note.read_bytes()==marker.read_bytes(),"Modified library's note not linked into executable")
-    new=facts(linked);require(new!=proof["bridge_files"]["bridge"],"Modified link did not change executable")
+    require(new!=proof["bridge_files"]["bridge"],"Modified link did not change executable")
     static_elf(linked.read_bytes(),arch)
     # Local owner may install their own ABI-compatible helper in their own
     # separate npm consumer, without publisher signature/private key. Keep the
     # runtime's exact architecture/digest/permission guard unchanged.
     local={"schema":2,"arch":arch,"libc":{"family":"glibc","version":"2.39"},**new}
     if a.recipe:
+        require(json.loads((baseout/"manifest.json").read_bytes())==proof["manifest"],"Standalone original recipe manifest differs")
         require(json.loads((modout/"manifest.json").read_bytes())==local,"Standalone recipe local manifest differs")
     if manifest:
         for target in originals:shutil.copyfile(linked,target);target.chmod(0o755)
@@ -91,7 +98,7 @@ def main():
         require(all(facts(x)==new for x in originals) and json.loads(manifest.read_bytes())==local,"Local owner relink installation differs")
     result={"candidate":a.candidate,"arch":arch,"original_relink_exact":True,"original_libc":expected,
             "modified_libc":facts(modlib),"member":member,"original_member":facts(original_obj),
-            "modified_member":facts(changed_obj),"note":facts(marker),"modified_member_linked":True,
+            "modified_member":facts(changed_obj),"note":facts(marker),"modified_member_linked":True,"section_inspection_non_mutating":True,
             "original_helper":proof["bridge_files"]["bridge"],"modified_helper":new,"local_manifest":local,
             "original_system_libc_unchanged":True,"publisher_key_required":False,
             "standalone_recipe_exercised":bool(a.recipe),"private_install_modified":bool(a.installed),
