@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Strict same-archive native helper assembly and archive verification."""
 import argparse, hashlib, json, os, pathlib, re, shutil, struct, tarfile, tempfile, io
+from delivery_contract import make_plan, verify_plan, mutation_test as delivery_mutations
 P=pathlib.Path
 ARCHES={"x64":62,"arm64":183}
 NAMES=("bash","sh","shell")
@@ -87,6 +88,9 @@ def validate_builder(root,arch,candidate):
         require(facts(read(root/"notices"/n))=={"sha256":row["sha256"],"bytes":row["bytes"]},"Notice differs")
         expected.add(n)
     require({"common-LGPL-2.1","common-GPL-2","common-GPL-3"}<=expected,"Missing LGPL/runtime license texts")
+    gcc_notices=[read(root/"notices"/n) for n in expected if "gcc" in n and n.endswith(".copyright")]
+    markers=(b"GCC RUNTIME LIBRARY EXCEPTION",b"Version 3.1, 31 March 2009",b"Eligible Compilation Process",b"No Weakening of GCC Copyleft")
+    require(gcc_notices and all(all(m in body for m in markers) for body in gcc_notices),"GCC runtime exception text missing from actual linked component notices")
     require(regular_inventory(root/"notices").keys()==expected,"Unexpected notice inventory")
     require(files.keys()=={"build-provenance.json",*(f"relink/{n}" for n in bridge),
                             *(f"native/{n}" for n in expected_native(arch)),*(f"notices/{n}" for n in expected)},"Unexpected builder artifact inventory")
@@ -109,6 +113,7 @@ def validate_source_index(index,proofs,candidate):
             require(SHA.fullmatch(f["sha256"]) and type(f["bytes"]) is int and f["bytes"]>=0,"Invalid source checksum")
     require(index.get("materialization_verified") is True and type(index.get("source_unique_bytes")) is int and type(index.get("source_original_bytes")) is int and 0<index["source_unique_bytes"]<=index["source_original_bytes"],"Source materialization/dedup proof missing")
     require(index.get("signed_index_all") is True and all(r.get("signed_index_verified") is True for r in src),"Unauthenticated corresponding sources")
+    require(index.get("source_extraction_verified") is True and SHA.fullmatch(index.get("relink_helper_sha256","")),"Source extraction/user relink recipe proof missing")
     require(index.get("durable_delivery_verified") is False,"Rehearsal must not claim durable delivery")
 def security_mutations(proofs,index,candidate):
     import copy
@@ -152,12 +157,21 @@ def assemble(builders,index_path,checkout,candidate):
         shutil.copyfile(source/"build-provenance.json",dst/"build-provenance.json")
         shutil.copytree(source/"notices",dst/"notices")
     shutil.copyfile(index_path,licenses/"source-index.json")
+    pkg=json_file(checkout/"package.json")
+    require(pkg["name"]=="hugr-lean" and pkg["license"]=="SEE LICENSE IN NOTICE","Native component license metadata differs")
+    delivery=make_plan(pkg["version"],candidate,index)
+    verify_plan(delivery,pkg["version"],candidate,index);delivery_mutations(delivery,pkg["version"],candidate,index)
+    write_json(licenses/"source-delivery.json",delivery)
     (licenses/"README.md").write_text(
         "# Native static launch objects\n\n"
         "The bridge source is original MIT material. See per-architecture build-provenance.json "
         "and notices for the exact native static link inputs and Ubuntu source identities. "
         "source-index.json binds the corresponding source/relink kit, which includes the actual "
         "generated C, object, linker map, source packages and relink instructions. "
+        "The exact version-specific planned asset and checksum are recorded in source-delivery.json; "
+        "it is not yet a public download or an authorized written offer. The GCC package copyright contains "
+        "the GCC Runtime Library Exception 3.1. See the kit's README and relink-helper.py for original or "
+        "local ABI-compatible modified-library relink, without requiring a publisher key. "
         "This is an unpublished rehearsal: durable delivery and license review remain prerequisites "
         "before distributing a release. Temporary Actions evidence is not a durable source offer.\n")
     inventory={p:facts(read(f)) for p,f in sorted(regular_inventory(licenses).items())}
@@ -167,11 +181,14 @@ def assemble(builders,index_path,checkout,candidate):
     print("NATIVE ASSEMBLY "+json.dumps({"candidate":candidate,"architectures":list(ARCHES),"source_kit_sha256":index["kit_sha256"]},separators=(",",":")),flush=True)
 
 def verify_archive(path,candidate):
-    native={};licenses={};modes={}
+    native={};licenses={};modes={};pkg=None
     with tarfile.open(path,"r:gz") as tar:
         for member in tar:
             if not member.name.startswith("package/"):continue
             name=member.name[len("package/"):]
+            if name=="package.json":
+                require(pkg is None and member.isfile() and member.size<=MAX,"Duplicate/invalid package manifest")
+                pkg=json.loads(tar.extractfile(member).read(MAX+1))
             if name.startswith(NATIVE+"/") or name.startswith(LICENSE+"/"):
                 require(member.isfile() and 0<=member.size<=MAX,"Nonregular/oversized native archive member")
                 data=tar.extractfile(member).read(MAX+1)
@@ -181,6 +198,7 @@ def verify_archive(path,candidate):
                 key=name[len(base)+1:]
                 require(key not in table and all(p and p not in (".","..") for p in key.split("/")),"Duplicate/unsafe native archive member")
                 table[key]=data;modes[key]=member.mode
+    require(pkg is not None and pkg["name"]=="hugr-lean" and pkg["license"]=="SEE LICENSE IN NOTICE","Native archive license manifest differs")
     require(native.keys()==set().union(*(expected_native(a) for a in ARCHES)),"Missing/extra native architecture entries")
     require("manifest.json" in licenses,"Missing native source/notice manifest")
     manifest=json.loads(licenses["manifest.json"])
@@ -198,11 +216,12 @@ def verify_archive(path,candidate):
             require(key in licenses and facts(licenses[key])=={"sha256":row["sha256"],"bytes":row["bytes"]},"Packaged linked-component notice missing/different")
     index=json.loads(licenses["source-index.json"]);validate_source_index(index,proofs,candidate)
     require(index["kit_sha256"]==manifest["source_kit_sha256"],"Source kit binding differs")
-    return {"candidate":candidate,"helpers":{a:json.loads(native[f"{a}/manifest.json"]) for a in ARCHES},"source_kit_sha256":index["kit_sha256"],"native_notice_files":len(licenses),"durable_delivery_verified":False}
+    delivery=json.loads(licenses["source-delivery.json"]);verify_plan(delivery,pkg["version"],candidate,index)
+    return {"candidate":candidate,"source_delivery":delivery,"helpers":{a:json.loads(native[f"{a}/manifest.json"]) for a in ARCHES},"source_kit_sha256":index["kit_sha256"],"native_notice_files":len(licenses),"durable_delivery_verified":False}
 
 def mutation_test(archive,candidate):
     # Rebuild private mutated copies only; never modify the real canonical tgz.
-    tests=("missing-helper","wrong-libc","wrong-elf","nonexecutable","missing-notice","extra-arch")
+    tests=("missing-helper","wrong-libc","wrong-elf","nonexecutable","missing-notice","extra-arch","missing-source-delivery")
     with tempfile.TemporaryDirectory(prefix="native-archive-mutations-") as td:
         for kind in tests:
             out=P(td)/(kind+".tgz");target=f"package/{NATIVE}/x64/bash/bash"
@@ -211,6 +230,7 @@ def mutation_test(archive,candidate):
                     data=src.extractfile(member).read() if member.isfile() else None
                     if kind=="missing-helper" and member.name==target:continue
                     if kind=="missing-notice" and member.name==f"package/{LICENSE}/x64/notices/common-LGPL-2.1":continue
+                    if kind=="missing-source-delivery" and member.name==f"package/{LICENSE}/source-delivery.json":continue
                     if kind=="nonexecutable" and member.name==target:member.mode=0o644
                     if kind=="wrong-elf" and member.name==target:
                         data=data[:18]+b"\xb7\x00"+data[20:]

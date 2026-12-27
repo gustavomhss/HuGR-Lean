@@ -52,7 +52,9 @@ If you’re upgrading from 0.13.0, standalone `filter` now saves the original wh
 
 ## Try Lean
 
-The examples pin the published package [hugr-lean@0.16.2](https://www.npmjs.com/package/hugr-lean/v/0.16.2).
+The examples pin the provisional candidate `hugr-lean@0.16.3`. This preparation
+branch is unpublished; until that candidate is actually published, substitute
+the verified [hugr-lean@0.16.2](https://www.npmjs.com/package/hugr-lean/v/0.16.2).
 To look up individual tests later, see [Inspect a saved report](#inspect-a-saved-report).
 Deleting the demo directory leaves the originals in Lean’s local recovery store
 until they expire or you explicitly remove them.
@@ -78,7 +80,7 @@ install and leaves your shell startup files unchanged.
   work=$(mktemp -d) && cd "$work" || exit 1
   printf '%s\n' 'const test = require("node:test")' \
     'for (let i=1; i<=6; i++) test("checkout " + i, () => {})' > demo.cjs
-  lean() { npx --yes hugr-lean@0.16.2 "$@"; }
+  lean() { npx --yes hugr-lean@0.16.3 "$@"; }
   for run in pass fail; do
     code=0
     node --test --test-reporter=tap demo.cjs > "$run.log" || code=$?
@@ -126,7 +128,7 @@ Look for `ℹ pass 6`, `Failure unchanged`, the third test and `Original verifie
   work=$(mktemp -d) && cd "$work" || exit 1
   printf '%s\n' 'const test = require("node:test")' \
     'for (let i=1; i<=6; i++) test("checkout " + i, () => {})' > demo.cjs
-  lean() { npx --yes hugr-lean@0.16.2 "$@"; }
+  lean() { npx --yes hugr-lean@0.16.3 "$@"; }
   for run in pass fail; do
     code=0
     node --test demo.cjs > "$run.log" || code=$?
@@ -166,7 +168,7 @@ For Windows, use the [PowerShell example](https://humangr.com/orchestra/lean#try
 
 ```sh
 printf '%s\n' 'example.txt:1:lean-demo alpha' 'example.txt:2:lean-demo beta' |
-  npx --yes hugr-lean@0.16.2 filter \
+  npx --yes hugr-lean@0.16.3 filter \
     --command 'rg -n --with-filename lean-demo example.txt' --exit-code 0 --complete
 ```
 
@@ -528,12 +530,14 @@ read logs on your computer.
 For local setup without a global install, add this stdio server to a client
 that supports `mcpServers`. Keep any other servers in your configuration.
 
+The registry link above is the current published version. The draft config below pins the unpublished candidate; substitute `hugr-lean@0.16.2` until publication.
+
 ```json
 {
   "mcpServers": {
     "lean": {
       "command": "npx",
-      "args": ["--yes", "hugr-lean@0.16.2", "mcp"]
+      "args": ["--yes", "hugr-lean@0.16.3", "mcp"]
     }
   }
 }

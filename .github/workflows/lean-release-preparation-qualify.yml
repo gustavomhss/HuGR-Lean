@@ -1,0 +1,124 @@
+name: Provisional 0.16.3 full canonical qualification and source asset staging (no publication)
+on:
+  push:
+    branches: [codex/lean-native-source-release-preparation]
+    paths: ['docs/benchmark/lean-release-preparation/qualification.request.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  freeze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Freeze exact product/test tree and unpublished version
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor '5297995bad2f07a4d22f79f7d338f9fe4b21521d' HEAD
+          git diff --exit-code '5297995bad2f07a4d22f79f7d338f9fe4b21521d' HEAD -- src/ tests/ LICENSE .github/workflows/release.yml
+          test "$(node -p 'require("./package.json").version')" = 0.16.3
+          node scripts/release-tag.mjs v0.16.3
+          python3 scripts/kubectl-native-release-manifest-test.py -v
+          npm view hugr-lean versions --json > "$RUNNER_TEMP/npm-versions.json"
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { readFileSync } from "node:fs";
+          const v=JSON.parse(readFileSync(process.env.RUNNER_TEMP+"/npm-versions.json"));
+          assert(Array.isArray(v)&&v.length&&v.every(x=>typeof x==="string")&&!v.includes("0.16.3"));
+          JS
+  canonical:
+    needs: freeze
+    uses: ./.github/workflows/release-checks.yml
+    with:
+      candidate_sha: ${{ github.sha }}
+      macos_intel: true
+      linux_only: false
+  native:
+    needs: canonical
+    uses: ./.github/workflows/release-native-checks.yml
+    with:
+      candidate_sha: ${{ github.sha }}
+      archive_name: ${{ needs.canonical.outputs.archive_name }}
+      archive_sha256: ${{ needs.canonical.outputs.archive_sha256 }}
+      version: ${{ needs.canonical.outputs.version }}
+  stage-source:
+    needs: canonical
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CANDIDATE: ${{ github.sha }}
+      ARCHIVE_SHA: ${{ needs.canonical.outputs.archive_sha256 }}
+      VERSION: ${{ needs.canonical.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ needs.canonical.outputs.archive_name }}
+          path: ${{ runner.temp }}/archive
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: native-launch-source-kit-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/kit
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: native-launch-source-index-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/index
+      - name: Actual future versioned asset and checksums staged locally, no publication
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          python3 scripts/verify-release-archive.py "$RUNNER_TEMP/archive" "$CANDIDATE" "$VERSION" "$ARCHIVE_SHA"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_delivery_stage.py --archive "$RUNNER_TEMP/archive/hugr-lean-$VERSION.tgz" --kit "$RUNNER_TEMP/kit/native-source-kit.tar.gz" --index "$RUNNER_TEMP/index/source-index.json" --candidate "$CANDIDATE" --version "$VERSION" --archive-sha "$ARCHIVE_SHA" --stage "$RUNNER_TEMP/staged-source-asset" --out "$RUNNER_TEMP/source-delivery-receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: source-delivery-receipt-${{ github.sha }}
+          path: ${{ runner.temp }}/source-delivery-receipt.json
+          if-no-files-found: error
+          retention-days: 30
+  mutation:
+    needs: freeze
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [bats, utf8, duplicate, argv0, self-alias, production, curl]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Authenticate and pin the same native toolchain before mutation proofs
+        run: python3 -B scripts/agent-tasks/lean-launch-distribution/toolchain_pin.py --arch x64 --out "$RUNNER_TEMP/mutation-security-pin.json"
+      - name: Reproduce the preserved mutation failure and restore exact source (isolated)
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sudo -n unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$1" --regid="$2" --clear-groups env -i PATH="$3" HOME="$4" LANG=C.UTF-8 CI=1 MODE="$5" bash -euc "
+              if [ \"\$MODE\" = curl ]; then
+                test -x /usr/bin/ruby
+                python3 -B scripts/agent-tasks/curl-terminal-investigation/mutation.py
+              elif [ \"\$MODE\" = bats ]; then
+                node scripts/agent-tasks/lean-launch-bats/mutation.mjs
+              else
+                node scripts/agent-tasks/lean-launch-bats/review-mutation.mjs \"\$MODE\"
+              fi
+            "
+          ' bash "$(id -u)" "$(id -g)" "$PATH" "$HOME" "$MODE"
+          git diff --exit-code -- src/ scripts/curl-terminal-sigkill-smoke.py

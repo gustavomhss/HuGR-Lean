@@ -212,16 +212,37 @@ def main():
         # recheck the DSC inventory for every reconstructed source package.
         run(["python3",str(kit/"materialize_sources.py"),str(temp/"materialized")],ENV,timeout=180)
         for row in records:
-            require(verify_source(temp/"materialized"/row["directory"],row["source"],row["version"])==row["file_inventory"],
+            materialized=temp/"materialized"/row["directory"]
+            require(verify_source(materialized,row["source"],row["version"])==row["file_inventory"],
                     "Reconstructed source package inventory differs")
+            # Exercise actual vendor-source extraction, not only checksum lists.
+            # APT already authenticated the DSC bytes and component hashes.
+            dscs=list(materialized.glob("*.dsc"));require(len(dscs)==1,"Expected exact DSC")
+            extracted=temp/("extracted-"+row["directory"])
+            run(["dpkg-source","-x",str(dscs[0]),str(extracted)],ENV,timeout=300)
+            require((extracted/"debian").is_dir(),"Vendor Debian source/patch recipe missing")
+            print("NATIVE SOURCE EXTRACTED "+row["source"]+" "+row["version"],flush=True)
+            shutil.rmtree(extracted)
+        # The same standalone relink entrypoint is exercised by each native builder.
+        recipe=P(__file__).with_name("user_relink.py")
+        shutil.copyfile(recipe,kit/"relink-helper.py");recipe_facts=file_facts(kit/"relink-helper.py")
         (kit/"README.md").write_text(
             "# Exact native source/relink evidence (unpublished rehearsal)\n\n"
             "Source package identities and vendor patch archives are in sources.json and content-addressed sources/blobs/. "
             "Run python3 materialize_sources.py /new/source-dir to reconstruct every complete DSC source directory; this reconstruction was exercised and verified. "
+            "Run dpkg-source -x /new/source-dir/<directory>/<exact-file>.dsc /new/extracted-source to unpack each vendor package and patches. "
+            "The three actual source extractions were exercised. For a modified library, consult the extracted glibc debian/rules and upstream build instructions, "
+            "and build an ABI-compatible static libc.a using matching native architecture/toolchain. "
             "Each builders/<arch>/build-provenance.json names the actual linked input packages/toolchain "
             "and hashes. In an isolated matching native Ubuntu 24.04 environment, install those exact "
-            "binary package versions from authenticated archive/snapshot, then run "
-            "cc -static bridge.o -o bridge.relinked in builders/<arch>/relink and compare the recorded SHA256. "
+            "binary package versions from authenticated archive/snapshot. Run python3 relink-helper.py --builder builders/<arch> --output /new/relink-output "
+            "to link the retained object and verify the original helper SHA256. To use your own ABI-compatible modified libc.a, "
+            "add --modified-library-dir /your/private/modified-lib-dir; the link map must confirm that exact archive is used. "
+            "The recipe emits the new helper and a truthful local manifest, never installs anything. In your own disposable installed package copy, "
+            "back up dist/cli/launch-shells/native/<arch>, replace only bash/bash, sh/sh and shell/shell with the new helper preserving mode 0755, "
+            "and replace that arch's manifest.json with the generated local manifest. Never use sudo or change system libraries, foreign installations or the other architecture. "
+            "The manifest is a local byte/architecture consistency check, not a publisher signature; no publisher key needed. "
+            "Test ordinary capture/exact recall and native passthrough for unsupported callers before use. Arbitrary modified-library compatibility is not certified. "
             "The original generated C and actual linked object/map accompany these sources. "
             "The exact Ubuntu source archives contain their build/patch instructions. "
             "Notices and applicable package license texts accompany each architecture. "
@@ -232,7 +253,7 @@ def main():
         idx={"schema":1,"candidate":args.candidate,"complete":True,"sources":records,
              "kit_sha256":facts["sha256"],"kit_bytes":facts["bytes"],"durable_delivery_verified":False,
              "signed_index_all":all(x["signed_index_verified"] for x in records),
-             "materialization_verified":True,"unique_source_files":len(list(blobs.iterdir())),
+             "materialization_verified":True,"source_extraction_verified":True,"relink_helper_sha256":recipe_facts["sha256"],"unique_source_files":len(list(blobs.iterdir())),
              "source_unique_bytes":sum(p.stat().st_size for p in blobs.iterdir()),
              "source_original_bytes":sum(f["bytes"] for r in records for f in r["file_inventory"])}
         write_json(out/"source-index.json",idx)

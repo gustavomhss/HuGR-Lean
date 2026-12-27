@@ -42,6 +42,23 @@ only the local stdio entry. It never publishes npm packages. Repeating this
 step accepts an identical active record. Confirm the exact registry version
 and run the advertised command before updating the distribution ledger.
 
+## 0.16.3 — 2026-12-27 (candidate, unpublished)
+
+Preserve the native process boundary for exported Bash functions, opaque
+inherited data and custom shell identity; use exact native fallback when
+the preserving launcher is unavailable or the caller cannot be admitted.
+One canonical archive carries Linux x64 and ARM64 glibc 2.39 helpers;
+unsupported libc/architecture remains native. Existing macOS and Windows
+routes are unchanged.
+
+The native static objects use their own license terms; the original Lean
+code remains MIT. The provisional package metadata points to NOTICE,
+with exact per-architecture notices and a planned immutable versioned
+corresponding-source/relink asset. No source offer, durable delivery,
+publication, tag or license compliance is asserted by this candidate.
+See [native delivery preparation](benchmark/lean-release-preparation/protocol.md).
+The release workflow's hold remains active pending separate authorization.
+
 ## Current publication — 0.16.2
 
 The [publication receipt](DISTRIBUTION.md#published-0162--artifact-identity)

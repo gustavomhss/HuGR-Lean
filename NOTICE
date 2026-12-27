@@ -81,3 +81,30 @@ map and relink recipe are separate native source/relink kits. Do not publish a
 binary release without durable access to the exact corresponding materials and
 an applicable license delivery route; temporary CI evidence does not establish
 legal compliance. Do not assume the MIT project license relicenses linked code.
+
+Native source/relink preparation for the provisional 0.16.3 candidate:
+the original HuGR-Lean code remains MIT (LICENSE). This package's native
+static helpers include GNU libc, startup and GCC runtime objects under
+their own license terms. Per-architecture Ubuntu copyright notices and
+complete applicable license texts, including the GCC Runtime Library
+Exception 3.1 text in the GCC/libgcc copyright, are under
+licenses/native-launch/. The package license metadata refers to this
+NOTICE rather than claiming that the embedded linked code is MIT.
+
+The exact corresponding source kit and checksums are bound by
+licenses/native-launch/source-index.json and source-delivery.json.
+The latter names the planned immutable, version-specific source asset,
+not a current public download or a written offer. The accompanying kit
+includes source materialization and local relink instructions, actual
+generated C/object/map and exact vendor source packages with patches and
+notices. An owner may relink an ABI-compatible modified library for their
+own private installation; the local manifest is a consistency check,
+not an authorization signature. No publisher key is needed for that
+owner-controlled local operation.
+
+PUBLICATION HOLD: this is prepublication technical preparation only.
+A durable, publicly verifiable corresponding-source delivery route for
+each binary distribution channel, applicable license review and any
+written offer (including authorized responsible party/contact/retention)
+must be approved and fulfilled before distribution. No such offer or
+public availability is asserted by this draft notice.

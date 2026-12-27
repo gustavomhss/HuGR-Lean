@@ -29,3 +29,54 @@ authorization. No legal compliance claim. The release workflow's
 unconditional publication hold remains intact; future canonical version
 qualification remains distinct from an actual release. No external
 model inference or paid resources.
+
+## Confirmed preflight and provisional candidate
+
+[52176986075](https://github.com/gustavomhss/HuGR-Lean/actions/runs/52176986075) passed
+all three lanes. Read-only npm view confirms latest 0.16.2 and no 0.16.3;
+the exact v0.16.3 tag was absent. Both native architectures re-linked the
+actual retained Q4 object exactly, then linked a privately copied libc.a
+with a harmless metadata-only note on the actually selected libc-start.o
+member. The resulting helpers were distinct, original system library and
+canonical archive unchanged, and private local installed copies passed
+Bats/positive capture and exact recall plus all 25 review controls,
+seven fallback and three cross-architecture controls per arch. This
+demonstrates an owner can use an ABI-compatible local relink without
+a publisher key, not certification of arbitrary modified libc.
+
+Provisional version 0.16.3 synchronizes package/lock/server, candidate
+release notes and the README's versioned examples, explicitly unpublished.
+Registry metadata uses `SEE LICENSE IN NOTICE` rather than a blanket MIT
+claim for embedded native objects. The original MIT LICENSE and per-component
+notice texts remain unchanged. The prospective frozen manifest gate admits
+only this exact new version and NOTICE digest, matching installed notice and
+lock root license; all historical manifest/codec pins remain enforced.
+This is a draft, not a human legal determination or license regrant.
+
+The source kit includes the standalone user relink recipe, versioned
+authenticated source packages/DSC checks, actual vendor source extraction
+and exact bridge object/map. Both native builders must exercise the actual
+recipe in original and modified-library modes. The closed archive embeds a
+source-delivery plan bound to candidate/version/kit SHA and size; seven
+negative metadata controls reject false public/license/offer claims or
+moving/wrong URL/digest/version. A private local staging job re-reads all
+source kit members and stages the proposed versioned asset plus SHA256
+checksum; it uploads only a sanitized receipt, not a public source asset.
+The existing release.yml unconditional hold is unchanged.
+
+Before actual publication a legal reviewer and authorized owner must choose
+and fulfill the correct LGPL2.1 §6 route for both npm and GitHub users.
+A stable immutable GitHub release asset is technically viable (<2 GiB);
+whether equivalent access (§6(d)) suffices for npm distribution is not
+assumed, and a §6(c) written offer would require authorized responsible
+party/contact, at least three years, actual source/object fulfillment, and
+approved terms. No offer is made by this draft. See official [LGPL](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html),
+[GCC runtime exception](https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html),
+[npm package license metadata](https://docs.npmjs.com/files/package.json/),
+[GitHub release limits](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases),
+and [immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases).
+Do not enable publication via a self-asserted receipt; actual authenticated
+or anonymous public readback, exact asset digest, legal approval and
+separate human release authorization must be verified before an explicitly
+reviewed future gate change. The 0.16.3 candidate may require new qualification
+if final license/offer/notice content changes.
