@@ -1,0 +1,181 @@
+{
+  "status": "NO_GO",
+  "scored_slots": 0,
+  "offline_run": 52031297045,
+  "head": "1035c526ce097f7cab396bbdaaaa1821a0ce66c4",
+  "gate": "at least two tasks with independent oracle and material initial Lean transformation >=1024 bytes and >=20%",
+  "tasks": {
+    "G01": {
+      "state": "fixture_reference_failure",
+      "job": 160878233315,
+      "detail": "No actual test cases in reference public capture after source overlay. Baseline public reproduction reached failing tests. Reference qualification failed; no scoring."
+    },
+    "G02": {
+      "state": "underthreshold",
+      "job": 160878233303,
+      "gate": {
+        "preflight": [
+          {
+            "package": "pkg/cmd/event/client",
+            "views": {
+              "lean-cli": {
+                "raw": 4252,
+                "recall": true,
+                "shown": 4012
+              },
+              "lean-mcp": {
+                "raw": 4252,
+                "recall": true,
+                "shown": 4012
+              },
+              "raw": {
+                "raw": 4252,
+                "recall": null,
+                "shown": 4252
+              },
+              "rtk": {
+                "raw": 4252,
+                "recall": null,
+                "shown": 456
+              }
+            }
+          },
+          {
+            "package": "pkg/cmd/event/subscription/create",
+            "views": {
+              "lean-cli": {
+                "raw": 1495,
+                "recall": true,
+                "shown": 1415
+              },
+              "lean-mcp": {
+                "raw": 1495,
+                "recall": true,
+                "shown": 1415
+              },
+              "raw": {
+                "raw": 1495,
+                "recall": null,
+                "shown": 1495
+              },
+              "rtk": {
+                "raw": 1495,
+                "recall": null,
+                "shown": 196
+              }
+            }
+          }
+        ],
+        "qualified": false,
+        "task": "G02-event-limit"
+      },
+      "reference_public": [
+        {
+          "failed": 0,
+          "passed": 36,
+          "skipped": 0,
+          "tests": 36
+        },
+        {
+          "failed": 0,
+          "passed": 12,
+          "skipped": 0,
+          "tests": 12
+        },
+        {
+          "failed": 0,
+          "passed": 15,
+          "skipped": 0,
+          "tests": 15
+        }
+      ],
+      "reference_hidden": [
+        {
+          "failed": 0,
+          "passed": 37,
+          "skipped": 0,
+          "tests": 37
+        },
+        {
+          "failed": 0,
+          "passed": 12,
+          "skipped": 0,
+          "tests": 12
+        },
+        {
+          "failed": 0,
+          "passed": 16,
+          "skipped": 0,
+          "tests": 16
+        }
+      ]
+    },
+    "G03": {
+      "state": "underthreshold",
+      "job": 160878233396,
+      "gate": {
+        "preflight": [
+          {
+            "package": "pkg/cmd/pr/diff",
+            "views": {
+              "lean-cli": {
+                "raw": 3653,
+                "recall": true,
+                "shown": 3443
+              },
+              "lean-mcp": {
+                "raw": 3653,
+                "recall": true,
+                "shown": 3443
+              },
+              "raw": {
+                "raw": 3653,
+                "recall": null,
+                "shown": 3653
+              },
+              "rtk": {
+                "raw": 3653,
+                "recall": null,
+                "shown": 325
+              }
+            }
+          }
+        ],
+        "qualified": false,
+        "task": "G03-diff-separators"
+      },
+      "reference_public": [
+        {
+          "failed": 0,
+          "passed": 39,
+          "skipped": 0,
+          "tests": 39
+        }
+      ],
+      "reference_hidden": [
+        {
+          "failed": 0,
+          "passed": 44,
+          "skipped": 0,
+          "tests": 44
+        }
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "id": 17944338584,
+      "name": "task-economy-offline-G03-diff-separators-offline-52031297045",
+      "digest": "sha256:a415424d0f23b02a094258d37591f7ac9a3db5933710336885cc3fa84ee27df2",
+      "size": 4384,
+      "expires_at": "2027-03-27T00:25:57Z"
+    },
+    {
+      "id": 17943987769,
+      "name": "task-economy-offline-G02-event-limit-offline-52031297045",
+      "digest": "sha256:ed95f1c84d87a344ede1d15c68370f2dbd117802b8740c121aca1f0640728b04",
+      "size": 5927,
+      "expires_at": "2027-03-27T00:25:57Z"
+    }
+  ]
+}
