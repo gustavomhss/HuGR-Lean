@@ -54,6 +54,18 @@ def inner(case, arm, wd):
             args = [name,b"-c",b"printf '%s' \"$1\"", b"-", b"\xff"]
             return run(args,env,cwd,executable=real)
         return run([name,b"--noprofile",b"--norc",b"-c",b"printf '%s:' \"$0\"; if shopt -q login_shell; then printf login; else printf normal; fi"],env,cwd,executable=real)
+    if case in ("empty-path-component","text-exec"):
+        # POSIX empty PATH component searches the current directory; the
+        # interpreter observes the exact script path spelling. For ENOEXEC
+        # the native execvp control runs the same executable text via /bin/sh.
+        genuine=cwd/"bash"
+        genuine.write_text(("#!/bin/sh\n" if case=="empty-path-component" else "")+"printf '%s:%s' \"$0\" \"$PATH\"\n")
+        genuine.chmod(0o700)
+        clean={b"PATH":b":/usr/bin:/bin",b"LC_ALL":b"C.UTF-8"}
+        if arm=="raw":
+            return run([b"/usr/bin/env",b"bash"],clean,cwd)
+        clean[b"PATH"]=os.fsencode(str(P(os.fsdecode(target)).parent)+":") + clean[b"PATH"]
+        return run([b"bash"],clean,cwd,timeout=2,executable=target)
     # Metadata-free invocation: same native command; two unrelated directory
     # entries that contain a FILE alias, not directory aliases. Keep them in PATH.
     dirs=[cwd/"shadow-a",cwd/"shadow-b",cwd/"genuine"]
@@ -97,7 +109,7 @@ def main():
     assert sorted(x[1] for x in socket.if_nameindex())==["lo"]
     assert not any(x.split()[1]=="00000000" for x in open("/proc/net/route").read().splitlines()[1:] if len(x.split())>1)
     cli=str(P(args.cli).absolute());script=str(P(__file__).resolve())
-    cases=list(ENV_CASES)+["custom-argv0","login-argv0","ordinary-argv0","invalid-argv","file-alias","distinct-target","aliases-only"]
+    cases=list(ENV_CASES)+["custom-argv0","login-argv0","ordinary-argv0","invalid-argv","file-alias","distinct-target","aliases-only","empty-path-component","text-exec"]
     if args.case: assert args.case in cases;cases=[args.case]
     rows=[]
     with tempfile.TemporaryDirectory(prefix="lean-review-") as tmp:

@@ -329,6 +329,27 @@ static int native_exec(const char *target, char **argv) {
   return error == ENOENT ? 127 : 126;
 }
 
+// execvp's ENOEXEC fallback, applied to a single candidate rather than
+// re-searching PATH. A bare name from an empty PATH component must stay bare
+// (the script interpreter can observe the spelling of its script path).
+static int try_path_candidate(const char *candidate, char **argv) {
+  execve(candidate, argv, environ);
+  int error = errno;
+  if (error == ENOEXEC) {
+    size_t count = 0;
+    while (argv[count]) ++count;
+    char **script_argv = calloc(count + 2, sizeof(char *));
+    if (!script_argv) return ENOMEM;
+    script_argv[0] = "/bin/sh";
+    script_argv[1] = (char *)candidate;
+    for (size_t i = 1; i < count; ++i) script_argv[i+1] = argv[i];
+    execve("/bin/sh", script_argv, environ);
+    error = errno;
+    free(script_argv);
+  }
+  return error;
+}
+
 // Native search after metadata-free fallback. Keep unrelated PATH components:
 // only skip a candidate that actually resolves to one of our launch helpers.
 // In particular, a FILE symlink in an otherwise unrelated directory must not
@@ -340,20 +361,19 @@ static int native_path_exec(const char *name, char **argv, const char *root) {
   for (const char *start = path;;) {
     const char *end = strchr(start, ':');
     size_t len = end ? (size_t)(end - start) : strlen(start);
-    char *component = len ? strndup(start, len) : strdup(".");
+    char *component = len ? strndup(start, len) : NULL;
     char *prefix = component ? concat(component, "/") : NULL;
-    char *candidate = prefix ? concat(prefix, name) : NULL;
+    char *candidate = len ? (prefix ? concat(prefix, name) : NULL) : strdup(name);
     free(component); free(prefix);
     if (!candidate) { error = ENOMEM; break; }
     if (!managed_target(candidate, root)) {
-      execvp(candidate, argv);
-      error = errno;
+      error = try_path_candidate(candidate, argv);
       if (error == EACCES) denied = 1;
       else if (error != ENOENT && error != ENOTDIR && error != ESTALE &&
                error != ENODEV && error != ETIMEDOUT) { free(candidate); goto failed; }
     }
     free(candidate);
-    if (!end) { error = denied ? EACCES : ENOENT; break; }
+    if (!end) { if (denied) error = EACCES; break; }
     start = end + 1;
   }
 failed:
