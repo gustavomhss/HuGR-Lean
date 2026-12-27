@@ -40,6 +40,7 @@ artifact="hugr-lean-$version.tgz"
 digest=$(cut -d' ' -f1 "$stage/$artifact.sha256")
 printf '%s\n' "$candidate" > "$stage/source-commit.txt"
 python3 scripts/verify-release-archive.py "$stage" "$candidate" "$version" "$digest" --source "$root"
+python3 -B scripts/agent-tasks/lean-launch-distribution/native_archive.py verify --candidate "$candidate" --archive "$stage/$artifact"
 STAGE="$stage" ARCHIVE="$artifact" DIGEST="$digest" node --input-type=module <<'JS'
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -54,3 +55,4 @@ console.log(JSON.stringify({archiveSha256:proof.archiveSha256,fixtureCount:proof
   cli:proof.cli.status,rawExact:proof.raw.exact,pluginReduced:proof.plugin.reduced,profileIds:proof.profileIds}));
 JS
 python3 scripts/verify-release-archive.py "$stage" "$candidate" "$version" "$digest" --source "$root"
+python3 -B scripts/agent-tasks/lean-launch-distribution/native_archive.py verify --candidate "$candidate" --archive "$stage/$artifact"

@@ -474,7 +474,7 @@ tool response alone cannot predict total task usage.
 
 | Setup | Supported route |
 | --- | --- |
-| macOS or Linux with Bash or Zsh | Native activation with Node.js 22.15+. Coverage depends on the command and capture route. |
+| macOS or Linux with Bash or Zsh | Native activation with Node.js 22.15+. Coverage depends on the command and capture route. Process-scoped Linux `launch` requires a matching x64/arm64 glibc 2.39 helper; other or unidentified hosts run natively without that activation. |
 | Kubernetes Pod JSON (native `kubectl`) | Linux only. During `hugr-lean on`, the system C compiler at `/usr/bin/cc` must build the static launchers. If the compiler is missing or the build fails, `kubectl` keeps its original output. |
 | Standalone CLI or library on Linux, macOS or Windows | Use Node.js 22+ with `hugr-lean filter` or `hugr-lean/core` on captured output. Native shell activation is available on macOS and Linux. |
 | Coding agent on macOS or Linux | A compatible shell integration can filter supported output. Check the shell, command and output streams for that route. For example, ordinary non-interactive GitHub CLI calls directly from Codex or OpenCode keep their original output. |

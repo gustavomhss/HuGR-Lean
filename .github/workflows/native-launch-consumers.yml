@@ -1,0 +1,158 @@
+name: Same exact native archive installed consumers
+on:
+  workflow_call:
+    inputs:
+      candidate_sha:
+        required: true
+        type: string
+      archive_name:
+        required: true
+        type: string
+      archive_sha256:
+        required: true
+        type: string
+      version:
+        required: true
+        type: string
+      linux_only:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+env:
+  CANDIDATE: ${{ inputs.candidate_sha }}
+  ARCHIVE_SHA: ${{ inputs.archive_sha256 }}
+  VERSION: ${{ inputs.version }}
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ inputs.candidate_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ inputs.archive_name }}
+          path: ${{ runner.temp }}/release-package
+      - name: Bind same archive and fetch frozen Bats fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(node -p process.arch)" = "${{ matrix.arch }}"
+          python3 scripts/verify-release-archive.py "$RUNNER_TEMP/release-package" "$CANDIDATE" "$VERSION" "$ARCHIVE_SHA"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/native_archive.py verify --candidate "$CANDIDATE" --archive "$RUNNER_TEMP/release-package/hugr-lean-$VERSION.tgz"
+          mkdir "$RUNNER_TEMP/bats-source"
+          git -C "$RUNNER_TEMP/bats-source" init
+          git -C "$RUNNER_TEMP/bats-source" -c credential.helper= fetch --no-tags --depth=21 https://github.com/bats-core/bats-core.git 713504bc0224a19b3d7c7958c18dc07f64f54b44
+          git -C "$RUNNER_TEMP/bats-source" checkout --detach FETCH_HEAD
+      - name: Exact installed package smoke, Bats, native preservation and both architecture negatives
+        run: |
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" env -i PATH="$PATH" HOME="$RUNNER_TEMP" LANG=C.UTF-8 CI=1 LEAN_DIAG_PARENT_NS="$(readlink /proc/self/ns/net)" bash -euc '
+            node scripts/agent-tasks/lean-launch-distribution/consumer-smoke.mjs "$1/release-package" "$2" "$3" active "$4" "$1/consumer.json"
+            mkdir "$1/installed"
+            npm install --prefix "$1/installed" --ignore-scripts --no-audit --no-fund --package-lock=false "$1/release-package/hugr-lean-$5.tgz"
+            cli="$1/installed/node_modules/.bin/hugr-lean"
+            python3 -B scripts/agent-tasks/lean-launch-bats/qualify.py --cli "$cli" --source "$1/bats-source" --out "$1/bats.json" --require-multiarch
+            python3 -B scripts/agent-tasks/lean-launch-bats/review-regressions.py --cli "$cli" --mode candidate --out "$1/review.json"
+          ' bash "$RUNNER_TEMP" "$CANDIDATE" "$ARCHIVE_SHA" "${{ matrix.arch }}" "$VERSION"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-consumer-linux-${{ matrix.arch }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/consumer.json
+            ${{ runner.temp }}/bats.json
+            ${{ runner.temp }}/review.json
+          if-no-files-found: warn
+          retention-days: 7
+  other:
+    if: ${{ !inputs.linux_only }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: macos-intel
+            runner: macos-15-intel
+            arch: x64
+            expected: active
+          - lane: macos-arm64
+            runner: macos-15
+            arch: arm64
+            expected: active
+          - lane: windows-x64
+            runner: windows-2025
+            arch: x64
+            expected: standalone
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ inputs.candidate_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ inputs.archive_name }}
+          path: ${{ runner.temp }}/release-package
+      - name: Verify same archive and existing installed route
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(node -p process.arch)" = "${{ matrix.arch }}"
+          PY=python3; command -v python3 >/dev/null || PY=python
+          "$PY" scripts/verify-release-archive.py "$RUNNER_TEMP/release-package" "$CANDIDATE" "$VERSION" "$ARCHIVE_SHA"
+          "$PY" -B scripts/agent-tasks/lean-launch-distribution/native_archive.py verify --candidate "$CANDIDATE" --archive "$RUNNER_TEMP/release-package/hugr-lean-$VERSION.tgz"
+          node scripts/agent-tasks/lean-launch-distribution/consumer-smoke.mjs "$RUNNER_TEMP/release-package" "$CANDIDATE" "$ARCHIVE_SHA" "${{ matrix.expected }}" "${{ matrix.arch }}" "$RUNNER_TEMP/consumer.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-consumer-${{ matrix.lane }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/consumer.json
+          if-no-files-found: warn
+          retention-days: 7
+  alpine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ inputs.candidate_sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ inputs.archive_name }}
+          path: ${{ runner.temp }}/release-package
+      - name: Same artifact verified on host and pinned official Alpine Node image
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          python3 scripts/verify-release-archive.py "$RUNNER_TEMP/release-package" "$CANDIDATE" "$VERSION" "$ARCHIVE_SHA"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/native_archive.py verify --candidate "$CANDIDATE" --archive "$RUNNER_TEMP/release-package/hugr-lean-$VERSION.tgz"
+          image='node@sha256:5539840ce9d013fa13e3b9814c9353024be7ac75aca5db6d039504a56c04ea59'
+          docker pull --platform linux/amd64 "$image"
+          mkdir "$RUNNER_TEMP/alpine-out"
+          docker run --rm --network none --platform linux/amd64 --read-only --tmpfs /tmp:rw,exec,nosuid,size=1g --user "$(id -u):$(id -g)" -v "$GITHUB_WORKSPACE:/work:ro" -v "$RUNNER_TEMP/release-package:/artifact:ro" -v "$RUNNER_TEMP/alpine-out:/out" -w /work "$image" node scripts/agent-tasks/lean-launch-distribution/consumer-smoke.mjs /artifact "$CANDIDATE" "$ARCHIVE_SHA" fallback x64 /out/consumer.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-consumer-alpine-x64-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/alpine-out/consumer.json
+          if-no-files-found: warn
+          retention-days: 7

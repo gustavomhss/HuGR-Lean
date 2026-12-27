@@ -56,6 +56,9 @@ jobs:
         run: node scripts/release-macos.mjs >> "$GITHUB_OUTPUT"
   check:
     needs: resolve
+    permissions:
+      contents: read
+      actions: read
     uses: ./.github/workflows/release-checks.yml
     with:
       candidate_sha: ${{ needs.resolve.outputs.candidate_sha }}
@@ -107,6 +110,11 @@ jobs:
           path: ${{ runner.temp }}/release-package
       - name: Verify the exact checked package
         run: python3 scripts/verify-release-archive.py "$RUNNER_TEMP/release-package" "$CANDIDATE" "$VERSION" "$ARCHIVE_DIGEST"
+      - name: Require reviewed durable native source delivery before publication
+        run: |
+          python3 -B scripts/agent-tasks/lean-launch-distribution/native_archive.py verify --candidate "$CANDIDATE" --archive "$RUNNER_TEMP/release-package/hugr-lean-$VERSION.tgz"
+          echo "::error::Native static corresponding-source/relink kit is temporary rehearsal evidence only. Separate reviewed durable delivery is required before any publication."
+          exit 1
       - name: Install npm CLI with trusted publishing support
         run: npm install --global --ignore-scripts npm@11.21.0
       - name: Verify version is absent (registry errors fail closed)
