@@ -1,0 +1,74 @@
+{
+  "block": "B01",
+  "slots": {
+    "raw": {
+      "slot": "B01-1",
+      "task": "lean-tap-admission",
+      "rep": 1,
+      "arm": "raw",
+      "started_utc": "2026-12-27T00:35:44.793Z",
+      "prepared_utc": "2026-12-27T00:34:41.795Z",
+      "model": "gpt-6.2-astra",
+      "reasoning": "high",
+      "fork_turns": "none",
+      "start_prompt_sha256": "6e1aa44ae24cf9d6fcf6bcbe74b6cfe66dd8bcd4408cbcc0084f001dd332952f",
+      "initial_payload_sha256": "6f868660fb56bcc71190913a653122e3f7f1cf8c4f8a68a5ee20bdbc50575ed8",
+      "initial_tokens": 1784,
+      "source_sha256": {
+        "src/core/summarize.ts": "23a98613eb091106fbe222cf4d267d5767fa9a12562aa2b3e27e95719120f424"
+      }
+    },
+    "rtk": {
+      "slot": "B01-2",
+      "task": "lean-tap-admission",
+      "rep": 1,
+      "arm": "rtk",
+      "started_utc": "2026-12-27T00:35:44.793Z",
+      "prepared_utc": "2026-12-27T00:34:57.122Z",
+      "model": "gpt-6.2-astra",
+      "reasoning": "high",
+      "fork_turns": "none",
+      "start_prompt_sha256": "047d2919d3276c2b8679e62576afa9ab2c761c9bc36f7b7556484cadca23c517",
+      "initial_payload_sha256": "c5c7fdbba5eff4186bab810f6fd201b7f306d599d55bbdd063ed9a3afdcd69ab",
+      "initial_tokens": 433,
+      "source_sha256": {
+        "src/core/summarize.ts": "23a98613eb091106fbe222cf4d267d5767fa9a12562aa2b3e27e95719120f424"
+      }
+    },
+    "lean-cli": {
+      "slot": "B01-3",
+      "task": "lean-tap-admission",
+      "rep": 1,
+      "arm": "lean-cli",
+      "started_utc": "2026-12-27T00:35:44.793Z",
+      "prepared_utc": "2026-12-27T00:35:15.158Z",
+      "model": "gpt-6.2-astra",
+      "reasoning": "high",
+      "fork_turns": "none",
+      "start_prompt_sha256": "5bf1baf360e4e39e1cae8c4bee3e6904e7ca4feff9e3a93bd170087f5b1f34ca",
+      "initial_payload_sha256": "41d6cb56bb6f04cde12a5351a4e4b0eaa596cc01e2a668135a2535030c9a3bb1",
+      "initial_tokens": 760,
+      "source_sha256": {
+        "src/core/summarize.ts": "23a98613eb091106fbe222cf4d267d5767fa9a12562aa2b3e27e95719120f424"
+      }
+    },
+    "lean-mcp": {
+      "slot": "B01-4",
+      "task": "lean-tap-admission",
+      "rep": 1,
+      "arm": "lean-mcp",
+      "started_utc": "2026-12-27T00:35:44.793Z",
+      "prepared_utc": "2026-12-27T00:35:36.942Z",
+      "model": "gpt-6.2-astra",
+      "reasoning": "high",
+      "fork_turns": "none",
+      "start_prompt_sha256": "7a51f93b9992c32e86a2b91a13d347fa2e0a110d1fba765893564db0a5ae8010",
+      "initial_payload_sha256": "1e002b6b91d5e8fc37ebd14f2fcfeed0bd6f1583834072dd26e0e430c785d23f",
+      "initial_tokens": 759,
+      "source_sha256": {
+        "src/core/summarize.ts": "23a98613eb091106fbe222cf4d267d5767fa9a12562aa2b3e27e95719120f424"
+      }
+    }
+  },
+  "admission_run": 52031994028
+}
