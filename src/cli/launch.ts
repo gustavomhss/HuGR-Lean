@@ -1,12 +1,17 @@
-import { accessSync, constants, realpathSync, statSync } from "node:fs";
-import { chmod, mkdir, writeFile } from "node:fs/promises";
-import { userInfo } from "node:os";
-import { delimiter, isAbsolute, resolve } from "node:path";
+import { accessSync, constants, readFileSync, realpathSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { chmod, copyFile, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { endianness, userInfo } from "node:os";
+import { delimiter, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const aliases = ["bash", "sh"] as const;
 type Alias = typeof aliases[number];
 export const shimDirectory = (name: Alias | "shell", dash = false): URL => new URL(`./launch-shells/${dash ? "dash/" : ""}${name}/`, import.meta.url);
+const nativeRoot = new URL(`./launch-shells/native/${process.arch}/`, import.meta.url);
+const nativeDirectory = (name: Alias | "shell"): URL => new URL(`${name}/`, nativeRoot);
+const nativeNames = ["shell", ...aliases] as const;
+const nativePath = (name: Alias | "shell"): string => fileURLToPath(new URL(name, nativeDirectory(name)));
 const targetKey = (name: Alias): string => `HUGR_LEAN_LAUNCH_${name.toUpperCase()}`;
 const collector = fileURLToPath(new URL("./shell.js", import.meta.url));
 
@@ -65,6 +70,54 @@ exec "$HUGR_LEAN_LAUNCH_NODE" "$HUGR_LEAN_LAUNCH_COLLECTOR" "$@"
 `);
     await chmod(shim, 0o755);
   })));
+  if (process.platform === "linux") await stageNativeLaunchShims();
+}
+
+/** Build-time only: the installed package uses a matching, verified native entry. */
+async function stageNativeLaunchShims(): Promise<void> {
+  const root = fileURLToPath(nativeRoot);
+  await mkdir(root, { recursive: true });
+  const staging = await mkdtemp(join(root, ".build-"));
+  const manifest = join(root, "manifest.json");
+  try {
+    const { buildLaunchPreservingEntry } = await import("./kubectl-bootstrap.js");
+    const helper = join(staging, "bridge");
+    if (!await buildLaunchPreservingEntry(helper)) { await rm(manifest, { force: true }); return; }
+    const bytes = await readFile(helper);
+    if (!compatibleNative(bytes)) { await rm(manifest, { force: true }); return; }
+    for (const name of nativeNames) {
+      const path = nativePath(name), pending = join(staging, name);
+      await mkdir(nativeDirectory(name), { recursive: true });
+      await copyFile(helper, pending);
+      await chmod(pending, 0o755);
+      await rename(pending, path);
+    }
+    const pending = join(staging, "manifest.json");
+    await writeFile(pending, JSON.stringify({ schema: 1, arch: process.arch, bytes: bytes.length, sha256: createHash("sha256").update(bytes).digest("hex") }) + "\n");
+    await rename(pending, manifest);
+  } finally { await rm(staging, { recursive: true, force: true }); }
+}
+
+function compatibleNative(bytes: Buffer): boolean {
+  const machines: Record<string, number> = { x64: 62, ia32: 3, arm64: 183, arm: 40, ppc64: 21, s390x: 22, riscv64: 243, loong64: 258 };
+  const machine = machines[process.arch];
+  if (machine === undefined || bytes.length < 20 || !bytes.subarray(0, 4).equals(Buffer.from([0x7f, 0x45, 0x4c, 0x46]))) return false;
+  const little = endianness() === "LE";
+  const elfClass = process.arch === "ia32" || process.arch === "arm" ? 1 : 2;
+  return bytes[4] === elfClass && bytes[5] === (little ? 1 : 2) && (little ? bytes.readUInt16LE(18) : bytes.readUInt16BE(18)) === machine;
+}
+
+function qualifiedNativeLaunch(): boolean {
+  try {
+    const m = JSON.parse(readFileSync(new URL("manifest.json", nativeRoot), "utf8"));
+    if (m.schema !== 1 || m.arch !== process.arch || !/^[a-f0-9]{64}$/.test(m.sha256)) return false;
+    return nativeNames.every((name) => {
+      const path = nativePath(name);
+      if (!executable(path)) return false;
+      const bytes = readFileSync(path);
+      return bytes.length === m.bytes && compatibleNative(bytes) && createHash("sha256").update(bytes).digest("hex") === m.sha256;
+    });
+  } catch { return false; }
 }
 
 function executable(file: string): boolean {
@@ -128,25 +181,41 @@ export function launch(args: readonly string[]): never {
     throw new Error("hugr-lean launch requires Linux or macOS and Node.js 22.15 or newer");
   }
 
+  const linux = process.platform === "linux";
   const dash = executable("/bin/dash");
-  const shellShim = fileURLToPath(new URL("shell", shimDirectory("shell", dash)));
-  const paths = aliases.map((name) => ({ name, directory: resolve(fileURLToPath(shimDirectory(name, dash))) }));
+  const selectedDirectory = (name: Alias | "shell") => linux ? nativeDirectory(name) : shimDirectory(name, dash);
+  const shellShim = fileURLToPath(new URL("shell", selectedDirectory("shell")));
+  const paths = aliases.map((name) => ({ name, directory: resolve(fileURLToPath(selectedDirectory(name))) }));
   const oldPaths = (process.env.PATH ?? "/usr/bin:/bin").split(delimiter);
-  const managed = new Set([false, true].flatMap((variant) => aliases.map((name) => resolve(fileURLToPath(shimDirectory(name, variant))))));
+  const managed = new Set([
+    ...[false, true].flatMap((variant) => aliases.map((name) => resolve(fileURLToPath(shimDirectory(name, variant))))),
+    ...aliases.map((name) => resolve(fileURLToPath(nativeDirectory(name)))),
+  ]);
+  const managedShells = [false, true].map((variant) => fileURLToPath(new URL("shell", shimDirectory("shell", variant))));
+  managedShells.push(nativePath("shell"));
   const basePaths = oldPaths.filter((directory) => !managed.has(resolve(directory)));
   const firstRelative = basePaths.findIndex((directory) => !isAbsolute(directory));
   // A relative entry can acquire a new winner when the harness starts a tool in another directory.
   const stablePaths = firstRelative < 0 ? basePaths : basePaths.slice(0, firstRelative);
   const entry = resolveProgram(program, basePaths);
   if (!entry) throw new Error(`Executable not found: ${program}`);
+  const inherited = process.env.SHELL;
+  const inheritedManaged = inherited !== undefined && managedShells.includes(inherited);
+  // A shell-language shim cannot safely inspect a future nested Bash environment.
+  // If the matching native entry is unavailable, keep the original invocation native.
+  if (linux && !qualifiedNativeLaunch()) {
+    const env = { ...process.env };
+    if (basePaths.length !== oldPaths.length) env.PATH = basePaths.join(delimiter);
+    if (inheritedManaged) env.SHELL = process.env.HUGR_LEAN_LAUNCH_SHELL || defaultShell();
+    return replaceProcess(entry, [program, ...parameters], env);
+  }
   if (process.env.SHELLOPTS || process.env.BASHOPTS) {
     return replaceProcess(entry, [program, ...parameters], process.env);
   }
 
-  const inherited = process.env.SHELL;
-  const realShell = (inherited === shellShim ? process.env.HUGR_LEAN_LAUNCH_SHELL : inherited) || defaultShell();
+  const realShell = (inheritedManaged ? process.env.HUGR_LEAN_LAUNCH_SHELL : inherited) || defaultShell();
   if (!isAbsolute(realShell) || !executable(realShell) ||
-      [collector, shellShim].some((path) => realpathSync(realShell) === realpathSync(path))) {
+      [collector, ...managedShells].some((path) => executable(path) && realpathSync(realShell) === realpathSync(path))) {
     throw new Error("SHELL must name a different executable using an absolute path");
   }
 

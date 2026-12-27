@@ -188,6 +188,50 @@ test("the Dash entry point preserves Bash startup options supplied by the harnes
   exact(await run(["launch", "--", process.execPath, "-e", identity]), "bash");
 });
 
+
+// Linux launch aliases must decide native passthrough before a shell or Node
+// bootstrap can consume exported functions, startup options or extra FDs.
+test("launch exported functions remain native without a recovery receipt", { skip: process.platform !== "linux" || !("execve" in process) }, async t => {
+  const variables: NodeJS.ProcessEnv = { SHELL: "/bin/bash", LC_ALL: "C", BASH_ENV: undefined,
+    SHELLOPTS: undefined, BASHOPTS: undefined, NODE_OPTIONS: undefined };
+  const { directory, run } = await sandbox(t, variables);
+  variables.PATH = [directory, dirname(process.execPath), "/usr/bin", "/bin"].join(delimiter);
+  const functionDef = "lean_boundary_probe() { printf '%s' function-sentinel; }; export -f lean_boundary_probe; ";
+  const command = "lean_boundary_probe; printf '%s' ':stdout'; printf '%s' diagnostic >&2; exit 23";
+  for (const route of ["/usr/bin/env bash", '"$SHELL"']) {
+    const body = functionDef + "exec " + route + " -c " + JSON.stringify(command);
+    assert.deepEqual(await run(["launch", "--", "/bin/bash", "-c", body]),
+      { code: 23, stdout: Buffer.from("function-sentinel:stdout"), stderr: "diagnostic" });
+  }
+  // The inherited function wins native Bash resolution over a same-named
+  // executable. Its recognizable output must not be reduced through Node.
+  const fake = join(directory, "cargo");
+  await writeFile(fake, '#!/bin/sh\nprintf unexpected-executable\n', { mode: 0o700 });
+  const quote = (value: string) => "'" + value.replaceAll("'", "'\\''") + "'";
+  const overridden = "cargo() { printf '%s' " + quote(cargo) + "; }; export -f cargo; exec bash -c 'cargo build'";
+  exact(await run(["launch", "--", "/bin/bash", "-c", overridden]), cargo);
+  const store = new RawStore({ directory: join(directory, ".cache", "hugr-lean", "raw") });
+  assert.deepEqual(await store.list(), []);
+  const opts = functionDef + "set -e; export SHELLOPTS; exec bash -c 'lean_boundary_probe; false; printf accidental'";
+  assert.deepEqual(await run(["launch", "--", "/bin/bash", "-c", opts]),
+    { code: 1, stdout: Buffer.from("function-sentinel"), stderr: "" });
+});
+
+test("launch native fallback preserves extra descriptors and executes Bash startup only once", { skip: process.platform !== "linux" || !("execve" in process) }, async t => {
+  const { directory, run } = await sandbox(t, { SHELL: "/bin/bash", LC_ALL: "C", BASH_ENV: undefined, SHELLOPTS: undefined,
+    BASHOPTS: undefined, PATH: [dirname(process.execPath), "/usr/bin", "/bin"].join(delimiter) });
+  const fdfile = join(directory, "descriptor data");
+  const body = "exec 3> \"$1\"; exec bash -c 'printf fd-data >&3; printf out; printf err >&2; exit 19'";
+  assert.deepEqual(await run(["launch", "--", "/bin/bash", "-c", body, "-", fdfile]),
+    { code: 19, stdout: Buffer.from("out"), stderr: "err" });
+  assert.equal(await readFile(fdfile, "utf8"), "fd-data");
+  const startup = join(directory, "startup.sh"), journal = join(directory, "startup-count");
+  await writeFile(startup, "printf '%s\\n' once >> \"$LEAN_STARTUP_JOURNAL\"\n");
+  const invoke = 'export LEAN_STARTUP_JOURNAL="$2"; BASH_ENV="$1" exec bash -c "printf child"';
+  exact(await run(["launch", "--", "/bin/bash", "-c", invoke, "-", startup, journal]), "child");
+  assert.equal(await readFile(journal, "utf8"), "once\n");
+});
+
 test("compiled version and doctor report package facts from an isolated cwd", async (t) => {
   const { directory, run } = await sandbox(t);
   const { version } = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));

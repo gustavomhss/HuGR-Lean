@@ -1,0 +1,64 @@
+name: Lean Bats launcher candidate qualification
+on:
+  push:
+    branches: [codex/lean-launch-bats-preservation]
+    paths: ['src/cli/launch.ts','src/cli/kubectl-bootstrap.ts','tests/cli.test.ts','scripts/agent-tasks/lean-launch-bats/qualify.py','.github/workflows/lean-launch-bats-qualify.yml']
+permissions:
+  contents: read
+jobs:
+  installed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Structure, typecheck and build
+        run: |
+          npm run structure
+          npm run typecheck
+          npm run build
+      - name: Install actual candidate archive
+        run: |
+          mkdir "$RUNNER_TEMP/lean-pack" "$RUNNER_TEMP/lean-consumer"
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/lean-pack"
+          sha256sum "$RUNNER_TEMP/lean-pack/"*.tgz
+          npm install --prefix "$RUNNER_TEMP/lean-consumer" --ignore-scripts --no-audit --no-fund --package-lock=false "$RUNNER_TEMP/lean-pack/"*.tgz
+      - name: Fetch exact Bats source before isolation
+        run: |
+          mkdir "$RUNNER_TEMP/bats-source"
+          git -C "$RUNNER_TEMP/bats-source" init
+          git -C "$RUNNER_TEMP/bats-source" -c credential.helper= fetch --no-tags --depth=21 https://github.com/bats-core/bats-core.git 713504bc0224a19b3d7c7958c18dc07f64f54b44
+          git -C "$RUNNER_TEMP/bats-source" checkout --detach FETCH_HEAD
+      - name: Offline installed CLI, Bats parity, positive capture, exact recall and fallback
+        run: |
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" env -i PATH="$PATH" HOME="$RUNNER_TEMP" LANG=C.UTF-8 LEAN_DIAG_PARENT_NS="$(readlink /proc/self/ns/net)" python3 -B scripts/agent-tasks/lean-launch-bats/qualify.py --cli "$RUNNER_TEMP/lean-consumer/node_modules/.bin/hugr-lean" --source "$RUNNER_TEMP/bats-source" --out "$RUNNER_TEMP/bats-candidate.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lean-bats-candidate-${{ github.run_id }}
+          path: ${{ runner.temp }}/bats-candidate.json
+          if-no-files-found: warn
+          retention-days: 90
+  focal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Offline focused existing and new shell/launch preservation tests
+        run: |
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" env -i PATH="$PATH" HOME="$HOME" LANG=C.UTF-8 CI=1 bash -euc '
+            node --import tsx --test tests/cli.test.ts
+            node --import tsx --test tests/cli-shell.test.ts
+            node --import tsx --test tests/recall.test.ts tests/profile-selection.test.ts
+          '

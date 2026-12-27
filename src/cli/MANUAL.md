@@ -773,10 +773,16 @@ Each PATH entry delegates to the corresponding executable resolved from the abso
 the caller's PATH before any relative entries. Relative entries keep their normal resolution at tool runtime.
 Shell paths passed directly by a harness continue through the harness's existing execution path.
 Launch leaves the original shell selection in place if the parent exports `SHELLOPTS` or
-`BASHOPTS`. On hosts with Dash, the entry points also preserve these options when supplied by
-a child process. On other hosts, select the original shell by absolute path for per-call Bash
-startup options. The package-local entry points use the native shell when Node bootstrap or debug
-options are present. Standard Node startup signal handling applies to the launcher. A missing
+`BASHOPTS`. On Linux, the package-local entries use a static native bootstrap built with the
+existing optional compiler during package build. It checks inherited shell functions, startup
+options, runtime options, descriptors and signal state before any shell or Node bridge runs.
+Unqualified child invocations execute the native shell with its original environment and output;
+no reduction or receipt is claimed for that path. If a matching, integrity-checked Linux helper
+is absent, launch retains the native process environment rather than install an unsafe shell
+interposition. Build/install qualification requires the matching helper; cross-architecture
+archives need their own native build proof. On macOS the existing shell entries remain unchanged;
+select the original shell by absolute path for per-call Bash startup options on non-Dash hosts.
+Standard Node startup signal handling applies to the launcher. A missing
 executable is reported before launch. On Node versions that abort
 when `execve` fails, an executable with an invalid interpreter can terminate the launcher.
 

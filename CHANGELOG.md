@@ -3,6 +3,10 @@
 See the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
 for verified archive identities. Dated sections describe each release.
 
+## Unreleased
+
+- Preserve exported Bash functions and native shell startup state in the Linux process launcher; unqualified or unavailable preserving entries keep native execution instead of losing state. The installed matching helper retains existing qualified capture.
+
 ## 0.16.2 — 2026-12-24
 
 - Add the npm ownership marker and stdio manifest for the MCP Registry.
