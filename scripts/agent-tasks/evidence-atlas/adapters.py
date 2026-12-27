@@ -3,6 +3,10 @@ import json,os,pathlib,re,shlex,subprocess,sys,time
 from rubric import sha,compact
 P=pathlib.Path
 class Ineligible(Exception):pass
+def parse_rtk_list(text):
+    # Official v1.4.0 list_entries: header + hash in first column of each data row.
+    ids=[line.split()[0] for line in text.splitlines() if line.split() and re.fullmatch("[a-f0-9]{16}",line.split()[0])]
+    return ids[0] if len(ids)==1 else None
 class Context:
     def __init__(self,arm,root,tools,raw,row):
         self.arm=arm;self.root=root;self.tools=tools;self.raw=raw;self.row=row;self.argv=row["argv"];self.command=shlex.join(self.argv)
@@ -121,8 +125,7 @@ sys.stdout.buffer.flush();sys.exit(cfg['exit'])
             else:
                 args=[self.binary,"recall","--list"];q,t=self.call(args);self.listing=(args,q,t)
                 # Pinned RTK list_entries prints HASH header then one 16-hex leading column per entry.
-                ids=re.findall(r"(?m)^([a-f0-9]{16})\\s+",q.stdout.decode(errors="strict"))
-                if q.returncode==0 and len(ids)==1:self.receipt=ids[0]
+                if q.returncode==0:self.receipt=parse_rtk_list(q.stdout.decode(errors="strict"))
         elif self.arm=="sift":
             m=re.search(r"\bctx sift recall ([A-Za-z0-9_-]{6,100})",view)
             if m:self.receipt=m[1]

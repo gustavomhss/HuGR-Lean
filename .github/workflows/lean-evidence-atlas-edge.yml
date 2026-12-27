@@ -52,9 +52,9 @@ jobs:
           assert len(rs)==len({r['arm'] for r in rs})==9
           paths=list(pathlib.Path('scripts/agent-tasks/evidence-atlas').glob('*.py'))+[pathlib.Path('scripts/agent-tasks/evidence-atlas/tokenize.cjs')]+[pathlib.Path('docs/benchmark/evidence-atlas')/n for n in ('protocol.md','plan.json','raw-manifest.json','raw-artifact.json','tools.json','tools-lock.json','measurement-protocol.md')]+[pathlib.Path('.github/workflows/lean-evidence-atlas-replay.yml')]
           print('ATLAS FROZEN HASHES '+json.dumps({str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},sort_keys=True))
-          obj={r['arm']:{'status':r['status'],'reason':r.get('installation_reason'),'l0_parity':r.get('l0_cold_reverse_parity'),'rows':[{k:x.get(k) for k in ('id','status','reason','labels','initial_visible','initial','receipt_available','full_original_status','recovery')} for x in r['rows']]} for r in rs}
+          obj={r['arm']:{'status':r['status'],'reason':r.get('installation_reason'),'l0_parity':r.get('l0_cold_reverse_parity'),'rows':[{k:x.get(k) for k in ('id','status','reason','labels','initial_visible','initial','receipt_available','receipt_discoverability','discovery_probe','full_original_status','recovery')} for x in r['rows']]} for r in rs}
           pathlib.Path('edge-summary.json').write_text(json.dumps(obj,indent=2,sort_keys=True)+'\n')
-          print('ATLAS EDGE SUMMARY '+json.dumps({a:{'status':v['status'],'reason':v['reason'],'l0_parity':v['l0_parity'],'rows':[{k:x.get(k) for k in ('id','status','reason','labels','initial_visible','receipt_available','full_original_status')} for x in v['rows']]} for a,v in obj.items()},sort_keys=True,separators=(',',':')))
+          print('ATLAS EDGE SUMMARY '+json.dumps({a:{'status':v['status'],'reason':v['reason'],'l0_parity':v['l0_parity'],'rows':[{k:x.get(k) for k in ('id','status','reason','labels','initial_visible','receipt_available','receipt_discoverability','full_original_status')} for x in v['rows']]} for a,v in obj.items()},sort_keys=True,separators=(',',':')))
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

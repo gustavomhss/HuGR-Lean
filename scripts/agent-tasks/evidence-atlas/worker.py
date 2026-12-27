@@ -2,7 +2,7 @@
 import argparse,json,os,pathlib,re,shlex,socket,subprocess,tempfile,sys
 from collections import Counter
 from rubric import facts,visible,diagnostic,sha,compact,eligible
-from adapters import Context,Ineligible
+from adapters import Context,Ineligible,parse_rtk_list
 P=pathlib.Path
 ROOT=P(__file__).resolve().parent
 W=P(os.environ["GITHUB_WORKSPACE"]);D=W/"docs/benchmark/evidence-atlas"
@@ -124,7 +124,10 @@ def edge_rows(arm,tools,tok):
         i,b,e,a,s,k=c
         _,st=facts(b,s);row={"id":i,"argv":a,"raw_sha256":sha(b),"raw_bytes":len(b),"exit":e,"stratum":s,"kind":k,"rubric":st}
         return analyze(arm,tools,b,row,tok)
-    assert eligible(b"\xff\xfe")=="invalid_utf8"
+    assert eligible(bytes([255,254]))=="invalid_utf8"
+    assert parse_rtk_list("HASH COMMAND LINES HIDDEN ORIG EXIT TRUNC\n0123456789abcdef test 10 2 200 1")=="0123456789abcdef"
+    assert parse_rtk_list("(no recall entries)") is None
+    assert parse_rtk_list("0123456789abcdef test\nfedcba9876543210 test") is None
     rows=[one(c) for c in cases]
     # l0 isolated forward/reverse cold replay: compare stability of outcome and marker counts, not random path strings.
     parity=None
