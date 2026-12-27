@@ -48,6 +48,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -B scripts/agent-tasks/dot-task-traffic-reconstruction/reconstruct.py
+      - name: Verify original sealed artifact, fresh deterministic reconstruction, and checksums
+        if: ${{ hashFiles('docs/benchmark/dot-task-traffic-reconstruction/results/SHA256SUMS') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B scripts/agent-tasks/dot-task-traffic-reconstruction/verify.py
+          sha256sum -c docs/benchmark/dot-task-traffic-reconstruction/results/SHA256SUMS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: historical-native-dot-traffic-${{ github.run_id }}
