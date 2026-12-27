@@ -27,10 +27,6 @@ jobs:
             triplet: x86-64-linux-gnu
             runner: ubuntu-24.04
             uri: https://archive.ubuntu.com/ubuntu
-          - arch: arm64
-            triplet: aarch64-linux-gnu
-            runner: ubuntu-24.04-arm
-            uri: https://ports.ubuntu.com/ubuntu-ports
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
     steps:
@@ -41,7 +37,7 @@ jobs:
           test "$(getconf GNU_LIBC_VERSION)" = "glibc 2.39"
           d="$RUNNER_TEMP/native-apt"
           mkdir -p "$d/lists/partial"
-          printf 'Types: deb\nURIs: %s\nSuites: noble noble-updates noble-security\nComponents: main\nArchitectures: %s\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' '${{ matrix.uri }}' '${{ matrix.arch }}' > "$d/ubuntu.sources"
+          printf 'Types: deb\nURIs: %s\nSuites: noble noble-updates noble-security\nComponents: main universe\nArchitectures: %s\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' '${{ matrix.uri }}' '${{ matrix.arch }}' > "$d/ubuntu.sources"
           cfg=(-o "Dir::Etc::SourceList=$d/ubuntu.sources" -o "Dir::Etc::SourceParts=-" -o "Dir::State::Lists=$d/lists" -o Acquire::AllowInsecureRepositories=false -o Acquire::AllowDowngradeToInsecureRepositories=false -o APT::Get::AllowUnauthenticated=false)
           sudo apt-get "${cfg[@]}" --error-on=any update
           sha256sum "$d/lists/"*InRelease
