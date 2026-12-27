@@ -352,7 +352,7 @@ test("launch preserves custom SHELL argv0 and login identity", linuxReviewHost, 
 
 test("metadata-free launch skips helper file aliases without dropping distinct PATH directories", linuxReviewHost, async t => {
   const { observe, store } = await reviewSandbox(t);
-  for (const name of ["file-alias","distinct-target","empty-path-component","text-exec","long-path-component","long-path-with-file-alias","denied-then-genuine"]) {
+  for (const name of ["file-alias","distinct-target","empty-path-component","text-exec","long-path-component","long-path-with-file-alias","long-path-no-cwd","long-path-with-file-alias-no-cwd","denied-then-genuine"]) {
     const raw = await observe(name,"raw");
     assert.equal(raw.code,0);
     assert.deepEqual(await observe(name),raw);

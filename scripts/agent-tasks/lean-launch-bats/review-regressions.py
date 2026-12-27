@@ -54,15 +54,24 @@ def inner(case, arm, wd):
             args = [name,b"-c",b"printf '%s' \"$1\"", b"-", b"\xff"]
             return run(args,env,cwd,executable=real)
         return run([name,b"--noprofile",b"--norc",b"-c",b"printf '%s:' \"$0\"; if shopt -q login_shell; then printf login; else printf normal; fi"],env,cwd,executable=real)
-    if case in ("long-path-component","long-path-with-file-alias"):
-        # glibc skips a component exceeding PATH_MAX and continues searching.
-        # Keep the long and unrelated alias directory text in the child PATH.
+    if case in ("long-path-component","long-path-with-file-alias","long-path-no-cwd","long-path-with-file-alias-no-cwd"):
+        # Symmetric native selection control: the raw alias directory exists
+        # but has no shell file; launch's same directory has a link to the
+        # helper. Compare after excluding only the helper from lookup, not
+        # replacing it with a genuine shell ahead of the long component.
+        # Explicit per-case cwd sentinel removes dependence on preceding tests.
+        cwd=cwd/case;cwd.mkdir(exist_ok=True)
+        g=cwd/"bash"
+        if case.endswith("-no-cwd"): assert not g.exists()
+        else:
+            g.write_text("#!/bin/sh\nprintf '%s:%s' cwd-sentinel \"$PATH\"\n")
+            g.chmod(0o700)
         retained="x"*5000+":/usr/bin:/bin"
-        if case=="long-path-with-file-alias":
+        if "file-alias" in case:
             d=cwd/"long-alias";d.mkdir(exist_ok=True)
             f=d/"bash"
             if f.is_symlink() or f.exists():f.unlink()
-            f.symlink_to(os.fsdecode(target))
+            if arm=="launch":f.symlink_to(os.fsdecode(target))
             retained=str(d)+":"+retained
         clean={b"PATH":os.fsencode(retained),b"LC_ALL":b"C.UTF-8"}
         argv=[b"bash",b"-c",b"printf '%s:%s' long-native \"$PATH\""]
@@ -143,7 +152,7 @@ def main():
     assert sorted(x[1] for x in socket.if_nameindex())==["lo"]
     assert not any(x.split()[1]=="00000000" for x in open("/proc/net/route").read().splitlines()[1:] if len(x.split())>1)
     cli=str(P(args.cli).absolute());script=str(P(__file__).resolve())
-    cases=list(ENV_CASES)+["custom-argv0","login-argv0","ordinary-argv0","invalid-argv","file-alias","distinct-target","aliases-only","empty-path-component","text-exec","long-path-component","long-path-with-file-alias","denied-path","denied-then-genuine"]
+    cases=list(ENV_CASES)+["custom-argv0","login-argv0","ordinary-argv0","invalid-argv","file-alias","distinct-target","aliases-only","empty-path-component","text-exec","long-path-component","long-path-with-file-alias","long-path-no-cwd","long-path-with-file-alias-no-cwd","denied-path","denied-then-genuine"]
     if args.case: assert args.case in cases;cases=[args.case]
     rows=[]
     with tempfile.TemporaryDirectory(prefix="lean-review-") as tmp:
@@ -187,7 +196,11 @@ def main():
             elif case=="denied-path": good=lean["status"]==126 and not lean["stdout"] and b"Permission denied" in lean["stderr"] and not added
             else: good=exact_streams and keep_bytes and not added
             def safe(x): return {"status":x["status"],"stdout_bytes":len(x["stdout"]),"stdout_sha256":sha(x["stdout"]),"stderr_bytes":len(x["stderr"]),"record_sha256":sha(x["record"]) if x["record"] is not None else None}
-            rows.append({"case":case,"raw":safe(raw),"launch":safe(lean),"exact_streams":exact_streams,"exact_probe_record":keep_bytes,"receipt_delta":len(added),"recall_exact":exact_recall,"reduced":reduction,"pass":good})
+            row={"case":case,"raw":safe(raw),"launch":safe(lean),"exact_streams":exact_streams,"exact_probe_record":keep_bytes,"receipt_delta":len(added),"recall_exact":exact_recall,"reduced":reduction,"pass":good}
+            if case.startswith("long-path"):
+                expected_prefix=lambda data: data["stdout"].split(b":",1)[0].decode("ascii",errors="replace")
+                row["native_selection"]={"raw":expected_prefix(raw),"launch":expected_prefix(lean)}
+            rows.append(row)
         result={"mode":args.mode,"libc":os.confstr("CS_GNU_LIBC_VERSION"),"cases":rows,"pass_count":sum(x["pass"] for x in rows),"total":len(rows),"new_model_calls":0}
         P(args.out).write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
         print("REVIEW CONTROLS "+json.dumps(result,separators=(",",":")),flush=True)

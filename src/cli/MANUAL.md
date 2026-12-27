@@ -786,6 +786,8 @@ individual file aliases to its own native helpers during lookup, retaining unrel
 The Linux GNU-compatible libc search uses only a temporary lookup PATH for those file aliases, passing
 an unchanged copy of the actual post-strip environment to the native child. This delegates permission,
 empty/long component and executable-text behavior to libc; the tested platform is Linux x64 glibc.
+This retains native platform lookup quirks (including glibc 2.39 long-component behavior); it is not
+an additional PATH security policy or a claim about other libc builds.
 This is an unprivileged package entry; secure-execution or mismatched real/effective identity
 is unsupported and refused. Local helper hashes are consistency checks, not authentication.
 Unqualified child invocations execute the native shell with its original environment and output;
