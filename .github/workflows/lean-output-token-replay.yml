@@ -41,6 +41,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -B scripts/agent-tasks/dot-output-token-replay/replay.py
+      - name: Verify sealed numeric report, immutable artifact, and checksums
+        if: ${{ hashFiles('docs/benchmark/dot-output-token-replay/results/SHA256SUMS') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B scripts/agent-tasks/dot-output-token-replay/verify.py
+          sha256sum -c docs/benchmark/dot-output-token-replay/results/SHA256SUMS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: native-dot-output-token-replay-${{ github.run_id }}
