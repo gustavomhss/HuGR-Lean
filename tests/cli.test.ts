@@ -169,6 +169,11 @@ test("PATH aliases still run the native shell when launch metadata is missing or
     const alias = join(directory, "alias-directory");
     const symlinkScrub = 'first=${PATH%%:*}; rest=${PATH#*:}; ln -s "$first" "$1"; exec env -i PATH="$1//:$rest" bash -c "printf native-symlink"';
     exact(await run(["launch", "--", "/bin/sh", "-c", symlinkScrub, "-", alias]), "native-symlink");
+    const distinct = join(directory, "unrelated", "bash");
+    await mkdir(distinct, { recursive: true });
+    await writeFile(join(distinct, "bash"), "#!/bin/sh\nprintf distinct-native\n", { mode: 0o700 });
+    const distinctScrub = 'first=${PATH%%:*}; rest=${PATH#*:}; exec env -i PATH="$first:$1:$rest" bash -c "printf wrong"';
+    exact(await run(["launch", "--", "/bin/sh", "-c", distinctScrub, "-", distinct]), "distinct-native");
   }
   exact(await run(["launch", "--", "/bin/sh", "-c", `NODE_CHANNEL_FD=bad exec sh -c 'printf native-shell'`]), "native-shell");
   exact(await run(["launch", "--", "/bin/sh", "-c", `NODE_OPTIONS=--no-warnings exec sh -c 'printf "%s" "$0"'`]), "sh");
