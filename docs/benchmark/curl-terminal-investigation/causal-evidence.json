@@ -1,0 +1,422 @@
+{
+  "rows": [
+    {
+      "case": "unmodified-clean",
+      "unmodified_exit": 0,
+      "expected_signature": false
+    },
+    {
+      "case": "unmodified-lifecycle",
+      "unmodified_exit": 1,
+      "expected_signature": true
+    },
+    {
+      "present": {
+        "npm_lifecycle_event": false,
+        "npm_package_json": false,
+        "npm_lifecycle_script": false,
+        "npm_config_argv": false,
+        "BERRY_BIN_FOLDER": false,
+        "PROJECT_CWD": false
+      },
+      "in_package_script": false,
+      "proof": "pass",
+      "observed_children": [
+        {
+          "parent_name": "node",
+          "child_count": 1,
+          "child_names": [
+            "ruby"
+          ]
+        },
+        {
+          "parent_name": "ruby",
+          "child_count": 1,
+          "child_names": [
+            "curl"
+          ]
+        },
+        {
+          "parent_name": "node",
+          "child_count": 1,
+          "child_names": [
+            "ruby"
+          ]
+        },
+        {
+          "parent_name": "ruby",
+          "child_count": 1,
+          "child_names": [
+            "curl"
+          ]
+        }
+      ],
+      "elapsed_ms": 1888,
+      "case": "clean"
+    },
+    {
+      "present": {
+        "npm_lifecycle_event": true,
+        "npm_package_json": true,
+        "npm_lifecycle_script": true,
+        "npm_config_argv": false,
+        "BERRY_BIN_FOLDER": false,
+        "PROJECT_CWD": false
+      },
+      "in_package_script": true,
+      "proof": "fail",
+      "error_type": "ValueError",
+      "expected_unpack_failure": true,
+      "proof_location": [
+        {
+          "name": "prove",
+          "line": 193
+        }
+      ],
+      "observed_children": [
+        {
+          "parent_name": "curl",
+          "child_count": 0,
+          "child_names": []
+        }
+      ],
+      "elapsed_ms": 901,
+      "case": "synthetic-lifecycle"
+    },
+    {
+      "present": {
+        "npm_lifecycle_event": true,
+        "npm_package_json": true,
+        "npm_lifecycle_script": true,
+        "npm_config_argv": false,
+        "BERRY_BIN_FOLDER": false,
+        "PROJECT_CWD": false
+      },
+      "in_package_script": true,
+      "proof": "fail",
+      "error_type": "ValueError",
+      "expected_unpack_failure": true,
+      "proof_location": [
+        {
+          "name": "prove",
+          "line": 193
+        }
+      ],
+      "observed_children": [
+        {
+          "parent_name": "curl",
+          "child_count": 0,
+          "child_names": []
+        }
+      ],
+      "elapsed_ms": 844,
+      "case": "actual-npm-lifecycle"
+    },
+    {
+      "present": {
+        "npm_lifecycle_event": false,
+        "npm_package_json": true,
+        "npm_lifecycle_script": true,
+        "npm_config_argv": false,
+        "BERRY_BIN_FOLDER": false,
+        "PROJECT_CWD": false
+      },
+      "in_package_script": false,
+      "proof": "pass",
+      "observed_children": [
+        {
+          "parent_name": "node",
+          "child_count": 1,
+          "child_names": [
+            "ruby"
+          ]
+        },
+        {
+          "parent_name": "ruby",
+          "child_count": 1,
+          "child_names": [
+            "curl"
+          ]
+        },
+        {
+          "parent_name": "node",
+          "child_count": 1,
+          "child_names": [
+            "ruby"
+          ]
+        },
+        {
+          "parent_name": "ruby",
+          "child_count": 1,
+          "child_names": [
+            "curl"
+          ]
+        }
+      ],
+      "elapsed_ms": 1722,
+      "case": "without-npm_lifecycle_event"
+    },
+    {
+      "present": {
+        "npm_lifecycle_event": true,
+        "npm_package_json": false,
+        "npm_lifecycle_script": true,
+        "npm_config_argv": false,
+        "BERRY_BIN_FOLDER": false,
+        "PROJECT_CWD": false
+      },
+      "in_package_script": false,
+      "proof": "pass",
+      "observed_children": [
+        {
+          "parent_name": "node",
+          "child_count": 1,
+          "child_names": [
+            "ruby"
+          ]
+        },
+        {
+          "parent_name": "ruby",
+          "child_count": 1,
+          "child_names": [
+            "curl"
+          ]
+        },
+        {
+          "parent_name": "node",
+          "child_count": 1,
+          "child_names": [
+            "ruby"
+          ]
+        },
+        {
+          "parent_name": "ruby",
+          "child_count": 1,
+          "child_names": [
+            "curl"
+          ]
+        }
+      ],
+      "elapsed_ms": 1690,
+      "case": "without-npm_package_json"
+    },
+    {
+      "present": {
+        "npm_lifecycle_event": true,
+        "npm_package_json": true,
+        "npm_lifecycle_script": false,
+        "npm_config_argv": false,
+        "BERRY_BIN_FOLDER": false,
+        "PROJECT_CWD": false
+      },
+      "in_package_script": false,
+      "proof": "pass",
+      "observed_children": [
+        {
+          "parent_name": "node",
+          "child_count": 1,
+          "child_names": [
+            "ruby"
+          ]
+        },
+        {
+          "parent_name": "ruby",
+          "child_count": 1,
+          "child_names": [
+            "curl"
+          ]
+        },
+        {
+          "parent_name": "node",
+          "child_count": 1,
+          "child_names": [
+            "ruby"
+          ]
+        },
+        {
+          "parent_name": "ruby",
+          "child_count": 1,
+          "child_names": [
+            "curl"
+          ]
+        }
+      ],
+      "elapsed_ms": 1835,
+      "case": "without-npm_lifecycle_script"
+    },
+    {
+      "present": {
+        "npm_lifecycle_event": true,
+        "npm_package_json": true,
+        "npm_lifecycle_script": true,
+        "npm_config_argv": false,
+        "BERRY_BIN_FOLDER": false,
+        "PROJECT_CWD": false
+      },
+      "in_package_script": true,
+      "passthrough": {
+        "direct_native": true,
+        "child_count": 0,
+        "prefix_bytes": 68927,
+        "exact_output": true,
+        "status": 0
+      },
+      "proof": "pass",
+      "observed_children": [
+        {
+          "parent_name": "curl",
+          "child_count": 0,
+          "child_names": []
+        }
+      ],
+      "elapsed_ms": 874,
+      "case": "lifecycle-native-passthrough"
+    },
+    {
+      "present": {
+        "npm_lifecycle_event": false,
+        "npm_package_json": false,
+        "npm_lifecycle_script": false,
+        "npm_config_argv": false,
+        "BERRY_BIN_FOLDER": false,
+        "PROJECT_CWD": false
+      },
+      "in_package_script": false,
+      "proof": "pass",
+      "observed_children": [
+        {
+          "parent_name": "node",
+          "child_count": 1,
+          "child_names": [
+            "ruby"
+          ]
+        },
+        {
+          "parent_name": "ruby",
+          "child_count": 1,
+          "child_names": [
+            "curl"
+          ]
+        },
+        {
+          "parent_name": "node",
+          "child_count": 1,
+          "child_names": [
+            "ruby"
+          ]
+        },
+        {
+          "parent_name": "ruby",
+          "child_count": 1,
+          "child_names": [
+            "curl"
+          ]
+        }
+      ],
+      "elapsed_ms": 1749,
+      "case": "parallel-clean-1"
+    },
+    {
+      "present": {
+        "npm_lifecycle_event": false,
+        "npm_package_json": false,
+        "npm_lifecycle_script": false,
+        "npm_config_argv": false,
+        "BERRY_BIN_FOLDER": false,
+        "PROJECT_CWD": false
+      },
+      "in_package_script": false,
+      "proof": "pass",
+      "observed_children": [
+        {
+          "parent_name": "node",
+          "child_count": 1,
+          "child_names": [
+            "ruby"
+          ]
+        },
+        {
+          "parent_name": "ruby",
+          "child_count": 1,
+          "child_names": [
+            "curl"
+          ]
+        },
+        {
+          "parent_name": "node",
+          "child_count": 1,
+          "child_names": [
+            "ruby"
+          ]
+        },
+        {
+          "parent_name": "ruby",
+          "child_count": 1,
+          "child_names": [
+            "curl"
+          ]
+        }
+      ],
+      "elapsed_ms": 1984,
+      "case": "parallel-clean-2"
+    },
+    {
+      "present": {
+        "npm_lifecycle_event": true,
+        "npm_package_json": true,
+        "npm_lifecycle_script": true,
+        "npm_config_argv": false,
+        "BERRY_BIN_FOLDER": false,
+        "PROJECT_CWD": false
+      },
+      "in_package_script": true,
+      "proof": "fail",
+      "error_type": "ValueError",
+      "expected_unpack_failure": true,
+      "proof_location": [
+        {
+          "name": "prove",
+          "line": 193
+        }
+      ],
+      "observed_children": [
+        {
+          "parent_name": "curl",
+          "child_count": 0,
+          "child_names": []
+        }
+      ],
+      "elapsed_ms": 1018,
+      "case": "parallel-lifecycle-1"
+    },
+    {
+      "present": {
+        "npm_lifecycle_event": true,
+        "npm_package_json": true,
+        "npm_lifecycle_script": true,
+        "npm_config_argv": false,
+        "BERRY_BIN_FOLDER": false,
+        "PROJECT_CWD": false
+      },
+      "in_package_script": true,
+      "proof": "fail",
+      "error_type": "ValueError",
+      "expected_unpack_failure": true,
+      "proof_location": [
+        {
+          "name": "prove",
+          "line": 193
+        }
+      ],
+      "observed_children": [
+        {
+          "parent_name": "curl",
+          "child_count": 0,
+          "child_names": []
+        }
+      ],
+      "elapsed_ms": 1023,
+      "case": "parallel-lifecycle-2"
+    }
+  ]
+}
