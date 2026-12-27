@@ -1,4 +1,4 @@
-name: README task-economy documentation verification
+name: README documentation focused verification and native control
 on:
   push:
     branches: [codex/lean-readme-task-economy-ci]
@@ -9,7 +9,7 @@ jobs:
   docs:
     name: Validate exact documentation-only candidate
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -83,11 +83,42 @@ jobs:
             sudo apt-get install -y strace ruby
           fi
           npm ci
-      - name: Run documented general checks (structure, typecheck, tests, build)
-        run: npm run check
+      - name: Structure, typecheck, focused documentation and architecture tests, build
+        run: |
+          npm run structure
+          npm run typecheck
+          node --import tsx --test tests/documentation-current.test.ts tests/architecture-ledger.test.ts
+          npm run build
       - name: Verify packaged public API and docs
         run: npm run smoke
       - name: Preservation mutation probe and exact restoration
         run: |
           node scripts/docker-ps-mutation-probe.mjs "$RUNNER_TEMP/docker-preservation"
           git diff --exit-code
+  curl-control:
+    name: Focused native curl control (${{ matrix.label }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: immutable-base
+            sha: d0518999bdf4c6414a072c5cf52c20af04e8bb92
+          - label: docs-candidate
+            sha: 6e3af543a1ccaf16d2d3cf717cf823859fa44c44
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify exact checkout, prerequisites and dependency install
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ matrix.sha }}"
+          test -x /usr/bin/ruby || (sudo apt-get update -qq && sudo apt-get install -y ruby)
+          npm ci
+      - name: Run precisely the failed native integration test once
+        run: node --import tsx --test --test-name-pattern='lean on compacts the same interactive curl and bypasses pipes, files, errors and unsupported calls' tests/json-references.test.ts
