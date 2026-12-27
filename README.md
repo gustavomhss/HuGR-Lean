@@ -470,6 +470,55 @@ tool response alone cannot predict total task usage.
 
 </details>
 
+### Engineering-task economy (exploratory)
+
+Lean reduces context noise; the objective is a correctly completed task, not
+the smallest individual output. In [two matched historical engineering tasks](https://github.com/gustavomhss/HuGR-Lean/blob/3d54afe06f101d6a9d34025d79c89d50856373c3/docs/benchmark/dot-initial-context/report.md)
+(TAP failure-summary admission and repeated structured-event rows), independent
+native Dot solvers and reviewers used the same task, action budgets and external
+test/typecheck criteria. Only public test-output presentation was treated.
+
+| Approach | Verified fixes | Reconstructed context bytes per verified fix |
+| --- | ---: | ---: |
+| Raw | 2/2 | 46,020.5 |
+| RTK 1.4.0 | 2/2 | 29,791 |
+| Lean CLI 0.16.2 | 2/2 | 39,672.5 |
+| Lean MCP 0.16.2 | 2/2 | 21,505.5 |
+
+All eight attempts are counted, including the CLI's intermediate failed test.
+These are reconstructed incoming broker bytes, including independent review,
+not actual model tokens or billing. RTK had lower solver-only traffic than Lean
+MCP (17,226 vs. 23,918 bytes); reviewer and source-read choices explain part of
+the observed total difference. Both Lean interfaces received the same initial
+body content. The text broker used real adapter implementations, not distinct
+native Dot tool integrations; these are not inherent CLI/MCP overhead measurements.
+
+**Same-output comparison.** Across [13 identical real TAP captures](https://github.com/gustavomhss/HuGR-Lean/blob/9fe3a25e3937ab764c3bc3f83a459571acc1dded/docs/benchmark/dot-output-token-replay/report.md),
+RTK emitted the smallest full bodies: 601 proxy tokens, compared with 3,476 for
+each Lean interface and 17,406 for Raw (pinned `o200k_base` tokenizer).
+This measures displayed output only.
+
+**Recovery-aware replay.** Across [17 captures and fixed historical task sequences](https://github.com/gustavomhss/HuGR-Lean/blob/a6483dace6dcd035615463592871358f1587a145/docs/benchmark/dot-fixed-task-replay/report.md),
+RTK omitted the four literal failed-test names and 117 selected diagnostic-line
+fragments across four failing captures; Lean and Raw kept those literals on the
+first page. All four RTK failure receipts and all 13 Lean transformed captures
+per interface recovered the original exactly. The common broker also retained
+the original. Conditional recovery of missing failure diagnostics sometimes
+erased or reversed RTK's initial proxy-token advantage; if every original was
+required, Raw was cheaper in these fixed sequences. These are conditional costs,
+not new agent behavior or evidence of irreversible loss.
+
+The [earlier one-task experiment](https://github.com/gustavomhss/HuGR-Lean/blob/b1010713f544f20f604f9d89fa6f314967b79c71/docs/benchmark/dot-native-matched/report.md)
+recorded three fixes and one Raw runtime interruption before the Raw/Lean
+presentations differed. [Partial traffic reconstruction](https://github.com/gustavomhss/HuGR-Lean/blob/0242e6420896d0b8fa3ecb9f48f7156eeb211f8e/docs/benchmark/dot-task-traffic-reconstruction/report.md)
+could not recover complete task-level token usage. The small, format-selected
+sample, variable agent decisions and manual relay constrain interpretation.
+
+**Smaller outputs alone do not establish lower end-to-end task cost.** These
+exploratory studies demonstrate a workload-dependent signal/recovery trade-off,
+not general accuracy, token-cost or product superiority.
+
+
 ## Where it works
 
 | Setup | Supported route |
