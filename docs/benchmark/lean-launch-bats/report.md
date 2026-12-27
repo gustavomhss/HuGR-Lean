@@ -1,6 +1,6 @@
 # Linux process launch: preserve inherited Bash functions (Bats regression)
 
-> Historical C5 Bats qualification. Independent review identified additional preservation defects; see the review-control record and subsequent qualification before deciding on this draft. This file describes the original sealed C5, not a final review approval.
+> Historical C5 Bats qualification. Independent review identified additional preservation defects; see the [independent-review closure](review-final-report.md) and subsequent qualification before deciding on this draft. This file describes the original sealed C5, not a final review approval.
 
 ## Scope and verdict
 
