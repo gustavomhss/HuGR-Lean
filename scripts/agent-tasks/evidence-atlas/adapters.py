@@ -31,6 +31,9 @@ if len(open(p).read().splitlines())!=1:sys.exit(94)
 with open(os.environ['ATLAS_SHIM_RAW'],'rb') as f:sys.stdout.buffer.write(f.read())
 sys.stdout.buffer.flush();sys.exit(cfg['exit'])
 """);shim.chmod(0o700)
+        # l0 v0.3.1 Unix runner invokes Command::new("sh") to merge streams.
+        # Supply only the fixed system shell; the historical executable still resolves to the exact shim.
+        if arm=="l0" and exe!="sh":(self.shim/"sh").symlink_to("/bin/sh")
     def call(self,args,inp=None,shim=False,timeout=45):
         env=self.env.copy()
         if shim:env["PATH"]=str(self.shim)

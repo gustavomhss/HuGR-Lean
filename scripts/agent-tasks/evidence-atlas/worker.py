@@ -105,6 +105,18 @@ def edge_rows(arm,tools,tok):
     cases=[("edge-short",b"ok\n",0,["cat","atlas-ci-capture.log"],"small","archived_ci_log_read"),("edge-tap-pass",pass_body,0,["node","--test","--test-reporter=tap","demo.test.js"],"tests","native_command_capture"),("edge-tap-fail",fail_body,1,["node","--test","--test-reporter=tap","demo.test.js"],"tests","native_command_capture"),("edge-unknown",b"unrecognized marker\n"*150,7,["atlas-unknown","--demo"],"small","native_command_capture")]
     # Each frozen command family is exercised using synthetic payload and argv only; no genuine corpus bytes read.
     cases += [("edge-family-"+x, pass_body, 0, args, "tests" if x in ("go","python","cargo","bash") else "search", "native_command_capture") for x,args in [("go",["go","test","-v","./..."]),("python",["python","-m","pytest","-v","tests"]),("cargo",["cargo","test","--lib"]),("bash",["bash","bin/bats","--formatter","tap","test/formatter.bats"]),("git",["git","log","-20","--oneline"])]]
+    # Use the actual pinned Node reporter on a newly generated benign test fixture to
+    # qualify native TAP grammar/receipts; these are separate from all 120 corpus captures.
+    with tempfile.TemporaryDirectory(prefix="atlas-edge-node-") as td:
+        for failed in (False,True):
+            code="const {test}=require('node:test');const assert=require('node:assert/strict');\n"+"\\n".join([])
+            code+="\n".join(f"test('synthetic case {i}',()=>assert.equal({i},{i+1 if failed and i==70 else i}));" for i in range(1,101))
+            fn=P(td)/"demo.test.cjs";fn.write_text(code)
+            argv=["node","--test","--test-reporter=tap","demo.test.cjs"]
+            result=subprocess.run(argv,cwd=td,capture_output=True,timeout=30)
+            assert result.returncode==int(failed) and not result.stderr
+            assert eligible(result.stdout) is None
+            cases.append(("edge-native-node-tap-"+("fail" if failed else "pass"),result.stdout,result.returncode,argv,"tests","native_command_capture"))
     def one(c):
         i,b,e,a,s,k=c
         _,st=facts(b,s);row={"id":i,"argv":a,"raw_sha256":sha(b),"raw_bytes":len(b),"exit":e,"stratum":s,"kind":k,"rubric":st}
@@ -117,7 +129,7 @@ def edge_rows(arm,tools,tok):
         rev=[one(c) for c in reversed(cases[1:3])]
         fields=("status","reason","body_exact_raw","initial_visible","initial_diagnostic_visible","full_original_status","adapter_exit")
         prior={r["id"]:r for r in rows}
-        parity=all(all(r.get(f)==prior[r["id"]].get(f) for f in fields) for r in rev)
+        parity=all(r["status"]=="measured" and prior[r["id"]]["status"]=="measured" and all(r.get(f)==prior[r["id"]].get(f) for f in fields) for r in rev)
     return {"arm":arm,"synthetic_only":True,"invalid_utf8_admission_rejected":True,"rows":rows,"l0_cold_reverse_parity":parity}
 def main():
     a=argparse.ArgumentParser();a.add_argument("--arm",required=True);a.add_argument("--tools",required=True);a.add_argument("--mode",choices=["edge","real"],required=True);a.add_argument("--raw-dir");a.add_argument("--out",required=True);args=a.parse_args()
