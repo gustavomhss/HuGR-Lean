@@ -31,7 +31,7 @@ jobs:
           readme=pathlib.Path('README.md').read_text()
           old=git('show',base+':README.md')
           new_section=readme.split('### Engineering-task economy (exploratory)\n',1)[1].split('\n## Where it works\n',1)[0]
-          assert readme.replace('### Engineering-task economy (exploratory)\n'+new_section,'').strip() == old
+          assert readme.replace('\n### Engineering-task economy (exploratory)\n'+new_section,'').strip() == old
           pins={
               'dot-native-matched':'b1010713f544f20f604f9d89fa6f314967b79c71',
               'dot-initial-context':'3d54afe06f101d6a9d34025d79c89d50856373c3',
