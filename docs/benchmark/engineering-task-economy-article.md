@@ -110,7 +110,7 @@ RTK has a substantial advantage without extra recovery. If the omitted failure d
 
 The result also depends on the workload. For R04, RTK remained cheaper than Lean CLI under failure recovery: 2,292 versus 2,980 proxy tokens across four captured sequences. For R05, the ordering reversed: 4,514 versus 3,669. Those R04/R05 numbers cover capture-backed portions only, not the agents' complete task exchanges.
 
-When every original output was required, Raw was cheapest for these fixed sequences. Additional recovery also exceeded some historical retrieval-call budgets.
+When every original output was required, Raw had the lowest aggregate proxy cost within each of the three completed-trace groups (the successful #325 traces, R04 and R05). On the separate interrupted #325 prefix, Raw and both Lean views tied at 4,814 proxy tokens; RTK was 4,923. Additional recovery also exceeded some historical retrieval-call budgets.
 
 Aggressive reduction may be economical when omitted information is irrelevant; conservative presentation can be cheaper when it must be recovered. Raw can win when essentially everything is required.
 
