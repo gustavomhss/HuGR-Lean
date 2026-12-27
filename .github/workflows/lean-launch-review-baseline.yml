@@ -1,0 +1,54 @@
+name: Review controls for exact installed base and original candidate
+on:
+  push:
+    branches: [codex/lean-launch-bats-preservation]
+    paths: ['.github/workflows/lean-launch-review-baseline.yml','scripts/agent-tasks/lean-launch-bats/review-regressions.py']
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: base
+            ref: d0518999bdf4c6414a072c5cf52c20af04e8bb92
+          - mode: current
+            ref: 4b970929a28e52cfc340c5b0268a7219e9d02458
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ matrix.ref }}
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Exact frozen archive
+        working-directory: baseline
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ matrix.ref }}"
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          mkdir "$RUNNER_TEMP/review-pack" "$RUNNER_TEMP/review-consumer"
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/review-pack"
+          sha256sum "$RUNNER_TEMP/review-pack/"*.tgz
+          npm install --prefix "$RUNNER_TEMP/review-consumer" --ignore-scripts --no-audit --no-fund --package-lock=false "$RUNNER_TEMP/review-pack/"*.tgz
+      - name: Exact installed control in isolated network namespace
+        run: |
+          # NODE_ENV convention is data; record any runtime reads from the actual
+          # implementation instead of assuming all NODE_* are safe.
+          if git -C baseline grep -n NODE_ENV -- src; then echo 'NODE_ENV referenced in runtime'; else echo 'No NODE_ENV runtime references'; fi
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" env -i PATH="$PATH" HOME="$RUNNER_TEMP" LANG=C.UTF-8 LEAN_DIAG_PARENT_NS="$(readlink /proc/self/ns/net)" python3 -B scripts/agent-tasks/lean-launch-bats/review-regressions.py --cli "$RUNNER_TEMP/review-consumer/node_modules/.bin/hugr-lean" --mode "${{ matrix.mode }}" --out "$RUNNER_TEMP/review-controls.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lean-review-${{ matrix.mode }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/review-controls.json
+          if-no-files-found: warn
+          retention-days: 90
