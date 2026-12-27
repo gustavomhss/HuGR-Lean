@@ -3,10 +3,12 @@
 See the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
 for verified archive identities. Dated sections describe each release.
 
-## Unreleased
+## 0.16.3 — 2026-12-27 (candidate, unpublished)
 
 - Qualify one native-launch archive for Linux x64 and arm64 with an explicit glibc 2.39 boundary; unsupported libc/architecture retains native execution. Preserve existing macOS and standalone routes.
 - Preserve exported Bash functions, opaque inherited environment bytes and custom shell identity in the Linux process launcher; avoid recursive helper file aliases during native PATH fallback; unqualified or unavailable preserving entries keep native execution instead of losing state. The installed matching helper retains existing qualified capture.
+
+- Prepare exact native source/relink delivery metadata, original and modified-library relink instructions, and separate embedded-component notices. Publication remains blocked pending authorized durable delivery and license review.
 
 ## 0.16.2 — 2026-12-24
 

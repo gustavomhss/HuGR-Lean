@@ -31,9 +31,9 @@ class Admission(unittest.TestCase):
         package["scripts"].update(m.REVIEWED_TEST_SCRIPTS)
         return package,lock
 
-    def compare(self,package,lock,installed=None):
+    def compare(self,package,lock,installed=None,notice=None):
         current={"package.json":encode(package),"package-lock.json":encode(lock)}
-        return m.compare_manifests(self.historical,current,current["package.json"] if installed is None else installed)
+        return m.compare_manifests(self.historical,current,current["package.json"] if installed is None else installed,notice)
 
     def test_historical_exact(self):
         p=json.loads(self.historical["package.json"])
@@ -47,8 +47,30 @@ class Admission(unittest.TestCase):
 
     def test_current_candidate(self):
         p,l=[json.loads((ROOT/name).read_bytes()) for name in ("package.json","package-lock.json")]
-        receipt=self.compare(p,l)
+        receipt=self.compare(p,l,notice=(ROOT/"NOTICE").read_bytes())
         self.assertEqual(receipt["candidateVersion"],p["version"])
+        self.assertEqual(receipt["licenseMode"],"exact native notice candidate")
+
+    def test_exact_native_notice_metadata_is_not_general_license_admission(self):
+        p,l=self.proposed(m.NATIVE_NOTICE_VERSION)
+        n=(ROOT/"NOTICE").read_bytes()
+        self.assertEqual(m.digest(n),m.NATIVE_NOTICE_SHA256)
+        p["license"]=l["packages"][""]["license"]=m.NATIVE_NOTICE_LICENSE
+        self.assertEqual(self.compare(p,l,notice=n)["licenseMode"],"exact native notice candidate")
+        for wrong in (None,n+b" ",n.replace(b"PUBLICATION HOLD",b"PUBLICATION APPROVED")):
+            with self.assertRaisesRegex(AssertionError,"exact candidate version and notice"):
+                self.compare(p,l,notice=wrong)
+        l["packages"][""]["license"]="MIT"
+        with self.assertRaisesRegex(AssertionError,"lockfile changed"):
+            self.compare(p,l,notice=n)
+        l["packages"][""]["license"]=m.NATIVE_NOTICE_LICENSE
+        p["version"]=l["version"]=l["packages"][""]["version"]="99.0.0"
+        with self.assertRaisesRegex(AssertionError,"exact candidate version and notice"):
+            self.compare(p,l,notice=n)
+        p,l=self.proposed()
+        p["license"]="GPL-3.0-only"
+        with self.assertRaisesRegex(AssertionError,"outside release"):
+            self.compare(p,l,notice=n)
 
     def test_unapproved_manifest_fields(self):
         for edit in (
@@ -346,6 +368,7 @@ class FrozenSourceAdmission(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="lean-source-admission-") as temporary:
             package = Path(temporary)
             (package/"package.json").write_bytes((ROOT/"package.json").read_bytes())
+            (package/"NOTICE").write_bytes((ROOT/"NOTICE").read_bytes())
             # Source-gate unit test only: these hashes are not executable proof.
             # A separate preflight checks frozen_sources against the actual build.
             for name in freeze["sourceHashes"]:
@@ -355,6 +378,11 @@ class FrozenSourceAdmission(unittest.TestCase):
                     compiled.write_bytes(b"// source-admission test placeholder\n")
             lean = package/"dist/cli/index.js"
             receipt = proof.frozen_sources(lean,True)
+            self.assertEqual(receipt["releaseManifestComparison"]["licenseMode"],"exact native notice candidate")
+            (package/"NOTICE").write_bytes((ROOT/"NOTICE").read_bytes()+b" ")
+            with self.assertRaisesRegex(AssertionError,"installed native notice differs"):
+                proof.frozen_sources(lean,True)
+            (package/"NOTICE").write_bytes((ROOT/"NOTICE").read_bytes())
             self.assertEqual(receipt["releaseCLIComparison"]["mode"],m.NATIVE_LAUNCH_MODE)
             self.assertEqual(receipt["releaseCLIComparison"]["rawEntryMode"],"verified-recovery-configurable-retention")
             self.assertTrue(receipt["allFrozenNonManifestAndNonEntrySourceHashesMatch"])

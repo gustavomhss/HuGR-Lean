@@ -17,7 +17,13 @@ REVIEWED_TEST_SCRIPTS = {
 def digest(body):
     return hashlib.sha256(body).hexdigest()
 
-def compare_manifests(historical, current, installed):
+# Exact prospective metadata for the reviewed native static candidate.
+# The original MIT source/codec and all dependency/configuration pins remain.
+NATIVE_NOTICE_VERSION = "0.16.3"
+NATIVE_NOTICE_LICENSE = "SEE LICENSE IN NOTICE"
+NATIVE_NOTICE_SHA256 = "d836c3bb66c1a36f3176ae12917e07e57e8611606a5a64fef254d6bb13e9c174"
+
+def compare_manifests(historical, current, installed, notice=None):
     """Admit version identities, reviewed test scripts and the fixed MCP ownership marker."""
     assert installed == current["package.json"], "installed manifest differs from candidate"
     old = json.loads(historical["package.json"])
@@ -36,15 +42,22 @@ def compare_manifests(historical, current, installed):
         script_mode = "reviewed partition"
     if "mcpName" in new:
         expected["mcpName"] = "io.github.gustavomhss/hugr-lean"
-    assert new == expected, "manifest changed outside release version / reviewed test entrypoints / MCP name"
+    license_mode = "historical"
+    if new.get("license") == NATIVE_NOTICE_LICENSE:
+        assert version == NATIVE_NOTICE_VERSION and notice is not None and digest(notice) == NATIVE_NOTICE_SHA256, "native license metadata requires exact candidate version and notice"
+        expected["license"] = NATIVE_NOTICE_LICENSE
+        license_mode = "exact native notice candidate"
+    assert new == expected, "manifest changed outside release version / reviewed test entrypoints / MCP name / exact native notice"
     assert old_lock["version"] == old_lock["packages"][""]["version"] == old["version"]
     assert old_lock["name"] == old_lock["packages"][""]["name"] == old["name"]
     expected_lock = copy.deepcopy(old_lock)
     expected_lock["version"] = version
     expected_lock["packages"][""]["version"] = version
-    assert new_lock == expected_lock, "lockfile changed outside root version identities"
+    if license_mode == "exact native notice candidate":
+        expected_lock["packages"][""]["license"] = NATIVE_NOTICE_LICENSE
+    assert new_lock == expected_lock, "lockfile changed outside root version identities / exact native notice"
     return {"historicalVersion":old["version"], "candidateVersion":version,
-            "testScriptMode":script_mode, "installedManifestMatchesCandidate":True,
+            "testScriptMode":script_mode, "licenseMode":license_mode, "installedManifestMatchesCandidate":True,
             "historicalHashes":{k:digest(v) for k,v in historical.items()},
             "candidateHashes":{k:digest(v) for k,v in current.items()},
             "scope":"prospective packaging metadata only; no transfer of historical model qualification"}
@@ -58,7 +71,11 @@ def verify_release_manifests(repository, freeze, installed_manifest):
         assert digest(body) == freeze["sourceHashes"][name], "historical manifest identity differs: "+name
         historical[name] = body
         current[name] = (Path(repository)/name).read_bytes()
-    return compare_manifests(historical,current,Path(installed_manifest).read_bytes())
+    notice = None
+    if json.loads(current["package.json"]).get("license") == NATIVE_NOTICE_LICENSE:
+        notice = (Path(repository)/"NOTICE").read_bytes()
+        assert (Path(installed_manifest).parent/"NOTICE").read_bytes() == notice, "installed native notice differs"
+    return compare_manifests(historical,current,Path(installed_manifest).read_bytes(),notice)
 
 # Independently reviewed, exact two-hunk CLI delta in #217 candidate 28c54590.
 # The default historical proof still admits only all 17 exact original hashes.
