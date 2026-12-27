@@ -33,7 +33,8 @@ async function sandbox(t: TestContext, variables: NodeJS.ProcessEnv = {}) {
   });
   function start(args: string[]) {
     const child = spawn(process.execPath, [cli, ...args], { cwd: directory,
-      env: { ...process.env, HOME: directory, USERPROFILE: directory, ...variables }, stdio: ["pipe", "pipe", "pipe"], timeout: 15_000 });
+      // node:test injects its own child-process protocol. Normal host proof must not inherit that test-only setting.
+      env: { ...process.env, NODE_TEST_CONTEXT: undefined, HOME: directory, USERPROFILE: directory, ...variables }, stdio: ["pipe", "pipe", "pipe"], timeout: 15_000 });
     children.push(child);
     const out: Buffer[] = [], err: Buffer[] = [];
     child.stdout.on("data", (chunk: Buffer) => out.push(chunk));
@@ -230,6 +231,18 @@ test("launch native fallback preserves extra descriptors and executes Bash start
   const invoke = 'export LEAN_STARTUP_JOURNAL="$2"; BASH_ENV="$1" exec bash -c "printf child"';
   exact(await run(["launch", "--", "/bin/bash", "-c", invoke, "-", startup, journal]), "child");
   assert.equal(await readFile(journal, "utf8"), "once\n");
+});
+
+test("launch keeps an explicit Node runtime context native rather than capturing", { skip: process.platform !== "linux" || !("execve" in process) }, async t => {
+  const variables: NodeJS.ProcessEnv = { SHELL: "/bin/bash", LC_ALL: "C", NODE_TEST_CONTEXT: "synthetic-context",
+    SHELLOPTS: undefined, BASHOPTS: undefined, NODE_OPTIONS: undefined };
+  const { directory, run } = await sandbox(t, variables);
+  variables.PATH = [directory, dirname(process.execPath), "/usr/bin", "/bin"].join(delimiter);
+  await writeFile(join(directory, "cargo"), "#!/bin/sh\nprintf '%s' '" + cargo + "'\n", { mode: 0o700 });
+  const driver = "const p=require('node:child_process').spawnSync('bash',['-c','cargo build']);process.stdout.write(p.stdout);process.stderr.write(p.stderr);process.exitCode=p.status";
+  exact(await run(["launch", "--", process.execPath, "-e", driver]), cargo);
+  const store = new RawStore({ directory: join(directory, ".cache", "hugr-lean", "raw") });
+  assert.deepEqual(await store.list(), []);
 });
 
 test("compiled version and doctor report package facts from an isolated cwd", async (t) => {

@@ -5,12 +5,11 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { tokenizeCommand } from "../core/command.js";
 import { currentActivation, globalDirectory } from "./global.js";
-import { resolveProgram, shimDirectory, supportsProcessReplacement } from "./launch.js";
+import { launchEntryPaths, resolveProgram, supportsProcessReplacement } from "./launch.js";
 
 const license = fileURLToPath(new URL("../../LICENSE", import.meta.url));
 const flags = "rg -n --no-heading --with-filename --color=never Software";
-const launchPath = (name: "shell" | "bash" | "sh", dash: boolean) =>
-  fileURLToPath(new URL(name, shimDirectory(name, dash)));
+
 
 type Route = "SHELL" | "PATH bash" | "PATH sh";
 type Report = {
@@ -46,11 +45,12 @@ export async function diagnoseAgent(): Promise<Report> {
   const entry = inherited && isAbsolute(inherited) && await realpath(inherited).catch(() => undefined) === collector
     ? collector : inherited;
   type Candidate = [Route, string | undefined, string[]];
+  const launchPaths = launchEntryPaths();
   const candidates: Candidate[] = [
     ["SHELL", entry, [join(root, "shell/bash"), join(root, "shell/zsh"),
-      collector, launchPath("shell", true), launchPath("shell", false)]],
+      collector, ...launchPaths.shell]],
     ...(["bash", "sh"] as const).map((name): Candidate =>
-      [`PATH ${name}`, resolveProgram(name, paths), [join(root, "bin", name), launchPath(name, true), launchPath(name, false)]]),
+      [`PATH ${name}`, resolveProgram(name, paths), [join(root, "bin", name), ...launchPaths[name]]]),
   ];
   // Only exercise a known Lean entry. Never run an arbitrary SHELL value or turn Lean on for the probe.
   const match = candidates.find(([, path, known]) => path && isAbsolute(path) && known.includes(path));
