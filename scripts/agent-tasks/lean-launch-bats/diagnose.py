@@ -11,6 +11,8 @@ def run(argv,cwd,env):
 def summarize(p,root):
     stderr=p.stderr.decode(errors="replace").replace(str(root),"<bats-source>")
     safe=[l[:250] for l in stderr.splitlines() if re.search(r"(?i)(command not found|no such file|not found|error|failed|warning)",l)]
+    stdout=p.stdout.decode(errors="replace").replace(str(root),"<bats-source>")
+    safe += [l[:250] for l in stdout.splitlines() if re.search(r"(?i)^(not ok|#.*(?:failed|error|not found|line ))",l)][:12]
     return {"exit":p.returncode,"stdout_bytes":len(p.stdout),"stdout_sha256":digest(p.stdout),"stderr_bytes":len(p.stderr),"stderr_sha256":digest(p.stderr),"diagnostic":safe[:8]}
 def main():
     a=argparse.ArgumentParser();a.add_argument("--cli",required=True);a.add_argument("--source",required=True);a.add_argument("--out",required=True);args=a.parse_args()
@@ -18,7 +20,8 @@ def main():
     assert not any(x.split()[1]=="00000000" for x in open("/proc/net/route").read().splitlines()[1:] if len(x.split())>1)
     cwd=P(args.source);cli=P(args.cli)
     with tempfile.TemporaryDirectory(prefix="lean-bats-diag-") as td:
-        env={"PATH":os.environ["PATH"],"SHELL":"/bin/bash","HOME":td,"LANG":"C.UTF-8","XDG_CACHE_HOME":td+"/cache","XDG_CONFIG_HOME":td+"/config","XDG_DATA_HOME":td+"/data"}
+        P(td+"/tmp").mkdir()
+        env={"PATH":os.environ["PATH"],"HOME":td,"LANG":"C.UTF-8","LC_ALL":"C.UTF-8","NO_COLOR":"1","TERM":"dumb","CI":"1","TMPDIR":td+"/tmp","XDG_CACHE_HOME":td+"/cache","XDG_CONFIG_HOME":td+"/config","XDG_DATA_HOME":td+"/data","XDG_STATE_HOME":td+"/state","DO_NOT_TRACK":"1"}
         git=lambda *args:run(["git",*args],cwd,env)
         assert git("rev-parse","HEAD").stdout.decode().strip()==PIN and not git("status","--porcelain").stdout
         pairs={"raw":summarize(run(CMD,cwd,env),cwd),"launch":summarize(run([str(cli),"launch","--",*CMD],cwd,env),cwd)}
@@ -43,10 +46,11 @@ def main():
         r=run([str(cli),"launch","--","/bin/bash","-c",FUNC+"exec /bin/bash -c 'exec /usr/bin/env -0'"],cwd,env)
         presence["launch_absolute_boundary"]={"exit":r.returncode,"function_key_present":any(x.startswith(KEY) for x in r.stdout.split(b"\0"))}
         obj={"source":PIN,"raw_and_launch":pairs,"function_controls":checks,"function_environment_presence":presence,"bats_source_unchanged":not git("status","--porcelain").stdout,"new_model_calls":0}
+    P(args.out).write_text(json.dumps(obj,sort_keys=True,indent=2)+"\n")
+    print("BATS BASE OBSERVATIONS "+json.dumps(obj,sort_keys=True,separators=(",",":")),flush=True)
     assert pairs["raw"]["exit"]==0
     assert pairs["launch"]["exit"]==127
     assert checks["raw_path"]["sentinel_executed"] and not checks["launch_path"]["sentinel_executed"] and checks["launch_absolute_control"]["sentinel_executed"]
     assert presence["native_env"]["function_key_present"] and not presence["dash_boundary"]["function_key_present"] and not presence["launch_path_boundary"]["function_key_present"] and presence["launch_absolute_boundary"]["function_key_present"]
-    P(args.out).write_text(json.dumps(obj,sort_keys=True,indent=2)+"\n")
-    print("BATS BASE FAIL "+json.dumps(obj,sort_keys=True,separators=(",",":")),flush=True)
+    print("BATS BASE FAIL qualified",flush=True)
 if __name__=="__main__":main()

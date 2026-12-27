@@ -27,12 +27,13 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/bats-source"
           git -C "$RUNNER_TEMP/bats-source" init
-          git -C "$RUNNER_TEMP/bats-source" -c credential.helper= fetch --no-tags --depth=1 https://github.com/bats-core/bats-core.git 713504bc0224a19b3d7c7958c18dc07f64f54b44
+          git -C "$RUNNER_TEMP/bats-source" -c credential.helper= fetch --no-tags --depth=21 https://github.com/bats-core/bats-core.git 713504bc0224a19b3d7c7958c18dc07f64f54b44
           git -C "$RUNNER_TEMP/bats-source" checkout --detach FETCH_HEAD
       - name: Offline independent base-fail diagnosis and native controls
         run: |
           sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" env -i PATH="$PATH" HOME="$RUNNER_TEMP" LANG=C.UTF-8 LEAN_DIAG_PARENT_NS="$(readlink /proc/self/ns/net)" python3 -B scripts/agent-tasks/lean-launch-bats/diagnose.py --cli "$RUNNER_TEMP/lean-consumer/node_modules/.bin/hugr-lean" --source "$RUNNER_TEMP/bats-source" --out "$RUNNER_TEMP/bats-base.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
         with:
           name: lean-bats-base-${{ github.run_id }}
           path: ${{ runner.temp }}/bats-base.json
