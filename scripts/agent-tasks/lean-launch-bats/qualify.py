@@ -55,7 +55,8 @@ def main():
                 native=run([str(cli),"launch","--",*CMD],cwd,env)
                 p=run([str(cli),"launch","--","node","-e","process.stdout.write(JSON.stringify({shell:process.env.SHELL||null,path:process.env.PATH}))"],cwd,env)
                 got=json.loads(p.stdout)
-                fallback.append({"mode":mode,"same_native":(native.returncode,native.stdout,native.stderr)==(raw.returncode,raw.stdout,raw.stderr),"no_new_activation":got=={"shell":None,"path":env["PATH"]}})
+                after_list=run([str(cli),"raw","list"],cwd,env)
+                fallback.append({"mode":mode,"same_native":(native.returncode,native.stdout,native.stderr)==(raw.returncode,raw.stdout,raw.stderr),"no_new_activation":got=={"shell":None,"path":env["PATH"]},"receipt_count_unchanged":after_list.returncode==0 and len(json.loads(after_list.stdout))==1})
         finally:manifest.write_bytes(lock)
         obj["fallback_controls"]=fallback;obj["manifest_restored"]=manifest.read_bytes()==lock;obj["source_unchanged"]=not git("status","--porcelain").stdout
         obj["new_model_calls"]=0
@@ -63,6 +64,6 @@ def main():
     print("BATS CANDIDATE "+json.dumps(obj,sort_keys=True,separators=(",",":")),flush=True)
     assert raw.returncode==0 and obj["exact_streams_exit"] and obj["activation_verified"] and obj["function_contract"]["exact"] and obj["no_receipt_for_native_passthrough"]
     assert obj["positive_capture"]["reduced"] and obj["positive_capture"]["exact_recall"] and obj["positive_capture"]["receipt_count"]==1
-    assert all(x["same_native"] and x["no_new_activation"] for x in fallback) and obj["manifest_restored"] and obj["source_unchanged"]
+    assert all(x["same_native"] and x["no_new_activation"] and x["receipt_count_unchanged"] for x in fallback) and obj["manifest_restored"] and obj["source_unchanged"]
     print("BATS CANDIDATE qualified: same raw bytes/exit, active helper, native unsafe fallback, positive capture + exact recall, missing/incompatible controls",flush=True)
 if __name__=="__main__":main()

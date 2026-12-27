@@ -245,6 +245,27 @@ test("launch keeps an explicit Node runtime context native rather than capturing
   assert.deepEqual(await store.list(), []);
 });
 
+test("launch preserves an inherited ignored signal at the native alias", { skip: process.platform !== "linux" || !("execve" in process) }, async t => {
+  const { run } = await sandbox(t, { SHELL: "/bin/bash", LC_ALL: "C", SHELLOPTS: undefined, BASHOPTS: undefined,
+    PATH: [dirname(process.execPath), "/usr/bin", "/bin"].join(delimiter) });
+  const command = "trap '' PIPE; exec bash -c 'kill -s PIPE $; printf survived'";
+  exact(await run(["launch", "--", "/bin/bash", "-c", command]), "survived");
+});
+
+test("launch does not select a different executable when its native target loses permission", { skip: process.platform !== "linux" || !("execve" in process) }, async t => {
+  const variables: NodeJS.ProcessEnv = { SHELL: "/bin/bash", LC_ALL: "C", SHELLOPTS: undefined, BASHOPTS: undefined };
+  const { directory, run } = await sandbox(t, variables);
+  variables.PATH = [directory, dirname(process.execPath), "/usr/bin", "/bin"].join(delimiter);
+  const fake = join(directory, "bash"), marker = join(directory, "unexpected-execution");
+  await writeFile(fake, "#!/bin/sh\nprintf unexpected > '" + marker + "'\n", { mode: 0o700 });
+  const driver = `const fs=require("node:fs"); fs.chmodSync(process.argv[1],0o600);
+    const p=require("node:child_process").spawnSync("bash",["-c","printf wrong"],{encoding:"utf8"});
+    process.stdout.write(JSON.stringify({status:p.status,stdout:p.stdout,denied:/Permission denied/i.test(p.stderr||""),executed:fs.existsSync(process.argv[2])}));`;
+  const result = await run(["launch", "--", process.execPath, "-e", driver, fake, marker]);
+  assert.equal(result.code, 0, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout.toString()), {status:126,stdout:"",denied:true,executed:false});
+});
+
 test("compiled version and doctor report package facts from an isolated cwd", async (t) => {
   const { directory, run } = await sandbox(t);
   const { version } = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));

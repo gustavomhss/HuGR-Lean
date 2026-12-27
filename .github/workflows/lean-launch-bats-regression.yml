@@ -1,0 +1,46 @@
+name: Lean launch preservation mutation and Linux general suite
+on:
+  push:
+    branches: [codex/lean-launch-bats-preservation]
+    paths: ['src/cli/launch.ts','src/cli/kubectl-bootstrap.ts','src/cli/agent-check.ts','tests/cli.test.ts','.github/workflows/lean-launch-bats-regression.yml']
+permissions:
+  contents: read
+jobs:
+  mutation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Reject unsafe launch guard mutation and restore exact source
+        run: |
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" env -i PATH="$PATH" HOME="$HOME" LANG=C.UTF-8 CI=1 node scripts/agent-tasks/lean-launch-bats/mutation.mjs
+          git diff --exit-code -- src/cli/kubectl-bootstrap.ts
+  general:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Native local proof prerequisites
+        run: |
+          if ! command -v strace >/dev/null || ! command -v rg >/dev/null || ! test -x /usr/bin/ruby || ! test -x /bin/zsh; then
+            sudo apt-get update -qq
+            sudo apt-get install -y strace ripgrep ruby zsh
+          fi
+      - name: Complete Linux general partition, structure, typecheck and build with local loopback only
+        run: |
+          sudo -n unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$1" --regid="$2" --clear-groups env -i PATH="$3" HOME="$4" LANG=C.UTF-8 CI=1 LEAN_DIAG_PARENT_NS="$5" bash scripts/agent-tasks/lean-launch-bats/general-check.sh
+          ' bash "$(id -u)" "$(id -g)" "$PATH" "$HOME" "$(readlink /proc/self/ns/net)"

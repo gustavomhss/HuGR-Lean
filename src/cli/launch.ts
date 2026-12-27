@@ -1,6 +1,6 @@
 import { accessSync, constants, readFileSync, realpathSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { chmod, copyFile, link, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { chmod, copyFile, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { endianness, userInfo } from "node:os";
 import { delimiter, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -88,8 +88,8 @@ async function stageNativeLaunchShims(): Promise<void> {
     for (const name of nativeNames) {
       const path = nativePath(name), pending = join(staging, name);
       await mkdir(nativeDirectory(name), { recursive: true });
-      // A single relocatable executable; preserve hardlinks where the package filesystem supports them.
-      try { await link(helper, pending); } catch { await copyFile(helper, pending); }
+      // npm archives must contain actual files: npm install can omit hardlink aliases.
+      await copyFile(helper, pending);
       await chmod(pending, 0o755);
       await rename(pending, path);
     }
