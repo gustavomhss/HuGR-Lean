@@ -1,4 +1,4 @@
-name: Engineering-task economy article verification
+name: Engineering-task economy article final-review verification
 on:
   push:
     branches: [codex/lean-engineering-task-economy-article-ci]
@@ -13,12 +13,12 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 18e4fcf4429eb0773f33709f9164fe1d9bd1ce7c
+          ref: 1cf22dff18f88d8eb5db59ddb61b2509ab5bff97
           fetch-depth: 0
           persist-credentials: false
       - name: Validate exact documentation delta, disclosures and source figures
         env:
-          CANDIDATE_SHA: 18e4fcf4429eb0773f33709f9164fe1d9bd1ce7c
+          CANDIDATE_SHA: 1cf22dff18f88d8eb5db59ddb61b2509ab5bff97
           BASE_SHA: d0518999bdf4c6414a072c5cf52c20af04e8bb92
         run: |
           python3 - <<'PY'
@@ -27,6 +27,7 @@ jobs:
               return subprocess.check_output(['git',*args],text=True).strip()
           head=os.environ['CANDIDATE_SHA']; base=os.environ['BASE_SHA']
           assert git('rev-parse','HEAD')==head
+          assert git('diff','--name-only','18e4fcf4429eb0773f33709f9164fe1d9bd1ce7c',head).splitlines()==['docs/benchmark/engineering-task-economy-article.md']
           path='docs/benchmark/engineering-task-economy-article.md'
           assert git('diff','--name-status',base,head).splitlines()==['M\tCHANGELOG.md','A\t'+path]
           article=pathlib.Path(path).read_text()
@@ -90,6 +91,13 @@ jobs:
               assert round(100*(total-unknown)/total,1)==(84.8 if study=='325' else 18.0)
           causality=json.loads(evidence('dot-native-matched','causal-prefix.json'))
           assert causality['raw']==causality['lean-cli']==causality['lean-mcp']
+          # Final-review clarification is checked against the original sealed replay.
+          for group in ('325_success','326_R04','326_R05'):
+              vals={a:x['full_raw']['conditional_total_with_recovery_requests'] for a,x in replay['summary'][group]['arms'].items()}
+              assert vals['raw']<min(vals[a] for a in ('rtk','lean-cli','lean-mcp'))
+          prefix=replay['summary']['325_failed']['arms']
+          assert {a:x['full_raw']['conditional_total_with_recovery_requests'] for a,x in prefix.items()}=={'raw':4814,'rtk':4923,'lean-cli':4814,'lean-mcp':4814}
+          assert 'lowest aggregate proxy cost in each completed group' in article and '4,814 proxy tokens; RTK reached 4,923' in article
           print('Exact article candidate '+head+'; disclosure, two-file doc scope, five report links and all key figures verified.')
           PY
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -101,7 +109,7 @@ jobs:
           npm run structure
           npm run typecheck
       - name: Check architecture, ledger and relevant docs
-        run: node --import tsx --test tests/architecture-ledger.test.ts
+        run: node --import tsx --test tests/documentation-current.test.ts tests/architecture-ledger.test.ts
       - name: Build and preservation mutation probe
         run: |
           npm run build
