@@ -378,10 +378,17 @@
   "limits": [
     "Linux x64 glibc only",
     "No root/setuid/capability or secure-execution qualification",
-    "Independent source review resolved C8 oracle; no release or security approval",
+    "Independent technical review approved scoped C8r; no P0–P2 remaining, no release or security approval",
     "No canonical multi-platform/research suite run",
     "No static-runtime license/distribution qualification",
     "General curl suite failure remains"
   ],
-  "new_model_calls": 0
+  "new_model_calls": 0,
+  "independent_review": {
+    "scope": "exact C8r Linux x64/glibc",
+    "disposition": "technical scope approved",
+    "remaining_p0_p2": 0,
+    "release_approved": false,
+    "full_general_green": false
+  }
 }

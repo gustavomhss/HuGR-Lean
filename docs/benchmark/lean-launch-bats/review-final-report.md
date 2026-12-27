@@ -41,7 +41,7 @@ All 5 matched diagnostic cases passed, preserving actual output/exit/PATH. This 
 - **58/58 focused tests**, 33 CLI + 13 shell + 12 recall/profile, no skips/failures. Extra Node test-runner environment presence control also passed.
 - [Matched baseline 52157529072](https://github.com/gustavomhss/HuGR-Lean/actions/runs/52157529072): on this fixed synthetic review suite, base 8/25, C5 10/25, C7 21/25 (four long-component cases), C8r 25/25. These are targeted regression checks, not comparative product performance percentages.
 
-Versioned [final review evidence](review-c8r-final-evidence.json), [Bats evidence](bats-c8r-final-evidence.json), [matched base](review-matched-base.json), [C5](review-matched-c5.json), [C7](review-matched-c7.json), [libc oracle](path-oracle-evidence.json). The independent source review originally requested changes, resolved the additional C7 lookup issue and C8 oracle objection after the measured diagnostic, and found no further concrete runtime blockers on C8; not a general security, release or cross-platform approval.
+Versioned [final review evidence](review-c8r-final-evidence.json), [Bats evidence](bats-c8r-final-evidence.json), [matched base](review-matched-base.json), [C5](review-matched-c5.json), [C7](review-matched-c7.json), [libc oracle](path-oracle-evidence.json). The independent source review originally requested changes, resolved the additional C7 lookup issue and C8 oracle objection after the measured diagnostic, and approved the exact final C8r technical scope for Linux x64/glibc, with no remaining P0–P2 finding. The general suite remains red on the independently reproduced base curl failure; this is not a general security, release or cross-platform approval.
 
 ## Full-suite and mutations
 
