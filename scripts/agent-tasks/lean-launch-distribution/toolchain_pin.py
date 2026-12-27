@@ -26,7 +26,12 @@ def version_set(lock, arch):
                    "gcc-13-"+triplet, "cpp-13-"+triplet),
         "binutils": ("binutils", "binutils-common", "binutils-"+triplet),
     }
-    return {p:(s,lock["revisions"][s]) for s,ps in packages.items() for p in ps}
+    result={p:(s,lock["revisions"][s]) for s,ps in packages.items() for p in ps}
+    # x64 hosted images include Clang packages depending on the exact GCC
+    # Objective-C development revision. It belongs to official Universe.
+    # Keep those installed, rather than relaxing the no-removal constraint.
+    result.update({p:(s,lock["revisions"][s]) for p,s in lock["solver_dependencies"][arch].items()})
+    return result
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -55,7 +60,7 @@ def main():
         (root/"archives"/"partial").mkdir(parents=True)
         (root/"ubuntu.sources").write_text(
             "Types: deb\n"+f"URIs: {uri}\nSuites: noble noble-updates noble-security\n"
-            f"Components: main\nArchitectures: {dpkg_arch}\nSigned-By: {KEY}\n")
+            f"Components: {' '.join(lock['components'][a.arch])}\nArchitectures: {dpkg_arch}\nSigned-By: {KEY}\n")
         conf=root/"apt.conf"
         conf.write_text('Dir::Etc::Parts "-";\nDir::Etc::Main "-";\n'
             f'Dir::Etc::SourceList "{root/"ubuntu.sources"}";\nDir::Etc::SourceParts "-";\n'
@@ -93,7 +98,7 @@ def main():
             require(execute(["getconf","GNU_LIBC_VERSION"]).strip()==lock["libc"],"Libc version family changed")
             require(execute(["/usr/bin/cc","-dumpmachine"]).strip().replace("_","-")==triplet,"Compiler target differs")
             result={"schema":1,"arch":a.arch,"dpkg_arch":dpkg_arch,"official_uri":uri,"release":lock["release"],
-                    "lock_sha256":sha(LOCK),"source_revisions":lock["revisions"],"signed_indexes":indexes,
+                    "lock_sha256":sha(LOCK),"source_revisions":lock["revisions"],"components":lock["components"][a.arch],"signed_indexes":indexes,
                     "keyring_sha256":sha(KEY),"packages":rows,"apt_authenticated":True,"reinstalled":True}
             a.out.write_text(json.dumps(result,sort_keys=True,indent=2)+"\n")
             print("NATIVE SECURITY PIN "+json.dumps(result,separators=(",",":")),flush=True)

@@ -31,8 +31,18 @@ jobs:
     uses: ./.github/workflows/release-checks.yml
     with:
       candidate_sha: ${{ github.sha }}
-      macos_intel: false
+      # Match the last published release's recorded Intel general fallback.
+      # The same canonical archive is still independently consumed on both Mac architectures.
+      macos_intel: true
       linux_only: false
+  native:
+    needs: canonical
+    uses: ./.github/workflows/release-native-checks.yml
+    with:
+      candidate_sha: ${{ github.sha }}
+      archive_name: ${{ needs.canonical.outputs.archive_name }}
+      archive_sha256: ${{ needs.canonical.outputs.archive_sha256 }}
+      version: ${{ needs.canonical.outputs.version }}
   mutation:
     needs: freeze
     runs-on: ubuntu-24.04

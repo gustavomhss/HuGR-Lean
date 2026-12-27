@@ -36,3 +36,33 @@ preservation controls/mutations, source-kit independent readback. Any failure
 is preserved and blocks completion until explained and corrected. An Actions
 source kit is temporary qualification only. Final legal review and durable
 source/relink availability across distribution channels remain release gates.
+
+## Q1 preflight and operational correction (before Q2)
+
+The original historical CLI admission failed five of 24 checks specifically
+on the changed scoped dependency hashes (run 52164945153, job 161306319694).
+The new prospective mode admits precisely the previously complete MCP map or
+the complete independently sealed #337 map with three changed dependency
+hashes; unchanged historical freeze and source maps remain enforced. Mixing
+one or two old/new blobs is rejected. Gate Q1 passed 25 tests.
+
+Q1 (run 52165434590): ARM64 exact native build/relink passed. The x64
+authenticated APT solver refused 10 package removals with the unchanged
+`--no-remove` guard, before build or mutation tests. Main-only controlled
+simulation 52165748602 showed that the corresponding updated libobjc-13-dev
+was unavailable in main; official signed Universe is its published component.
+Simulation 52165864872 confirmed the exact same gcc-13 patched source version
+for that dependency and 27 upgrades, zero removals and zero new installs.
+Q2 includes this named x64 solver dependency in the lock and official signed
+Universe on x64 only; no guard relaxation or actual library revision change.
+
+The full general suite uses the last published release's documented Intel
+macOS allocation fallback (Q1's default macOS runner remained queued).
+The installed consumer matrix independently includes both macOS architectures.
+Q2 invokes both canonical reusable workflows, including the eight established
+native archive qualification lanes (Docker/curl, GH generic, two kubectl
+versions over Bash/Zsh, readable noise, readable reports). Their controlled
+local host mock, archived/public fixture retrieval and deterministic tests do
+not invoke external models. The only package archive for these and six
+installed consumers is the canonical pack, not the temporary general smoke
+archives. No publish job is invoked by the qualification workflow.

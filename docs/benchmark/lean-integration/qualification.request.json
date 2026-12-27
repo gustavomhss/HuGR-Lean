@@ -1,9 +1,12 @@
 {
-  "nonce": "integration-Q1",
+  "nonce": "integration-Q2",
   "base": "d0518999bdf4c6414a072c5cf52c20af04e8bb92",
   "launch": "3ace7d758b99fe059ab63ad387ec1e0e2f16fe21",
   "curl": "927ddc49b2a1d289b245a507883705692cb18564",
   "preflight": 52164945153,
+  "failed_q1": 52165434590,
+  "main_only_solver": 52165748602,
+  "universe_solver": 52165864872,
   "exact_toolchain_lock": {
     "schema": 1,
     "release": "noble",
@@ -17,8 +20,23 @@
       "glibc": "https://ubuntu.com/security/notices/USN-9923-1",
       "gcc-13": "https://ubuntu.com/security/notices/USN-9787-1",
       "binutils": "https://ubuntu.com/security/notices/USN-9794-1"
+    },
+    "components": {
+      "x64": [
+        "main",
+        "universe"
+      ],
+      "arm64": [
+        "main"
+      ]
+    },
+    "solver_dependencies": {
+      "x64": {
+        "libobjc-13-dev": "gcc-13"
+      },
+      "arm64": {}
     }
   },
-  "scope": "full canonical checks and same archive native qualification",
+  "scope": "both canonical reusable workflows, seven mutations, six same archive consumers, no publication",
   "publication": false
 }

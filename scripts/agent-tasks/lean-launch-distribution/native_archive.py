@@ -51,6 +51,7 @@ def validate_security(proof,arch):
     require(s.get("schema")==1 and s.get("arch")==arch and s.get("dpkg_arch")==ARCH[arch][0] and
             s.get("official_uri")==ARCH[arch][2] and s.get("release")==lock["release"] and
             s.get("lock_sha256")==facts(lock_bytes)["sha256"] and s.get("source_revisions")==lock["revisions"] and
+            s.get("components")==lock["components"][arch] and
             s.get("apt_authenticated") is True and s.get("reinstalled") is True,
             "Authenticated exact security pin absent/different")
     indexes=s.get("signed_indexes",{})
