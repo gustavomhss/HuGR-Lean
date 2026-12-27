@@ -115,3 +115,30 @@ proves ordinary child descriptors, runs the exact six focused positive/negative
 tests through the extracted general wrapper and the actual source smoke.
 No new general wave until this entrypoint preflight is green. The product,
 guards, tests, environment and non-Linux workflows remain unchanged.
+
+## Q4 exact archive and the GH caller
+
+Q4 52170457194 sealed the canonical package once and all six consumers passed.
+General partitions were green: Linux 3298/3290 pass/8 skips, macOS Intel
+3299/3240/59, Windows 3289/3040/249; retained 78/78, seven preservation
+mutations, both builders and source kit. The original run is correctly
+**failure**, 29/30 jobs green: GH synthetic process-launch/SHELL positive
+received 5823771 bytes, the complete fixture length, instead of a compact
+view. Original failure artifact 18000104861 retains exact archive provenance.
+
+Cross-run [52174095477](https://github.com/gustavomhss/HuGR-Lean/actions/runs/52174095477)
+downloaded the same Q4 archive and checked out exact source without rebuilding
+or repacking. Deliberately inherited FD3/142 reproduced the exact same failure.
+The FD-only ordinary caller passed the entire 49-case unmodified synthetic
+proof, including positive 5823771→6933 bytes with byte-exact recall, and
+explicit FD142 native fallback with exact original SHA. Both original
+preservation mutations failed red and restored green; both immutable public
+GH proofs passed. The archive digest and source were unchanged afterward.
+
+The prospective canonical GH steps now use the exact verified FD-only caller
+around the four existing fixture/mutation/public commands. No product,
+fixture, guard, toolchain, or archive change; all explicit negative tests are
+retained. Readback verifies the canonical wrapper bytes match the successful
+diagnostic, and audits original native artifacts plus the strictly same-archive
+GH run. The combined evidence is not a single all-green canonical workflow;
+a future actual release still requires its own exact canonical qualification.
