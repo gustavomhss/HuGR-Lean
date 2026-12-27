@@ -1,0 +1,22 @@
+name: Lean-Sift paired delivery independent CSV audit
+on:
+  push:
+    branches: [codex/lean-sift-recovery-economics]
+    paths: ['docs/benchmark/lean-sift-economics/results/**','docs/benchmark/lean-sift-economics/report.md','scripts/agent-tasks/lean-sift-economics/verify.py']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify no alteration of preregistered inputs or analysis controller
+        run: git diff --exit-code ede3fe69883c8f0abfb981da18abdb02d01b9c6d -- docs/benchmark/lean-sift-economics/protocol.md docs/benchmark/lean-sift-economics/source.json scripts/agent-tasks/lean-sift-economics/analyze.py .github/workflows/lean-sift-paired-economics.yml
+      - name: Verify versioned evidence and recompute every threshold from independent CSV
+        run: |
+          (cd docs/benchmark/lean-sift-economics/results && sha256sum -c SHA256SUMS)
+          python3 -B scripts/agent-tasks/lean-sift-economics/verify.py
