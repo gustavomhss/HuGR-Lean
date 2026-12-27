@@ -64,7 +64,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           bash -euc '
-            for path in /proc/$/fd/[0-9]*; do
+            for path in /proc/$$/fd/[0-9]*; do
               fd=${path##*/}
               [[ "$fd" =~ ^[0-9]+$ ]] || exit 9
               case "$fd" in 0|1|2) continue ;; esac
@@ -79,7 +79,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           bash -euc '
-            for path in /proc/$/fd/[0-9]*; do
+            for path in /proc/$$/fd/[0-9]*; do
               fd=${path##*/}
               [[ "$fd" =~ ^[0-9]+$ ]] || exit 9
               case "$fd" in 0|1|2) continue ;; esac

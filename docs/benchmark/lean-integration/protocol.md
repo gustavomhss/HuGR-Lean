@@ -98,3 +98,20 @@ filter or capture policy. Mac and Windows invocation remains unchanged.
 Q2's successful native toolchain/relink and source kit are recorded but
 not relabeled as Q3 evidence. Canonical artifacts must bind the exact Q3
 commit; rebuild from the same pinned authenticated revisions.
+
+## Q3 caller-script transcription error (before Q4)
+
+Q3 run 52169961545 Linux general did **not start**. Exact job
+161322587613 exited 9 while checking descriptor basenames: the committed YAML
+contained `/proc/$/fd/` instead of the diagnostic's `/proc/$$/fd/` at both
+call sites. This happened during string substitution, not in Lean's runtime
+or a test. Structure, typecheck, freeze, native builders, all seven mutations
+and retained partition ran independently; preserve their Q3 identities.
+
+The correction restores only these two literal Bash PID references. A separate
+preflight extracts the *actual committed* canonical YAML run blocks, hashes
+the file, validates both with real extra FD3/142 injected in a private parent,
+proves ordinary child descriptors, runs the exact six focused positive/negative
+tests through the extracted general wrapper and the actual source smoke.
+No new general wave until this entrypoint preflight is green. The product,
+guards, tests, environment and non-Linux workflows remain unchanged.
