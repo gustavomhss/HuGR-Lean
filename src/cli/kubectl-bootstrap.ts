@@ -329,35 +329,18 @@ static int native_exec(const char *target, char **argv) {
   return error == ENOENT ? 127 : 126;
 }
 
-// execvp's ENOEXEC fallback, applied to a single candidate rather than
-// re-searching PATH. A bare name from an empty PATH component must stay bare
-// (the script interpreter can observe the spelling of its script path).
-static int try_path_candidate(const char *candidate, char **argv) {
-  execve(candidate, argv, environ);
-  int error = errno;
-  if (error == ENOEXEC) {
-    size_t count = 0;
-    while (argv[count]) ++count;
-    char **script_argv = calloc(count + 2, sizeof(char *));
-    if (!script_argv) return ENOMEM;
-    script_argv[0] = "/bin/sh";
-    script_argv[1] = (char *)candidate;
-    for (size_t i = 1; i < count; ++i) script_argv[i+1] = argv[i];
-    execve("/bin/sh", script_argv, environ);
-    error = errno;
-    free(script_argv);
-  }
-  return error;
-}
-
-// Native search after metadata-free fallback. Keep unrelated PATH components:
-// only skip a candidate that actually resolves to one of our launch helpers.
-// In particular, a FILE symlink in an otherwise unrelated directory must not
-// re-execute the bridge forever. Preserve execvp's search and ENOEXEC behavior.
+// Metadata-free native lookup must skip FILE aliases to these helpers too,
+// but unrelated directories belong in the actual child's PATH. Delegate
+// search/error/ENOEXEC semantics to libc instead of reimplementing execvp.
+// Linux execvpe searches the calling process's PATH, not its envp argument.
 static int native_path_exec(const char *name, char **argv, const char *root) {
   const char *path = getenv("PATH");
   if (!path) path = "/usr/bin:/bin";
-  int denied = 0, error = ENOENT;
+  char *lookup = malloc(strlen(path) + 1);
+  char **original = NULL;
+  size_t envc = 0, offset = 0;
+  int count = 0, changed = 0, error = ENOMEM;
+  if (!lookup) goto failed;
   for (const char *start = path;;) {
     const char *end = strchr(start, ':');
     size_t len = end ? (size_t)(end - start) : strlen(start);
@@ -365,18 +348,40 @@ static int native_path_exec(const char *name, char **argv, const char *root) {
     char *prefix = component ? concat(component, "/") : NULL;
     char *candidate = len ? (prefix ? concat(prefix, name) : NULL) : strdup(name);
     free(component); free(prefix);
-    if (!candidate) { error = ENOMEM; break; }
-    if (!managed_target(candidate, root)) {
-      error = try_path_candidate(candidate, argv);
-      if (error == EACCES) denied = 1;
-      else if (error != ENOENT && error != ENOTDIR && error != ESTALE &&
-               error != ENODEV && error != ETIMEDOUT) { free(candidate); goto failed; }
-    }
+    if (!candidate) goto failed;
+    int managed = managed_target(candidate, root);
     free(candidate);
-    if (!end) { if (denied) error = EACCES; break; }
+    if (managed) changed = 1;
+    else {
+      if (count++) lookup[offset++] = ':';
+      memcpy(lookup + offset, start, len); offset += len;
+    }
+    if (!end) break;
     start = end + 1;
   }
+  lookup[offset] = 0;
+  if (!count) { error = ENOENT; goto failed; }
+  if (!changed) { free(lookup); return native_exec(name, argv); }
+
+  // Preserve every original envp byte (including duplicates) before any
+  // temporary lookup-only mutation. No child sees the filtered PATH.
+  while (environ[envc]) ++envc;
+  original = calloc(envc + 1, sizeof(char *));
+  if (!original) goto failed;
+  for (size_t i = 0; i < envc; ++i) {
+    original[i] = strdup(environ[i]);
+    if (!original[i]) goto failed;
+  }
+  if (setenv("PATH", lookup, 1) == 0) {
+    execvpe(name, argv, original);
+    error = errno;
+  } else error = errno;
 failed:
+  if (original) {
+    for (size_t i = 0; i < envc; ++i) free(original[i]);
+    free(original);
+  }
+  free(lookup);
   dprintf(STDERR_FILENO, "%s: %s\n", name, strerror(error));
   return error == ENOENT ? 127 : 126;
 }

@@ -69,6 +69,25 @@ def inner(case, arm, wd):
         if arm=="raw":return run([b"/usr/bin/env",*argv],clean,cwd)
         clean[b"PATH"]=os.fsencode(str(P(os.fsdecode(target)).parent)+":")+clean[b"PATH"]
         return run(argv,clean,cwd,timeout=2,executable=target)
+    if case in ("denied-path","denied-then-genuine"):
+        # A distinct non-executable candidate cannot be confused with our
+        # helper. Native search either continues to the next genuine path
+        # or returns EACCES (126) if none succeeds.
+        ds=[cwd/"permission-alias",cwd/"permission-denied",cwd/"permission-genuine"]
+        for d in ds:
+            d.mkdir(exist_ok=True)
+            f=d/"bash"
+            if f.is_symlink() or f.exists():f.unlink()
+        if arm=="launch":(ds[0]/"bash").symlink_to(os.fsdecode(target))
+        (ds[1]/"bash").write_text("#!/bin/sh\nprintf erroneously-executed\n")
+        (ds[1]/"bash").chmod(0o600)
+        (ds[2]/"bash").symlink_to("/bin/bash")
+        retained=os.pathsep.join(map(str,ds if case=="denied-then-genuine" else ds[:2]))
+        clean={b"PATH":os.fsencode(retained),b"LC_ALL":b"C.UTF-8"}
+        argv=[b"bash",b"-c",b"printf '%s:%s' permission-native \"$PATH\""]
+        if arm=="raw":return run([b"/usr/bin/env",*argv],clean,cwd)
+        clean[b"PATH"]=os.fsencode(str(P(os.fsdecode(target)).parent)+":")+clean[b"PATH"]
+        return run(argv,clean,cwd,timeout=2,executable=target)
     if case in ("empty-path-component","text-exec"):
         # POSIX empty PATH component searches the current directory; the
         # interpreter observes the exact script path spelling. For ENOEXEC
@@ -124,7 +143,7 @@ def main():
     assert sorted(x[1] for x in socket.if_nameindex())==["lo"]
     assert not any(x.split()[1]=="00000000" for x in open("/proc/net/route").read().splitlines()[1:] if len(x.split())>1)
     cli=str(P(args.cli).absolute());script=str(P(__file__).resolve())
-    cases=list(ENV_CASES)+["custom-argv0","login-argv0","ordinary-argv0","invalid-argv","file-alias","distinct-target","aliases-only","empty-path-component","text-exec","long-path-component","long-path-with-file-alias"]
+    cases=list(ENV_CASES)+["custom-argv0","login-argv0","ordinary-argv0","invalid-argv","file-alias","distinct-target","aliases-only","empty-path-component","text-exec","long-path-component","long-path-with-file-alias","denied-path","denied-then-genuine"]
     if args.case: assert args.case in cases;cases=[args.case]
     rows=[]
     with tempfile.TemporaryDirectory(prefix="lean-review-") as tmp:
@@ -156,6 +175,7 @@ def main():
             if len(added)==1:
                 rc,out,err=raw_run(cli,"raw","get",added[0]["id"]);exact_recall=rc==0 and out==CARGO and not err
             raw_expected=(raw["status"]==0 and raw["stdout"]==CARGO and raw["record"] is not None and raw["stderr"]==b"") if case in ENV_CASES else (raw["status"]==127 if case=="aliases-only" else raw["status"]==0 and not raw["stderr"])
+            if case=="denied-path": raw_expected=raw["status"]==126 and not raw["stdout"] and b"Permission denied" in raw["stderr"]
             assert raw_expected, (case,raw["status"])
             exact_streams=(lean["status"],lean["stdout"],lean["stderr"])==(raw["status"],raw["stdout"],raw["stderr"])
             # For the ordinary SHELL alias only: translate the actual alias
@@ -164,10 +184,11 @@ def main():
             reduction=lean["status"]==0 and lean["stdout"]==SUMMARY and not lean["stderr"] and len(added)==1 and exact_recall
             if case in ("production","valid-utf8"): good=reduction and keep_bytes
             elif case=="aliases-only": good=lean["status"]==127 and not lean["stdout"] and not added
+            elif case=="denied-path": good=lean["status"]==126 and not lean["stdout"] and b"Permission denied" in lean["stderr"] and not added
             else: good=exact_streams and keep_bytes and not added
             def safe(x): return {"status":x["status"],"stdout_bytes":len(x["stdout"]),"stdout_sha256":sha(x["stdout"]),"stderr_bytes":len(x["stderr"]),"record_sha256":sha(x["record"]) if x["record"] is not None else None}
             rows.append({"case":case,"raw":safe(raw),"launch":safe(lean),"exact_streams":exact_streams,"exact_probe_record":keep_bytes,"receipt_delta":len(added),"recall_exact":exact_recall,"reduced":reduction,"pass":good})
-        result={"mode":args.mode,"cases":rows,"pass_count":sum(x["pass"] for x in rows),"total":len(rows),"new_model_calls":0}
+        result={"mode":args.mode,"libc":os.confstr("CS_GNU_LIBC_VERSION"),"cases":rows,"pass_count":sum(x["pass"] for x in rows),"total":len(rows),"new_model_calls":0}
         P(args.out).write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
         print("REVIEW CONTROLS "+json.dumps(result,separators=(",",":")),flush=True)
         if args.mode=="candidate": assert all(x["pass"] for x in rows), [x["case"] for x in rows if not x["pass"]]

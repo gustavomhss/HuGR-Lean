@@ -9,7 +9,7 @@ const mutations = [
   ["utf8", "!valid_utf8(p + 1)", "(!valid_utf8(p + 1) && count == 0)", "launch validates native environment bytes before Node"],
   ["duplicate", "!memcmp(*prior, start, name_length)) return 0;", "!memcmp(*prior, start, name_length) && count == 0) return 0;", "launch rejects duplicate native environment names before Node"],
   ["argv0", "if (shell_entry && ordinary_argv0) argv[0]=(char *)target;", "if (shell_entry) argv[0]=(char *)target;", "launch preserves custom SHELL argv0 and login identity"],
-  ["self-alias", "if (!managed_target(candidate, root)) {", "if (!managed_target(candidate, root) || root != NULL) {", "metadata-free launch skips helper file aliases without dropping distinct PATH directories"],
+  ["self-alias", "if (managed) changed = 1;", "if (managed && root == NULL) changed = 1;", "metadata-free launch skips helper file aliases without dropping distinct PATH directories"],
   ["production", '!strcmp(*item, "NODE_ENV=production")', '!strcmp(*item, "NODE_ENV=production-disabled")', "launch permits production data but keeps other Node startup settings native"],
 ];
 const chosen = process.argv[2];
