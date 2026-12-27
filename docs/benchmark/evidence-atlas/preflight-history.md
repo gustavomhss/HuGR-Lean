@@ -1,3 +1,5 @@
 ## Tool integrity preflight history
 
 - Run 52137365049: all nine stopped before package installation or any treatment because network namespace proof used sysfs interface names. A mount-visible sysfs view is not a reliable namespace-local interface test. Revised proof requires distinct kernel netns inode, namespace-local socket interface enumeration (only loopback), and no IPv4 default route. No weakening of network isolation; no corpus treatment or model call occurred.
+
+- Run [52137729765](https://github.com/gustavomhss/HuGR-Lean/actions/runs/52137729765): all nine kernel namespace proofs passed, eight release checks installed. LeanCTX stopped *before executing its package* because its SHA-256 in tools.json was a miscopied digest. Official [expanded release assets](https://github.com/yvgude/lean-ctx/releases/expanded_assets/v3.12.29) identify the exact same x86_64-musl asset as SHA-256 86cd03cb92619a55f2856a11d43b7b019197af3a6d6a737e3a23c792ac1dc02f. Correct only this transcription and repeat the no-observation integrity gate. No version/config/corpus changes and no treatment results.
