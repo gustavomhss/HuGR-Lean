@@ -2,7 +2,7 @@ name: Lean launch Bats independent base reproduction
 on:
   push:
     branches: [codex/lean-launch-bats-preservation]
-    paths: ['.github/workflows/lean-launch-bats-reproduce.yml']
+    paths: ['.github/workflows/lean-launch-bats-reproduce.yml','scripts/agent-tasks/lean-launch-bats/diagnose.py']
 permissions:
   contents: read
 jobs:

@@ -46,6 +46,15 @@ def main():
         r=run([str(cli),"launch","--","/bin/bash","-c",FUNC+"exec /bin/bash -c 'exec /usr/bin/env -0'"],cwd,env)
         presence["launch_absolute_boundary"]={"exit":r.returncode,"function_key_present":any(x.startswith(KEY) for x in r.stdout.split(b"\0"))}
         obj={"source":PIN,"raw_and_launch":pairs,"function_controls":checks,"function_environment_presence":presence,"bats_source_unchanged":not git("status","--porcelain").stdout,"new_model_calls":0}
+        # Additional benign startup-option controls: the privileged Bash bridge must
+        # not silently rewrite readonly inherited options. Compare only supplied sentinels.
+        option_env={**env,"SHELLOPTS":"errexit","BASHOPTS":"extglob"}
+        option_controls={}
+        for name,argv in {"native_env":["/usr/bin/env","-0"],"dash":["/bin/dash","-c","exec /usr/bin/env -0"],"bash_privileged":["/bin/bash","-p","-c","exec /usr/bin/env -0"],"bash_privileged_drop":["/bin/bash","-p","-c","set +p; exec /usr/bin/env -0"]}.items():
+            p=run(argv,cwd,option_env)
+            vals=dict(x.split(b"=",1) for x in p.stdout.split(b"\0") if b"=" in x)
+            option_controls[name]={"exit":p.returncode,"SHELLOPTS":vals.get(b"SHELLOPTS",b"").decode(),"BASHOPTS":vals.get(b"BASHOPTS",b"").decode()}
+        obj["startup_option_controls"]=option_controls
     P(args.out).write_text(json.dumps(obj,sort_keys=True,indent=2)+"\n")
     print("BATS BASE OBSERVATIONS "+json.dumps(obj,sort_keys=True,separators=(",",":")),flush=True)
     assert pairs["raw"]["exit"]==0
