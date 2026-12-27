@@ -174,7 +174,7 @@ export async function buildPreservingEntry(output: string, directory: string, pr
   return compileSource(output, declarations + "\n" + source);
 }
 
-async function compileSource(output: string, contents: string): Promise<boolean> {
+async function compileSource(output: string, contents: string, retainLinkEvidence = false): Promise<boolean> {
   const input = output + ".c";
   await writeFile(input, contents, { mode: 0o600 });
   try {
@@ -182,9 +182,14 @@ async function compileSource(output: string, contents: string): Promise<boolean>
     // This module is also loaded on native fallback; defer that I/O to activation.
     const { promisify } = await import("node:util");
     const exec = promisify(execFile);
-    await exec(compiler, ["-std=c11", "-O2", "-static", "-Wall", "-Wextra", "-Werror", input, "-o", output], {
-      env: { PATH: "/usr/bin:/bin", LC_ALL: "C", TMPDIR: dirname(output) }, timeout: 10_000, maxBuffer: 256 * 1024,
-    });
+    const options = { env: { PATH: "/usr/bin:/bin", LC_ALL: "C", TMPDIR: dirname(output) }, timeout: 10_000, maxBuffer: 256 * 1024 };
+    const flags = ["-std=c11", "-O2", "-static", "-Wall", "-Wextra", "-Werror"];
+    if (retainLinkEvidence) {
+      // Link the actual retained object; the map inventories the archives/CRT
+      // used by the distributed static helper. Global runtime builds unchanged.
+      await exec(compiler, [...flags, "-c", input, "-o", output + ".o"], options);
+      await exec(compiler, ["-static", output + ".o", "-Wl,-Map," + output + ".map", "-o", output], options);
+    } else await exec(compiler, [...flags, input, "-o", output], options);
     await chmod(output, 0o700);
     return true;
   } catch { return false; }
@@ -274,26 +279,52 @@ static int same_file_path(const char *a, const char *b) {
 
 // Match the existing metadata-free native fallback: remove only this
 // package's alias directories, including repeated trailing slashes.
+// A universal archive has two known package-owned architecture roots.
+// Recognize only those sibling entries; a distinct directory/file remains native.
+static char *sibling_root(const char *root) {
+  const char *arch = strrchr(root, '/');
+  if (!arch) return NULL;
+  const char *other = !strcmp(arch,"/x64") ? "/arm64" : !strcmp(arch,"/arm64") ? "/x64" : NULL;
+  if (!other) return NULL;
+  char *parent = strndup(root,(size_t)(arch-root));
+  char *sibling = parent ? concat(parent,other) : NULL;
+  free(parent);
+  return sibling;
+}
+
 static int managed_target(const char *target, const char *root) {
   if (same_file_path(target, "/proc/self/exe")) return 1;
+  char *sibling = sibling_root(root);
+  // Both packaged native roots are known at build time. An ambiguous helper
+  // location is not authority to dispatch to another potentially managed file.
+  if (!sibling) return 1;
+  const char *roots[] = {root,sibling};
   const char *suffixes[] = {"/bash/bash","/sh/sh","/shell/shell"};
-  for (size_t i=0;i<sizeof suffixes/sizeof suffixes[0];++i) {
-    char *path=concat(root,suffixes[i]);
-    if (!path) return 1;
-    int same=same_file_path(target,path);
-    free(path);
-    if (same) return 1;
-  }
-  return 0;
+  int matched = 0;
+  for (size_t j=0;j<sizeof roots/sizeof roots[0] && !matched;++j)
+    for (size_t i=0;i<sizeof suffixes/sizeof suffixes[0];++i) {
+      char *path=concat(roots[j],suffixes[i]);
+      if (!path) { matched=1; break; }
+      matched=same_file_path(target,path);
+      free(path);
+      if (matched) break;
+    }
+  free(sibling);
+  return matched;
 }
 
 static int strip_alias_paths(const char *root) {
   const char *path = getenv("PATH");
   if (!path) path = "/usr/bin:/bin";
   char *kept = malloc(strlen(path) + 1);
-  char *bash = concat(root,"/bash"), *sh = concat(root,"/sh");
-  if (!kept || !bash || !sh) {
-    free(kept); free(bash); free(sh); return 0;
+  char *sibling = sibling_root(root);
+  char *owned[] = {concat(root,"/bash"),concat(root,"/sh"),
+                  sibling ? concat(sibling,"/bash") : NULL,sibling ? concat(sibling,"/sh") : NULL};
+  free(sibling);
+  if (!kept || !owned[0] || !owned[1] || !owned[2] || !owned[3]) {
+    free(kept);
+    for (size_t i=0;i<sizeof owned/sizeof owned[0];++i) free(owned[i]);
+    return 0;
   }
   size_t offset = 0;
   int count = 0;
@@ -301,12 +332,18 @@ static int strip_alias_paths(const char *root) {
     const char *end = strchr(start, ':');
     size_t len = end ? (size_t)(end - start) : strlen(start), key = len;
     while (key && start[key-1] == '/') --key;
-    int managed = (key == strlen(bash) && !memcmp(start, bash, key)) ||
-                  (key == strlen(sh) && !memcmp(start, sh, key));
+    int managed = 0;
+    for (size_t i=0;i<sizeof owned/sizeof owned[0];++i)
+      if (key == strlen(owned[i]) && !memcmp(start,owned[i],key)) { managed=1; break; }
     if (!managed) {
       char *component = len ? strndup(start,len) : strdup(".");
-      if (!component) { free(kept); free(bash); free(sh); return 0; }
-      managed = same_file_path(component,bash) || same_file_path(component,sh);
+      if (!component) {
+        free(kept);
+        for (size_t i=0;i<sizeof owned/sizeof owned[0];++i) free(owned[i]);
+        return 0;
+      }
+      for (size_t i=0;i<sizeof owned/sizeof owned[0];++i)
+        if (same_file_path(component,owned[i])) { managed=1; break; }
       free(component);
     }
     if (!managed) {
@@ -318,7 +355,8 @@ static int strip_alias_paths(const char *root) {
   }
   kept[offset] = 0;
   int okay = count > 0 && setenv("PATH", kept, 1) == 0;
-  free(kept); free(bash); free(sh);
+  free(kept);
+  for (size_t i=0;i<sizeof owned/sizeof owned[0];++i) free(owned[i]);
   return okay;
 }
 
@@ -465,7 +503,7 @@ int main(int argc, char **argv) {
 
 /** Build a relocatable Linux entry, using the existing optional static compiler. */
 export async function buildLaunchPreservingEntry(output: string): Promise<boolean> {
-  return available() && compileSource(output, launchSource);
+  return available() && compileSource(output, launchSource, true);
 }
 
 /** An unavailable optional compiler creates a native symlink and restores the advertised SHELL. */

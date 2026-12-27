@@ -1,0 +1,82 @@
+name: Native launch builders and exact corresponding-source kit
+on:
+  workflow_call:
+    inputs:
+      candidate_sha:
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  builders:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ inputs.candidate_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify exact native builder
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ inputs.candidate_sha }}"
+          test "$(node -p process.arch)" = "${{ matrix.arch }}"
+          test "$(getconf GNU_LIBC_VERSION)" = "glibc 2.39"
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run structure
+          npm run typecheck
+      - name: Build retained actual C object/link and static native provenance
+        run: |
+          HUGR_LEAN_NATIVE_BUILD_EVIDENCE="$RUNNER_TEMP/native-build" npm run build
+          python3 -B scripts/agent-tasks/lean-launch-distribution/build_provenance.py --build "$RUNNER_TEMP/native-build" --dist-native "$GITHUB_WORKSPACE/dist/cli/launch-shells/native" --out "$RUNNER_TEMP/native-artifact" --candidate "${{ inputs.candidate_sha }}" --arch "${{ matrix.arch }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-launch-helper-${{ matrix.arch }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/native-artifact/
+          if-no-files-found: error
+          retention-days: 7
+  sources:
+    needs: builders
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ inputs.candidate_sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: native-launch-helper-x64-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/builders/native-launch-helper-x64
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: native-launch-helper-arm64-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/builders/native-launch-helper-arm64
+      - name: Exact corresponding Ubuntu sources and relink kit (temporary evidence only)
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ inputs.candidate_sha }}"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_material.py --builders "$RUNNER_TEMP/builders" --out "$RUNNER_TEMP/source-material" --candidate "${{ inputs.candidate_sha }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-launch-source-index-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-material/source-index.json
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-launch-source-kit-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-material/native-source-kit.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
