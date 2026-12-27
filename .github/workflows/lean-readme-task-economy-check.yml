@@ -1,0 +1,93 @@
+name: README task-economy documentation verification
+on:
+  push:
+    branches: [codex/lean-readme-task-economy-ci]
+    paths: ['.github/workflows/lean-readme-task-economy-check.yml']
+permissions:
+  contents: read
+jobs:
+  docs:
+    name: Validate exact documentation-only candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6e3af543a1ccaf16d2d3cf717cf823859fa44c44
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify candidate identity and pinned published evidence
+        env:
+          CANDIDATE_SHA: 6e3af543a1ccaf16d2d3cf717cf823859fa44c44
+          BASE_SHA: d0518999bdf4c6414a072c5cf52c20af04e8bb92
+        run: |
+          python3 - <<'PY'
+          import csv, io, json, os, pathlib, re, subprocess
+          def git(*args):
+              return subprocess.check_output(['git',*args],text=True).strip()
+          head=os.environ['CANDIDATE_SHA']; base=os.environ['BASE_SHA']
+          assert git('rev-parse','HEAD') == head
+          assert git('diff','--name-only',base,head).splitlines() == ['CHANGELOG.md','README.md']
+          readme=pathlib.Path('README.md').read_text()
+          old=git('show',base+':README.md')
+          new_section=readme.split('### Engineering-task economy (exploratory)\n',1)[1].split('\n## Where it works\n',1)[0]
+          assert readme.replace('### Engineering-task economy (exploratory)\n'+new_section,'').strip() == old
+          pins={
+              'dot-native-matched':'b1010713f544f20f604f9d89fa6f314967b79c71',
+              'dot-initial-context':'3d54afe06f101d6a9d34025d79c89d50856373c3',
+              'dot-output-token-replay':'9fe3a25e3937ab764c3bc3f83a459571acc1dded',
+              'dot-task-traffic-reconstruction':'0242e6420896d0b8fa3ecb9f48f7156eeb211f8e',
+              'dot-fixed-task-replay':'a6483dace6dcd035615463592871358f1587a145',
+          }
+          def evidence(study,file):
+              return git('show',pins[study]+':docs/benchmark/'+study+'/results/'+file)
+          for study,pin in pins.items():
+              assert 'https://github.com/gustavomhss/HuGR-Lean/blob/'+pin+'/docs/benchmark/'+study+'/report.md' in new_section
+              assert git('show',pin+':docs/benchmark/'+study+'/report.md')
+          rows=list(csv.DictReader(io.StringIO(evidence('dot-initial-context','metrics.csv'))))
+          assert len(rows)==8 and all(r['external_pass']=='true' for r in rows)
+          for arm,total,display in [('raw',92041,'46,020.5'),('rtk',59582,'29,791'),('lean-cli',79345,'39,672.5'),('lean-mcp',43011,'21,505.5')]:
+              matched=[r for r in rows if r['arm']==arm]
+              assert len(matched)==2 and len({r['task_id'] for r in matched})==2
+              assert sum(int(r['measured_input_bytes']) for r in matched)==total
+              assert display in new_section
+          assert sum(int(r['failed_public_attempts']) for r in rows)==1
+          for arm,solver in [('rtk',17226),('lean-mcp',23918)]:
+              assert sum(int(r['measured_input_bytes'])-int(r['review_prompt_bytes'])-int(r['reviewer_source_read_bytes']) for r in rows if r['arm']==arm)==solver
+          output=json.loads(evidence('dot-output-token-replay','results.json'))
+          for arm,total in [('raw',17406),('rtk',601),('lean-cli',3476),('lean-mcp',3476)]:
+              rr=[r for r in output['rows'] if r['kind']=='matched_replay' and r['arm']==arm]
+              assert len(rr)==13 and sum(r['shown_body_full_tokens'] for r in rr)==total
+          replay=json.loads(evidence('dot-fixed-task-replay','results.json'))
+          assert len(replay['capture_rows'])==68 and len({r['capture'] for r in replay['capture_rows']})==17
+          failures=[r for r in replay['capture_rows'] if r['exit']!=0 and r['arm']=='rtk']
+          assert len(failures)==4 and sum(r['missing']['failure_names'] for r in failures)==4 and sum(r['missing']['diagnostic_lines'] for r in failures)==117
+          assert all(r['native_full_verified'] is True for r in failures)
+          for arm in ['raw','lean-cli','lean-mcp']:
+              ff=[r for r in replay['capture_rows'] if r['exit']!=0 and r['arm']==arm]
+              assert len(ff)==4 and all(r['missing']['failure_names']==r['missing']['diagnostic_lines']==0 for r in ff)
+              if arm!='raw':
+                  recovered=[r for r in replay['capture_rows'] if r['arm']==arm and r['transformed']]
+                  assert len(recovered)==13 and all(r['native_full_verified'] is True for r in recovered)
+          causality=json.loads(evidence('dot-native-matched','causal-prefix.json'))
+          assert causality['raw']==causality['lean-cli']==causality['lean-mcp']
+          print('Exact docs candidate '+head+'; existing README intact; five pinned reports and all numeric claims verified.')
+          PY
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Install test prerequisites
+        run: |
+          if ! command -v strace >/dev/null || ! command -v ruby >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y strace ruby
+          fi
+          npm ci
+      - name: Run documented general checks (structure, typecheck, tests, build)
+        run: npm run check
+      - name: Verify packaged public API and docs
+        run: npm run smoke
+      - name: Preservation mutation probe and exact restoration
+        run: |
+          node scripts/docker-ps-mutation-probe.mjs "$RUNNER_TEMP/docker-preservation"
+          git diff --exit-code
