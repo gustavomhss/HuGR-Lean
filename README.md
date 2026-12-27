@@ -25,7 +25,7 @@ hugr-lean recall "$id"
 
 ### Demo (35 seconds)
 
-![HuGR Lean demo: a 382-line Node test report filters down to a 10-line summary, then selective recall pulls one test, the slowest three, and the original returns byte-for-byte identical](docs/images/demo.gif)
+![Side-by-side: left, the raw 382-line / 14,156-byte Node test report the agent ingests; right, the 10-line summary Lean serves instead, selective recall of one test, and byte-for-byte recovery of the original](docs/images/demo.gif)
 
 **90%+ fewer tokens in this example.** In the Lean 0.11.0 replay of that
 Node.js report, the initial tool output went from **3,406 tokens to 54**
