@@ -1,0 +1,48 @@
+name: Isolated static and dynamic libc PATH oracle review
+on:
+  push:
+    branches: [codex/lean-launch-bats-preservation]
+    paths: ['.github/workflows/lean-launch-path-oracle.yml','scripts/agent-tasks/lean-launch-bats/path-libc-review.py','scripts/agent-tasks/lean-launch-bats/path-libc-probe.c']
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5a7f9454d7e057fdb5a5c7415771f9def2354f65
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Exact unchanged C8 packaged candidate
+        working-directory: candidate
+        run: |
+          test "$(git rev-parse HEAD)" = '5a7f9454d7e057fdb5a5c7415771f9def2354f65'
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          mkdir "$RUNNER_TEMP/review-pack" "$RUNNER_TEMP/review-consumer"
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/review-pack"
+          sha256sum "$RUNNER_TEMP/review-pack/"*.tgz
+          npm install --prefix "$RUNNER_TEMP/review-consumer" --ignore-scripts --no-audit --no-fund --package-lock=false "$RUNNER_TEMP/review-pack/"*.tgz
+      - name: Compare static and dynamic native search under same libc and explicit cwd sentinel
+        run: |
+          getconf GNU_LIBC_VERSION
+          /usr/bin/cc --version | head -1
+          /usr/bin/cc -std=c11 -Wall -Wextra -Werror scripts/agent-tasks/lean-launch-bats/path-libc-probe.c -o "$RUNNER_TEMP/dynamic-search"
+          /usr/bin/cc -std=c11 -Wall -Wextra -Werror -static scripts/agent-tasks/lean-launch-bats/path-libc-probe.c -o "$RUNNER_TEMP/static-search"
+          file "$RUNNER_TEMP/dynamic-search" "$RUNNER_TEMP/static-search"
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" env -i PATH="$PATH" HOME="$RUNNER_TEMP" LANG=C.UTF-8 LEAN_DIAG_PARENT_NS="$(readlink /proc/self/ns/net)" python3 -B scripts/agent-tasks/lean-launch-bats/path-libc-review.py --cli "$RUNNER_TEMP/review-consumer/node_modules/.bin/hugr-lean" --static "$RUNNER_TEMP/static-search" --dynamic "$RUNNER_TEMP/dynamic-search" --out "$RUNNER_TEMP/path-oracle.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lean-path-oracle-${{ github.run_id }}
+          path: ${{ runner.temp }}/path-oracle.json
+          if-no-files-found: warn
+          retention-days: 90
