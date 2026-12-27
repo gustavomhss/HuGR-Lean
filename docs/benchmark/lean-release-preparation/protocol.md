@@ -80,3 +80,33 @@ or anonymous public readback, exact asset digest, legal approval and
 separate human release authorization must be verified before an explicitly
 reviewed future gate change. The 0.16.3 candidate may require new qualification
 if final license/offer/notice content changes.
+
+## Future authorized publication sequence (not executed)
+
+The existing npm-first `release.yml` method cannot establish durable source
+availability before npm distribution. Do not remove its unconditional hold
+merely because private staging passes. After legal and owner approval of the
+final offer/notice, choose the exact tagged release candidate and requalify
+its complete canonical archive/source kit. The future workflow must use the
+same verified artifacts, not rebuild after acceptance:
+
+1. Confirm repository immutability capability and policy with the owner.
+   The connector reports admin/push access on public HuGR-Lean, but the
+   immutable-release setting itself is not verified; do not change it here.
+2. Only with separate explicit tag/release authorization, create a draft
+   release for the exact candidate. Attach the checked binary tgz, exact
+   source/relink kit, both SHA256 files and delivery metadata **before** any
+   immutable publication. The local staging rehearsal exercises this asset
+   set and rejects missing/wrong checksum/false readiness controls.
+3. With human authorization publish source and binary together on the
+   immutable versioned GitHub release; verify public/no-auth downloads,
+   SHA256 and immutable release/asset attestation from the exact version.
+   Confirm the final legally approved npm source access/offer is effective.
+4. Only then authorize the trusted npm publication of the *same* binary
+   archive and verify registry readback; update the official MCP registry
+   only after those verified receipts. Do not publish a registry version
+   already in use. Update the distribution ledger only after actual receipts.
+
+The future release order and real public readback/approval gate require
+independent review and explicit authorization; this preparation intentionally
+contains no command that creates a tag, release, changes settings or publishes.

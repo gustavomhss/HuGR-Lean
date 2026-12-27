@@ -46,24 +46,67 @@ def audit_kit(kit,index,archive):
     require(instructions["relink-helper.py"]["sha256"]==index["relink_helper_sha256"] and
             file_facts(P(__file__).with_name("user_relink.py"))==instructions["relink-helper.py"],"Bundled user relink recipe differs")
     return {"verified_members":len(seen),"source_blobs":index["unique_source_files"],"instructions":instructions}
+def verify_stage(stage,plan,archive_sha,archive_bytes):
+    asset=plan["source_asset"];binary=f"hugr-lean-{plan['version']}.tgz"
+    expected={asset["name"]:{"bytes":asset["bytes"],"sha256":asset["sha256"]},
+              binary:{"bytes":archive_bytes,"sha256":archive_sha}}
+    for name,meta in expected.items():
+        require(file_facts(stage/name)==meta,"Staged release asset differs: "+name)
+        checksum=meta["sha256"]+"  "+name+"\n"
+        require((stage/(name+".sha256")).read_text()==checksum,"Staged checksum differs: "+name)
+    require(json.loads((stage/"source-delivery.json").read_bytes())==plan,"Staged source delivery plan differs")
+    require(set(x.name for x in stage.iterdir())=={*(n for n in expected),*(n+".sha256" for n in expected),"source-delivery.json"},"Unexpected asset staging")
+    return expected
+def stage_mutations(stage,plan,archive_sha,archive_bytes):
+    asset=plan["source_asset"];checksum=stage/(asset["name"]+".sha256");original=checksum.read_bytes()
+    bad=0
+    try:
+        checksum.write_text("0"*64+"  "+asset["name"]+"\n")
+        try:verify_stage(stage,plan,archive_sha,archive_bytes)
+        except ValueError:bad+=1
+        else:raise AssertionError("Bad staged checksum accepted")
+    finally:checksum.write_bytes(original)
+    payload=stage/asset["name"];moved=stage/"held-source-asset"
+    try:
+        payload.rename(moved)
+        try:verify_stage(stage,plan,archive_sha,archive_bytes)
+        except ValueError:bad+=1
+        else:raise AssertionError("Missing staged asset accepted")
+    finally:moved.rename(payload)
+    p=stage/"source-delivery.json";original=p.read_bytes()
+    try:
+        false=json.loads(original);false["publication_blocked"]=False
+        p.write_text(json.dumps(false))
+        try:verify_stage(stage,plan,archive_sha,archive_bytes)
+        except ValueError:bad+=1
+        else:raise AssertionError("False staged publication state accepted")
+    finally:p.write_bytes(original)
+    verify_stage(stage,plan,archive_sha,archive_bytes)
+    return bad
 def main():
     p=argparse.ArgumentParser()
     for n in ("archive","kit","index","candidate","version","archive-sha","stage","out"):p.add_argument("--"+n,required=True)
     a=p.parse_args();archive=P(a.archive);kit=P(a.kit);index=json.loads(read(P(a.index)));stage=P(a.stage)
-    require(file_facts(archive)["sha256"]==a.archive_sha,"Canonical archive SHA mismatch")
+    archive_facts=file_facts(archive)
+    require(archive_facts["sha256"]==a.archive_sha,"Canonical archive SHA mismatch")
     proof=verify_archive(archive,a.candidate);plan=proof["source_delivery"];verify_plan(plan,a.version,a.candidate,index)
     audit=audit_kit(kit,index,archive)
     require(not stage.exists(),"Refuse overwriting delivery staging")
     stage.mkdir()
-    asset=plan["source_asset"];dest=stage/asset["name"];shutil.copyfile(kit,dest)
-    checksum=asset["sha256"]+"  "+asset["name"]+"\n"
-    c=stage/(asset["name"]+".sha256");c.write_text(checksum)
+    asset=plan["source_asset"];binary=f"hugr-lean-{a.version}.tgz"
+    # The future immutable release must carry source and binary together.
+    # Stage privately here, rather than create a GitHub Release or tag.
+    for src,name,sha in ((kit,asset["name"],asset["sha256"]),(archive,binary,a.archive_sha)):
+        shutil.copyfile(src,stage/name)
+        (stage/(name+".sha256")).write_text(sha+"  "+name+"\n")
     (stage/"source-delivery.json").write_text(json.dumps(plan,indent=2,sort_keys=True)+"\n")
-    require(file_facts(dest)=={"bytes":asset["bytes"],"sha256":asset["sha256"]} and c.read_text()==checksum,"Staged source asset differs")
+    staged=verify_stage(stage,plan,a.archive_sha,archive_facts["bytes"])
     verify_plan(json.loads((stage/"source-delivery.json").read_bytes()),a.version,a.candidate,index)
-    require(set(x.name for x in stage.iterdir())=={asset["name"],asset["name"]+".sha256","source-delivery.json"},"Unexpected asset staging")
+    mutations=stage_mutations(stage,plan,a.archive_sha,archive_facts["bytes"])
+    require(mutations==3,"Staged source/binary asset mutation proof incomplete")
     result={"candidate":a.candidate,"version":a.version,"archive_sha256":a.archive_sha,
-            "stage_verified":True,"source_delivery":plan,"kit_audit":audit,
+            "stage_verified":True,"staged_assets":staged,"stage_mutations_rejected":mutations,
+            "source_delivery":plan,"kit_audit":audit,
             "public_access_verified":False,"written_offer_approved":False,
             "license_review_approved":False,"publication_blocked":True}
     P(a.out).write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
