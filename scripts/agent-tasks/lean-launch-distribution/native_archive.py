@@ -45,10 +45,34 @@ def validate_native(read_file,arch,manifest=None,mode=None):
         static_elf(data,arch)
         if mode is not None:require(mode(key)&0o111,"Native helper executable mode missing")
     return got
+def validate_security(proof,arch):
+    from toolchain_pin import LOCK, ARCH, version_set
+    lock_bytes=read(LOCK);lock=json.loads(lock_bytes);s=proof.get("security_pin",{})
+    require(s.get("schema")==1 and s.get("arch")==arch and s.get("dpkg_arch")==ARCH[arch][0] and
+            s.get("official_uri")==ARCH[arch][2] and s.get("release")==lock["release"] and
+            s.get("lock_sha256")==facts(lock_bytes)["sha256"] and s.get("source_revisions")==lock["revisions"] and
+            s.get("apt_authenticated") is True and s.get("reinstalled") is True,
+            "Authenticated exact security pin absent/different")
+    indexes=s.get("signed_indexes",{})
+    require(len(indexes)==3 and all(SHA.fullmatch(h) for h in indexes.values()) and
+            all(any(n.endswith("_dists_"+suite+"_InRelease") for n in indexes) for suite in ("noble","noble-updates","noble-security")) and
+            SHA.fullmatch(s.get("keyring_sha256","")),"Missing signed-index identity")
+    expected=version_set(lock,arch);rows=s.get("packages",[])
+    require(len(rows)==len(expected) and {r["package"]:(r["source"],r["version"]) for r in rows}==expected,
+            "Actual installed security package pins differ")
+    require({(r["source"],r["version"]) for r in proof["source_requirements"]}==set(lock["revisions"].items()),
+            "Actual linked source revisions differ from frozen security pin")
+    require({(r["source"],r["source_version"]) for r in proof["packages"]}==set(lock["revisions"].items()),"Actual linked package source coverage differs")
+    for r in proof["packages"]:
+        name=r["binary"].split(":")[0]
+        require(name in expected and r["arch"]==ARCH[arch][0] and
+                (r["source"],r["source_version"])==expected[name] and r["version"]==expected[name][1],
+                "Actual linker/compiler package differs from frozen security pin")
 def validate_builder(root,arch,candidate):
     files=regular_inventory(root)
     proof=json_file(root/"build-provenance.json")
     require(proof.get("schema")==1 and proof.get("candidate")==candidate and proof.get("arch")==arch and proof.get("libc")=="glibc 2.39" and proof.get("relink",{}).get("exact") is True,"Builder identity/relink mismatch")
+    validate_security(proof,arch)
     bridge=proof["bridge_files"]
     require(set(bridge)=={"bridge","bridge.c","bridge.o","bridge.map"},"Incomplete actual link evidence")
     for name,meta in bridge.items():require(facts(read(root/"relink"/name))==meta,"Actual link evidence changed "+name)
@@ -83,13 +107,37 @@ def validate_source_index(index,proofs,candidate):
         for f in r["file_inventory"]:
             require(SHA.fullmatch(f["sha256"]) and type(f["bytes"]) is int and f["bytes"]>=0,"Invalid source checksum")
     require(index.get("materialization_verified") is True and type(index.get("source_unique_bytes")) is int and type(index.get("source_original_bytes")) is int and 0<index["source_unique_bytes"]<=index["source_original_bytes"],"Source materialization/dedup proof missing")
+    require(index.get("signed_index_all") is True and all(r.get("signed_index_verified") is True for r in src),"Unauthenticated corresponding sources")
     require(index.get("durable_delivery_verified") is False,"Rehearsal must not claim durable delivery")
+def security_mutations(proofs,index,candidate):
+    import copy
+    count=0
+    for proof in proofs:
+        arch=proof["arch"]
+        for change in ("stale-source","stale-linked","wrong-arch","missing-index","missing-pin","extra-package","untrusted-apt"):
+            bad=copy.deepcopy(proof);pin=bad["security_pin"]
+            if change=="stale-source":bad["source_requirements"][0]["version"]="0"
+            elif change=="stale-linked":bad["packages"][0]["source_version"]="0"
+            elif change=="wrong-arch":pin["arch"]="other"
+            elif change=="missing-index":pin["signed_indexes"].pop(next(iter(pin["signed_indexes"])))
+            elif change=="missing-pin":pin["packages"].pop()
+            elif change=="extra-package":pin["packages"].append(pin["packages"][0])
+            elif change=="untrusted-apt":pin["apt_authenticated"]=False
+            try:validate_security(bad,arch)
+            except (ValueError,KeyError,TypeError):count+=1
+            else:raise AssertionError("Security mutation accepted "+change)
+    bad=copy.deepcopy(index);bad["signed_index_all"]=False;bad["sources"][0]["signed_index_verified"]=False
+    try:validate_source_index(bad,proofs,candidate)
+    except ValueError:count+=1
+    else:raise AssertionError("Unsigned source mutation accepted")
+    print("NATIVE SECURITY MUTATIONS rejected "+str(count),flush=True)
 def assemble(builders,index_path,checkout,candidate):
     require(CANDIDATE.fullmatch(candidate),"Invalid candidate identity")
     roots={arch:builders/("native-launch-helper-"+arch) for arch in ARCHES}
     require({p.name for p in builders.iterdir()}=={p.name for p in roots.values()},"Missing or unexpected native builder artifacts")
     proofs=[validate_builder(roots[arch],arch,candidate) for arch in ARCHES]
     index=json_file(index_path);validate_source_index(index,proofs,candidate)
+    security_mutations(proofs,index,candidate)
     native=checkout/NATIVE;licenses=checkout/LICENSE
     require(native.exists() and not native.is_symlink(),"Expected source build staging")
     require(not licenses.exists(),"Refuse overwriting tracked/previous native notices")
@@ -142,6 +190,7 @@ def verify_archive(path,candidate):
     for arch in ARCHES:
         proof=json.loads(licenses[f"{arch}/build-provenance.json"]);proofs.append(proof)
         require(proof["candidate"]==candidate and proof["arch"]==arch and proof["relink"]["exact"] is True,"Packaged builder identity mismatch")
+        validate_security(proof,arch)
         validate_native(lambda p:native[p],arch,proof["manifest"],lambda p:modes[p])
         for row in proof["notices"]:
             key=f"{arch}/notices/"+row["file"]

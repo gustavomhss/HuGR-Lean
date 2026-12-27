@@ -47,6 +47,9 @@ jobs:
         with:
           node-version: 22.17.1
           cache: npm
+      - name: Use the fixed authenticated native security inputs for Linux general proofs
+        if: runner.os == 'Linux'
+        run: python3 -B scripts/agent-tasks/lean-launch-distribution/toolchain_pin.py --arch x64 --out "$RUNNER_TEMP/general-security-pin.json"
       - run: npm ci
       - name: Check frozen CLI and kubectl source admission before platform tests
         if: runner.os == 'Linux'

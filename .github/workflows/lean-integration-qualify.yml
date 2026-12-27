@@ -1,0 +1,73 @@
+name: Integrated native launch full release checks (no publication)
+on:
+  push:
+    branches: [codex/lean-integrated-release-candidate]
+    paths: ['docs/benchmark/lean-integration/qualification.request.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  freeze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Exact inherited runtime, fixture and historical source identities
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor 'd0518999bdf4c6414a072c5cf52c20af04e8bb92' HEAD
+          git merge-base --is-ancestor '44e53dff5ae2c856fc014070f2296b013c82a563' HEAD
+          git merge-base --is-ancestor '3ace7d758b99fe059ab63ad387ec1e0e2f16fe21' HEAD
+          git diff --exit-code '3ace7d758b99fe059ab63ad387ec1e0e2f16fe21' HEAD -- src/ package.json package-lock.json NOTICE
+          git diff --exit-code '927ddc49b2a1d289b245a507883705692cb18564' HEAD -- scripts/curl-terminal-sigkill-smoke.py tests/json-references.test.ts scripts/agent-tasks/curl-terminal-investigation/diagnose.py scripts/agent-tasks/curl-terminal-investigation/mutation.py docs/benchmark/curl-terminal-investigation/qualification.json
+          git diff --exit-code 'd0518999bdf4c6414a072c5cf52c20af04e8bb92' HEAD -- docs/benchmark/kubectl-pods-json-v2-k3-freeze.json
+          python3 scripts/kubectl-native-release-manifest-test.py -v
+  canonical:
+    needs: freeze
+    uses: ./.github/workflows/release-checks.yml
+    with:
+      candidate_sha: ${{ github.sha }}
+      macos_intel: false
+      linux_only: false
+  mutation:
+    needs: freeze
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [bats, utf8, duplicate, argv0, self-alias, production, curl]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Authenticate and pin the same native toolchain before mutation proofs
+        run: python3 -B scripts/agent-tasks/lean-launch-distribution/toolchain_pin.py --arch x64 --out "$RUNNER_TEMP/mutation-security-pin.json"
+      - name: Reproduce the preserved mutation failure and restore exact source (isolated)
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sudo -n unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$1" --regid="$2" --clear-groups env -i PATH="$3" HOME="$4" LANG=C.UTF-8 CI=1 MODE="$5" bash -euc "
+              if [ \"\$MODE\" = curl ]; then
+                test -x /usr/bin/ruby
+                python3 -B scripts/agent-tasks/curl-terminal-investigation/mutation.py
+              elif [ \"\$MODE\" = bats ]; then
+                node scripts/agent-tasks/lean-launch-bats/mutation.mjs
+              else
+                node scripts/agent-tasks/lean-launch-bats/review-mutation.mjs \"\$MODE\"
+              fi
+            "
+          ' bash "$(id -u)" "$(id -g)" "$PATH" "$HOME" "$MODE"
+          git diff --exit-code -- src/ scripts/curl-terminal-sigkill-smoke.py

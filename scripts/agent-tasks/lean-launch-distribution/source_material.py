@@ -158,8 +158,7 @@ def obtain(source,version,directory,temp,current):
             apt=AptSource(temp/f"snapshot-{i}",snapshot)
             record=apt.fetch(source,version,directory);return dict(record,publication_records=rows,earlier_failures=errors)
         except Exception as e:errors.append({"snapshot":snapshot,"failure":str(e)});clear(directory)
-    record=lp_source(rows,source,version,directory)
-    return dict(record,publication_records=rows,earlier_failures=errors)
+    raise RuntimeError("Exact signed Ubuntu source unavailable: "+json.dumps(errors,sort_keys=True))
 def tar_kit(root,destination):
     # Deterministic archive ordering/metadata; source files are already compressed.
     with destination.open("xb") as f:
@@ -188,6 +187,7 @@ def main():
             sub=temp/f"lookup-{i}";sub.mkdir()
             name=source+"-"+hashlib.sha256(version.encode()).hexdigest()[:12]
             record=obtain(source,version,sources/name,sub,current)
+            require(record["signed_index_verified"] is True,"Exact signed Ubuntu source required")
             records.append({"source":source,"version":version,"directory":name,**record})
             # Ubuntu patch revisions often share the same upstream tarball.
             # Store each distinct source file by content hash once; retain
@@ -226,7 +226,7 @@ def main():
             "The exact Ubuntu source archives contain their build/patch instructions. "
             "Notices and applicable package license texts accompany each architecture. "
             "This temporary kit is not durable license delivery; no release until reviewed, durable source/relink access "
-            "is established for every publication channel. Official Launchpad/DSC fallback, if used, is not a signed APT index proof.\n")
+            "is established for every publication channel. Current or snapshot signed APT index proof is mandatory.\n")
         dest=out/"native-source-kit.tar.gz";tar_kit(kit,dest);facts=file_facts(dest)
         require(facts["bytes"]<=200*1024*1024,"Source evidence kit exceeds bounded rehearsal storage budget")
         idx={"schema":1,"candidate":args.candidate,"complete":True,"sources":records,

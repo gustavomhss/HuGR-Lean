@@ -77,7 +77,7 @@ def copy_notices(packages,out):
     return rows
 def main():
     a=argparse.ArgumentParser()
-    for name in ("build","dist-native","out","candidate","arch"):a.add_argument("--"+name,required=True)
+    for name in ("build","dist-native","out","candidate","arch","security-proof"):a.add_argument("--"+name,required=True)
     args=a.parse_args();build=P(args.build).resolve(strict=True);out=P(args.out).absolute()
     require(re.fullmatch(r"[0-9a-f]{40}",args.candidate),"Invalid source identity")
     require(run(["git","rev-parse","HEAD"]).strip()==args.candidate,"Builder source mismatch")
@@ -92,12 +92,18 @@ def main():
     linked,synthetic=link_inputs(kit/"bridge.map",arch)
     require(any(P(x["resolved"]).name=="libc.a" for x in linked),"Actual static libc absent")
     cc=tool("/usr/bin/cc");ld=tool(run(["/usr/bin/cc","-print-prog-name=ld"]).strip())
-    names=sorted({x["owner"] for x in [*linked,cc,ld]})
+    cc1=tool(run(["/usr/bin/cc","-print-prog-name=cc1"]).strip())
+    assembler=tool(run(["/usr/bin/cc","-print-prog-name=as"]).strip())
+    names=sorted({x["owner"] for x in [*linked,cc,ld,cc1,assembler]})
     packages=[package(x) for x in names]
     # Exact linked source packages plus compiler/linker sources for relink and
     # any linker-generated stubs; deduplicate identical source payloads later.
     required=sorted({(p["source"],p["source_version"]) for p in packages})
     require(any(x[0]=="glibc" for x in required),"No corresponding glibc source identity")
+    security=json.loads(P(args.security_proof).read_bytes())
+    from native_archive import validate_security
+    validate_security({"security_pin":security,"packages":packages,
+                       "source_requirements":[{"source":s,"version":v} for s,v in required]},arch)
     notices=copy_notices(packages,out/"notices")
     run(["/usr/bin/cc","-static","bridge.o","-o","bridge.relinked"],cwd=kit)
     require(digest(kit/"bridge.relinked")==bridge["bridge"],"Actual object relink changed executable")
@@ -111,7 +117,8 @@ def main():
     facts={"schema":1,"candidate":args.candidate,"arch":arch,"libc":"glibc 2.39",
            "manifest":manifest,"bridge_files":bridge,"linked_inputs":linked,"synthetic_linker_inputs":synthetic,"packages":packages,
            "source_requirements":[{"source":s,"version":v} for s,v in required],
-           "toolchain":{"cc":cc,"ld":ld,"cc_version":run(["/usr/bin/cc","--version"]).splitlines()[0],
+           "security_pin":security,
+           "toolchain":{"cc":cc,"ld":ld,"cc1":cc1,"as":assembler,"cc_version":run(["/usr/bin/cc","--version"]).splitlines()[0],
                         "ld_version":run([ld["resolved"],"--version"]).splitlines()[0],
                         "target":run(["/usr/bin/cc","-dumpmachine"]).strip()},
            "notices":notices,"relink":{"command":"cc -static bridge.o -o bridge.relinked","exact":True},

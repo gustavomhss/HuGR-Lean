@@ -152,9 +152,39 @@ class CLIAdmission(unittest.TestCase):
     def test_current_candidate_cli(self):
         freeze = json.loads((ROOT/"docs/benchmark/kubectl-pods-json-v2-k3-freeze.json").read_text())
         receipt = m.verify_release_cli(ROOT,freeze)
-        self.assertEqual(receipt["mode"],"optional-mcp-recall")
-        self.assertEqual(receipt["agentDependencySha256"],m.MCP_DEPENDENCIES)
+        self.assertEqual(receipt["mode"],m.NATIVE_LAUNCH_MODE)
+        self.assertEqual(receipt["agentDependencySha256"],m.NATIVE_LAUNCH_DEPENDENCIES)
         self.assertEqual(receipt["rawEntryMode"],"verified-recovery-configurable-retention")
+
+    def test_native_launch_exact_revision_keeps_previous_mcp_contract(self):
+        def pinned(rev, path):
+            return subprocess.check_output(["git","show",rev+":"+path],cwd=ROOT)
+        old_rev = "d0518999bdf4c6414a072c5cf52c20af04e8bb92"
+        reviewed_rev = "3ace7d758b99fe059ab63ad387ec1e0e2f16fe21"
+        old = {path:pinned(old_rev,path) for path in m.MCP_DEPENDENCIES}
+        new = {path:pinned(reviewed_rev,path) for path in m.NATIVE_LAUNCH_DEPENDENCIES}
+        self.assertEqual({k:m.digest(v) for k,v in old.items()},m.MCP_DEPENDENCIES)
+        self.assertEqual({k:m.digest(v) for k,v in new.items()},m.NATIVE_LAUNCH_DEPENDENCIES)
+        changed = {k for k in old if old[k] != new[k]}
+        self.assertEqual(changed,{"src/cli/agent-check.ts","src/cli/launch.ts","src/cli/kubectl-bootstrap.ts"})
+        entry, raw = [pinned(old_rev,p) for p in (m.CLI_ENTRY,m.RAW_ENTRY)]
+        self.assertEqual(entry,pinned(reviewed_rev,m.CLI_ENTRY))
+        renderer = pinned(old_rev,m.RECALL_FIND_HELPER)
+        def compare(sources):
+            return self.compare_find(entry,raw_entry=raw,agent_sources=sources,find_helper=renderer)
+        self.assertEqual(compare(old)["mode"],"optional-mcp-recall")
+        self.assertEqual(compare(new)["mode"],m.NATIVE_LAUNCH_MODE)
+        # No mixture of previous/new reviewed dependencies may be admitted.
+        for path in changed:
+            for mixed in ({**old,path:new[path]},{**new,path:old[path]}):
+                with self.subTest(mixed=path),self.assertRaisesRegex(AssertionError,"scoped dependencies differ"):
+                    compare(mixed)
+        for path in new:
+            actual=(ROOT/path).read_bytes()
+            self.assertEqual(actual,new[path],"Integrated source differs from independent sealed blob: "+path)
+            for altered in ({k:v for k,v in new.items() if k!=path},{**new,path:new[path]+b" "}):
+                with self.subTest(altered=path),self.assertRaisesRegex(AssertionError,"scoped dependencies differ"):
+                    compare(altered)
 
     def test_executor_requires_reviewed_callers(self):
         entry,raw=[(ROOT/path).read_bytes() for path in (m.CLI_ENTRY,m.RAW_ENTRY)]
@@ -172,7 +202,7 @@ class CLIAdmission(unittest.TestCase):
 
     def test_previous_selective_cli_keeps_its_own_dependencies(self):
         entry = subprocess.check_output(["git","show","3c1372595219bcd0d3f20e7ec809924ecd0a59c0:"+m.CLI_ENTRY],cwd=ROOT)
-        sources = {k:(ROOT/k).read_bytes() for k in m.QUERY_DEPENDENCIES}
+        sources = {k:subprocess.check_output(["git","show","3c1372595219bcd0d3f20e7ec809924ecd0a59c0:"+k],cwd=ROOT) for k in m.QUERY_DEPENDENCIES}
         receipt = self.compare_find(entry, raw_entry=(ROOT/m.RAW_ENTRY).read_bytes(), agent_sources=sources,
                                     find_helper=(ROOT/m.RECALL_FIND_HELPER).read_bytes())
         self.assertEqual(receipt["mode"],"optional-command-and-selective-recall")
@@ -181,7 +211,7 @@ class CLIAdmission(unittest.TestCase):
     def test_previous_executor_keeps_its_own_dependencies(self):
         entry = subprocess.check_output(["git","show","72c93f71e90e4e24e8728ee453f5162b1d4231c0:"+m.CLI_ENTRY],cwd=ROOT)
         raw=(ROOT/m.RAW_ENTRY).read_bytes()
-        sources={name:(ROOT/name).read_bytes() for name in m.OPTIONAL_DEPENDENCIES}
+        sources={name:subprocess.check_output(["git","show","72c93f71e90e4e24e8728ee453f5162b1d4231c0:"+name],cwd=ROOT) for name in m.OPTIONAL_DEPENDENCIES}
         receipt=self.compare_find(entry,raw_entry=raw,agent_sources=sources)
         self.assertEqual(receipt["mode"],"optional-command-and-verified-recovery")
         for name,body in sources.items():
@@ -325,7 +355,7 @@ class FrozenSourceAdmission(unittest.TestCase):
                     compiled.write_bytes(b"// source-admission test placeholder\n")
             lean = package/"dist/cli/index.js"
             receipt = proof.frozen_sources(lean,True)
-            self.assertEqual(receipt["releaseCLIComparison"]["mode"],"optional-mcp-recall")
+            self.assertEqual(receipt["releaseCLIComparison"]["mode"],m.NATIVE_LAUNCH_MODE)
             self.assertEqual(receipt["releaseCLIComparison"]["rawEntryMode"],"verified-recovery-configurable-retention")
             self.assertTrue(receipt["allFrozenNonManifestAndNonEntrySourceHashesMatch"])
             with self.assertRaisesRegex(AssertionError,"historical frozen source differs: src/cli/index.ts"):

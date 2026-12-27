@@ -19,7 +19,7 @@ jobs:
           - arch: arm64
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -36,10 +36,12 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           npm run structure
           npm run typecheck
+      - name: Install authenticated current fixed native security input revisions
+        run: python3 -B scripts/agent-tasks/lean-launch-distribution/toolchain_pin.py --arch "${{ matrix.arch }}" --out "$RUNNER_TEMP/security-pin.json"
       - name: Build retained actual C object/link and static native provenance
         run: |
           HUGR_LEAN_NATIVE_BUILD_EVIDENCE="$RUNNER_TEMP/native-build" npm run build
-          python3 -B scripts/agent-tasks/lean-launch-distribution/build_provenance.py --build "$RUNNER_TEMP/native-build" --dist-native "$GITHUB_WORKSPACE/dist/cli/launch-shells/native" --out "$RUNNER_TEMP/native-artifact" --candidate "${{ inputs.candidate_sha }}" --arch "${{ matrix.arch }}"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/build_provenance.py --build "$RUNNER_TEMP/native-build" --dist-native "$GITHUB_WORKSPACE/dist/cli/launch-shells/native" --out "$RUNNER_TEMP/native-artifact" --candidate "${{ inputs.candidate_sha }}" --arch "${{ matrix.arch }}" --security-proof "$RUNNER_TEMP/security-pin.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: native-launch-helper-${{ matrix.arch }}-${{ github.run_attempt }}

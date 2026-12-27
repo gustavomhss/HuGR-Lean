@@ -189,6 +189,18 @@ MCP_DEPENDENCIES = {
     "src/cli/mcp-recall.ts": "7017643ef305f5738407997995f689d1cfb501cedffe8c438484e40a89dfda8a",
 }
 
+# Prospective native-launch preservation (#336, #337). The MCP CLI
+# entry is byte-identical to the previous release. The three revised
+# dependencies below are the exact sealed #337 blobs, not current-checkout
+# values. All other pins and all historical compositions remain unchanged.
+NATIVE_LAUNCH_DEPENDENCIES = {
+    **MCP_DEPENDENCIES,
+    "src/cli/agent-check.ts": "dff8a95b6f1c9551d8efd05d08e8f02ffd15a7697814086fd30c3e1090638eb4",
+    "src/cli/launch.ts": "70bbaba3ce97793127a3ad87fd390edb92990849b786076a97a84ecc88a929fe",
+    "src/cli/kubectl-bootstrap.ts": "19954fab4e46da20c562fea5b756a9567797062c1a38d28c3a0a8c421cdaaea0",
+}
+NATIVE_LAUNCH_MODE = "optional-mcp-recall-native-launch-preservation"
+
 def git_blob(body):
     return hashlib.sha1(b"blob "+str(len(body)).encode()+b"\0"+body).hexdigest()
 
@@ -228,6 +240,8 @@ def compare_cli(historical, current, recovery_helper, raw_entry=None, find_helpe
         assert raw_entry is not None and digest(raw_entry) == SCOPED_RAW_SHA256, "scoped raw implementation differs"
         assert agent_sources is not None, "missing scoped dependencies"
         hashes = {k:digest(v) for k,v in agent_sources.items()}
+        if candidate == MCP_CLI_SHA256 and hashes == NATIVE_LAUNCH_DEPENDENCIES:
+            required, mode = NATIVE_LAUNCH_DEPENDENCIES, NATIVE_LAUNCH_MODE
         assert hashes == required, "scoped dependencies differ"
         assert find_helper is not None and git_blob(find_helper) == renderer, "reviewed recall-find helper differs"
         assert recovery_helper is not None and git_blob(recovery_helper) == GH_RECALL_HELPER_BLOB, "reviewed GH recall helper differs"
