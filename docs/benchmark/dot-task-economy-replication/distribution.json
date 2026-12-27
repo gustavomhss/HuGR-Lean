@@ -1,0 +1,57 @@
+[
+  {
+    "block": "B01",
+    "task": "lean-tap-admission",
+    "rep": 1,
+    "order": [
+      "raw",
+      "rtk",
+      "lean-cli",
+      "lean-mcp"
+    ]
+  },
+  {
+    "block": "B02",
+    "task": "lean-event-occurrence",
+    "rep": 1,
+    "order": [
+      "rtk",
+      "lean-mcp",
+      "raw",
+      "lean-cli"
+    ]
+  },
+  {
+    "block": "B03",
+    "task": "G02-event-limit",
+    "rep": 1,
+    "order": [
+      "lean-cli",
+      "raw",
+      "lean-mcp",
+      "rtk"
+    ]
+  },
+  {
+    "block": "B04",
+    "task": "lean-tap-admission",
+    "rep": 2,
+    "order": [
+      "lean-mcp",
+      "lean-cli",
+      "rtk",
+      "raw"
+    ]
+  },
+  {
+    "block": "B05",
+    "task": "lean-event-occurrence",
+    "rep": 2,
+    "order": [
+      "lean-cli",
+      "raw",
+      "lean-mcp",
+      "rtk"
+    ]
+  }
+]

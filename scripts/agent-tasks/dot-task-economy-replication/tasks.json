@@ -1,0 +1,174 @@
+[
+  {
+    "id": "lean-tap-admission",
+    "repo": "gustavomhss/HuGR-Lean",
+    "pr": 271,
+    "base": "9cf600113cab9a8693077e5eb8a35202c3bd0716",
+    "fixed": "3e5c93bddbc405eab094830e57e8823b348a3308",
+    "language": "node",
+    "cwd": ".",
+    "title": "Keep mixed failure TAP verbatim when net display savings are marginal",
+    "prompt": "A real five-test mixed-failure transcript was summarized by omitting two passing identities despite only marginal display savings. Preserve the original when a complete supported failed TAP summary saves less than 1024 UTF-8 bytes OR less than 10% of the original after including the actual recovery suffix. At exactly both thresholds the existing eligible representation remains valid. No store call or fabricated receipt for unchanged output. Preserve large beneficial summaries, literal failures, footer and exact raw recovery, and do not weaken parser or failure admission. Focus on the admission decision, not a rewrite of the grammar. Use the existing unchanged-result contract with the low-benefit reason shell_tap_low_benefit for this policy.",
+    "write_roots": [
+      "src/"
+    ],
+    "reference_sources": [
+      "src/core/summarize.ts"
+    ],
+    "visible": [
+      {
+        "target": "tests/benchmark-visible-tap.test.ts",
+        "snippet": "tap-visible.ts"
+      }
+    ],
+    "oracle": [
+      {
+        "ref": "scripts/tap-economics-fixtures.mjs",
+        "target": "scripts/tap-economics-fixtures.mjs"
+      },
+      {
+        "ref": "scripts/tap-economics-fixtures.d.mts",
+        "target": "scripts/tap-economics-fixtures.d.mts"
+      },
+      {
+        "ref": "tests/tap-economics.test.ts",
+        "target": "tests/benchmark-oracle-tap.test.ts",
+        "snippet": "tap-hidden.ts"
+      },
+      {
+        "ref": "tests/summarize-preservation.test.ts",
+        "target": "tests/benchmark-oracle-preservation.test.ts"
+      }
+    ],
+    "repro": [
+      "tsx",
+      "--test",
+      "--test-reporter=tap",
+      "tests/benchmark-visible-tap.test.ts"
+    ],
+    "regression": [
+      "tsx",
+      "--test",
+      "--test-reporter=tap",
+      "tests/benchmark-visible-tap.test.ts",
+      "tests/tap-summary.test.ts",
+      "tests/recall.test.ts"
+    ],
+    "grade": [
+      "tsx",
+      "--test",
+      "--test-reporter=tap",
+      "tests/benchmark-oracle-tap.test.ts",
+      "tests/benchmark-oracle-preservation.test.ts",
+      "tests/tap-summary.test.ts",
+      "tests/recall.test.ts"
+    ],
+    "qualification_min_tests": 15,
+    "preflight": [
+      "tsx",
+      "--test",
+      "--test-reporter=tap",
+      "tests/tap-summary.test.ts",
+      "tests/recall.test.ts"
+    ],
+    "sources": [
+      "src/core/summarize.ts"
+    ]
+  },
+  {
+    "id": "lean-event-occurrence",
+    "repo": "gustavomhss/HuGR-Lean",
+    "pr": 250,
+    "base": "624da70d48e601b9e602790db987ecf7e57284d3",
+    "fixed": "172f2deac511aae6f9ddcef0c2c01fee7ae735af",
+    "language": "node",
+    "cwd": ".",
+    "title": "Preserve every repeated structured event as a complete row and its own original evidence spans",
+    "prompt": "A real events renderer emits a bare '=' row for a contiguous lexically repeated event. This hides an event's actual fields from the downstream reader and its own required original source spans, making occurrence counting and source evidence unreliable. Render each occurrence as a complete ordered event row, including exact repeats, with corresponding original value spans for that occurrence. Retain compact nested JSON whitespace-only layout, exact scalar lexemes (large numbers, escapes, Unicode), object field order, schema admission, unknown/invalid input fail-open, and existing column layout. Do not widen accepted schemas, rewrite the parser or modify tests. Scope is only the structured events renderer.",
+    "write_roots": [
+      "src/profiles/structured-events.ts"
+    ],
+    "reference_sources": [
+      "src/profiles/structured-events.ts"
+    ],
+    "visible": [
+      {
+        "target": "tests/benchmark-visible-events.test.ts",
+        "snippet": "events-visible.ts"
+      }
+    ],
+    "oracle": [
+      {
+        "ref": "tests/structured-events.test.ts",
+        "target": "tests/benchmark-oracle-events.test.ts"
+      }
+    ],
+    "preflight": [
+      "tsx",
+      "--test",
+      "--test-reporter=tap",
+      "tests/structured-json.test.ts",
+      "tests/structured-adapters.test.ts",
+      "tests/recall.test.ts"
+    ],
+    "repro": [
+      "tsx",
+      "--test",
+      "--test-reporter=tap",
+      "tests/benchmark-visible-events.test.ts"
+    ],
+    "regression": [
+      "tsx",
+      "--test",
+      "--test-reporter=tap",
+      "tests/benchmark-visible-events.test.ts",
+      "tests/structured-json.test.ts",
+      "tests/structured-adapters.test.ts",
+      "tests/recall.test.ts"
+    ],
+    "grade": [
+      "tsx",
+      "--test",
+      "--test-reporter=tap",
+      "tests/benchmark-oracle-events.test.ts",
+      "tests/structured-json.test.ts",
+      "tests/structured-adapters.test.ts",
+      "tests/recall.test.ts"
+    ],
+    "qualification_min_tests": 20,
+    "sources": [
+      "src/profiles/structured-events.ts"
+    ]
+  },
+  {
+    "id": "G02-event-limit",
+    "repo": "cli/cli",
+    "pr": 15377,
+    "base": "2f28d66fec4786d7e0fe6e549407932b73435b81",
+    "fixed": "c2b9994ea0890499a638674bb732392dd9dc9791",
+    "go": "1.27.5",
+    "sources": [
+      "pkg/cmd/event/client/client.go",
+      "pkg/cmd/event/shared/subscription.go"
+    ],
+    "fixtures": [
+      "pkg/cmd/event/client/client_test.go",
+      "pkg/cmd/event/subscription/create/create_test.go"
+    ],
+    "public_fixture": "pkg/cmd/event/shared/benchmark_visible_test.go",
+    "snippet": "event_limit.go",
+    "packages": [
+      "pkg/cmd/event/client",
+      "pkg/cmd/event/shared",
+      "pkg/cmd/event/subscription/create"
+    ],
+    "preflight": [
+      "pkg/cmd/event/client",
+      "pkg/cmd/event/subscription/create"
+    ],
+    "repro": "pkg/cmd/event/shared",
+    "title": "Classify explicit event subscription limits correctly",
+    "prompt": "A 422 event-subscriptions response with structured error resource EventSubscription and code limit_exceeded is currently treated as an invalid subscription request and loses the advice for freeing a slot. Distinguish an exact confirmed subscription limit from ambiguous older 422 replies and unrelated invalid-field errors; preserve the original HTTP error details and existing advice when the limit is reached. Expose the confirmed sentinel ErrSubscriptionLimitReached and keep backward compatibility with existing ErrSubscriptionLimit callers. Repair client classification and shared user-facing error advice; do not modify tests or make network calls.",
+    "language": "go"
+  }
+]
