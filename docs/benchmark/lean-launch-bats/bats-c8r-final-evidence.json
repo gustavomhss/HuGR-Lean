@@ -1,0 +1,83 @@
+{
+  "activation_verified": true,
+  "exact_streams_exit": true,
+  "fallback_controls": [
+    {
+      "mode": "missing",
+      "no_new_activation": true,
+      "receipt_count_unchanged": true,
+      "same_native": true
+    },
+    {
+      "mode": "wrong_arch",
+      "no_new_activation": true,
+      "receipt_count_unchanged": true,
+      "same_native": true
+    },
+    {
+      "mode": "bad_digest",
+      "no_new_activation": true,
+      "receipt_count_unchanged": true,
+      "same_native": true
+    }
+  ],
+  "function_contract": {
+    "exact": true,
+    "launch": {
+      "diagnostic": [],
+      "exit": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 26,
+      "stdout_sha256": "e9d605cdc5d45b14860e6b9e0b30a9d30b5e1d9949c7cfd3f5559b55d3d4bc3e"
+    },
+    "raw": {
+      "diagnostic": [],
+      "exit": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 26,
+      "stdout_sha256": "e9d605cdc5d45b14860e6b9e0b30a9d30b5e1d9949c7cfd3f5559b55d3d4bc3e"
+    }
+  },
+  "launch": {
+    "diagnostic": [],
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 488,
+    "stdout_sha256": "0ebe55bb1ef786b863d9e4934fa2b6db225bdfad8bc747d844193071cb95859f"
+  },
+  "manifest_restored": true,
+  "native_helper": {
+    "arch": "x64",
+    "bytes": 799520,
+    "schema": 1,
+    "sha256": "54075891d6a9040eddeae56363335f74e81a2ce03e53026d2c66d12b03060d1f"
+  },
+  "new_model_calls": 0,
+  "no_receipt_for_native_passthrough": true,
+  "positive_capture": {
+    "exact_recall": true,
+    "receipt_count": 1,
+    "reduced": true,
+    "view": {
+      "diagnostic": [],
+      "exit": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 72,
+      "stdout_sha256": "7a7c5f339ce35cb7811e73ee64d146487d7e72eb2090f8175330980b4fb58593"
+    }
+  },
+  "raw": {
+    "diagnostic": [],
+    "exit": 0,
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 488,
+    "stdout_sha256": "0ebe55bb1ef786b863d9e4934fa2b6db225bdfad8bc747d844193071cb95859f"
+  },
+  "source": "713504bc0224a19b3d7c7958c18dc07f64f54b44",
+  "source_unchanged": true
+}

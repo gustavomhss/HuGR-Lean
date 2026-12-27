@@ -81,39 +81,6 @@ jobs:
             ip link set lo up
             exec setpriv --reuid="$1" --regid="$2" --clear-groups env -i PATH="$3" HOME="$4" LANG=C.UTF-8 CI=1 LEAN_DIAG_PARENT_NS="$5" bash scripts/agent-tasks/lean-launch-bats/general-check.sh
           ' bash "$(id -u)" "$(id -g)" "$PATH" "$HOME" "$(readlink /proc/self/ns/net)"
-  base-general-control:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: d0518999bdf4c6414a072c5cf52c20af04e8bb92
-          path: baseline
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: 22.17.1
-      - name: Verify exact product base and install dependencies
-        working-directory: baseline
-        run: |
-          test "$(git rev-parse HEAD)" = 'd0518999bdf4c6414a072c5cf52c20af04e8bb92'
-          npm ci --ignore-scripts --no-audit --no-fund
-      - name: Native local proof prerequisites
-        run: |
-          if ! command -v strace >/dev/null || ! command -v rg >/dev/null || ! test -x /usr/bin/ruby || ! test -x /bin/zsh; then
-            sudo apt-get update -qq
-            sudo apt-get install -y strace ripgrep ruby zsh
-          fi
-      - name: Exact-base complete Linux check under identical isolated loopback
-        working-directory: baseline
-        run: |
-          sudo -n unshare --net bash -euc '
-            ip link set lo up
-            exec setpriv --reuid="$1" --regid="$2" --clear-groups env -i PATH="$3" HOME="$4" LANG=C.UTF-8 CI=1 LEAN_DIAG_PARENT_NS="$5" bash "$6"
-          ' bash "$(id -u)" "$(id -g)" "$PATH" "$HOME" "$(readlink /proc/self/ns/net)" "$GITHUB_WORKSPACE/scripts/agent-tasks/lean-launch-bats/general-check.sh"
   curl-control:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
@@ -121,10 +88,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - label: base
-            ref: d0518999bdf4c6414a072c5cf52c20af04e8bb92
           - label: candidate
-            ref: d227d193d6fec9324edf5cc627732107f29838fe
+            ref: 48d9000d475452ac20cb92e47886bb77a83f8c7e
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

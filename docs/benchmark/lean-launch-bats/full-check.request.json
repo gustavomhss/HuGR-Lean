@@ -1,10 +1,14 @@
 {
-  "schema": "lean-bats-review-final-check-v2",
-  "candidate": "d227d193d6fec9324edf5cc627732107f29838fe",
+  "schema": "lean-bats-review-final-check-v3",
+  "candidate": "48d9000d475452ac20cb92e47886bb77a83f8c7e",
+  "unchanged_runtime_candidate": "5a7f9454d7e057fdb5a5c7415771f9def2354f65",
   "base": "d0518999bdf4c6414a072c5cf52c20af04e8bb92",
-  "installed_run": 52156122858,
-  "expanded_baseline_run": 52156122877,
-  "prior_general_run": 52152578823,
-  "scope": "exact final Linux general/npm check versus exact base; old native guard and five review mutations/restoration; focused curl controls",
+  "installed_run": 52157529058,
+  "expanded_baseline_run": 52157529072,
+  "path_oracle_run": 52157349278,
+  "prior_general_and_exact_base_run": 52156430025,
+  "base_general_job": 161279064864,
+  "base_curl_job": 161279065464,
+  "scope": "exact final C8r Linux general/npm check, six isolated preservation mutations/restoration and candidate focused curl; reuse exact base general/focal control from C7 wave (same configuration)",
   "new_model_calls": 0
 }
