@@ -5,5 +5,8 @@
   "original_failed_job": 161334506742,
   "corrected_gh_run": 52174095477,
   "archive_sha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
-  "scope": "readback only, verify all six consumers, eight native lanes and actual patched toolchain/source kit, separate GH corrected fixture; no build/repack/publish"
+  "scope": "readback only, verify all six consumers, eight native lanes and actual patched toolchain/source kit, separate GH corrected fixture; no build/repack/publish",
+  "audit_nonce": "readback-schema-v2",
+  "previous_audit": 52174740010,
+  "schema_correction": "original Kubectl proof records absolute /bin/bash or /bin/zsh, not bare shell label"
 }

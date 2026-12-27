@@ -70,10 +70,12 @@ def qualify_native(root, candidate, digest, run_id, all_jobs):
         for shell in ("bash","zsh"):
             d=base("kubectl-"+version+"-"+shell);prov=package(d)
             q=jsonfile(d/"kube-qualification.json")
-            require(q["status"]=="passed" and q["candidateSha"]==candidate and q["clientVersion"]==version and
-                    q["shell"]==shell and q["externalModelRequests"]==0 and q["package"]["sha256"]==digest and
-                    q["freeze"]["allFrozenNonManifestAndNonEntrySourceHashesMatch"] is True,
-                    "Kubectl receipt incomplete")
+            # The actual immutable proof records an absolute native shell path.
+            checks={"status":q["status"]=="passed","candidate":q["candidateSha"]==candidate,
+                    "client":q["clientVersion"]==version,"native_shell":q["shell"]=="/bin/"+shell,
+                    "no_model":q["externalModelRequests"]==0,"archive":q["package"]["sha256"]==digest,
+                    "frozen_sources":q["freeze"]["allFrozenNonManifestAndNonEntrySourceHashesMatch"] is True}
+            require(all(checks.values()),"Kubectl receipt fields differ: "+str([k for k,v in checks.items() if not v]))
             record("kubectl / "+version+" / "+shell,{"package":prov,"status":q["status"],"client":version,
                    "shell":shell,"phases":list(q["phases"]),"frozen_codec_hashes_match":True})
     d=base("readable-noise")
