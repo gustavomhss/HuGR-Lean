@@ -1,0 +1,132 @@
+name: Exact Q4 archive GH caller diagnostic and missing native proof
+on:
+  push:
+    branches: [codex/lean-integrated-release-candidate]
+    paths: ['docs/benchmark/lean-integration/gh-caller.request.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gh-caller:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CANDIDATE_SHA: 7d453d21beff54495fefcc7608038e0966611bbc
+      PACKAGE_VERSION: 0.16.2
+      ARCHIVE_SHA256: 379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7d453d21beff54495fefcc7608038e0966611bbc
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52170457194
+          name: lean-release-7d453d21beff54495fefcc7608038e0966611bbc-1
+          path: ${{ runner.temp }}/exact-release
+      - name: Install only the original Q4 canonical archive and prove source identity
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          stage="$RUNNER_TEMP/exact-release"
+          python3 scripts/verify-release-archive.py "$stage" "$CANDIDATE_SHA" "$PACKAGE_VERSION" "$ARCHIVE_SHA256"
+          consumer="$RUNNER_TEMP/consumer"; mkdir "$consumer"
+          npm install --prefix "$consumer" "$stage/hugr-lean-$PACKAGE_VERSION.tgz" --ignore-scripts --no-audit --no-fund --package-lock=false
+          lean="$consumer/node_modules/.bin/hugr-lean"
+          test "$("$lean" --version)" = "$PACKAGE_VERSION"
+          echo "INSTALLED_PACKAGE=$consumer/node_modules/hugr-lean" >> "$GITHUB_ENV"
+          mkdir "$RUNNER_TEMP/native-evidence" "$RUNNER_TEMP/ambient-evidence"
+          echo "EVIDENCE_DIR=$RUNNER_TEMP/native-evidence" >> "$GITHUB_ENV"
+          sudo apt-get update -qq
+          sudo apt-get install -y strace ruby zsh ripgrep
+          python3 -c 'import json,os,pathlib; p=pathlib.Path(os.environ["RUNNER_TEMP"])/"native-evidence"/"package-provenance.json"; p.write_text(json.dumps({"candidate":os.environ["CANDIDATE_SHA"],"archive_sha256":os.environ["ARCHIVE_SHA256"],"original_run":52170457194,"original_job":161334506742,"repacked":False},sort_keys=True)+"\n")'
+      - name: Reproduce positive-fixture failure under deliberately inherited FD3 and FD142
+        run: |
+          set -euo pipefail
+          set +e
+          EVIDENCE_DIR="$RUNNER_TEMP/ambient-evidence" bash -euc '
+            exec 3>&1
+            exec 142>&1
+            test -e /proc/$$/fd/3 && test -e /proc/$$/fd/142
+            echo "AMBIENT CONTROL explicit FD3 and FD142 present"
+            exec node scripts/gh-actions-generic-capture-smoke.mjs
+          ' > "$RUNNER_TEMP/gh-ambient.log" 2>&1
+          rc=$?
+          set -e
+          test "$rc" = 1
+          grep -F "AMBIENT CONTROL explicit FD3 and FD142 present" "$RUNNER_TEMP/gh-ambient.log"
+          grep -F "AssertionError [ERR_ASSERTION]: process-launch-generic-shell compact bytes=5823771" "$RUNNER_TEMP/gh-ambient.log"
+      - name: Same unmodified synthetic GH fixture and mutation proofs in ordinary caller
+        run: |
+          set -euo pipefail
+          ordinary() {
+            bash -euc '
+              for path in /proc/$$/fd/[0-9]*; do
+                fd=${path##*/}
+                [[ "$fd" =~ ^[0-9]+$ ]] || exit 9
+                case "$fd" in 0|1|2) continue ;; esac
+                if [ -e "$path" ]; then exec {fd}>&-; fi
+              done
+              exec "$@"
+            ' ordinary-ci-test-caller "$@"
+          }
+          ordinary node scripts/gh-actions-generic-capture-smoke.mjs
+          python3 - "$EVIDENCE_DIR/generic-capture-proof.json" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          rows={x["name"]:x for x in d["tests"]}
+          positive=rows["process-launch-generic-shell"];negative=rows["global-on-extra-descriptor"]
+          assert d["candidate"]=="7d453d21beff54495fefcc7608038e0966611bbc" and d["originalBytes"]==5823771
+          assert not positive["native"] and positive["originalSha256"]==positive["recoveredSha256"]==d["originalSha256"]
+          assert 0<positive["viewBytes"]<16384 and positive["status"]==0
+          assert negative["native"] and negative["bytes"]==d["originalBytes"] and negative["sha256"]==d["originalSha256"] and negative["status"]==0
+          print("GH FD CONTRAST",json.dumps({"synthetic_cases":len(rows),"positive":positive,"explicit_fd142":negative}))
+          PY
+          ordinary node scripts/gh-actions-generic-mutation-probe.mjs
+      - name: Provision the exact original native GH and tokenizer fixtures
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/gh-generic-tools"
+          curl -fsSL --retry 2 --max-time 180 https://github.com/cli/cli/releases/download/v2.79.0/gh_2.79.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/gh-generic-tools/gh.tar.gz"
+          echo 'e7af0c72a607c0528fda1989f7c8e3be85e67d321889002af0e2938ad9c8fb68  '"$RUNNER_TEMP/gh-generic-tools/gh.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gh-generic-tools/gh.tar.gz" -C "$RUNNER_TEMP/gh-generic-tools"
+          echo "GH_NATIVE_BIN=$RUNNER_TEMP/gh-generic-tools/gh_2.79.0_linux_amd64/bin/gh" >> "$GITHUB_ENV"
+          npm install --prefix "$RUNNER_TEMP/gh-generic-tokenizer" --ignore-scripts --no-audit --no-fund --save-exact @dqbd/tiktoken@1.0.22
+          echo "TOKENIZER_ROOT=$RUNNER_TEMP/gh-generic-tokenizer" >> "$GITHUB_ENV"
+      - name: Exact original public GH proofs (only public pinned data, no model)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ordinary() {
+            bash -euc '
+              for path in /proc/$$/fd/[0-9]*; do
+                fd=${path##*/}
+                [[ "$fd" =~ ^[0-9]+$ ]] || exit 9
+                case "$fd" in 0|1|2) continue ;; esac
+                if [ -e "$path" ]; then exec {fd}>&-; fi
+              done
+              exec "$@"
+            ' ordinary-ci-test-caller "$@"
+          }
+          ordinary node scripts/gh-actions-generic-public-proof.mjs
+          ordinary node scripts/gh-actions-generic-public-proof.mjs --global
+      - name: Verify original archive and original checkout unchanged
+        if: always()
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          python3 scripts/verify-release-archive.py "$RUNNER_TEMP/exact-release" "$CANDIDATE_SHA" "$PACKAGE_VERSION" "$ARCHIVE_SHA256"
+          git diff --exit-code
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: q4-exact-gh-caller-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/native-evidence/
+          if-no-files-found: error
+          retention-days: 30
