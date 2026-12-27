@@ -1,0 +1,4799 @@
+{
+  "counts": {
+    "build": {
+      "complete": 20
+    },
+    "failure": {
+      "complete": 20
+    },
+    "search": {
+      "complete": 20
+    },
+    "small": {
+      "complete": 20
+    },
+    "structured": {
+      "complete": 20
+    },
+    "tests": {
+      "complete": 20
+    }
+  },
+  "logdx_selection": {
+    "chosen": [
+      "gh-cli-go-test-prompter-v2-001",
+      "cpython-tcl-windows-matrix-v2-001",
+      "moby-buildx-bake-v2-001",
+      "pytest-sklearn-stress-002",
+      "mypy-pandas-001",
+      "pytest-pandas-001",
+      "pip-pytest-network-github-v2-001",
+      "biome-pnpm-not-found-v2-001",
+      "docs-transformers-001",
+      "pytest-sklearn-stress-001",
+      "dubbo-samples-test-timeout-batch6-v2-001",
+      "prettier-jest-snapshot-babel-v2-001",
+      "pandas-cpp-xsimd-neon64-v2-001",
+      "pushpr-nextjs-001",
+      "docbuild-hf-stress-001",
+      "gradle-projecthealth-batch5-v2-001",
+      "cleanup-k8s-stress-001",
+      "lint-react-001",
+      "tsc-typescript-001",
+      "cleanup-tsc-stress-001"
+    ],
+    "eligible": 28,
+    "exclusions": [
+      {
+        "case": "dependabot-cargo-001",
+        "reason": "source_or_safety_or_size"
+      },
+      {
+        "case": "go-redis-pubsub-channel-timeout-batch5-v2-001",
+        "reason": "source_or_safety_or_size"
+      },
+      {
+        "case": "hibernate-orm-dbversion-test-batch6-v2-001",
+        "reason": "source_or_safety_or_size"
+      },
+      {
+        "case": "pnpm-audit-vuln-ip-address-v2-001",
+        "reason": "source_or_safety_or_size"
+      },
+      {
+        "case": "argocd-race-conditions-batch5-v2-001",
+        "reason": "source_or_safety_or_size"
+      },
+      {
+        "case": "nodejs-test-debugger-exec-timeout-v2-001",
+        "reason": "source_or_safety_or_size"
+      },
+      {
+        "case": "rust-compiletest-wasm-exceptions-asm-v2-001",
+        "reason": "source_or_safety_or_size"
+      }
+    ]
+  },
+  "new_inference_calls": 0,
+  "plan_sha": "770e24005ec8f2a10e515338dc1eea0b7e12468ecee36c691f12761c147ea986",
+  "planned": 120,
+  "raw_only": true,
+  "rubric_version": "atlas-observable-facts-v1",
+  "schema": "atlas-raw-manifest-v1",
+  "slots": [
+    {
+      "argv": [
+        "bash",
+        "-n",
+        "bin/bats"
+      ],
+      "exit": 0,
+      "id": "bats-build-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository": "bats-core/bats-core",
+      "rubric": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "distinct_by_kind": {},
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {},
+        "selected_count": 0,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.001,
+      "setup": {
+        "runtime": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+        "versioned_producer": "713504bc0224a19b3d7c7958c18dc07f64f54b44"
+      },
+      "source": "bats",
+      "source_commit": "713504bc0224a19b3d7c7958c18dc07f64f54b44",
+      "source_tag": "v1.12.0",
+      "status": "complete",
+      "stratum": "build"
+    },
+    {
+      "argv": [
+        "npm",
+        "pack",
+        "--dry-run",
+        "--ignore-scripts"
+      ],
+      "exit": 0,
+      "id": "bats-build-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 1707,
+      "raw_sha256": "7de75b1fe814f756768674fc874571b92a8a45ef13d2f36080b5ff93524bc49a",
+      "repository": "bats-core/bats-core",
+      "rubric": {
+        "digest": "3b9fd196c0bd07b0ea3e48cc8077226d5ffee98e52a8c527714d07f3fc51e421",
+        "distinct_by_kind": {
+          "other_line_literal": 44
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 44
+        },
+        "selected_count": 44,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.315,
+      "setup": {
+        "runtime": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+        "versioned_producer": "713504bc0224a19b3d7c7958c18dc07f64f54b44"
+      },
+      "source": "bats",
+      "source_commit": "713504bc0224a19b3d7c7958c18dc07f64f54b44",
+      "source_tag": "v1.12.0",
+      "status": "complete",
+      "stratum": "build"
+    },
+    {
+      "argv": [
+        "git",
+        "log",
+        "-20",
+        "--oneline"
+      ],
+      "exit": 0,
+      "id": "bats-search-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 1362,
+      "raw_sha256": "ecc9fd838595fae5f6b21205fc56faba8b6f9fa4571c23553475c9220b0d64d6",
+      "repository": "bats-core/bats-core",
+      "rubric": {
+        "digest": "d7cd0236bd60f05b6c8024a63862f312885f73409fa833bd60fe9a32eff1674a",
+        "distinct_by_kind": {
+          "search_identity_literal": 20
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "search_identity_literal": 20
+        },
+        "selected_count": 20,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.003,
+      "setup": {
+        "runtime": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+        "versioned_producer": "713504bc0224a19b3d7c7958c18dc07f64f54b44"
+      },
+      "source": "bats",
+      "source_commit": "713504bc0224a19b3d7c7958c18dc07f64f54b44",
+      "source_tag": "v1.12.0",
+      "status": "complete",
+      "stratum": "search"
+    },
+    {
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-F",
+        "@test",
+        "--",
+        "*.bats"
+      ],
+      "exit": 0,
+      "id": "bats-search-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 67627,
+      "raw_sha256": "62255e9f179a051a5ed2b0fea9c0dac53cbeec858beaf83065cad9fdfa04d503",
+      "repository": "bats-core/bats-core",
+      "rubric": {
+        "digest": "4c75c1f38a145beca497f480ce0f6d2ca230ee411e9e318710087f834cc79e43",
+        "distinct_by_kind": {
+          "diagnostic_literal": 180,
+          "search_identity_literal": 613,
+          "warning_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 100,
+          "search_identity_literal": 100,
+          "warning_literal": 1
+        },
+        "selected_count": 201,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.003,
+      "setup": {
+        "runtime": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+        "versioned_producer": "713504bc0224a19b3d7c7958c18dc07f64f54b44"
+      },
+      "source": "bats",
+      "source_commit": "713504bc0224a19b3d7c7958c18dc07f64f54b44",
+      "source_tag": "v1.12.0",
+      "status": "complete",
+      "stratum": "search"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--short",
+        "HEAD"
+      ],
+      "exit": 0,
+      "id": "bats-small-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 8,
+      "raw_sha256": "8a417e1792278a864e599feba34911a24291c4108a39c4a1e3610c2653b407d9",
+      "repository": "bats-core/bats-core",
+      "rubric": {
+        "digest": "8b772090265464c830751fbcd4e3414fc63b92ea3b2c107ba36a3f620c7de396",
+        "distinct_by_kind": {
+          "short_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "short_literal": 1
+        },
+        "selected_count": 1,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.001,
+      "setup": {
+        "runtime": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+        "versioned_producer": "713504bc0224a19b3d7c7958c18dc07f64f54b44"
+      },
+      "source": "bats",
+      "source_commit": "713504bc0224a19b3d7c7958c18dc07f64f54b44",
+      "source_tag": "v1.12.0",
+      "status": "complete",
+      "stratum": "small"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit": 0,
+      "id": "bats-small-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository": "bats-core/bats-core",
+      "rubric": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "distinct_by_kind": {},
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {},
+        "selected_count": 0,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.016,
+      "setup": {
+        "runtime": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+        "versioned_producer": "713504bc0224a19b3d7c7958c18dc07f64f54b44"
+      },
+      "source": "bats",
+      "source_commit": "713504bc0224a19b3d7c7958c18dc07f64f54b44",
+      "source_tag": "v1.12.0",
+      "status": "complete",
+      "stratum": "small"
+    },
+    {
+      "argv": [
+        "npm",
+        "pack",
+        "--dry-run",
+        "--ignore-scripts",
+        "--json"
+      ],
+      "exit": 0,
+      "id": "bats-structured-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 3571,
+      "raw_sha256": "5074391de650d347bde4e4188cc4fc374d9bcdc0f0138af16bfa61e51ddedd53",
+      "repository": "bats-core/bats-core",
+      "rubric": {
+        "digest": "ca5ace5e9193fe70206b386d84eb5d156da4c450f0c41717849178d2e82e553a",
+        "distinct_by_kind": {
+          "structured_line_literal": 81
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "structured_line_literal": 81
+        },
+        "selected_count": 81,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.214,
+      "setup": {
+        "runtime": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+        "versioned_producer": "713504bc0224a19b3d7c7958c18dc07f64f54b44"
+      },
+      "source": "bats",
+      "source_commit": "713504bc0224a19b3d7c7958c18dc07f64f54b44",
+      "source_tag": "v1.12.0",
+      "status": "complete",
+      "stratum": "structured"
+    },
+    {
+      "argv": [
+        "git",
+        "ls-tree",
+        "-r",
+        "--long",
+        "HEAD"
+      ],
+      "exit": 0,
+      "id": "bats-structured-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 37415,
+      "raw_sha256": "363b2521f6fb70dbb035c48f22b281168c89107a7ef8137fe0528cd6bb2fb56c",
+      "repository": "bats-core/bats-core",
+      "rubric": {
+        "digest": "04c07191425bf9ffbbf008698f50aa51e13bf9e57022dde3a407b96573e2cd15",
+        "distinct_by_kind": {
+          "structured_line_literal": 364
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "structured_line_literal": 100
+        },
+        "selected_count": 100,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.004,
+      "setup": {
+        "runtime": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+        "versioned_producer": "713504bc0224a19b3d7c7958c18dc07f64f54b44"
+      },
+      "source": "bats",
+      "source_commit": "713504bc0224a19b3d7c7958c18dc07f64f54b44",
+      "source_tag": "v1.12.0",
+      "status": "complete",
+      "stratum": "structured"
+    },
+    {
+      "argv": [
+        "bash",
+        "bin/bats",
+        "--formatter",
+        "tap",
+        "test/bats.bats"
+      ],
+      "exit": 0,
+      "id": "bats-tests-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 6241,
+      "raw_sha256": "666e2146634fb7ea0c2173528085190bd73813bf083157cfe4cfdf8cac678499",
+      "repository": "bats-core/bats-core",
+      "rubric": {
+        "digest": "d0e40eed36bb8fd04c92040162b824347b0ccd58fa1430a2ac794ba137a43ba5",
+        "distinct_by_kind": {
+          "other_line_literal": 1,
+          "test_identity_status": 117
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 1,
+          "test_identity_status": 100
+        },
+        "selected_count": 101,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 27.824,
+      "setup": {
+        "runtime": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+        "versioned_producer": "713504bc0224a19b3d7c7958c18dc07f64f54b44"
+      },
+      "source": "bats",
+      "source_commit": "713504bc0224a19b3d7c7958c18dc07f64f54b44",
+      "source_tag": "v1.12.0",
+      "status": "complete",
+      "stratum": "tests"
+    },
+    {
+      "argv": [
+        "bash",
+        "bin/bats",
+        "--formatter",
+        "tap",
+        "test/formatter.bats"
+      ],
+      "exit": 0,
+      "id": "bats-tests-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 488,
+      "raw_sha256": "0ebe55bb1ef786b863d9e4934fa2b6db225bdfad8bc747d844193071cb95859f",
+      "repository": "bats-core/bats-core",
+      "rubric": {
+        "digest": "d25feda4a69912fb6b9fc60357ccd3e7c6564bc6ce689ffbfa84a12dbf3f8f8f",
+        "distinct_by_kind": {
+          "other_line_literal": 1,
+          "test_identity_status": 10
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 1,
+          "test_identity_status": 10
+        },
+        "selected_count": 11,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.765,
+      "setup": {
+        "runtime": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+        "versioned_producer": "713504bc0224a19b3d7c7958c18dc07f64f54b44"
+      },
+      "source": "bats",
+      "source_commit": "713504bc0224a19b3d7c7958c18dc07f64f54b44",
+      "source_tag": "v1.12.0",
+      "status": "complete",
+      "stratum": "tests"
+    },
+    {
+      "argv": [
+        "cat",
+        "atlas-ci-capture.log"
+      ],
+      "exit": 0,
+      "id": "ci-failure-01",
+      "kind": "archived_ci_log_read",
+      "raw_bytes": 45470,
+      "raw_sha256": "faaf053a8e02080f531436891330fad49733d4c7a3fa2905be74747ff685538c",
+      "repository": "eyuansu62/LogDx",
+      "rubric": {
+        "digest": "6083391652dc90e8d185c27416db41258f4b92130cbf81d29e3e82c73c43821d",
+        "distinct_by_kind": {
+          "diagnostic_literal": 1,
+          "other_line_literal": 497,
+          "test_identity_status": 2,
+          "test_totals_literal": 2,
+          "warning_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 1,
+          "other_line_literal": 100,
+          "test_identity_status": 2,
+          "test_totals_literal": 2,
+          "warning_literal": 1
+        },
+        "selected_count": 106,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0,
+      "setup": {
+        "case_id": "gh-cli-go-test-prompter-v2-001",
+        "failure_category": "test_assertion",
+        "framework": "generic",
+        "license": "CC-BY-4.0",
+        "original_job_failed": true,
+        "original_process_exit": "unknown",
+        "read_exit": 0,
+        "source_path": "cases/v2/holdout/gh-cli-go-test-prompter-v2-001/raw.log",
+        "upstream_repo": "cli/cli"
+      },
+      "source": "logdx",
+      "source_commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "source_tag": "main",
+      "status": "complete",
+      "stratum": "failure"
+    },
+    {
+      "argv": [
+        "cat",
+        "atlas-ci-capture.log"
+      ],
+      "exit": 0,
+      "id": "ci-failure-02",
+      "kind": "archived_ci_log_read",
+      "raw_bytes": 570021,
+      "raw_sha256": "49a109f9f4ff891f79686a8c151c3095de96aef26d6e69978d3fc5513132307b",
+      "repository": "eyuansu62/LogDx",
+      "rubric": {
+        "digest": "921223e472128931a727e7947bef65e950600507240890d9a07e8ba877970fda",
+        "distinct_by_kind": {
+          "diagnostic_literal": 14,
+          "other_line_literal": 3444,
+          "warning_literal": 9
+        },
+        "overlong_unadjudicated": 22,
+        "selected_by_kind": {
+          "diagnostic_literal": 14,
+          "other_line_literal": 100,
+          "warning_literal": 9
+        },
+        "selected_count": 123,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0,
+      "setup": {
+        "case_id": "cpython-tcl-windows-matrix-v2-001",
+        "failure_category": "test_assertion",
+        "framework": "pytest",
+        "license": "CC-BY-4.0",
+        "original_job_failed": true,
+        "original_process_exit": "unknown",
+        "read_exit": 0,
+        "source_path": "cases/v2/stress/cpython-tcl-windows-matrix-v2-001/raw.log",
+        "upstream_repo": "python/cpython"
+      },
+      "source": "logdx",
+      "source_commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "source_tag": "main",
+      "status": "complete",
+      "stratum": "failure"
+    },
+    {
+      "argv": [
+        "cat",
+        "atlas-ci-capture.log"
+      ],
+      "exit": 0,
+      "id": "ci-failure-03",
+      "kind": "archived_ci_log_read",
+      "raw_bytes": 447387,
+      "raw_sha256": "61f1b155691a41b20eb83a14e2e89211698e074c178f5326f61034a394252e72",
+      "repository": "eyuansu62/LogDx",
+      "rubric": {
+        "digest": "a2cf789347f398e823900b38b9fa077781938f39725b37ae53d65b0c0ece0c9c",
+        "distinct_by_kind": {
+          "diagnostic_literal": 38,
+          "other_line_literal": 1941,
+          "test_totals_literal": 2,
+          "warning_literal": 12
+        },
+        "overlong_unadjudicated": 23,
+        "selected_by_kind": {
+          "diagnostic_literal": 38,
+          "other_line_literal": 100,
+          "test_totals_literal": 2,
+          "warning_literal": 12
+        },
+        "selected_count": 152,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0,
+      "setup": {
+        "case_id": "moby-buildx-bake-v2-001",
+        "failure_category": "docker_build",
+        "framework": "docker",
+        "license": "CC-BY-4.0",
+        "original_job_failed": true,
+        "original_process_exit": "unknown",
+        "read_exit": 0,
+        "source_path": "cases/v2/dev/moby-buildx-bake-v2-001/raw.log",
+        "upstream_repo": "moby/buildkit"
+      },
+      "source": "logdx",
+      "source_commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "source_tag": "main",
+      "status": "complete",
+      "stratum": "failure"
+    },
+    {
+      "argv": [
+        "cat",
+        "atlas-ci-capture.log"
+      ],
+      "exit": 0,
+      "id": "ci-failure-04",
+      "kind": "archived_ci_log_read",
+      "raw_bytes": 1032531,
+      "raw_sha256": "7c156228df271b09bc968da301cbeaa3152328451e6f4206c65c9178211416c0",
+      "repository": "eyuansu62/LogDx",
+      "rubric": {
+        "digest": "e21cc49b8382b6d15c05457ca81a7736162d4217a94ad379598d5920b0f86e2c",
+        "distinct_by_kind": {
+          "diagnostic_literal": 10,
+          "other_line_literal": 4160,
+          "test_identity_status": 1,
+          "test_totals_literal": 1,
+          "warning_literal": 143
+        },
+        "overlong_unadjudicated": 1,
+        "selected_by_kind": {
+          "diagnostic_literal": 10,
+          "other_line_literal": 100,
+          "test_identity_status": 1,
+          "test_totals_literal": 1,
+          "warning_literal": 100
+        },
+        "selected_count": 212,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0,
+      "setup": {
+        "case_id": "pytest-sklearn-stress-002",
+        "failure_category": "test_assertion",
+        "framework": "pytest",
+        "license": "CC-BY-4.0",
+        "original_job_failed": true,
+        "original_process_exit": "unknown",
+        "read_exit": 0,
+        "source_path": "cases/stress/pytest-sklearn-stress-002/raw.log",
+        "upstream_repo": "scikit-learn/scikit-learn"
+      },
+      "source": "logdx",
+      "source_commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "source_tag": "main",
+      "status": "complete",
+      "stratum": "failure"
+    },
+    {
+      "argv": [
+        "cat",
+        "atlas-ci-capture.log"
+      ],
+      "exit": 0,
+      "id": "ci-failure-05",
+      "kind": "archived_ci_log_read",
+      "raw_bytes": 507974,
+      "raw_sha256": "690bce9d2e5d62f59498ce350a9b519a0a122dd9314a39f4e33736d7b0c46896",
+      "repository": "eyuansu62/LogDx",
+      "rubric": {
+        "digest": "83a94c1a28072db5bd81333d70a7ca4ca7f6d9c4efdf44a5347de3fd650690e9",
+        "distinct_by_kind": {
+          "diagnostic_literal": 361,
+          "other_line_literal": 3337,
+          "test_totals_literal": 2,
+          "warning_literal": 5
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 100,
+          "other_line_literal": 100,
+          "test_totals_literal": 2,
+          "warning_literal": 5
+        },
+        "selected_count": 207,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0,
+      "setup": {
+        "case_id": "mypy-pandas-001",
+        "failure_category": "type_error",
+        "framework": "generic",
+        "license": "CC-BY-4.0",
+        "original_job_failed": true,
+        "original_process_exit": "unknown",
+        "read_exit": 0,
+        "source_path": "cases/dev/mypy-pandas-001/raw.log",
+        "upstream_repo": "pandas-dev/pandas"
+      },
+      "source": "logdx",
+      "source_commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "source_tag": "main",
+      "status": "complete",
+      "stratum": "failure"
+    },
+    {
+      "argv": [
+        "cat",
+        "atlas-ci-capture.log"
+      ],
+      "exit": 0,
+      "id": "ci-failure-06",
+      "kind": "archived_ci_log_read",
+      "raw_bytes": 540660,
+      "raw_sha256": "126c6c4ee1f83cd7fa0b21293fa7d76a357deeb6e270aba726866c021f98b968",
+      "repository": "eyuansu62/LogDx",
+      "rubric": {
+        "digest": "5718810969c1c2b68e82ab2fe3be89a3f0a31f210e519da4684b792616ee8396",
+        "distinct_by_kind": {
+          "diagnostic_literal": 42,
+          "other_line_literal": 1710,
+          "test_identity_status": 45,
+          "warning_literal": 15
+        },
+        "overlong_unadjudicated": 1,
+        "selected_by_kind": {
+          "diagnostic_literal": 42,
+          "other_line_literal": 100,
+          "test_identity_status": 45,
+          "warning_literal": 15
+        },
+        "selected_count": 202,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0,
+      "setup": {
+        "case_id": "pytest-pandas-001",
+        "failure_category": "test_assertion",
+        "framework": "pytest",
+        "license": "CC-BY-4.0",
+        "original_job_failed": true,
+        "original_process_exit": "unknown",
+        "read_exit": 0,
+        "source_path": "cases/dev/pytest-pandas-001/raw.log",
+        "upstream_repo": "pandas-dev/pandas"
+      },
+      "source": "logdx",
+      "source_commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "source_tag": "main",
+      "status": "complete",
+      "stratum": "failure"
+    },
+    {
+      "argv": [
+        "cat",
+        "atlas-ci-capture.log"
+      ],
+      "exit": 0,
+      "id": "ci-failure-07",
+      "kind": "archived_ci_log_read",
+      "raw_bytes": 897296,
+      "raw_sha256": "f26bb74f7d75f0d06b820959743436e2ee03f2824847b6dfa1454271de3559ba",
+      "repository": "eyuansu62/LogDx",
+      "rubric": {
+        "digest": "e48864d572533889ee3aadddcab0fcb946c688ed90e91c9d2a80a2dac176058f",
+        "distinct_by_kind": {
+          "diagnostic_literal": 27,
+          "other_line_literal": 3534,
+          "test_totals_literal": 2920,
+          "warning_literal": 9
+        },
+        "overlong_unadjudicated": 2,
+        "selected_by_kind": {
+          "diagnostic_literal": 27,
+          "other_line_literal": 100,
+          "test_totals_literal": 100,
+          "warning_literal": 9
+        },
+        "selected_count": 236,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0,
+      "setup": {
+        "case_id": "pip-pytest-network-github-v2-001",
+        "failure_category": "network_or_flaky",
+        "framework": "pytest",
+        "license": "CC-BY-4.0",
+        "original_job_failed": true,
+        "original_process_exit": "unknown",
+        "read_exit": 0,
+        "source_path": "cases/v2/dev/pip-pytest-network-github-v2-001/raw.log",
+        "upstream_repo": "pypa/pip"
+      },
+      "source": "logdx",
+      "source_commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "source_tag": "main",
+      "status": "complete",
+      "stratum": "failure"
+    },
+    {
+      "argv": [
+        "cat",
+        "atlas-ci-capture.log"
+      ],
+      "exit": 0,
+      "id": "ci-failure-08",
+      "kind": "archived_ci_log_read",
+      "raw_bytes": 1431623,
+      "raw_sha256": "de1ee132d54904d7797f65f5fa6749051743ed057acd8e86a2f7c36f29ec2dc3",
+      "repository": "eyuansu62/LogDx",
+      "rubric": {
+        "digest": "e04ba5fa6cf71016a8b5b6a6ecb39b0db8e8d1a146cbe40ff3c26895387832da",
+        "distinct_by_kind": {
+          "diagnostic_literal": 703,
+          "other_line_literal": 13209,
+          "warning_literal": 4
+        },
+        "overlong_unadjudicated": 1,
+        "selected_by_kind": {
+          "diagnostic_literal": 100,
+          "other_line_literal": 100,
+          "warning_literal": 4
+        },
+        "selected_count": 204,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0,
+      "setup": {
+        "case_id": "biome-pnpm-not-found-v2-001",
+        "failure_category": "github_actions_config",
+        "framework": "cargo",
+        "license": "CC-BY-4.0",
+        "original_job_failed": true,
+        "original_process_exit": "unknown",
+        "read_exit": 0,
+        "source_path": "cases/v2/holdout/biome-pnpm-not-found-v2-001/raw.log",
+        "upstream_repo": "biomejs/biome"
+      },
+      "source": "logdx",
+      "source_commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "source_tag": "main",
+      "status": "complete",
+      "stratum": "failure"
+    },
+    {
+      "argv": [
+        "cat",
+        "atlas-ci-capture.log"
+      ],
+      "exit": 0,
+      "id": "ci-failure-09",
+      "kind": "archived_ci_log_read",
+      "raw_bytes": 57154,
+      "raw_sha256": "32abb8977d44fbd1f8cd9bb47c2c74080a0981e067a7f0789d186ca900c384c1",
+      "repository": "eyuansu62/LogDx",
+      "rubric": {
+        "digest": "30d7019830c112cc4fd3e4e91e9d536ebe67c1d2305dc63fa5d5ba2156c4a8f0",
+        "distinct_by_kind": {
+          "diagnostic_literal": 6,
+          "other_line_literal": 630,
+          "warning_literal": 4
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 6,
+          "other_line_literal": 100,
+          "warning_literal": 4
+        },
+        "selected_count": 110,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0,
+      "setup": {
+        "case_id": "docs-transformers-001",
+        "failure_category": "compile_error",
+        "framework": "generic",
+        "license": "CC-BY-4.0",
+        "original_job_failed": true,
+        "original_process_exit": "unknown",
+        "read_exit": 0,
+        "source_path": "cases/holdout/docs-transformers-001/raw.log",
+        "upstream_repo": "huggingface/transformers"
+      },
+      "source": "logdx",
+      "source_commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "source_tag": "main",
+      "status": "complete",
+      "stratum": "failure"
+    },
+    {
+      "argv": [
+        "cat",
+        "atlas-ci-capture.log"
+      ],
+      "exit": 0,
+      "id": "ci-failure-10",
+      "kind": "archived_ci_log_read",
+      "raw_bytes": 1135902,
+      "raw_sha256": "42b8662fe7b3e2877d8b5b69d20213119ca8acc6451827f2df55c94f24837c43",
+      "repository": "eyuansu62/LogDx",
+      "rubric": {
+        "digest": "6ad4ec8f61aeb0abf9bca741693d4aad80da49f4f0fd0c8e49253f24fe453f17",
+        "distinct_by_kind": {
+          "diagnostic_literal": 10,
+          "other_line_literal": 4468,
+          "test_identity_status": 1,
+          "test_totals_literal": 26,
+          "warning_literal": 146
+        },
+        "overlong_unadjudicated": 1,
+        "selected_by_kind": {
+          "diagnostic_literal": 10,
+          "other_line_literal": 100,
+          "test_identity_status": 1,
+          "test_totals_literal": 26,
+          "warning_literal": 100
+        },
+        "selected_count": 237,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0,
+      "setup": {
+        "case_id": "pytest-sklearn-stress-001",
+        "failure_category": "test_assertion",
+        "framework": "pytest",
+        "license": "CC-BY-4.0",
+        "original_job_failed": true,
+        "original_process_exit": "unknown",
+        "read_exit": 0,
+        "source_path": "cases/stress/pytest-sklearn-stress-001/raw.log",
+        "upstream_repo": "scikit-learn/scikit-learn"
+      },
+      "source": "logdx",
+      "source_commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "source_tag": "main",
+      "status": "complete",
+      "stratum": "failure"
+    },
+    {
+      "argv": [
+        "cat",
+        "atlas-ci-capture.log"
+      ],
+      "exit": 0,
+      "id": "ci-failure-11",
+      "kind": "archived_ci_log_read",
+      "raw_bytes": 586606,
+      "raw_sha256": "38b82e6010990678ba41a5f5704c30e480ae26c442ff6d3ccabf54db3098ed2e",
+      "repository": "eyuansu62/LogDx",
+      "rubric": {
+        "digest": "2019dd5426f26936af377080e42c7ee72c592df8458840d9cbfbc009ab6703c4",
+        "distinct_by_kind": {
+          "diagnostic_literal": 20,
+          "other_line_literal": 3635,
+          "test_totals_literal": 1,
+          "warning_literal": 14
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 20,
+          "other_line_literal": 100,
+          "test_totals_literal": 1,
+          "warning_literal": 14
+        },
+        "selected_count": 135,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0,
+      "setup": {
+        "case_id": "dubbo-samples-test-timeout-batch6-v2-001",
+        "failure_category": "timeout_or_oom",
+        "framework": "generic",
+        "license": "CC-BY-4.0",
+        "original_job_failed": true,
+        "original_process_exit": "unknown",
+        "read_exit": 0,
+        "source_path": "cases/v2/holdout/dubbo-samples-test-timeout-batch6-v2-001/raw.log",
+        "upstream_repo": "apache/dubbo"
+      },
+      "source": "logdx",
+      "source_commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "source_tag": "main",
+      "status": "complete",
+      "stratum": "failure"
+    },
+    {
+      "argv": [
+        "cat",
+        "atlas-ci-capture.log"
+      ],
+      "exit": 0,
+      "id": "ci-failure-12",
+      "kind": "archived_ci_log_read",
+      "raw_bytes": 192509,
+      "raw_sha256": "15d413c062896343ee6c5c4fb7c5b5e7f3c8391379c430c80612746bdca3c696",
+      "repository": "eyuansu62/LogDx",
+      "rubric": {
+        "digest": "1f0e63566f50da0b9b7831abfe975dfa19f75462d4061887fbae8ecfcc249c2f",
+        "distinct_by_kind": {
+          "diagnostic_literal": 16,
+          "other_line_literal": 252,
+          "test_totals_literal": 1496,
+          "warning_literal": 7
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 16,
+          "other_line_literal": 100,
+          "test_totals_literal": 100,
+          "warning_literal": 7
+        },
+        "selected_count": 223,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0,
+      "setup": {
+        "case_id": "prettier-jest-snapshot-babel-v2-001",
+        "failure_category": "snapshot_diff",
+        "framework": "jest",
+        "license": "CC-BY-4.0",
+        "original_job_failed": true,
+        "original_process_exit": "unknown",
+        "read_exit": 0,
+        "source_path": "cases/v2/holdout/prettier-jest-snapshot-babel-v2-001/raw.log",
+        "upstream_repo": "prettier/prettier"
+      },
+      "source": "logdx",
+      "source_commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "source_tag": "main",
+      "status": "complete",
+      "stratum": "failure"
+    },
+    {
+      "argv": [
+        "cat",
+        "atlas-ci-capture.log"
+      ],
+      "exit": 0,
+      "id": "ci-failure-13",
+      "kind": "archived_ci_log_read",
+      "raw_bytes": 142682,
+      "raw_sha256": "3710d506cb58d55356c55dbe1976a937e943adb3c53ea445ed487567bb4e8b4a",
+      "repository": "eyuansu62/LogDx",
+      "rubric": {
+        "digest": "cb1c7a4e679a2aa286833808eb29352a3941d2f40d533ad1332661a0dac500c6",
+        "distinct_by_kind": {
+          "diagnostic_literal": 14,
+          "other_line_literal": 923,
+          "warning_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 14,
+          "other_line_literal": 100,
+          "warning_literal": 1
+        },
+        "selected_count": 115,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0,
+      "setup": {
+        "case_id": "pandas-cpp-xsimd-neon64-v2-001",
+        "failure_category": "compile_error",
+        "framework": "generic",
+        "license": "CC-BY-4.0",
+        "original_job_failed": true,
+        "original_process_exit": "unknown",
+        "read_exit": 0,
+        "source_path": "cases/v2/holdout/pandas-cpp-xsimd-neon64-v2-001/raw.log",
+        "upstream_repo": "pandas-dev/pandas"
+      },
+      "source": "logdx",
+      "source_commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "source_tag": "main",
+      "status": "complete",
+      "stratum": "failure"
+    },
+    {
+      "argv": [
+        "cat",
+        "atlas-ci-capture.log"
+      ],
+      "exit": 0,
+      "id": "ci-failure-14",
+      "kind": "archived_ci_log_read",
+      "raw_bytes": 76540,
+      "raw_sha256": "ea00599d3dc5f4e5caa785f65a5b1e42145ba0d4304f8ec6ccec4e3b3cf0a5a4",
+      "repository": "eyuansu62/LogDx",
+      "rubric": {
+        "digest": "903bd847c38536447e7c2d5a71b86c3807e9faf0d881efc3e26e696439b23c23",
+        "distinct_by_kind": {
+          "diagnostic_literal": 9,
+          "other_line_literal": 703,
+          "warning_literal": 13
+        },
+        "overlong_unadjudicated": 1,
+        "selected_by_kind": {
+          "diagnostic_literal": 9,
+          "other_line_literal": 100,
+          "warning_literal": 13
+        },
+        "selected_count": 122,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0,
+      "setup": {
+        "case_id": "pushpr-nextjs-001",
+        "failure_category": "permission_or_secret",
+        "framework": "generic",
+        "license": "CC-BY-4.0",
+        "original_job_failed": true,
+        "original_process_exit": "unknown",
+        "read_exit": 0,
+        "source_path": "cases/holdout/pushpr-nextjs-001/raw.log",
+        "upstream_repo": "vercel/next.js"
+      },
+      "source": "logdx",
+      "source_commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "source_tag": "main",
+      "status": "complete",
+      "stratum": "failure"
+    },
+    {
+      "argv": [
+        "cat",
+        "atlas-ci-capture.log"
+      ],
+      "exit": 0,
+      "id": "ci-failure-15",
+      "kind": "archived_ci_log_read",
+      "raw_bytes": 2423,
+      "raw_sha256": "43ef1103c13423270c911f90f000e2e7dceadcd7d7c3782f771c35ec23b87205",
+      "repository": "eyuansu62/LogDx",
+      "rubric": {
+        "digest": "b2cfafe479bb2a462d4065c8ae2b857ca62c9cbcf4406b221066c4586fe9f336",
+        "distinct_by_kind": {
+          "diagnostic_literal": 3,
+          "other_line_literal": 33
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 3,
+          "other_line_literal": 33
+        },
+        "selected_count": 36,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0,
+      "setup": {
+        "case_id": "docbuild-hf-stress-001",
+        "failure_category": "github_actions_config",
+        "framework": "generic",
+        "license": "CC-BY-4.0",
+        "original_job_failed": true,
+        "original_process_exit": "unknown",
+        "read_exit": 0,
+        "source_path": "cases/stress/docbuild-hf-stress-001/raw.log",
+        "upstream_repo": "huggingface/transformers"
+      },
+      "source": "logdx",
+      "source_commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "source_tag": "main",
+      "status": "complete",
+      "stratum": "failure"
+    },
+    {
+      "argv": [
+        "cat",
+        "atlas-ci-capture.log"
+      ],
+      "exit": 0,
+      "id": "ci-failure-16",
+      "kind": "archived_ci_log_read",
+      "raw_bytes": 1079557,
+      "raw_sha256": "f2a59b4a6dc08511756031cb19f636617b50bf5e74ebf4be8d2fcd59a3751620",
+      "repository": "eyuansu62/LogDx",
+      "rubric": {
+        "digest": "b49b3797b2584b791c666aed8ab42a03c72d16a79538a01c0cbb5baac8442a0f",
+        "distinct_by_kind": {
+          "diagnostic_literal": 8,
+          "other_line_literal": 12739,
+          "warning_literal": 6
+        },
+        "overlong_unadjudicated": 1,
+        "selected_by_kind": {
+          "diagnostic_literal": 8,
+          "other_line_literal": 100,
+          "warning_literal": 6
+        },
+        "selected_count": 114,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0,
+      "setup": {
+        "case_id": "gradle-projecthealth-batch5-v2-001",
+        "failure_category": "lint_error",
+        "framework": "generic",
+        "license": "CC-BY-4.0",
+        "original_job_failed": true,
+        "original_process_exit": "unknown",
+        "read_exit": 0,
+        "source_path": "cases/v2/holdout/gradle-projecthealth-batch5-v2-001/raw.log",
+        "upstream_repo": "gradle/gradle"
+      },
+      "source": "logdx",
+      "source_commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "source_tag": "main",
+      "status": "complete",
+      "stratum": "failure"
+    },
+    {
+      "argv": [
+        "cat",
+        "atlas-ci-capture.log"
+      ],
+      "exit": 0,
+      "id": "ci-failure-17",
+      "kind": "archived_ci_log_read",
+      "raw_bytes": 5166,
+      "raw_sha256": "03667b36bdcce28f24a719041e0fd6d4806e9d3310e90e0092cf9744bd6c7138",
+      "repository": "eyuansu62/LogDx",
+      "rubric": {
+        "digest": "31db52f567b849febac83dc6478374cf3e8bb584974a19b7555cb63cc75d9fbf",
+        "distinct_by_kind": {
+          "diagnostic_literal": 1,
+          "other_line_literal": 58
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 1,
+          "other_line_literal": 58
+        },
+        "selected_count": 59,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0,
+      "setup": {
+        "case_id": "cleanup-k8s-stress-001",
+        "failure_category": "permission_or_secret",
+        "framework": "generic",
+        "license": "CC-BY-4.0",
+        "original_job_failed": true,
+        "original_process_exit": "unknown",
+        "read_exit": 0,
+        "source_path": "cases/stress/cleanup-k8s-stress-001/raw.log",
+        "upstream_repo": "kubernetes/kubernetes"
+      },
+      "source": "logdx",
+      "source_commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "source_tag": "main",
+      "status": "complete",
+      "stratum": "failure"
+    },
+    {
+      "argv": [
+        "cat",
+        "atlas-ci-capture.log"
+      ],
+      "exit": 0,
+      "id": "ci-failure-18",
+      "kind": "archived_ci_log_read",
+      "raw_bytes": 28216,
+      "raw_sha256": "ce6c978166ceb8efcf501ab88c12cc54ab12d500f129885c641b491a24e2ff92",
+      "repository": "eyuansu62/LogDx",
+      "rubric": {
+        "digest": "a3a9896d47f354a19c68f5a213387bff373537efc453fe804ba11a26a39da0b4",
+        "distinct_by_kind": {
+          "diagnostic_literal": 3,
+          "other_line_literal": 178,
+          "test_totals_literal": 1,
+          "warning_literal": 49
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 3,
+          "other_line_literal": 100,
+          "test_totals_literal": 1,
+          "warning_literal": 49
+        },
+        "selected_count": 153,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0,
+      "setup": {
+        "case_id": "lint-react-001",
+        "failure_category": "lint_error",
+        "framework": "generic",
+        "license": "CC-BY-4.0",
+        "original_job_failed": true,
+        "original_process_exit": "unknown",
+        "read_exit": 0,
+        "source_path": "cases/dev/lint-react-001/raw.log",
+        "upstream_repo": "facebook/react"
+      },
+      "source": "logdx",
+      "source_commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "source_tag": "main",
+      "status": "complete",
+      "stratum": "failure"
+    },
+    {
+      "argv": [
+        "cat",
+        "atlas-ci-capture.log"
+      ],
+      "exit": 0,
+      "id": "ci-failure-19",
+      "kind": "archived_ci_log_read",
+      "raw_bytes": 28957,
+      "raw_sha256": "e3fd9b75cdc216e4d2af0d5b1ecf790fc17bdf5245c7a084090ea6ad4237e89b",
+      "repository": "eyuansu62/LogDx",
+      "rubric": {
+        "digest": "cb4d9cf0d2a3a349c380072deccd511a9b8383f0d5154d506d40bc744c0968fb",
+        "distinct_by_kind": {
+          "diagnostic_literal": 5,
+          "other_line_literal": 290,
+          "test_totals_literal": 1,
+          "warning_literal": 5
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 5,
+          "other_line_literal": 100,
+          "test_totals_literal": 1,
+          "warning_literal": 5
+        },
+        "selected_count": 111,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0,
+      "setup": {
+        "case_id": "tsc-typescript-001",
+        "failure_category": "test_assertion",
+        "framework": "tsc",
+        "license": "CC-BY-4.0",
+        "original_job_failed": true,
+        "original_process_exit": "unknown",
+        "read_exit": 0,
+        "source_path": "cases/holdout/tsc-typescript-001/raw.log",
+        "upstream_repo": "microsoft/TypeScript"
+      },
+      "source": "logdx",
+      "source_commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "source_tag": "main",
+      "status": "complete",
+      "stratum": "failure"
+    },
+    {
+      "argv": [
+        "cat",
+        "atlas-ci-capture.log"
+      ],
+      "exit": 0,
+      "id": "ci-failure-20",
+      "kind": "archived_ci_log_read",
+      "raw_bytes": 5164,
+      "raw_sha256": "4cf01b2d3fe6586a4eead5e3ae0ffe5b9ce5a04684015f3b38a9b220c72c1eb3",
+      "repository": "eyuansu62/LogDx",
+      "rubric": {
+        "digest": "763bc7be08baec768f85c9276b37e8e4af4bd824a0a6c94ada8629985dda88ba",
+        "distinct_by_kind": {
+          "diagnostic_literal": 1,
+          "other_line_literal": 58
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 1,
+          "other_line_literal": 58
+        },
+        "selected_count": 59,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0,
+      "setup": {
+        "case_id": "cleanup-tsc-stress-001",
+        "failure_category": "permission_or_secret",
+        "framework": "generic",
+        "license": "CC-BY-4.0",
+        "original_job_failed": true,
+        "original_process_exit": "unknown",
+        "read_exit": 0,
+        "source_path": "cases/stress/cleanup-tsc-stress-001/raw.log",
+        "upstream_repo": "microsoft/TypeScript"
+      },
+      "source": "logdx",
+      "source_commit": "a55d03f6ce1890944afc2189797da61be923c367",
+      "source_tag": "main",
+      "status": "complete",
+      "stratum": "failure"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "compileall",
+        "src"
+      ],
+      "exit": 0,
+      "id": "click-build-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 80,
+      "raw_sha256": "3f96f546875c0be3b8b1ac23971f325319a276ed4a40d3ceec42c4ad0877e12f",
+      "repository": "pallets/click",
+      "rubric": {
+        "digest": "2f1f4f34bb1a16b291212b30d092ae7ada1c12909c32311c721178328ec70751",
+        "distinct_by_kind": {
+          "other_line_literal": 3
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 3
+        },
+        "selected_count": 3,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.064,
+      "setup": {
+        "package_freeze_sha": "5a3370ca2dad2027d85ac7190f83ca528e616ee6af97f697ee50371c38ca01ea",
+        "requirements_sha": "5bac9588b5dda6960373aa11fe3c4ca9da734edf178169ceef18579702ee5c2f",
+        "runtime": "Python 3.12.10",
+        "versioned_producer": "934813e4d421071a1b3db3973c02fe2721359a6e"
+      },
+      "source": "click",
+      "source_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+      "source_tag": "8.1.8",
+      "status": "complete",
+      "stratum": "build"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-deps",
+        "--no-build-isolation",
+        "--wheel-dir",
+        "atlas-wheels",
+        "."
+      ],
+      "exit": 0,
+      "id": "click-build-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 625,
+      "raw_sha256": "c3872dedcdcd7dde37e6c2188e7daf25f42762f1069d03b2e4336ccc24107131",
+      "repository": "pallets/click",
+      "rubric": {
+        "digest": "fcbc03d6a6d199322a5aebf86c96db6fb9132fab53bf0be6d96e0dbfc37078d4",
+        "distinct_by_kind": {
+          "other_line_literal": 9
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 9
+        },
+        "selected_count": 9,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.665,
+      "setup": {
+        "package_freeze_sha": "5a3370ca2dad2027d85ac7190f83ca528e616ee6af97f697ee50371c38ca01ea",
+        "requirements_sha": "5bac9588b5dda6960373aa11fe3c4ca9da734edf178169ceef18579702ee5c2f",
+        "runtime": "Python 3.12.10",
+        "versioned_producer": "934813e4d421071a1b3db3973c02fe2721359a6e"
+      },
+      "source": "click",
+      "source_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+      "source_tag": "8.1.8",
+      "status": "complete",
+      "stratum": "build"
+    },
+    {
+      "argv": [
+        "git",
+        "log",
+        "-20",
+        "--oneline"
+      ],
+      "exit": 0,
+      "id": "click-search-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 927,
+      "raw_sha256": "ad4bf75816f901acf7620704cf0e8281d71c21e874ddc3996c3e8b5f1abca90b",
+      "repository": "pallets/click",
+      "rubric": {
+        "digest": "3da3ae3f806314c312933ee0e47ff473bcbd6440a034aa8ac6e9eff3bec8b9b9",
+        "distinct_by_kind": {
+          "search_identity_literal": 20
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "search_identity_literal": 20
+        },
+        "selected_count": 20,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.004,
+      "setup": {
+        "package_freeze_sha": "5a3370ca2dad2027d85ac7190f83ca528e616ee6af97f697ee50371c38ca01ea",
+        "requirements_sha": "5bac9588b5dda6960373aa11fe3c4ca9da734edf178169ceef18579702ee5c2f",
+        "runtime": "Python 3.12.10",
+        "versioned_producer": "934813e4d421071a1b3db3973c02fe2721359a6e"
+      },
+      "source": "click",
+      "source_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+      "source_tag": "8.1.8",
+      "status": "complete",
+      "stratum": "search"
+    },
+    {
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-F",
+        "def ",
+        "--",
+        "*.py"
+      ],
+      "exit": 0,
+      "id": "click-search-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 80036,
+      "raw_sha256": "2b695b40728a6d08648b68eea8ae4e4713c19ee10f40318c39ae55c72d4719a3",
+      "repository": "pallets/click",
+      "rubric": {
+        "digest": "c752efd4b811432c4508a9f7ec8714b5e1d70cbd23ffd7eb1c85ce658c3e604c",
+        "distinct_by_kind": {
+          "diagnostic_literal": 7,
+          "search_identity_literal": 606,
+          "test_totals_literal": 669
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 7,
+          "search_identity_literal": 100,
+          "test_totals_literal": 100
+        },
+        "selected_count": 207,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.004,
+      "setup": {
+        "package_freeze_sha": "5a3370ca2dad2027d85ac7190f83ca528e616ee6af97f697ee50371c38ca01ea",
+        "requirements_sha": "5bac9588b5dda6960373aa11fe3c4ca9da734edf178169ceef18579702ee5c2f",
+        "runtime": "Python 3.12.10",
+        "versioned_producer": "934813e4d421071a1b3db3973c02fe2721359a6e"
+      },
+      "source": "click",
+      "source_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+      "source_tag": "8.1.8",
+      "status": "complete",
+      "stratum": "search"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--short",
+        "HEAD"
+      ],
+      "exit": 0,
+      "id": "click-small-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 8,
+      "raw_sha256": "ea1dc763d2830c9bb37011e6af2ac1861f181e8b009b0935a4732d5e83738a08",
+      "repository": "pallets/click",
+      "rubric": {
+        "digest": "b35b0dc4fb4416a1c7b92e5bfcce1f95c8d754976d14e08fcff039f2101a301a",
+        "distinct_by_kind": {
+          "short_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "short_literal": 1
+        },
+        "selected_count": 1,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.004,
+      "setup": {
+        "package_freeze_sha": "5a3370ca2dad2027d85ac7190f83ca528e616ee6af97f697ee50371c38ca01ea",
+        "requirements_sha": "5bac9588b5dda6960373aa11fe3c4ca9da734edf178169ceef18579702ee5c2f",
+        "runtime": "Python 3.12.10",
+        "versioned_producer": "934813e4d421071a1b3db3973c02fe2721359a6e"
+      },
+      "source": "click",
+      "source_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+      "source_tag": "8.1.8",
+      "status": "complete",
+      "stratum": "small"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit": 0,
+      "id": "click-small-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 17,
+      "raw_sha256": "3acbfe340fcb58b07faf44f5d347f39e8b0c3905440f47d087dac5ce693dc59a",
+      "repository": "pallets/click",
+      "rubric": {
+        "digest": "77e3bf07f67f526d54c298c98e4521ebd62ea3d5cd87f9a860717d71281637ee",
+        "distinct_by_kind": {
+          "short_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "short_literal": 1
+        },
+        "selected_count": 1,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.008,
+      "setup": {
+        "package_freeze_sha": "5a3370ca2dad2027d85ac7190f83ca528e616ee6af97f697ee50371c38ca01ea",
+        "requirements_sha": "5bac9588b5dda6960373aa11fe3c4ca9da734edf178169ceef18579702ee5c2f",
+        "runtime": "Python 3.12.10",
+        "versioned_producer": "934813e4d421071a1b3db3973c02fe2721359a6e"
+      },
+      "source": "click",
+      "source_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+      "source_tag": "8.1.8",
+      "status": "complete",
+      "stratum": "small"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "pip",
+        "list",
+        "--format=json"
+      ],
+      "exit": 0,
+      "id": "click-structured-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 288,
+      "raw_sha256": "ca86ddabb6d8a23fbd6d684f48f93ec70fd27c1988526fd011612d9c1dc1bd4a",
+      "repository": "pallets/click",
+      "rubric": {
+        "digest": "df8989369482f4f0134bdb2f6d4fea7af828c720b768c3464427a7b16f9ca4a7",
+        "distinct_by_kind": {
+          "structured_line_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "structured_line_literal": 1
+        },
+        "selected_count": 1,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.214,
+      "setup": {
+        "package_freeze_sha": "5a3370ca2dad2027d85ac7190f83ca528e616ee6af97f697ee50371c38ca01ea",
+        "requirements_sha": "5bac9588b5dda6960373aa11fe3c4ca9da734edf178169ceef18579702ee5c2f",
+        "runtime": "Python 3.12.10",
+        "versioned_producer": "934813e4d421071a1b3db3973c02fe2721359a6e"
+      },
+      "source": "click",
+      "source_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+      "source_tag": "8.1.8",
+      "status": "complete",
+      "stratum": "structured"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "pip",
+        "inspect",
+        "--local"
+      ],
+      "exit": 0,
+      "id": "click-structured-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 29530,
+      "raw_sha256": "37fbac0fee406634e14a8cce3ef24036e21a29166eb9958996c28dd9c63408dc",
+      "repository": "pallets/click",
+      "rubric": {
+        "digest": "87476f3bc9ade6a67a74cdd983312fa15d8312574a5363e0f99340b7fa0ef14b",
+        "distinct_by_kind": {
+          "structured_line_literal": 171
+        },
+        "overlong_unadjudicated": 6,
+        "selected_by_kind": {
+          "structured_line_literal": 100
+        },
+        "selected_count": 100,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.265,
+      "setup": {
+        "package_freeze_sha": "5a3370ca2dad2027d85ac7190f83ca528e616ee6af97f697ee50371c38ca01ea",
+        "requirements_sha": "5bac9588b5dda6960373aa11fe3c4ca9da734edf178169ceef18579702ee5c2f",
+        "runtime": "Python 3.12.10",
+        "versioned_producer": "934813e4d421071a1b3db3973c02fe2721359a6e"
+      },
+      "source": "click",
+      "source_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+      "source_tag": "8.1.8",
+      "status": "complete",
+      "stratum": "structured"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-v",
+        "tests"
+      ],
+      "exit": 0,
+      "id": "click-tests-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 55552,
+      "raw_sha256": "73b1d88c46e21a5d9ef80ae8dd8c883aee3d7cb7d4c4ba98bc75235da19a5bb4",
+      "repository": "pallets/click",
+      "rubric": {
+        "digest": "8b67bf8e9e44ce9640d065832559c756c74d57fd76ad0f6a3edeb309367202a8",
+        "distinct_by_kind": {
+          "other_line_literal": 7,
+          "test_identity_status": 650
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 7,
+          "test_identity_status": 100
+        },
+        "selected_count": 107,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 1.717,
+      "setup": {
+        "package_freeze_sha": "5a3370ca2dad2027d85ac7190f83ca528e616ee6af97f697ee50371c38ca01ea",
+        "requirements_sha": "5bac9588b5dda6960373aa11fe3c4ca9da734edf178169ceef18579702ee5c2f",
+        "runtime": "Python 3.12.10",
+        "versioned_producer": "934813e4d421071a1b3db3973c02fe2721359a6e"
+      },
+      "source": "click",
+      "source_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+      "source_tag": "8.1.8",
+      "status": "complete",
+      "stratum": "tests"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-v",
+        "tests/test_basic.py"
+      ],
+      "exit": 0,
+      "id": "click-tests-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 5051,
+      "raw_sha256": "96c234a5fcf7a37e71674e32ea45f3bcb17cc41cf68feb92a6606f740cf168e1",
+      "repository": "pallets/click",
+      "rubric": {
+        "digest": "6a800271556c4bf0eb10fb5ae88145cd41f12270519a5ee74b95619bc65a6928",
+        "distinct_by_kind": {
+          "other_line_literal": 7,
+          "test_identity_status": 56
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 7,
+          "test_identity_status": 56
+        },
+        "selected_count": 63,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.315,
+      "setup": {
+        "package_freeze_sha": "5a3370ca2dad2027d85ac7190f83ca528e616ee6af97f697ee50371c38ca01ea",
+        "requirements_sha": "5bac9588b5dda6960373aa11fe3c4ca9da734edf178169ceef18579702ee5c2f",
+        "runtime": "Python 3.12.10",
+        "versioned_producer": "934813e4d421071a1b3db3973c02fe2721359a6e"
+      },
+      "source": "click",
+      "source_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+      "source_tag": "8.1.8",
+      "status": "complete",
+      "stratum": "tests"
+    },
+    {
+      "argv": [
+        "go",
+        "build",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "cmp-build-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository": "google/go-cmp",
+      "rubric": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "distinct_by_kind": {},
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {},
+        "selected_count": 0,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.115,
+      "setup": {
+        "go.mod": "31c874a1d2a18e62b0550f823ce7a575c8dec7f8fd9d4fa1959bb12d7f7c0f14",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "9b12f366a942ebc7254abc7f32ca05068b455fb7"
+      },
+      "source": "cmp",
+      "source_commit": "9b12f366a942ebc7254abc7f32ca05068b455fb7",
+      "source_tag": "v0.7.0",
+      "status": "complete",
+      "stratum": "build"
+    },
+    {
+      "argv": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "exit": 1,
+      "id": "cmp-build-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 1046,
+      "raw_sha256": "815723bdee53bc169d08804cd6148287ca9cd38ee4cc01c328ae40cd3224db2f",
+      "repository": "google/go-cmp",
+      "rubric": {
+        "digest": "d5dd81b865225058ca997bc5e26680b44a3661c9191125a3ffb0733a8051cef3",
+        "distinct_by_kind": {
+          "other_line_literal": 11
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 11
+        },
+        "selected_count": 11,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.819,
+      "setup": {
+        "go.mod": "31c874a1d2a18e62b0550f823ce7a575c8dec7f8fd9d4fa1959bb12d7f7c0f14",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "9b12f366a942ebc7254abc7f32ca05068b455fb7"
+      },
+      "source": "cmp",
+      "source_commit": "9b12f366a942ebc7254abc7f32ca05068b455fb7",
+      "source_tag": "v0.7.0",
+      "status": "complete",
+      "stratum": "build"
+    },
+    {
+      "argv": [
+        "git",
+        "log",
+        "-20",
+        "--oneline"
+      ],
+      "exit": 0,
+      "id": "cmp-search-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 1018,
+      "raw_sha256": "34448c67d5189635afe2f09c8b48021c099f3e8d9fd7ae1e5c06699c253c10a1",
+      "repository": "google/go-cmp",
+      "rubric": {
+        "digest": "cbab62841f8c06a8647af59afb22451c55af61789dbf484ff1bdf61cea9b5a28",
+        "distinct_by_kind": {
+          "search_identity_literal": 20
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "search_identity_literal": 20
+        },
+        "selected_count": 20,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.004,
+      "setup": {
+        "go.mod": "31c874a1d2a18e62b0550f823ce7a575c8dec7f8fd9d4fa1959bb12d7f7c0f14",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "9b12f366a942ebc7254abc7f32ca05068b455fb7"
+      },
+      "source": "cmp",
+      "source_commit": "9b12f366a942ebc7254abc7f32ca05068b455fb7",
+      "source_tag": "v0.7.0",
+      "status": "complete",
+      "stratum": "search"
+    },
+    {
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-F",
+        "func ",
+        "--",
+        "*.go"
+      ],
+      "exit": 0,
+      "id": "cmp-search-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 36002,
+      "raw_sha256": "04bf807dc47f9379cd759d7a1da3fcaa212b12a259c836932f67cf9425e25b51",
+      "repository": "google/go-cmp",
+      "rubric": {
+        "digest": "5bc62752b574cded10fd39cfbc8c7a61642b27f07003cca6b56a201044ca7514",
+        "distinct_by_kind": {
+          "diagnostic_literal": 8,
+          "search_identity_literal": 411
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 8,
+          "search_identity_literal": 100
+        },
+        "selected_count": 108,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.004,
+      "setup": {
+        "go.mod": "31c874a1d2a18e62b0550f823ce7a575c8dec7f8fd9d4fa1959bb12d7f7c0f14",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "9b12f366a942ebc7254abc7f32ca05068b455fb7"
+      },
+      "source": "cmp",
+      "source_commit": "9b12f366a942ebc7254abc7f32ca05068b455fb7",
+      "source_tag": "v0.7.0",
+      "status": "complete",
+      "stratum": "search"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--short",
+        "HEAD"
+      ],
+      "exit": 0,
+      "id": "cmp-small-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 8,
+      "raw_sha256": "e3639b3f8f77cfca714f9f19d88b52f2206b94c075e3b24122f6f81a7dcb0276",
+      "repository": "google/go-cmp",
+      "rubric": {
+        "digest": "819792b13fc6810ffab3810d8f583813f34c8731bf0bfc2fa46ef75e57d87d91",
+        "distinct_by_kind": {
+          "short_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "short_literal": 1
+        },
+        "selected_count": 1,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.001,
+      "setup": {
+        "go.mod": "31c874a1d2a18e62b0550f823ce7a575c8dec7f8fd9d4fa1959bb12d7f7c0f14",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "9b12f366a942ebc7254abc7f32ca05068b455fb7"
+      },
+      "source": "cmp",
+      "source_commit": "9b12f366a942ebc7254abc7f32ca05068b455fb7",
+      "source_tag": "v0.7.0",
+      "status": "complete",
+      "stratum": "small"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit": 0,
+      "id": "cmp-small-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository": "google/go-cmp",
+      "rubric": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "distinct_by_kind": {},
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {},
+        "selected_count": 0,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.003,
+      "setup": {
+        "go.mod": "31c874a1d2a18e62b0550f823ce7a575c8dec7f8fd9d4fa1959bb12d7f7c0f14",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "9b12f366a942ebc7254abc7f32ca05068b455fb7"
+      },
+      "source": "cmp",
+      "source_commit": "9b12f366a942ebc7254abc7f32ca05068b455fb7",
+      "source_tag": "v0.7.0",
+      "status": "complete",
+      "stratum": "small"
+    },
+    {
+      "argv": [
+        "go",
+        "list",
+        "-json",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "cmp-structured-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 14224,
+      "raw_sha256": "0a80ea42bac0dff9b85eb6a25a3d862ae8ab3d5f042872afe701033afc8f57ef",
+      "repository": "google/go-cmp",
+      "rubric": {
+        "digest": "d5ae2146b0ce03692dc96d93981fe2a2defe3c328c0ab5e5637cbb44a0e6cf7b",
+        "distinct_by_kind": {
+          "structured_line_literal": 179
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "structured_line_literal": 100
+        },
+        "selected_count": 100,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.032,
+      "setup": {
+        "go.mod": "31c874a1d2a18e62b0550f823ce7a575c8dec7f8fd9d4fa1959bb12d7f7c0f14",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "9b12f366a942ebc7254abc7f32ca05068b455fb7"
+      },
+      "source": "cmp",
+      "source_commit": "9b12f366a942ebc7254abc7f32ca05068b455fb7",
+      "source_tag": "v0.7.0",
+      "status": "complete",
+      "stratum": "structured"
+    },
+    {
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-json",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "cmp-structured-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 695430,
+      "raw_sha256": "1aea10a4adb17115d16f1e191c266be83676d0c08273947c84e0a3ee8fa002de",
+      "repository": "google/go-cmp",
+      "rubric": {
+        "digest": "76e432e111eb81ec86a835a5bfbcaa60e7f3ef03fe84962d3d12ba039f8e9973",
+        "distinct_by_kind": {
+          "structured_line_literal": 3891
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "structured_line_literal": 100
+        },
+        "selected_count": 100,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.569,
+      "setup": {
+        "go.mod": "31c874a1d2a18e62b0550f823ce7a575c8dec7f8fd9d4fa1959bb12d7f7c0f14",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "9b12f366a942ebc7254abc7f32ca05068b455fb7"
+      },
+      "source": "cmp",
+      "source_commit": "9b12f366a942ebc7254abc7f32ca05068b455fb7",
+      "source_tag": "v0.7.0",
+      "status": "complete",
+      "stratum": "structured"
+    },
+    {
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-v",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "cmp-tests-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 93293,
+      "raw_sha256": "53ba02a54c124bab383f73c20fe2bb595b04334c2577bb9d73de8df3683f8cdc",
+      "repository": "google/go-cmp",
+      "rubric": {
+        "digest": "1d8b38ae8d859bfe53fe0973e43810da32db440f54eeba43a90d1d805311eaa1",
+        "distinct_by_kind": {
+          "other_line_literal": 518,
+          "test_identity_status": 1420,
+          "test_totals_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 100,
+          "test_identity_status": 100,
+          "test_totals_literal": 1
+        },
+        "selected_count": 201,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 7.355,
+      "setup": {
+        "go.mod": "31c874a1d2a18e62b0550f823ce7a575c8dec7f8fd9d4fa1959bb12d7f7c0f14",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "9b12f366a942ebc7254abc7f32ca05068b455fb7"
+      },
+      "source": "cmp",
+      "source_commit": "9b12f366a942ebc7254abc7f32ca05068b455fb7",
+      "source_tag": "v0.7.0",
+      "status": "complete",
+      "stratum": "tests"
+    },
+    {
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-v",
+        "./cmp"
+      ],
+      "exit": 0,
+      "id": "cmp-tests-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 58030,
+      "raw_sha256": "ce3bb15295157fc6fea86567fc1fc7c064114b856a5d608bcdd5d6ea11eb4c71",
+      "repository": "google/go-cmp",
+      "rubric": {
+        "digest": "a3fa38187ba3badfa455babc5f267b87fb8573a21d47769b9a1b84ce94453f1b",
+        "distinct_by_kind": {
+          "other_line_literal": 509,
+          "test_identity_status": 600,
+          "test_totals_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 100,
+          "test_identity_status": 100,
+          "test_totals_literal": 1
+        },
+        "selected_count": 201,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.666,
+      "setup": {
+        "go.mod": "31c874a1d2a18e62b0550f823ce7a575c8dec7f8fd9d4fa1959bb12d7f7c0f14",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "9b12f366a942ebc7254abc7f32ca05068b455fb7"
+      },
+      "source": "cmp",
+      "source_commit": "9b12f366a942ebc7254abc7f32ca05068b455fb7",
+      "source_tag": "v0.7.0",
+      "status": "complete",
+      "stratum": "tests"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "compileall",
+        "src"
+      ],
+      "exit": 0,
+      "id": "itsdangerous-build-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 47,
+      "raw_sha256": "023cdd9e16f22dc20d3943bcf2e18f86244f4ebc1c6cb80e9f80c9279a5713f0",
+      "repository": "pallets/itsdangerous",
+      "rubric": {
+        "digest": "dbed1b852d3861484bd3dd8e65bd81f163aea5357ab75bc647dcbfbc6340e7ee",
+        "distinct_by_kind": {
+          "other_line_literal": 2
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 2
+        },
+        "selected_count": 2,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.032,
+      "setup": {
+        "package_freeze_sha": "ceef97cebb06016b6ee254cf92099738c5461f500c09f73b2adb7d09139cf06f",
+        "requirements_sha": "6989747e91fc4c09ee14c58305a277a9387fb9ca71615dacf21b5b085c017c4f",
+        "runtime": "Python 3.12.10",
+        "versioned_producer": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd"
+      },
+      "source": "itsdangerous",
+      "source_commit": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd",
+      "source_tag": "2.2.0",
+      "status": "complete",
+      "stratum": "build"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-deps",
+        "--no-build-isolation",
+        "--wheel-dir",
+        "atlas-wheels",
+        "."
+      ],
+      "exit": 0,
+      "id": "itsdangerous-build-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 667,
+      "raw_sha256": "d07016ca3481d34f10f95233a5e7fd919d48a524de814e3487402e300493f6a1",
+      "repository": "pallets/itsdangerous",
+      "rubric": {
+        "digest": "69ebfc1ccc9e4dcffa1c0e958dc335313d4c2ef63543526f2fe7105e30a9df58",
+        "distinct_by_kind": {
+          "other_line_literal": 9
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 9
+        },
+        "selected_count": 9,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.465,
+      "setup": {
+        "package_freeze_sha": "ceef97cebb06016b6ee254cf92099738c5461f500c09f73b2adb7d09139cf06f",
+        "requirements_sha": "6989747e91fc4c09ee14c58305a277a9387fb9ca71615dacf21b5b085c017c4f",
+        "runtime": "Python 3.12.10",
+        "versioned_producer": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd"
+      },
+      "source": "itsdangerous",
+      "source_commit": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd",
+      "source_tag": "2.2.0",
+      "status": "complete",
+      "stratum": "build"
+    },
+    {
+      "argv": [
+        "git",
+        "log",
+        "-20",
+        "--oneline"
+      ],
+      "exit": 0,
+      "id": "itsdangerous-search-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 773,
+      "raw_sha256": "5c1cac1f3efe2218b5f5ab937dd3d2ce93be77d1b7079088c58c5506246e8c90",
+      "repository": "pallets/itsdangerous",
+      "rubric": {
+        "digest": "28b2c96c9b5104cce4601490bd84202d1ced12b090eeaef306f12bfc5ff68ab2",
+        "distinct_by_kind": {
+          "search_identity_literal": 20
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "search_identity_literal": 20
+        },
+        "selected_count": 20,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.004,
+      "setup": {
+        "package_freeze_sha": "ceef97cebb06016b6ee254cf92099738c5461f500c09f73b2adb7d09139cf06f",
+        "requirements_sha": "6989747e91fc4c09ee14c58305a277a9387fb9ca71615dacf21b5b085c017c4f",
+        "runtime": "Python 3.12.10",
+        "versioned_producer": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd"
+      },
+      "source": "itsdangerous",
+      "source_commit": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd",
+      "source_tag": "2.2.0",
+      "status": "complete",
+      "stratum": "search"
+    },
+    {
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-F",
+        "def ",
+        "--",
+        "*.py"
+      ],
+      "exit": 0,
+      "id": "itsdangerous-search-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 9627,
+      "raw_sha256": "2f70706786e702b17a2699a5ff835aface08c6fffb52b61e1f1f685680473e43",
+      "repository": "pallets/itsdangerous",
+      "rubric": {
+        "digest": "a431b3d8f7a1d3fbd23f0d776402b7a84ae32222ee9ca5b4342c856666f729bc",
+        "distinct_by_kind": {
+          "search_identity_literal": 62,
+          "test_totals_literal": 54
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "search_identity_literal": 62,
+          "test_totals_literal": 54
+        },
+        "selected_count": 116,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.003,
+      "setup": {
+        "package_freeze_sha": "ceef97cebb06016b6ee254cf92099738c5461f500c09f73b2adb7d09139cf06f",
+        "requirements_sha": "6989747e91fc4c09ee14c58305a277a9387fb9ca71615dacf21b5b085c017c4f",
+        "runtime": "Python 3.12.10",
+        "versioned_producer": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd"
+      },
+      "source": "itsdangerous",
+      "source_commit": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd",
+      "source_tag": "2.2.0",
+      "status": "complete",
+      "stratum": "search"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--short",
+        "HEAD"
+      ],
+      "exit": 0,
+      "id": "itsdangerous-small-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 8,
+      "raw_sha256": "08b31c9adeb15e797be6c7efe90290b2d509398f5663fe946209e02382d986eb",
+      "repository": "pallets/itsdangerous",
+      "rubric": {
+        "digest": "8018b5c22c238a05b10b37f1231c5ba7014558ce1751e6c3042430080c037118",
+        "distinct_by_kind": {
+          "short_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "short_literal": 1
+        },
+        "selected_count": 1,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.001,
+      "setup": {
+        "package_freeze_sha": "ceef97cebb06016b6ee254cf92099738c5461f500c09f73b2adb7d09139cf06f",
+        "requirements_sha": "6989747e91fc4c09ee14c58305a277a9387fb9ca71615dacf21b5b085c017c4f",
+        "runtime": "Python 3.12.10",
+        "versioned_producer": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd"
+      },
+      "source": "itsdangerous",
+      "source_commit": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd",
+      "source_tag": "2.2.0",
+      "status": "complete",
+      "stratum": "small"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit": 0,
+      "id": "itsdangerous-small-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 17,
+      "raw_sha256": "3acbfe340fcb58b07faf44f5d347f39e8b0c3905440f47d087dac5ce693dc59a",
+      "repository": "pallets/itsdangerous",
+      "rubric": {
+        "digest": "77e3bf07f67f526d54c298c98e4521ebd62ea3d5cd87f9a860717d71281637ee",
+        "distinct_by_kind": {
+          "short_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "short_literal": 1
+        },
+        "selected_count": 1,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.003,
+      "setup": {
+        "package_freeze_sha": "ceef97cebb06016b6ee254cf92099738c5461f500c09f73b2adb7d09139cf06f",
+        "requirements_sha": "6989747e91fc4c09ee14c58305a277a9387fb9ca71615dacf21b5b085c017c4f",
+        "runtime": "Python 3.12.10",
+        "versioned_producer": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd"
+      },
+      "source": "itsdangerous",
+      "source_commit": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd",
+      "source_tag": "2.2.0",
+      "status": "complete",
+      "stratum": "small"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "pip",
+        "list",
+        "--format=json"
+      ],
+      "exit": 0,
+      "id": "itsdangerous-structured-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 424,
+      "raw_sha256": "c03d650841887d8c1bb84b88f194bca9d0ec08dbd48dddf8659469abeb3d7cd9",
+      "repository": "pallets/itsdangerous",
+      "rubric": {
+        "digest": "9c539a52bc20121e21b2ecb5c383fface4ed6db7247dc0f7338f66d1cd886e22",
+        "distinct_by_kind": {
+          "structured_line_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "structured_line_literal": 1
+        },
+        "selected_count": 1,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.164,
+      "setup": {
+        "package_freeze_sha": "ceef97cebb06016b6ee254cf92099738c5461f500c09f73b2adb7d09139cf06f",
+        "requirements_sha": "6989747e91fc4c09ee14c58305a277a9387fb9ca71615dacf21b5b085c017c4f",
+        "runtime": "Python 3.12.10",
+        "versioned_producer": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd"
+      },
+      "source": "itsdangerous",
+      "source_commit": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd",
+      "source_tag": "2.2.0",
+      "status": "complete",
+      "stratum": "structured"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "pip",
+        "inspect",
+        "--local"
+      ],
+      "exit": 0,
+      "id": "itsdangerous-structured-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 52501,
+      "raw_sha256": "5c89b7c764c021385ac88dd49bd5ca17f92365be9d26c95773b53418987f24c9",
+      "repository": "pallets/itsdangerous",
+      "rubric": {
+        "digest": "a5bab0edae54be3f0e24a0e6da873df05f3a057cc209aabf4a21cb5dec59ea2d",
+        "distinct_by_kind": {
+          "structured_line_literal": 213
+        },
+        "overlong_unadjudicated": 9,
+        "selected_by_kind": {
+          "structured_line_literal": 100
+        },
+        "selected_count": 100,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.164,
+      "setup": {
+        "package_freeze_sha": "ceef97cebb06016b6ee254cf92099738c5461f500c09f73b2adb7d09139cf06f",
+        "requirements_sha": "6989747e91fc4c09ee14c58305a277a9387fb9ca71615dacf21b5b085c017c4f",
+        "runtime": "Python 3.12.10",
+        "versioned_producer": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd"
+      },
+      "source": "itsdangerous",
+      "source_commit": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd",
+      "source_tag": "2.2.0",
+      "status": "complete",
+      "stratum": "structured"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-v",
+        "tests"
+      ],
+      "exit": 0,
+      "id": "itsdangerous-tests-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 31291,
+      "raw_sha256": "51372e457d423af188b804f29fda49b5117f3bb8f8d5e123abae97f3a5591f10",
+      "repository": "pallets/itsdangerous",
+      "rubric": {
+        "digest": "4574b5125ff857072d7a924d484951a7849442a9481f6eb197ca6811d94d501d",
+        "distinct_by_kind": {
+          "other_line_literal": 7,
+          "test_identity_status": 297
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 7,
+          "test_identity_status": 100
+        },
+        "selected_count": 107,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.715,
+      "setup": {
+        "package_freeze_sha": "ceef97cebb06016b6ee254cf92099738c5461f500c09f73b2adb7d09139cf06f",
+        "requirements_sha": "6989747e91fc4c09ee14c58305a277a9387fb9ca71615dacf21b5b085c017c4f",
+        "runtime": "Python 3.12.10",
+        "versioned_producer": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd"
+      },
+      "source": "itsdangerous",
+      "source_commit": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd",
+      "source_tag": "2.2.0",
+      "status": "complete",
+      "stratum": "tests"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests",
+        "-k",
+        "serializer"
+      ],
+      "exit": 0,
+      "id": "itsdangerous-tests-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 355,
+      "raw_sha256": "f98303db04e26e512d1d5cc4a06de47ddf4fc9a4d0b2cb13d680f9e530bd0fc7",
+      "repository": "pallets/itsdangerous",
+      "rubric": {
+        "digest": "770af64fba2ace0ffce12130fff49e28e7ec360ac2edc3afa5d4a736c3258edd",
+        "distinct_by_kind": {
+          "other_line_literal": 5
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 5
+        },
+        "selected_count": 5,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.465,
+      "setup": {
+        "package_freeze_sha": "ceef97cebb06016b6ee254cf92099738c5461f500c09f73b2adb7d09139cf06f",
+        "requirements_sha": "6989747e91fc4c09ee14c58305a277a9387fb9ca71615dacf21b5b085c017c4f",
+        "runtime": "Python 3.12.10",
+        "versioned_producer": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd"
+      },
+      "source": "itsdangerous",
+      "source_commit": "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd",
+      "source_tag": "2.2.0",
+      "status": "complete",
+      "stratum": "tests"
+    },
+    {
+      "argv": [
+        "cargo",
+        "check",
+        "--locked"
+      ],
+      "exit": 0,
+      "id": "memchr-build-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 130,
+      "raw_sha256": "841b27d0a2620470a39cc89e5991b6584bcb8c5dd1257471b791c45f9529cfef",
+      "repository": "BurntSushi/memchr",
+      "rubric": {
+        "digest": "72a9adeae7b08f59b1248d23f317661cb5631b08eabe1e486426061b955d5d96",
+        "distinct_by_kind": {
+          "other_line_literal": 2
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 2
+        },
+        "selected_count": 2,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.264,
+      "setup": {
+        "lock_sha": "9a4a9b8c094aff567c4fdf2b53da6294a4f871473c22ddcb072dadc4ef145ca2",
+        "runtime": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "versioned_producer": "3962118774ac511580c5b40fd14323e31629fa52"
+      },
+      "source": "memchr",
+      "source_commit": "3962118774ac511580c5b40fd14323e31629fa52",
+      "source_tag": "2.7.5",
+      "status": "complete",
+      "stratum": "build"
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked"
+      ],
+      "exit": 0,
+      "id": "memchr-build-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 130,
+      "raw_sha256": "e3bc2cdc64a0ec801a7b9ab9222cf676cdb57e51ec2a17efcb6b6209a352779e",
+      "repository": "BurntSushi/memchr",
+      "rubric": {
+        "digest": "d688e1f17bc76a2588afd72a3f5920eea488a58d555ed5422e87f8f2ba0ad409",
+        "distinct_by_kind": {
+          "other_line_literal": 2
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 2
+        },
+        "selected_count": 2,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.415,
+      "setup": {
+        "lock_sha": "9a4a9b8c094aff567c4fdf2b53da6294a4f871473c22ddcb072dadc4ef145ca2",
+        "runtime": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "versioned_producer": "3962118774ac511580c5b40fd14323e31629fa52"
+      },
+      "source": "memchr",
+      "source_commit": "3962118774ac511580c5b40fd14323e31629fa52",
+      "source_tag": "2.7.5",
+      "status": "complete",
+      "stratum": "build"
+    },
+    {
+      "argv": [
+        "git",
+        "log",
+        "-20",
+        "--oneline"
+      ],
+      "exit": 0,
+      "id": "memchr-search-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 893,
+      "raw_sha256": "8e89f14c093e9571b88904d3185b135372c20639eb5a68943ca92dac55ef8816",
+      "repository": "BurntSushi/memchr",
+      "rubric": {
+        "digest": "c8541023149f198e57dd344fe954cf359ebefa619f9c0cca299ff8f8306e42aa",
+        "distinct_by_kind": {
+          "search_identity_literal": 20
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "search_identity_literal": 20
+        },
+        "selected_count": 20,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.003,
+      "setup": {
+        "lock_sha": "9a4a9b8c094aff567c4fdf2b53da6294a4f871473c22ddcb072dadc4ef145ca2",
+        "runtime": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "versioned_producer": "3962118774ac511580c5b40fd14323e31629fa52"
+      },
+      "source": "memchr",
+      "source_commit": "3962118774ac511580c5b40fd14323e31629fa52",
+      "source_tag": "2.7.5",
+      "status": "complete",
+      "stratum": "search"
+    },
+    {
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-F",
+        "fn ",
+        "--",
+        "*.rs"
+      ],
+      "exit": 0,
+      "id": "memchr-search-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 329546,
+      "raw_sha256": "f8a886194c63550997f6c22b6fb6cd23dc3890a2492d01cf1d2763ad8921df5f",
+      "repository": "BurntSushi/memchr",
+      "rubric": {
+        "digest": "8f878ff78aaf3c5097e330bf779dcdd9c025828b47210509b4afaea2fa9a2433",
+        "distinct_by_kind": {
+          "diagnostic_literal": 9,
+          "search_identity_literal": 3725
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 9,
+          "search_identity_literal": 100
+        },
+        "selected_count": 109,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.008,
+      "setup": {
+        "lock_sha": "9a4a9b8c094aff567c4fdf2b53da6294a4f871473c22ddcb072dadc4ef145ca2",
+        "runtime": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "versioned_producer": "3962118774ac511580c5b40fd14323e31629fa52"
+      },
+      "source": "memchr",
+      "source_commit": "3962118774ac511580c5b40fd14323e31629fa52",
+      "source_tag": "2.7.5",
+      "status": "complete",
+      "stratum": "search"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--short",
+        "HEAD"
+      ],
+      "exit": 0,
+      "id": "memchr-small-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 8,
+      "raw_sha256": "e3ce284107a33285c645e4a25461084c9c7329fc27fc34e32d25f24fe8c4e62d",
+      "repository": "BurntSushi/memchr",
+      "rubric": {
+        "digest": "d9b7fa7937f7744f56bed1e49a9bc56f3bd137116f588fcb05a9a245e189599f",
+        "distinct_by_kind": {
+          "short_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "short_literal": 1
+        },
+        "selected_count": 1,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.001,
+      "setup": {
+        "lock_sha": "9a4a9b8c094aff567c4fdf2b53da6294a4f871473c22ddcb072dadc4ef145ca2",
+        "runtime": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "versioned_producer": "3962118774ac511580c5b40fd14323e31629fa52"
+      },
+      "source": "memchr",
+      "source_commit": "3962118774ac511580c5b40fd14323e31629fa52",
+      "source_tag": "2.7.5",
+      "status": "complete",
+      "stratum": "small"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit": 0,
+      "id": "memchr-small-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository": "BurntSushi/memchr",
+      "rubric": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "distinct_by_kind": {},
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {},
+        "selected_count": 0,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.114,
+      "setup": {
+        "lock_sha": "9a4a9b8c094aff567c4fdf2b53da6294a4f871473c22ddcb072dadc4ef145ca2",
+        "runtime": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "versioned_producer": "3962118774ac511580c5b40fd14323e31629fa52"
+      },
+      "source": "memchr",
+      "source_commit": "3962118774ac511580c5b40fd14323e31629fa52",
+      "source_tag": "2.7.5",
+      "status": "complete",
+      "stratum": "small"
+    },
+    {
+      "argv": [
+        "cargo",
+        "metadata",
+        "--locked",
+        "--no-deps",
+        "--format-version",
+        "1"
+      ],
+      "exit": 0,
+      "id": "memchr-structured-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 2167,
+      "raw_sha256": "7b49e15186998d019cd06a4bb3bda82c2cf028f517b17ad0d3cf3f3843ab32f2",
+      "repository": "BurntSushi/memchr",
+      "rubric": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "distinct_by_kind": {},
+        "overlong_unadjudicated": 1,
+        "selected_by_kind": {},
+        "selected_count": 0,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.016,
+      "setup": {
+        "lock_sha": "9a4a9b8c094aff567c4fdf2b53da6294a4f871473c22ddcb072dadc4ef145ca2",
+        "runtime": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "versioned_producer": "3962118774ac511580c5b40fd14323e31629fa52"
+      },
+      "source": "memchr",
+      "source_commit": "3962118774ac511580c5b40fd14323e31629fa52",
+      "source_tag": "2.7.5",
+      "status": "complete",
+      "stratum": "structured"
+    },
+    {
+      "argv": [
+        "git",
+        "ls-tree",
+        "-r",
+        "--long",
+        "HEAD"
+      ],
+      "exit": 0,
+      "id": "memchr-structured-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 16329,
+      "raw_sha256": "69e425b2b3c9c292c67be7730c1b0c3e8aec6b5507ad62c1815b5ef81337c12f",
+      "repository": "BurntSushi/memchr",
+      "rubric": {
+        "digest": "8762ef8156a501e1dd34e2436d859dff5b3cb44af8d03f4b3a7f301250a17fe8",
+        "distinct_by_kind": {
+          "structured_line_literal": 169
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "structured_line_literal": 100
+        },
+        "selected_count": 100,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.003,
+      "setup": {
+        "lock_sha": "9a4a9b8c094aff567c4fdf2b53da6294a4f871473c22ddcb072dadc4ef145ca2",
+        "runtime": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "versioned_producer": "3962118774ac511580c5b40fd14323e31629fa52"
+      },
+      "source": "memchr",
+      "source_commit": "3962118774ac511580c5b40fd14323e31629fa52",
+      "source_tag": "2.7.5",
+      "status": "complete",
+      "stratum": "structured"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--lib"
+      ],
+      "exit": 0,
+      "id": "memchr-tests-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 8943,
+      "raw_sha256": "879c50d328da08fe12e835b8ffade1d9a047ca51fe3b21a3b6dc3e2b6a028ba8",
+      "repository": "BurntSushi/memchr",
+      "rubric": {
+        "digest": "24bea06f1cd36e8c1f234bc382004d8ccf6c4a4aabf18449167dffafc3a9b3f1",
+        "distinct_by_kind": {
+          "diagnostic_literal": 1,
+          "other_line_literal": 151
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 1,
+          "other_line_literal": 100
+        },
+        "selected_count": 101,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 9.742,
+      "setup": {
+        "lock_sha": "9a4a9b8c094aff567c4fdf2b53da6294a4f871473c22ddcb072dadc4ef145ca2",
+        "runtime": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "versioned_producer": "3962118774ac511580c5b40fd14323e31629fa52"
+      },
+      "source": "memchr",
+      "source_commit": "3962118774ac511580c5b40fd14323e31629fa52",
+      "source_tag": "2.7.5",
+      "status": "complete",
+      "stratum": "tests"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--doc"
+      ],
+      "exit": 0,
+      "id": "memchr-tests-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 1667,
+      "raw_sha256": "579c8b9e464745e86a758fd4809cb5cfbf9aeb7380e28734c315342c6c638281",
+      "repository": "BurntSushi/memchr",
+      "rubric": {
+        "digest": "2e83f89cf0c3147408b4f17766bf9ebea2f64fc6c63b7dd418987be16ba2034d",
+        "distinct_by_kind": {
+          "diagnostic_literal": 1,
+          "other_line_literal": 29
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 1,
+          "other_line_literal": 29
+        },
+        "selected_count": 30,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 1.62,
+      "setup": {
+        "lock_sha": "9a4a9b8c094aff567c4fdf2b53da6294a4f871473c22ddcb072dadc4ef145ca2",
+        "runtime": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "versioned_producer": "3962118774ac511580c5b40fd14323e31629fa52"
+      },
+      "source": "memchr",
+      "source_commit": "3962118774ac511580c5b40fd14323e31629fa52",
+      "source_tag": "2.7.5",
+      "status": "complete",
+      "stratum": "tests"
+    },
+    {
+      "argv": [
+        "cargo",
+        "check",
+        "--locked"
+      ],
+      "exit": 0,
+      "id": "rustlog-build-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 128,
+      "raw_sha256": "b95457e7bc7e2fec0a4b7dcc3cad36d9a3bce0fc09311ff7fdbe9f2910cbe5d9",
+      "repository": "rust-lang/log",
+      "rubric": {
+        "digest": "1e645b646e7579819ab60f647cfe32ea85ab778b7c26b9b3bd7b1a354b6d320b",
+        "distinct_by_kind": {
+          "other_line_literal": 2
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 2
+        },
+        "selected_count": 2,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.114,
+      "setup": {
+        "lock_sha": "4e1c09652aea264c4cbaa838f425d736c53f966dfac010c43519fe1db64bba86",
+        "runtime": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "versioned_producer": "35161d0d25838a62d518dabe1e34e84b607446b3"
+      },
+      "source": "rustlog",
+      "source_commit": "35161d0d25838a62d518dabe1e34e84b607446b3",
+      "source_tag": "0.4.27",
+      "status": "complete",
+      "stratum": "build"
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked"
+      ],
+      "exit": 0,
+      "id": "rustlog-build-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 72,
+      "raw_sha256": "6d77f64dfc8c5325b90fdbe05d8be367bdd578bcccec24f275c5ffee7d03dd6e",
+      "repository": "rust-lang/log",
+      "rubric": {
+        "digest": "11cc5304b1d4e9d29073cd51adcfeb78b00aa81b3e764f97e4afb9f43d9a9fea",
+        "distinct_by_kind": {
+          "other_line_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 1
+        },
+        "selected_count": 1,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.032,
+      "setup": {
+        "lock_sha": "4e1c09652aea264c4cbaa838f425d736c53f966dfac010c43519fe1db64bba86",
+        "runtime": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "versioned_producer": "35161d0d25838a62d518dabe1e34e84b607446b3"
+      },
+      "source": "rustlog",
+      "source_commit": "35161d0d25838a62d518dabe1e34e84b607446b3",
+      "source_tag": "0.4.27",
+      "status": "complete",
+      "stratum": "build"
+    },
+    {
+      "argv": [
+        "git",
+        "log",
+        "-20",
+        "--oneline"
+      ],
+      "exit": 0,
+      "id": "rustlog-search-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 804,
+      "raw_sha256": "76af4a9cb9d6e76117170dc3cd66199a734534654a933943e8d4d5f23d65ae0d",
+      "repository": "rust-lang/log",
+      "rubric": {
+        "digest": "18efe3d01a4267e9be18e4ce12fca127413e3902d7e46494bc685c155c7a35be",
+        "distinct_by_kind": {
+          "search_identity_literal": 20
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "search_identity_literal": 20
+        },
+        "selected_count": 20,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.003,
+      "setup": {
+        "lock_sha": "4e1c09652aea264c4cbaa838f425d736c53f966dfac010c43519fe1db64bba86",
+        "runtime": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "versioned_producer": "35161d0d25838a62d518dabe1e34e84b607446b3"
+      },
+      "source": "rustlog",
+      "source_commit": "35161d0d25838a62d518dabe1e34e84b607446b3",
+      "source_tag": "0.4.27",
+      "status": "complete",
+      "stratum": "search"
+    },
+    {
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-F",
+        "fn ",
+        "--",
+        "*.rs"
+      ],
+      "exit": 0,
+      "id": "rustlog-search-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 33133,
+      "raw_sha256": "b68ad31589acf45bb9ad0b37d301f07421281f8c55f3bbaa3659d2233c21bb81",
+      "repository": "rust-lang/log",
+      "rubric": {
+        "digest": "2756d74986ea8aa9b05b4f60efe1552a3bbf066e6f4420e065d917fff8153129",
+        "distinct_by_kind": {
+          "diagnostic_literal": 99,
+          "search_identity_literal": 346,
+          "test_totals_literal": 36
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 99,
+          "search_identity_literal": 100,
+          "test_totals_literal": 36
+        },
+        "selected_count": 235,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.004,
+      "setup": {
+        "lock_sha": "4e1c09652aea264c4cbaa838f425d736c53f966dfac010c43519fe1db64bba86",
+        "runtime": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "versioned_producer": "35161d0d25838a62d518dabe1e34e84b607446b3"
+      },
+      "source": "rustlog",
+      "source_commit": "35161d0d25838a62d518dabe1e34e84b607446b3",
+      "source_tag": "0.4.27",
+      "status": "complete",
+      "stratum": "search"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--short",
+        "HEAD"
+      ],
+      "exit": 0,
+      "id": "rustlog-small-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 8,
+      "raw_sha256": "d6f1b3be183b1114252b6ef632f69756986b774b3ac4c16cf7e8f27fbe6f7ee1",
+      "repository": "rust-lang/log",
+      "rubric": {
+        "digest": "721f058fad964a8d5115f8fe48698ecce06b0e16ced0200abbfa65b43c6f02c7",
+        "distinct_by_kind": {
+          "short_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "short_literal": 1
+        },
+        "selected_count": 1,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.004,
+      "setup": {
+        "lock_sha": "4e1c09652aea264c4cbaa838f425d736c53f966dfac010c43519fe1db64bba86",
+        "runtime": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "versioned_producer": "35161d0d25838a62d518dabe1e34e84b607446b3"
+      },
+      "source": "rustlog",
+      "source_commit": "35161d0d25838a62d518dabe1e34e84b607446b3",
+      "source_tag": "0.4.27",
+      "status": "complete",
+      "stratum": "small"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit": 0,
+      "id": "rustlog-small-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository": "rust-lang/log",
+      "rubric": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "distinct_by_kind": {},
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {},
+        "selected_count": 0,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.003,
+      "setup": {
+        "lock_sha": "4e1c09652aea264c4cbaa838f425d736c53f966dfac010c43519fe1db64bba86",
+        "runtime": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "versioned_producer": "35161d0d25838a62d518dabe1e34e84b607446b3"
+      },
+      "source": "rustlog",
+      "source_commit": "35161d0d25838a62d518dabe1e34e84b607446b3",
+      "source_tag": "0.4.27",
+      "status": "complete",
+      "stratum": "small"
+    },
+    {
+      "argv": [
+        "cargo",
+        "metadata",
+        "--locked",
+        "--no-deps",
+        "--format-version",
+        "1"
+      ],
+      "exit": 0,
+      "id": "rustlog-structured-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 4840,
+      "raw_sha256": "a4dbe27ca781ce07e563722c803145e7bc39ba57081571e691188f9025f3e986",
+      "repository": "rust-lang/log",
+      "rubric": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "distinct_by_kind": {},
+        "overlong_unadjudicated": 1,
+        "selected_by_kind": {},
+        "selected_count": 0,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.016,
+      "setup": {
+        "lock_sha": "4e1c09652aea264c4cbaa838f425d736c53f966dfac010c43519fe1db64bba86",
+        "runtime": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "versioned_producer": "35161d0d25838a62d518dabe1e34e84b607446b3"
+      },
+      "source": "rustlog",
+      "source_commit": "35161d0d25838a62d518dabe1e34e84b607446b3",
+      "source_tag": "0.4.27",
+      "status": "complete",
+      "stratum": "structured"
+    },
+    {
+      "argv": [
+        "git",
+        "ls-tree",
+        "-r",
+        "--long",
+        "HEAD"
+      ],
+      "exit": 0,
+      "id": "rustlog-structured-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 2042,
+      "raw_sha256": "506f962e02bc653050f93d338a6fdd044542ae8380564244b3db723fe80ef07e",
+      "repository": "rust-lang/log",
+      "rubric": {
+        "digest": "686904ec3eb0d311ea9f214ac2644e1120755405ae47b44611d06de4b17f7704",
+        "distinct_by_kind": {
+          "diagnostic_literal": 1,
+          "structured_line_literal": 25
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 1,
+          "structured_line_literal": 25
+        },
+        "selected_count": 26,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.004,
+      "setup": {
+        "lock_sha": "4e1c09652aea264c4cbaa838f425d736c53f966dfac010c43519fe1db64bba86",
+        "runtime": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "versioned_producer": "35161d0d25838a62d518dabe1e34e84b607446b3"
+      },
+      "source": "rustlog",
+      "source_commit": "35161d0d25838a62d518dabe1e34e84b607446b3",
+      "source_tag": "0.4.27",
+      "status": "complete",
+      "stratum": "structured"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--lib"
+      ],
+      "exit": 0,
+      "id": "rustlog-tests-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 1562,
+      "raw_sha256": "e287fedd24d8ec1cd05d8328f92b7c3ca6f35287c9ab487567fc0b3748bb59f9",
+      "repository": "rust-lang/log",
+      "rubric": {
+        "digest": "d2faa9cd0a5e1b5fcb2f8ee752a118e882f3642bc552f510ff30dc6551e0061b",
+        "distinct_by_kind": {
+          "diagnostic_literal": 1,
+          "other_line_literal": 38
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 1,
+          "other_line_literal": 38
+        },
+        "selected_count": 39,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 4.829,
+      "setup": {
+        "lock_sha": "4e1c09652aea264c4cbaa838f425d736c53f966dfac010c43519fe1db64bba86",
+        "runtime": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "versioned_producer": "35161d0d25838a62d518dabe1e34e84b607446b3"
+      },
+      "source": "rustlog",
+      "source_commit": "35161d0d25838a62d518dabe1e34e84b607446b3",
+      "source_tag": "0.4.27",
+      "status": "complete",
+      "stratum": "tests"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--doc"
+      ],
+      "exit": 0,
+      "id": "rustlog-tests-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 1303,
+      "raw_sha256": "05ea29f565e6bf2e40abb0ad0ccae263807eb3d94b5bfff3427172272a7d25fc",
+      "repository": "rust-lang/log",
+      "rubric": {
+        "digest": "d3645b1bd660c6219916dc74b82748519acfcb99c49a32bdd4666fd228c80b7f",
+        "distinct_by_kind": {
+          "diagnostic_literal": 2,
+          "other_line_literal": 24,
+          "warning_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 2,
+          "other_line_literal": 24,
+          "warning_literal": 1
+        },
+        "selected_count": 27,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.919,
+      "setup": {
+        "lock_sha": "4e1c09652aea264c4cbaa838f425d736c53f966dfac010c43519fe1db64bba86",
+        "runtime": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "versioned_producer": "35161d0d25838a62d518dabe1e34e84b607446b3"
+      },
+      "source": "rustlog",
+      "source_commit": "35161d0d25838a62d518dabe1e34e84b607446b3",
+      "source_tag": "0.4.27",
+      "status": "complete",
+      "stratum": "tests"
+    },
+    {
+      "argv": [
+        "go",
+        "build",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "snappy-build-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository": "golang/snappy",
+      "rubric": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "distinct_by_kind": {},
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {},
+        "selected_count": 0,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.116,
+      "setup": {
+        "go.mod": "f56debc9765b8492979fefa31209b67c9627d90e2469c6159c940daf6d249905",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8"
+      },
+      "source": "snappy",
+      "source_commit": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8",
+      "source_tag": "v1.0.0",
+      "status": "complete",
+      "stratum": "build"
+    },
+    {
+      "argv": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "snappy-build-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository": "golang/snappy",
+      "rubric": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "distinct_by_kind": {},
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {},
+        "selected_count": 0,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 1.225,
+      "setup": {
+        "go.mod": "f56debc9765b8492979fefa31209b67c9627d90e2469c6159c940daf6d249905",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8"
+      },
+      "source": "snappy",
+      "source_commit": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8",
+      "source_tag": "v1.0.0",
+      "status": "complete",
+      "stratum": "build"
+    },
+    {
+      "argv": [
+        "git",
+        "log",
+        "-20",
+        "--oneline"
+      ],
+      "exit": 0,
+      "id": "snappy-search-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 1146,
+      "raw_sha256": "c664dde1991e87be7c1d774b8490964d0b9b57ab3d3bd611ad9423ff5af60a70",
+      "repository": "golang/snappy",
+      "rubric": {
+        "digest": "6ab1a3e4610ef2d28acd630712f0ff65a511ac40514c1d51f8fd6605d9a68202",
+        "distinct_by_kind": {
+          "search_identity_literal": 20
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "search_identity_literal": 20
+        },
+        "selected_count": 20,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.004,
+      "setup": {
+        "go.mod": "f56debc9765b8492979fefa31209b67c9627d90e2469c6159c940daf6d249905",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8"
+      },
+      "source": "snappy",
+      "source_commit": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8",
+      "source_tag": "v1.0.0",
+      "status": "complete",
+      "stratum": "search"
+    },
+    {
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-F",
+        "func ",
+        "--",
+        "*.go"
+      ],
+      "exit": 0,
+      "id": "snappy-search-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 7993,
+      "raw_sha256": "2997d27addfeeed508570e6581830e5d632de8bc9a39339c30d42292ecb7a806",
+      "repository": "golang/snappy",
+      "rubric": {
+        "digest": "bdf6440c8f42c330e82b5f9a1a0aa5e453bcb3169a317e5d8d763e5cab843b53",
+        "distinct_by_kind": {
+          "diagnostic_literal": 16,
+          "search_identity_literal": 100
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 16,
+          "search_identity_literal": 100
+        },
+        "selected_count": 116,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.004,
+      "setup": {
+        "go.mod": "f56debc9765b8492979fefa31209b67c9627d90e2469c6159c940daf6d249905",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8"
+      },
+      "source": "snappy",
+      "source_commit": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8",
+      "source_tag": "v1.0.0",
+      "status": "complete",
+      "stratum": "search"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--short",
+        "HEAD"
+      ],
+      "exit": 0,
+      "id": "snappy-small-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 8,
+      "raw_sha256": "298edc91081789c0f02800e2c789aa7e52592cbc0e7aca7a28b2cd47b651217a",
+      "repository": "golang/snappy",
+      "rubric": {
+        "digest": "e3454e0ea3b8f98c24a0daedbecb8877b454fa45ba2d763de0b2bb2c8b3fdcc1",
+        "distinct_by_kind": {
+          "short_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "short_literal": 1
+        },
+        "selected_count": 1,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.001,
+      "setup": {
+        "go.mod": "f56debc9765b8492979fefa31209b67c9627d90e2469c6159c940daf6d249905",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8"
+      },
+      "source": "snappy",
+      "source_commit": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8",
+      "source_tag": "v1.0.0",
+      "status": "complete",
+      "stratum": "small"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit": 0,
+      "id": "snappy-small-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository": "golang/snappy",
+      "rubric": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "distinct_by_kind": {},
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {},
+        "selected_count": 0,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.001,
+      "setup": {
+        "go.mod": "f56debc9765b8492979fefa31209b67c9627d90e2469c6159c940daf6d249905",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8"
+      },
+      "source": "snappy",
+      "source_commit": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8",
+      "source_tag": "v1.0.0",
+      "status": "complete",
+      "stratum": "small"
+    },
+    {
+      "argv": [
+        "go",
+        "list",
+        "-json",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "snappy-structured-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 4114,
+      "raw_sha256": "952684e85131f8ea33b26581caca88db2622e5d93408b69da1c920ddfcf76d0d",
+      "repository": "golang/snappy",
+      "rubric": {
+        "digest": "22bd1526298c5b7610a7b2e67b823afcc851fec88605457aef512e836382360d",
+        "distinct_by_kind": {
+          "structured_line_literal": 117
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "structured_line_literal": 100
+        },
+        "selected_count": 100,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.066,
+      "setup": {
+        "go.mod": "f56debc9765b8492979fefa31209b67c9627d90e2469c6159c940daf6d249905",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8"
+      },
+      "source": "snappy",
+      "source_commit": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8",
+      "source_tag": "v1.0.0",
+      "status": "complete",
+      "stratum": "structured"
+    },
+    {
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-json",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "snappy-structured-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 20434,
+      "raw_sha256": "7ca6818a10dfb8c9726da9822ba4084981456df347c0c0837732b4338f173331",
+      "repository": "golang/snappy",
+      "rubric": {
+        "digest": "a9fd7cdfbc58b567f5e7691b0d7e9e40d5b75cb13c104da0640bf16a38f8bdc9",
+        "distinct_by_kind": {
+          "structured_line_literal": 133
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "structured_line_literal": 100
+        },
+        "selected_count": 100,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.365,
+      "setup": {
+        "go.mod": "f56debc9765b8492979fefa31209b67c9627d90e2469c6159c940daf6d249905",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8"
+      },
+      "source": "snappy",
+      "source_commit": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8",
+      "source_tag": "v1.0.0",
+      "status": "complete",
+      "stratum": "structured"
+    },
+    {
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-v",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "snappy-tests-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 2517,
+      "raw_sha256": "f0ccd4e4c106522f0558ae2812f79d2bb4d9a81355ac2b23a71e0d0ae95d29fa",
+      "repository": "golang/snappy",
+      "rubric": {
+        "digest": "ba1dc9ede491c5f76186b8925068878a62031a9e2adaf89390baee5e36887611",
+        "distinct_by_kind": {
+          "other_line_literal": 4,
+          "test_identity_status": 62,
+          "test_totals_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 4,
+          "test_identity_status": 62,
+          "test_totals_literal": 1
+        },
+        "selected_count": 67,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 9.9,
+      "setup": {
+        "go.mod": "f56debc9765b8492979fefa31209b67c9627d90e2469c6159c940daf6d249905",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8"
+      },
+      "source": "snappy",
+      "source_commit": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8",
+      "source_tag": "v1.0.0",
+      "status": "complete",
+      "stratum": "tests"
+    },
+    {
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-v",
+        "-run",
+        "TestDecode",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "snappy-tests-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 359,
+      "raw_sha256": "67ebbe9024f148f3b1d40cfe2e4ac4c5cb18bd8e2a389cda487c05fe8316d05b",
+      "repository": "golang/snappy",
+      "rubric": {
+        "digest": "0b9bd7af3efc49e11be839d1b3827dc9e1a616e53f0c3da2a3bd523c16b5f7f0",
+        "distinct_by_kind": {
+          "other_line_literal": 2,
+          "test_identity_status": 8,
+          "test_totals_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 2,
+          "test_identity_status": 8,
+          "test_totals_literal": 1
+        },
+        "selected_count": 11,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.217,
+      "setup": {
+        "go.mod": "f56debc9765b8492979fefa31209b67c9627d90e2469c6159c940daf6d249905",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8"
+      },
+      "source": "snappy",
+      "source_commit": "43d5d4cd4e0e3390b0b645d5c3ef1187642403d8",
+      "source_tag": "v1.0.0",
+      "status": "complete",
+      "stratum": "tests"
+    },
+    {
+      "argv": [
+        "go",
+        "build",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "sync-build-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository": "golang/sync",
+      "rubric": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "distinct_by_kind": {},
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {},
+        "selected_count": 0,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.064,
+      "setup": {
+        "go.mod": "720b98f1bf033d6b64a454ca8c29cdca6e9265ab7d70db3b834dff49560f1587",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "7fad2c9213e0821bd78435a9c106806f2fc383f1"
+      },
+      "source": "sync",
+      "source_commit": "7fad2c9213e0821bd78435a9c106806f2fc383f1",
+      "source_tag": "v0.16.0",
+      "status": "complete",
+      "stratum": "build"
+    },
+    {
+      "argv": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "sync-build-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository": "golang/sync",
+      "rubric": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "distinct_by_kind": {},
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {},
+        "selected_count": 0,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 1.275,
+      "setup": {
+        "go.mod": "720b98f1bf033d6b64a454ca8c29cdca6e9265ab7d70db3b834dff49560f1587",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "7fad2c9213e0821bd78435a9c106806f2fc383f1"
+      },
+      "source": "sync",
+      "source_commit": "7fad2c9213e0821bd78435a9c106806f2fc383f1",
+      "source_tag": "v0.16.0",
+      "status": "complete",
+      "stratum": "build"
+    },
+    {
+      "argv": [
+        "git",
+        "log",
+        "-20",
+        "--oneline"
+      ],
+      "exit": 0,
+      "id": "sync-search-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 1057,
+      "raw_sha256": "215a3aef3d7a13eee26b700cf99f9a4a67e279f7f98acf7b97c7fa5f697a2cd4",
+      "repository": "golang/sync",
+      "rubric": {
+        "digest": "038c7e060957867c23bf49b35be4acadbb41481936879fd3cb310ec948396333",
+        "distinct_by_kind": {
+          "diagnostic_literal": 2,
+          "search_identity_literal": 18
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 2,
+          "search_identity_literal": 18
+        },
+        "selected_count": 20,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.004,
+      "setup": {
+        "go.mod": "720b98f1bf033d6b64a454ca8c29cdca6e9265ab7d70db3b834dff49560f1587",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "7fad2c9213e0821bd78435a9c106806f2fc383f1"
+      },
+      "source": "sync",
+      "source_commit": "7fad2c9213e0821bd78435a9c106806f2fc383f1",
+      "source_tag": "v0.16.0",
+      "status": "complete",
+      "stratum": "search"
+    },
+    {
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-F",
+        "func ",
+        "--",
+        "*.go"
+      ],
+      "exit": 0,
+      "id": "sync-search-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 7515,
+      "raw_sha256": "ca1e88b961151752c5799648b9c0b25821eb994494c39bbe4216716af8b9e837",
+      "repository": "golang/sync",
+      "rubric": {
+        "digest": "e24b78a78d26e8e7f3ce9d220b0c3d01f282962b338e911abc331e919b953ced",
+        "distinct_by_kind": {
+          "diagnostic_literal": 15,
+          "search_identity_literal": 79
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 15,
+          "search_identity_literal": 79
+        },
+        "selected_count": 94,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.004,
+      "setup": {
+        "go.mod": "720b98f1bf033d6b64a454ca8c29cdca6e9265ab7d70db3b834dff49560f1587",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "7fad2c9213e0821bd78435a9c106806f2fc383f1"
+      },
+      "source": "sync",
+      "source_commit": "7fad2c9213e0821bd78435a9c106806f2fc383f1",
+      "source_tag": "v0.16.0",
+      "status": "complete",
+      "stratum": "search"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--short",
+        "HEAD"
+      ],
+      "exit": 0,
+      "id": "sync-small-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 8,
+      "raw_sha256": "18276727efaaad2a61f62d8129530ed2a111f9f1649d5de0f9c6c9101f370c60",
+      "repository": "golang/sync",
+      "rubric": {
+        "digest": "d3eccbc972b21dec11e5e250cffb859ee094af7fd26f14bc5f0d204c83cff2f5",
+        "distinct_by_kind": {
+          "short_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "short_literal": 1
+        },
+        "selected_count": 1,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.001,
+      "setup": {
+        "go.mod": "720b98f1bf033d6b64a454ca8c29cdca6e9265ab7d70db3b834dff49560f1587",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "7fad2c9213e0821bd78435a9c106806f2fc383f1"
+      },
+      "source": "sync",
+      "source_commit": "7fad2c9213e0821bd78435a9c106806f2fc383f1",
+      "source_tag": "v0.16.0",
+      "status": "complete",
+      "stratum": "small"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit": 0,
+      "id": "sync-small-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository": "golang/sync",
+      "rubric": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "distinct_by_kind": {},
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {},
+        "selected_count": 0,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.003,
+      "setup": {
+        "go.mod": "720b98f1bf033d6b64a454ca8c29cdca6e9265ab7d70db3b834dff49560f1587",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "7fad2c9213e0821bd78435a9c106806f2fc383f1"
+      },
+      "source": "sync",
+      "source_commit": "7fad2c9213e0821bd78435a9c106806f2fc383f1",
+      "source_tag": "v0.16.0",
+      "status": "complete",
+      "stratum": "small"
+    },
+    {
+      "argv": [
+        "go",
+        "list",
+        "-json",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "sync-structured-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 6855,
+      "raw_sha256": "352242a1c0554714b0fb0d9a4d5a3007722f3bb0fa5d55f0a45a33587ea95e7c",
+      "repository": "golang/sync",
+      "rubric": {
+        "digest": "caebd230eb09ea8722840d3f4adf0b76f075b9c20a4928590f46092ac0b9681e",
+        "distinct_by_kind": {
+          "diagnostic_literal": 1,
+          "structured_line_literal": 122
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 1,
+          "structured_line_literal": 100
+        },
+        "selected_count": 101,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.032,
+      "setup": {
+        "go.mod": "720b98f1bf033d6b64a454ca8c29cdca6e9265ab7d70db3b834dff49560f1587",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "7fad2c9213e0821bd78435a9c106806f2fc383f1"
+      },
+      "source": "sync",
+      "source_commit": "7fad2c9213e0821bd78435a9c106806f2fc383f1",
+      "source_tag": "v0.16.0",
+      "status": "complete",
+      "stratum": "structured"
+    },
+    {
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-json",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "sync-structured-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 103148,
+      "raw_sha256": "0abf66ae3c86a719fecda524bfc8ea5d59afc2c8356186d86e6037fbda3f6016",
+      "repository": "golang/sync",
+      "rubric": {
+        "digest": "99fe863ca37b608ce17e54118d58e5801f702d6fc08f52c4bb728f343ea47e1f",
+        "distinct_by_kind": {
+          "diagnostic_literal": 29,
+          "structured_line_literal": 399
+        },
+        "overlong_unadjudicated": 20,
+        "selected_by_kind": {
+          "diagnostic_literal": 29,
+          "structured_line_literal": 100
+        },
+        "selected_count": 129,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 5.478,
+      "setup": {
+        "go.mod": "720b98f1bf033d6b64a454ca8c29cdca6e9265ab7d70db3b834dff49560f1587",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "7fad2c9213e0821bd78435a9c106806f2fc383f1"
+      },
+      "source": "sync",
+      "source_commit": "7fad2c9213e0821bd78435a9c106806f2fc383f1",
+      "source_tag": "v0.16.0",
+      "status": "complete",
+      "stratum": "structured"
+    },
+    {
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-v",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "sync-tests-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 40953,
+      "raw_sha256": "879c77600093d0f5678be94c9673c462f2d4714bd17729d89a969b57048a3957",
+      "repository": "golang/sync",
+      "rubric": {
+        "digest": "bbc51251678ef40a5768336eaf719ba70e9fc7dbdce24676227afba3f36b5003",
+        "distinct_by_kind": {
+          "diagnostic_literal": 10,
+          "other_line_literal": 83,
+          "test_identity_status": 62,
+          "test_totals_literal": 1
+        },
+        "overlong_unadjudicated": 2,
+        "selected_by_kind": {
+          "diagnostic_literal": 10,
+          "other_line_literal": 83,
+          "test_identity_status": 62,
+          "test_totals_literal": 1
+        },
+        "selected_count": 156,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 15.822,
+      "setup": {
+        "go.mod": "720b98f1bf033d6b64a454ca8c29cdca6e9265ab7d70db3b834dff49560f1587",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "7fad2c9213e0821bd78435a9c106806f2fc383f1"
+      },
+      "source": "sync",
+      "source_commit": "7fad2c9213e0821bd78435a9c106806f2fc383f1",
+      "source_tag": "v0.16.0",
+      "status": "complete",
+      "stratum": "tests"
+    },
+    {
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-v",
+        "./errgroup"
+      ],
+      "exit": 0,
+      "id": "sync-tests-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 392,
+      "raw_sha256": "11d79f84eed25c3b280912eb7f07026c4ed73126c0f7f9e67124d472b6cc2ce7",
+      "repository": "golang/sync",
+      "rubric": {
+        "digest": "627f0add8dd6d9802629cf54af56f3c67f1c9a9632d1afeca8eaed9472a6436e",
+        "distinct_by_kind": {
+          "other_line_literal": 1,
+          "test_identity_status": 12,
+          "test_totals_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 1,
+          "test_identity_status": 12,
+          "test_totals_literal": 1
+        },
+        "selected_count": 14,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.216,
+      "setup": {
+        "go.mod": "720b98f1bf033d6b64a454ca8c29cdca6e9265ab7d70db3b834dff49560f1587",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "7fad2c9213e0821bd78435a9c106806f2fc383f1"
+      },
+      "source": "sync",
+      "source_commit": "7fad2c9213e0821bd78435a9c106806f2fc383f1",
+      "source_tag": "v0.16.0",
+      "status": "complete",
+      "stratum": "tests"
+    },
+    {
+      "argv": [
+        "node",
+        "--check",
+        "lib/web/fetch/headers.js"
+      ],
+      "exit": 0,
+      "id": "undici-build-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository": "nodejs/undici",
+      "rubric": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "distinct_by_kind": {},
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {},
+        "selected_count": 0,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.032,
+      "setup": {
+        "lock_sha": "58bd1291e999dfb5ec07c4d90c42d999a7ca8729961a7f643a5614cd9848102a",
+        "runtime": "v22.17.1",
+        "versioned_producer": "da0e823ac0e89390256d61c429df0cf236afb79e"
+      },
+      "source": "undici",
+      "source_commit": "da0e823ac0e89390256d61c429df0cf236afb79e",
+      "source_tag": "v6.21.3",
+      "status": "complete",
+      "stratum": "build"
+    },
+    {
+      "argv": [
+        "npm",
+        "pack",
+        "--dry-run",
+        "--ignore-scripts"
+      ],
+      "exit": 127,
+      "id": "undici-build-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 379,
+      "raw_sha256": "58785f44c84c90a2223b4065eec71269cceb1234d9270abfc88971cab032ac2b",
+      "repository": "nodejs/undici",
+      "rubric": {
+        "digest": "ce9a87bcbf6cfd95474402722ffb9d459d3c7fdd35bf744fda849291bae2f851",
+        "distinct_by_kind": {
+          "diagnostic_literal": 5,
+          "other_line_literal": 3
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 5,
+          "other_line_literal": 3
+        },
+        "selected_count": 8,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.214,
+      "setup": {
+        "lock_sha": "58bd1291e999dfb5ec07c4d90c42d999a7ca8729961a7f643a5614cd9848102a",
+        "runtime": "v22.17.1",
+        "versioned_producer": "da0e823ac0e89390256d61c429df0cf236afb79e"
+      },
+      "source": "undici",
+      "source_commit": "da0e823ac0e89390256d61c429df0cf236afb79e",
+      "source_tag": "v6.21.3",
+      "status": "complete",
+      "stratum": "build"
+    },
+    {
+      "argv": [
+        "git",
+        "log",
+        "-20",
+        "--oneline"
+      ],
+      "exit": 0,
+      "id": "undici-search-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 1020,
+      "raw_sha256": "ad7f888964dc9095d5a3b305a5a3f745d9a9adfc41d068cfb7fed7fc62466ca1",
+      "repository": "nodejs/undici",
+      "rubric": {
+        "digest": "3e3d8a1b5e9e9c56ea1c6d793ba90e9a08308f912edd5ab070dd78cab393fedb",
+        "distinct_by_kind": {
+          "search_identity_literal": 20
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "search_identity_literal": 20
+        },
+        "selected_count": 20,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.004,
+      "setup": {
+        "lock_sha": "58bd1291e999dfb5ec07c4d90c42d999a7ca8729961a7f643a5614cd9848102a",
+        "runtime": "v22.17.1",
+        "versioned_producer": "da0e823ac0e89390256d61c429df0cf236afb79e"
+      },
+      "source": "undici",
+      "source_commit": "da0e823ac0e89390256d61c429df0cf236afb79e",
+      "source_tag": "v6.21.3",
+      "status": "complete",
+      "stratum": "search"
+    },
+    {
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-F",
+        "function ",
+        "--",
+        "*.js"
+      ],
+      "exit": 0,
+      "id": "undici-search-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 195182,
+      "raw_sha256": "73ce624059e6cfd91043ab8a2f8428b5bd8a293a72d2cb8b49998ac403b33bbd",
+      "repository": "nodejs/undici",
+      "rubric": {
+        "digest": "dccd25f98f9037a9979cf2dbf66f1c01ef62343ae6c4909f08946299ad1a64c0",
+        "distinct_by_kind": {
+          "diagnostic_literal": 96,
+          "search_identity_literal": 1901,
+          "warning_literal": 3
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 96,
+          "search_identity_literal": 100,
+          "warning_literal": 3
+        },
+        "selected_count": 199,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.016,
+      "setup": {
+        "lock_sha": "58bd1291e999dfb5ec07c4d90c42d999a7ca8729961a7f643a5614cd9848102a",
+        "runtime": "v22.17.1",
+        "versioned_producer": "da0e823ac0e89390256d61c429df0cf236afb79e"
+      },
+      "source": "undici",
+      "source_commit": "da0e823ac0e89390256d61c429df0cf236afb79e",
+      "source_tag": "v6.21.3",
+      "status": "complete",
+      "stratum": "search"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--short",
+        "HEAD"
+      ],
+      "exit": 0,
+      "id": "undici-small-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 8,
+      "raw_sha256": "d76cff6cc038c610a67fa4bae7d4df3f6bcb3ecd688c5386912ea9abe635a14c",
+      "repository": "nodejs/undici",
+      "rubric": {
+        "digest": "690499b80e9e35de9e1891fc34fd9cd3ff23031b4d294353bfd737da1c5487a3",
+        "distinct_by_kind": {
+          "short_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "short_literal": 1
+        },
+        "selected_count": 1,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.002,
+      "setup": {
+        "lock_sha": "58bd1291e999dfb5ec07c4d90c42d999a7ca8729961a7f643a5614cd9848102a",
+        "runtime": "v22.17.1",
+        "versioned_producer": "da0e823ac0e89390256d61c429df0cf236afb79e"
+      },
+      "source": "undici",
+      "source_commit": "da0e823ac0e89390256d61c429df0cf236afb79e",
+      "source_tag": "v6.21.3",
+      "status": "complete",
+      "stratum": "small"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit": 0,
+      "id": "undici-small-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository": "nodejs/undici",
+      "rubric": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "distinct_by_kind": {},
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {},
+        "selected_count": 0,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.064,
+      "setup": {
+        "lock_sha": "58bd1291e999dfb5ec07c4d90c42d999a7ca8729961a7f643a5614cd9848102a",
+        "runtime": "v22.17.1",
+        "versioned_producer": "da0e823ac0e89390256d61c429df0cf236afb79e"
+      },
+      "source": "undici",
+      "source_commit": "da0e823ac0e89390256d61c429df0cf236afb79e",
+      "source_tag": "v6.21.3",
+      "status": "complete",
+      "stratum": "small"
+    },
+    {
+      "argv": [
+        "npm",
+        "pack",
+        "--dry-run",
+        "--ignore-scripts",
+        "--json"
+      ],
+      "exit": 127,
+      "id": "undici-structured-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 514,
+      "raw_sha256": "4a17ec39c3631ed3c28c516c47a2ebfc7b71e7c1b90cb04c68995ab57ad3caf6",
+      "repository": "nodejs/undici",
+      "rubric": {
+        "digest": "9e4753149f69f4e3357d8527f8f3672927018951f30c29cb575d64f466761b6e",
+        "distinct_by_kind": {
+          "diagnostic_literal": 7,
+          "structured_line_literal": 7
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 7,
+          "structured_line_literal": 7
+        },
+        "selected_count": 14,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.214,
+      "setup": {
+        "lock_sha": "58bd1291e999dfb5ec07c4d90c42d999a7ca8729961a7f643a5614cd9848102a",
+        "runtime": "v22.17.1",
+        "versioned_producer": "da0e823ac0e89390256d61c429df0cf236afb79e"
+      },
+      "source": "undici",
+      "source_commit": "da0e823ac0e89390256d61c429df0cf236afb79e",
+      "source_tag": "v6.21.3",
+      "status": "complete",
+      "stratum": "structured"
+    },
+    {
+      "argv": [
+        "git",
+        "ls-tree",
+        "-r",
+        "--long",
+        "HEAD"
+      ],
+      "exit": 0,
+      "id": "undici-structured-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 435908,
+      "raw_sha256": "f206e1b8f25abc905c822046b71242f13e1b2a151f988616acc9eb2e41fe89d6",
+      "repository": "nodejs/undici",
+      "rubric": {
+        "digest": "012c178442d7083c1bc5423963926785d593c0b1b23ea46b3da25c1e3d768304",
+        "distinct_by_kind": {
+          "diagnostic_literal": 53,
+          "structured_line_literal": 3496
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 53,
+          "structured_line_literal": 100
+        },
+        "selected_count": 153,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.008,
+      "setup": {
+        "lock_sha": "58bd1291e999dfb5ec07c4d90c42d999a7ca8729961a7f643a5614cd9848102a",
+        "runtime": "v22.17.1",
+        "versioned_producer": "da0e823ac0e89390256d61c429df0cf236afb79e"
+      },
+      "source": "undici",
+      "source_commit": "da0e823ac0e89390256d61c429df0cf236afb79e",
+      "source_tag": "v6.21.3",
+      "status": "complete",
+      "stratum": "structured"
+    },
+    {
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "test/fetch/headers.js"
+      ],
+      "exit": 0,
+      "id": "undici-tests-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 10149,
+      "raw_sha256": "b592eb933567d80e76e23acdbef2a014bed03e0e838396c17acbd14183d9e421",
+      "repository": "nodejs/undici",
+      "rubric": {
+        "digest": "108a929a679760fd614c9a82260009a22e49fe612f7164f7b5b40f3458c9da38",
+        "distinct_by_kind": {
+          "other_line_literal": 140,
+          "test_identity_status": 63,
+          "test_totals_literal": 4
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 100,
+          "test_identity_status": 63,
+          "test_totals_literal": 4
+        },
+        "selected_count": 167,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.218,
+      "setup": {
+        "lock_sha": "58bd1291e999dfb5ec07c4d90c42d999a7ca8729961a7f643a5614cd9848102a",
+        "runtime": "v22.17.1",
+        "versioned_producer": "da0e823ac0e89390256d61c429df0cf236afb79e"
+      },
+      "source": "undici",
+      "source_commit": "da0e823ac0e89390256d61c429df0cf236afb79e",
+      "source_tag": "v6.21.3",
+      "status": "complete",
+      "stratum": "tests"
+    },
+    {
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "test/fetch/request.js"
+      ],
+      "exit": 0,
+      "id": "undici-tests-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 4457,
+      "raw_sha256": "81e06a6f45886134c61de568c32e6c32e7e010f1242dc08e8dedc2d51face619",
+      "repository": "nodejs/undici",
+      "rubric": {
+        "digest": "c225de869e9329f15c6169aa7c8f05e3a506af1fd605c7d7d12d697123e591eb",
+        "distinct_by_kind": {
+          "other_line_literal": 80,
+          "test_identity_status": 35,
+          "test_totals_literal": 4
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 80,
+          "test_identity_status": 35,
+          "test_totals_literal": 4
+        },
+        "selected_count": 119,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.215,
+      "setup": {
+        "lock_sha": "58bd1291e999dfb5ec07c4d90c42d999a7ca8729961a7f643a5614cd9848102a",
+        "runtime": "v22.17.1",
+        "versioned_producer": "da0e823ac0e89390256d61c429df0cf236afb79e"
+      },
+      "source": "undici",
+      "source_commit": "da0e823ac0e89390256d61c429df0cf236afb79e",
+      "source_tag": "v6.21.3",
+      "status": "complete",
+      "stratum": "tests"
+    },
+    {
+      "argv": [
+        "go",
+        "build",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "uuid-build-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository": "google/uuid",
+      "rubric": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "distinct_by_kind": {},
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {},
+        "selected_count": 0,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.115,
+      "setup": {
+        "go.mod": "73da47b6338b00a082fd451aa35a3273d3adc09b8e9bba98dab01091e402af6e",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "0f11ee6918f41a04c201eceeadf612a377bc7fbc"
+      },
+      "source": "uuid",
+      "source_commit": "0f11ee6918f41a04c201eceeadf612a377bc7fbc",
+      "source_tag": "v1.6.0",
+      "status": "complete",
+      "stratum": "build"
+    },
+    {
+      "argv": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "uuid-build-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository": "google/uuid",
+      "rubric": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "distinct_by_kind": {},
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {},
+        "selected_count": 0,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.926,
+      "setup": {
+        "go.mod": "73da47b6338b00a082fd451aa35a3273d3adc09b8e9bba98dab01091e402af6e",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "0f11ee6918f41a04c201eceeadf612a377bc7fbc"
+      },
+      "source": "uuid",
+      "source_commit": "0f11ee6918f41a04c201eceeadf612a377bc7fbc",
+      "source_tag": "v1.6.0",
+      "status": "complete",
+      "stratum": "build"
+    },
+    {
+      "argv": [
+        "git",
+        "log",
+        "-20",
+        "--oneline"
+      ],
+      "exit": 0,
+      "id": "uuid-search-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 1142,
+      "raw_sha256": "3a43ce638741cd75246b6621b57c2853a7c955337f6e5a1ecc81b5d46b3b8e4c",
+      "repository": "google/uuid",
+      "rubric": {
+        "digest": "68a8652a2e4ff888a8a856512b3478004f30529cde737d8a6e27f6ccb874b68e",
+        "distinct_by_kind": {
+          "search_identity_literal": 20
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "search_identity_literal": 20
+        },
+        "selected_count": 20,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.004,
+      "setup": {
+        "go.mod": "73da47b6338b00a082fd451aa35a3273d3adc09b8e9bba98dab01091e402af6e",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "0f11ee6918f41a04c201eceeadf612a377bc7fbc"
+      },
+      "source": "uuid",
+      "source_commit": "0f11ee6918f41a04c201eceeadf612a377bc7fbc",
+      "source_tag": "v1.6.0",
+      "status": "complete",
+      "stratum": "search"
+    },
+    {
+      "argv": [
+        "git",
+        "grep",
+        "-n",
+        "-F",
+        "func ",
+        "--",
+        "*.go"
+      ],
+      "exit": 0,
+      "id": "uuid-search-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 7479,
+      "raw_sha256": "cff27d3091451d4944a2aa51e0374e4fd1d3e4f2064acf94277a1541aeb67ff9",
+      "repository": "google/uuid",
+      "rubric": {
+        "digest": "3d0b88ba76a1e5c9da5d123997b3852a9689e1194ccf0deb6f62dde485ae6b9f",
+        "distinct_by_kind": {
+          "diagnostic_literal": 38,
+          "search_identity_literal": 99
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "diagnostic_literal": 38,
+          "search_identity_literal": 99
+        },
+        "selected_count": 137,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.003,
+      "setup": {
+        "go.mod": "73da47b6338b00a082fd451aa35a3273d3adc09b8e9bba98dab01091e402af6e",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "0f11ee6918f41a04c201eceeadf612a377bc7fbc"
+      },
+      "source": "uuid",
+      "source_commit": "0f11ee6918f41a04c201eceeadf612a377bc7fbc",
+      "source_tag": "v1.6.0",
+      "status": "complete",
+      "stratum": "search"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--short",
+        "HEAD"
+      ],
+      "exit": 0,
+      "id": "uuid-small-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 8,
+      "raw_sha256": "50583ba3d420125199c49c77a57690ee16db61d2851dd0c14818f2c6693a08d1",
+      "repository": "google/uuid",
+      "rubric": {
+        "digest": "5d73e002e3a2a705a0c9baf945625c1d74809518d8c7ff0fc5785b5612d45910",
+        "distinct_by_kind": {
+          "short_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "short_literal": 1
+        },
+        "selected_count": 1,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.001,
+      "setup": {
+        "go.mod": "73da47b6338b00a082fd451aa35a3273d3adc09b8e9bba98dab01091e402af6e",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "0f11ee6918f41a04c201eceeadf612a377bc7fbc"
+      },
+      "source": "uuid",
+      "source_commit": "0f11ee6918f41a04c201eceeadf612a377bc7fbc",
+      "source_tag": "v1.6.0",
+      "status": "complete",
+      "stratum": "small"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit": 0,
+      "id": "uuid-small-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository": "google/uuid",
+      "rubric": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "distinct_by_kind": {},
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {},
+        "selected_count": 0,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.003,
+      "setup": {
+        "go.mod": "73da47b6338b00a082fd451aa35a3273d3adc09b8e9bba98dab01091e402af6e",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "0f11ee6918f41a04c201eceeadf612a377bc7fbc"
+      },
+      "source": "uuid",
+      "source_commit": "0f11ee6918f41a04c201eceeadf612a377bc7fbc",
+      "source_tag": "v1.6.0",
+      "status": "complete",
+      "stratum": "small"
+    },
+    {
+      "argv": [
+        "go",
+        "list",
+        "-json",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "uuid-structured-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 3465,
+      "raw_sha256": "08470ef4b5de951e3de2c9e1bc2e3148c96bd92efad27a822a50a78c4eb8fce1",
+      "repository": "google/uuid",
+      "rubric": {
+        "digest": "02a00d2a621b330a736a8826a18adc71bbffdd9121b35c6b171644e9c098cf5d",
+        "distinct_by_kind": {
+          "structured_line_literal": 152
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "structured_line_literal": 100
+        },
+        "selected_count": 100,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.065,
+      "setup": {
+        "go.mod": "73da47b6338b00a082fd451aa35a3273d3adc09b8e9bba98dab01091e402af6e",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "0f11ee6918f41a04c201eceeadf612a377bc7fbc"
+      },
+      "source": "uuid",
+      "source_commit": "0f11ee6918f41a04c201eceeadf612a377bc7fbc",
+      "source_tag": "v1.6.0",
+      "status": "complete",
+      "stratum": "structured"
+    },
+    {
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-json",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "uuid-structured-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 120358,
+      "raw_sha256": "9e6bd2106821494e6b39bd9193d27ecbcdc483d6efc401eaf20d8485a908cce4",
+      "repository": "google/uuid",
+      "rubric": {
+        "digest": "cfd169245d4c595b22264c82ec30d6a0a63adce9914599a4041d4a3c027622e4",
+        "distinct_by_kind": {
+          "structured_line_literal": 813
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "structured_line_literal": 100
+        },
+        "selected_count": 100,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.215,
+      "setup": {
+        "go.mod": "73da47b6338b00a082fd451aa35a3273d3adc09b8e9bba98dab01091e402af6e",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "0f11ee6918f41a04c201eceeadf612a377bc7fbc"
+      },
+      "source": "uuid",
+      "source_commit": "0f11ee6918f41a04c201eceeadf612a377bc7fbc",
+      "source_tag": "v1.6.0",
+      "status": "complete",
+      "stratum": "structured"
+    },
+    {
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-v",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "uuid-tests-1",
+      "kind": "native_command_capture",
+      "raw_bytes": 14192,
+      "raw_sha256": "5091862195dc1acc78bf9cd98b6be8329edfadf8b080ded424025a2f84940221",
+      "repository": "google/uuid",
+      "rubric": {
+        "digest": "3dd2adfbc562e2b5c54f650d35de0c1cbb6cd3f110d929351cab21b725a4689d",
+        "distinct_by_kind": {
+          "other_line_literal": 2,
+          "test_identity_status": 404,
+          "test_totals_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 2,
+          "test_identity_status": 100,
+          "test_totals_literal": 1
+        },
+        "selected_count": 103,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 7.337,
+      "setup": {
+        "go.mod": "73da47b6338b00a082fd451aa35a3273d3adc09b8e9bba98dab01091e402af6e",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "0f11ee6918f41a04c201eceeadf612a377bc7fbc"
+      },
+      "source": "uuid",
+      "source_commit": "0f11ee6918f41a04c201eceeadf612a377bc7fbc",
+      "source_tag": "v1.6.0",
+      "status": "complete",
+      "stratum": "tests"
+    },
+    {
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-v",
+        "-run",
+        "TestRandomUUID",
+        "./..."
+      ],
+      "exit": 0,
+      "id": "uuid-tests-2",
+      "kind": "native_command_capture",
+      "raw_bytes": 170,
+      "raw_sha256": "45f7dbccdf30050f09ede8ff0e4564dc77d25a19d9696ffd4aaed5bc1da528b2",
+      "repository": "google/uuid",
+      "rubric": {
+        "digest": "1a5c76d4dae5e0b33ccff2cc05649d579ea22ac0c989fdefd5810a5fa25db364",
+        "distinct_by_kind": {
+          "other_line_literal": 1,
+          "test_identity_status": 4,
+          "test_totals_literal": 1
+        },
+        "overlong_unadjudicated": 0,
+        "selected_by_kind": {
+          "other_line_literal": 1,
+          "test_identity_status": 4,
+          "test_totals_literal": 1
+        },
+        "selected_count": 6,
+        "version": "atlas-observable-facts-v1"
+      },
+      "seconds": 0.214,
+      "setup": {
+        "go.mod": "73da47b6338b00a082fd451aa35a3273d3adc09b8e9bba98dab01091e402af6e",
+        "runtime": "go version go1.24.4 linux/amd64",
+        "versioned_producer": "0f11ee6918f41a04c201eceeadf612a377bc7fbc"
+      },
+      "source": "uuid",
+      "source_commit": "0f11ee6918f41a04c201eceeadf612a377bc7fbc",
+      "source_tag": "v1.6.0",
+      "status": "complete",
+      "stratum": "tests"
+    }
+  ]
+}
