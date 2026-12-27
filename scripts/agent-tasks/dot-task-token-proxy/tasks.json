@@ -1,0 +1,82 @@
+[
+  {
+    "id": "G01-log-tail",
+    "repo": "cli/cli",
+    "pr": 15065,
+    "base": "e22f380aae3a1002399e056e1adc34c1434af434",
+    "fixed": "e2250e46c14f3624cba8f72968c977fdb2c0ce5b",
+    "go": "1.27.4",
+    "sources": [
+      "pkg/cmd/run/view/view.go"
+    ],
+    "fixtures": [
+      "pkg/cmd/run/view/view_test.go"
+    ],
+    "public_fixture": "pkg/cmd/run/view/benchmark_visible_test.go",
+    "snippet": "log_tail.go",
+    "packages": [
+      "pkg/cmd/run/view"
+    ],
+    "preflight": [
+      "pkg/cmd/run/view"
+    ],
+    "repro": "pkg/cmd/run/view",
+    "title": "Preserve workflow log rows following long lines",
+    "prompt": "A workflow log segment containing a line longer than 64 KiB is followed by meaningful lines, but the CLI displays only the earlier part and still reports success. Repair normal and failed-step log rendering so long lines and every later line are emitted with the existing job/step prefix, escape sanitization and newline convention (including CRLF and missing final newline). Propagate true read/write errors rather than success after failure. Do not alter log retrieval, command flags or tests."
+  },
+  {
+    "id": "G02-event-limit",
+    "repo": "cli/cli",
+    "pr": 15377,
+    "base": "2f28d66fec4786d7e0fe6e549407932b73435b81",
+    "fixed": "c2b9994ea0890499a638674bb732392dd9dc9791",
+    "go": "1.27.5",
+    "sources": [
+      "pkg/cmd/event/client/client.go",
+      "pkg/cmd/event/shared/subscription.go"
+    ],
+    "fixtures": [
+      "pkg/cmd/event/client/client_test.go",
+      "pkg/cmd/event/subscription/create/create_test.go"
+    ],
+    "public_fixture": "pkg/cmd/event/shared/benchmark_visible_test.go",
+    "snippet": "event_limit.go",
+    "packages": [
+      "pkg/cmd/event/client",
+      "pkg/cmd/event/shared",
+      "pkg/cmd/event/subscription/create"
+    ],
+    "preflight": [
+      "pkg/cmd/event/client",
+      "pkg/cmd/event/subscription/create"
+    ],
+    "repro": "pkg/cmd/event/shared",
+    "title": "Classify explicit event subscription limits correctly",
+    "prompt": "A 422 event-subscriptions response with structured error resource EventSubscription and code limit_exceeded is currently treated as an invalid subscription request and loses the advice for freeing a slot. Distinguish an exact confirmed subscription limit from ambiguous older 422 replies and unrelated invalid-field errors; preserve the original HTTP error details and existing advice when the limit is reached. Expose the confirmed sentinel ErrSubscriptionLimitReached and keep backward compatibility with existing ErrSubscriptionLimit callers. Repair client classification and shared user-facing error advice; do not modify tests or make network calls."
+  },
+  {
+    "id": "G03-diff-separators",
+    "repo": "cli/cli",
+    "pr": 15288,
+    "base": "73e7b01ed3b25f7d21842031e42cee8583410bf3",
+    "fixed": "2501ebef7da982c91056544cc5264193fc7913e0",
+    "go": "1.27.4",
+    "sources": [
+      "pkg/cmd/pr/diff/diff.go"
+    ],
+    "fixtures": [
+      "pkg/cmd/pr/diff/diff_test.go"
+    ],
+    "public_fixture": "pkg/cmd/pr/diff/benchmark_visible_test.go",
+    "snippet": "diff_separators.go",
+    "packages": [
+      "pkg/cmd/pr/diff"
+    ],
+    "preflight": [
+      "pkg/cmd/pr/diff"
+    ],
+    "repro": "pkg/cmd/pr/diff",
+    "title": "Preserve diff file-section boundaries after exclusions",
+    "prompt": "For a multi-file patch, applying a non-matching exclude (or excluding a first/middle/last file) can join a retained file header to the previous final line and truncate --name-only. Preserve exact boundaries between every retained diff section and the original trailing bytes of the final section. Keep current filtering and parsing semantics; do not modify tests."
+  }
+]
