@@ -1,11 +1,10 @@
+# PRIVATE, INACTIVE UNDER CURRENT OWNER AUTHORIZATION.
+# Only a newly explicitly approved revised integrity request may activate it.
 name: release
-# Owner-authorized one-shot continuation from exact private draft.
-# npm OIDC remains direct in release.yml. Ref identifies the separate control
-# commit; the immutable release tag continues to name the qualified candidate.
 on:
   push:
     branches: [codex/lean-0163-release-control]
-    paths: ['docs/benchmark/lean-source-first-implementation/publication-publish.request.json']
+    paths: ['docs/benchmark/lean-source-first-implementation/publication-attested.request.json']
 permissions:
   contents: read
   actions: read
@@ -13,36 +12,51 @@ concurrency:
   group: lean-0163-official-source-first
   cancel-in-progress: false
 jobs:
-  github:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    permissions:
-      contents: write
-      actions: read
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Publish exact source-complete draft and verify anonymous bytes and attestations
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 -B scripts/agent-tasks/lean-launch-distribution/release_publish_0163.py --phase github --out "$RUNNER_TEMP/release-0163"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: official-0163-github-readback
-          path: |
-            ${{ runner.temp }}/release-0163/immutable-policy-check.json
-            ${{ runner.temp }}/release-0163/actual-public-readback.json
-          if-no-files-found: error
-          retention-days: 30
-  npm:
-    needs: github
+  attest:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     permissions:
       contents: read
       actions: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify actual public exact corresponding source, package, manifest and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/lean-launch-distribution/release_attested_0163.py --phase prepare --out "$RUNNER_TEMP/release-0163-prepare"
+      - name: Sign custom post-publication byte-verification claim (not build or immutable release)
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-checksums: ${{ runner.temp }}/release-0163-prepare/subject-checksums.txt
+          predicate-type: https://github.com/gustavomhss/HuGR-Lean/attestations/release-byte-verification/v1
+          predicate-path: ${{ runner.temp }}/release-0163-prepare/verification-predicate.json
+          push-to-registry: false
+      - name: Verify all five signed subjects, exact signer/workflow/commit and fresh actual public bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/lean-launch-distribution/release_attested_0163.py --phase confirm --out "$RUNNER_TEMP/release-0163-confirm"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: official-0163-revised-attested-integrity
+          path: |
+            ${{ runner.temp }}/release-0163-prepare/verification-predicate.json
+            ${{ runner.temp }}/release-0163-confirm/verified-integrity-attestation.json
+          if-no-files-found: error
+          retention-days: 30
+  npm:
+    needs: attest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read
+      attestations: read
       id-token: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -53,25 +67,26 @@ jobs:
         with:
           node-version: 22.17.1
       - run: npm install --global --ignore-scripts npm@11.21.0
-      - name: Fresh public source-first proof then one existing OIDC publish and verified registry readback
+      - name: Fresh public and cryptographic proof, one direct existing OIDC publish, checked readback
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -B scripts/agent-tasks/lean-launch-distribution/release_publish_0163.py --phase npm --out "$RUNNER_TEMP/release-0163"
+        run: python3 -B scripts/agent-tasks/lean-launch-distribution/release_attested_0163.py --phase npm --out "$RUNNER_TEMP/release-0163"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: official-0163-npm-readback
+          name: official-0163-revised-npm-readback
           path: |
-            ${{ runner.temp }}/release-0163/actual-public-readback.json
+            ${{ runner.temp }}/release-0163/verified-integrity-attestation.json
             ${{ runner.temp }}/release-0163/npm-public-proof.json
           if-no-files-found: error
           retention-days: 30
   mcp:
     needs: npm
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 35
     permissions:
       contents: read
       actions: write
+      attestations: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -80,13 +95,13 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22.17.1
-      - name: Recheck exact release and npm provenance then dispatch existing tag-bound MCP workflow once
+      - name: Recheck public signed bytes and npm provenance then dispatch existing tag-bound MCP workflow once
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -B scripts/agent-tasks/lean-launch-distribution/release_publish_0163.py --phase mcp --out "$RUNNER_TEMP/release-0163"
+        run: python3 -B scripts/agent-tasks/lean-launch-distribution/release_attested_0163.py --phase mcp --out "$RUNNER_TEMP/release-0163"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: official-0163-mcp-dispatch
+          name: official-0163-revised-mcp-dispatch
           path: ${{ runner.temp }}/release-0163/mcp-dispatch-proof.json
           if-no-files-found: error
           retention-days: 30
