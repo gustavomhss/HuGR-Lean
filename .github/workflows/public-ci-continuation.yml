@@ -1,8 +1,8 @@
-name: One bounded source-first continuation after Mac fixture timeout (no release)
+name: Corrected one-shot source-first continuation after Mac timeout (no release)
 on:
   push:
-    branches: [codex/lean-0163-public-ci-continuation]
-    paths: ['docs/benchmark/lean-public-ci-preparation/continuation.request.json']
+    branches: [codex/lean-0163-public-ci-log-transport]
+    paths: ['docs/benchmark/lean-public-ci-preparation/continuation.transport.request.json']
 permissions:
   contents: read
   actions: read
