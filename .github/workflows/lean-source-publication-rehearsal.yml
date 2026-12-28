@@ -40,6 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          fetch-depth: 2
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
@@ -70,7 +71,38 @@ jobs:
           printf '%s  %s\n' 9de0b81c373679566979e6a040a866098de1b25f1fcb4281beb199acc35dde1a "$RUNNER_TEMP/kit/native-source-kit.tar.gz" | sha256sum -c -
           python3 -B scripts/agent-tasks/lean-launch-distribution/source_delivery_stage.py --archive "$RUNNER_TEMP/archive/hugr-lean-$version.tgz" --kit "$RUNNER_TEMP/kit/native-source-kit.tar.gz" --index "$RUNNER_TEMP/index/source-index.json" --candidate "$candidate" --version "$version" --archive-sha "$digest" --stage "$RUNNER_TEMP/stage" --out "$RUNNER_TEMP/evidence/staging.json"
           python3 -B scripts/agent-tasks/lean-launch-distribution/linked_components.py --archive "$RUNNER_TEMP/archive/hugr-lean-$version.tgz" --kit "$RUNNER_TEMP/kit/native-source-kit.tar.gz" --index "$RUNNER_TEMP/index/source-index.json" --receipt "$RUNNER_TEMP/evidence/staging.json" --out "$RUNNER_TEMP/evidence/link-components.json"
-          python3 -B scripts/agent-tasks/lean-launch-distribution/release_readback.py --mode rehearsal --stage "$RUNNER_TEMP/stage" --receipt "$RUNNER_TEMP/evidence/staging.json" --out "$RUNNER_TEMP/evidence/rehearsal.json"
+          # Actual previous checker must reproduce the independently reviewed
+          # three byte-admission defects, plus the nested false public flag.
+          git show 8b9873ecbb9956a983789e9d7b6172fc01623cf6:scripts/agent-tasks/lean-launch-distribution/release_readback.py > "$RUNNER_TEMP/legacy_readback.py"
+          PYTHONPATH="$RUNNER_TEMP:$GITHUB_WORKSPACE/scripts/agent-tasks/lean-launch-distribution" python3 -B - "$RUNNER_TEMP" <<'PY'
+          import copy,json,pathlib,sys,legacy_readback as old
+          p=pathlib.Path(sys.argv[1]);stage=p/"stage";receipt=json.loads((p/"evidence/staging.json").read_bytes())
+          baseline=old.exact_assets(stage,receipt)
+          manifest=stage/"source-delivery.json";checksum=stage/(receipt["source_delivery"]["source_asset"]["name"]+".sha256")
+          admitted=[]
+          for name,path,edit in (
+              ("sha-sidecar-crlf",checksum,lambda b:b.replace(b"\n",b"\r\n")),
+              ("delivery-json-whitespace",manifest,lambda b:b+b" "),
+              ("delivery-json-duplicate-key",manifest,lambda b:b.replace(b'"publication_blocked": true',b'"publication_blocked": true, "publication_blocked": true',1)),
+          ):
+              original=path.read_bytes();mutated=edit(original);assert mutated!=original
+              try:
+                  path.write_bytes(mutated);candidate=old.exact_assets(stage,receipt)
+                  assert candidate!=baseline;admitted.append(name)
+              finally:path.write_bytes(original)
+          changed=copy.deepcopy(receipt);changed["source_delivery"]["public_access_verified"]=True
+          original=manifest.read_bytes()
+          try:
+              manifest.write_text(json.dumps(changed["source_delivery"],indent=2,sort_keys=True)+"\n")
+              assert old.exact_assets(stage,changed)!=baseline;admitted.append("nested-plan-false-public")
+          finally:manifest.write_bytes(original)
+          assert old.exact_assets(stage,receipt)==baseline and len(admitted)==4
+          proof={"legacy_head":"8b9873ecbb9956a983789e9d7b6172fc01623cf6","legacy_admitted":admitted,"restored_exact":True,"publication_blocked":True}
+          (p/"evidence/legacy-admission.json").write_text(json.dumps(proof,indent=2)+"\n")
+          print("LEGACY ASSET ADMISSION confirmed",json.dumps(proof))
+          PY
+          python3 -B scripts/agent-tasks/lean-launch-distribution/release_readback.py --mode freeze --stage "$RUNNER_TEMP/stage" --receipt "$RUNNER_TEMP/evidence/staging.json" --out "$RUNNER_TEMP/evidence/frozen-inventory.json"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/release_readback.py --mode rehearsal --stage "$RUNNER_TEMP/stage" --receipt "$RUNNER_TEMP/evidence/staging.json" --inventory "$RUNNER_TEMP/evidence/frozen-inventory.json" --out "$RUNNER_TEMP/evidence/rehearsal.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: source-first-rehearsal-1d69bdaba9c41c0d09a9327df67d411f9bc99e09

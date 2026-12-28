@@ -48,7 +48,7 @@ jobs:
   resolve:               # existing exact tag/ref/SHA verification; no publish
   check:                 # existing release-checks.yml (all platforms)
   native:                # existing release-native-checks.yml (same archive)
-  stage_assets:          # exact source_delivery_stage; five local files
+  stage_assets:          # source_delivery_stage + readback freeze; all five byte facts
   review_gate:           # authorized manual review of actual candidate/content
   github_draft:          # protected environment, contents:write, no id-token
   github_publish:        # distinct protected approval, same draft and assets
@@ -79,7 +79,7 @@ run, after actual immutable publication the verifier would run:
 ```sh
 python3 -B scripts/agent-tasks/lean-launch-distribution/release_readback.py \
   --mode public-readback --stage "$STAGE_DIR" --receipt "$STAGING_RECEIPT" \
-  --out "$RUNNER_TEMP/verified-public-release.json"
+  --inventory "$FROZEN_INVENTORY" --out "$RUNNER_TEMP/verified-public-release.json"
 ```
 
 This performs GETs only, no credentials for public payload bytes, and actual
@@ -126,3 +126,5 @@ If legal review accepts cross-channel equivalent access alone, document its
 basis; otherwise preferred conservative npm written offer remains pending.
 No external attorney engaged, no promise or cost incurred, no actual public
 source or binary distribution.
+
+The final job must preserve and separately bind the **frozen five-asset inventory** (including exact staging receipt SHA and both checksum/JSON byte identities) as qualification output. At each later gate verify stage bytes against that prior receipt. An altered checksum line ending, reserialized JSON/duplicate field, or newly calculated digest after approval is not accepted. The owner review binds the actual frozen receipt digest; this local script never confers approval by itself.

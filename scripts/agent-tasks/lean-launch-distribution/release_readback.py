@@ -6,10 +6,10 @@ A positive rehearsal is never public access, attestation or approval evidence.
 The live mode is for a future *already published, separately authorized*
 immutable release. Even live evidence does not grant publication authority.
 """
-import argparse, copy, hashlib, json, pathlib, re, subprocess, tempfile
+import argparse, copy, hashlib, json, pathlib, re, subprocess, tarfile
 import urllib.request, urllib.parse
 from source_delivery_stage import file_facts, verify_stage
-from delivery_contract import require, VERSION, CANDIDATE, SHA
+from delivery_contract import require, verify_plan, VERSION, CANDIDATE, SHA
 
 P=pathlib.Path
 REPO="gustavomhss/HuGR-Lean"
@@ -42,9 +42,27 @@ def exact_assets(stage,receipt):
         require(type(x["bytes"]) is int and 0<x["bytes"]<=200*1024*1024 and SHA.fullmatch(x["sha256"]),"Unbounded asset")
     require(receipt["archive_sha256"]==receipt["staged_assets"][archive]["sha256"],"Archive identity differs")
     require(verify_stage(stage,plan,receipt["archive_sha256"],receipt["staged_assets"][archive]["bytes"])==receipt["staged_assets"],"Stage differs")
-    expected={p.name:file_facts(p) for p in stage.iterdir()}
-    require(len(expected)==5,"Expected exactly five versioned assets")
+    # Bind the nested plan to the exact qualified archive, not merely the
+    # top-level hold flag in a potentially self-asserted staging receipt.
+    with tarfile.open(stage/archive,"r:gz") as t:
+        idx=parse_json(t.extractfile("package/licenses/native-launch/source-index.json").read())
+        embedded=parse_json(t.extractfile("package/licenses/native-launch/source-delivery.json").read())
+    verify_plan(plan,version,candidate,idx)
+    require(plan==embedded,"Packaged source delivery plan differs")
+    def byte_facts(b):return {"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
+    expected=copy.deepcopy(receipt["staged_assets"])
+    for n,x in receipt["staged_assets"].items():
+        expected[n+".sha256"]=byte_facts((x["sha256"]+"  "+n+"\n").encode("ascii"))
+    expected["source-delivery.json"]=byte_facts((json.dumps(plan,indent=2,sort_keys=True)+"\n").encode("utf-8"))
+    # All three sidecars are byte-bound to canonical serialization;
+    # semantically equivalent alternate bytes are not accepted.
+    require(len(expected)==5 and {p.name:file_facts(p) for p in stage.iterdir()}==expected,"Noncanonical staged asset bytes")
     return candidate,version,expected
+def frozen_inventory(candidate,version,assets,receipt_path):
+    return {"schema":1,"candidate":candidate,"version":version,"staging_receipt":file_facts(receipt_path),
+            "asset_inventory":assets,"publication_blocked":True}
+def bind_inventory(expected,actual):
+    require(actual==expected,"Frozen five-asset inventory or staging receipt differs")
 def asset_url(version,name):return f"{WEB}/releases/download/v{version}/{name}"
 def verify_release(release,version,assets):
     require(release.get("tag_name")=="v"+version and release.get("draft") is False and
@@ -126,7 +144,7 @@ def synthetic_release(version,assets):
             "published_at":"synthetic-not-live","html_url":f"{WEB}/releases/tag/v{version}",
             "assets":[{"name":n,"id":i+1,"state":"uploaded","size":x["bytes"],"digest":"sha256:"+x["sha256"],
                         "browser_download_url":asset_url(version,n)} for i,(n,x) in enumerate(sorted(assets.items()))]}
-def rehearsal(stage,candidate,version,assets):
+def rehearsal(stage,candidate,version,assets,receipt,inventory):
     release=synthetic_release(version,assets)
     ref=f"{API}/git/ref/tags/v{version}";tagobj="f"*40
     tag=f"{API}/git/tags/{tagobj}"
@@ -164,16 +182,55 @@ def rehearsal(stage,candidate,version,assets):
     reject("foreign-redirect",lambda:safe_url("https://example.com/a",ASSET_HOSTS))
     reject("embedded-credentials",lambda:safe_url("https://user:pass@github.com/a",ASSET_HOSTS))
     reject("duplicate-json-field",lambda:parse_json(b'{"immutable":true,"immutable":false}'))
+    # Actual sidecars: the old semantic checks alone admitted CRLF,
+    # alternate whitespace, and duplicate keys. Restore after each control.
+    manifest=stage/"source-delivery.json"
+    checksum=stage/(receipt["source_delivery"]["source_asset"]["name"]+".sha256")
+    for name,path,edit in (
+      ("sha-sidecar-crlf",checksum,lambda b:b.replace(b"\n",b"\r\n")),
+      ("delivery-json-whitespace",manifest,lambda b:b+b" "),
+      ("delivery-json-duplicate-key",manifest,lambda b:b.replace(b'"publication_blocked": true',b'"publication_blocked": true, "publication_blocked": true',1)),
+    ):
+        original=path.read_bytes();mutated=edit(original);require(mutated!=original,"Mutation ineffective")
+        try:
+            path.write_bytes(mutated)
+            reject(name,lambda:exact_assets(stage,receipt))
+        finally:path.write_bytes(original)
+    require(exact_assets(stage,receipt)==(candidate,version,assets),"Restored stage differs")
+    for name,edit in {
+      "inventory-missing-sidecar":lambda x:x["asset_inventory"].pop("source-delivery.json"),
+      "inventory-wrong-sidecar-digest":lambda x:x["asset_inventory"]["source-delivery.json"].update(sha256="0"*64),
+      "inventory-wrong-receipt-digest":lambda x:x["staging_receipt"].update(sha256="0"*64),
+      "inventory-false-publish":lambda x:x.update(publication_blocked=False),
+    }.items():
+        mutated=copy.deepcopy(inventory);edit(mutated)
+        reject(name,lambda:bind_inventory(inventory,mutated))
+    changed=copy.deepcopy(receipt);changed["source_delivery"]["public_access_verified"]=True
+    original=manifest.read_bytes()
+    try:
+        manifest.write_text(json.dumps(changed["source_delivery"],indent=2,sort_keys=True)+"\n")
+        reject("nested-plan-false-public",lambda:exact_assets(stage,changed))
+    finally:manifest.write_bytes(original)
+    require(exact_assets(stage,receipt)==(candidate,version,assets),"Restored nested plan differs")
     return {"rehearsal":True,"synthetic_release_metadata":True,"actual_five_local_assets_verified":True,
             "mutations_rejected":rejected,"public_access_verified":False,"release_attestation_verified":False,
             "publication_blocked":True}
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--mode",choices=["rehearsal","public-readback"],required=True)
-    p.add_argument("--stage",type=P,required=True);p.add_argument("--receipt",type=P,required=True);p.add_argument("--out",type=P,required=True)
+    p.add_argument("--mode",choices=["freeze","rehearsal","public-readback"],required=True)
+    p.add_argument("--stage",type=P,required=True);p.add_argument("--receipt",type=P,required=True);p.add_argument("--inventory",type=P);p.add_argument("--out",type=P,required=True)
     a=p.parse_args();receipt=parse_json(a.receipt.read_bytes())
     candidate,version,assets=exact_assets(a.stage,receipt)
-    if a.mode=="rehearsal":result=rehearsal(a.stage,candidate,version,assets)
+    expected=frozen_inventory(candidate,version,assets,a.receipt)
+    require(not a.out.exists(),"Refuse overwriting receipt")
+    if a.mode=="freeze":
+        require(a.inventory is None,"Freeze does not consume another inventory")
+        a.out.write_text(json.dumps(expected,indent=2,sort_keys=True)+"\n")
+        print("FROZEN FIVE ASSET INVENTORY "+json.dumps(expected,separators=(",",":")),flush=True)
+        return
+    require(a.inventory is not None,"A prior frozen asset inventory is required")
+    inventory=parse_json(a.inventory.read_bytes());bind_inventory(expected,inventory)
+    if a.mode=="rehearsal":result=rehearsal(a.stage,candidate,version,assets,receipt,inventory)
     else:
         get=lambda url:anonymous_get(url,{"api.github.com"},4*1024*1024,True)
         release=get(f"{API}/releases/tags/v{version}")
@@ -186,7 +243,7 @@ def main():
         result={"rehearsal":False,"synthetic_release_metadata":False,"release_id":release["id"],
                 "public_access_verified":True,"public_assets":got,"release_attestation_verified":True,"attestation":att,
                 "publication_blocked":True}
-    result.update(candidate=candidate,version=version,asset_inventory=assets,license_review_approved=False,written_offer_approved=False)
+    result.update(candidate=candidate,version=version,asset_inventory=assets,inventory_receipt=file_facts(a.inventory),license_review_approved=False,written_offer_approved=False)
     require(not a.out.exists(),"Refuse overwriting receipt")
     a.out.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
     print("RELEASE READBACK EVIDENCE "+json.dumps(result,separators=(",",":")),flush=True)

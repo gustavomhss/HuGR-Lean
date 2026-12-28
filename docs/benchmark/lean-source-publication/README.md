@@ -160,3 +160,7 @@ See [future-workflow.md](future-workflow.md) for the staged, inactive integratio
 sequence. Existing workflow cannot execute publication because the hold remains
 unchanged. Any later change to enable release or actual public distribution
 requires separate human authorization and technical/legal review.
+
+### Independent review correction: all five assets are byte-bound
+
+The first rehearsal passed its 24 controls, but independent review identified that only two of five staged assets had prior digest binding; the three sidecars could be semantically equivalent yet byte-different, and nested delivery flags needed archive binding. The corrected gate derives the canonical SHA sidecar and JSON bytes from the exact qualified archive/index/receipt, validates the nested plan with the original strict contract, compares all five files, freezes their exact byte facts plus the staging receipt SHA256, and requires this prior frozen inventory for subsequent readback. The test explicitly reproduces old acceptance of CRLF, alternate whitespace, duplicate-key manifest and nested false-public state and verifies restored bytes; corrected gate rejects these plus corrupted frozen inventory fields. Retain the frozen inventory as an exact artifact from the independently qualified final run, and record its digest in the independent human review; never derive fresh acceptance from post-approval staged bytes. No change to #340 package/source or publication hold.
