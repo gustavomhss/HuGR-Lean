@@ -1,0 +1,28 @@
+name: Lean-Sift paired recovery economics (metadata only)
+on:
+  push:
+    branches: [codex/lean-sift-recovery-economics]
+    paths: ['docs/benchmark/lean-sift-economics/protocol.md','scripts/agent-tasks/lean-sift-economics/analyze.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify exact prior sanitized evidence and calculate prespecified paired curves
+        env:
+          ATLAS_ARTIFACT_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/lean-sift-economics/analyze.py --out "$RUNNER_TEMP/paired"
+      - name: Verify output checksums
+        run: (cd "$RUNNER_TEMP/paired" && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lean-sift-paired-economics-${{ github.run_id }}
+          path: ${{ runner.temp }}/paired
+          if-no-files-found: error
+          retention-days: 90
