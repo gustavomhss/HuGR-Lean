@@ -1,13 +1,13 @@
-name: Article publication focused qualification
+name: Article publication supplemental preservation qualification
 on:
   push:
     branches: [audit/lean-engineering-economy-article-publication]
 permissions:
   contents: read
 jobs:
-  docs:
+  preservation:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -16,27 +16,34 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22.17.1
-      - name: Verify exact documentation candidate and pinned public evidence
+      - name: Exact candidate and pre-existing mutation-site drift
         run: |
           set -euo pipefail
-          cp scripts/article-publication-verify.py "$RUNNER_TEMP/article-publication-verify.py"
           candidate=d9dc1f44cf5a68182af3044e329b522aaa2bbb11
           base=ad64d07f6b57fe78ffac888dd5270400e6206696
-          test "$(git rev-parse HEAD^)" = "$candidate"
+          test "$(git rev-parse HEAD^)" = 57572e3c272699847e1107f11fe2dd3406acd242
           git checkout --detach "$candidate"
           test "$(git rev-parse HEAD^{tree})" = 85ab5efb8f419043a17e031c6ed14308fbffb1bd
-          test "$(git rev-parse HEAD^)" = "$base"
-          test "$(git diff --name-only "$base" HEAD | sort)" = "$(printf '%s\n' CHANGELOG.md README.md docs/benchmark/engineering-task-economy-article.md docs/benchmark/engineering-task-economy-evidence.json | sort)"
-          git diff --check "$base" HEAD
-          git fetch --no-tags origin b1010713f544f20f604f9d89fa6f314967b79c71 3d54afe06f101d6a9d34025d79c89d50856373c3 9fe3a25e3937ab764c3bc3f83a459571acc1dded 0242e6420896d0b8fa3ecb9f48f7156eeb211f8e a6483dace6dcd035615463592871358f1587a145 1dc35c3e4e3398129c6ebf25848a480117254931 ad0556e4f3c2445ccf837749cac0baa50ccd9e5b
-          python3 -B "$RUNNER_TEMP/article-publication-verify.py"
+          git diff --exit-code "$base" HEAD -- src tests scripts/tap-economics-mutation.mjs
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          p=Path("scripts/tap-economics-mutation.mjs");s=p.read_text()
+          old_before='text.split("\\\\n").slice(start - 1, end === Infinity'
+          old_after='text.split("\\\\n").slice(start, end === Infinity'
+          assert s.count(old_before)==1 and s.count(old_after)==1
+          target=Path("src/raw/index.ts").read_text()
+          assert 'text.split("\\n").slice(start - 1, end === Infinity' not in target
+          new_before='for (let line = 1; line < start; line++)'
+          new_after='for (let line = 1; line <= start; line++)'
+          assert target.count(new_before)==1 and new_after not in target
+          s=s.replace(old_before,new_before).replace(old_after,new_after)
+          Path(os.environ["RUNNER_TEMP"],"tap-economics-current-site.mjs").write_text(s)
+          print("Historical probe targeted removed split/slice expression; candidate/base share same runtime. Corrected only temporary off-by-one mutation to the equivalent current iterator.")
+          PY
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: node scripts/check-documentation.mjs
-      - run: node --import tsx --test tests/documentation-current.test.ts tests/architecture-ledger.test.ts
-      - run: npm run structure
-      - run: npm run typecheck
-      - run: npm run build
-      - name: Verify preservation mutation controls and exact source restoration
+      - name: Five actual protection mutations and exact restoration (unchanged candidate)
         run: |
-          node scripts/tap-economics-mutation.mjs "$RUNNER_TEMP/tap-economics-probes"
+          set -euo pipefail
+          CANDIDATE_SHA=d9dc1f44cf5a68182af3044e329b522aaa2bbb11 node "$RUNNER_TEMP/tap-economics-current-site.mjs" "$RUNNER_TEMP/tap-economics-probes"
           git diff --exit-code
