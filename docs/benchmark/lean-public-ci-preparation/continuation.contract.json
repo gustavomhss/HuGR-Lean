@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "candidate": "59c4666d0effcfd79cfe9ae0a66be5c16c86d05b",
+  "prior_head": "3e90a43e1412eff73bc267a578890113ce84b2c5",
+  "prior_run": 52328008730,
+  "prior_attempt": 1,
+  "prior_branch": "codex/lean-0163-public-ci",
+  "failure_job": 161840839033,
+  "expected_jobs": [
+    {
+      "id": 161839467439,
+      "name": "gate",
+      "conclusion": "success"
+    },
+    {
+      "id": 161839872246,
+      "name": "restore (arm64, ubuntu-24.04-arm)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161839872301,
+      "name": "mutation (self-alias)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161839872313,
+      "name": "restore (x64, ubuntu-24.04)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161839872317,
+      "name": "mutation (utf8)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161839872332,
+      "name": "mutation (production)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161839872345,
+      "name": "mutation (argv0)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161839872353,
+      "name": "mutation (bats)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161839872373,
+      "name": "mutation (duplicate)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161839872486,
+      "name": "mutation (curl)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161840838953,
+      "name": "canonical / retained",
+      "conclusion": "success"
+    },
+    {
+      "id": 161840839033,
+      "name": "canonical / general (macos-15-intel)",
+      "conclusion": "failure"
+    },
+    {
+      "id": 161840839092,
+      "name": "canonical / general (ubuntu-24.04)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161840839120,
+      "name": "canonical / general (windows-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161865756669,
+      "name": "canonical / pack",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161865757244,
+      "name": "canonical / native-consumers",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 161865757880,
+      "name": "native",
+      "conclusion": "skipped"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 18065060161,
+      "name": "public-native-carrier-x64-1",
+      "bytes": 144882500,
+      "sha256": "7cf199943f53b8089c299e8d6089b0851ec98870b450082053ef40834943cb52",
+      "created_at": "2026-12-28T15:40:30Z"
+    },
+    {
+      "id": 18064880636,
+      "name": "native-launch-source-kit-1",
+      "bytes": 140632288,
+      "sha256": "1e94e68ca1bff6314ca9853a54d943dffb5fc363d9393229e72429bcbe365252",
+      "created_at": "2026-12-28T15:39:22Z"
+    },
+    {
+      "id": 18063752056,
+      "name": "public-native-carrier-arm64-1",
+      "bytes": 144358867,
+      "sha256": "1a278762c80a9b3f33f27b4ef1069976f2864ad4ebc2e6bf9d80492859309974",
+      "created_at": "2026-12-28T15:40:59Z"
+    },
+    {
+      "id": 18062829454,
+      "name": "native-launch-source-index-1",
+      "bytes": 1510,
+      "sha256": "d1d0ec86b075f2d4fba526623b602fa656b6fe95235208dbb8f8b302a1c4402b",
+      "created_at": "2026-12-28T15:39:23Z"
+    },
+    {
+      "id": 18062819227,
+      "name": "retained-source-proof-1",
+      "bytes": 521,
+      "sha256": "3da0f1f16e64418a802f3f78b9143cea8c0a30651eca08b6e94b5599859f1947",
+      "created_at": "2026-12-28T15:39:24Z"
+    }
+  ],
+  "source_kit": {
+    "bytes": 140632126,
+    "sha256": "afc1bf20f1291bb47758f78f0d5c54573d6ffd35d2aad278ecef98660d61f212"
+  },
+  "source_index": {
+    "bytes": 4252,
+    "sha256": "c8cc8f1258e4811a834c4134d0e28e58ee1168a5aa7e2365f7f92fb9612ebf03"
+  },
+  "prepare_receipt": {
+    "bytes": 610,
+    "sha256": "e2ceaac8bf59553e199f1317d2acc6a9f25e9e45a24cfca19c93f35a5d076fbd"
+  },
+  "retention_evidence_sha256": "53e85ba1544515789653609a2139d30964201240fbf7f6dec14fd1d0b8f86bc4",
+  "owner_authorization_sha256": "b402f78c949a1981171f6b4efa721cfb38352b48f0906fa66fa12fb4fc79dfef",
+  "scope": "one bounded continuation after isolated Mac test transport timeout, no test change, no fresh helper distribution"
+}
