@@ -1,0 +1,197 @@
+{
+  "head": "9db2807997fee25ecba8aac4b58d60422f844dcd",
+  "lean": {
+    "started": false
+  },
+  "manifest": [
+    {
+      "digest": "sha256:22ba405fa58fa33a18c0734a9f66af0751d982a1f5746d920b5b0693549ec9e0",
+      "expires_at": "2027-03-26T18:29:45Z",
+      "id": 17929020459,
+      "name": "gemma-competency-qualification-51990063403",
+      "size": 2462
+    },
+    {
+      "digest": "sha256:a964086bb1aef0da3a228160a1301f7b95ebc2d6e3c3f95875647e578ac87ef5",
+      "expires_at": "2027-03-26T18:29:45Z",
+      "id": 17928712487,
+      "name": "gemma-competency-raw-outcome-51990063403",
+      "size": 876
+    },
+    {
+      "digest": "sha256:5c9f63973e79bf8ba32da796f46ba4d67b3dee38f1434a4d63ec874d4352ed37",
+      "expires_at": "2027-03-26T18:29:45Z",
+      "id": 17928667536,
+      "name": "gemma-competency-final-51990063403",
+      "size": 4064
+    },
+    {
+      "digest": "sha256:12f04e95fcb38e1d47feb005db17e3bb4586913b4ca314d54337d1f956719e45",
+      "expires_at": "2027-03-26T18:29:45Z",
+      "id": 17928517167,
+      "name": "gemma-competency-raw-start-51990063403",
+      "size": 770
+    }
+  ],
+  "qualification": {
+    "baseline": {
+      "hidden": {
+        "cancelled": 0,
+        "exit": 1,
+        "fail": 10,
+        "pass": 2,
+        "skip": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "f560dd38d73d7f7287997ea225fc505ea2659ddb550bb5c10e60fea6e0f26603",
+        "tests": 12
+      },
+      "passed": false,
+      "public": {
+        "cancelled": 0,
+        "exit": 1,
+        "fail": 1,
+        "pass": 12,
+        "skip": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "95bd4cf4a4b8dc6f7e04a513e514819910c824bcb854fd7881c6177c53de48a8",
+        "tests": 13
+      },
+      "typecheck": 0
+    },
+    "controls": {
+      "lean": {
+        "bytes_after": 187,
+        "bytes_before": 3084,
+        "model_bound_hash": "2e9cf6f7f039923ec0e602f22a1e2df659d2a37dd3c87b28bfbc3c61628f74cc",
+        "recovery_verified": true,
+        "tool_counts": {
+          "bash": {
+            "completed": 1,
+            "other": 0
+          },
+          "edit": {
+            "completed": 1,
+            "other": 0
+          }
+        }
+      },
+      "raw": {
+        "bytes_after": 3083,
+        "bytes_before": 3083,
+        "model_bound_hash": "d456621c113429568d14d8af7e39b1bddcfc01f7d753f103ce319a92900aba06",
+        "recovery_verified": false,
+        "tool_counts": {
+          "bash": {
+            "completed": 1,
+            "other": 0
+          },
+          "edit": {
+            "completed": 1,
+            "other": 0
+          }
+        }
+      }
+    },
+    "reference": {
+      "hidden": {
+        "cancelled": 0,
+        "exit": 0,
+        "fail": 0,
+        "pass": 12,
+        "skip": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "4714a650e1ad94754b819818ddd6e515cf795b558f76dd0a153951adbfe1d1bf",
+        "tests": 12
+      },
+      "passed": true,
+      "public": {
+        "cancelled": 0,
+        "exit": 0,
+        "fail": 0,
+        "pass": 13,
+        "skip": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "10a60a1f17153246e49480d4081ddfe3026586b21eebaadb0557b60eef266560",
+        "tests": 13
+      },
+      "typecheck": 0
+    }
+  },
+  "raw": {
+    "actual_outbound": 1,
+    "attempts": [
+      {
+        "blocked": "upstream_http",
+        "fault": {
+          "http": 429,
+          "rate_scope": "upstream",
+          "upstream_provider_identified": true
+        },
+        "number": 1,
+        "provider_ms": 226,
+        "tool_messages": [],
+        "type": "call"
+      }
+    ],
+    "edit_observed": false,
+    "gate": {
+      "quota": {
+        "limit": 1000,
+        "remaining": 94,
+        "used": 906
+      },
+      "required": 60,
+      "route": {
+        "context_length": 262144,
+        "max_completion_tokens": 32768,
+        "model_id": "google/gemma-4-31b-it:free",
+        "name": "Google AI Studio | google/gemma-4-31b-it-20260402:free",
+        "pricing": {
+          "completion": "0",
+          "discount": 0,
+          "prompt": "0"
+        },
+        "provider_name": "Google AI Studio",
+        "status": 0,
+        "supported_parameters": [
+          "reasoning",
+          "include_reasoning",
+          "max_tokens",
+          "temperature",
+          "top_p",
+          "seed",
+          "response_format",
+          "tools",
+          "tool_choice"
+        ],
+        "supports_tool_choice": {
+          "auto": true,
+          "function": true,
+          "none": true,
+          "required": true
+        },
+        "tag": "google-ai-studio",
+        "uptime_last_1d": 100,
+        "uptime_last_30m": 100,
+        "uptime_last_5m": 100
+      },
+      "status": "ready",
+      "type": "gate"
+    },
+    "local_refusals": 0,
+    "passed": false,
+    "public_success_reaches_model": false,
+    "scope_valid": false,
+    "seconds": 2.683,
+    "tool_counts": {},
+    "usage": {
+      "actual_outbound": 1,
+      "known_cost": 0,
+      "known_tokens": 0,
+      "unknown_usage": 1
+    }
+  },
+  "run": 51990063403,
+  "scored": 0,
+  "verified": true
+}
