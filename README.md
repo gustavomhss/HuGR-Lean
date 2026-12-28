@@ -36,7 +36,7 @@ and timing.
 **These numbers measure tool output only.** Receipts, recall results, model
 reasoning, replies and follow-up calls are outside that measurement.
 
-[Try Lean](#try-lean) · [MCP recall](#mcp-recall) · [Run with Lean](#run-with-lean) · [Enable Lean](#enable-lean) · [Check your agent](#check-your-agent) · [Compare the outputs](https://humangr.com/orchestra/lean#showcase) · [Tool output benchmarks](#tool-output-benchmarks)
+[Try Lean](#try-lean) · [MCP recall](#mcp-recall) · [Run with Lean](#run-with-lean) · [Enable Lean](#enable-lean) · [Check your agent](#check-your-agent) · [Compare the outputs](https://humangr.com/orchestra/lean#showcase) · [Tool output benchmarks](#tool-output-benchmarks) · [Engineering-task economy article](docs/benchmark/engineering-task-economy-article.md)
 
 [Linux native helper licenses and corresponding source](#license-and-corresponding-source).
 

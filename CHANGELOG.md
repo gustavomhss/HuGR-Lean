@@ -3,6 +3,10 @@
 See the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
 for verified archive identities. Dated sections describe each release.
 
+## Unreleased
+
+- Publish the exploratory engineering-task economy article, distinguishing context-transfer measurements, deterministic recovery replay and Evidence Atlas results from actual model billing.
+
 ## 0.16.3 — 2026-12-27 (candidate, unpublished)
 
 - Qualify one native-launch archive for Linux x64 and arm64 with an explicit glibc 2.39 boundary; unsupported libc/architecture retains native execution. Preserve existing macOS and standalone routes.
