@@ -1,0 +1,15 @@
+{
+  "final": {
+    "action": "finish",
+    "summary": "Updated only board_issue registration and description to include the computed optional board_read handoff with required validated project and numeric issue number. Existing results, permissions, attribution, error propagation, and read validation remain unchanged. All 8 public tests passed; independent reviewer approved the exact candidate."
+  },
+  "ended_utc": "2026-12-26T20:37:03.566Z",
+  "candidate_sha256": "ce023b3dea13b5e46e170fd2edd74b725911818b3874812d767b1ffc28c88401",
+  "review": {
+    "action": "review_result",
+    "findings": [
+      "No contract concern identified. The output schema preserves both WriteResult fields and adds an optional handoff with required project Key and positive-integer issue fields. The success-only mapping handles creation and updates with a returned issue, preserves no-issue results and errors, and computes the handoff without reading caller-supplied handoff data or changing authorization or attribution."
+    ],
+    "recommendation": "Approve as-is."
+  }
+}

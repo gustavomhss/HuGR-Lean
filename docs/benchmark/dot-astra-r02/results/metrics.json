@@ -1,0 +1,56 @@
+{
+  "task": "opaque-R02",
+  "scored": 0,
+  "native_solvers": 1,
+  "native_reviewers": 1,
+  "model_requested": "gpt-6.2-astra",
+  "reasoning": "high",
+  "fork_turns": "none",
+  "successful": true,
+  "baseline_public": {
+    "failed": 1,
+    "passed": 7,
+    "skipped": 0,
+    "tests": 8
+  },
+  "baseline_hidden": {
+    "failed": 2,
+    "passed": 6,
+    "skipped": 0,
+    "tests": 8
+  },
+  "final_public": {
+    "failed": 0,
+    "passed": 8,
+    "skipped": 0,
+    "tests": 8
+  },
+  "final_hidden": {
+    "failed": 0,
+    "passed": 8,
+    "skipped": 0,
+    "tests": 8
+  },
+  "typecheck_exit": 0,
+  "independent_replay": true,
+  "solver_reads": 6,
+  "solver_edits": 3,
+  "solver_public_tests": 1,
+  "reviewer_reads": 4,
+  "broker_responses_utf8_bytes": 45063,
+  "solver_broker_utf8_bytes": 24980,
+  "reviewer_broker_utf8_bytes": 20083,
+  "initial_solver_prompt_bytes": 2752,
+  "initial_reviewer_prompt_bytes": 3459,
+  "total_measured_broker_and_prompt_utf8_bytes": 51274,
+  "elapsed_seconds": 466.211,
+  "format_warnings": 3,
+  "manual_copy_faults_detected": 0,
+  "total_model_tokens": null,
+  "billed_model_cost_usd": null,
+  "external_model_api_calls": 0,
+  "grade_run": 52005295586,
+  "audit_run": 52005647010,
+  "source_sha256": "ce023b3dea13b5e46e170fd2edd74b725911818b3874812d767b1ffc28c88401",
+  "patch_sha256": "e472091bcf462dbc0aaad30f83f9d6bdd1c766a1cc2e9ed4fc6a1caf489eb90e"
+}
