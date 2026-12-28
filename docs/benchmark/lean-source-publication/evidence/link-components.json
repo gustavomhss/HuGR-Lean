@@ -1,0 +1,464 @@
+{
+  "architectures": {
+    "arm64": {
+      "binary_packages": [
+        {
+          "arch": "arm64",
+          "binary": "binutils-aarch64-linux-gnu",
+          "source": "binutils",
+          "source_version": "2.42-4ubuntu2.12",
+          "version": "2.42-4ubuntu2.12"
+        },
+        {
+          "arch": "arm64",
+          "binary": "cpp-13-aarch64-linux-gnu",
+          "source": "gcc-13",
+          "source_version": "13.3.0-6ubuntu2~24.04.2",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        {
+          "arch": "arm64",
+          "binary": "gcc-13-aarch64-linux-gnu",
+          "source": "gcc-13",
+          "source_version": "13.3.0-6ubuntu2~24.04.2",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        {
+          "arch": "arm64",
+          "binary": "libc6-dev:arm64",
+          "source": "glibc",
+          "source_version": "2.39-0ubuntu8.14",
+          "version": "2.39-0ubuntu8.14"
+        },
+        {
+          "arch": "arm64",
+          "binary": "libgcc-13-dev:arm64",
+          "source": "gcc-13",
+          "source_version": "13.3.0-6ubuntu2~24.04.2",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        }
+      ],
+      "build_utilities": {
+        "as": {
+          "binary": "aarch64-linux-gnu-as",
+          "role": "build utility; not listed as static link input",
+          "sha256": "529cc0494d64b8275b7112be72de24cf7f9c00d9864cc4efd9300dc797568e00",
+          "source": "binutils",
+          "version": "2.42-4ubuntu2.12"
+        },
+        "cc": {
+          "binary": "aarch64-linux-gnu-gcc-13",
+          "role": "build utility; not listed as static link input",
+          "sha256": "12e0b13fbf7cdf59370787d592b893331513482b1b4dd8a860f5bd96c9cd4cad",
+          "source": "gcc-13",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        "cc1": {
+          "binary": "cc1",
+          "role": "build utility; not listed as static link input",
+          "sha256": "aa595e03dc9e912425ff1485374277103d9ebec5e65ef7b964d5bc855b532ec3",
+          "source": "gcc-13",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        "ld": {
+          "binary": "aarch64-linux-gnu-ld.bfd",
+          "role": "build utility; not listed as static link input",
+          "sha256": "755462abeb2f5d661d2a0d5341d18981d093cf9228a606512edfc8a0616e11d8",
+          "source": "binutils",
+          "version": "2.42-4ubuntu2.12"
+        }
+      },
+      "gcc_exception_text_present": [
+        "gcc-13-aarch64-linux-gnu.copyright",
+        "libgcc-13-dev_arm64.copyright"
+      ],
+      "glibc_notice_present": [
+        "libc6-dev_arm64.copyright"
+      ],
+      "linked_inputs": [
+        {
+          "bytes": 1968,
+          "file": "crt1.o",
+          "owner": "libc6-dev:arm64",
+          "role": "static link input",
+          "sha256": "332a510b4afece51376517d3c9b3d5a210e27c38a73cf946bf0daac3dfc4e724",
+          "source": "glibc",
+          "version": "2.39-0ubuntu8.14"
+        },
+        {
+          "bytes": 1328,
+          "file": "crti.o",
+          "owner": "libc6-dev:arm64",
+          "role": "static link input",
+          "sha256": "93bb05d2d87f3464fd89a70d26d8ed29f0797e4b97a60786a2724a7e3ffbeba5",
+          "source": "glibc",
+          "version": "2.39-0ubuntu8.14"
+        },
+        {
+          "bytes": 872,
+          "file": "crtn.o",
+          "owner": "libc6-dev:arm64",
+          "role": "static link input",
+          "sha256": "1c741c1f9499461b6f1e531e21fc5f86a216cc5d0c49d18bdcf97d7d922342d5",
+          "source": "glibc",
+          "version": "2.39-0ubuntu8.14"
+        },
+        {
+          "bytes": 5248838,
+          "file": "libc.a",
+          "owner": "libc6-dev:arm64",
+          "role": "static link input",
+          "sha256": "0cd1917135ee7244fcce2d763bf455358b41829dfd98ca4403d7e07a06d180a3",
+          "source": "glibc",
+          "version": "2.39-0ubuntu8.14"
+        },
+        {
+          "bytes": 3832,
+          "file": "crtbeginT.o",
+          "owner": "libgcc-13-dev:arm64",
+          "role": "static link input",
+          "sha256": "e97cf24ae3b8048d4803559da03966991903191558ea2d6b66df5fabf7b8f346",
+          "source": "gcc-13",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        {
+          "bytes": 1416,
+          "file": "crtend.o",
+          "owner": "libgcc-13-dev:arm64",
+          "role": "static link input",
+          "sha256": "0a40b961a38e132e41f8b199d918a175d4a68b8a08b7187187687a958a8bd1fb",
+          "source": "gcc-13",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        {
+          "bytes": 3099922,
+          "file": "libgcc.a",
+          "owner": "libgcc-13-dev:arm64",
+          "role": "static link input",
+          "sha256": "4bc354241987926aa0489ba1d925e8b10356556323307944f08209f370a28ad6",
+          "source": "gcc-13",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        {
+          "bytes": 53884,
+          "file": "libgcc_eh.a",
+          "owner": "libgcc-13-dev:arm64",
+          "role": "static link input",
+          "sha256": "ba85797b21e8eb241afccce977b0b2ca607a9764e3ae15bb966415824a8ee8a4",
+          "source": "gcc-13",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        }
+      ],
+      "notices": [
+        {
+          "bytes": 1795,
+          "file": "binutils-aarch64-linux-gnu.copyright",
+          "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "bytes": 69100,
+          "file": "cpp-13-aarch64-linux-gnu.copyright",
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "bytes": 69100,
+          "file": "gcc-13-aarch64-linux-gnu.copyright",
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "bytes": 26462,
+          "file": "libc6-dev_arm64.copyright",
+          "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+        },
+        {
+          "bytes": 69100,
+          "file": "libgcc-13-dev_arm64.copyright",
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "bytes": 26530,
+          "file": "common-LGPL-2.1",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+        },
+        {
+          "bytes": 18092,
+          "file": "common-GPL-2",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+        },
+        {
+          "bytes": 35149,
+          "file": "common-GPL-3",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "retained_objects": {
+        "bridge": {
+          "bytes": 709328,
+          "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747"
+        },
+        "bridge.c": {
+          "bytes": 13697,
+          "sha256": "5c29a1b74f5e01cb92fe8492ee499dbd7a1e6934dce9eb8657b0ee8bbb2c0295"
+        },
+        "bridge.map": {
+          "bytes": 511810,
+          "sha256": "560165d89fd01e0d3f7d278ba3f29ac239a4016e69f699446ea98cd973cd480d"
+        },
+        "bridge.o": {
+          "bytes": 16808,
+          "sha256": "8aa16720824398e64d8da78ba3b40e2aa3c5450c82d88320d078fe34bb499572"
+        }
+      },
+      "synthetic_linker_inputs": [
+        "linker stubs"
+      ]
+    },
+    "x64": {
+      "binary_packages": [
+        {
+          "arch": "amd64",
+          "binary": "binutils-x86-64-linux-gnu",
+          "source": "binutils",
+          "source_version": "2.42-4ubuntu2.12",
+          "version": "2.42-4ubuntu2.12"
+        },
+        {
+          "arch": "amd64",
+          "binary": "cpp-13-x86-64-linux-gnu",
+          "source": "gcc-13",
+          "source_version": "13.3.0-6ubuntu2~24.04.2",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        {
+          "arch": "amd64",
+          "binary": "gcc-13-x86-64-linux-gnu",
+          "source": "gcc-13",
+          "source_version": "13.3.0-6ubuntu2~24.04.2",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        {
+          "arch": "amd64",
+          "binary": "libc6-dev:amd64",
+          "source": "glibc",
+          "source_version": "2.39-0ubuntu8.14",
+          "version": "2.39-0ubuntu8.14"
+        },
+        {
+          "arch": "amd64",
+          "binary": "libgcc-13-dev:amd64",
+          "source": "gcc-13",
+          "source_version": "13.3.0-6ubuntu2~24.04.2",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        }
+      ],
+      "build_utilities": {
+        "as": {
+          "binary": "x86_64-linux-gnu-as",
+          "role": "build utility; not listed as static link input",
+          "sha256": "63b1b31a8ea86adbbbe209d1de827379be1b2706f32b4b0c23b738b4a531f983",
+          "source": "binutils",
+          "version": "2.42-4ubuntu2.12"
+        },
+        "cc": {
+          "binary": "x86_64-linux-gnu-gcc-13",
+          "role": "build utility; not listed as static link input",
+          "sha256": "d32b775cee11c3940d0ae8ca0cac87a0ff7d0506792b036100172134e8c0337c",
+          "source": "gcc-13",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        "cc1": {
+          "binary": "cc1",
+          "role": "build utility; not listed as static link input",
+          "sha256": "c87315fd12a233defa1fbab18ccec8eb47b621e392e16ecb4dd87d323459df50",
+          "source": "gcc-13",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        "ld": {
+          "binary": "x86_64-linux-gnu-ld.bfd",
+          "role": "build utility; not listed as static link input",
+          "sha256": "41e1b3cc98a1248d89ed85d25eb2b89cc198e6b84827d4ca0d11c08c57a90426",
+          "source": "binutils",
+          "version": "2.42-4ubuntu2.12"
+        }
+      },
+      "gcc_exception_text_present": [
+        "gcc-13-x86-64-linux-gnu.copyright",
+        "libgcc-13-dev_amd64.copyright"
+      ],
+      "glibc_notice_present": [
+        "libc6-dev_amd64.copyright"
+      ],
+      "linked_inputs": [
+        {
+          "bytes": 1792,
+          "file": "crt1.o",
+          "owner": "libc6-dev:amd64",
+          "role": "static link input",
+          "sha256": "5cfb30db1d2c92a9a818f6c015ad7fcd6519afaa1b88148e831504fe6e299479",
+          "source": "glibc",
+          "version": "2.39-0ubuntu8.14"
+        },
+        {
+          "bytes": 1192,
+          "file": "crti.o",
+          "owner": "libc6-dev:amd64",
+          "role": "static link input",
+          "sha256": "077ccb6c68db1794da3ee262c4a16a3c6f8e902845dd0829110ad4b7065e5aa3",
+          "source": "glibc",
+          "version": "2.39-0ubuntu8.14"
+        },
+        {
+          "bytes": 760,
+          "file": "crtn.o",
+          "owner": "libc6-dev:amd64",
+          "role": "static link input",
+          "sha256": "a2266079f95b84ccc2162ebbf279bcd78858a748aa1882e0bdb912316c76a58f",
+          "source": "glibc",
+          "version": "2.39-0ubuntu8.14"
+        },
+        {
+          "bytes": 6136392,
+          "file": "libc.a",
+          "owner": "libc6-dev:amd64",
+          "role": "static link input",
+          "sha256": "3f9afadbae3a820a7d2d91295daffdaff8d6c812eb681debd0b7f51ed7db2ca9",
+          "source": "glibc",
+          "version": "2.39-0ubuntu8.14"
+        },
+        {
+          "bytes": 2968,
+          "file": "crtbeginT.o",
+          "owner": "libgcc-13-dev:amd64",
+          "role": "static link input",
+          "sha256": "fe40abc9be1f7b9daf2cc788f760b4b8fa07176110e255aa373aa83d8e617198",
+          "source": "gcc-13",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        {
+          "bytes": 1168,
+          "file": "crtend.o",
+          "owner": "libgcc-13-dev:amd64",
+          "role": "static link input",
+          "sha256": "08f17ae6a37ff864aa73ecd88a2d313ab6f501e34fc33f45e95792b6dd1f221a",
+          "source": "gcc-13",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        {
+          "bytes": 3093656,
+          "file": "libgcc.a",
+          "owner": "libgcc-13-dev:amd64",
+          "role": "static link input",
+          "sha256": "d9376c55f97863a4e5fbb6c6beca2591b319bf786f3a7ca56da8964c5662171f",
+          "source": "gcc-13",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        {
+          "bytes": 66708,
+          "file": "libgcc_eh.a",
+          "owner": "libgcc-13-dev:amd64",
+          "role": "static link input",
+          "sha256": "f853cbbf842ff8714cc8dd986e2fd5bb309d34d490b0707203223ee4d52c76bc",
+          "source": "gcc-13",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        }
+      ],
+      "notices": [
+        {
+          "bytes": 1795,
+          "file": "binutils-x86-64-linux-gnu.copyright",
+          "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "bytes": 69100,
+          "file": "cpp-13-x86-64-linux-gnu.copyright",
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "bytes": 69100,
+          "file": "gcc-13-x86-64-linux-gnu.copyright",
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "bytes": 26462,
+          "file": "libc6-dev_amd64.copyright",
+          "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+        },
+        {
+          "bytes": 69100,
+          "file": "libgcc-13-dev_amd64.copyright",
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "bytes": 26530,
+          "file": "common-LGPL-2.1",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+        },
+        {
+          "bytes": 18092,
+          "file": "common-GPL-2",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+        },
+        {
+          "bytes": 35149,
+          "file": "common-GPL-3",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "retained_objects": {
+        "bridge": {
+          "bytes": 799552,
+          "sha256": "3926b51153edf62b4bbc03ad08382a6401f43cbe4527c0feeb147b66ba169c63"
+        },
+        "bridge.c": {
+          "bytes": 13697,
+          "sha256": "5c29a1b74f5e01cb92fe8492ee499dbd7a1e6934dce9eb8657b0ee8bbb2c0295"
+        },
+        "bridge.map": {
+          "bytes": 675296,
+          "sha256": "acc30ffaf34a3a17ea5b4ac5ef6001728cf3429cda21bf62198383252e26a17f"
+        },
+        "bridge.o": {
+          "bytes": 15984,
+          "sha256": "ebb0464e33e34eeb0266c598fe6697ed6921e3ae760ecc233bb87c0f1911b7b5"
+        }
+      },
+      "synthetic_linker_inputs": []
+    }
+  },
+  "archive": {
+    "bytes": 2581466,
+    "sha256": "1d2040e6f3499fcc4f63b080ec968422de55125061dc399910f96b03c294cd58"
+  },
+  "candidate": "1d69bdaba9c41c0d09a9327df67d411f9bc99e09",
+  "kit": {
+    "bytes": 141314335,
+    "sha256": "9de0b81c373679566979e6a040a866098de1b25f1fcb4281beb199acc35dde1a"
+  },
+  "legal_classification_scope": "technical owner/map/notice evidence; applicable per-object license and exception require review",
+  "license_review_approved": false,
+  "notice": {
+    "bytes": 7143,
+    "sha256": "d836c3bb66c1a36f3176ae12917e07e57e8611606a5a64fef254d6bb13e9c174"
+  },
+  "package_license": "SEE LICENSE IN NOTICE",
+  "publication_blocked": true,
+  "schema": 1,
+  "source_packages": [
+    {
+      "signed_index_verified": true,
+      "source": "binutils",
+      "version": "2.42-4ubuntu2.12"
+    },
+    {
+      "signed_index_verified": true,
+      "source": "gcc-13",
+      "version": "13.3.0-6ubuntu2~24.04.2"
+    },
+    {
+      "signed_index_verified": true,
+      "source": "glibc",
+      "version": "2.39-0ubuntu8.14"
+    }
+  ],
+  "version": "0.16.3"
+}
