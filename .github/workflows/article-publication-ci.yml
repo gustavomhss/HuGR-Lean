@@ -1,0 +1,42 @@
+name: Article publication focused qualification
+on:
+  push:
+    branches: [audit/lean-engineering-economy-article-publication]
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify exact documentation candidate and pinned public evidence
+        run: |
+          set -euo pipefail
+          cp scripts/article-publication-verify.py "$RUNNER_TEMP/article-publication-verify.py"
+          candidate=d9dc1f44cf5a68182af3044e329b522aaa2bbb11
+          base=ad64d07f6b57fe78ffac888dd5270400e6206696
+          test "$(git rev-parse HEAD^)" = "$candidate"
+          git checkout --detach "$candidate"
+          test "$(git rev-parse HEAD^{tree})" = 85ab5efb8f419043a17e031c6ed14308fbffb1bd
+          test "$(git rev-parse HEAD^)" = "$base"
+          test "$(git diff --name-only "$base" HEAD | sort)" = "$(printf '%s\n' CHANGELOG.md README.md docs/benchmark/engineering-task-economy-article.md docs/benchmark/engineering-task-economy-evidence.json | sort)"
+          git diff --check "$base" HEAD
+          git fetch --no-tags origin b1010713f544f20f604f9d89fa6f314967b79c71 3d54afe06f101d6a9d34025d79c89d50856373c3 9fe3a25e3937ab764c3bc3f83a459571acc1dded 0242e6420896d0b8fa3ecb9f48f7156eeb211f8e a6483dace6dcd035615463592871358f1587a145 1dc35c3e4e3398129c6ebf25848a480117254931 ad0556e4f3c2445ccf837749cac0baa50ccd9e5b
+          python3 -B "$RUNNER_TEMP/article-publication-verify.py"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/check-documentation.mjs
+      - run: node --import tsx --test tests/documentation-current.test.ts tests/architecture-ledger.test.ts
+      - run: npm run structure
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Verify preservation mutation controls and exact source restoration
+        run: |
+          node scripts/tap-economics-mutation.mjs "$RUNNER_TEMP/tap-economics-probes"
+          git diff --exit-code
