@@ -1,0 +1,56 @@
+name: Native Dot matched output token replay
+on:
+  push:
+    branches: [codex/lean-output-token-replay]
+    paths: ['.github/workflows/lean-output-token-replay.yml','scripts/agent-tasks/dot-output-token-replay/**','docs/benchmark/dot-output-token-replay/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3d54afe06f101d6a9d34025d79c89d50856373c3
+          path: prior326
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Install exact verified public packages and binaries
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          npm pack @dqbd/tiktoken@1.0.22 --ignore-scripts --silent
+          echo '67ae64fbbe889ff19b74d4e95a16da403b24aee6a506b74a9b84908a5d6f15a1  dqbd-tiktoken-1.0.22.tgz' | sha256sum -c -
+          npm install --prefix "$RUNNER_TEMP/token-tools" --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/dqbd-tiktoken-1.0.22.tgz"
+          curl -fLsS --retry 2 https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-unknown-linux-musl.tar.gz -o rtk.tgz
+          echo 'de84bd34266d0bcf78b7a33c94e603611ad29df3eacf8cc24cec411466d141c9  rtk.tgz' | sha256sum -c -
+          tar xzf rtk.tgz rtk
+          npm pack hugr-lean@0.16.2 --ignore-scripts --silent
+          echo '4b413a1fd3480ac5d3eb74b82c118cd52abf6fca339060472dd7b46119ada994  hugr-lean-0.16.2.tgz' | sha256sum -c -
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/hugr-lean-0.16.2.tgz"
+          echo "BENCH_RTK=$RUNNER_TEMP/rtk" >> "$GITHUB_ENV"
+          echo "BENCH_LEAN=$RUNNER_TEMP/tools/node_modules/.bin/hugr-lean" >> "$GITHUB_ENV"
+      - name: Verify source artifacts and run matched deterministic adapter replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/dot-output-token-replay/replay.py
+      - name: Verify sealed numeric report, immutable artifact, and checksums
+        if: ${{ hashFiles('docs/benchmark/dot-output-token-replay/results/SHA256SUMS') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B scripts/agent-tasks/dot-output-token-replay/verify.py
+          sha256sum -c docs/benchmark/dot-output-token-replay/results/SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-dot-output-token-replay-${{ github.run_id }}
+          path: token-replay-output/results.json
+          if-no-files-found: error
+          retention-days: 90
