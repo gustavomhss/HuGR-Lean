@@ -1,0 +1,92 @@
+name: Lean OpenCode competency pilot
+on:
+  push:
+    branches: [codex/lean-opencode-competency]
+    paths:
+      - 'scripts/agent-tasks/competency/**'
+      - '.github/workflows/lean-opencode-competency.yml'
+permissions:
+  contents: read
+concurrency:
+  group: lean-opencode-competency
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - id: request
+        name: Inspect pinned request
+        shell: bash
+        run: |
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          mode=$(python3 -c 'import json; print(json.load(open("scripts/agent-tasks/competency/request.json"))["mode"])')
+          test "$mode" = offline || test "$mode" = live || test "$mode" = stopped
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+      - name: Secretless real OpenCode qualification and independent oracle
+        if: steps.request.outputs.mode != 'stopped'
+        run: python3 scripts/agent-tasks/competency/controller.py qualify
+      - name: Persist qualification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: competency-qualification-${{ github.run_id }}
+          path: ${{ runner.temp }}/lean-opencode-competency/results/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Authenticate free fixed route and prepare Raw start
+        if: steps.request.outputs.mode == 'live'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 scripts/agent-tasks/competency/controller.py gate raw
+      - name: Persist Raw start before inference
+        if: steps.request.outputs.mode == 'live'
+        uses: actions/upload-artifact@v4
+        with:
+          name: competency-raw-start-${{ github.run_id }}
+          path: ${{ runner.temp }}/lean-opencode-competency/results/raw-start.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Raw single independent pilot
+        if: steps.request.outputs.mode == 'live'
+        id: raw
+        run: python3 scripts/agent-tasks/competency/controller.py live raw
+      - name: Persist Raw outcome
+        if: steps.request.outputs.mode == 'live' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: competency-raw-outcome-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/lean-opencode-competency/results/raw-outcome.json
+            ${{ runner.temp }}/lean-opencode-competency/results/raw.patch
+            ${{ runner.temp }}/lean-opencode-competency/results/raw-gate.json
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Authenticate unchanged route for Lean start, only on Raw pass
+        if: steps.request.outputs.mode == 'live' && steps.raw.outputs.passed == 'yes'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 scripts/agent-tasks/competency/controller.py gate lean
+      - name: Persist Lean start before inference
+        if: steps.request.outputs.mode == 'live' && steps.raw.outputs.passed == 'yes'
+        uses: actions/upload-artifact@v4
+        with:
+          name: competency-lean-start-${{ github.run_id }}
+          path: ${{ runner.temp }}/lean-opencode-competency/results/lean-start.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Lean CLI single independent pilot
+        if: steps.request.outputs.mode == 'live' && steps.raw.outputs.passed == 'yes'
+        run: python3 scripts/agent-tasks/competency/controller.py live lean
+      - name: Persist complete sanitized results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: competency-final-${{ github.run_id }}
+          path: ${{ runner.temp }}/lean-opencode-competency/results/
+          if-no-files-found: warn
+          retention-days: 90
