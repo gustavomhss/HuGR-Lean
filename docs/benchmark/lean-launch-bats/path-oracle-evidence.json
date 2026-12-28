@@ -1,0 +1,257 @@
+{
+  "libc": "glibc 2.39",
+  "cases": [
+    {
+      "case": "long-only-sentinel",
+      "raw": {
+        "exit": 0,
+        "stdout_bytes": 5027,
+        "stdout_sha256": "aea41ce7d75b1823d6e4b3c0779bb2f1af0519ff48a6a5aa968c36fbe9991b26",
+        "stderr_bytes": 0,
+        "prefix": "cwd-sentinel"
+      },
+      "launch": {
+        "exit": 0,
+        "stdout_bytes": 5027,
+        "stdout_sha256": "aea41ce7d75b1823d6e4b3c0779bb2f1af0519ff48a6a5aa968c36fbe9991b26",
+        "stderr_bytes": 0,
+        "prefix": "cwd-sentinel"
+      },
+      "dynamic": {
+        "exit": 0,
+        "stdout_bytes": 5027,
+        "stdout_sha256": "aea41ce7d75b1823d6e4b3c0779bb2f1af0519ff48a6a5aa968c36fbe9991b26",
+        "stderr_bytes": 0,
+        "prefix": "cwd-sentinel"
+      },
+      "static": {
+        "exit": 0,
+        "stdout_bytes": 5027,
+        "stdout_sha256": "aea41ce7d75b1823d6e4b3c0779bb2f1af0519ff48a6a5aa968c36fbe9991b26",
+        "stderr_bytes": 0,
+        "prefix": "cwd-sentinel"
+      },
+      "lookup_dynamic": {
+        "exit": 0,
+        "stdout_bytes": 5027,
+        "stdout_sha256": "aea41ce7d75b1823d6e4b3c0779bb2f1af0519ff48a6a5aa968c36fbe9991b26",
+        "stderr_bytes": 0,
+        "prefix": "cwd-sentinel"
+      },
+      "lookup_static": {
+        "exit": 0,
+        "stdout_bytes": 5027,
+        "stdout_sha256": "aea41ce7d75b1823d6e4b3c0779bb2f1af0519ff48a6a5aa968c36fbe9991b26",
+        "stderr_bytes": 0,
+        "prefix": "cwd-sentinel"
+      },
+      "asymmetric_real_alias": null,
+      "exact_matched": true,
+      "same_libc": true,
+      "same_lookup_selection": true
+    },
+    {
+      "case": "long-only-no-sentinel",
+      "raw": {
+        "exit": 0,
+        "stdout_bytes": 5026,
+        "stdout_sha256": "20f35f8d934d8548bcd46ac05b14239c1838bc5df6bdb1c04151f87234f272ec",
+        "stderr_bytes": 0,
+        "prefix": "libc-native"
+      },
+      "launch": {
+        "exit": 0,
+        "stdout_bytes": 5026,
+        "stdout_sha256": "20f35f8d934d8548bcd46ac05b14239c1838bc5df6bdb1c04151f87234f272ec",
+        "stderr_bytes": 0,
+        "prefix": "libc-native"
+      },
+      "dynamic": {
+        "exit": 0,
+        "stdout_bytes": 5026,
+        "stdout_sha256": "20f35f8d934d8548bcd46ac05b14239c1838bc5df6bdb1c04151f87234f272ec",
+        "stderr_bytes": 0,
+        "prefix": "libc-native"
+      },
+      "static": {
+        "exit": 0,
+        "stdout_bytes": 5026,
+        "stdout_sha256": "20f35f8d934d8548bcd46ac05b14239c1838bc5df6bdb1c04151f87234f272ec",
+        "stderr_bytes": 0,
+        "prefix": "libc-native"
+      },
+      "lookup_dynamic": {
+        "exit": 0,
+        "stdout_bytes": 5026,
+        "stdout_sha256": "20f35f8d934d8548bcd46ac05b14239c1838bc5df6bdb1c04151f87234f272ec",
+        "stderr_bytes": 0,
+        "prefix": "libc-native"
+      },
+      "lookup_static": {
+        "exit": 0,
+        "stdout_bytes": 5026,
+        "stdout_sha256": "20f35f8d934d8548bcd46ac05b14239c1838bc5df6bdb1c04151f87234f272ec",
+        "stderr_bytes": 0,
+        "prefix": "libc-native"
+      },
+      "asymmetric_real_alias": null,
+      "exact_matched": true,
+      "same_libc": true,
+      "same_lookup_selection": true
+    },
+    {
+      "case": "long-alias-sentinel",
+      "raw": {
+        "exit": 0,
+        "stdout_bytes": 5093,
+        "stdout_sha256": "c9e9f6f192690d126b85b66835a86ec41c497393c07ce37dc25433a97b8c3f5e",
+        "stderr_bytes": 0,
+        "prefix": "cwd-sentinel"
+      },
+      "launch": {
+        "exit": 0,
+        "stdout_bytes": 5093,
+        "stdout_sha256": "c9e9f6f192690d126b85b66835a86ec41c497393c07ce37dc25433a97b8c3f5e",
+        "stderr_bytes": 0,
+        "prefix": "cwd-sentinel"
+      },
+      "dynamic": {
+        "exit": 0,
+        "stdout_bytes": 5093,
+        "stdout_sha256": "c9e9f6f192690d126b85b66835a86ec41c497393c07ce37dc25433a97b8c3f5e",
+        "stderr_bytes": 0,
+        "prefix": "cwd-sentinel"
+      },
+      "static": {
+        "exit": 0,
+        "stdout_bytes": 5093,
+        "stdout_sha256": "c9e9f6f192690d126b85b66835a86ec41c497393c07ce37dc25433a97b8c3f5e",
+        "stderr_bytes": 0,
+        "prefix": "cwd-sentinel"
+      },
+      "lookup_dynamic": {
+        "exit": 0,
+        "stdout_bytes": 5027,
+        "stdout_sha256": "aea41ce7d75b1823d6e4b3c0779bb2f1af0519ff48a6a5aa968c36fbe9991b26",
+        "stderr_bytes": 0,
+        "prefix": "cwd-sentinel"
+      },
+      "lookup_static": {
+        "exit": 0,
+        "stdout_bytes": 5027,
+        "stdout_sha256": "aea41ce7d75b1823d6e4b3c0779bb2f1af0519ff48a6a5aa968c36fbe9991b26",
+        "stderr_bytes": 0,
+        "prefix": "cwd-sentinel"
+      },
+      "asymmetric_real_alias": {
+        "exit": 0,
+        "stdout_bytes": 5092,
+        "stdout_sha256": "43a556d33c684cc4961b281a79e20cd775aa87dd45d26977bb16c34e3c4eece8",
+        "stderr_bytes": 0,
+        "prefix": "libc-native"
+      },
+      "exact_matched": true,
+      "same_libc": true,
+      "same_lookup_selection": true
+    },
+    {
+      "case": "long-alias-no-sentinel",
+      "raw": {
+        "exit": 0,
+        "stdout_bytes": 5095,
+        "stdout_sha256": "f16404784635737a718a641474104c1b4efea4d86b4e8f9db06cf64abb62a145",
+        "stderr_bytes": 0,
+        "prefix": "libc-native"
+      },
+      "launch": {
+        "exit": 0,
+        "stdout_bytes": 5095,
+        "stdout_sha256": "f16404784635737a718a641474104c1b4efea4d86b4e8f9db06cf64abb62a145",
+        "stderr_bytes": 0,
+        "prefix": "libc-native"
+      },
+      "dynamic": {
+        "exit": 0,
+        "stdout_bytes": 5095,
+        "stdout_sha256": "f16404784635737a718a641474104c1b4efea4d86b4e8f9db06cf64abb62a145",
+        "stderr_bytes": 0,
+        "prefix": "libc-native"
+      },
+      "static": {
+        "exit": 0,
+        "stdout_bytes": 5095,
+        "stdout_sha256": "f16404784635737a718a641474104c1b4efea4d86b4e8f9db06cf64abb62a145",
+        "stderr_bytes": 0,
+        "prefix": "libc-native"
+      },
+      "lookup_dynamic": {
+        "exit": 0,
+        "stdout_bytes": 5026,
+        "stdout_sha256": "20f35f8d934d8548bcd46ac05b14239c1838bc5df6bdb1c04151f87234f272ec",
+        "stderr_bytes": 0,
+        "prefix": "libc-native"
+      },
+      "lookup_static": {
+        "exit": 0,
+        "stdout_bytes": 5026,
+        "stdout_sha256": "20f35f8d934d8548bcd46ac05b14239c1838bc5df6bdb1c04151f87234f272ec",
+        "stderr_bytes": 0,
+        "prefix": "libc-native"
+      },
+      "asymmetric_real_alias": null,
+      "exact_matched": true,
+      "same_libc": true,
+      "same_lookup_selection": true
+    },
+    {
+      "case": "explicit-empty-sentinel",
+      "raw": {
+        "exit": 0,
+        "stdout_bytes": 27,
+        "stdout_sha256": "d91f55d079e2cc927a80305f42b274348ae8f40b285ef4b806a75a7f1b14f796",
+        "stderr_bytes": 0,
+        "prefix": "cwd-sentinel"
+      },
+      "launch": {
+        "exit": 0,
+        "stdout_bytes": 27,
+        "stdout_sha256": "d91f55d079e2cc927a80305f42b274348ae8f40b285ef4b806a75a7f1b14f796",
+        "stderr_bytes": 0,
+        "prefix": "cwd-sentinel"
+      },
+      "dynamic": {
+        "exit": 0,
+        "stdout_bytes": 27,
+        "stdout_sha256": "d91f55d079e2cc927a80305f42b274348ae8f40b285ef4b806a75a7f1b14f796",
+        "stderr_bytes": 0,
+        "prefix": "cwd-sentinel"
+      },
+      "static": {
+        "exit": 0,
+        "stdout_bytes": 27,
+        "stdout_sha256": "d91f55d079e2cc927a80305f42b274348ae8f40b285ef4b806a75a7f1b14f796",
+        "stderr_bytes": 0,
+        "prefix": "cwd-sentinel"
+      },
+      "lookup_dynamic": {
+        "exit": 0,
+        "stdout_bytes": 27,
+        "stdout_sha256": "d91f55d079e2cc927a80305f42b274348ae8f40b285ef4b806a75a7f1b14f796",
+        "stderr_bytes": 0,
+        "prefix": "cwd-sentinel"
+      },
+      "lookup_static": {
+        "exit": 0,
+        "stdout_bytes": 27,
+        "stdout_sha256": "d91f55d079e2cc927a80305f42b274348ae8f40b285ef4b806a75a7f1b14f796",
+        "stderr_bytes": 0,
+        "prefix": "cwd-sentinel"
+      },
+      "asymmetric_real_alias": null,
+      "exact_matched": true,
+      "same_libc": true,
+      "same_lookup_selection": true
+    }
+  ],
+  "new_model_calls": 0
+}

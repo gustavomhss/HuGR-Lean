@@ -1,0 +1,900 @@
+{
+  "schema": 1,
+  "pr": 340,
+  "version": "0.16.3",
+  "qualified_candidate": "1d69bdaba9c41c0d09a9327df67d411f9bc99e09",
+  "workflow_run": 52182525612,
+  "workflow_status": "completed",
+  "workflow_conclusion": "success",
+  "jobs": [
+    {
+      "id": 161363128942,
+      "name": "freeze",
+      "conclusion": "success"
+    },
+    {
+      "id": 161363210769,
+      "name": "mutation (duplicate)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161363210782,
+      "name": "mutation (utf8)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161363210794,
+      "name": "mutation (curl)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161363210833,
+      "name": "mutation (bats)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161363210837,
+      "name": "mutation (argv0)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161363210850,
+      "name": "mutation (production)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161363210853,
+      "name": "canonical / retained",
+      "conclusion": "success"
+    },
+    {
+      "id": 161363210862,
+      "name": "canonical / general (macos-15-intel)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161363210880,
+      "name": "canonical / general (windows-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161363210940,
+      "name": "canonical / general (ubuntu-24.04)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161363210941,
+      "name": "mutation (self-alias)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161363211076,
+      "name": "canonical / native-build / builders (x64, ubuntu-24.04)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161363211080,
+      "name": "canonical / native-build / builders (arm64, ubuntu-24.04-arm)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161363813030,
+      "name": "canonical / native-build / sources",
+      "conclusion": "success"
+    },
+    {
+      "id": 161375274941,
+      "name": "canonical / pack / pack",
+      "conclusion": "success"
+    },
+    {
+      "id": 161375505015,
+      "name": "canonical / native-consumers / linux (x64, ubuntu-24.04)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161375505043,
+      "name": "canonical / native-consumers / linux (arm64, ubuntu-24.04-arm)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161375505078,
+      "name": "canonical / native-consumers / other (macos-arm64, macos-15, arm64, active)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161375505089,
+      "name": "canonical / native-consumers / other (windows-x64, windows-2025, x64, standalone)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161375505122,
+      "name": "canonical / native-consumers / alpine",
+      "conclusion": "success"
+    },
+    {
+      "id": 161375505160,
+      "name": "canonical / native-consumers / other (macos-intel, macos-15-intel, x64, active)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161376042026,
+      "name": "stage-source",
+      "conclusion": "success"
+    },
+    {
+      "id": 161376042215,
+      "name": "native / Exact archive / Docker replica and grouped Turbo replay",
+      "conclusion": "success"
+    },
+    {
+      "id": 161376042278,
+      "name": "native / Retained reports / exact archive / bash",
+      "conclusion": "success"
+    },
+    {
+      "id": 161376042330,
+      "name": "native / kubectl / v1.37.0 / zsh",
+      "conclusion": "success"
+    },
+    {
+      "id": 161376042373,
+      "name": "native / kubectl / v1.37.0 / bash",
+      "conclusion": "success"
+    },
+    {
+      "id": 161376042377,
+      "name": "native / kubectl / v1.32.2 / bash",
+      "conclusion": "success"
+    },
+    {
+      "id": 161376042386,
+      "name": "native / terminal / none / bash",
+      "conclusion": "success"
+    },
+    {
+      "id": 161376042387,
+      "name": "native / gh-generic / v2.79.0 / bash",
+      "conclusion": "success"
+    }
+  ],
+  "general": {
+    "linux": {
+      "tests": 3298,
+      "pass": 3290,
+      "fail": 0,
+      "skip": 8
+    },
+    "mac_intel": {
+      "tests": 3299,
+      "pass": 3240,
+      "fail": 0,
+      "skip": 59
+    },
+    "windows": {
+      "tests": 3289,
+      "pass": 3040,
+      "fail": 0,
+      "skip": 249
+    },
+    "retained": {
+      "tests": 78,
+      "pass": 78,
+      "fail": 0,
+      "skip": 0
+    }
+  },
+  "mutation_jobs": 7,
+  "native_archive_mutations": 7,
+  "native_security_mutations": 15,
+  "source_delivery_mutations": 7,
+  "staging_mutations": 3,
+  "artifact_download_audit": [
+    {
+      "id": 18007276062,
+      "name": "source-delivery-receipt-1d69bdaba9c41c0d09a9327df67d411f9bc99e09",
+      "zip_bytes": 985,
+      "zip_sha256": "13d01c65254cf254af4685a14b2e7420ab4f034a3dab3a34241ad981c04a54a6",
+      "expiry": "2027-01-26T23:14:06Z",
+      "zip_members": 1,
+      "verified_zip": true
+    },
+    {
+      "id": 18007270621,
+      "name": "lean-release-1d69bdaba9c41c0d09a9327df67d411f9bc99e09-1",
+      "zip_bytes": 2578771,
+      "zip_sha256": "1c7fd87cfca14e46ee16935db5b172169651dd3f4f0c8f317ed713eed12cd7a3",
+      "expiry": "2027-01-03T23:12:20Z",
+      "zip_members": 4,
+      "verified_zip": true
+    },
+    {
+      "id": 18007041034,
+      "name": "native-closed-readable-reports-52182525612-1",
+      "zip_bytes": 3000553,
+      "zip_sha256": "91536bdf0dbe27a7eb1ba84fb1d22b7928b80af57e81f524d382ef86aeec3264",
+      "expiry": "2027-01-26T23:14:31Z",
+      "zip_members": 422,
+      "verified_zip": true
+    },
+    {
+      "id": 18006507194,
+      "name": "native-consumer-linux-arm64-1",
+      "zip_bytes": 3216,
+      "zip_sha256": "38e28928b79c1826b39f45994f2f94326bea2b95b756d2717ec974e848acfe96",
+      "expiry": "2027-01-03T23:12:51Z",
+      "zip_members": 3,
+      "verified_zip": true
+    },
+    {
+      "id": 18006336916,
+      "name": "native-consumer-linux-x64-1",
+      "zip_bytes": 3208,
+      "zip_sha256": "78d241cfba579f35a8d043757ea420d5c6bcee92d663b317cba14e358769ece2",
+      "expiry": "2027-01-03T23:13:01Z",
+      "zip_members": 3,
+      "verified_zip": true
+    },
+    {
+      "id": 18006258745,
+      "name": "native-closed-kubectl-v1.32.2-bash-52182525612-1",
+      "zip_bytes": 33767,
+      "zip_sha256": "0342d11ed5fb02dd52de273f37cbfb9a0a16a5ab25f296be3bd2dccd8cbf775b",
+      "expiry": "2027-01-26T23:14:58Z",
+      "zip_members": 3,
+      "verified_zip": true
+    },
+    {
+      "id": 18006258586,
+      "name": "native-consumer-macos-intel-1",
+      "zip_bytes": 565,
+      "zip_sha256": "ac2493f617cf78274d0c7f2bbcb15d714f72411997eb2a7e00fdc2d043163d45",
+      "expiry": "2027-01-03T23:13:15Z",
+      "zip_members": 1,
+      "verified_zip": true
+    },
+    {
+      "id": 18006212512,
+      "name": "native-consumer-macos-arm64-1",
+      "zip_bytes": 567,
+      "zip_sha256": "77a1f696601ef36f691f54f64c8095106dd07d0597f023028596e7d9b972c9fd",
+      "expiry": "2027-01-03T23:12:47Z",
+      "zip_members": 1,
+      "verified_zip": true
+    },
+    {
+      "id": 18006208442,
+      "name": "native-closed-kubectl-v1.32.2-zsh-52182525612-1",
+      "zip_bytes": 12241,
+      "zip_sha256": "1b11ae33e8a4e5aa481eb25a7a04d24b2e32610e15735fa70a05396f2bb0f3c5",
+      "expiry": "2027-01-26T23:15:20Z",
+      "zip_members": 3,
+      "verified_zip": true
+    },
+    {
+      "id": 18006187335,
+      "name": "native-closed-kubectl-v1.37.0-zsh-52182525612-1",
+      "zip_bytes": 12244,
+      "zip_sha256": "8cb7951ce03de83f302df3542e8d10840f8d7cb183c0a70b9f58cd8741cb1f05",
+      "expiry": "2027-01-26T23:14:55Z",
+      "zip_members": 3,
+      "verified_zip": true
+    },
+    {
+      "id": 18006013182,
+      "name": "native-closed-readable-noise-52182525612-1",
+      "zip_bytes": 5197509,
+      "zip_sha256": "ec1ec501d96afcd05306bbc513081ff33b7a6020407d9bb0b60705e4f11766cb",
+      "expiry": "2027-01-26T23:14:17Z",
+      "zip_members": 50,
+      "verified_zip": true
+    },
+    {
+      "id": 18005752996,
+      "name": "native-consumer-alpine-x64-1",
+      "zip_bytes": 557,
+      "zip_sha256": "7244cde71fd0730402045a3e425f0169b22f2dd99813f975643d1102bafcf418",
+      "expiry": "2027-01-03T23:12:43Z",
+      "zip_members": 1,
+      "verified_zip": true
+    },
+    {
+      "id": 18005748996,
+      "name": "native-closed-kubectl-v1.37.0-bash-52182525612-1",
+      "zip_bytes": 34498,
+      "zip_sha256": "fb345f9b854a671999ddcb6690df830c638606addde77a8e85850d183b73c689",
+      "expiry": "2027-01-26T23:19:30Z",
+      "zip_members": 3,
+      "verified_zip": true
+    },
+    {
+      "id": 18005738935,
+      "name": "native-closed-terminal-none-bash-52182525612-1",
+      "zip_bytes": 4717,
+      "zip_sha256": "42b0c9e8bac408ff0382e0e0d4fef666bc9cae66b0933afb3517624d18e681ad",
+      "expiry": "2027-01-26T23:17:11Z",
+      "zip_members": 3,
+      "verified_zip": true
+    },
+    {
+      "id": 18005604696,
+      "name": "native-consumer-windows-x64-1",
+      "zip_bytes": 532,
+      "zip_sha256": "f8abec90c8a11a60780c890db8bb589143cecdf94eb63601ccf5d886b85dff69",
+      "expiry": "2027-01-03T23:13:27Z",
+      "zip_members": 1,
+      "verified_zip": true
+    },
+    {
+      "id": 18005549242,
+      "name": "native-closed-gh-generic-v2.79.0-bash-52182525612-1",
+      "zip_bytes": 4076,
+      "zip_sha256": "dd5ffd774431cc383e8309a82007a6de681d829ccb1cbc3b8d676ff5ce3005c4",
+      "expiry": "2027-01-26T23:15:35Z",
+      "zip_members": 6,
+      "verified_zip": true
+    },
+    {
+      "id": 18005087770,
+      "name": "native-launch-source-kit-1",
+      "zip_bytes": 141314497,
+      "zip_sha256": "dffc68edcc6e098f6506241310d2e5f60f064f94d2413edcda7037565bc2dec1",
+      "expiry": "2027-01-03T22:41:47Z",
+      "zip_members": 1,
+      "verified_zip": true
+    },
+    {
+      "id": 18004824132,
+      "name": "native-launch-helper-arm64-1",
+      "zip_bytes": 1333012,
+      "zip_sha256": "9e6d88d45548ccd40f918e994787655275d560e6648d0348dbffd081c2d86120",
+      "expiry": "2027-01-03T22:40:31Z",
+      "zip_members": 17,
+      "verified_zip": true
+    },
+    {
+      "id": 18004819092,
+      "name": "native-relink-recipe-arm64-1",
+      "zip_bytes": 896,
+      "zip_sha256": "ec784603fd8d627047a01e10e703577aaca24a10b9c363d89aa7eff9659597f7",
+      "expiry": "2027-01-03T22:40:30Z",
+      "zip_members": 1,
+      "verified_zip": true
+    },
+    {
+      "id": 18004354521,
+      "name": "native-launch-source-index-1",
+      "zip_bytes": 1307,
+      "zip_sha256": "0b3e395a48988d0b7fd30cdb8fd6a14b3fb87101f3c82c377a80be48c741ed60",
+      "expiry": "2027-01-03T22:41:45Z",
+      "zip_members": 1,
+      "verified_zip": true
+    },
+    {
+      "id": 18003958872,
+      "name": "native-launch-helper-x64-1",
+      "zip_bytes": 1575689,
+      "zip_sha256": "bea16feea8cacd5c2fd4df0b111c98b9d1b592313a587fd4fcb7c10a7caf332b",
+      "expiry": "2027-01-03T22:41:11Z",
+      "zip_members": 17,
+      "verified_zip": true
+    },
+    {
+      "id": 18003849959,
+      "name": "native-relink-recipe-x64-1",
+      "zip_bytes": 895,
+      "zip_sha256": "147c897dbdc8bdaff7da37dc72db53e4c2ffdc2a6c2f58033ee388bdcab87deb",
+      "expiry": "2027-01-03T22:41:10Z",
+      "zip_members": 1,
+      "verified_zip": true
+    }
+  ],
+  "exact_artifact_audit": {
+    "candidate": "1d69bdaba9c41c0d09a9327df67d411f9bc99e09",
+    "run": 52182525612,
+    "archive": {
+      "bytes": 2581466,
+      "sha256": "1d2040e6f3499fcc4f63b080ec968422de55125061dc399910f96b03c294cd58",
+      "integrity": "sha512-p5dhdmIJxYRSH2Tf1MacL0ASRceIzPjKWVfaqM9c0/dgCDJPthRyT2+yzDSNtOrmW2QgVZ9pQP+rbR0TFlUYww==",
+      "entries": 477,
+      "unpackedBytes": 6802525,
+      "nativeNoticeFiles": 22,
+      "license": "SEE LICENSE IN NOTICE",
+      "noticeSHA256": "d836c3bb66c1a36f3176ae12917e07e57e8611606a5a64fef254d6bb13e9c174"
+    },
+    "kit": {
+      "bytes": 141314335,
+      "sha256": "9de0b81c373679566979e6a040a866098de1b25f1fcb4281beb199acc35dde1a"
+    },
+    "kitMembers": 40,
+    "sourceBlobs": 10,
+    "sources": [
+      {
+        "source": "binutils",
+        "version": "2.42-4ubuntu2.12",
+        "method": "authenticated-apt-current",
+        "signed_index_verified": true,
+        "files": 3
+      },
+      {
+        "source": "gcc-13",
+        "version": "13.3.0-6ubuntu2~24.04.2",
+        "method": "authenticated-apt-current",
+        "signed_index_verified": true,
+        "files": 3
+      },
+      {
+        "source": "glibc",
+        "version": "2.39-0ubuntu8.14",
+        "method": "authenticated-apt-current",
+        "signed_index_verified": true,
+        "files": 4
+      }
+    ],
+    "userRecipeSHA": "9447bb1a4da675c2bd873ded3ba037e4eaf578f7ca5b5d45c15bb90b4d360c94",
+    "helpers": {
+      "x64": {
+        "bytes": 799552,
+        "sha256": "3926b51153edf62b4bbc03ad08382a6401f43cbe4527c0feeb147b66ba169c63"
+      },
+      "arm64": {
+        "bytes": 709328,
+        "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747"
+      }
+    },
+    "modifiedHelpers": {
+      "x64": {
+        "bytes": 799704,
+        "sha256": "435d34c6c54c13ef9c51ce5a807cfb83ae71660edc4f37f74044a9730db6cbd6"
+      },
+      "arm64": {
+        "bytes": 709496,
+        "sha256": "806f9bd26a1717175ef55b3c66f1e7c0078bef94a6ae3ed3b2ccf99215b6d7c0"
+      }
+    },
+    "consumerProofs": [
+      {
+        "candidate": "1d69bdaba9c41c0d09a9327df67d411f9bc99e09",
+        "archiveSha256": "1d2040e6f3499fcc4f63b080ec968422de55125061dc399910f96b03c294cd58",
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.17.1",
+        "libc": "2.39",
+        "expected": "active",
+        "smoke": true,
+        "launch": {
+          "expected": "active",
+          "verified": true
+        },
+        "checks": {
+          "helpers": {
+            "x64": {
+              "sha256": "3926b51153edf62b4bbc03ad08382a6401f43cbe4527c0feeb147b66ba169c63",
+              "bytes": 799552
+            },
+            "arm64": {
+              "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747",
+              "bytes": 709328
+            }
+          },
+          "notices": 21,
+          "positive": "captured",
+          "receiptCount": 1,
+          "exactRecall": true,
+          "rawBytes": 119,
+          "viewBytes": 72
+        },
+        "new_model_calls": 0,
+        "bats": {
+          "rawBytes": 488,
+          "reviewControls": 25,
+          "negativeControls": 7,
+          "crossArch": 3
+        }
+      },
+      {
+        "candidate": "1d69bdaba9c41c0d09a9327df67d411f9bc99e09",
+        "archiveSha256": "1d2040e6f3499fcc4f63b080ec968422de55125061dc399910f96b03c294cd58",
+        "platform": "linux",
+        "arch": "arm64",
+        "node": "v22.17.1",
+        "libc": "2.39",
+        "expected": "active",
+        "smoke": true,
+        "launch": {
+          "expected": "active",
+          "verified": true
+        },
+        "checks": {
+          "helpers": {
+            "x64": {
+              "sha256": "3926b51153edf62b4bbc03ad08382a6401f43cbe4527c0feeb147b66ba169c63",
+              "bytes": 799552
+            },
+            "arm64": {
+              "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747",
+              "bytes": 709328
+            }
+          },
+          "notices": 21,
+          "positive": "captured",
+          "receiptCount": 1,
+          "exactRecall": true,
+          "rawBytes": 119,
+          "viewBytes": 72
+        },
+        "new_model_calls": 0,
+        "bats": {
+          "rawBytes": 488,
+          "reviewControls": 25,
+          "negativeControls": 7,
+          "crossArch": 3
+        }
+      },
+      {
+        "candidate": "1d69bdaba9c41c0d09a9327df67d411f9bc99e09",
+        "archiveSha256": "1d2040e6f3499fcc4f63b080ec968422de55125061dc399910f96b03c294cd58",
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v22.17.1",
+        "libc": null,
+        "expected": "active",
+        "smoke": true,
+        "launch": {
+          "expected": "active",
+          "verified": true
+        },
+        "checks": {
+          "helpers": {
+            "x64": {
+              "sha256": "3926b51153edf62b4bbc03ad08382a6401f43cbe4527c0feeb147b66ba169c63",
+              "bytes": 799552
+            },
+            "arm64": {
+              "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747",
+              "bytes": 709328
+            }
+          },
+          "notices": 21,
+          "positive": "captured",
+          "receiptCount": 1,
+          "exactRecall": true,
+          "rawBytes": 119,
+          "viewBytes": 72
+        },
+        "new_model_calls": 0
+      },
+      {
+        "candidate": "1d69bdaba9c41c0d09a9327df67d411f9bc99e09",
+        "archiveSha256": "1d2040e6f3499fcc4f63b080ec968422de55125061dc399910f96b03c294cd58",
+        "platform": "darwin",
+        "arch": "x64",
+        "node": "v22.17.1",
+        "libc": null,
+        "expected": "active",
+        "smoke": true,
+        "launch": {
+          "expected": "active",
+          "verified": true
+        },
+        "checks": {
+          "helpers": {
+            "x64": {
+              "sha256": "3926b51153edf62b4bbc03ad08382a6401f43cbe4527c0feeb147b66ba169c63",
+              "bytes": 799552
+            },
+            "arm64": {
+              "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747",
+              "bytes": 709328
+            }
+          },
+          "notices": 21,
+          "positive": "captured",
+          "receiptCount": 1,
+          "exactRecall": true,
+          "rawBytes": 119,
+          "viewBytes": 72
+        },
+        "new_model_calls": 0
+      },
+      {
+        "candidate": "1d69bdaba9c41c0d09a9327df67d411f9bc99e09",
+        "archiveSha256": "1d2040e6f3499fcc4f63b080ec968422de55125061dc399910f96b03c294cd58",
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.17.1",
+        "libc": null,
+        "expected": "standalone",
+        "smoke": true,
+        "launch": {
+          "expected": "standalone",
+          "verified": true
+        },
+        "checks": {
+          "helpers": {
+            "x64": {
+              "sha256": "3926b51153edf62b4bbc03ad08382a6401f43cbe4527c0feeb147b66ba169c63",
+              "bytes": 799552
+            },
+            "arm64": {
+              "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747",
+              "bytes": 709328
+            }
+          },
+          "notices": 21,
+          "positive": "N/A standalone"
+        },
+        "new_model_calls": 0
+      },
+      {
+        "candidate": "1d69bdaba9c41c0d09a9327df67d411f9bc99e09",
+        "archiveSha256": "1d2040e6f3499fcc4f63b080ec968422de55125061dc399910f96b03c294cd58",
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.17.1",
+        "libc": null,
+        "expected": "fallback",
+        "smoke": true,
+        "launch": {
+          "expected": "fallback",
+          "verified": true
+        },
+        "checks": {
+          "helpers": {
+            "x64": {
+              "sha256": "3926b51153edf62b4bbc03ad08382a6401f43cbe4527c0feeb147b66ba169c63",
+              "bytes": 799552
+            },
+            "arm64": {
+              "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747",
+              "bytes": 709328
+            }
+          },
+          "notices": 21,
+          "positive": "native passthrough",
+          "receiptCount": 0,
+          "exactNative": true
+        },
+        "new_model_calls": 0
+      }
+    ],
+    "stage": {
+      "archive_sha256": "1d2040e6f3499fcc4f63b080ec968422de55125061dc399910f96b03c294cd58",
+      "candidate": "1d69bdaba9c41c0d09a9327df67d411f9bc99e09",
+      "kit_audit": {
+        "instructions": {
+          "README.md": {
+            "bytes": 2381,
+            "sha256": "173c6a9bb2c4315045906bb01849ff7e42d149cdf4934fc6eb93bc57919e060d"
+          },
+          "materialize_sources.py": {
+            "bytes": 1320,
+            "sha256": "6994aa1276279ebd82e5201567d2b8be96755f264a6214e1b767b3393ebf3006"
+          },
+          "relink-helper.py": {
+            "bytes": 3912,
+            "sha256": "9447bb1a4da675c2bd873ded3ba037e4eaf578f7ca5b5d45c15bb90b4d360c94"
+          }
+        },
+        "source_blobs": 10,
+        "verified_members": 40
+      },
+      "license_review_approved": false,
+      "public_access_verified": false,
+      "publication_blocked": true,
+      "source_delivery": {
+        "candidate": "1d69bdaba9c41c0d09a9327df67d411f9bc99e09",
+        "delivery_status": "staged-rehearsal-only",
+        "license_review_approved": false,
+        "public_access_verified": false,
+        "publication_blocked": true,
+        "schema": 1,
+        "scope": "technical source/relink preparation; no legal conclusion, offer, tag or publication",
+        "source_asset": {
+          "bytes": 141314335,
+          "name": "hugr-lean-0.16.3-native-source-kit.tar.gz",
+          "planned_checksum_url": "https://github.com/gustavomhss/HuGR-Lean/releases/download/v0.16.3/hugr-lean-0.16.3-native-source-kit.tar.gz.sha256",
+          "planned_url": "https://github.com/gustavomhss/HuGR-Lean/releases/download/v0.16.3/hugr-lean-0.16.3-native-source-kit.tar.gz",
+          "sha256": "9de0b81c373679566979e6a040a866098de1b25f1fcb4281beb199acc35dde1a"
+        },
+        "version": "0.16.3",
+        "written_offer_approved": false
+      },
+      "stage_mutations_rejected": 3,
+      "stage_verified": true,
+      "staged_assets": {
+        "hugr-lean-0.16.3-native-source-kit.tar.gz": {
+          "bytes": 141314335,
+          "sha256": "9de0b81c373679566979e6a040a866098de1b25f1fcb4281beb199acc35dde1a"
+        },
+        "hugr-lean-0.16.3.tgz": {
+          "bytes": 2581466,
+          "sha256": "1d2040e6f3499fcc4f63b080ec968422de55125061dc399910f96b03c294cd58"
+        }
+      },
+      "version": "0.16.3",
+      "written_offer_approved": false
+    },
+    "nativePackageProofs": [
+      18006258745,
+      18006208442,
+      18006187335,
+      18005748996,
+      18005738935,
+      18005549242
+    ],
+    "kubectl": [
+      {
+        "id": 18006258745,
+        "tests": 33,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "nativeKubectlInvocations": 0
+      },
+      {
+        "id": 18006208442,
+        "tests": 33,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "nativeKubectlInvocations": 0
+      },
+      {
+        "id": 18006187335,
+        "tests": 33,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "nativeKubectlInvocations": 0
+      },
+      {
+        "id": 18005748996,
+        "tests": 33,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "nativeKubectlInvocations": 0
+      }
+    ],
+    "readableReports": {
+      "archivedCases": 44,
+      "verifiedRecalls": 34,
+      "invocations": 125,
+      "runtimeOverlays": 0,
+      "archiveCounts": {
+        "test-reports": {
+          "total": 12,
+          "summary": 9,
+          "native": 3
+        },
+        "iac-events": {
+          "total": 32,
+          "summary": 18,
+          "native": 14
+        }
+      }
+    },
+    "noise": {
+      "docker/result.json": {
+        "status": "PASS",
+        "cases": 11
+      },
+      "docker/cancellation.json": {
+        "status": "PASS",
+        "cases": 2
+      },
+      "turbo/result.json": {
+        "status": "PASS",
+        "cases": 7
+      }
+    },
+    "gh": {
+      "cases": 49,
+      "mutations": 2,
+      "public": [
+        {
+          "route": "explicit-generic-shell",
+          "baseline": {
+            "bytes": 5079086,
+            "sha256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9",
+            "stderrBytes": 0
+          },
+          "compact": {
+            "bytes": 8631,
+            "sha256": "28cd9764a6826b8372048e0b8b522e29a8583a069c72f028e276ebe356ec76ca",
+            "stderrBytes": 0
+          },
+          "recovery": {
+            "bytes": 5079086,
+            "sha256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9",
+            "byteExact": true
+          },
+          "tokens": {
+            "encoding": "o200k_base @dqbd/tiktoken@1.0.22",
+            "baseline": 2034193,
+            "compact": 3293,
+            "reductionPercent": 99.83811762207421
+          }
+        },
+        {
+          "route": "global-on-configured-shell",
+          "baseline": {
+            "bytes": 5079086,
+            "sha256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9",
+            "stderrBytes": 0
+          },
+          "compact": {
+            "bytes": 8631,
+            "sha256": "d1538c22136bef870bb04b950f09222ab932f6e5b3ceac0e8aa123a5b35fd5da",
+            "stderrBytes": 0
+          },
+          "recovery": {
+            "bytes": 5079086,
+            "sha256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9",
+            "byteExact": true
+          },
+          "tokens": {
+            "encoding": "o200k_base @dqbd/tiktoken@1.0.22",
+            "baseline": 2034193,
+            "compact": 3293,
+            "reductionPercent": 99.83811762207421
+          }
+        }
+      ]
+    },
+    "curl": {
+      "bytes": 324501,
+      "sha256": "0b20c70e67a495849655f98445fda240ced078380c1fb745cdd010da70afdffe",
+      "normal_status": 0,
+      "native_error_status": 22,
+      "killed_collector_status": 137,
+      "exact": [
+        "kill-during-transfer",
+        "kill-after-curl-exit",
+        "pipe",
+        "redirect"
+      ]
+    }
+  },
+  "private_preservation": {
+    "source_and_binary_zip_exact": true,
+    "proof_bundle_original_zips": 20,
+    "private_copy_readback_verified": 4,
+    "files": [
+      {
+        "name": "HuGR-Lean-0.16.3-Q2-native-source-kit-18005087770.zip",
+        "bytes": 141314497,
+        "sha256": "dffc68edcc6e098f6506241310d2e5f60f064f94d2413edcda7037565bc2dec1",
+        "readback_verified": true
+      },
+      {
+        "name": "HuGR-Lean-0.16.3-Q2-package-18007270621.zip",
+        "bytes": 2578771,
+        "sha256": "1c7fd87cfca14e46ee16935db5b172169651dd3f4f0c8f317ed713eed12cd7a3",
+        "readback_verified": true
+      },
+      {
+        "name": "HuGR-Lean-0.16.3-Q2-proof-artifacts.zip",
+        "bytes": 11230945,
+        "sha256": "d8ff5e74e0a89b7027fa4f25d93883248056ac84ed87cfc03fbfecd35c5d2fcf",
+        "readback_verified": true
+      },
+      {
+        "name": "HuGR-Lean-0.16.3-Q2-private-preservation-SHA256.json",
+        "bytes": 6709,
+        "sha256": "cf78bc1f51b860d84bbafee4a2d97af3a7cc0a644af84250907be899e0023523",
+        "readback_verified": true
+      }
+    ],
+    "public_delivery_verified": false
+  },
+  "prior_failed_full": 52178360146,
+  "causal_focal": 52179103045,
+  "initial_relink_preflight": 52176986075,
+  "metadata_extraction_focal": 52177817486,
+  "mcp_registry_validation": 52182530572,
+  "legal_review_approved": false,
+  "publication_blocked": true,
+  "external_model_requests": 0
+}

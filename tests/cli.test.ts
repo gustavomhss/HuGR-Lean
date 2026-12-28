@@ -33,7 +33,8 @@ async function sandbox(t: TestContext, variables: NodeJS.ProcessEnv = {}) {
   });
   function start(args: string[]) {
     const child = spawn(process.execPath, [cli, ...args], { cwd: directory,
-      env: { ...process.env, HOME: directory, USERPROFILE: directory, ...variables }, stdio: ["pipe", "pipe", "pipe"], timeout: 15_000 });
+      // node:test injects its own child-process protocol. Normal host proof must not inherit that test-only setting.
+      env: { ...process.env, NODE_TEST_CONTEXT: undefined, HOME: directory, USERPROFILE: directory, ...variables }, stdio: ["pipe", "pipe", "pipe"], timeout: 15_000 });
     children.push(child);
     const out: Buffer[] = [], err: Buffer[] = [];
     child.stdout.on("data", (chunk: Buffer) => out.push(chunk));
@@ -160,10 +161,20 @@ test("a PATH shell and nested launcher preserve the original SHELL selector", la
 });
 
 test("PATH aliases still run the native shell when launch metadata is missing or Node cannot load the collector", launchHost, async (t) => {
-  const { run } = await sandbox(t, { LC_ALL: "C", SHELL: "/bin/sh", PATH: "/usr/bin:/bin" });
+  const { directory, run } = await sandbox(t, { LC_ALL: "C", SHELL: "/bin/sh", PATH: "/usr/bin:/bin" });
   exact(await run(["launch", "--", "sh", "-c", `printf '%s' "$0"`]), "sh");
   const scrub = `first=\${PATH%%:*}; rest=\${PATH#*:}; exec env -i PATH="$first//:$rest" bash -c 'printf native-shell'`;
   exact(await run(["launch", "--", "/bin/sh", "-c", scrub]), "native-shell");
+  if (process.platform === "linux") {
+    const alias = join(directory, "alias-directory");
+    const symlinkScrub = 'first=${PATH%%:*}; rest=${PATH#*:}; ln -s "$first" "$1"; exec env -i PATH="$1//:$rest" bash -c "printf native-symlink"';
+    exact(await run(["launch", "--", "/bin/sh", "-c", symlinkScrub, "-", alias]), "native-symlink");
+    const distinct = join(directory, "unrelated", "bash");
+    await mkdir(distinct, { recursive: true });
+    await writeFile(join(distinct, "bash"), "#!/bin/sh\nprintf distinct-native\n", { mode: 0o700 });
+    const distinctScrub = 'first=${PATH%%:*}; rest=${PATH#*:}; exec env -i PATH="$first:$1:$rest" bash -c "printf wrong"';
+    exact(await run(["launch", "--", "/bin/sh", "-c", distinctScrub, "-", distinct]), "distinct-native");
+  }
   exact(await run(["launch", "--", "/bin/sh", "-c", `NODE_CHANNEL_FD=bad exec sh -c 'printf native-shell'`]), "native-shell");
   exact(await run(["launch", "--", "/bin/sh", "-c", `NODE_OPTIONS=--no-warnings exec sh -c 'printf "%s" "$0"'`]), "sh");
 });
@@ -186,6 +197,172 @@ test("the Dash entry point preserves Bash startup options supplied by the harnes
     { code: 1, stdout: Buffer.alloc(0), stderr: "" });
   const identity = invoke.replace(JSON.stringify("false; printf survived"), JSON.stringify('printf "%s" "$0"'));
   exact(await run(["launch", "--", process.execPath, "-e", identity]), "bash");
+});
+
+
+// Linux launch aliases must decide native passthrough before a shell or Node
+// bootstrap can consume exported functions, startup options or extra FDs.
+test("launch exported functions remain native without a recovery receipt", { skip: process.platform !== "linux" || !("execve" in process) }, async t => {
+  const variables: NodeJS.ProcessEnv = { SHELL: "/bin/bash", LC_ALL: "C", BASH_ENV: undefined,
+    SHELLOPTS: undefined, BASHOPTS: undefined, NODE_OPTIONS: undefined };
+  const { directory, run } = await sandbox(t, variables);
+  variables.PATH = [directory, dirname(process.execPath), "/usr/bin", "/bin"].join(delimiter);
+  const functionDef = "lean_boundary_probe() { printf '%s' function-sentinel; }; export -f lean_boundary_probe; ";
+  const command = "lean_boundary_probe; printf '%s' ':stdout'; printf '%s' diagnostic >&2; exit 23";
+  for (const route of ["/usr/bin/env bash", '"$SHELL"']) {
+    const body = functionDef + "exec " + route + " -c " + JSON.stringify(command);
+    assert.deepEqual(await run(["launch", "--", "/bin/bash", "-c", body]),
+      { code: 23, stdout: Buffer.from("function-sentinel:stdout"), stderr: "diagnostic" });
+  }
+  // The inherited function wins native Bash resolution over a same-named
+  // executable. Its recognizable output must not be reduced through Node.
+  const fake = join(directory, "cargo");
+  await writeFile(fake, '#!/bin/sh\nprintf unexpected-executable\n', { mode: 0o700 });
+  const quote = (value: string) => "'" + value.replaceAll("'", "'\\''") + "'";
+  const overridden = "cargo() { printf '%s' " + quote(cargo) + "; }; export -f cargo; exec bash -c 'cargo build'";
+  exact(await run(["launch", "--", "/bin/bash", "-c", overridden]), cargo);
+  const store = new RawStore({ directory: join(directory, ".cache", "hugr-lean", "raw") });
+  assert.deepEqual(await store.list(), []);
+  const opts = functionDef + "set -e; export SHELLOPTS; exec bash -c 'lean_boundary_probe; false; printf accidental'";
+  assert.deepEqual(await run(["launch", "--", "/bin/bash", "-c", opts]),
+    { code: 1, stdout: Buffer.from("function-sentinel"), stderr: "" });
+});
+
+test("launch native fallback preserves extra descriptors and executes Bash startup only once", { skip: process.platform !== "linux" || !("execve" in process) }, async t => {
+  const { directory, run } = await sandbox(t, { SHELL: "/bin/bash", LC_ALL: "C", BASH_ENV: undefined, SHELLOPTS: undefined,
+    BASHOPTS: undefined, PATH: [dirname(process.execPath), "/usr/bin", "/bin"].join(delimiter) });
+  const fdfile = join(directory, "descriptor data");
+  const body = "exec 3> \"$1\"; exec bash -c 'printf fd-data >&3; printf out; printf err >&2; exit 19'";
+  assert.deepEqual(await run(["launch", "--", "/bin/bash", "-c", body, "-", fdfile]),
+    { code: 19, stdout: Buffer.from("out"), stderr: "err" });
+  assert.equal(await readFile(fdfile, "utf8"), "fd-data");
+  const startup = join(directory, "startup.sh"), journal = join(directory, "startup-count");
+  await writeFile(startup, "printf '%s\\n' once >> \"$LEAN_STARTUP_JOURNAL\"\n");
+  const invoke = 'export LEAN_STARTUP_JOURNAL="$2"; BASH_ENV="$1" exec bash -c "printf child"';
+  exact(await run(["launch", "--", "/bin/bash", "-c", invoke, "-", startup, journal]), "child");
+  assert.equal(await readFile(journal, "utf8"), "once\n");
+});
+
+test("launch keeps an explicit Node runtime context native rather than capturing", { skip: process.platform !== "linux" || !("execve" in process) }, async t => {
+  const variables: NodeJS.ProcessEnv = { SHELL: "/bin/bash", LC_ALL: "C", NODE_TEST_CONTEXT: "synthetic-context",
+    SHELLOPTS: undefined, BASHOPTS: undefined, NODE_OPTIONS: undefined };
+  const { directory, run } = await sandbox(t, variables);
+  variables.PATH = [directory, dirname(process.execPath), "/usr/bin", "/bin"].join(delimiter);
+  await writeFile(join(directory, "cargo"), "#!/bin/sh\nprintf '%s' '" + cargo + "'\n", { mode: 0o700 });
+  const driver = "const p=require('node:child_process').spawnSync('bash',['-c','cargo build']);process.stdout.write(p.stdout);process.stderr.write(p.stderr);process.exitCode=p.status";
+  exact(await run(["launch", "--", process.execPath, "-e", driver]), cargo);
+  const store = new RawStore({ directory: join(directory, ".cache", "hugr-lean", "raw") });
+  assert.deepEqual(await store.list(), []);
+});
+
+test("launch preserves an inherited ignored signal at the native alias", { skip: process.platform !== "linux" || !("execve" in process) }, async t => {
+  const { run } = await sandbox(t, { SHELL: "/bin/bash", LC_ALL: "C", SHELLOPTS: undefined, BASHOPTS: undefined,
+    PATH: [dirname(process.execPath), "/usr/bin", "/bin"].join(delimiter) });
+  const command = "trap '' PIPE; exec bash -c 'kill -s PIPE $$; printf survived'";
+  exact(await run(["launch", "--", "/bin/bash", "-c", command]), "survived");
+});
+
+test("launch does not select a different executable when its native target loses permission", { skip: process.platform !== "linux" || !("execve" in process) }, async t => {
+  const variables: NodeJS.ProcessEnv = { SHELL: "/bin/bash", LC_ALL: "C", SHELLOPTS: undefined, BASHOPTS: undefined };
+  const { directory, run } = await sandbox(t, variables);
+  variables.PATH = [directory, dirname(process.execPath), "/usr/bin", "/bin"].join(delimiter);
+  const fake = join(directory, "bash"), marker = join(directory, "unexpected-execution");
+  await writeFile(fake, "#!/bin/sh\nprintf unexpected > '" + marker + "'\n", { mode: 0o700 });
+  const driver = `const fs=require("node:fs"); fs.chmodSync(process.argv[1],0o600);
+    const p=require("node:child_process").spawnSync("bash",["-c","printf wrong"],{encoding:"utf8"});
+    process.stdout.write(JSON.stringify({status:p.status,stdout:p.stdout,denied:/Permission denied/i.test(p.stderr||""),executed:fs.existsSync(process.argv[2])}));`;
+  const result = await run(["launch", "--", process.execPath, "-e", driver, fake, marker]);
+  assert.equal(result.code, 0, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout.toString()), {status:126,stdout:"",denied:true,executed:false});
+});
+
+// Review fixtures inject POSIX bytes and custom argv0 only AFTER the Node
+// launch command has replaced itself. The same fixture runs on installed tarballs.
+const linuxReviewHost = { skip: process.platform !== "linux" || !("execve" in process) };
+async function reviewSandbox(t: TestContext) {
+  const variables: NodeJS.ProcessEnv = { SHELL: "/bin/bash", LC_ALL: "C.UTF-8", SHELLOPTS: undefined,
+    BASHOPTS: undefined, BASH_ENV: undefined, NODE_OPTIONS: undefined, NODE_ENV: undefined };
+  const { directory, run } = await sandbox(t, variables);
+  variables.PATH = [directory, dirname(process.execPath), "/usr/bin", "/bin"].join(delimiter);
+  await writeFile(join(directory, "cargo"), "#!/usr/bin/python3\nimport os,sys\nopen(os.environb[b'LEAN_BYTE_RECORD'],'wb').write(os.environb[b'LEAN_BYTE_PROBE'])\nsys.stdout.buffer.write(" +
+    JSON.stringify(cargo) + ".encode('utf-8'))\n", { mode: 0o700 });
+  const store = new RawStore({ directory: join(directory, ".cache", "hugr-lean", "raw") });
+  async function observe(which: string, arm = "launch") {
+    const record = join(directory, "record");
+    await rm(record, { force: true });
+    const r = await run(["launch","--","/usr/bin/python3",join(root,"scripts/agent-tasks/lean-launch-bats/review-regressions.py"),
+      "--inner",which,arm,directory]);
+    assert.equal(r.code,0,r.stderr); assert.equal(r.stderr,"");
+    const row = JSON.parse(r.stdout.toString()) as {status: number | "timeout", stdout: string, stderr: string};
+    return { code: row.status, stdout: Buffer.from(row.stdout,"hex"), stderr: Buffer.from(row.stderr,"hex"),
+      record: await readFile(record).catch(() => undefined) };
+  }
+  return { observe, store };
+}
+
+test("launch validates native environment bytes before Node", linuxReviewHost, async t => {
+  const { observe, store } = await reviewSandbox(t);
+  const invalid = [[0xff],[0xc0,0xaf],[0xed,0xa0,0x80],[0xf4,0x90,0x80,0x80],[0xe2,0x82]];
+  for (const [i, bytes] of invalid.entries()) {
+    const raw = await observe("invalid-"+i,"raw");
+    assert.deepEqual(raw.record,Buffer.from(bytes));
+    assert.deepEqual(await observe("invalid-"+i),raw);
+    assert.deepEqual(raw.stdout,Buffer.from(cargo));
+  }
+  assert.deepEqual(await store.list(),[]);
+  const valid = await observe("valid-utf8","raw");
+  const reduced = await observe("valid-utf8");
+  assert.equal(reduced.code,0); assert.deepEqual(reduced.stdout,Buffer.from(summary));
+  assert.deepEqual(reduced.record,valid.record);
+  const records = await store.list(); assert.equal(records.length,1);
+  assert.equal(await store.get(records[0]!.id),cargo);
+});
+
+test("launch rejects duplicate native environment names before Node", linuxReviewHost, async t => {
+  const { observe, store } = await reviewSandbox(t);
+  const raw = await observe("duplicate-env","raw");
+  assert.equal(raw.code,0);
+  assert.deepEqual(await observe("duplicate-env"),raw);
+  assert.deepEqual(raw.stdout,Buffer.from(cargo));
+  assert.deepEqual(await store.list(),[]);
+});
+
+test("launch permits production data but keeps other Node startup settings native", linuxReviewHost, async t => {
+  const { observe, store } = await reviewSandbox(t);
+  for (const name of ["node-options","node-context"]) {
+    assert.deepEqual(await observe(name),await observe(name,"raw"));
+    assert.deepEqual(await store.list(),[]);
+  }
+  const raw = await observe("production","raw"), reduced = await observe("production");
+  assert.equal(reduced.code,0); assert.deepEqual(reduced.stdout,Buffer.from(summary));
+  assert.deepEqual(reduced.record,raw.record);
+  const records = await store.list(); assert.equal(records.length,1);
+  assert.equal(await store.get(records[0]!.id),cargo);
+});
+
+test("launch preserves custom SHELL argv0 and login identity", linuxReviewHost, async t => {
+  const { observe, store } = await reviewSandbox(t);
+  for (const name of ["custom-argv0","login-argv0","ordinary-argv0","invalid-argv"]) {
+    const raw = await observe(name,"raw");
+    assert.equal(raw.code,0); assert.equal(raw.stderr.length,0);
+    assert.deepEqual(await observe(name),raw);
+  }
+  assert.deepEqual(await store.list(),[]);
+});
+
+test("metadata-free launch skips helper file aliases without dropping distinct PATH directories", linuxReviewHost, async t => {
+  const { observe, store } = await reviewSandbox(t);
+  for (const name of ["file-alias","distinct-target","empty-path-component","text-exec","long-path-component","long-path-with-file-alias","long-path-no-cwd","long-path-with-file-alias-no-cwd","denied-then-genuine"]) {
+    const raw = await observe(name,"raw");
+    assert.equal(raw.code,0);
+    assert.deepEqual(await observe(name),raw);
+  }
+  const deniedRaw = await observe("denied-path","raw"), denied = await observe("denied-path");
+  assert.equal(deniedRaw.code,126); assert.equal(denied.code,126); assert.equal(denied.stdout.length,0);
+  assert.match(deniedRaw.stderr.toString(),/Permission denied/); assert.match(denied.stderr.toString(),/Permission denied/);
+  const none = await observe("aliases-only");
+  assert.equal(none.code,127); assert.equal(none.stdout.length,0);
+  assert.deepEqual(await store.list(),[]);
 });
 
 test("compiled version and doctor report package facts from an isolated cwd", async (t) => {

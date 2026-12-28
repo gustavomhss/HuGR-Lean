@@ -1,0 +1,49 @@
+{
+  "nonce": "integration-Q4",
+  "base": "d0518999bdf4c6414a072c5cf52c20af04e8bb92",
+  "launch": "3ace7d758b99fe059ab63ad387ec1e0e2f16fe21",
+  "curl": "927ddc49b2a1d289b245a507883705692cb18564",
+  "preflight": 52164945153,
+  "failed_q1": 52165434590,
+  "main_only_solver": 52165748602,
+  "universe_solver": 52165864872,
+  "exact_toolchain_lock": {
+    "schema": 1,
+    "release": "noble",
+    "libc": "glibc 2.39",
+    "revisions": {
+      "glibc": "2.39-0ubuntu8.14",
+      "gcc-13": "13.3.0-6ubuntu2~24.04.2",
+      "binutils": "2.42-4ubuntu2.12"
+    },
+    "notices": {
+      "glibc": "https://ubuntu.com/security/notices/USN-9923-1",
+      "gcc-13": "https://ubuntu.com/security/notices/USN-9787-1",
+      "binutils": "https://ubuntu.com/security/notices/USN-9794-1"
+    },
+    "components": {
+      "x64": [
+        "main",
+        "universe"
+      ],
+      "arm64": [
+        "main"
+      ]
+    },
+    "solver_dependencies": {
+      "x64": {
+        "libobjc-13-dev": "gcc-13"
+      },
+      "arm64": {}
+    }
+  },
+  "scope": "same full canonical qualification; exact YAML caller preflight 6/6 plus smoke green; preserve Q3; no publication",
+  "publication": false,
+  "prior_q2": 52166080337,
+  "ambient_diagnostic": 52167684031,
+  "correction_commit": "cf74c81d30a476a83a573d5ba55a76d838bbfd6c",
+  "prior_q3": 52169961545,
+  "exact_caller_preflight": 52170284522,
+  "verified_release_checks_blob": "20d198a8bfda5b1de2a15ef795d8769aa2d24b3c",
+  "verified_release_checks_sha256": "eca245f0249889d3ebe5fd3654852da103b8cc744623cf11fabca0487c2608b3"
+}

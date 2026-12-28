@@ -1,0 +1,27 @@
+name: Native launch distribution rehearsal (never publish)
+on:
+  push:
+    branches: [codex/lean-launch-multiplatform-distribution]
+    paths: ['docs/benchmark/lean-launch-distribution/qualification.request.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    uses: ./.github/workflows/native-launch-build.yml
+    with:
+      candidate_sha: ${{ github.sha }}
+  pack:
+    needs: build
+    uses: ./.github/workflows/native-launch-pack.yml
+    with:
+      candidate_sha: ${{ github.sha }}
+  consumers:
+    needs: pack
+    uses: ./.github/workflows/native-launch-consumers.yml
+    with:
+      candidate_sha: ${{ github.sha }}
+      archive_name: ${{ needs.pack.outputs.archive_name }}
+      archive_sha256: ${{ needs.pack.outputs.archive_sha256 }}
+      version: ${{ needs.pack.outputs.version }}
+      linux_only: false

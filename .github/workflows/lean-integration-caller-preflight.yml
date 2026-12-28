@@ -1,0 +1,89 @@
+name: Integrated candidate exact YAML caller preflight
+on:
+  push:
+    branches: [codex/lean-integrated-release-candidate]
+    paths: ['docs/benchmark/lean-integration/caller-preflight.request.json']
+permissions:
+  contents: read
+jobs:
+  exact-caller:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Authenticate same native security inputs and prepare exact source smoke
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/toolchain_pin.py --arch x64 --out "$RUNNER_TEMP/preflight-pin.json"
+          npm run build
+      - name: Read actual canonical YAML entrypoints and qualify them without transcription
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/fd-check.c" <<'C'
+          #define _GNU_SOURCE
+          #include <dirent.h>
+          #include <fcntl.h>
+          #include <stdio.h>
+          #include <stdlib.h>
+          #include <string.h>
+          int main(int argc,char **argv) {
+            if(argc!=2) return 2;
+            DIR *d=opendir("/proc/self/fd");if(!d)return 2;
+            int own=dirfd(d), extras=0;struct dirent *e;
+            while((e=readdir(d))) {
+              char *end;long fd=strtol(e->d_name,&end,10);
+              if(e->d_name!=end&&!*end&&fd>2&&fd!=own) extras++;
+            }
+            closedir(d);
+            int fd3=fcntl(3,F_GETFD)>=0,fd142=fcntl(142,F_GETFD)>=0;
+            printf("FD CHECK extra=%d fd3=%d fd142=%d\n",extras,fd3,fd142);
+            if(!strcmp(argv[1],"ambient"))return fd3&&fd142?0:3;
+            if(!strcmp(argv[1],"ordinary"))return extras==0?0:4;
+            return 2;
+          }
+          C
+          /usr/bin/cc -Wall -Wextra -Werror "$RUNNER_TEMP/fd-check.c" -o "$RUNNER_TEMP/fd-check"
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import hashlib, pathlib, re, shlex, sys, textwrap
+          root=pathlib.Path(sys.argv[1]);p=pathlib.Path(".github/workflows/release-checks.yml")
+          raw=p.read_text();assert raw.count("/proc/$$/fd/")==2 and "/proc/$/fd/" not in raw
+          print("CANONICAL YAML SHA256",hashlib.sha256(p.read_bytes()).hexdigest())
+          def get(name,cmd):
+              begin="      - name: "+name+"\n        if: runner.os == 'Linux'\n        run: |\n"
+              assert raw.count(begin)==1
+              tail=raw.split(begin)[1];body=[]
+              for line in tail.splitlines():
+                  if not line.startswith("          "):break
+                  body.append(line)
+              block=textwrap.dedent("\n".join(body))+"\n"
+              marker="' ordinary-ci-test-caller "+cmd+"\n"
+              assert block.endswith(marker) and block.count(marker)==1 and block.count("/proc/$$/fd/")==1
+              return block,marker
+          general,gmark=get("General product partition (ordinary Linux test caller)","node scripts/ci-test-partition.mjs general")
+          smoke,smark=get("Source archive smoke (ordinary Linux test caller)","npm run smoke")
+          pattern=r"^(one process can group a child search with global activation off and no parent changes|process launch distinguishes selected shells from absolute bypass and preserves consumer bytes|launch activates both inherited SHELL and PATH shell lookup while retaining failures|agent check distinguishes a real grouped shell search from enablement alone|launch native fallback preserves extra descriptors and executes Bash startup only once|Git rules follow worktrees, exact branches, repository changes and native output)$"
+          def substitute(block,marker,args):
+              return block[:-len(marker)]+"' ordinary-ci-test-caller "+shlex.join(args)+"\n"
+          files={
+              "actual-general-fd.sh":substitute(general,gmark,[str(root/"fd-check"),"ordinary"]),
+              "actual-smoke-fd.sh":substitute(smoke,smark,[str(root/"fd-check"),"ordinary"]),
+              "actual-general-focal.sh":substitute(general,gmark,["node","--import","tsx","--test","--test-concurrency=2","--test-name-pattern",pattern,"tests/activation-lifecycle.test.ts","tests/cli.test.ts"]),
+              "actual-smoke.sh":smoke,
+          }
+          for name,body in files.items():
+              (root/name).write_text(body)
+              print("EXTRACTED ENTRYPOINT",name,hashlib.sha256(body.encode()).hexdigest())
+          PY
+          # Inject both known extra descriptors only in this private diagnostic child.
+          # The actual extracted YAML child must close them, without changing env.
+          for proof in actual-general-fd.sh actual-smoke-fd.sh actual-general-focal.sh actual-smoke.sh; do
+            bash -n "$RUNNER_TEMP/$proof"
+            bash -euc 'exec 3>&1; exec 142>&1; "$1/fd-check" ambient; exec bash -euo pipefail "$1/$2"' proof "$RUNNER_TEMP" "$proof"
+          done
+          git diff --exit-code -- src/ tests/

@@ -181,8 +181,21 @@ jobs:
         run: |
           set -euo pipefail
           export EVIDENCE_DIR="$RUNNER_TEMP/native-evidence"
-          node scripts/gh-actions-generic-capture-smoke.mjs
-          node scripts/gh-actions-generic-mutation-probe.mjs
+          # A normal GH capture fixture must not inherit unrelated runner FIFOs.
+          # Deliberate extra descriptor/pipe/signal controls in the script remain native.
+          ordinary() {
+            bash -euc '
+              for path in /proc/$$/fd/[0-9]*; do
+                fd=${path##*/}
+                [[ "$fd" =~ ^[0-9]+$ ]] || exit 9
+                case "$fd" in 0|1|2) continue ;; esac
+                if [ -e "$path" ]; then exec {fd}>&-; fi
+              done
+              exec "$@"
+            ' ordinary-ci-test-caller "$@"
+          }
+          ordinary node scripts/gh-actions-generic-capture-smoke.mjs
+          ordinary node scripts/gh-actions-generic-mutation-probe.mjs
       - name: Provision pinned real GitHub CLI and tokenizer
         if: matrix.lane == 'gh-generic'
         run: |
@@ -201,8 +214,19 @@ jobs:
         run: |
           set -euo pipefail
           export EVIDENCE_DIR="$RUNNER_TEMP/native-evidence"
-          node scripts/gh-actions-generic-public-proof.mjs
-          node scripts/gh-actions-generic-public-proof.mjs --global
+          ordinary() {
+            bash -euc '
+              for path in /proc/$$/fd/[0-9]*; do
+                fd=${path##*/}
+                [[ "$fd" =~ ^[0-9]+$ ]] || exit 9
+                case "$fd" in 0|1|2) continue ;; esac
+                if [ -e "$path" ]; then exec {fd}>&-; fi
+              done
+              exec "$@"
+            ' ordinary-ci-test-caller "$@"
+          }
+          ordinary node scripts/gh-actions-generic-public-proof.mjs
+          ordinary node scripts/gh-actions-generic-public-proof.mjs --global
       - name: Pinned kubectl client and captured fixture identity
         if: matrix.lane == 'kubectl'
         env:

@@ -1,0 +1,26 @@
+{
+  "schema": "lean-launch-distribution-qualification-v1",
+  "base": "44e53dff5ae2c856fc014070f2296b013c82a563",
+  "runtime_candidate": "9205f7bae3e220c1c4fca82b820d529d511dbcaa",
+  "preflight_run": 52161298715,
+  "focal_run": 52161795907,
+  "alpine": "node@sha256:5539840ce9d013fa13e3b9814c9353024be7ac75aca5db6d039504a56c04ea59",
+  "archs": [
+    "x64",
+    "arm64"
+  ],
+  "libc": "glibc 2.39",
+  "consumer_lanes": [
+    "linux-x64",
+    "linux-arm64",
+    "macos-intel",
+    "macos-arm64",
+    "windows-x64",
+    "alpine-x64"
+  ],
+  "publication": false,
+  "new_model_calls": 0,
+  "revision": 2,
+  "prior_run": 52162910080,
+  "change": "ARM64 GNU ld synthetic-stub provenance and deduplicated exact source materialization"
+}

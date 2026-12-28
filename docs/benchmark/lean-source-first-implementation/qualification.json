@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "base_pr": 341,
+  "base": "d87263f6d78d1d2d90fe741739294fb15d4b7a49",
+  "verified_gate": "4c66eb5ae7bb70fd8d0c852d168ff077d1769ca1",
+  "runs": [
+    {
+      "id": 52198274262,
+      "head": "c51ebfdfef164396f616747bafd3c6b7abeb3e0d",
+      "job": 161413854396,
+      "status": "completed",
+      "conclusion": "success",
+      "offline_groups": 7
+    },
+    {
+      "id": 52198788304,
+      "head": "4c66eb5ae7bb70fd8d0c852d168ff077d1769ca1",
+      "job": 161415507570,
+      "status": "completed",
+      "conclusion": "success",
+      "offline_groups": 8
+    }
+  ],
+  "scope": "inactive reference and deterministic offline tests; no live tag workflow or publication",
+  "review": "Independent Astra review: both P2s resolved, no other concrete P0–P2 in inactive scope",
+  "publication_blocked": true,
+  "approved_legal_terms": false,
+  "public_release_verified": false,
+  "npm_publication": false
+}

@@ -1,0 +1,35 @@
+name: Source-first inactive implementation contract (no publication)
+on:
+  push:
+    branches: [codex/lean-source-first-release-implementation]
+    paths: ['docs/benchmark/lean-source-first-implementation/rehearsal.request.json']
+permissions:
+  contents: read
+jobs:
+  inactive-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: No product/shipped metadata/release workflow changes
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor d87263f6d78d1d2d90fe741739294fb15d4b7a49 HEAD
+          git diff --exit-code d87263f6d78d1d2d90fe741739294fb15d4b7a49 HEAD -- src tests package.json package-lock.json server.json LICENSE NOTICE README.md CHANGELOG.md .github/workflows/release.yml .github/workflows/release-checks.yml .github/workflows/release-native-checks.yml .github/workflows/mcp-registry.yml scripts/build.mjs scripts/release-tag.mjs scripts/npm-registry-readback.sh scripts/verify-release-archive.py
+          test "$(git diff --name-only d87263f6d78d1d2d90fe741739294fb15d4b7a49 HEAD -- .github/workflows)" = .github/workflows/lean-source-first-implementation-rehearsal.yml
+          test ! -e .github/native-source-release-approval.json
+          grep -F 'Separate reviewed durable delivery is required before any publication.' .github/workflows/release.yml
+          grep -Fx '          exit 1' .github/workflows/release.yml
+      - name: Offline exact receipts and synthetic guard controls, YAML and shell syntax only
+        run: |
+          set -euo pipefail
+          python3 -c 'import yaml'
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_contract_test.py
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run structure && npm run typecheck

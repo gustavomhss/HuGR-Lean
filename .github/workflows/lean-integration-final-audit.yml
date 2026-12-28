@@ -1,0 +1,116 @@
+name: Independent readback of exact Q4 integration and corrected GH lane
+on:
+  push:
+    branches: [codex/lean-integrated-release-candidate]
+    paths: ['docs/benchmark/lean-integration/audit.request.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CANDIDATE: 7d453d21beff54495fefcc7608038e0966611bbc
+      SOURCE_RUN: "52170457194"
+      ARCHIVE_SHA: 379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify frozen source and actual future GH fixture caller bytes
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$CANDIDATE" HEAD
+          git diff --exit-code "$CANDIDATE" HEAD -- src/ tests/ package.json package-lock.json CHANGELOG.md NOTICE README.md fixtures/ scripts/build.mjs scripts/pack-release-candidate.sh scripts/curl-terminal-sigkill-smoke.py scripts/gh-actions-generic-capture-smoke.mjs scripts/gh-actions-generic-mutation-probe.mjs scripts/gh-actions-generic-public-proof.mjs .github/workflows/release-checks.yml .github/workflows/native-launch-build.yml .github/workflows/native-launch-pack.yml .github/workflows/native-launch-consumers.yml .github/workflows/release.yml
+          python3 - <<'PY'
+          import hashlib,pathlib,re
+          p=pathlib.Path(".github/workflows/release-native-checks.yml")
+          q=pathlib.Path(".github/workflows/lean-integration-gh-caller-diagnostic.yml")
+          def wrappers(body):
+              return re.findall(r"^          ordinary\(\) \{\n.*?^          \}\n",body,re.M|re.S)
+          s,t=wrappers(p.read_text()),wrappers(q.read_text())
+          assert len(s)==len(t)==2 and s[0]==s[1]==t[0]==t[1]
+          assert s[0].count("/proc/$$/fd/")==1 and "/proc/$/fd/" not in p.read_text()
+          for line in ("ordinary node scripts/gh-actions-generic-capture-smoke.mjs","ordinary node scripts/gh-actions-generic-mutation-probe.mjs","ordinary node scripts/gh-actions-generic-public-proof.mjs","ordinary node scripts/gh-actions-generic-public-proof.mjs --global"):
+              assert p.read_text().splitlines().count("          "+line)==1
+          print("EXACT GH CALLER WRAPPER",hashlib.sha256(s[0].encode()).hexdigest(),"CANONICAL YAML",hashlib.sha256(p.read_bytes()).hexdigest())
+          PY
+      - name: Snapshot completed source and corrected-lane identities and general counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          a="$RUNNER_TEMP/audit"; mkdir -p "$a/logs"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" > "$a/run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/jobs?per_page=100" > "$a/jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/artifacts?per_page=100" > "$a/artifacts.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52174095477" > "$a/gh-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52174095477/jobs?per_page=100" > "$a/gh-jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52174095477/artifacts?per_page=100" > "$a/gh-artifacts.json"
+          for spec in linux:161324198300 mac:161324198269 windows:161324198313 retained:161324198349; do
+            lane=${spec%%:*}; id=${spec#*:}
+            gh run view "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --job "$id" --log > "$a/logs/$lane.txt"
+          done
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52170457194
+          name: native-launch-helper-x64-1
+          path: ${{ runner.temp }}/audit/builders/native-launch-helper-x64
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52170457194
+          name: native-launch-helper-arm64-1
+          path: ${{ runner.temp }}/audit/builders/native-launch-helper-arm64
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52170457194
+          name: native-launch-source-index-1
+          path: ${{ runner.temp }}/audit/source-index
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52170457194
+          name: native-launch-source-kit-1
+          path: ${{ runner.temp }}/audit/source-kit
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52170457194
+          name: lean-release-7d453d21beff54495fefcc7608038e0966611bbc-1
+          path: ${{ runner.temp }}/audit/release-package
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52170457194
+          pattern: native-consumer-*-1
+          merge-multiple: false
+          path: ${{ runner.temp }}/audit/consumers
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52170457194
+          pattern: native-closed-*-52170457194-1
+          merge-multiple: false
+          path: ${{ runner.temp }}/audit/native
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52174095477
+          name: q4-exact-gh-caller-evidence-52174095477
+          path: ${{ runner.temp }}/audit/gh-corrected
+      - name: Verify every retained archive receipt, source kit and corrected lane
+        run: |
+          set -euo pipefail
+          python3 scripts/verify-release-archive.py "$RUNNER_TEMP/audit/release-package" "$CANDIDATE" 0.16.2 "$ARCHIVE_SHA"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/integration_audit.py --root "$RUNNER_TEMP/audit" --candidate "$CANDIDATE" --digest "$ARCHIVE_SHA" --run "$SOURCE_RUN" --out "$RUNNER_TEMP/integration-audit.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: integration-audit-q4-52170457194
+          path: ${{ runner.temp }}/integration-audit.json
+          retention-days: 30
+          if-no-files-found: error

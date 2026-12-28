@@ -42,6 +42,28 @@ only the local stdio entry. It never publishes npm packages. Repeating this
 step accepts an identical active record. Confirm the exact registry version
 and run the advertised command before updating the distribution ledger.
 
+## 0.16.3 — 2026-12-27 (candidate, unpublished)
+
+Preserve the native process boundary for exported Bash functions, opaque
+inherited data and custom shell identity; use exact native fallback when
+the preserving launcher is unavailable or the caller cannot be admitted.
+One canonical archive carries Linux x64 and ARM64 glibc 2.39 helpers;
+unsupported libc/architecture remains native. Existing macOS and Windows
+routes are unchanged.
+
+The original HuGR-Lean code remains MIT licensed. Linux static helper
+components remain under their applicable third-party license and exception
+terms; see `NOTICE` and the packaged per-architecture notices.
+
+For distributed copies of this release, the
+[corresponding source and relink kit](https://github.com/gustavomhss/HuGR-Lean/releases/download/v0.16.3/hugr-lean-0.16.3-native-source-kit.tar.gz)
+and [SHA-256 checksum](https://github.com/gustavomhss/HuGR-Lean/releases/download/v0.16.3/hugr-lean-0.16.3-native-source-kit.tar.gz.sha256)
+are offered alongside the binary on this version's release. The written offer
+in NOTICE identifies HUMAN GUARDRAIL LTDA as distributor and provides
+no-charge electronic fulfillment of the materials under the applicable terms.
+See [native delivery preparation](benchmark/lean-release-preparation/protocol.md).
+The release workflow's hold remains active pending separate authorization.
+
 ## Current publication — 0.16.2
 
 The [publication receipt](DISTRIBUTION.md#published-0162--artifact-identity)
@@ -765,3 +787,9 @@ returned `E401` during this delivery. Registry availability is not implied by ta
 See COVERAGE.md and OPENCODE.md. Profiles use complete admitted native grammars; failures,
 unknown output, truncation, overlap or invalid evidence keep original. Real-host proof applies to
 the tested route/version/platform; CI proves the package/core/CLI/storage paths it executes.
+
+## Native launch distribution follow-up (unpublished)
+
+The single closed npm archive is assembled from independent native Linux x64 and arm64 builders; no consumer rebuild or install script is permitted. `native-launch-build.yml` binds the actual static link/object to exact architecture, Ubuntu package/source versions, licenses and corresponding source/relink kit. `native-launch-pack.yml` assembles and verifies both native subtrees, notices and source-kit identity, then uses the same closed pack script. `native-launch-consumers.yml` checks the same tarball SHA on Linux x64/arm64, macOS Intel/ARM, Windows standalone and pinned Alpine/musl fallback. Unsupported libc/architecture does not acquire process-launch activation. This is a bounded qualified matrix, not a general libc/security guarantee.
+
+Static linking introduces corresponding-source obligations. The source/relink kit includes exact Ubuntu source packages and patches, actual generated C/object/link map, linked input/toolchain versions, notices and relink instructions. Its temporary Actions retention is not durable distribution. Before any release, the owner must arrange a reviewed durable source/relink delivery route for **all** publication channels, preserve the exact kit/source identity, and qualify that delivery. The draft release job deliberately stops before trusted publishing until a separate approved change supplies that route. Do not remove the hold solely because CI/source retrieval passed. See [glibc LGPL §6](https://sourceware.org/glibc/manual/2.39/html_mono/libc.html) and [GCC runtime exception](https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html); actual linked package notices govern their material. No claim of legal compliance or blanket MIT relicensing.

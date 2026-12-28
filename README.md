@@ -11,7 +11,7 @@ run? Use [selective recall](#inspect-a-saved-report) to get just that result.
 You can also search for text, read the lines around an error, rank the slowest
 tests or retrieve the entire log byte for byte.
 
-With Lean 0.16.2, set `id` to the ID from `filter --receipt`. Use it to
+With Lean 0.16.3, set `id` to the ID from `filter --receipt`. Use it to
 query the same saved report until it expires. The first command below returns
 just the result for test 41 in the [example log](https://humangr.com/reference/engineering/lean-site-example/original.log).
 
@@ -38,6 +38,8 @@ reasoning, replies and follow-up calls are outside that measurement.
 
 [Try Lean](#try-lean) · [MCP recall](#mcp-recall) · [Run with Lean](#run-with-lean) · [Enable Lean](#enable-lean) · [Check your agent](#check-your-agent) · [Compare the outputs](https://humangr.com/orchestra/lean#showcase) · [Tool output benchmarks](#tool-output-benchmarks)
 
+[Linux native helper licenses and corresponding source](#license-and-corresponding-source).
+
 The conservative filter keeps failed commands and unrecognized output intact.
 It only replaces output when the result is smaller and preserves the evidence
 required by each supported format.
@@ -45,7 +47,7 @@ Native filtering operates at the process boundary: one Lean wrapper, unchanged c
 no coding-agent hook, adapter or permission-policy changes. An unqualified output boundary
 keeps the original bytes. See the [native process contract](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/NATIVE-PROCESS-CONTRACT.md).
 
-**Lean 0.16.2 · local storage.** Before showing a shorter view, Lean must
+**Lean 0.16.3 · local storage.** Before showing a shorter view, Lean must
 be able to recover the original. The CLI saves changed reports in plaintext by
 default, including output piped into `filter`. The default retention period is
 **72 hours**. Set `HUGR_LEAN_RAW_TTL_HOURS=24` for one day, `168` for a week
@@ -56,7 +58,8 @@ If you’re upgrading from 0.13.0, standalone `filter` now saves the original wh
 
 ## Try Lean
 
-The examples pin the published package [hugr-lean@0.16.2](https://www.npmjs.com/package/hugr-lean/v/0.16.2).
+The examples below pin `hugr-lean@0.16.3`. See the
+[npm version page](https://www.npmjs.com/package/hugr-lean/v/0.16.3) for availability.
 To look up individual tests later, see [Inspect a saved report](#inspect-a-saved-report).
 Deleting the demo directory leaves the originals in Lean’s local recovery store
 until they expire or you explicitly remove them.
@@ -68,7 +71,7 @@ The demo keeps the optional JSON receipt on stderr separate from the summary.
 An agent can keep the ID locally and send only the requested rows to the model.
 
 **Why TAP?** Since Node 23, captured test output defaults to [`spec`](https://nodejs.org/docs/latest-v24.x/api/test.html#test-reporters).
-Lean 0.16.2 supports both formats. This example requests TAP so Node 22
+Lean 0.16.3 supports both formats. This example requests TAP so Node 22
 and newer print the same markers. To use the default format on Node 24
 or 26, expand the spec example below.
 
@@ -82,7 +85,7 @@ install and leaves your shell startup files unchanged.
   work=$(mktemp -d) && cd "$work" || exit 1
   printf '%s\n' 'const test = require("node:test")' \
     'for (let i=1; i<=6; i++) test("checkout " + i, () => {})' > demo.cjs
-  lean() { npx --yes hugr-lean@0.16.2 "$@"; }
+  lean() { npx --yes hugr-lean@0.16.3 "$@"; }
   for run in pass fail; do
     code=0
     node --test --test-reporter=tap demo.cjs > "$run.log" || code=$?
@@ -130,7 +133,7 @@ Look for `ℹ pass 6`, `Failure unchanged`, the third test and `Original verifie
   work=$(mktemp -d) && cd "$work" || exit 1
   printf '%s\n' 'const test = require("node:test")' \
     'for (let i=1; i<=6; i++) test("checkout " + i, () => {})' > demo.cjs
-  lean() { npx --yes hugr-lean@0.16.2 "$@"; }
+  lean() { npx --yes hugr-lean@0.16.3 "$@"; }
   for run in pass fail; do
     code=0
     node --test demo.cjs > "$run.log" || code=$?
@@ -156,7 +159,7 @@ Look for `ℹ pass 6`, `Failure unchanged`, the third test and `Original verifie
 )
 ```
 
-Lean 0.16.2 also accepts `node --test --test-reporter=spec`. It keeps
+Lean 0.16.3 also accepts `node --test --test-reporter=spec`. It keeps
 all eight summary lines for complete, flat runs of silent passes. Failures,
 diagnostics, nested suites, skipped tests and TODOs keep the whole report.
 
@@ -170,7 +173,7 @@ For Windows, use the [PowerShell example](https://humangr.com/orchestra/lean#try
 
 ```sh
 printf '%s\n' 'example.txt:1:lean-demo alpha' 'example.txt:2:lean-demo beta' |
-  npx --yes hugr-lean@0.16.2 filter \
+  npx --yes hugr-lean@0.16.3 filter \
     --command 'rg -n --with-filename lean-demo example.txt' --exit-code 0 --complete
 ```
 
@@ -478,7 +481,7 @@ tool response alone cannot predict total task usage.
 
 | Setup | Supported route |
 | --- | --- |
-| macOS or Linux with Bash or Zsh | Native activation with Node.js 22.15+. Coverage depends on the command and capture route. |
+| macOS or Linux with Bash or Zsh | Native activation with Node.js 22.15+. Coverage depends on the command and capture route. Process-scoped Linux `launch` requires a matching x64/arm64 glibc 2.39 helper; other or unidentified hosts run natively without that activation. |
 | Kubernetes Pod JSON (native `kubectl`) | Linux only. During `hugr-lean on`, the system C compiler at `/usr/bin/cc` must build the static launchers. If the compiler is missing or the build fails, `kubectl` keeps its original output. |
 | Standalone CLI or library on Linux, macOS or Windows | Use Node.js 22+ with `hugr-lean filter` or `hugr-lean/core` on captured output. Native shell activation is available on macOS and Linux. |
 | Coding agent on macOS or Linux | A compatible shell integration can filter supported output. Check the shell, command and output streams for that route. For example, ordinary non-interactive GitHub CLI calls directly from Codex or OpenCode keep their original output. |
@@ -521,8 +524,9 @@ views such as a grouped path with every match need no separate file. The
 
 ## MCP recall
 
-Lean exposes saved logs to a trusted local MCP client. Find
-`io.github.gustavomhss/hugr-lean` in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.gustavomhss%2Fhugr-lean/versions/0.16.2).
+Lean exposes saved logs to a trusted local MCP client. Its registry identity is
+`io.github.gustavomhss/hugr-lean`; see the
+[previous verified MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.gustavomhss%2Fhugr-lean/versions/0.16.2).
 You can also find [HuGR Lean on Glama](https://glama.ai/mcp/servers/gustavomhss/HuGR-Lean).
 
 Run the server on the same machine and under the same user account as the CLI
@@ -532,18 +536,21 @@ read logs on your computer.
 For local setup without a global install, add this stdio server to a client
 that supports `mcpServers`. Keep any other servers in your configuration.
 
+The configuration below pins `hugr-lean@0.16.3`. The official MCP Registry listing
+is updated separately after the exact npm artifact is verified.
+
 ```json
 {
   "mcpServers": {
     "lean": {
       "command": "npx",
-      "args": ["--yes", "hugr-lean@0.16.2", "mcp"]
+      "args": ["--yes", "hugr-lean@0.16.3", "mcp"]
     }
   }
 }
 ```
 
-With Lean 0.16.2 installed, use `hugr-lean` as the command and `["mcp"]` as
+With Lean 0.16.3 installed, use `hugr-lean` as the command and `["mcp"]` as
 the arguments. The server waits for requests on stdin.
 The server exposes one tool, **`lean_recall`**. It starts only when invoked.
 Shell activation, the standalone CLI and the OpenCode plugin work independently.
@@ -780,6 +787,25 @@ release CI; neither invokes a live model provider as part of retained validation
 See [CONTRIBUTING.md](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), and [NOTICE](NOTICE)
 for development, version history, and third-party fixture provenance.
 
-## License
+## License and corresponding source
 
-MIT. See [LICENSE](LICENSE).
+The original HuGR-Lean source is MIT licensed; see [LICENSE](LICENSE).
+The Linux static native helpers incorporate GNU libc and GCC runtime/startup
+material under their respective third-party license terms. See [NOTICE](NOTICE)
+and the per-architecture copyright and license texts in
+`licenses/native-launch/`. You may modify the combined native helper for your
+own use and reverse engineer it to debug those modifications.
+
+For released copies of HuGR-Lean 0.16.3:
+
+- [Download the exact corresponding source and relink kit](https://github.com/gustavomhss/HuGR-Lean/releases/download/v0.16.3/hugr-lean-0.16.3-native-source-kit.tar.gz).
+- [SHA-256 checksum](https://github.com/gustavomhss/HuGR-Lean/releases/download/v0.16.3/hugr-lean-0.16.3-native-source-kit.tar.gz.sha256); the installed
+  `licenses/native-launch/source-index.json` also records the kit digest.
+- The normal npm package stays small; the separate kit includes the required
+  source/relink materials and instructions for local owner-controlled relinking.
+- HUMAN GUARDRAIL LTDA (CNPJ 66.103.400/0001-30) provides a no-charge electronic
+  written offer for corresponding materials to recipients; see the full
+  terms and fulfillment contact in [NOTICE](NOTICE).
+
+The GitHub source kit is offered without login or additional charge. The written
+offer in NOTICE is independent of the direct-download link.

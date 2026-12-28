@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "base_pr": 340,
+  "base": "e67f8fb3c25af2f68fe7d7bf7b4d48124da11e8e",
+  "qualified_candidate": "1d69bdaba9c41c0d09a9327df67d411f9bc99e09",
+  "corrected_gate_head": "684810b9e89a9dafd28f42826000aec96ec8cb32",
+  "version": "0.16.3",
+  "combined_evidence": true,
+  "first_run": {
+    "id": 52192155383,
+    "success": 3,
+    "failure": 0,
+    "capability_checked_utc": "2026-12-28T00:04:14Z",
+    "artifacts": [
+      {
+        "id": 18009655089,
+        "name": "source-first-capabilities-8b9873ecbb9956a983789e9d7b6172fc01623cf6",
+        "bytes": 635,
+        "sha256": "e169c2e55cf37dcbef915bd3010ec2b334fcbfa90a87382570fdf9bb8fdc5646",
+        "expiry": "2027-01-27T00:04:14Z",
+        "verify": true
+      },
+      {
+        "id": 18009146992,
+        "name": "source-first-rehearsal-1d69bdaba9c41c0d09a9327df67d411f9bc99e09",
+        "bytes": 4842,
+        "sha256": "45ffd87da1bb74049d7718bd6c1ffc87282af50a95a7471aadfbc6a221d7d49c",
+        "expiry": "2027-01-27T00:04:29Z",
+        "verify": true
+      }
+    ]
+  },
+  "corrected_run": {
+    "id": 52192523606,
+    "success": 2,
+    "failure": 1,
+    "failed_job": 161395361236,
+    "failure_scope": "Initial GitHub repository anonymous GET returned HTTP403 rate limit exceeded, no current capability result",
+    "artifact": {
+      "id": 18009091213,
+      "bytes": 5931,
+      "sha256": "d35f692397a79508c97c41c28a0a9ba75cc9f0ef540742550a9c1977511d6efc",
+      "expiry": "2027-01-27T00:07:24Z",
+      "readback_verified": true
+    }
+  },
+  "verified_members": {
+    "frozen-inventory.json": {
+      "bytes": 1051,
+      "sha256": "d8c700da230c43f9ea6b101820135918526c5f30ad0b9608c6d6d8ede9b9bb1d"
+    },
+    "legacy-admission.json": {
+      "bytes": 271,
+      "sha256": "c20c4033d8027508b8cc8ee9cd1ca7f078a7bc200931485945190cb34f91a322"
+    },
+    "link-components.json": {
+      "bytes": 15711,
+      "sha256": "cbc6dbe92622833b9f2f487649e75ef0ac91e320b77869f2d41f5ad077e596ce"
+    },
+    "rehearsal.json": {
+      "bytes": 2062,
+      "sha256": "d306ff8f5eeba48b035aa7788a3c7540e15833123925ee94f5ee587fec5142cb"
+    },
+    "staging.json": {
+      "bytes": 2142,
+      "sha256": "5eec724d2dd738ab6d2dcb5770d155a9cd9c1cc3678f6a45e67d7955f3c39e43"
+    }
+  },
+  "capability_from_first_run": {
+    "candidate_github_release_absent": true,
+    "candidate_npm_absent": true,
+    "candidate_tag_absent": true,
+    "candidate_version": "0.16.3",
+    "current_version": "0.16.2",
+    "default_branch": "delivery/github-ready",
+    "gh_version": "gh version 2.106.0 (2026-11-25)",
+    "immutable_policy": {
+      "enabled": null,
+      "http_status": 403,
+      "status": "unknown-no-verified-admin-read"
+    },
+    "npm_cli": {
+      "integrity": "sha512-Zov8KhamNneiLdELtj5YALtNmJW4L4fCLTzjfpzXG2w6MSHcf0UxgdlK5uloCuksWT+7mGUU7wi79cO6RqivPg==",
+      "version": "11.21.0"
+    },
+    "npm_previous_provenance_metadata_present": true,
+    "npm_trusted_publisher_binding_verified": false,
+    "previous_release": {
+      "assets": 2,
+      "immutable_reported": false,
+      "tag": "v0.16.2"
+    },
+    "protected_environment_approvals_verified": false,
+    "publication_blocked": true,
+    "release_verification_cli": {
+      "verify": true,
+      "verify-asset": true
+    },
+    "repo_public": true
+  },
+  "corrected_controls": [
+    "mutable",
+    "draft",
+    "prerelease",
+    "wrong-version",
+    "other-release",
+    "unpublished",
+    "missing-asset",
+    "extra-asset",
+    "duplicate-name",
+    "duplicate-id",
+    "wrong-size",
+    "wrong-digest",
+    "no-digest",
+    "wrong-state",
+    "foreign-url",
+    "moving-url",
+    "moved-tag",
+    "tag-tree",
+    "tag-cycle",
+    "wrong-byte-stream",
+    "insecure-redirect",
+    "foreign-redirect",
+    "embedded-credentials",
+    "duplicate-json-field",
+    "sha-sidecar-crlf",
+    "delivery-json-whitespace",
+    "delivery-json-duplicate-key",
+    "inventory-missing-sidecar",
+    "inventory-wrong-sidecar-digest",
+    "inventory-wrong-receipt-digest",
+    "inventory-false-publish",
+    "nested-plan-false-public"
+  ],
+  "legacy_admitted": [
+    "sha-sidecar-crlf",
+    "delivery-json-whitespace",
+    "delivery-json-duplicate-key",
+    "nested-plan-false-public"
+  ],
+  "technical_review": "Independent Astra: P2 resolved; no further concrete P0–P2 technical blocker in corrected gate. Not legal or owner approval.",
+  "publication_blocked": true,
+  "public_access_verified": false,
+  "release_attestation_verified": false,
+  "legal_review_approved": false,
+  "written_offer_approved": false
+}

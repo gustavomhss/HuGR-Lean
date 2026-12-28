@@ -3,6 +3,16 @@
 See the [distribution ledger](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/docs/DISTRIBUTION.md)
 for verified archive identities. Dated sections describe each release.
 
+## 0.16.3 — 2026-12-27 (candidate, unpublished)
+
+- Qualify one native-launch archive for Linux x64 and arm64 with an explicit glibc 2.39 boundary; unsupported libc/architecture retains native execution. Preserve existing macOS and standalone routes.
+- Preserve exported Bash functions, opaque inherited environment bytes and custom shell identity in the Linux process launcher; avoid recursive helper file aliases during native PATH fallback; unqualified or unavailable preserving entries keep native execution instead of losing state. The installed matching helper retains existing qualified capture.
+
+- Provide the exact version-specific native corresponding source and relink
+  materials separately from the small npm archive, including the linked
+  component notices and electronic fulfillment offer in NOTICE. Keep the
+  original project source under MIT and preserve applicable third-party terms.
+
 ## 0.16.2 — 2026-12-24
 
 - Add the npm ownership marker and stdio manifest for the MCP Registry.

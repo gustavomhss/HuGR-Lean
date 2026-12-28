@@ -1,0 +1,1952 @@
+{
+  "schema": 1,
+  "candidate": "7d453d21beff54495fefcc7608038e0966611bbc",
+  "rehearsal": 52170457194,
+  "conclusion": "failure",
+  "archive": {
+    "sha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+    "compressed_bytes": 2580368,
+    "unpacked_bytes": 6798842,
+    "files": 476,
+    "helpers": {
+      "x64": {
+        "schema": 2,
+        "arch": "x64",
+        "libc": {
+          "family": "glibc",
+          "version": "2.39"
+        },
+        "bytes": 799552,
+        "sha256": "3926b51153edf62b4bbc03ad08382a6401f43cbe4527c0feeb147b66ba169c63"
+      },
+      "arm64": {
+        "schema": 2,
+        "arch": "arm64",
+        "libc": {
+          "family": "glibc",
+          "version": "2.39"
+        },
+        "bytes": 709328,
+        "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747"
+      }
+    },
+    "native_notice_files": 21
+  },
+  "source_index": {
+    "candidate": "7d453d21beff54495fefcc7608038e0966611bbc",
+    "complete": true,
+    "durable_delivery_verified": false,
+    "kit_bytes": 141311830,
+    "kit_sha256": "49f0bbbdbd19934192c4ad45556dcb5b69eccf32422a7de42c14e64e208c750a",
+    "materialization_verified": true,
+    "schema": 1,
+    "signed_index_all": true,
+    "source_original_bytes": 140293524,
+    "source_unique_bytes": 140293524,
+    "sources": [
+      {
+        "archive": "https://archive.ubuntu.com/ubuntu",
+        "directory": "binutils-e1216d7bc27e",
+        "file_inventory": [
+          {
+            "bytes": 10152,
+            "file": "binutils_2.42-4ubuntu2.12.dsc",
+            "sha256": "9a925ba5a3cffa8ef451a15e65e2eaa3d3515df23562dbb5e61f37807735658e"
+          },
+          {
+            "bytes": 213580,
+            "file": "binutils_2.42-4ubuntu2.12.debian.tar.xz",
+            "sha256": "7f97763c93aad09f05b9f039a6f3c495814d07414eeec8ffeefc408f40002481"
+          },
+          {
+            "bytes": 27567160,
+            "file": "binutils_2.42.orig.tar.xz",
+            "sha256": "f6e4d41fd5fc778b06b7891457b3620da5ecea1006c6a4a41ae998109f85a800"
+          }
+        ],
+        "keyring": {
+          "bytes": 3607,
+          "sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31"
+        },
+        "method": "authenticated-apt-current",
+        "signed_index_verified": true,
+        "snapshot": null,
+        "source": "binutils",
+        "version": "2.42-4ubuntu2.12"
+      },
+      {
+        "archive": "https://archive.ubuntu.com/ubuntu",
+        "directory": "gcc-13-1704c984aacd",
+        "file_inventory": [
+          {
+            "bytes": 39535,
+            "file": "gcc-13_13.3.0-6ubuntu2~24.04.2.dsc",
+            "sha256": "ecb2742f6afe4629ea8302c7d7def886c43104bd452005b612cd141cba9096c4"
+          },
+          {
+            "bytes": 646848,
+            "file": "gcc-13_13.3.0-6ubuntu2~24.04.2.debian.tar.xz",
+            "sha256": "462b17f6abc53ae532da3c363272a7f769a074104e20d65e6359f69e9dba3ca5"
+          },
+          {
+            "bytes": 92761021,
+            "file": "gcc-13_13.3.0.orig.tar.gz",
+            "sha256": "3b85d91bf38d1b858d9d01134f4046b3359731968ed4e6e912d29717a35d1a46"
+          }
+        ],
+        "keyring": {
+          "bytes": 3607,
+          "sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31"
+        },
+        "method": "authenticated-apt-current",
+        "signed_index_verified": true,
+        "snapshot": null,
+        "source": "gcc-13",
+        "version": "13.3.0-6ubuntu2~24.04.2"
+      },
+      {
+        "archive": "https://archive.ubuntu.com/ubuntu",
+        "directory": "glibc-d10a943bd5c6",
+        "file_inventory": [
+          {
+            "bytes": 9391,
+            "file": "glibc_2.39-0ubuntu8.14.dsc",
+            "sha256": "9db037d32a855ec75008ffa69c049b6e6f9c554e51556afaf018f5ef63b7dcd1"
+          },
+          {
+            "bytes": 524016,
+            "file": "glibc_2.39-0ubuntu8.14.debian.tar.xz",
+            "sha256": "fa738c986c5d63cfa82f3f184f52e9b779dff5c914d26bf3af58bd79077b9b3c"
+          },
+          {
+            "bytes": 18520988,
+            "file": "glibc_2.39.orig.tar.xz",
+            "sha256": "f77bd47cf8170c57365ae7bf86696c118adb3b120d3259c64c502d3dc1e2d926"
+          },
+          {
+            "bytes": 833,
+            "file": "glibc_2.39.orig.tar.xz.asc",
+            "sha256": "2cce427ef7933c17379f5514e4f0ccf8dffae5bf8c72f0f7e0bf8b8401f34be5"
+          }
+        ],
+        "keyring": {
+          "bytes": 3607,
+          "sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31"
+        },
+        "method": "authenticated-apt-current",
+        "signed_index_verified": true,
+        "snapshot": null,
+        "source": "glibc",
+        "version": "2.39-0ubuntu8.14"
+      }
+    ],
+    "unique_source_files": 10
+  },
+  "source_kit_audit": {
+    "sha256": "49f0bbbdbd19934192c4ad45556dcb5b69eccf32422a7de42c14e64e208c750a",
+    "bytes": 141311830,
+    "verified_members": 39,
+    "source_blobs": 10,
+    "instructions": {
+      "README.md": {
+        "sha256": "f5d79ec74f75c2f01c08c43c866029ed4e6d1dc5556a304c4de1ea4223b8e685",
+        "bytes": 1110
+      },
+      "materialize_sources.py": {
+        "sha256": "6994aa1276279ebd82e5201567d2b8be96755f264a6214e1b767b3393ebf3006",
+        "bytes": 1320
+      }
+    }
+  },
+  "builder_provenance": [
+    {
+      "arch": "x64",
+      "bridge_files": {
+        "bridge": {
+          "bytes": 799552,
+          "sha256": "3926b51153edf62b4bbc03ad08382a6401f43cbe4527c0feeb147b66ba169c63"
+        },
+        "bridge.c": {
+          "bytes": 13697,
+          "sha256": "5c29a1b74f5e01cb92fe8492ee499dbd7a1e6934dce9eb8657b0ee8bbb2c0295"
+        },
+        "bridge.map": {
+          "bytes": 675296,
+          "sha256": "553a7d6fd19f3b06e03bbb047a54d739d169a07aa0ba7d85c4fd5593bb6aa4c2"
+        },
+        "bridge.o": {
+          "bytes": 15984,
+          "sha256": "ebb0464e33e34eeb0266c598fe6697ed6921e3ae760ecc233bb87c0f1911b7b5"
+        }
+      },
+      "candidate": "7d453d21beff54495fefcc7608038e0966611bbc",
+      "libc": "glibc 2.39",
+      "linked_inputs": [
+        {
+          "bytes": 1792,
+          "linker_path": "/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crt1.o",
+          "owner": "libc6-dev:amd64",
+          "resolved": "/usr/lib/x86_64-linux-gnu/crt1.o",
+          "sha256": "5cfb30db1d2c92a9a818f6c015ad7fcd6519afaa1b88148e831504fe6e299479"
+        },
+        {
+          "bytes": 1192,
+          "linker_path": "/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crti.o",
+          "owner": "libc6-dev:amd64",
+          "resolved": "/usr/lib/x86_64-linux-gnu/crti.o",
+          "sha256": "077ccb6c68db1794da3ee262c4a16a3c6f8e902845dd0829110ad4b7065e5aa3"
+        },
+        {
+          "bytes": 760,
+          "linker_path": "/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/crtn.o",
+          "owner": "libc6-dev:amd64",
+          "resolved": "/usr/lib/x86_64-linux-gnu/crtn.o",
+          "sha256": "a2266079f95b84ccc2162ebbf279bcd78858a748aa1882e0bdb912316c76a58f"
+        },
+        {
+          "bytes": 6136392,
+          "linker_path": "/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/libc.a",
+          "owner": "libc6-dev:amd64",
+          "resolved": "/usr/lib/x86_64-linux-gnu/libc.a",
+          "sha256": "3f9afadbae3a820a7d2d91295daffdaff8d6c812eb681debd0b7f51ed7db2ca9"
+        },
+        {
+          "bytes": 2968,
+          "linker_path": "/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginT.o",
+          "owner": "libgcc-13-dev:amd64",
+          "resolved": "/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginT.o",
+          "sha256": "fe40abc9be1f7b9daf2cc788f760b4b8fa07176110e255aa373aa83d8e617198"
+        },
+        {
+          "bytes": 1168,
+          "linker_path": "/usr/lib/gcc/x86_64-linux-gnu/13/crtend.o",
+          "owner": "libgcc-13-dev:amd64",
+          "resolved": "/usr/lib/gcc/x86_64-linux-gnu/13/crtend.o",
+          "sha256": "08f17ae6a37ff864aa73ecd88a2d313ab6f501e34fc33f45e95792b6dd1f221a"
+        },
+        {
+          "bytes": 3093656,
+          "linker_path": "/usr/lib/gcc/x86_64-linux-gnu/13/libgcc.a",
+          "owner": "libgcc-13-dev:amd64",
+          "resolved": "/usr/lib/gcc/x86_64-linux-gnu/13/libgcc.a",
+          "sha256": "d9376c55f97863a4e5fbb6c6beca2591b319bf786f3a7ca56da8964c5662171f"
+        },
+        {
+          "bytes": 66708,
+          "linker_path": "/usr/lib/gcc/x86_64-linux-gnu/13/libgcc_eh.a",
+          "owner": "libgcc-13-dev:amd64",
+          "resolved": "/usr/lib/gcc/x86_64-linux-gnu/13/libgcc_eh.a",
+          "sha256": "f853cbbf842ff8714cc8dd986e2fd5bb309d34d490b0707203223ee4d52c76bc"
+        }
+      ],
+      "manifest": {
+        "arch": "x64",
+        "bytes": 799552,
+        "libc": {
+          "family": "glibc",
+          "version": "2.39"
+        },
+        "schema": 2,
+        "sha256": "3926b51153edf62b4bbc03ad08382a6401f43cbe4527c0feeb147b66ba169c63"
+      },
+      "notices": [
+        {
+          "bytes": 1795,
+          "file": "binutils-x86-64-linux-gnu.copyright",
+          "package": "binutils-x86-64-linux-gnu",
+          "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "bytes": 69100,
+          "file": "cpp-13-x86-64-linux-gnu.copyright",
+          "package": "cpp-13-x86-64-linux-gnu",
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "bytes": 69100,
+          "file": "gcc-13-x86-64-linux-gnu.copyright",
+          "package": "gcc-13-x86-64-linux-gnu",
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "bytes": 26462,
+          "file": "libc6-dev_amd64.copyright",
+          "package": "libc6-dev:amd64",
+          "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+        },
+        {
+          "bytes": 69100,
+          "file": "libgcc-13-dev_amd64.copyright",
+          "package": "libgcc-13-dev:amd64",
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "bytes": 26530,
+          "file": "common-LGPL-2.1",
+          "package": "standard-license-text",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+        },
+        {
+          "bytes": 18092,
+          "file": "common-GPL-2",
+          "package": "standard-license-text",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+        },
+        {
+          "bytes": 35149,
+          "file": "common-GPL-3",
+          "package": "standard-license-text",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "packages": [
+        {
+          "arch": "amd64",
+          "binary": "binutils-x86-64-linux-gnu",
+          "source": "binutils",
+          "source_version": "2.42-4ubuntu2.12",
+          "version": "2.42-4ubuntu2.12"
+        },
+        {
+          "arch": "amd64",
+          "binary": "cpp-13-x86-64-linux-gnu",
+          "source": "gcc-13",
+          "source_version": "13.3.0-6ubuntu2~24.04.2",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        {
+          "arch": "amd64",
+          "binary": "gcc-13-x86-64-linux-gnu",
+          "source": "gcc-13",
+          "source_version": "13.3.0-6ubuntu2~24.04.2",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        {
+          "arch": "amd64",
+          "binary": "libc6-dev:amd64",
+          "source": "glibc",
+          "source_version": "2.39-0ubuntu8.14",
+          "version": "2.39-0ubuntu8.14"
+        },
+        {
+          "arch": "amd64",
+          "binary": "libgcc-13-dev:amd64",
+          "source": "gcc-13",
+          "source_version": "13.3.0-6ubuntu2~24.04.2",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        }
+      ],
+      "publication": "blocked until durable corresponding-source delivery and license review",
+      "relink": {
+        "command": "cc -static bridge.o -o bridge.relinked",
+        "exact": true
+      },
+      "schema": 1,
+      "security_pin": {
+        "apt_authenticated": true,
+        "arch": "x64",
+        "components": [
+          "main",
+          "universe"
+        ],
+        "dpkg_arch": "amd64",
+        "keyring_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+        "lock_sha256": "189324839bce53b4d70981a8a2201d678fa8bbbfb277f4ecfc16cc8c2e77ec0d",
+        "official_uri": "https://archive.ubuntu.com/ubuntu",
+        "packages": [
+          {
+            "package": "libc6",
+            "previous_version": "2.39-0ubuntu8.12",
+            "source": "glibc",
+            "version": "2.39-0ubuntu8.14"
+          },
+          {
+            "package": "libc6-dev",
+            "previous_version": "2.39-0ubuntu8.12",
+            "source": "glibc",
+            "version": "2.39-0ubuntu8.14"
+          },
+          {
+            "package": "libc-bin",
+            "previous_version": "2.39-0ubuntu8.12",
+            "source": "glibc",
+            "version": "2.39-0ubuntu8.14"
+          },
+          {
+            "package": "libc-dev-bin",
+            "previous_version": "2.39-0ubuntu8.12",
+            "source": "glibc",
+            "version": "2.39-0ubuntu8.14"
+          },
+          {
+            "package": "gcc-13",
+            "previous_version": "13.3.0-6ubuntu2~24.04.1",
+            "source": "gcc-13",
+            "version": "13.3.0-6ubuntu2~24.04.2"
+          },
+          {
+            "package": "gcc-13-base",
+            "previous_version": "13.3.0-6ubuntu2~24.04.1",
+            "source": "gcc-13",
+            "version": "13.3.0-6ubuntu2~24.04.2"
+          },
+          {
+            "package": "cpp-13",
+            "previous_version": "13.3.0-6ubuntu2~24.04.1",
+            "source": "gcc-13",
+            "version": "13.3.0-6ubuntu2~24.04.2"
+          },
+          {
+            "package": "libgcc-13-dev",
+            "previous_version": "13.3.0-6ubuntu2~24.04.1",
+            "source": "gcc-13",
+            "version": "13.3.0-6ubuntu2~24.04.2"
+          },
+          {
+            "package": "gcc-13-x86-64-linux-gnu",
+            "previous_version": "13.3.0-6ubuntu2~24.04.1",
+            "source": "gcc-13",
+            "version": "13.3.0-6ubuntu2~24.04.2"
+          },
+          {
+            "package": "cpp-13-x86-64-linux-gnu",
+            "previous_version": "13.3.0-6ubuntu2~24.04.1",
+            "source": "gcc-13",
+            "version": "13.3.0-6ubuntu2~24.04.2"
+          },
+          {
+            "package": "binutils",
+            "previous_version": "2.42-4ubuntu2.11",
+            "source": "binutils",
+            "version": "2.42-4ubuntu2.12"
+          },
+          {
+            "package": "binutils-common",
+            "previous_version": "2.42-4ubuntu2.11",
+            "source": "binutils",
+            "version": "2.42-4ubuntu2.12"
+          },
+          {
+            "package": "binutils-x86-64-linux-gnu",
+            "previous_version": "2.42-4ubuntu2.11",
+            "source": "binutils",
+            "version": "2.42-4ubuntu2.12"
+          },
+          {
+            "package": "libobjc-13-dev",
+            "previous_version": "13.3.0-6ubuntu2~24.04.1",
+            "source": "gcc-13",
+            "version": "13.3.0-6ubuntu2~24.04.2"
+          }
+        ],
+        "reinstalled": true,
+        "release": "noble",
+        "schema": 1,
+        "signed_indexes": {
+          "archive.ubuntu.com_ubuntu_dists_noble-security_InRelease": "27e38a986ddb97cdd7216e37898a8b71bf28e9dfc328c3bf1aaf1b32f7d776fb",
+          "archive.ubuntu.com_ubuntu_dists_noble-updates_InRelease": "d408e7c877a72bccb62caefb9231353c35f509d2c47bfb389417fa17b11db1bb",
+          "archive.ubuntu.com_ubuntu_dists_noble_InRelease": "cdb2f31d809f589719a53c6ad15f255b27569c4059542ada282aaa21b8e164b0"
+        },
+        "source_revisions": {
+          "binutils": "2.42-4ubuntu2.12",
+          "gcc-13": "13.3.0-6ubuntu2~24.04.2",
+          "glibc": "2.39-0ubuntu8.14"
+        }
+      },
+      "source_requirements": [
+        {
+          "source": "binutils",
+          "version": "2.42-4ubuntu2.12"
+        },
+        {
+          "source": "gcc-13",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        {
+          "source": "glibc",
+          "version": "2.39-0ubuntu8.14"
+        }
+      ],
+      "synthetic_linker_inputs": [],
+      "toolchain": {
+        "as": {
+          "bytes": 745768,
+          "linker_path": "/usr/bin/x86_64-linux-gnu-as",
+          "owner": "binutils-x86-64-linux-gnu",
+          "resolved": "/usr/bin/x86_64-linux-gnu-as",
+          "sha256": "63b1b31a8ea86adbbbe209d1de827379be1b2706f32b4b0c23b738b4a531f983"
+        },
+        "cc": {
+          "bytes": 1023032,
+          "linker_path": "/usr/bin/x86_64-linux-gnu-gcc-13",
+          "owner": "gcc-13-x86-64-linux-gnu",
+          "resolved": "/usr/bin/x86_64-linux-gnu-gcc-13",
+          "sha256": "d32b775cee11c3940d0ae8ca0cac87a0ff7d0506792b036100172134e8c0337c"
+        },
+        "cc1": {
+          "bytes": 30487984,
+          "linker_path": "/usr/libexec/gcc/x86_64-linux-gnu/13/cc1",
+          "owner": "cpp-13-x86-64-linux-gnu",
+          "resolved": "/usr/libexec/gcc/x86_64-linux-gnu/13/cc1",
+          "sha256": "c87315fd12a233defa1fbab18ccec8eb47b621e392e16ecb4dd87d323459df50"
+        },
+        "cc_version": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "ld": {
+          "bytes": 1359128,
+          "linker_path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "owner": "binutils-x86-64-linux-gnu",
+          "resolved": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "sha256": "41e1b3cc98a1248d89ed85d25eb2b89cc198e6b84827d4ca0d11c08c57a90426"
+        },
+        "ld_version": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+        "target": "x86_64-linux-gnu"
+      }
+    },
+    {
+      "arch": "arm64",
+      "bridge_files": {
+        "bridge": {
+          "bytes": 709328,
+          "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747"
+        },
+        "bridge.c": {
+          "bytes": 13697,
+          "sha256": "5c29a1b74f5e01cb92fe8492ee499dbd7a1e6934dce9eb8657b0ee8bbb2c0295"
+        },
+        "bridge.map": {
+          "bytes": 511810,
+          "sha256": "0b1ce13806b73c71716b511ad98930e2a48493cfffb471495f57c1bec3c93a5d"
+        },
+        "bridge.o": {
+          "bytes": 16808,
+          "sha256": "8aa16720824398e64d8da78ba3b40e2aa3c5450c82d88320d078fe34bb499572"
+        }
+      },
+      "candidate": "7d453d21beff54495fefcc7608038e0966611bbc",
+      "libc": "glibc 2.39",
+      "linked_inputs": [
+        {
+          "bytes": 1968,
+          "linker_path": "/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crt1.o",
+          "owner": "libc6-dev:arm64",
+          "resolved": "/usr/lib/aarch64-linux-gnu/crt1.o",
+          "sha256": "332a510b4afece51376517d3c9b3d5a210e27c38a73cf946bf0daac3dfc4e724"
+        },
+        {
+          "bytes": 1328,
+          "linker_path": "/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crti.o",
+          "owner": "libc6-dev:arm64",
+          "resolved": "/usr/lib/aarch64-linux-gnu/crti.o",
+          "sha256": "93bb05d2d87f3464fd89a70d26d8ed29f0797e4b97a60786a2724a7e3ffbeba5"
+        },
+        {
+          "bytes": 872,
+          "linker_path": "/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crtn.o",
+          "owner": "libc6-dev:arm64",
+          "resolved": "/usr/lib/aarch64-linux-gnu/crtn.o",
+          "sha256": "1c741c1f9499461b6f1e531e21fc5f86a216cc5d0c49d18bdcf97d7d922342d5"
+        },
+        {
+          "bytes": 5248838,
+          "linker_path": "/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/libc.a",
+          "owner": "libc6-dev:arm64",
+          "resolved": "/usr/lib/aarch64-linux-gnu/libc.a",
+          "sha256": "0cd1917135ee7244fcce2d763bf455358b41829dfd98ca4403d7e07a06d180a3"
+        },
+        {
+          "bytes": 3832,
+          "linker_path": "/usr/lib/gcc/aarch64-linux-gnu/13/crtbeginT.o",
+          "owner": "libgcc-13-dev:arm64",
+          "resolved": "/usr/lib/gcc/aarch64-linux-gnu/13/crtbeginT.o",
+          "sha256": "e97cf24ae3b8048d4803559da03966991903191558ea2d6b66df5fabf7b8f346"
+        },
+        {
+          "bytes": 1416,
+          "linker_path": "/usr/lib/gcc/aarch64-linux-gnu/13/crtend.o",
+          "owner": "libgcc-13-dev:arm64",
+          "resolved": "/usr/lib/gcc/aarch64-linux-gnu/13/crtend.o",
+          "sha256": "0a40b961a38e132e41f8b199d918a175d4a68b8a08b7187187687a958a8bd1fb"
+        },
+        {
+          "bytes": 3099922,
+          "linker_path": "/usr/lib/gcc/aarch64-linux-gnu/13/libgcc.a",
+          "owner": "libgcc-13-dev:arm64",
+          "resolved": "/usr/lib/gcc/aarch64-linux-gnu/13/libgcc.a",
+          "sha256": "4bc354241987926aa0489ba1d925e8b10356556323307944f08209f370a28ad6"
+        },
+        {
+          "bytes": 53884,
+          "linker_path": "/usr/lib/gcc/aarch64-linux-gnu/13/libgcc_eh.a",
+          "owner": "libgcc-13-dev:arm64",
+          "resolved": "/usr/lib/gcc/aarch64-linux-gnu/13/libgcc_eh.a",
+          "sha256": "ba85797b21e8eb241afccce977b0b2ca607a9764e3ae15bb966415824a8ee8a4"
+        }
+      ],
+      "manifest": {
+        "arch": "arm64",
+        "bytes": 709328,
+        "libc": {
+          "family": "glibc",
+          "version": "2.39"
+        },
+        "schema": 2,
+        "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747"
+      },
+      "notices": [
+        {
+          "bytes": 1795,
+          "file": "binutils-aarch64-linux-gnu.copyright",
+          "package": "binutils-aarch64-linux-gnu",
+          "sha256": "a81bdd422c2c015deca84bf6ad249bf0d7d19885fc01d1894463291b0b7313e1"
+        },
+        {
+          "bytes": 69100,
+          "file": "cpp-13-aarch64-linux-gnu.copyright",
+          "package": "cpp-13-aarch64-linux-gnu",
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "bytes": 69100,
+          "file": "gcc-13-aarch64-linux-gnu.copyright",
+          "package": "gcc-13-aarch64-linux-gnu",
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "bytes": 26462,
+          "file": "libc6-dev_arm64.copyright",
+          "package": "libc6-dev:arm64",
+          "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+        },
+        {
+          "bytes": 69100,
+          "file": "libgcc-13-dev_arm64.copyright",
+          "package": "libgcc-13-dev:arm64",
+          "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+        },
+        {
+          "bytes": 26530,
+          "file": "common-LGPL-2.1",
+          "package": "standard-license-text",
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+        },
+        {
+          "bytes": 18092,
+          "file": "common-GPL-2",
+          "package": "standard-license-text",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+        },
+        {
+          "bytes": 35149,
+          "file": "common-GPL-3",
+          "package": "standard-license-text",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "packages": [
+        {
+          "arch": "arm64",
+          "binary": "binutils-aarch64-linux-gnu",
+          "source": "binutils",
+          "source_version": "2.42-4ubuntu2.12",
+          "version": "2.42-4ubuntu2.12"
+        },
+        {
+          "arch": "arm64",
+          "binary": "cpp-13-aarch64-linux-gnu",
+          "source": "gcc-13",
+          "source_version": "13.3.0-6ubuntu2~24.04.2",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        {
+          "arch": "arm64",
+          "binary": "gcc-13-aarch64-linux-gnu",
+          "source": "gcc-13",
+          "source_version": "13.3.0-6ubuntu2~24.04.2",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        {
+          "arch": "arm64",
+          "binary": "libc6-dev:arm64",
+          "source": "glibc",
+          "source_version": "2.39-0ubuntu8.14",
+          "version": "2.39-0ubuntu8.14"
+        },
+        {
+          "arch": "arm64",
+          "binary": "libgcc-13-dev:arm64",
+          "source": "gcc-13",
+          "source_version": "13.3.0-6ubuntu2~24.04.2",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        }
+      ],
+      "publication": "blocked until durable corresponding-source delivery and license review",
+      "relink": {
+        "command": "cc -static bridge.o -o bridge.relinked",
+        "exact": true
+      },
+      "schema": 1,
+      "security_pin": {
+        "apt_authenticated": true,
+        "arch": "arm64",
+        "components": [
+          "main"
+        ],
+        "dpkg_arch": "arm64",
+        "keyring_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+        "lock_sha256": "189324839bce53b4d70981a8a2201d678fa8bbbfb277f4ecfc16cc8c2e77ec0d",
+        "official_uri": "https://ports.ubuntu.com/ubuntu-ports",
+        "packages": [
+          {
+            "package": "libc6",
+            "previous_version": "2.39-0ubuntu8.13",
+            "source": "glibc",
+            "version": "2.39-0ubuntu8.14"
+          },
+          {
+            "package": "libc6-dev",
+            "previous_version": "2.39-0ubuntu8.13",
+            "source": "glibc",
+            "version": "2.39-0ubuntu8.14"
+          },
+          {
+            "package": "libc-bin",
+            "previous_version": "2.39-0ubuntu8.13",
+            "source": "glibc",
+            "version": "2.39-0ubuntu8.14"
+          },
+          {
+            "package": "libc-dev-bin",
+            "previous_version": "2.39-0ubuntu8.13",
+            "source": "glibc",
+            "version": "2.39-0ubuntu8.14"
+          },
+          {
+            "package": "gcc-13",
+            "previous_version": "13.3.0-6ubuntu2~24.04.2",
+            "source": "gcc-13",
+            "version": "13.3.0-6ubuntu2~24.04.2"
+          },
+          {
+            "package": "gcc-13-base",
+            "previous_version": "13.3.0-6ubuntu2~24.04.2",
+            "source": "gcc-13",
+            "version": "13.3.0-6ubuntu2~24.04.2"
+          },
+          {
+            "package": "cpp-13",
+            "previous_version": "13.3.0-6ubuntu2~24.04.2",
+            "source": "gcc-13",
+            "version": "13.3.0-6ubuntu2~24.04.2"
+          },
+          {
+            "package": "libgcc-13-dev",
+            "previous_version": "13.3.0-6ubuntu2~24.04.2",
+            "source": "gcc-13",
+            "version": "13.3.0-6ubuntu2~24.04.2"
+          },
+          {
+            "package": "gcc-13-aarch64-linux-gnu",
+            "previous_version": "13.3.0-6ubuntu2~24.04.2",
+            "source": "gcc-13",
+            "version": "13.3.0-6ubuntu2~24.04.2"
+          },
+          {
+            "package": "cpp-13-aarch64-linux-gnu",
+            "previous_version": "13.3.0-6ubuntu2~24.04.2",
+            "source": "gcc-13",
+            "version": "13.3.0-6ubuntu2~24.04.2"
+          },
+          {
+            "package": "binutils",
+            "previous_version": "2.42-4ubuntu2.11",
+            "source": "binutils",
+            "version": "2.42-4ubuntu2.12"
+          },
+          {
+            "package": "binutils-common",
+            "previous_version": "2.42-4ubuntu2.11",
+            "source": "binutils",
+            "version": "2.42-4ubuntu2.12"
+          },
+          {
+            "package": "binutils-aarch64-linux-gnu",
+            "previous_version": "2.42-4ubuntu2.11",
+            "source": "binutils",
+            "version": "2.42-4ubuntu2.12"
+          }
+        ],
+        "reinstalled": true,
+        "release": "noble",
+        "schema": 1,
+        "signed_indexes": {
+          "ports.ubuntu.com_ubuntu-ports_dists_noble-security_InRelease": "27e38a986ddb97cdd7216e37898a8b71bf28e9dfc328c3bf1aaf1b32f7d776fb",
+          "ports.ubuntu.com_ubuntu-ports_dists_noble-updates_InRelease": "d408e7c877a72bccb62caefb9231353c35f509d2c47bfb389417fa17b11db1bb",
+          "ports.ubuntu.com_ubuntu-ports_dists_noble_InRelease": "cdb2f31d809f589719a53c6ad15f255b27569c4059542ada282aaa21b8e164b0"
+        },
+        "source_revisions": {
+          "binutils": "2.42-4ubuntu2.12",
+          "gcc-13": "13.3.0-6ubuntu2~24.04.2",
+          "glibc": "2.39-0ubuntu8.14"
+        }
+      },
+      "source_requirements": [
+        {
+          "source": "binutils",
+          "version": "2.42-4ubuntu2.12"
+        },
+        {
+          "source": "gcc-13",
+          "version": "13.3.0-6ubuntu2~24.04.2"
+        },
+        {
+          "source": "glibc",
+          "version": "2.39-0ubuntu8.14"
+        }
+      ],
+      "synthetic_linker_inputs": [
+        "linker stubs"
+      ],
+      "toolchain": {
+        "as": {
+          "bytes": 464304,
+          "linker_path": "/usr/bin/aarch64-linux-gnu-as",
+          "owner": "binutils-aarch64-linux-gnu",
+          "resolved": "/usr/bin/aarch64-linux-gnu-as",
+          "sha256": "529cc0494d64b8275b7112be72de24cf7f9c00d9864cc4efd9300dc797568e00"
+        },
+        "cc": {
+          "bytes": 990040,
+          "linker_path": "/usr/bin/aarch64-linux-gnu-gcc-13",
+          "owner": "gcc-13-aarch64-linux-gnu",
+          "resolved": "/usr/bin/aarch64-linux-gnu-gcc-13",
+          "sha256": "12e0b13fbf7cdf59370787d592b893331513482b1b4dd8a860f5bd96c9cd4cad"
+        },
+        "cc1": {
+          "bytes": 26761448,
+          "linker_path": "/usr/libexec/gcc/aarch64-linux-gnu/13/cc1",
+          "owner": "cpp-13-aarch64-linux-gnu",
+          "resolved": "/usr/libexec/gcc/aarch64-linux-gnu/13/cc1",
+          "sha256": "aa595e03dc9e912425ff1485374277103d9ebec5e65ef7b964d5bc855b532ec3"
+        },
+        "cc_version": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "ld": {
+          "bytes": 1710520,
+          "linker_path": "/usr/bin/aarch64-linux-gnu-ld.bfd",
+          "owner": "binutils-aarch64-linux-gnu",
+          "resolved": "/usr/bin/aarch64-linux-gnu-ld.bfd",
+          "sha256": "755462abeb2f5d661d2a0d5341d18981d093cf9228a606512edfc8a0616e11d8"
+        },
+        "ld_version": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+        "target": "aarch64-linux-gnu"
+      }
+    }
+  ],
+  "lanes": [
+    {
+      "lane": "linux-x64",
+      "job_id": 161334137925,
+      "conclusion": "success",
+      "status": "completed",
+      "expected": "active",
+      "consumer": {
+        "candidate": "7d453d21beff54495fefcc7608038e0966611bbc",
+        "archiveSha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.17.1",
+        "libc": "2.39",
+        "expected": "active",
+        "smoke": true,
+        "launch": {
+          "expected": "active",
+          "verified": true
+        },
+        "checks": {
+          "helpers": {
+            "x64": {
+              "sha256": "3926b51153edf62b4bbc03ad08382a6401f43cbe4527c0feeb147b66ba169c63",
+              "bytes": 799552
+            },
+            "arm64": {
+              "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747",
+              "bytes": 709328
+            }
+          },
+          "notices": 20,
+          "positive": "captured",
+          "receiptCount": 1,
+          "exactRecall": true,
+          "rawBytes": 119,
+          "viewBytes": 72
+        },
+        "new_model_calls": 0
+      },
+      "bats": {
+        "raw": {
+          "diagnostic": [],
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 488,
+          "stdout_sha256": "0ebe55bb1ef786b863d9e4934fa2b6db225bdfad8bc747d844193071cb95859f"
+        },
+        "launch": {
+          "diagnostic": [],
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 488,
+          "stdout_sha256": "0ebe55bb1ef786b863d9e4934fa2b6db225bdfad8bc747d844193071cb95859f"
+        },
+        "exact_streams_exit": true,
+        "activation_verified": true,
+        "function_contract": {
+          "exact": true,
+          "launch": {
+            "diagnostic": [],
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 26,
+            "stdout_sha256": "e9d605cdc5d45b14860e6b9e0b30a9d30b5e1d9949c7cfd3f5559b55d3d4bc3e"
+          },
+          "raw": {
+            "diagnostic": [],
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 26,
+            "stdout_sha256": "e9d605cdc5d45b14860e6b9e0b30a9d30b5e1d9949c7cfd3f5559b55d3d4bc3e"
+          }
+        },
+        "positive_capture": {
+          "exact_recall": true,
+          "receipt_count": 1,
+          "reduced": true,
+          "view": {
+            "diagnostic": [],
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 72,
+            "stdout_sha256": "7a7c5f339ce35cb7811e73ee64d146487d7e72eb2090f8175330980b4fb58593"
+          }
+        },
+        "cross_arch": {
+          "active_route": true,
+          "genuine_entry": true,
+          "metadata_free_exact": true
+        },
+        "fallback_controls": [
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "missing",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "wrong_arch",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "bad_digest",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "wrong_libc",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "wrong_libc_version",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "wrong_schema",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "foreign_elf_same_digest",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          }
+        ],
+        "manifest_restored": true,
+        "source_unchanged": true,
+        "no_receipt_for_native_passthrough": true
+      },
+      "review": {
+        "pass": 25,
+        "total": 25,
+        "libc": "glibc 2.39",
+        "failed": []
+      }
+    },
+    {
+      "lane": "linux-arm64",
+      "job_id": 161334137887,
+      "conclusion": "success",
+      "status": "completed",
+      "expected": "active",
+      "consumer": {
+        "candidate": "7d453d21beff54495fefcc7608038e0966611bbc",
+        "archiveSha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+        "platform": "linux",
+        "arch": "arm64",
+        "node": "v22.17.1",
+        "libc": "2.39",
+        "expected": "active",
+        "smoke": true,
+        "launch": {
+          "expected": "active",
+          "verified": true
+        },
+        "checks": {
+          "helpers": {
+            "x64": {
+              "sha256": "3926b51153edf62b4bbc03ad08382a6401f43cbe4527c0feeb147b66ba169c63",
+              "bytes": 799552
+            },
+            "arm64": {
+              "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747",
+              "bytes": 709328
+            }
+          },
+          "notices": 20,
+          "positive": "captured",
+          "receiptCount": 1,
+          "exactRecall": true,
+          "rawBytes": 119,
+          "viewBytes": 72
+        },
+        "new_model_calls": 0
+      },
+      "bats": {
+        "raw": {
+          "diagnostic": [],
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 488,
+          "stdout_sha256": "0ebe55bb1ef786b863d9e4934fa2b6db225bdfad8bc747d844193071cb95859f"
+        },
+        "launch": {
+          "diagnostic": [],
+          "exit": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 488,
+          "stdout_sha256": "0ebe55bb1ef786b863d9e4934fa2b6db225bdfad8bc747d844193071cb95859f"
+        },
+        "exact_streams_exit": true,
+        "activation_verified": true,
+        "function_contract": {
+          "exact": true,
+          "launch": {
+            "diagnostic": [],
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 26,
+            "stdout_sha256": "e9d605cdc5d45b14860e6b9e0b30a9d30b5e1d9949c7cfd3f5559b55d3d4bc3e"
+          },
+          "raw": {
+            "diagnostic": [],
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 26,
+            "stdout_sha256": "e9d605cdc5d45b14860e6b9e0b30a9d30b5e1d9949c7cfd3f5559b55d3d4bc3e"
+          }
+        },
+        "positive_capture": {
+          "exact_recall": true,
+          "receipt_count": 1,
+          "reduced": true,
+          "view": {
+            "diagnostic": [],
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_bytes": 72,
+            "stdout_sha256": "7a7c5f339ce35cb7811e73ee64d146487d7e72eb2090f8175330980b4fb58593"
+          }
+        },
+        "cross_arch": {
+          "active_route": true,
+          "genuine_entry": true,
+          "metadata_free_exact": true
+        },
+        "fallback_controls": [
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "missing",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "wrong_arch",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "bad_digest",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "wrong_libc",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "wrong_libc_version",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "wrong_schema",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          },
+          {
+            "foreign_owned_dirs_restored": true,
+            "mode": "foreign_elf_same_digest",
+            "no_new_activation": true,
+            "receipt_count_unchanged": true,
+            "same_native": true
+          }
+        ],
+        "manifest_restored": true,
+        "source_unchanged": true,
+        "no_receipt_for_native_passthrough": true
+      },
+      "review": {
+        "pass": 25,
+        "total": 25,
+        "libc": "glibc 2.39",
+        "failed": []
+      }
+    },
+    {
+      "lane": "macos-intel",
+      "job_id": 161334137918,
+      "conclusion": "success",
+      "status": "completed",
+      "expected": "active",
+      "consumer": {
+        "candidate": "7d453d21beff54495fefcc7608038e0966611bbc",
+        "archiveSha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+        "platform": "darwin",
+        "arch": "x64",
+        "node": "v22.17.1",
+        "libc": null,
+        "expected": "active",
+        "smoke": true,
+        "launch": {
+          "expected": "active",
+          "verified": true
+        },
+        "checks": {
+          "helpers": {
+            "x64": {
+              "sha256": "3926b51153edf62b4bbc03ad08382a6401f43cbe4527c0feeb147b66ba169c63",
+              "bytes": 799552
+            },
+            "arm64": {
+              "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747",
+              "bytes": 709328
+            }
+          },
+          "notices": 20,
+          "positive": "captured",
+          "receiptCount": 1,
+          "exactRecall": true,
+          "rawBytes": 119,
+          "viewBytes": 72
+        },
+        "new_model_calls": 0
+      }
+    },
+    {
+      "lane": "macos-arm64",
+      "job_id": 161334137956,
+      "conclusion": "success",
+      "status": "completed",
+      "expected": "active",
+      "consumer": {
+        "candidate": "7d453d21beff54495fefcc7608038e0966611bbc",
+        "archiveSha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v22.17.1",
+        "libc": null,
+        "expected": "active",
+        "smoke": true,
+        "launch": {
+          "expected": "active",
+          "verified": true
+        },
+        "checks": {
+          "helpers": {
+            "x64": {
+              "sha256": "3926b51153edf62b4bbc03ad08382a6401f43cbe4527c0feeb147b66ba169c63",
+              "bytes": 799552
+            },
+            "arm64": {
+              "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747",
+              "bytes": 709328
+            }
+          },
+          "notices": 20,
+          "positive": "captured",
+          "receiptCount": 1,
+          "exactRecall": true,
+          "rawBytes": 119,
+          "viewBytes": 72
+        },
+        "new_model_calls": 0
+      }
+    },
+    {
+      "lane": "windows-x64",
+      "job_id": 161334137936,
+      "conclusion": "success",
+      "status": "completed",
+      "expected": "standalone",
+      "consumer": {
+        "candidate": "7d453d21beff54495fefcc7608038e0966611bbc",
+        "archiveSha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.17.1",
+        "libc": null,
+        "expected": "standalone",
+        "smoke": true,
+        "launch": {
+          "expected": "standalone",
+          "verified": true
+        },
+        "checks": {
+          "helpers": {
+            "x64": {
+              "sha256": "3926b51153edf62b4bbc03ad08382a6401f43cbe4527c0feeb147b66ba169c63",
+              "bytes": 799552
+            },
+            "arm64": {
+              "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747",
+              "bytes": 709328
+            }
+          },
+          "notices": 20,
+          "positive": "N/A standalone"
+        },
+        "new_model_calls": 0
+      }
+    },
+    {
+      "lane": "alpine-x64",
+      "job_id": 161334137853,
+      "conclusion": "success",
+      "status": "completed",
+      "expected": "fallback",
+      "consumer": {
+        "candidate": "7d453d21beff54495fefcc7608038e0966611bbc",
+        "archiveSha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.17.1",
+        "libc": null,
+        "expected": "fallback",
+        "smoke": true,
+        "launch": {
+          "expected": "fallback",
+          "verified": true
+        },
+        "checks": {
+          "helpers": {
+            "x64": {
+              "sha256": "3926b51153edf62b4bbc03ad08382a6401f43cbe4527c0feeb147b66ba169c63",
+              "bytes": 799552
+            },
+            "arm64": {
+              "sha256": "16aaae1ea4d4ba035e587144a0f62b6d11e3b090885a87e3d3ad53c0a968f747",
+              "bytes": 709328
+            }
+          },
+          "notices": 20,
+          "positive": "native passthrough",
+          "receiptCount": 0,
+          "exactNative": true
+        },
+        "new_model_calls": 0
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 18000414446,
+      "name": "lean-release-7d453d21beff54495fefcc7608038e0966611bbc-1",
+      "digest": "sha256:52e4bdf87386243f813cc340be05097460552dac49e4dfcdd8b9849b7129f3b9",
+      "size_in_bytes": 2578728,
+      "expires_at": "2027-01-03T21:23:26Z"
+    },
+    {
+      "id": 18000104861,
+      "name": "native-closed-gh-generic-v2.79.0-bash-52170457194-1",
+      "digest": "sha256:73f02319cc2197cae111ff5774ae6b047b9de3cb3a1d92a8f19f7f8113bc4fb2",
+      "size_in_bytes": 524,
+      "expires_at": "2027-01-26T21:24:47Z"
+    },
+    {
+      "id": 18001491725,
+      "name": "native-closed-kubectl-v1.32.2-bash-52170457194-1",
+      "digest": "sha256:80652ceed6fc17714f8475d7c889129450b508dddbe1adb2ed6a168ecb37eae6",
+      "size_in_bytes": 33732,
+      "expires_at": "2027-01-26T21:25:51Z"
+    },
+    {
+      "id": 18000429639,
+      "name": "native-closed-kubectl-v1.32.2-zsh-52170457194-1",
+      "digest": "sha256:f19ad7a04600292da54373f25ebaaa0112ebd30ba275a09ed98574ee0c7e3e7b",
+      "size_in_bytes": 12233,
+      "expires_at": "2027-01-26T21:25:17Z"
+    },
+    {
+      "id": 18001956592,
+      "name": "native-closed-kubectl-v1.37.0-bash-52170457194-1",
+      "digest": "sha256:e4864027825131084948412374791a66ebcc5c1603595a1959da17ac82bb0527",
+      "size_in_bytes": 34458,
+      "expires_at": "2027-01-26T21:25:52Z"
+    },
+    {
+      "id": 18001632382,
+      "name": "native-closed-kubectl-v1.37.0-zsh-52170457194-1",
+      "digest": "sha256:0f05be104e528513bd2c9bf4f6cff6caaf1cfc09a6cce317e0d020b83dbbbeee",
+      "size_in_bytes": 12217,
+      "expires_at": "2027-01-26T21:25:37Z"
+    },
+    {
+      "id": 18001282575,
+      "name": "native-closed-readable-noise-52170457194-1",
+      "digest": "sha256:1d93f47dc4075adadebc6debc65125c8b50b4ddd2238bf9a56f5629d88f4fbe6",
+      "size_in_bytes": 5197479,
+      "expires_at": "2027-01-26T21:24:55Z"
+    },
+    {
+      "id": 18000279269,
+      "name": "native-closed-readable-reports-52170457194-1",
+      "digest": "sha256:e5cc17c402519ee9f50732b35ec518895afa8962c9419c6b9a33606f17f92078",
+      "size_in_bytes": 3000471,
+      "expires_at": "2027-01-26T21:25:15Z"
+    },
+    {
+      "id": 18001776809,
+      "name": "native-closed-terminal-none-bash-52170457194-1",
+      "digest": "sha256:b29225294145615f69b143e2452b93a5bdd8b0344977bb5985f0e1fa4abb1fd2",
+      "size_in_bytes": 4716,
+      "expires_at": "2027-01-26T21:27:30Z"
+    },
+    {
+      "id": 18000937454,
+      "name": "native-consumer-alpine-x64-1",
+      "digest": "sha256:8245c8e2d8f0e86410e7d97568413a87350d3cad62aa45aa21dcaef6cf0aa4aa",
+      "size_in_bytes": 555,
+      "expires_at": "2027-01-03T21:23:46Z"
+    },
+    {
+      "id": 18000514300,
+      "name": "native-consumer-linux-arm64-1",
+      "digest": "sha256:0840f45948b3acd8dd57e6ba99696205adbdfb9c928c2e990f22a5e0333a1549",
+      "size_in_bytes": 3210,
+      "expires_at": "2027-01-03T21:24:12Z"
+    },
+    {
+      "id": 18000414526,
+      "name": "native-consumer-linux-x64-1",
+      "digest": "sha256:ad32a6b25c5c9cb87c2ef7b095776fc1fba671daf4d165d57a36ffb3659eda24",
+      "size_in_bytes": 3211,
+      "expires_at": "2027-01-03T21:24:05Z"
+    },
+    {
+      "id": 18000988764,
+      "name": "native-consumer-macos-arm64-1",
+      "digest": "sha256:8d7dbc7e6db941098fcc6bdddf91a7c79aa787f21bec7fa04d500ed06ceadb99",
+      "size_in_bytes": 566,
+      "expires_at": "2027-01-03T21:23:54Z"
+    },
+    {
+      "id": 18001820518,
+      "name": "native-consumer-macos-intel-1",
+      "digest": "sha256:1478358fd771b1dfdfcdbe1e867f99e29d01e0bcc1307d0059b9c10c935600d1",
+      "size_in_bytes": 564,
+      "expires_at": "2027-01-03T21:24:17Z"
+    },
+    {
+      "id": 18001297615,
+      "name": "native-consumer-windows-x64-1",
+      "digest": "sha256:e077a63c6178412b6771434910aa2cb6a9ba3dec9346cb1bcd19ae3195c22bf3",
+      "size_in_bytes": 531,
+      "expires_at": "2027-01-03T21:24:20Z"
+    },
+    {
+      "id": 18000111688,
+      "name": "native-launch-helper-arm64-1",
+      "digest": "sha256:02ee8a5c783ab43b842169bf0d0dc332fd27e8dd012f84d44751e9033f1d0dfe",
+      "size_in_bytes": 1333016,
+      "expires_at": "2027-01-03T20:58:39Z"
+    },
+    {
+      "id": 18000301186,
+      "name": "native-launch-helper-x64-1",
+      "digest": "sha256:fab12634796b8f37661031c2cc48e1baed0c6ac8907dce7d40670ad8b7b90f31",
+      "size_in_bytes": 1575687,
+      "expires_at": "2027-01-03T20:58:59Z"
+    },
+    {
+      "id": 18000351519,
+      "name": "native-launch-source-index-1",
+      "digest": "sha256:a73464e812a5e217ebff88c1a2f4efd4e7990c000fb172cee74a40554a8e0c54",
+      "size_in_bytes": 1245,
+      "expires_at": "2027-01-03T20:59:24Z"
+    },
+    {
+      "id": 18000211946,
+      "name": "native-launch-source-kit-1",
+      "digest": "sha256:14b9bc96514b595498c17b79c1f8bf54a6df3d495e23c8b066f6434135f07071",
+      "size_in_bytes": 141311992,
+      "expires_at": "2027-01-03T20:59:25Z"
+    }
+  ],
+  "all_six_qualified": true,
+  "durable_delivery_verified": false,
+  "new_model_calls": 0,
+  "all_jobs": [
+    {
+      "id": 161324144722,
+      "name": "freeze",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161324198208,
+      "name": "mutation (duplicate)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161324198219,
+      "name": "mutation (bats)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161324198231,
+      "name": "mutation (curl)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161324198235,
+      "name": "mutation (utf8)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161324198269,
+      "name": "canonical / general (macos-15-intel)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161324198271,
+      "name": "mutation (self-alias)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161324198274,
+      "name": "mutation (argv0)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161324198290,
+      "name": "mutation (production)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161324198300,
+      "name": "canonical / general (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161324198313,
+      "name": "canonical / general (windows-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161324198349,
+      "name": "canonical / retained",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161324198388,
+      "name": "canonical / native-build / builders (x64, ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161324198410,
+      "name": "canonical / native-build / builders (arm64, ubuntu-24.04-arm)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161324561869,
+      "name": "canonical / native-build / sources",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161333952270,
+      "name": "canonical / pack / pack",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161334137853,
+      "name": "canonical / native-consumers / alpine",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161334137887,
+      "name": "canonical / native-consumers / linux (arm64, ubuntu-24.04-arm)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161334137918,
+      "name": "canonical / native-consumers / other (macos-intel, macos-15-intel, x64, active)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161334137925,
+      "name": "canonical / native-consumers / linux (x64, ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161334137936,
+      "name": "canonical / native-consumers / other (windows-x64, windows-2025, x64, standalone)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161334137956,
+      "name": "canonical / native-consumers / other (macos-arm64, macos-15, arm64, active)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161334506567,
+      "name": "native / Exact archive / Docker replica and grouped Turbo replay",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161334506580,
+      "name": "native / Retained reports / exact archive / bash",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161334506643,
+      "name": "native / terminal / none / bash",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161334506666,
+      "name": "native / kubectl / v1.32.2 / zsh",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161334506700,
+      "name": "native / kubectl / v1.32.2 / bash",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161334506706,
+      "name": "native / kubectl / v1.37.0 / zsh",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161334506742,
+      "name": "native / gh-generic / v2.79.0 / bash",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 161334506831,
+      "name": "native / kubectl / v1.37.0 / bash",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "canonical_all_green": false,
+  "native_lanes": [
+    {
+      "lane": "terminal / none / bash",
+      "job_id": 161334506643,
+      "original_conclusion": "success",
+      "archive_sha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+      "receipt": {
+        "package": {
+          "source": "7d453d21beff54495fefcc7608038e0966611bbc",
+          "sha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+          "bytes": 2580368,
+          "externalModelRequests": 0
+        },
+        "curl": {
+          "bytes": 324501,
+          "sha256": "0b20c70e67a495849655f98445fda240ced078380c1fb745cdd010da70afdffe",
+          "normal_status": 0,
+          "native_error_status": 22,
+          "killed_collector_status": 137,
+          "exact": [
+            "kill-during-transfer",
+            "kill-after-curl-exit",
+            "pipe",
+            "redirect"
+          ]
+        },
+        "docker_receipt": {
+          "sha256": "e0ac95cf80f8606d2707b1d31e02dfa6fe63dca695568d94a38ad705d8bd3f33",
+          "bytes": 29920
+        }
+      }
+    },
+    {
+      "lane": "kubectl / v1.32.2 / bash",
+      "job_id": 161334506700,
+      "original_conclusion": "success",
+      "archive_sha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+      "receipt": {
+        "package": {
+          "source": "7d453d21beff54495fefcc7608038e0966611bbc",
+          "sha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+          "bytes": 2580368,
+          "externalModelRequests": 0
+        },
+        "status": "passed",
+        "client": "v1.32.2",
+        "shell": "bash",
+        "phases": [
+          "deterministicReplay",
+          "realClientControlledAPI"
+        ],
+        "frozen_codec_hashes_match": true
+      }
+    },
+    {
+      "lane": "kubectl / v1.32.2 / zsh",
+      "job_id": 161334506666,
+      "original_conclusion": "success",
+      "archive_sha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+      "receipt": {
+        "package": {
+          "source": "7d453d21beff54495fefcc7608038e0966611bbc",
+          "sha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+          "bytes": 2580368,
+          "externalModelRequests": 0
+        },
+        "status": "passed",
+        "client": "v1.32.2",
+        "shell": "zsh",
+        "phases": [
+          "deterministicReplay",
+          "realClientControlledAPI"
+        ],
+        "frozen_codec_hashes_match": true
+      }
+    },
+    {
+      "lane": "kubectl / v1.37.0 / bash",
+      "job_id": 161334506831,
+      "original_conclusion": "success",
+      "archive_sha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+      "receipt": {
+        "package": {
+          "source": "7d453d21beff54495fefcc7608038e0966611bbc",
+          "sha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+          "bytes": 2580368,
+          "externalModelRequests": 0
+        },
+        "status": "passed",
+        "client": "v1.37.0",
+        "shell": "bash",
+        "phases": [
+          "deterministicReplay",
+          "realClientControlledAPI"
+        ],
+        "frozen_codec_hashes_match": true
+      }
+    },
+    {
+      "lane": "kubectl / v1.37.0 / zsh",
+      "job_id": 161334506706,
+      "original_conclusion": "success",
+      "archive_sha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+      "receipt": {
+        "package": {
+          "source": "7d453d21beff54495fefcc7608038e0966611bbc",
+          "sha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+          "bytes": 2580368,
+          "externalModelRequests": 0
+        },
+        "status": "passed",
+        "client": "v1.37.0",
+        "shell": "zsh",
+        "phases": [
+          "deterministicReplay",
+          "realClientControlledAPI"
+        ],
+        "frozen_codec_hashes_match": true
+      }
+    },
+    {
+      "lane": "Exact archive / Docker replica and grouped Turbo replay",
+      "job_id": 161334506567,
+      "original_conclusion": "success",
+      "archive_sha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+      "receipt": {
+        "docker_cases": 11,
+        "cancellation_cases": 2,
+        "turbo_cases": 7
+      }
+    },
+    {
+      "lane": "Retained reports / exact archive / bash",
+      "job_id": 161334506580,
+      "original_conclusion": "success",
+      "archive_sha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+      "receipt": {
+        "archivedCases": 44,
+        "archiveCounts": {
+          "test-reports": {
+            "total": 12,
+            "summary": 9,
+            "native": 3
+          },
+          "iac-events": {
+            "total": 32,
+            "summary": 18,
+            "native": 14
+          }
+        },
+        "verifiedRecalls": 34,
+        "invocations": 125,
+        "runtimeOverlays": 0
+      }
+    },
+    {
+      "lane": "gh-generic / v2.79.0 / bash",
+      "job_id": 161334506742,
+      "original_conclusion": "failure",
+      "original_package": {
+        "source": "7d453d21beff54495fefcc7608038e0966611bbc",
+        "sha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+        "bytes": 2580368,
+        "externalModelRequests": 0
+      },
+      "qualified_separately": true,
+      "corrected_run": 52174095477,
+      "corrected_job": 161335837041,
+      "corrected_artifact": {
+        "id": 18000699594,
+        "name": "q4-exact-gh-caller-evidence-52174095477",
+        "digest": "sha256:1eee319892ae934c16512ff3f6d9d18abe053c112e7398d16d4b5c994275d35d",
+        "size_in_bytes": 3879,
+        "expires_at": "2027-01-26T21:29:47Z"
+      },
+      "archive_sha256": "379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8",
+      "synthetic_cases": 49,
+      "positive": {
+        "name": "process-launch-generic-shell",
+        "native": false,
+        "originalBytes": 5823771,
+        "viewBytes": 6933,
+        "reductionPercent": 99.88095342347766,
+        "originalSha256": "9bf6cffb6d819b36536741b070cc564b08d213c87335365ff459fd98da60e6cc",
+        "recoveredSha256": "9bf6cffb6d819b36536741b070cc564b08d213c87335365ff459fd98da60e6cc",
+        "status": 0
+      },
+      "explicit_fd142": {
+        "name": "global-on-extra-descriptor",
+        "native": true,
+        "bytes": 5823771,
+        "sha256": "9bf6cffb6d819b36536741b070cc564b08d213c87335365ff459fd98da60e6cc",
+        "status": 0
+      },
+      "mutations": {
+        "candidate": "7d453d21beff54495fefcc7608038e0966611bbc",
+        "checks": [
+          {
+            "name": "outer-fifo-must-stay-native",
+            "redExit": 1,
+            "mutationKilled": true,
+            "sourceSha256": "52d9fcc48a1f4062ab077c0320edc80abf62afb6df90c8efc7b539947ac2b598",
+            "restoredSha256": "52d9fcc48a1f4062ab077c0320edc80abf62afb6df90c8efc7b539947ac2b598",
+            "installedUnchanged": true
+          },
+          {
+            "name": "late-descendant-eof-must-remain-native",
+            "redExit": 1,
+            "mutationKilled": true,
+            "sourceSha256": "5da6a6ee9974d8ebd6cbb83febbc3c4c2b85641108c37bc733b4b6660b3eec8d",
+            "restoredSha256": "5da6a6ee9974d8ebd6cbb83febbc3c4c2b85641108c37bc733b4b6660b3eec8d",
+            "installedUnchanged": true
+          }
+        ],
+        "restoredGreen": true
+      },
+      "public": [
+        {
+          "route": "explicit-generic-shell",
+          "status": "passed",
+          "source": {
+            "repository": "jqlang/jq",
+            "runId": "46908238911",
+            "attempt": 1,
+            "expectedNativeSha256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9"
+          },
+          "baseline": {
+            "bytes": 5079086,
+            "sha256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9",
+            "stderrBytes": 0
+          },
+          "compact": {
+            "bytes": 8631,
+            "sha256": "10ff35bb77076494b23a45deb7475c3a1b7bd0303f884e42454e903c932047c6",
+            "stderrBytes": 0
+          },
+          "recovery": {
+            "bytes": 5079086,
+            "sha256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9",
+            "byteExact": true
+          },
+          "nativeExecutions": 1,
+          "tokens": {
+            "encoding": "o200k_base @dqbd/tiktoken@1.0.22",
+            "baseline": 2034193,
+            "compact": 3291,
+            "reductionPercent": 99.83821594116192
+          }
+        },
+        {
+          "route": "global-on-configured-shell",
+          "status": "passed",
+          "source": {
+            "repository": "jqlang/jq",
+            "runId": "46908238911",
+            "attempt": 1,
+            "expectedNativeSha256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9"
+          },
+          "baseline": {
+            "bytes": 5079086,
+            "sha256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9",
+            "stderrBytes": 0
+          },
+          "compact": {
+            "bytes": 8631,
+            "sha256": "e3f083d625561cbd0dd4c27c4572ade88ec6f454c6d0bfc1d31cbc8937f418f3",
+            "stderrBytes": 0
+          },
+          "recovery": {
+            "bytes": 5079086,
+            "sha256": "fabeff3083b980433c39cfd3e75f8ba580972d4e53fdd40d0fb9939338e872b9",
+            "byteExact": true
+          },
+          "nativeExecutions": 1,
+          "tokens": {
+            "encoding": "o200k_base @dqbd/tiktoken@1.0.22",
+            "baseline": 2034193,
+            "compact": 3293,
+            "reductionPercent": 99.83811762207421
+          }
+        }
+      ]
+    }
+  ],
+  "general_counts": {
+    "linux": {
+      "tests": 3298,
+      "pass": 3290,
+      "fail": 0,
+      "skipped": 8,
+      "cancelled": 0
+    },
+    "mac": {
+      "tests": 3299,
+      "pass": 3240,
+      "fail": 0,
+      "skipped": 59,
+      "cancelled": 0
+    },
+    "windows": {
+      "tests": 3289,
+      "pass": 3040,
+      "fail": 0,
+      "skipped": 249,
+      "cancelled": 0
+    },
+    "retained": {
+      "tests": 78,
+      "pass": 78,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    }
+  },
+  "same_artifact_combined_qualified": true,
+  "combined_qualifies_30_required_jobs": true,
+  "release_publication_blocked": true
+}

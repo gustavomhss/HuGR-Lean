@@ -1,0 +1,26 @@
+{
+  "candidate": "e89ad66a867dec172d5b197476463e18538752fe",
+  "arch": "x64",
+  "manifest": {
+    "schema": 2,
+    "arch": "x64",
+    "libc": {
+      "family": "glibc",
+      "version": "2.39"
+    },
+    "bytes": 799552,
+    "sha256": "455531bd1e505a2bfdbd6626afe2615c0b81693816438e1a7077adb33c9d936a"
+  },
+  "source_requirements": [
+    {
+      "source": "gcc-13",
+      "version": "13.3.0-6ubuntu2~24.04.1"
+    },
+    {
+      "source": "glibc",
+      "version": "2.39-0ubuntu8.12"
+    }
+  ],
+  "relink_exact": true,
+  "linked_inputs": 8
+}

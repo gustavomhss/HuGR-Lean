@@ -1,0 +1,106 @@
+{
+  "bats_source_unchanged": true,
+  "function_controls": {
+    "launch_absolute_control": {
+      "diagnostic": [],
+      "exit": 0,
+      "sentinel_executed": true,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 26,
+      "stdout_sha256": "e9d605cdc5d45b14860e6b9e0b30a9d30b5e1d9949c7cfd3f5559b55d3d4bc3e"
+    },
+    "launch_path": {
+      "diagnostic": [
+        "bash: line 1: lean_boundary_probe: command not found"
+      ],
+      "exit": 127,
+      "sentinel_executed": false,
+      "stderr_bytes": 53,
+      "stderr_sha256": "8eb1e0a6fe3298491569b7b85179ba667a52eed222e5ad0d91c1f271665704c9",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw_path": {
+      "diagnostic": [],
+      "exit": 0,
+      "sentinel_executed": true,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 26,
+      "stdout_sha256": "e9d605cdc5d45b14860e6b9e0b30a9d30b5e1d9949c7cfd3f5559b55d3d4bc3e"
+    }
+  },
+  "function_environment_presence": {
+    "bash_privileged_boundary": {
+      "exit": 0,
+      "function_key_present": true
+    },
+    "dash_boundary": {
+      "exit": 0,
+      "function_key_present": false
+    },
+    "launch_absolute_boundary": {
+      "exit": 0,
+      "function_key_present": true
+    },
+    "launch_path_boundary": {
+      "exit": 0,
+      "function_key_present": false
+    },
+    "native_bash_boundary": {
+      "exit": 0,
+      "function_key_present": true
+    },
+    "native_env": {
+      "exit": 0,
+      "function_key_present": true
+    }
+  },
+  "new_model_calls": 0,
+  "raw_and_launch": {
+    "launch": {
+      "diagnostic": [
+        "<bats-source>/libexec/bats-core/bats: line 113: bats_readlinkf: command not found",
+        "<bats-source>/libexec/bats-core/bats: line 513: exec: bats-exec-suite: not found",
+        "<bats-source>/libexec/bats-core/bats: line 515: bats-format-cat: command not found"
+      ],
+      "exit": 127,
+      "stderr_bytes": 312,
+      "stderr_sha256": "248e4a284ae8f0b62a1337c83d2120a9c5076c3e2d85f373cf87d65566dead1b",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw": {
+      "diagnostic": [],
+      "exit": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 488,
+      "stdout_sha256": "0ebe55bb1ef786b863d9e4934fa2b6db225bdfad8bc747d844193071cb95859f"
+    }
+  },
+  "source": "713504bc0224a19b3d7c7958c18dc07f64f54b44",
+  "startup_option_controls": {
+    "bash_privileged": {
+      "BASHOPTS": "checkwinsize:cmdhist:complete_fullquote:extquote:force_fignore:globasciiranges:globskipdots:hostcomplete:interactive_comments:patsub_replacement:progcomp:promptvars:sourcepath",
+      "SHELLOPTS": "braceexpand:hashall:interactive-comments:privileged",
+      "exit": 0
+    },
+    "bash_privileged_drop": {
+      "BASHOPTS": "checkwinsize:cmdhist:complete_fullquote:extquote:force_fignore:globasciiranges:globskipdots:hostcomplete:interactive_comments:patsub_replacement:progcomp:promptvars:sourcepath",
+      "SHELLOPTS": "braceexpand:hashall:interactive-comments",
+      "exit": 0
+    },
+    "dash": {
+      "BASHOPTS": "extglob",
+      "SHELLOPTS": "errexit",
+      "exit": 0
+    },
+    "native_env": {
+      "BASHOPTS": "extglob",
+      "SHELLOPTS": "errexit",
+      "exit": 0
+    }
+  }
+}

@@ -1,0 +1,121 @@
+name: Standalone relink verification regression, no publication
+on:
+  push:
+    branches: [codex/lean-native-source-release-preparation]
+    paths: ['docs/benchmark/lean-release-preparation/relink-inspection.request.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  modified-relink:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: ubuntu-24.04
+            helper-digest: fab12634796b8f37661031c2cc48e1baed0c6ac8907dce7d40670ad8b7b90f31
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+            helper-digest: 02ee8a5c783ab43b842169bf0d0dc332fd27e8dd012f84d44751e9033f1d0dfe
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52170457194
+          name: native-launch-helper-${{ matrix.arch }}-1
+          path: ${{ runner.temp }}/builder
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52170457194
+          name: lean-release-7d453d21beff54495fefcc7608038e0966611bbc-1
+          path: ${{ runner.temp }}/archive
+      - name: Bind exact Q4 archive and authenticated native toolchain
+        run: |
+          set -euo pipefail
+          python3 scripts/verify-release-archive.py "$RUNNER_TEMP/archive" 7d453d21beff54495fefcc7608038e0966611bbc 0.16.2 379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8
+          python3 -B scripts/agent-tasks/lean-launch-distribution/toolchain_pin.py --arch "${{ matrix.arch }}" --out "$RUNNER_TEMP/security-pin.json"
+          mkdir "$RUNNER_TEMP/consumer" "$RUNNER_TEMP/bats-source"
+          npm install --prefix "$RUNNER_TEMP/consumer" --ignore-scripts --no-audit --no-fund --package-lock=false "$RUNNER_TEMP/archive/hugr-lean-0.16.2.tgz"
+          git -C "$RUNNER_TEMP/bats-source" init
+          git -C "$RUNNER_TEMP/bats-source" -c credential.helper= fetch --no-tags --depth=21 https://github.com/bats-core/bats-core.git 713504bc0224a19b3d7c7958c18dc07f64f54b44
+          git -C "$RUNNER_TEMP/bats-source" checkout --detach FETCH_HEAD
+      - name: Verify shipped license texts including complete GCC exception markers
+        run: |
+          python3 - "$RUNNER_TEMP/builder" <<'PY'
+          import pathlib,sys,hashlib,json
+          d=pathlib.Path(sys.argv[1])/"notices"
+          rows=[]
+          for p in sorted(d.glob("*gcc*.copyright")):
+              t=p.read_bytes()
+              assert b"GCC RUNTIME LIBRARY EXCEPTION" in t and b"Version 3.1, 31 March 2009" in t
+              assert b"Eligible Compilation Process" in t and b"No Weakening of GCC Copyleft" in t
+              rows.append({"file":p.name,"bytes":len(t),"sha256":hashlib.sha256(t).hexdigest()})
+          assert rows and (d/"common-LGPL-2.1").is_file() and (d/"common-GPL-3").is_file()
+          print("LICENSE NOTICE PROOF",json.dumps(rows))
+          PY
+      - name: Reproduce previous exact recipe verification failure and measure mutation
+        run: |
+          set -euo pipefail
+          git show 349d3dd5f0398ea16a90c900780820f12eb13168:scripts/agent-tasks/lean-launch-distribution/modified_relink.py > "$RUNNER_TEMP/old_modified_relink.py"
+          set +e
+          PYTHONPATH="$GITHUB_WORKSPACE/scripts/agent-tasks/lean-launch-distribution" python3 -B "$RUNNER_TEMP/old_modified_relink.py" --builder "$RUNNER_TEMP/builder" --work "$RUNNER_TEMP/old-relink" --arch "${{ matrix.arch }}" --candidate 7d453d21beff54495fefcc7608038e0966611bbc --recipe scripts/agent-tasks/lean-launch-distribution/user_relink.py --out "$RUNNER_TEMP/old-relink.json" > "$RUNNER_TEMP/old-error.log" 2>&1
+          rc=$?
+          set -e
+          test "$rc" = 1
+          grep -F 'ValueError: Standalone recipe local manifest differs' "$RUNNER_TEMP/old-error.log"
+          test ! -e "$RUNNER_TEMP/old-relink.json"
+          python3 - "$RUNNER_TEMP/old-relink/modified-recipe" <<'PY'
+          import pathlib,sys,hashlib,json
+          p=pathlib.Path(sys.argv[1]);m=json.loads((p/"manifest.json").read_bytes())
+          b=(p/"bridge").read_bytes();after={"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
+          before={k:m[k] for k in ("bytes","sha256")}
+          assert before!=after
+          print("LEGACY DUMP MUTATED INPUT",json.dumps({"before":before,"after":after}))
+          PY
+      - name: Verify corrected non-mutating inspection and install actual recipe output
+        run: |
+          set -euo pipefail
+          python3 -B scripts/agent-tasks/lean-launch-distribution/modified_relink.py --builder "$RUNNER_TEMP/builder" --installed "$RUNNER_TEMP/consumer/node_modules/hugr-lean" --work "$RUNNER_TEMP/relink" --arch "${{ matrix.arch }}" --candidate 7d453d21beff54495fefcc7608038e0966611bbc --recipe scripts/agent-tasks/lean-launch-distribution/user_relink.py --out "$RUNNER_TEMP/relink.json"
+          python3 - "$RUNNER_TEMP/relink" <<'PY'
+          import pathlib,sys,hashlib,json,shutil,subprocess
+          p=pathlib.Path(sys.argv[1]);source=p/"modified-recipe/bridge"
+          def facts(f):
+              b=f.read_bytes();return {"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
+          before=facts(source)
+          baseline=p/"legacy-inspection-copy";shutil.copyfile(source,baseline)
+          subprocess.run(["/usr/bin/objcopy","--dump-section",".note.hugr_relink="+str(p/"legacy-note"),str(baseline)],check=True)
+          after=facts(baseline)
+          assert after!=before and facts(source)==before
+          assert (p/"legacy-note").read_bytes()==(p/"recovered-note").read_bytes()
+          print("LEGACY VS NONMUTATING INSPECTION",json.dumps({"before":before,"legacy_after":after,"fixed_after":facts(source)}))
+          PY
+      - name: Installed positive capture, exact recall, Bats and guard negatives on local relink
+        run: |
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" env -i PATH="$PATH" HOME="$RUNNER_TEMP" LANG=C.UTF-8 CI=1 LEAN_DIAG_PARENT_NS="$(readlink /proc/self/ns/net)" bash -euc '
+            cli="$1/consumer/node_modules/.bin/hugr-lean"
+            python3 -B scripts/agent-tasks/lean-launch-bats/qualify.py --cli "$cli" --source "$1/bats-source" --out "$1/relink-bats.json" --require-multiarch
+            python3 -B scripts/agent-tasks/lean-launch-bats/review-regressions.py --cli "$cli" --mode candidate --out "$1/relink-review.json"
+          ' bash "$RUNNER_TEMP"
+          python3 scripts/verify-release-archive.py "$RUNNER_TEMP/archive" 7d453d21beff54495fefcc7608038e0966611bbc 0.16.2 379dcfb6421d144cdc18acd52a2aee7b0aa44a00cb0bbb7206ad864c3747e1f8
+          git diff --exit-code
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: corrected-recipe-proof-${{ matrix.arch }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/relink.json
+            ${{ runner.temp }}/relink-bats.json
+            ${{ runner.temp }}/relink-review.json
+          if-no-files-found: warn
+          retention-days: 30

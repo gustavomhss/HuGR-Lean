@@ -1,0 +1,132 @@
+name: Integrated native launch ambient descriptor diagnostic
+on:
+  push:
+    branches: [codex/lean-integrated-release-candidate]
+    paths: ['docs/benchmark/lean-integration/ambient.request.json']
+permissions:
+  contents: read
+jobs:
+  ambient:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7595d71db316976c1095ad3c08f4395fa80d6838
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Authenticate exact candidate native toolchain
+        run: |
+          test "$(git rev-parse HEAD)" = 7595d71db316976c1095ad3c08f4395fa80d6838
+          python3 -B scripts/agent-tasks/lean-launch-distribution/toolchain_pin.py --arch x64 --out "$RUNNER_TEMP/diag-security-pin.json"
+      - name: Presence-only caller probe and six fixed tests across four controlled caller modes
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/caller-probe.c" <<'C'
+          #define _GNU_SOURCE
+          #include <sys/stat.h>
+          #include <sys/types.h>
+          #include <signal.h>
+          #include <dirent.h>
+          #include <fcntl.h>
+          #include <stdio.h>
+          #include <stdlib.h>
+          #include <string.h>
+          #include <unistd.h>
+          extern char **environ;
+          static const char *kind(mode_t m) {
+            if (S_ISFIFO(m)) return "fifo";
+            if (S_ISSOCK(m)) return "socket";
+            if (S_ISCHR(m)) return "character";
+            if (S_ISREG(m)) return "file";
+            if (S_ISDIR(m)) return "directory";
+            return "other";
+          }
+          int main(void) {
+            DIR *d=opendir("/proc/self/fd"); if (!d) return 2;
+            int own=dirfd(d), first=1; struct dirent *e;
+            printf("{\"descriptors\":[");
+            while ((e=readdir(d))) {
+              char *end; long fd=strtol(e->d_name,&end,10); struct stat st;
+              if (*end || e->d_name==end || fd==own || fd<0 || fstat((int)fd,&st)) continue;
+              printf("%s{\"fd\":%ld,\"kind\":\"%s\"}",first?"":",",fd,kind(st.st_mode)); first=0;
+            }
+            closedir(d);
+            sigset_t blocked; if(sigprocmask(SIG_BLOCK,NULL,&blocked)) return 3;
+            printf("],\"blocked_signals\":[");first=1;
+            for (int n=1;n<NSIG;++n) if(sigismember(&blocked,n)==1) {printf("%s%d",first?"":",",n);first=0;}
+            printf("],\"ignored_signals\":[");first=1;
+            for (int n=1;n<NSIG;++n) {struct sigaction sa;if(!sigaction(n,NULL,&sa)&&sa.sa_handler==SIG_IGN){printf("%s%d",first?"":",",n);first=0;}}
+            int node=0,bash=0,ld=0,shell=0; for (char **p=environ;*p;++p) {
+              if(!strncmp(*p,"NODE_",5)) node++;
+              if(!strncmp(*p,"BASH_",5)) bash++;
+              if(!strncmp(*p,"LD_",3)) ld++;
+              if(!strncmp(*p,"SHELLOPTS=",10)||!strncmp(*p,"BASHOPTS=",9)||!strncmp(*p,"ENV=",4)) shell++;
+            }
+            printf("],\"flag_presence_counts\":{\"node\":%d,\"bash\":%d,\"loader\":%d,\"shell_options\":%d,\"node_test_context\":%s}}\n",node,bash,ld,shell,getenv("NODE_TEST_CONTEXT")?"true":"false");
+            return 0;
+          }
+          C
+          /usr/bin/cc -Wall -Wextra -Werror "$RUNNER_TEMP/caller-probe.c" -o "$RUNNER_TEMP/caller-probe"
+          cat > "$RUNNER_TEMP/caller-probe.test.mjs" <<'JS'
+          import test from "node:test";
+          import { spawnSync } from "node:child_process";
+          import assert from "node:assert/strict";
+          import { dirname, join } from "node:path";
+          import { fileURLToPath } from "node:url";
+          test("inspect only fixed caller-boundary facts", () => {
+            const exe=join(dirname(fileURLToPath(import.meta.url)), "caller-probe");
+            const envs={full:{...process.env,NODE_TEST_CONTEXT:undefined},
+              literal:{HOME:process.env.HOME,PATH:"/usr/bin:/bin",LC_ALL:"C"}};
+            for(const [label,env] of Object.entries(envs)){
+              const child=spawnSync(exe,[],{env,stdio:["pipe","pipe","pipe"],encoding:"utf8"});
+              assert.equal(child.status,0); assert.equal(child.stderr,"");
+              console.log("CALLER FACTS "+label+" "+JSON.stringify(JSON.parse(child.stdout)));
+            }
+          });
+          JS
+          pattern='^(one process can group a child search with global activation off and no parent changes|process launch distinguishes selected shells from absolute bypass and preserves consumer bytes|launch activates both inherited SHELL and PATH shell lookup while retaining failures|agent check distinguishes a real grouped shell search from enablement alone|launch native fallback preserves extra descriptors and executes Bash startup only once|Git rules follow worktrees, exact branches, repository changes and native output)$'
+          for mode in ambient fd-only env-only both; do
+            echo "CALLER MODE $mode"
+            mode_env=()
+            if [[ "$mode" == env-only || "$mode" == both ]]; then
+              mode_env=(env -i PATH="$PATH" HOME="$HOME" LANG=C.UTF-8 CI=1)
+            fi
+            close=no
+            if [[ "$mode" == fd-only || "$mode" == both ]]; then close=yes; fi
+            set +e
+            "${mode_env[@]}" bash -c '
+              close=$1; shift
+              if [[ "$close" == yes ]]; then
+                for path in /proc/$$/fd/[0-9]*; do
+                  fd=${path##*/}
+                  [[ "$fd" =~ ^[0-9]+$ ]] || exit 9
+                  case "$fd" in 0|1|2) continue ;; esac
+                  if [ -e "$path" ]; then exec {fd}>&-; fi
+                done
+              fi
+              exec "$@"
+            ' bash "$close" node --test "$RUNNER_TEMP/caller-probe.test.mjs"
+            probe_rc=$?
+            "${mode_env[@]}" bash -c '
+              close=$1; shift
+              if [[ "$close" == yes ]]; then
+                for path in /proc/$$/fd/[0-9]*; do
+                  fd=${path##*/}
+                  [[ "$fd" =~ ^[0-9]+$ ]] || exit 9
+                  case "$fd" in 0|1|2) continue ;; esac
+                  if [ -e "$path" ]; then exec {fd}>&-; fi
+                done
+              fi
+              exec "$@"
+            ' bash "$close" node --import tsx --test --test-concurrency=2 --test-name-pattern "$pattern" tests/activation-lifecycle.test.ts tests/cli.test.ts > "$RUNNER_TEMP/caller-$mode.log" 2>&1
+            rc=$?
+            set -e
+            test "$probe_rc" = 0
+            grep -E '^(not ok|ok |# tests |# pass |# fail |# cancelled |# skipped )' "$RUNNER_TEMP/caller-$mode.log"
+            echo "CALLER RESULT mode=$mode tests-exit=$rc"
+          done
+          git diff --exit-code -- src/ tests/ scripts/

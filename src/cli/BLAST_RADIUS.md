@@ -10,7 +10,7 @@
 ## Dependency edges
 - Inbound: package `bin` points to `dist/cli/index.js`; `tests/cli.test.ts` spawns the compiled entry. Clean-installed bin discovery remains a separate proof.
 - Harness shell selection invokes `dist/cli/shell.js`. Its POSIX relay owns the pipes that remain readable after the command group dies. Recheck real shell argv, exit metadata and both streams when changing the relay.
-- `src/cli/launch.ts` stages package-local shell entry points and sets `SHELL` and `PATH` for the launched process. Verify both routes with the compiled CLI and check executable modes in the installed tarball.
+- `src/cli/launch.ts` stages package-local shell entry points and sets `SHELL` and `PATH` for the launched process. The Linux route uses the existing native-bootstrap preservation guards before shell/Node startup. Verify ordinary capture, native exported-function/startup/descriptor fallback, strict environment byte encoding/unique names, production data versus Node startup, custom/login argv0, metadata-free file and directory aliases plus distinct executable controls, missing/mismatched helper, executable modes and actual installed archive; libc-family/version refusal and both packaged architecture identities (including distinct symlink paths) must be verified on a same-tarball consumer. Native build/relink/provenance and canonical archive checks are distribution boundaries; do not claim a receipt for native passthrough.
 - `activation-scope.ts` gates global capture per invocation. Verify repository identity, HEAD
   changes, native fallback and managed terminal exclusions in `tests/activation-lifecycle.test.ts`
   and `tests/cli-session-output.test.ts`. `installation.ts` records ownership for `uninstall.ts`.
