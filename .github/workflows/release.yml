@@ -1,10 +1,10 @@
-# PRIVATE, INACTIVE UNDER CURRENT OWNER AUTHORIZATION.
-# Only a newly explicitly approved revised integrity request may activate it.
+# Continue the previously authorized exact version after the existing attestation was signed.
+# No signing action or GitHub release write is permitted.
 name: release
 on:
   push:
     branches: [codex/lean-0163-release-control]
-    paths: ['docs/benchmark/lean-source-first-implementation/publication-attested.request.json']
+    paths: ['docs/benchmark/lean-source-first-implementation/publication-attested-continuation.request.json']
 permissions:
   contents: read
   actions: read
@@ -12,45 +12,31 @@ concurrency:
   group: lean-0163-official-source-first
   cancel-in-progress: false
 jobs:
-  attest:
+  verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     permissions:
       contents: read
       actions: read
-      id-token: write
-      attestations: write
-      artifact-metadata: write
+      attestations: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Verify actual public exact corresponding source, package, manifest and checksums
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 -B scripts/agent-tasks/lean-launch-distribution/release_attested_0163.py --phase prepare --out "$RUNNER_TEMP/release-0163-prepare"
-      - name: Sign custom post-publication byte-verification claim (not build or immutable release)
-        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
-        with:
-          subject-checksums: ${{ runner.temp }}/release-0163-prepare/subject-checksums.txt
-          predicate-type: https://github.com/gustavomhss/HuGR-Lean/attestations/release-byte-verification/v1
-          predicate-path: ${{ runner.temp }}/release-0163-prepare/verification-predicate.json
-          push-to-registry: false
       - name: Verify all five signed subjects, exact signer/workflow/commit and fresh actual public bytes
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -B scripts/agent-tasks/lean-launch-distribution/release_attested_0163.py --phase confirm --out "$RUNNER_TEMP/release-0163-confirm"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: official-0163-revised-attested-integrity
+          name: official-0163-existing-attestation-readback
           path: |
-            ${{ runner.temp }}/release-0163-prepare/verification-predicate.json
             ${{ runner.temp }}/release-0163-confirm/verified-integrity-attestation.json
           if-no-files-found: error
           retention-days: 30
   npm:
-    needs: attest
+    needs: verify
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     permissions:
@@ -73,7 +59,7 @@ jobs:
         run: python3 -B scripts/agent-tasks/lean-launch-distribution/release_attested_0163.py --phase npm --out "$RUNNER_TEMP/release-0163"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: official-0163-revised-npm-readback
+          name: official-0163-existing-attestation-npm-readback
           path: |
             ${{ runner.temp }}/release-0163/verified-integrity-attestation.json
             ${{ runner.temp }}/release-0163/npm-public-proof.json
@@ -101,7 +87,7 @@ jobs:
         run: python3 -B scripts/agent-tasks/lean-launch-distribution/release_attested_0163.py --phase mcp --out "$RUNNER_TEMP/release-0163"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: official-0163-revised-mcp-dispatch
+          name: official-0163-existing-attestation-mcp-dispatch
           path: ${{ runner.temp }}/release-0163/mcp-dispatch-proof.json
           if-no-files-found: error
           retention-days: 30
