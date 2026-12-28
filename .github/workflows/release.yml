@@ -1,153 +1,35 @@
 name: release
-# Publishes an existing vX.Y.Z tag using the exact checked candidate and archive.
-# Requires npm Trusted Publishing for this repository and release.yml.
+# One owner-authorized draft-only transition for the qualified 0.16.3.
+# Exact candidate tag remains separate from this orchestration ref.
 on:
   push:
-    tags: ["v*.*.*"]
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: Existing release tag, for example v0.8.0
-        required: true
-        type: string
-concurrency:
-  group: release-${{ inputs.tag || github.ref_name }}
-  cancel-in-progress: false
+    branches: [codex/lean-0163-release-control]
+    paths: ['docs/benchmark/lean-source-first-implementation/publication-draft.request.json']
 permissions:
   contents: read
-env:
-  RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+  actions: read
+concurrency:
+  group: lean-0163-official-source-first
+  cancel-in-progress: false
 jobs:
-  resolve:
-    permissions:
-      contents: read
-      actions: read
-      checks: read
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      candidate_sha: ${{ steps.resolve.outputs.candidate_sha }}
-      intel: ${{ steps.macos.outputs.intel }}
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: ${{ github.event_name == 'push' && github.sha || format('refs/tags/{0}', env.RELEASE_TAG) }}
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: 22.17.1
-      - name: Bind release tag to one commit
-        id: resolve
-        run: |
-          set -euo pipefail
-          node scripts/release-tag.mjs "$RELEASE_TAG"
-          candidate=$(git rev-parse HEAD)
-          # npm provenance identifies the triggering GitHub source/ref, not an
-          # arbitrary checkout. Manual dispatch must use this exact tag as its ref.
-          test "$GITHUB_REF" = "refs/tags/$RELEASE_TAG"
-          test "$GITHUB_SHA" = "$candidate"
-          bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$candidate"
-          echo "candidate_sha=$candidate" >> "$GITHUB_OUTPUT"
-      - name: Select macOS runner from previous allocation evidence
-        id: macos
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: node scripts/release-macos.mjs >> "$GITHUB_OUTPUT"
-  check:
-    needs: resolve
-    permissions:
-      contents: read
-      actions: read
-    uses: ./.github/workflows/release-checks.yml
-    with:
-      candidate_sha: ${{ needs.resolve.outputs.candidate_sha }}
-      linux_only: false
-      macos_intel: ${{ needs.resolve.outputs.intel == 'true' }}
-  native:
-    needs: [resolve, check]
-    permissions:
-      contents: read
-      actions: read
-    uses: ./.github/workflows/release-native-checks.yml
-    with:
-      candidate_sha: ${{ needs.resolve.outputs.candidate_sha }}
-      archive_name: ${{ needs.check.outputs.archive_name }}
-      archive_sha256: ${{ needs.check.outputs.archive_sha256 }}
-      version: ${{ needs.check.outputs.version }}
-  publish:
-    needs: [resolve, check, native]
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+  draft:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     permissions:
       contents: write
-      id-token: write
-    env:
-      CANDIDATE: ${{ needs.resolve.outputs.candidate_sha }}
-      VERSION: ${{ needs.check.outputs.version }}
-      ARCHIVE_DIGEST: ${{ needs.check.outputs.archive_sha256 }}
+      actions: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ needs.resolve.outputs.candidate_sha }}
+          fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: 22.17.1
-          registry-url: https://registry.npmjs.org
-      - name: Validate release metadata and tag
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$CANDIDATE"
-          test "$GITHUB_REF" = "refs/tags/$RELEASE_TAG"
-          test "$GITHUB_SHA" = "$CANDIDATE"
-          node scripts/release-tag.mjs "$RELEASE_TAG" --notes "$RUNNER_TEMP/notes.md"
-          test "$RELEASE_TAG" = "v$VERSION"
-          bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$CANDIDATE"
-      - uses: actions/download-artifact@v4
-        with:
-          name: ${{ needs.check.outputs.archive_name }}
-          path: ${{ runner.temp }}/release-package
-      - name: Verify the exact checked package
-        run: python3 scripts/verify-release-archive.py "$RUNNER_TEMP/release-package" "$CANDIDATE" "$VERSION" "$ARCHIVE_DIGEST"
-      - name: Require reviewed durable native source delivery before publication
-        run: |
-          python3 -B scripts/agent-tasks/lean-launch-distribution/native_archive.py verify --candidate "$CANDIDATE" --archive "$RUNNER_TEMP/release-package/hugr-lean-$VERSION.tgz"
-          echo "::error::Native static corresponding-source/relink kit is temporary rehearsal evidence only. Separate reviewed durable delivery is required before any publication."
-          exit 1
-      - name: Install npm CLI with trusted publishing support
-        run: npm install --global --ignore-scripts npm@11.21.0
-      - name: Verify version is absent (registry errors fail closed)
-        run: |
-          set -euo pipefail
-          npm view hugr-lean versions --json > "$RUNNER_TEMP/registry-versions.json"
-          node --input-type=module <<'JS'
-          import assert from "node:assert/strict";
-          import { readFileSync } from "node:fs";
-          const versions = JSON.parse(readFileSync(process.env.RUNNER_TEMP + "/registry-versions.json","utf8"));
-          assert(Array.isArray(versions) && versions.length > 0 && versions.every(v => typeof v === "string"));
-          assert(!versions.includes(process.env.VERSION), "Version already published; do not republish.");
-          JS
-      - name: Publish the checked archive to npm
-        run: |
-          set -euo pipefail
-          bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$CANDIDATE"
-          cd "$RUNNER_TEMP/release-package"
-          artifact="hugr-lean-$VERSION.tgz"
-          printf '%s  %s\n' "$ARCHIVE_DIGEST" "$artifact" | sha256sum -c -
-          npm publish "./$artifact" --ignore-scripts --provenance --access public
-      - name: Verify published npm bytes before creating GitHub release
-        run: |
-          set -euo pipefail
-          bash scripts/npm-registry-readback.sh "$VERSION" "$ARCHIVE_DIGEST" "$RUNNER_TEMP/release-package/hugr-lean-$VERSION.tgz"
-      - name: Create GitHub release
+      - name: Exact authorized private source-complete draft only
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$CANDIDATE"
-          cd "$RUNNER_TEMP/release-package"
-          artifact="hugr-lean-$VERSION.tgz"
-          printf '%s  %s\n' "$ARCHIVE_DIGEST" "$artifact" | sha256sum -c -
-          gh release create "$RELEASE_TAG" "$artifact" "$artifact.sha256" --repo "$GITHUB_REPOSITORY" \
-            --verify-tag --title "HuGR-Lean $VERSION" --notes-file "$RUNNER_TEMP/notes.md" --latest
+        run: python3 -B scripts/agent-tasks/lean-launch-distribution/release_control_0163.py --out "$RUNNER_TEMP/release-0163"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: official-0163-draft-proof
+          path: ${{ runner.temp }}/release-0163/draft-proof.json
+          if-no-files-found: error
+          retention-days: 30
