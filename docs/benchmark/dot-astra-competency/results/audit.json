@@ -1,0 +1,291 @@
+{
+  "grade": {
+    "base": "28862868f160dfd9c077a0cd2cb0db4b1873c146",
+    "base_tree": "2c21db1b8cd91bc4d999f2438cb04a9f15d6c928",
+    "candidate_sha256": "31517f0dfafc5ffae2d5b755fca3df1e974deda2aa47efefeae96377767b04c4",
+    "head": "e39b794a30f78cd1918a3b2012d834b8110222af",
+    "hidden": {
+      "bytes": 5917,
+      "counts": {
+        "failed": 2,
+        "passed": 15,
+        "skipped": 0,
+        "tests": 17
+      },
+      "exit": 1,
+      "ms": 678,
+      "sha256": "567a4ee6ff4e40504936c712ce00ba27300bbcaf8bef63970939f892a871fc5e",
+      "success": false,
+      "timeout": false,
+      "truncated": false,
+      "valid": true
+    },
+    "image": "python@sha256:68ca65265c466f4b64f8ddab669e13bcba8d4ba77ec4c26658d36f2b9d1b1cad",
+    "mode": "grade",
+    "oracle": {
+      "modules/atlas/harness/gates/benchmark_oracle_genesis.py": "42968d68a6346d68480fdc2ad37971625e850e89bf3aba11e6928a4aef75fc9b"
+    },
+    "passed": false,
+    "patch_sha256": "d30acd64b7753319adf83d8443639d5d0ad839c9a59bc21b801c2222a47b0338",
+    "public": {
+      "bytes": 1267,
+      "counts": {
+        "failed": 0,
+        "passed": 9,
+        "skipped": 0,
+        "tests": 9
+      },
+      "exit": 0,
+      "ms": 8961,
+      "sha256": "e28145ce3d5a92c7bc25202cf553f94e14fc6fb17dfe7f9d0e08b2495a801d13",
+      "success": true,
+      "timeout": false,
+      "truncated": false,
+      "valid": true
+    },
+    "public_fixture": {
+      "modules/atlas/harness/gates/benchmark_visible_genesis.py": "50cbbdcb6c956968669f75353fe1c63573e6be37e87fe0014a75db6977e7ad1e"
+    },
+    "public_passed": true,
+    "request": {
+      "baseline_sha256": "daae66d588ff06664b1a5a68c76ae043ee0253456f3fa0dd223fafd70400b88b",
+      "candidate_sha256": "31517f0dfafc5ffae2d5b755fca3df1e974deda2aa47efefeae96377767b04c4",
+      "expected_hidden": {
+        "failed": 0,
+        "passed": 17,
+        "skipped": 0,
+        "tests": 17
+      },
+      "expected_public": {
+        "failed": 0,
+        "passed": 9,
+        "skipped": 0,
+        "tests": 9
+      },
+      "mode": "grade",
+      "nonce": "dot-astra-independent-grade-1",
+      "ordinal": 1,
+      "public_run": 52002696072,
+      "solver_finished_utc": "2026-12-26T20:16:53.876Z",
+      "task": "opaque-R01"
+    },
+    "run": "52002899394",
+    "source_sha256": "daae66d588ff06664b1a5a68c76ae043ee0253456f3fa0dd223fafd70400b88b"
+  },
+  "manifest": [
+    {
+      "digest": "sha256:489a364fd473e155298735ad0467c1d8d5f18593cf49d2973264c4af9d5068a6",
+      "expires_at": "2027-03-26T20:08:07Z",
+      "head": "2a2e0739fba99d9a571a251b2447a25443a1cd2e",
+      "id": 17932374115,
+      "name": "dot-astra-offline-52001813026",
+      "run": 52001813026,
+      "size": 1017
+    },
+    {
+      "digest": "sha256:ba71353d0ebf0ec2b46773875c25f610c0e45cc674c8906490f0abffaf58eeea",
+      "expires_at": "2027-03-26T20:15:25Z",
+      "head": "564a4f78974a9a91244b0856dcadb29f62d2209f",
+      "id": 17933069091,
+      "name": "dot-astra-public-52002696072",
+      "run": 52002696072,
+      "size": 1177
+    },
+    {
+      "digest": "sha256:6357eaa4f615eb826eaf70cdfa8bca8b86be2da2f1ad5f73380c84156a1d8c33",
+      "expires_at": "2027-03-26T20:17:07Z",
+      "head": "e39b794a30f78cd1918a3b2012d834b8110222af",
+      "id": 17933346917,
+      "name": "dot-astra-grade-52002899394",
+      "run": 52002899394,
+      "size": 1026
+    }
+  ],
+  "native_agent": {
+    "count": 1,
+    "model_requested": "gpt-6.2-astra",
+    "total_model_tokens": null
+  },
+  "public": {
+    "base": "28862868f160dfd9c077a0cd2cb0db4b1873c146",
+    "base_tree": "2c21db1b8cd91bc4d999f2438cb04a9f15d6c928",
+    "candidate_sha256": "31517f0dfafc5ffae2d5b755fca3df1e974deda2aa47efefeae96377767b04c4",
+    "head": "564a4f78974a9a91244b0856dcadb29f62d2209f",
+    "image": "python@sha256:68ca65265c466f4b64f8ddab669e13bcba8d4ba77ec4c26658d36f2b9d1b1cad",
+    "mode": "public",
+    "patch_sha256": "d30acd64b7753319adf83d8443639d5d0ad839c9a59bc21b801c2222a47b0338",
+    "public": {
+      "bytes": 1267,
+      "counts": {
+        "failed": 0,
+        "passed": 9,
+        "skipped": 0,
+        "tests": 9
+      },
+      "exit": 0,
+      "ms": 4170,
+      "sha256": "2539dfc92d0ed29dcdb82a72687a20ae76fbaf41f1246277f99a66fbd3eb0d1d",
+      "success": true,
+      "timeout": false,
+      "truncated": false,
+      "valid": true
+    },
+    "public_fixture": {
+      "modules/atlas/harness/gates/benchmark_visible_genesis.py": "50cbbdcb6c956968669f75353fe1c63573e6be37e87fe0014a75db6977e7ad1e"
+    },
+    "public_passed": true,
+    "request": {
+      "baseline_sha256": "daae66d588ff06664b1a5a68c76ae043ee0253456f3fa0dd223fafd70400b88b",
+      "candidate_sha256": "31517f0dfafc5ffae2d5b755fca3df1e974deda2aa47efefeae96377767b04c4",
+      "mode": "public",
+      "nonce": "dot-astra-public-1",
+      "ordinal": 1,
+      "task": "opaque-R01"
+    },
+    "run": "52002696072",
+    "solver_output_truncated": false,
+    "source_sha256": "daae66d588ff06664b1a5a68c76ae043ee0253456f3fa0dd223fafd70400b88b"
+  },
+  "qualification": {
+    "base": "28862868f160dfd9c077a0cd2cb0db4b1873c146",
+    "base_tree": "2c21db1b8cd91bc4d999f2438cb04a9f15d6c928",
+    "baseline_hidden": {
+      "bytes": 11412,
+      "counts": {
+        "failed": 9,
+        "passed": 8,
+        "skipped": 0,
+        "tests": 17
+      },
+      "exit": 1,
+      "ms": 653,
+      "sha256": "a79a7174975bccfe46d4b76294f7d9c655e64865b94232f19d1302f6b6888e02",
+      "success": false,
+      "timeout": false,
+      "truncated": false,
+      "valid": true
+    },
+    "baseline_public": {
+      "bytes": 2170,
+      "counts": {
+        "failed": 1,
+        "passed": 8,
+        "skipped": 0,
+        "tests": 9
+      },
+      "exit": 1,
+      "ms": 9958,
+      "sha256": "50f891da54300643e6f7d660bf97dfaa485936ebd15913b8848cc34b77af5efd",
+      "success": false,
+      "timeout": false,
+      "truncated": false,
+      "valid": true
+    },
+    "head": "2a2e0739fba99d9a571a251b2447a25443a1cd2e",
+    "image": "python@sha256:68ca65265c466f4b64f8ddab669e13bcba8d4ba77ec4c26658d36f2b9d1b1cad",
+    "mode": "offline",
+    "oracle": {
+      "modules/atlas/harness/gates/benchmark_oracle_genesis.py": "42968d68a6346d68480fdc2ad37971625e850e89bf3aba11e6928a4aef75fc9b"
+    },
+    "public_fixture": {
+      "modules/atlas/harness/gates/benchmark_visible_genesis.py": "50cbbdcb6c956968669f75353fe1c63573e6be37e87fe0014a75db6977e7ad1e"
+    },
+    "qualified": true,
+    "reference_hidden": {
+      "bytes": 2533,
+      "counts": {
+        "failed": 0,
+        "passed": 17,
+        "skipped": 0,
+        "tests": 17
+      },
+      "exit": 0,
+      "ms": 834,
+      "sha256": "eda1e28c2bef51683e0c4d7ad918a988753ffcc442f2d39cf96a21ef71ff884d",
+      "success": true,
+      "timeout": false,
+      "truncated": false,
+      "valid": true
+    },
+    "reference_public": {
+      "bytes": 1267,
+      "counts": {
+        "failed": 0,
+        "passed": 9,
+        "skipped": 0,
+        "tests": 9
+      },
+      "exit": 0,
+      "ms": 541,
+      "sha256": "f69dccaadbbd7442e90832bac6cf431af40e8f682e0ac9c2c2d92b70fd5dbdc3",
+      "success": true,
+      "timeout": false,
+      "truncated": false,
+      "valid": true
+    },
+    "reference_source_sha256": "f84ddec05283fdf4ceff2275da31a1a456017f2214c8e4eb1f1b078356a829ad",
+    "request": {
+      "mode": "offline",
+      "nonce": "dot-astra-offline",
+      "task": "opaque-R01"
+    },
+    "run": "52001813026",
+    "source_sha256": "daae66d588ff06664b1a5a68c76ae043ee0253456f3fa0dd223fafd70400b88b"
+  },
+  "replay": {
+    "exceptions": [
+      {
+        "message": "missing Git deletion evidence removed.yml",
+        "type": "ValueError"
+      },
+      {
+        "message": "missing Git deletion evidence removed.yml",
+        "type": "ValueError"
+      }
+    ],
+    "failure_labels": [
+      {
+        "classification": "ERROR",
+        "test": "test_unavailable_evidence_is_not_absence (benchmark_oracle_genesis.DeletedNotes.test_unavailable_evidence_is_not_absence)"
+      },
+      {
+        "classification": "ERROR",
+        "test": "test_unavailable_evidence_is_not_absence (benchmark_oracle_genesis.LiteralDeletedNotes.test_unavailable_evidence_is_not_absence)"
+      }
+    ],
+    "hidden": {
+      "bytes": 5917,
+      "counts": {
+        "failed": 2,
+        "passed": 15,
+        "skipped": 0,
+        "tests": 17
+      },
+      "exit": 1,
+      "ms": 644,
+      "sha256": "71f57885235fd248de0f135cce4349869f1ee9e02b4999c6751e4290aad3f4bf",
+      "success": false,
+      "timeout": false,
+      "truncated": false,
+      "valid": true
+    },
+    "public": {
+      "bytes": 1267,
+      "counts": {
+        "failed": 0,
+        "passed": 9,
+        "skipped": 0,
+        "tests": 9
+      },
+      "exit": 0,
+      "ms": 5988,
+      "sha256": "dd88d418a58f11126ba4c2aaa26c072436390ab9f2b306a3438a8e33e2b4d046",
+      "success": true,
+      "timeout": false,
+      "truncated": false,
+      "valid": true
+    }
+  },
+  "scored": 0,
+  "verified": true
+}

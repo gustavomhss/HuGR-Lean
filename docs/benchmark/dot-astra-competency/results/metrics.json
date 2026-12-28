@@ -1,0 +1,83 @@
+{
+  "counts": {
+    "read": 6,
+    "edit": 3,
+    "test": 1,
+    "finish": 1
+  },
+  "broker_message_bytes": 33810,
+  "initial_prompt_bytes": 2450,
+  "solver_request_bytes": 3202,
+  "elapsed_seconds": 429.436,
+  "public_test_ms": 4170,
+  "delivery_faults": 2,
+  "entries": [
+    {
+      "ordinal": 1,
+      "action": "read",
+      "actual_delivered_bytes": 11022,
+      "utc": "2026-12-26T20:10:32.843Z"
+    },
+    {
+      "ordinal": 2,
+      "action": "read",
+      "actual_delivered_bytes": 2028,
+      "utc": "2026-12-26T20:11:16.634Z"
+    },
+    {
+      "ordinal": 3,
+      "action": "read",
+      "actual_delivered_bytes": 4800,
+      "utc": "2026-12-26T20:11:37.327Z"
+    },
+    {
+      "ordinal": 4,
+      "action": "read",
+      "actual_delivered_bytes": 822,
+      "utc": "2026-12-26T20:12:00.714Z"
+    },
+    {
+      "ordinal": 5,
+      "action": "read",
+      "actual_delivered_bytes": 9079,
+      "utc": "2026-12-26T20:13:19.069Z"
+    },
+    {
+      "ordinal": 6,
+      "action": "read",
+      "actual_delivered_bytes": 3928,
+      "utc": "2026-12-26T20:13:19.080Z"
+    },
+    {
+      "ordinal": 7,
+      "action": "edit",
+      "actual_delivered_bytes": 204,
+      "utc": "2026-12-26T20:14:02.262Z"
+    },
+    {
+      "ordinal": 8,
+      "action": "edit",
+      "actual_delivered_bytes": 204,
+      "utc": "2026-12-26T20:14:33.859Z"
+    },
+    {
+      "ordinal": 9,
+      "action": "edit",
+      "actual_delivered_bytes": 222,
+      "utc": "2026-12-26T20:14:57.675Z"
+    },
+    {
+      "ordinal": 10,
+      "action": "test",
+      "actual_delivered_bytes": 1501,
+      "utc": "2026-12-26T20:15:23.455Z"
+    },
+    {
+      "ordinal": 11,
+      "action": "finish",
+      "actual_delivered_bytes": 0,
+      "utc": "2026-12-26T20:16:53.876Z"
+    }
+  ],
+  "metric_scope": "Reconstructed broker messages only, not provider token usage or confirmed model ingress. Manual transfer fault and corrections included; cannot independently read back exact native thread content."
+}
