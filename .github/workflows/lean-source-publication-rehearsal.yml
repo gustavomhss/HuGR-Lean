@@ -1,0 +1,96 @@
+name: Source-first release preparation (read-only, no publication)
+on:
+  push:
+    branches: [codex/lean-source-publication-gates]
+    paths: ['docs/benchmark/lean-source-publication/rehearsal.request.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify exact qualified package sources, hold, and no publishing workflow
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor e67f8fb3c25af2f68fe7d7bf7b4d48124da11e8e HEAD
+          git diff --exit-code e67f8fb3c25af2f68fe7d7bf7b4d48124da11e8e HEAD -- src tests package.json package-lock.json server.json LICENSE NOTICE README.md CHANGELOG.md scripts/build.mjs scripts/release-tag.mjs scripts/verify-release-archive.py scripts/npm-registry-readback.sh .github/workflows/release.yml .github/workflows/release-checks.yml .github/workflows/release-native-checks.yml .github/workflows/mcp-registry.yml
+          git diff --name-only e67f8fb3c25af2f68fe7d7bf7b4d48124da11e8e HEAD -- .github/workflows
+          test "$(git diff --name-only e67f8fb3c25af2f68fe7d7bf7b4d48124da11e8e HEAD -- .github/workflows)" = .github/workflows/lean-source-publication-rehearsal.yml
+          grep -F 'Separate reviewed durable delivery is required before any publication.' .github/workflows/release.yml
+          grep -Fx '          exit 1' .github/workflows/release.yml
+          python3 - <<'PY'
+          import json, pathlib
+          p=json.loads(pathlib.Path("docs/benchmark/lean-source-publication/rehearsal.request.json").read_text())
+          assert p["publication"] is False and p["qualified_candidate"]=="1d69bdaba9c41c0d09a9327df67d411f9bc99e09"
+          PY
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run structure && npm run typecheck
+  exact-local-rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52182525612
+          name: lean-release-1d69bdaba9c41c0d09a9327df67d411f9bc99e09-1
+          path: ${{ runner.temp }}/archive
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52182525612
+          name: native-launch-source-kit-1
+          path: ${{ runner.temp }}/kit
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52182525612
+          name: native-launch-source-index-1
+          path: ${{ runner.temp }}/index
+      - name: Exact Q2 archive and source inventory, actual local stage, readback policy
+        run: |
+          set -euo pipefail
+          candidate=1d69bdaba9c41c0d09a9327df67d411f9bc99e09
+          digest=1d2040e6f3499fcc4f63b080ec968422de55125061dc399910f96b03c294cd58
+          version=0.16.3
+          mkdir "$RUNNER_TEMP/evidence"
+          python3 scripts/verify-release-archive.py "$RUNNER_TEMP/archive" "$candidate" "$version" "$digest"
+          printf '%s  %s\n' 9de0b81c373679566979e6a040a866098de1b25f1fcb4281beb199acc35dde1a "$RUNNER_TEMP/kit/native-source-kit.tar.gz" | sha256sum -c -
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_delivery_stage.py --archive "$RUNNER_TEMP/archive/hugr-lean-$version.tgz" --kit "$RUNNER_TEMP/kit/native-source-kit.tar.gz" --index "$RUNNER_TEMP/index/source-index.json" --candidate "$candidate" --version "$version" --archive-sha "$digest" --stage "$RUNNER_TEMP/stage" --out "$RUNNER_TEMP/evidence/staging.json"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/linked_components.py --archive "$RUNNER_TEMP/archive/hugr-lean-$version.tgz" --kit "$RUNNER_TEMP/kit/native-source-kit.tar.gz" --index "$RUNNER_TEMP/index/source-index.json" --receipt "$RUNNER_TEMP/evidence/staging.json" --out "$RUNNER_TEMP/evidence/link-components.json"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/release_readback.py --mode rehearsal --stage "$RUNNER_TEMP/stage" --receipt "$RUNNER_TEMP/evidence/staging.json" --out "$RUNNER_TEMP/evidence/rehearsal.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: source-first-rehearsal-1d69bdaba9c41c0d09a9327df67d411f9bc99e09
+          path: ${{ runner.temp }}/evidence/*.json
+          if-no-files-found: error
+          retention-days: 30
+  capabilities:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Public version/tag check and read-only settings/CLI capabilities
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/lean-launch-distribution/publication_capabilities.py --out "$RUNNER_TEMP/capabilities.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: source-first-capabilities-${{ github.sha }}
+          path: ${{ runner.temp }}/capabilities.json
+          if-no-files-found: error
+          retention-days: 30
