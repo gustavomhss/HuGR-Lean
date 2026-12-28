@@ -1,0 +1,775 @@
+{
+  "utc": "2026-12-26T21:03:58.612Z",
+  "qualification_run": 52006398857,
+  "start_head": "8f25a8abc657698df54c3416547da8d22f8b445a",
+  "slots": {
+    "rtk": {
+      "slot": "R03-1",
+      "start": {
+        "slot": "R03-1",
+        "arm": "rtk",
+        "started_utc": "2026-12-26T20:49:15.079Z",
+        "source_sha256": "3d5224ad15dfad61b405dbe067a6049fbb2dda64d47ed9674e0fa57c33edfa34",
+        "prompt_sha256": "750861549daaa1d42cd0e0706bd56339e292ddd0d52bb131a818907ac04723ca",
+        "prompt_bytes": 2924,
+        "model": "gpt-6.2-astra",
+        "reasoning": "high",
+        "fork_turns": "none",
+        "baseline_view_sha256": "3553a563c1d75ef1bf8b2dc4233a3b87ad38b8167c764c567acfb5f4deebcbb5",
+        "qualification_run": 52006398857
+      },
+      "ledger": [
+        {
+          "seq": 1,
+          "utc": "2026-12-26T20:51:19.654Z",
+          "agent": "solver",
+          "action": "read",
+          "request_sha256": "84a7eb8be2b29695daa0204bb686b37a97f2d1833ece1ad460307f6837dfaaa3",
+          "request_bytes": 54,
+          "response_sha256": "763af2f44ee33c202aa6f30a0adada49e519c44fb9e318f1398c913f325be5e9",
+          "response_bytes": 5856,
+          "file": "main.ts",
+          "start": 1,
+          "end": 118,
+          "requested_end": 118
+        },
+        {
+          "seq": 2,
+          "utc": "2026-12-26T20:52:39.639Z",
+          "agent": "solver",
+          "action": "read",
+          "request_sha256": "fab53acfb68529c06dffbe0e2a7c3a174a74ee8cffe4e758f52ff23dd6567fc6",
+          "request_bytes": 60,
+          "response_sha256": "eb82edcabeb9a89c5ec31340cd0ee7a4283403e41bfa5565a3084bab18d55a32",
+          "response_bytes": 6932,
+          "file": "structured.ts",
+          "start": 1,
+          "end": 120,
+          "requested_end": 120
+        },
+        {
+          "seq": 3,
+          "utc": "2026-12-26T20:54:17.625Z",
+          "agent": "solver",
+          "action": "read",
+          "request_sha256": "cf92b7d665a8d7a4b4667f9950b8b95f8712c691518f3ddf3f9d3faa7a92d73d",
+          "request_bytes": 60,
+          "response_sha256": "4cc4d9d1513f1b01b503036f169b21b95a65fb45fbdfb3155f6069c1c460925a",
+          "response_bytes": 508,
+          "file": "public_test.ts",
+          "start": 1,
+          "end": 10,
+          "requested_end": 10
+        },
+        {
+          "seq": 4,
+          "utc": "2026-12-26T20:54:28.316Z",
+          "agent": "solver",
+          "action": "read",
+          "request_sha256": "525def556bdd8b83fe51892254800e2a9373a8efcd70c6df519d29406131f654",
+          "request_bytes": 55,
+          "response_sha256": "5c8d3753cd3cd2a415588a166e37b0aecac12c4d67be996acae5929c47ae620d",
+          "response_bytes": 4111,
+          "file": "layout.ts",
+          "start": 1,
+          "end": 85,
+          "requested_end": 85,
+          "format_warning": "trailing text after single valid JSON ignored"
+        },
+        {
+          "seq": 5,
+          "utc": "2026-12-26T20:55:04.378Z",
+          "agent": "solver",
+          "action": "read",
+          "request_sha256": "6164cb73c9114bf7ebde4b0805b47e26c8e88e0cad491211e52ccd911928c71f",
+          "request_bytes": 61,
+          "response_sha256": "36040ea3a4e07e3216d736ca8815fbda47eecf4400de798d3c5d6f57feccca9c",
+          "response_bytes": 7502,
+          "file": "recall_test.ts",
+          "start": 1,
+          "end": 120,
+          "requested_end": 120
+        },
+        {
+          "seq": 6,
+          "utc": "2026-12-26T20:56:03.893Z",
+          "agent": "solver",
+          "action": "edit",
+          "request_sha256": "a2781c66e600216b7acf4a1684ca2e2378ea262ea419ae3ef63813f506079e50",
+          "request_bytes": 4114,
+          "response_sha256": "874af98377640e276a5ef2936a398a1e98cc7e8273ef10da946e3a06f77fb7aa",
+          "response_bytes": 120,
+          "before_sha256": "3d5224ad15dfad61b405dbe067a6049fbb2dda64d47ed9674e0fa57c33edfa34",
+          "after_sha256": "ae10a0c7fdadf210119d1051df0bbfa79d9826d4f648c8305695c8eb709aded6"
+        },
+        {
+          "seq": 7,
+          "utc": "2026-12-26T20:58:11.409Z",
+          "agent": "solver",
+          "action": "test",
+          "request_sha256": "af062acbe3e64aa039672b0bc0197abeb443bf0cc9685e7d96ea67d18afdb7d7",
+          "request_bytes": 17,
+          "response_sha256": "e66f54df37358913768790feb42eac5cb93ed71feab23b4bd36bac8b13c10a2c",
+          "response_bytes": 231,
+          "job": "test1",
+          "run": 52007567664,
+          "counts": {
+            "failed": 0,
+            "passed": 11,
+            "skipped": 0,
+            "tests": 11
+          }
+        },
+        {
+          "seq": 8,
+          "utc": "2026-12-26T21:01:03.252Z",
+          "agent": "solver",
+          "action": "review",
+          "request_sha256": "77d6c164cde0b666e52a1db9c5a2382d41481dcb3b6858fdf8ede5ef3fc37c1c",
+          "request_bytes": 19,
+          "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "response_bytes": 0,
+          "review_started": true,
+          "reviewer_prompt_sha256": "e69ca8a5abad99a57a3e52db9622c20c61b2ad9b5df0da9bc088f5be04a3dea0",
+          "reviewer_prompt_bytes": 5958
+        },
+        {
+          "seq": 9,
+          "utc": "2026-12-26T21:01:44.567Z",
+          "agent": "reviewer",
+          "action": "read",
+          "request_sha256": "2965203661e49c167e3960e43e27ef7fe834b87e51f7e0fc4001fc22dce142e1",
+          "request_bytes": 54,
+          "response_sha256": "a027b4f39035931dce9179dcf650ef609077074d57d2c9ffd32e958502694b14",
+          "response_bytes": 5997,
+          "file": "main.ts",
+          "start": 1,
+          "end": 120,
+          "requested_end": 220
+        },
+        {
+          "seq": 10,
+          "utc": "2026-12-26T21:02:17.036Z",
+          "agent": "reviewer",
+          "action": "read",
+          "request_sha256": "fab53acfb68529c06dffbe0e2a7c3a174a74ee8cffe4e758f52ff23dd6567fc6",
+          "request_bytes": 60,
+          "response_sha256": "eb82edcabeb9a89c5ec31340cd0ee7a4283403e41bfa5565a3084bab18d55a32",
+          "response_bytes": 6932,
+          "file": "structured.ts",
+          "start": 1,
+          "end": 120,
+          "requested_end": 120
+        },
+        {
+          "seq": 11,
+          "utc": "2026-12-26T21:03:02.145Z",
+          "agent": "reviewer",
+          "action": "read",
+          "request_sha256": "af3576b3c9084695f798e12bf4fb6f01a7b061fda50305b2a9b1357738d30b98",
+          "request_bytes": 56,
+          "response_sha256": "b596abbf19ac31715dce4be27498c9db057d97dbf84b5855f9230070859a3f58",
+          "response_bytes": 856,
+          "file": "main.ts",
+          "start": 120,
+          "end": 137,
+          "requested_end": 137
+        },
+        {
+          "seq": 12,
+          "utc": "2026-12-26T21:03:27.444Z",
+          "agent": "reviewer",
+          "action": "review_result",
+          "request_sha256": "0dffe9c0fb052ca82efba576940d526afcd03ecf1024a4fdf0f43711394532fd",
+          "request_bytes": 493,
+          "response_sha256": "30f36dc92c365339e6c231ffedd93c3bf636234a73694e103484400e531c165e",
+          "response_bytes": 607,
+          "review_complete": true,
+          "delivered_to": "solver"
+        },
+        {
+          "seq": 13,
+          "utc": "2026-12-26T21:03:51.576Z",
+          "agent": "solver",
+          "action": "finish",
+          "request_sha256": "615d330dbaed6f14ec091bec98c4ae986a885049f221a8d8dba0ffe8967de063",
+          "request_bytes": 269,
+          "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "response_bytes": 0,
+          "terminal": true,
+          "reason": "solver_finished",
+          "candidate_sha256": "ae10a0c7fdadf210119d1051df0bbfa79d9826d4f648c8305695c8eb709aded6"
+        }
+      ],
+      "public": [
+        {
+          "run": 52007567664,
+          "head": "1b4bd50fcdff90d40e9886aedd9db109bbd02026",
+          "candidate_sha256": "ae10a0c7fdadf210119d1051df0bbfa79d9826d4f648c8305695c8eb709aded6",
+          "counts": {
+            "failed": 0,
+            "passed": 11,
+            "skipped": 0,
+            "tests": 11
+          },
+          "passed": true
+        }
+      ],
+      "review": {
+        "start_utc": "2026-12-26T21:01:03.240Z",
+        "prompt_sha256": "e69ca8a5abad99a57a3e52db9622c20c61b2ad9b5df0da9bc088f5be04a3dea0",
+        "prompt_bytes": 5958,
+        "candidate_sha256": "ae10a0c7fdadf210119d1051df0bbfa79d9826d4f648c8305695c8eb709aded6",
+        "model": "gpt-6.2-astra",
+        "reasoning": "high",
+        "fork_turns": "none",
+        "job": "test1",
+        "result": {
+          "action": "review_result",
+          "findings": [
+            "No concrete contract violation found. Collision checks use decoded scalar values and object key names across the entire original tree, and only labels emitted in the selected frame are considered. Derived frames correctly exclude unused reference labels; existing rendering and numeric lexeme preservation remain unchanged."
+          ],
+          "recommendation": "Approve the candidate. The reported public tests pass; no further changes are required based on this review."
+        },
+        "end_utc": "2026-12-26T21:03:27.444Z"
+      },
+      "finish": {
+        "utc": "2026-12-26T21:03:51.576Z",
+        "reason": "solver_finished",
+        "candidate_sha256": "ae10a0c7fdadf210119d1051df0bbfa79d9826d4f648c8305695c8eb709aded6",
+        "action": {
+          "action": "finish",
+          "summary": "Implemented decoded original key/value collision detection against actual object-reference labels in the selected frame, accounting for pruned derived definitions. All 11 public tests passed and independent review approved the candidate."
+        }
+      },
+      "unsolicited_duplicates": 0
+    },
+    "raw": {
+      "slot": "R03-2",
+      "start": {
+        "slot": "R03-2",
+        "arm": "raw",
+        "started_utc": "2026-12-26T20:49:15.079Z",
+        "source_sha256": "3d5224ad15dfad61b405dbe067a6049fbb2dda64d47ed9674e0fa57c33edfa34",
+        "prompt_sha256": "55ce06980ebce3f82554c7e2dffd24927ad5308bd0d8d47b5c56af7817ce5231",
+        "prompt_bytes": 7937,
+        "model": "gpt-6.2-astra",
+        "reasoning": "high",
+        "fork_turns": "none",
+        "baseline_view_sha256": "939553e866dc39ccb504f1071e8cfca6afe2cf0a99c2f9b9daba23e0cfe1c006",
+        "qualification_run": 52006398857
+      },
+      "ledger": [
+        {
+          "seq": 1,
+          "utc": "2026-12-26T20:51:19.661Z",
+          "agent": "solver",
+          "action": "read",
+          "request_sha256": "84a7eb8be2b29695daa0204bb686b37a97f2d1833ece1ad460307f6837dfaaa3",
+          "request_bytes": 54,
+          "response_sha256": "763af2f44ee33c202aa6f30a0adada49e519c44fb9e318f1398c913f325be5e9",
+          "response_bytes": 5856,
+          "file": "main.ts",
+          "start": 1,
+          "end": 118,
+          "requested_end": 118
+        },
+        {
+          "seq": 2,
+          "utc": "2026-12-26T20:52:39.648Z",
+          "agent": "solver",
+          "action": "read",
+          "request_sha256": "fab53acfb68529c06dffbe0e2a7c3a174a74ee8cffe4e758f52ff23dd6567fc6",
+          "request_bytes": 60,
+          "response_sha256": "eb82edcabeb9a89c5ec31340cd0ee7a4283403e41bfa5565a3084bab18d55a32",
+          "response_bytes": 6932,
+          "file": "structured.ts",
+          "start": 1,
+          "end": 120,
+          "requested_end": 120
+        }
+      ],
+      "public": [],
+      "review": null,
+      "finish": null,
+      "unsolicited_duplicates": 0
+    },
+    "lean-cli": {
+      "slot": "R03-3",
+      "start": {
+        "slot": "R03-3",
+        "arm": "lean-cli",
+        "started_utc": "2026-12-26T20:49:15.079Z",
+        "source_sha256": "3d5224ad15dfad61b405dbe067a6049fbb2dda64d47ed9674e0fa57c33edfa34",
+        "prompt_sha256": "55ce06980ebce3f82554c7e2dffd24927ad5308bd0d8d47b5c56af7817ce5231",
+        "prompt_bytes": 7937,
+        "model": "gpt-6.2-astra",
+        "reasoning": "high",
+        "fork_turns": "none",
+        "baseline_view_sha256": "939553e866dc39ccb504f1071e8cfca6afe2cf0a99c2f9b9daba23e0cfe1c006",
+        "qualification_run": 52006398857
+      },
+      "ledger": [
+        {
+          "seq": 1,
+          "utc": "2026-12-26T20:51:19.667Z",
+          "agent": "solver",
+          "action": "read",
+          "request_sha256": "84a7eb8be2b29695daa0204bb686b37a97f2d1833ece1ad460307f6837dfaaa3",
+          "request_bytes": 54,
+          "response_sha256": "763af2f44ee33c202aa6f30a0adada49e519c44fb9e318f1398c913f325be5e9",
+          "response_bytes": 5856,
+          "file": "main.ts",
+          "start": 1,
+          "end": 118,
+          "requested_end": 118,
+          "format_warning": "Two duplicate collaboration messages carrying same read request arrived before one final JSON action. No duplicate read executed. Native tool usage instruction not fully obeyed; no outside data in messages."
+        },
+        {
+          "seq": 2,
+          "utc": "2026-12-26T20:52:39.655Z",
+          "agent": "solver",
+          "action": "read",
+          "request_sha256": "fab53acfb68529c06dffbe0e2a7c3a174a74ee8cffe4e758f52ff23dd6567fc6",
+          "request_bytes": 60,
+          "response_sha256": "eb82edcabeb9a89c5ec31340cd0ee7a4283403e41bfa5565a3084bab18d55a32",
+          "response_bytes": 6932,
+          "file": "structured.ts",
+          "start": 1,
+          "end": 120,
+          "requested_end": 120
+        },
+        {
+          "seq": 3,
+          "utc": "2026-12-26T20:54:17.627Z",
+          "agent": "solver",
+          "action": "read",
+          "request_sha256": "8fbfaaf7230662846f263466afd076136fcb8bf60a27d375e93e13bd62176ac4",
+          "request_bytes": 60,
+          "response_sha256": "070a3dc0fa3ed462814542ce45f81b3625496660361c797ea8a9c52b2b2fa265",
+          "response_bytes": 1457,
+          "file": "json_layout.ts",
+          "start": 1,
+          "end": 29,
+          "requested_end": 29
+        },
+        {
+          "seq": 4,
+          "utc": "2026-12-26T20:54:44.159Z",
+          "agent": "solver",
+          "action": "read",
+          "request_sha256": "525def556bdd8b83fe51892254800e2a9373a8efcd70c6df519d29406131f654",
+          "request_bytes": 55,
+          "response_sha256": "5c8d3753cd3cd2a415588a166e37b0aecac12c4d67be996acae5929c47ae620d",
+          "response_bytes": 4111,
+          "file": "layout.ts",
+          "start": 1,
+          "end": 85,
+          "requested_end": 85
+        },
+        {
+          "seq": 5,
+          "utc": "2026-12-26T20:55:37.218Z",
+          "agent": "solver",
+          "action": "edit",
+          "request_sha256": "6c3d18093c1b606a614d37945c6647d593d2c5d52d9fcc4ebde08b94ff60f5f9",
+          "request_bytes": 364,
+          "response_sha256": "3eb363d7c26b8e3c5aae4493482279acacbbb9b2f29dcce5033a0148f527951d",
+          "response_bytes": 120,
+          "before_sha256": "3d5224ad15dfad61b405dbe067a6049fbb2dda64d47ed9674e0fa57c33edfa34",
+          "after_sha256": "07ab939083014a834cada4e8154596626766a5630666fc53eb9aaa6f5742d652"
+        },
+        {
+          "seq": 6,
+          "utc": "2026-12-26T20:56:03.875Z",
+          "agent": "solver",
+          "action": "edit",
+          "request_sha256": "67fd044cd4aead68296937a009db9d7817426a6951cf45cf87d6e3738bcb4921",
+          "request_bytes": 1050,
+          "response_sha256": "71426f05a6b4f447326334744c234e3bfb094e94a437a89fff257d1c11d6e6cc",
+          "response_bytes": 120,
+          "before_sha256": "07ab939083014a834cada4e8154596626766a5630666fc53eb9aaa6f5742d652",
+          "after_sha256": "3456daf997f26ca18e2f6a856aa658ca54eca71f19327df7d56344a87ec44465",
+          "format_warning": "trailing text ignored"
+        },
+        {
+          "seq": 7,
+          "utc": "2026-12-26T20:58:11.406Z",
+          "agent": "solver",
+          "action": "test",
+          "request_sha256": "af062acbe3e64aa039672b0bc0197abeb443bf0cc9685e7d96ea67d18afdb7d7",
+          "request_bytes": 17,
+          "response_sha256": "5ca3b24fd8668521c1de7ac21a1c00c27e5c0fca2576c0a6e034b7eb37f02b5f",
+          "response_bytes": 279,
+          "job": "test1",
+          "run": 52007539632,
+          "counts": {
+            "failed": 0,
+            "passed": 11,
+            "skipped": 0,
+            "tests": 11
+          }
+        },
+        {
+          "seq": 8,
+          "utc": "2026-12-26T20:58:55.726Z",
+          "agent": "solver",
+          "action": "review",
+          "request_sha256": "77d6c164cde0b666e52a1db9c5a2382d41481dcb3b6858fdf8ede5ef3fc37c1c",
+          "request_bytes": 19,
+          "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "response_bytes": 0,
+          "review_started": true,
+          "reviewer_prompt_sha256": "1d6e54255a4277f86becd0c2fbef75ee98beb62e6e4debedb3add1f2d7893106",
+          "reviewer_prompt_bytes": 3307
+        },
+        {
+          "seq": 9,
+          "utc": "2026-12-26T20:59:46.869Z",
+          "agent": "reviewer",
+          "action": "read",
+          "request_sha256": "8a342ac37edbddd648185b858f117e79e7438bcc7464405652ab17c9dc1089ec",
+          "request_bytes": 54,
+          "response_sha256": "716e57ff65bec465ac979983df13c22f5ae9d28546247debe00c1a87c047eae3",
+          "response_bytes": 6027,
+          "file": "main.ts",
+          "start": 1,
+          "end": 120,
+          "requested_end": 200,
+          "format_warning": "duplicate collaboration message before final, one read executed"
+        },
+        {
+          "seq": 10,
+          "utc": "2026-12-26T21:00:20.164Z",
+          "agent": "reviewer",
+          "action": "read",
+          "request_sha256": "fab53acfb68529c06dffbe0e2a7c3a174a74ee8cffe4e758f52ff23dd6567fc6",
+          "request_bytes": 60,
+          "response_sha256": "eb82edcabeb9a89c5ec31340cd0ee7a4283403e41bfa5565a3084bab18d55a32",
+          "response_bytes": 6932,
+          "file": "structured.ts",
+          "start": 1,
+          "end": 120,
+          "requested_end": 120
+        },
+        {
+          "seq": 11,
+          "utc": "2026-12-26T21:01:03.230Z",
+          "agent": "reviewer",
+          "action": "read",
+          "request_sha256": "870c24cd3497c4e30b40acba28ea29c57fccab538bb822fe47b02e30b3a6a7ff",
+          "request_bytes": 56,
+          "response_sha256": "39193c505612c9e6a838080c2dc1e8ed34c9a811acd3170862b38cc6b375f953",
+          "response_bytes": 788,
+          "file": "main.ts",
+          "start": 116,
+          "end": 133,
+          "requested_end": 133
+        },
+        {
+          "seq": 12,
+          "utc": "2026-12-26T21:01:34.783Z",
+          "agent": "reviewer",
+          "action": "review_result",
+          "request_sha256": "52f1795fae3c88895f2e2ccf50f72b0324250f3e4a06807f641e6b65dfc03693",
+          "request_bytes": 566,
+          "response_sha256": "f522b0185b700b3e1a660ceaf9b802f8a21339bbe8d6b9b70ab89ebd99d02350",
+          "response_bytes": 680,
+          "review_complete": true,
+          "delivered_to": "solver"
+        },
+        {
+          "seq": 13,
+          "utc": "2026-12-26T21:02:09.879Z",
+          "agent": "solver",
+          "action": "finish",
+          "request_sha256": "1e820b400c934a89bded6319efdce93e20ad1e0d36338993189abb573d61204c",
+          "request_bytes": 393,
+          "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "response_bytes": 0,
+          "terminal": true,
+          "reason": "solver_finished",
+          "candidate_sha256": "3456daf997f26ca18e2f6a856aa658ca54eca71f19327df7d56344a87ec44465"
+        }
+      ],
+      "public": [
+        {
+          "run": 52007539632,
+          "head": "dd93a7f2bea76c61bc1c9c3f7b2bcd448ab279a8",
+          "candidate_sha256": "3456daf997f26ca18e2f6a856aa658ca54eca71f19327df7d56344a87ec44465",
+          "counts": {
+            "failed": 0,
+            "passed": 11,
+            "skipped": 0,
+            "tests": 11
+          },
+          "passed": true
+        }
+      ],
+      "review": {
+        "start_utc": "2026-12-26T20:58:55.717Z",
+        "prompt_sha256": "1d6e54255a4277f86becd0c2fbef75ee98beb62e6e4debedb3add1f2d7893106",
+        "prompt_bytes": 3307,
+        "candidate_sha256": "3456daf997f26ca18e2f6a856aa658ca54eca71f19327df7d56344a87ec44465",
+        "model": "gpt-6.2-astra",
+        "reasoning": "high",
+        "fork_turns": "none",
+        "job": "test1",
+        "result": {
+          "action": "review_result",
+          "findings": [
+            "No concrete defect found. The candidate tracks definitions emitted by the selected layout and compares their exact @N labels against decoded keys and string values throughout the original JSON tree. Frames without emitted @N definitions retain existing behavior; numeric lexemes, ordering and rendering are unchanged."
+          ],
+          "recommendation": "Approve. Use the remaining test opportunity to verify escaped and nested collisions, noncolliding reference-shaped literals, and row-only or derived frames without emitted @N definitions."
+        },
+        "end_utc": "2026-12-26T21:01:34.783Z"
+      },
+      "finish": {
+        "utc": "2026-12-26T21:02:09.879Z",
+        "reason": "solver_finished",
+        "candidate_sha256": "3456daf997f26ca18e2f6a856aa658ca54eca71f19327df7d56344a87ec44465",
+        "action": {
+          "action": "finish",
+          "summary": "Implemented exact decoded-label collision detection using the definitions emitted by the selected frame, scanning all original keys and string values, including nested and escaped literals. Frames without emitted reference definitions and existing token rendering are unchanged. All 11 public tests passed; independent reviewer approved with no concrete defect."
+        }
+      },
+      "unsolicited_duplicates": 3
+    },
+    "lean-mcp": {
+      "slot": "R03-4",
+      "start": {
+        "slot": "R03-4",
+        "arm": "lean-mcp",
+        "started_utc": "2026-12-26T20:49:15.079Z",
+        "source_sha256": "3d5224ad15dfad61b405dbe067a6049fbb2dda64d47ed9674e0fa57c33edfa34",
+        "prompt_sha256": "55ce06980ebce3f82554c7e2dffd24927ad5308bd0d8d47b5c56af7817ce5231",
+        "prompt_bytes": 7937,
+        "model": "gpt-6.2-astra",
+        "reasoning": "high",
+        "fork_turns": "none",
+        "baseline_view_sha256": "939553e866dc39ccb504f1071e8cfca6afe2cf0a99c2f9b9daba23e0cfe1c006",
+        "qualification_run": 52006398857
+      },
+      "ledger": [
+        {
+          "seq": 1,
+          "utc": "2026-12-26T20:52:15.539Z",
+          "agent": "solver",
+          "action": "read",
+          "request_sha256": "84a7eb8be2b29695daa0204bb686b37a97f2d1833ece1ad460307f6837dfaaa3",
+          "request_bytes": 54,
+          "response_sha256": "763af2f44ee33c202aa6f30a0adada49e519c44fb9e318f1398c913f325be5e9",
+          "response_bytes": 5856,
+          "file": "main.ts",
+          "start": 1,
+          "end": 118,
+          "requested_end": 118
+        },
+        {
+          "seq": 2,
+          "utc": "2026-12-26T20:53:49.332Z",
+          "agent": "solver",
+          "action": "read",
+          "request_sha256": "fab53acfb68529c06dffbe0e2a7c3a174a74ee8cffe4e758f52ff23dd6567fc6",
+          "request_bytes": 60,
+          "response_sha256": "eb82edcabeb9a89c5ec31340cd0ee7a4283403e41bfa5565a3084bab18d55a32",
+          "response_bytes": 6932,
+          "file": "structured.ts",
+          "start": 1,
+          "end": 120,
+          "requested_end": 120
+        },
+        {
+          "seq": 3,
+          "utc": "2026-12-26T20:54:44.182Z",
+          "agent": "solver",
+          "action": "edit",
+          "request_sha256": "a5f005e298e11ec0ad73ae5dd0f271f0b8585e29e616f437ab26874ccc76a77d",
+          "request_bytes": 192,
+          "response_sha256": "40cadb3e8793d90bbaf0da27291cc1dba806046efb61c774eb9b3dfef9abce29",
+          "response_bytes": 120,
+          "before_sha256": "3d5224ad15dfad61b405dbe067a6049fbb2dda64d47ed9674e0fa57c33edfa34",
+          "after_sha256": "c79a983c796dac1cded5c0c648760648591859b7fd011c4078a6f129437aa7af"
+        },
+        {
+          "seq": 4,
+          "utc": "2026-12-26T20:55:04.377Z",
+          "agent": "solver",
+          "action": "edit",
+          "request_sha256": "27fd68d2c982392252ee18731d1385205a482d78bf2bca52216618da7dfbdfbe",
+          "request_bytes": 311,
+          "response_sha256": "2fe2b69df84217d440b483c646c205b9b1e10658c88b410ed0e410d316b52688",
+          "response_bytes": 120,
+          "before_sha256": "c79a983c796dac1cded5c0c648760648591859b7fd011c4078a6f129437aa7af",
+          "after_sha256": "d694c2a2cd76ec28f38c68865180c2b4fc9b1ff3e0c6f8af9aeab5ade1d7cf22"
+        },
+        {
+          "seq": 5,
+          "utc": "2026-12-26T20:55:37.235Z",
+          "agent": "solver",
+          "action": "edit",
+          "request_sha256": "ceaa9032fbcd18221e31b4c734376e4002d88c8e658b375c80c83a05353042ee",
+          "request_bytes": 1018,
+          "response_sha256": "377b431b45e198fb707dbe7cadb23199312fa47b57ee52f9f5c5e1ea52f9a4e6",
+          "response_bytes": 120,
+          "before_sha256": "d694c2a2cd76ec28f38c68865180c2b4fc9b1ff3e0c6f8af9aeab5ade1d7cf22",
+          "after_sha256": "51d7e1b1a5be7d25e8b449f5b831a4ad994049937f9adcc15e06d0c17542ef51"
+        },
+        {
+          "seq": 6,
+          "utc": "2026-12-26T20:57:29.379Z",
+          "agent": "solver",
+          "action": "test",
+          "request_sha256": "af062acbe3e64aa039672b0bc0197abeb443bf0cc9685e7d96ea67d18afdb7d7",
+          "request_bytes": 17,
+          "response_sha256": "01ed5c3a13506338610423fbd0de98e46b6519d7ec8e0e6a932fd55c8234a440",
+          "response_bytes": 279,
+          "job": "test1",
+          "run": 52007500055,
+          "counts": {
+            "failed": 0,
+            "passed": 11,
+            "skipped": 0,
+            "tests": 11
+          }
+        },
+        {
+          "seq": 7,
+          "utc": "2026-12-26T20:57:46.706Z",
+          "agent": "solver",
+          "action": "review",
+          "request_sha256": "77d6c164cde0b666e52a1db9c5a2382d41481dcb3b6858fdf8ede5ef3fc37c1c",
+          "request_bytes": 19,
+          "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "response_bytes": 0,
+          "review_started": true,
+          "reviewer_prompt_sha256": "d3084bbc0411b7b35879194138c27aeaa8b57fb9167c36629a3ee8a9186044b4",
+          "reviewer_prompt_bytes": 3415
+        },
+        {
+          "seq": 8,
+          "utc": "2026-12-26T20:58:19.123Z",
+          "agent": "reviewer",
+          "action": "read",
+          "request_sha256": "3ecda5d92dee0e95edcc275df19a486ccf64320a800c19317b773133b9f43b1d",
+          "request_bytes": 54,
+          "response_sha256": "1671bf7c338f8f2bacde4c59091ec519d896120b6c86735aecdb38eb67a3e673",
+          "response_bytes": 5979,
+          "file": "main.ts",
+          "start": 1,
+          "end": 120,
+          "requested_end": 240
+        },
+        {
+          "seq": 9,
+          "utc": "2026-12-26T20:58:48.206Z",
+          "agent": "reviewer",
+          "action": "read",
+          "request_sha256": "9b0586736db6f17a463409401addcaa243eb25e0b393766b64751b6c37c1b68d",
+          "request_bytes": 56,
+          "response_sha256": "656cde5c9023edb739f14ca6c5185843439ed160301db2441e610b802b368fe0",
+          "response_bytes": 951,
+          "file": "main.ts",
+          "start": 118,
+          "end": 135,
+          "requested_end": 135
+        },
+        {
+          "seq": 10,
+          "utc": "2026-12-26T20:59:12.221Z",
+          "agent": "reviewer",
+          "action": "read",
+          "request_sha256": "fab53acfb68529c06dffbe0e2a7c3a174a74ee8cffe4e758f52ff23dd6567fc6",
+          "request_bytes": 60,
+          "response_sha256": "eb82edcabeb9a89c5ec31340cd0ee7a4283403e41bfa5565a3084bab18d55a32",
+          "response_bytes": 6932,
+          "file": "structured.ts",
+          "start": 1,
+          "end": 120,
+          "requested_end": 120
+        },
+        {
+          "seq": 11,
+          "utc": "2026-12-26T21:00:13.157Z",
+          "agent": "reviewer",
+          "action": "read",
+          "request_sha256": "dcc18a69b15803d4c1fd455d7a658c50abdd77e28abcded4e5ad02975b7c36ac",
+          "request_bytes": 61,
+          "response_sha256": "4cc4d9d1513f1b01b503036f169b21b95a65fb45fbdfb3155f6069c1c460925a",
+          "response_bytes": 508,
+          "file": "public_test.ts",
+          "start": 1,
+          "end": 10,
+          "requested_end": 120
+        },
+        {
+          "seq": 12,
+          "utc": "2026-12-26T21:00:55.324Z",
+          "agent": "reviewer",
+          "action": "review_result",
+          "request_sha256": "1c96f3895c298a96887aabe83c17484f6da91fbdf621682e376f9201f738fcd9",
+          "request_bytes": 600,
+          "response_sha256": "7d4e3534bb7ae8bcdb207d99b60a43fc66a133016fc80789c8179fc62a4c72db",
+          "response_bytes": 714,
+          "review_complete": true,
+          "delivered_to": "solver"
+        },
+        {
+          "seq": 13,
+          "utc": "2026-12-26T21:01:11.478Z",
+          "agent": "solver",
+          "action": "finish",
+          "request_sha256": "4ac3204258f2bd32ff2a1a46823ff7e1d14a68cdd3063c763c3fd9b0f5c479c9",
+          "request_bytes": 311,
+          "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "response_bytes": 0,
+          "terminal": true,
+          "reason": "solver_finished",
+          "candidate_sha256": "51d7e1b1a5be7d25e8b449f5b831a4ad994049937f9adcc15e06d0c17542ef51"
+        }
+      ],
+      "public": [
+        {
+          "run": 52007500055,
+          "head": "8c7083b3c326b502e0eb6751176453bd4388b0d6",
+          "candidate_sha256": "51d7e1b1a5be7d25e8b449f5b831a4ad994049937f9adcc15e06d0c17542ef51",
+          "counts": {
+            "failed": 0,
+            "passed": 11,
+            "skipped": 0,
+            "tests": 11
+          },
+          "passed": true
+        }
+      ],
+      "review": {
+        "start_utc": "2026-12-26T20:57:46.697Z",
+        "prompt_sha256": "d3084bbc0411b7b35879194138c27aeaa8b57fb9167c36629a3ee8a9186044b4",
+        "prompt_bytes": 3415,
+        "candidate_sha256": "51d7e1b1a5be7d25e8b449f5b831a4ad994049937f9adcc15e06d0c17542ef51",
+        "model": "gpt-6.2-astra",
+        "reasoning": "high",
+        "fork_turns": "none",
+        "job": "test1",
+        "result": {
+          "action": "review_result",
+          "findings": [
+            "No concrete contract violation found. The collision check traverses decoded original keys and string values, including nested arrays and values omitted by factoring. It compares exact labels from the selected layout's emitted definitions, so unrelated reference-shaped literals and layouts without emitted @ definitions remain eligible."
+          ],
+          "recommendation": "Approve the implementation. If the remaining test budget is used, prioritize escaped literal/key collisions, noncolliding @N literals, and a derived layout that omits an otherwise selected @ definition."
+        },
+        "end_utc": "2026-12-26T21:00:55.324Z"
+      },
+      "finish": {
+        "utc": "2026-12-26T21:01:11.478Z",
+        "reason": "solver_finished",
+        "candidate_sha256": "51d7e1b1a5be7d25e8b449f5b831a4ad994049937f9adcc15e06d0c17542ef51",
+        "action": {
+          "action": "finish",
+          "summary": "Implemented exact collision checks on decoded original JSON keys and string values against references emitted by the selected layout. Preserved noncolliding and reference-free layouts without altering token rendering. Public regression: 11/11 passed; independent review approved."
+        }
+      },
+      "unsolicited_duplicates": 0
+    }
+  }
+}

@@ -1,0 +1,55 @@
+[
+  {
+    "id": "lean-json-reference",
+    "repo": "gustavomhss/HuGR-Lean",
+    "pr": 255,
+    "base": "81995cfec5d834f6c752f3d977c7949ccc12aa83",
+    "fixed": "e27719dc352e56bd78217698eecbbbf113b13c65",
+    "language": "node",
+    "cwd": ".",
+    "title": "Prevent literal JSON identifiers colliding with generated @N reference labels",
+    "prompt": "The JSON reference presentation can emit a reference named @N while a decoded original JSON string or key (including escaped, nested or array values) already has exactly that name. This makes the view ambiguous. Refuse the reference transformation when an actually emitted label collides; preserve literal originals. Do not blanket-disable compaction: noncolliding reference-shaped strings, row-only and derived frames without emitted object references, large numeric lexemes, ordering and nested structures must retain the existing lossless behavior. Focus on the JSON reference presentation, not other unrelated changes in the historical delivery.",
+    "write_roots": [
+      "src/"
+    ],
+    "reference_sources": [
+      "src/profiles/json-references.ts"
+    ],
+    "visible": [
+      {
+        "target": "tests/benchmark-visible-json.test.ts",
+        "snippet": "json-visible.ts"
+      }
+    ],
+    "oracle": [
+      {
+        "ref": "tests/json-references.test.ts",
+        "target": "tests/benchmark-oracle-json.test.ts",
+        "snippet": "json-hidden.ts"
+      }
+    ],
+    "repro": [
+      "tsx",
+      "--test",
+      "--test-reporter=tap",
+      "tests/benchmark-visible-json.test.ts"
+    ],
+    "regression": [
+      "tsx",
+      "--test",
+      "--test-reporter=tap",
+      "tests/benchmark-visible-json.test.ts",
+      "tests/recall.test.ts",
+      "tests/profile-json-layout.test.ts"
+    ],
+    "grade": [
+      "tsx",
+      "--test",
+      "--test-reporter=tap",
+      "tests/benchmark-oracle-json.test.ts",
+      "tests/recall.test.ts",
+      "tests/profile-json-layout.test.ts"
+    ],
+    "qualification_min_tests": 10
+  }
+]
