@@ -1,0 +1,58 @@
+{
+  "combined_native_accounting": 180897,
+  "initial": {
+    "actual_inference_posts": 0,
+    "generation_id": "gen-1798311014-isiL1pYoVc5gDhWQ6Vn4",
+    "http_status": 200,
+    "operation": "read_only_get_generation",
+    "reason": "identity_not_verified",
+    "verified": false
+  },
+  "known_usage_first11": 152840,
+  "manifest": [
+    {
+      "digest": "sha256:24ac01d12a36697c447b23f54442b75e86215df1e7563e8496dee99bec0a4bf5",
+      "expires_at": "2027-03-26T18:58:15Z",
+      "id": 17929498965,
+      "name": "stream-readonly-reconciliation-51993483034",
+      "size": 307
+    },
+    {
+      "digest": "sha256:3635b9f5ea5e9968d51d40f3da577f5f84b11c5883d35a01a449d4078d4c2160",
+      "expires_at": "2027-03-26T18:59:41Z",
+      "id": 17929822962,
+      "name": "stream-readonly-reconciliation-51993645521",
+      "size": 505
+    }
+  ],
+  "reconciled": {
+    "actual_inference_posts": 0,
+    "cancelled": false,
+    "finish_reason": null,
+    "generation_id": "gen-1798311014-isiL1pYoVc5gDhWQ6Vn4",
+    "generation_time": 299969,
+    "http_status": 200,
+    "is_byok": false,
+    "latency": 547,
+    "model": "recursive/flint-v1.1-20261202:free",
+    "native_finish_reason": null,
+    "native_tokens_cached": 0,
+    "native_tokens_completion": 8192,
+    "native_tokens_prompt": 19865,
+    "native_tokens_reasoning": 8219,
+    "operation": "read_only_get_generation",
+    "provider": "Recursive",
+    "returned_identity": {
+      "id": "gen-1798311014-isiL1pYoVc5gDhWQ6Vn4",
+      "model": "recursive/flint-v1.1-20261202:free",
+      "provider_name": "Recursive"
+    },
+    "streamed": true,
+    "tokens_completion": 8219,
+    "tokens_prompt": 19865,
+    "total_cost": 0,
+    "verified": true
+  },
+  "reconciled_native_tokens_last": 28057,
+  "verified": true
+}

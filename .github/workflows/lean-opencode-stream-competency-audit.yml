@@ -1,0 +1,40 @@
+name: Lean OpenCode Streaming competency stopped audit
+on:
+  push:
+    branches: [codex/lean-opencode-stream-competency]
+    paths:
+      - 'scripts/agent-tasks/competency-stream/audit.py'
+      - '.github/workflows/lean-opencode-stream-competency-audit.yml'
+      - 'docs/benchmark/opencode-stream-competency/**'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Independently fetch immutable sanitized artifacts and verify exact results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/agent-tasks/competency-stream/audit.py
+          python3 scripts/agent-tasks/competency-stream/verify_reconciliation.py
+      - name: Confirm versioned audit and delivery checksums
+        shell: bash
+        run: |
+          if test -f docs/benchmark/opencode-stream-competency/results/audit.json; then
+            cmp audit-output/audit.json docs/benchmark/opencode-stream-competency/results/audit.json
+            cmp audit-output/reconciliation.json docs/benchmark/opencode-stream-competency/results/reconciliation.json
+            sha256sum docs/benchmark/opencode-stream-competency/results/audit.json docs/benchmark/opencode-stream-competency/results/reconciliation.json docs/benchmark/opencode-stream-competency/stopped-report.md
+            if test -f docs/benchmark/opencode-stream-competency/results/SHA256SUMS; then sha256sum -c docs/benchmark/opencode-stream-competency/results/SHA256SUMS; fi
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stream-competency-stopped-audit-${{ github.run_id }}
+          path: audit-output/
+          if-no-files-found: error
+          retention-days: 90
