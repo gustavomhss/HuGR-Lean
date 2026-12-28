@@ -31,7 +31,15 @@ on:
         type: string
         required: false
       release_id:
-        description: Exact owner-reviewed GitHub draft ID; required for github-publish
+        description: Exact owner-reviewed GitHub release ID; required after github-draft
+        type: string
+        required: false
+      owner_immutable_receipt:
+        description: Fresh redacted owner settings observation JSON if live admin read unavailable; no personal data
+        type: string
+        required: false
+      owner_immutable_receipt_sha:
+        description: SHA256 of exact owner observation JSON; required if live admin read unavailable
         type: string
         required: false
 concurrency:
@@ -222,7 +230,7 @@ jobs:
           # If creation/upload was partial, stop. No overwrite/delete or repeat.
           id=$(gh api --method GET --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -er --arg tag "$RELEASE_TAG" '[.[][] | select(.tag_name==$tag)] | if length==1 and .[0].draft then .[0].id else error("ambiguous draft") end')
           cd "$GITHUB_WORKSPACE"
-          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py state-check --root "$RUNNER_TEMP/prepared" --candidate "$CANDIDATE" --version "$VERSION" --inventory-sha "$INVENTORY_SHA" --phase draft --release-id "$id"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py state-check --root "$RUNNER_TEMP/prepared" --candidate "$CANDIDATE" --version "$VERSION" --inventory-sha "$INVENTORY_SHA" --phase draft --release-id "$id" --notes "$RUNNER_TEMP/notes.md"
           echo "Independent owner review required for draft release ID $id"
   github-publish:
     needs: resolve
@@ -242,12 +250,17 @@ jobs:
       INVENTORY_SHA: ${{ inputs.inventory_sha }}
       RELEASE_ID: ${{ inputs.release_id }}
       GH_TOKEN: ${{ github.token }}
+      OWNER_IMMUTABLE_RECEIPT: ${{ inputs.owner_immutable_receipt }}
+      OWNER_IMMUTABLE_RECEIPT_SHA: ${{ inputs.owner_immutable_receipt_sha }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
       - name: Restore independently reviewed exact preparation (read only)
         run: |
           set -euo pipefail
@@ -259,19 +272,23 @@ jobs:
       - name: FUTURE publish exact reviewed draft then verify public source and binary
         run: |
           set -euo pipefail
-          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py state-check --root "$RUNNER_TEMP/prepared" --candidate "$CANDIDATE" --version "$VERSION" --inventory-sha "$INVENTORY_SHA" --phase draft --release-id "$RELEASE_ID"
           bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$CANDIDATE"
           [[ "$RELEASE_ID" =~ ^[0-9]+$ ]]
-          # Owner must re-confirm actual immutable-release setting immediately
-          # before this separately authorized manual dispatch. No settings write.
+          node scripts/release-tag.mjs "$RELEASE_TAG" --notes "$RUNNER_TEMP/notes.md"
+          # Last pre-write guard rereads the reviewed ID/title/body/assets and
+          # immutable policy. On unknown admin read, require exact fresh owner
+          # evidence bound to this dispatch; no setting changes or token probe.
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py state-check --root "$RUNNER_TEMP/prepared" --candidate "$CANDIDATE" --version "$VERSION" --inventory-sha "$INVENTORY_SHA" --phase publish-draft --release-id "$RELEASE_ID" --notes "$RUNNER_TEMP/notes.md" --approval-sha "$APPROVAL_SHA"
           gh api --method PATCH --silent "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" -F draft=false
           # Irreversible action done. If verification unavailable/fails, do not
           # edit or republish the release and do not stage/publish npm.
-          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py state-check --root "$RUNNER_TEMP/prepared" --candidate "$CANDIDATE" --version "$VERSION" --inventory-sha "$INVENTORY_SHA" --phase public
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py state-check --root "$RUNNER_TEMP/prepared" --candidate "$CANDIDATE" --version "$VERSION" --inventory-sha "$INVENTORY_SHA" --phase public --release-id "$RELEASE_ID" --notes "$RUNNER_TEMP/notes.md"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: actual-github-source-readback-${{ github.sha }}
-          path: ${{ runner.temp }}/prepared/actual-public-readback.json
+          path: |
+            ${{ runner.temp }}/prepared/actual-public-readback.json
+            ${{ runner.temp }}/prepared/immutable-policy-check.json
           if-no-files-found: error
           retention-days: 30
   npm-publish:
@@ -316,7 +333,8 @@ jobs:
       - name: Fresh source-first public proof and exact npm absence
         run: |
           set -euo pipefail
-          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py state-check --root "$RUNNER_TEMP/prepared" --candidate "$CANDIDATE" --version "$VERSION" --inventory-sha "$INVENTORY_SHA" --phase public --before-npm
+          node scripts/release-tag.mjs "$RELEASE_TAG" --notes "$RUNNER_TEMP/notes.md"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py state-check --root "$RUNNER_TEMP/prepared" --candidate "$CANDIDATE" --version "$VERSION" --inventory-sha "$INVENTORY_SHA" --phase public --before-npm --release-id "$RELEASE_ID" --notes "$RUNNER_TEMP/notes.md"
           bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$CANDIDATE"
       - name: FUTURE explicitly authorized one exact npm publish; never fallback
         run: |
@@ -366,7 +384,8 @@ jobs:
         run: |
           set -euo pipefail
           root="$RUNNER_TEMP/prepared"
-          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py state-check --root "$root" --candidate "$CANDIDATE" --version "$VERSION" --inventory-sha "$INVENTORY_SHA" --phase public
+          node scripts/release-tag.mjs "$RELEASE_TAG" --notes "$RUNNER_TEMP/notes.md"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py state-check --root "$root" --candidate "$CANDIDATE" --version "$VERSION" --inventory-sha "$INVENTORY_SHA" --phase public --release-id "$RELEASE_ID" --notes "$RUNNER_TEMP/notes.md"
           digest=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["asset_inventory"][sys.argv[2]]["sha256"])' "$root/freeze/frozen-inventory.json" "hugr-lean-$VERSION.tgz")
           bash scripts/npm-registry-readback.sh "$VERSION" "$digest" "$root/stage/hugr-lean-$VERSION.tgz"
           npm install --global --ignore-scripts npm@11.21.0

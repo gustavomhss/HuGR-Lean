@@ -26,9 +26,25 @@ would be separate user choices, not required for source-first delivery.
 See [official npm trusted publishing](https://docs.npmjs.com/trusted-publishers/).
 
 The owner reports immutability enabled, not independently verified (prior
-read-only policy endpoint returned 403). Before actual GitHub publication,
-owner must reconfirm this setting and authorize the phase; verified **actual
-immutable release** and asset attestation are mandatory subsequent gates.
+read-only policy endpoint returned 403). Before actual GitHub publication the
+future job must make an authoritative read-only policy GET. A verified 200
+with enabled=true is machine evidence; 200 false stops. If 403/404 means
+admin read is unavailable, the job requires the dispatching owner to provide
+a fresh exact redacted observation receipt (see
+[owner receipt example](owner-immutable-receipt.example.json)), with the
+candidate/tag/version, approved release ID, frozen inventory and approval
+SHA, UTC time within 15 minutes, and SHA of private observation evidence
+(actual authenticated Settings/admin API read). The owner retains the actual
+observation privately, and must confirm the exact approved draft and receipt
+digest in this specific dispatch. No raw settings credential, screenshot,
+public contact or sensitive setting data is put in the input. The receipt is
+owner-reported, not independently machine-verified. A report from an earlier
+phase, stale/future timestamp, wrong ID/digest, unknown policy without a
+receipt, or authoritative enabled=false fails closed. There is no known
+atomic API binding repo policy to PATCH; owner must not change policy during
+the authorized dispatch, and the last policy check occurs immediately before
+publication. The actual immutable release and each asset must still verify
+afterward or npm is blocked.
 A protected environment could add another human gate, but changing the
 existing binding is unnecessary for this plan. Instead use separate
 **owner-only, first-attempt manual dispatches** of the same workflow on the
@@ -39,8 +55,8 @@ publication trigger, no npm secret or changed provider.
 |---|---|---|
 | prepare | Canonical reusable release checks, eight native lanes and seven mutation jobs, stage exact binary+source+both SHA files+manifest; freeze approval, run ID/attempt, all five file facts and stage receipt SHA | Entire run must be successful. Owner reviews final candidate and freeze SHA before any write. |
 | github-draft | Restore exact retained prepare run, check run/repo/tag/metadata/artifact IDs, re-stage byte-identically, check no previous release/draft and npm version absent; create a single draft using existing reviewed tag, attach five exact assets. | No existing draft/release allowed; partial action means stop/reconcile exact draft ID, never clobber or delete. Actual draft's five metadata digests and ID re-read. |
-| github-publish | From fresh owner dispatch, restore same exact preparation, verify exact draft ID/the five asset digests and tag; publish only that reviewed draft. | Source and binary become available together; actual immutable metadata, anonymous bytes and all five release asset attestations must verify. If any readback fails, do not publish npm. |
-| npm-publish | Separately owner-dispatched on the same tag; restore same artifacts and perform **fresh** real source-first public/immutable/attestation readback, confirm npm version not present, recheck tag/hash and publish exactly that tgz once using existing OIDC. | No fallback stage or new credentials. Uncertain result: inspect/reconcile registry; never blindly retry. Existing byte-exact npm readback. |
+| github-publish | From fresh owner dispatch, restore same exact preparation, verify exact draft ID, title/body generated from the tagged notes, the five asset digests and tag plus fresh policy evidence; publish only that reviewed draft. | Source and binary become available together; actual immutable metadata, anonymous bytes and all five release asset attestations must verify. If any readback fails, do not publish npm. |
+| npm-publish | Separately owner-dispatched on the same tag; restore same artifacts and perform **fresh** real source-first public/immutable/attestation readback, verify exact previously approved release ID/title/body, confirm npm version not present, recheck tag/hash and publish exactly that tgz once using existing OIDC. | No fallback stage or new credentials. Uncertain result: inspect/reconcile registry; never blindly retry. Existing byte-exact npm readback. |
 | post-readback | Separate read-only verify both channels, exact npm bytes, registry signatures, verified provenance bundles and metadata in disposable install, no lifecycle scripts. | Independent reviewer checks actual attested package/digest/candidate/ref/workflow identity before any MCP release; no MCP job or publication here. |
 
 A fresh manual dispatch has its own run ID. npm provenance identifies the
@@ -115,3 +131,5 @@ a successful rehearsal. Actual template deployment, tag dispatch, live
 artifact hydration from a final successful tag workflow, GitHub draft and
 immutable attestation, npm publication/signature proof and MCP remain
 unexecuted and require real stage-specific authorization.
+
+Independent review correction: the initial inactive template did not require a fresh current immutable-policy observation or bind mutable release title/body and the actual public release ID. The corrected template requires exact tagged notes/title at draft creation, draft publication and both public/npm checks; live readback receipt must report the exact owner-approved release ID. The title/body can be edited even on an immutable release, so recheck immediately before npm. Draft-policy checks and notes/ID mutations are included in offline tests. No setting or release is probed or modified during these tests. An external owner receipt is a human trust decision; no claim of machine verification in that branch.

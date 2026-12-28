@@ -110,27 +110,59 @@ class SourceFirst(unittest.TestCase):
             "other-run":lambda x:x.update(prepare_run_id=18),"false-ready":lambda x:x.update(publication_blocked=False),
         },lambda x:verify_prepare_record(x,self.candidate,self.version,17,1,"d"*64,self.sha))
     def test_exact_draft_only(self):
-        d=synthetic_release(self.version,self.assets);d.update(draft=True,immutable=False,published_at=None)
-        verify_draft(d,1,self.version,self.assets)
+        notes=b"SYNTHETIC tagged notes\n"
+        d=synthetic_release(self.version,self.assets);d.update(draft=True,immutable=False,published_at=None,name=f"HuGR-Lean {self.version}",body=notes.decode())
+        verify_draft(d,1,self.version,self.assets,notes)
         self.reject_edits(d,{
             "published-already":lambda x:x.update(draft=False),"wrong-id":lambda x:x.update(id=2),
             "wrong-tag":lambda x:x.update(tag_name="v0.0.0"),"missing-source":lambda x:x["assets"].pop(),
             "wrong-digest":lambda x:x["assets"][0].update(digest="sha256:"+"0"*64),
-            "duplicate":lambda x:x["assets"][1].update(name=x["assets"][0]["name"])
-        },lambda x:verify_draft(x,1,self.version,self.assets))
+            "duplicate":lambda x:x["assets"][1].update(name=x["assets"][0]["name"]),
+            "changed-title":lambda x:x.update(name="Different title"),"changed-notes":lambda x:x.update(body="Modified")
+        },lambda x:verify_draft(x,1,self.version,self.assets,notes))
     def test_public_gate_rejects_actual_q2_rehearsal(self):
         old=parse_json((BASE/"rehearsal.json").read_bytes())
-        with self.assertRaises(ValueError):verify_public_receipt(old,self.candidate,self.version,self.assets,facts(self.frozen_raw))
+        with self.assertRaises(ValueError):verify_public_receipt(old,self.candidate,self.version,self.assets,facts(self.frozen_raw),321)
         simulated=immutable_fixture(self.candidate,self.version,self.assets,self.frozen_raw)
-        verify_public_receipt(simulated,self.candidate,self.version,self.assets,facts(self.frozen_raw))
+        verify_public_receipt(simulated,self.candidate,self.version,self.assets,facts(self.frozen_raw),321)
         self.reject_edits(simulated,{
             "rehearsal":lambda x:x.update(rehearsal=True),"synthetic-marked":lambda x:x.update(synthetic_release_metadata=True),
             "no-public-bytes":lambda x:x.update(public_access_verified=False),"no-release-attestation":lambda x:x.update(release_attestation_verified=False),
             "missing-asset-attestation":lambda x:x["attestation"].update(assets_verified=4),
             "wrong-public-bytes":lambda x:x["public_assets"].pop("source-delivery.json"),
             "wrong-inventory":lambda x:x["inventory_receipt"].update(sha256="0"*64),
-            "false-authority":lambda x:x.update(publication_blocked=False),"wrong-release":lambda x:x.update(release_id=0)
-        },lambda x:verify_public_receipt(x,self.candidate,self.version,self.assets,facts(self.frozen_raw)))
+            "false-authority":lambda x:x.update(publication_blocked=False),"wrong-release":lambda x:x.update(release_id=322),"invalid-release":lambda x:x.update(release_id=0)
+        },lambda x:verify_public_receipt(x,self.candidate,self.version,self.assets,facts(self.frozen_raw),321))
+    def test_prepublication_immutable_policy(self):
+        now=datetime.datetime(2026,12,28,1,0,0,tzinfo=datetime.timezone.utc)
+        expected=dict(candidate=self.candidate,version=self.version,release_id=321,
+                      inventory_sha=self.sha,approval_sha="d"*64,now=now)
+        live={"http_status":200,"enabled":True}
+        self.assertTrue(verify_immutable_policy(live,None,None,None,**expected)["machine_verified"])
+        for invalid in [{"http_status":200,"enabled":False},{"http_status":429,"enabled":None},{"http_status":403,"enabled":None}]:
+            with self.assertRaises(ValueError):verify_immutable_policy(invalid,None,None,None,**expected)
+        ext={"schema":1,"source":"owner-authoritative-settings-read","phase":"github-publish","repo":REPO,
+             "owner":"gustavomhss","enabled":True,"candidate":self.candidate,"version":self.version,"tag":self.tag,
+             "release_id":321,"inventory_sha256":self.sha,"approval_sha256":"d"*64,
+             "private_observation_evidence_sha256":"e"*64,"checked_utc":"2026-12-28T00:55:00Z"}
+        def check(x,code=403):
+            b=json.dumps(x).encode();return verify_immutable_policy({"http_status":code,"enabled":None},x,b,hash_bytes(b),**expected)
+        self.assertFalse(check(ext)["machine_verified"]);self.assertEqual(check(ext,404)["basis"],"fresh-owner-external-read")
+        self.reject_edits(ext,{
+            "disabled":lambda x:x.update(enabled=False),"wrong-owner":lambda x:x.update(owner="other"),
+            "wrong-repo":lambda x:x.update(repo="other/repo"),"wrong-phase":lambda x:x.update(phase="npm-publish"),
+            "wrong-candidate":lambda x:x.update(candidate="a"*40),"wrong-release":lambda x:x.update(release_id=322),
+            "wrong-tag":lambda x:x.update(tag="v0.0.0"),"wrong-version":lambda x:x.update(version="0.0.0"),
+            "wrong-inventory":lambda x:x.update(inventory_sha256="0"*64),"wrong-approval":lambda x:x.update(approval_sha256="0"*64),
+            "missing-evidence":lambda x:x.update(private_observation_evidence_sha256=None),
+            "stale":lambda x:x.update(checked_utc="2026-12-28T00:44:59Z"),
+            "future":lambda x:x.update(checked_utc="2026-12-28T01:00:31Z"),
+            "bad-time":lambda x:x.update(checked_utc="not a timestamp"),
+            "non-utc":lambda x:x.update(checked_utc="2026-12-28T01:55:00+01:00")
+        },check)
+        b=json.dumps(ext).encode()
+        with self.assertRaises(ValueError):verify_immutable_policy({"http_status":403},ext,b,"0"*64,**expected)
+        with self.assertRaises(ValueError):verify_immutable_policy({"http_status":200,"enabled":False},ext,b,hash_bytes(b),**expected)
     def test_inactive_workflow_structure_and_shell_syntax(self):
         t=yaml.load(TEMPLATE.read_text(),Loader=yaml.BaseLoader);jobs=t["jobs"]
         self.assertEqual(set(t["on"]),{"workflow_dispatch"})
@@ -153,6 +185,9 @@ class SourceFirst(unittest.TestCase):
         npm="\n".join(x.get("run","") for x in jobs["npm-publish"]["steps"])
         self.assertLess(npm.index("--phase public --before-npm"),npm.index('npm publish "./hugr-lean-'))
         self.assertEqual(npm.count('npm publish "./hugr-lean-'),1)
+        publish="\n".join(x.get("run","") for x in jobs["github-publish"]["steps"])
+        self.assertLess(publish.index("--phase publish-draft"),publish.index("gh api --method PATCH"))
+        self.assertIn('--release-id "$RELEASE_ID" --notes "$RUNNER_TEMP/notes.md"',npm)
         self.assertNotIn("npm stage publish",npm)
         self.assertIn("release.yml",WORKFLOW)
         self.assertFalse((ROOT/".github/native-source-release-approval.json").exists())

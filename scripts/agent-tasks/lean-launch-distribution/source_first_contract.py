@@ -5,7 +5,7 @@ Legal and owner approval digests are *bindings*, not proof that approval
 occurred. The surrounding future workflow must be separately reviewed and
 enabled by the repository owner. No approved record exists in this draft.
 """
-import argparse, hashlib, json, os, pathlib, re, sys
+import argparse, datetime, hashlib, json, os, pathlib, re, sys
 from delivery_contract import VERSION, SHA, CANDIDATE, require
 from release_readback import REPO, WEB, asset_url, parse_json
 from source_delivery_stage import file_facts
@@ -115,12 +115,46 @@ def verify_prepare_record(record,candidate,version,run_id,attempt,approval_sha,i
               "approval_sha256":approval_sha,"frozen_inventory_sha256":inventory_sha,
               "publication_blocked":True}
     require(record==expected,"Preparation record not bound to approval/inventory/run")
-def verify_draft(release,release_id,version,assets):
+def verify_release_notes(release,version,notes):
+    require(isinstance(notes,bytes) and notes and release.get("name")==f"HuGR-Lean {version}"
+            and isinstance(release.get("body"),str) and release["body"].encode("utf-8")==notes,
+            "Exact tagged title/release notes differ from reviewed draft")
+def verify_immutable_policy(live,external,external_raw,external_sha,candidate,version,
+                            release_id,inventory_sha,approval_sha,now):
+    # Only Administration-authorized GET 200 can establish live machine proof.
+    # A 403/404 is unknown, not disabled/enabled; require fresh owner-controlled
+    # external observation during the exact manual publish dispatch.
+    require(type(now) is datetime.datetime and now.tzinfo is not None,"Missing UTC observation clock")
+    if live.get("http_status")==200:
+        require(live.get("enabled") is True,"Immutable policy not enabled by authoritative read")
+        return {"basis":"live-authoritative-read","enabled":True,"machine_verified":True}
+    require(live.get("http_status") in (403,404),"Unexpected policy response; stop")
+    require(isinstance(external,dict) and isinstance(external_raw,bytes) and valid_sha(external_sha)
+            and hash_bytes(external_raw)==external_sha,"Require exact owner external evidence receipt")
+    require(external.get("schema")==1 and external.get("source")=="owner-authoritative-settings-read"
+            and external.get("phase")=="github-publish" and external.get("repo")==REPO
+            and external.get("owner")=="gustavomhss" and external.get("enabled") is True
+            and external.get("candidate")==candidate and external.get("version")==version
+            and external.get("tag")=="v"+version and strict_id(external.get("release_id")) and external.get("release_id")==release_id
+            and external.get("inventory_sha256")==inventory_sha and external.get("approval_sha256")==approval_sha
+            and valid_sha(external.get("private_observation_evidence_sha256")),
+            "Owner immutable observation not bound to this reviewed draft/phase")
+    try:checked=datetime.datetime.fromisoformat(external["checked_utc"].replace("Z","+00:00"))
+    except (ValueError,TypeError,AttributeError,KeyError):raise ValueError("Invalid owner observation time")
+    require(checked.tzinfo is not None and checked.utcoffset()==datetime.timedelta(0),
+            "Owner immutable proof must use UTC")
+    age=(now-checked).total_seconds()
+    require(-30<=age<=900,"Owner immutable observation is stale or future-dated")
+    return {"basis":"fresh-owner-external-read","enabled_reported":True,"machine_verified":False,
+            "owner_receipt_sha256":external_sha,"private_observation_evidence_sha256":external["private_observation_evidence_sha256"],
+            "checked_utc":external["checked_utc"],"age_seconds":age}
+def verify_draft(release,release_id,version,assets,notes):
     require(release.get("id")==release_id and strict_id(release_id)
             and release.get("tag_name")=="v"+version and release.get("draft") is True
             and release.get("prerelease") is False and release.get("immutable") is not True
             and release.get("html_url") in (f"{WEB}/releases/tag/v{version}",f"{WEB}/releases/edit/v{version}"),
             "Not the exact unpublished draft")
+    verify_release_notes(release,version,notes)
     rows=release.get("assets");require(isinstance(rows,list) and len(rows)==len(assets),"Draft asset set differs")
     names=set();ids=set()
     for r in rows:
@@ -132,7 +166,7 @@ def verify_draft(release,release_id,version,assets):
                 and r.get("browser_download_url")==asset_url(version,n),
                 "Wrong/incomplete draft asset")
     require(names==set(assets),"Missing draft payload")
-def verify_public_receipt(receipt,candidate,version,assets,inventory_facts):
+def verify_public_receipt(receipt,candidate,version,assets,inventory_facts,release_id):
     require(receipt.get("candidate")==candidate and receipt.get("version")==version
             and receipt.get("publication_blocked") is True
             and receipt.get("rehearsal") is False and receipt.get("synthetic_release_metadata") is False
@@ -140,7 +174,7 @@ def verify_public_receipt(receipt,candidate,version,assets,inventory_facts):
             "Require actual same-job immutable public readback (not rehearsal)")
     require(receipt.get("asset_inventory")==assets==receipt.get("public_assets")
             and receipt.get("inventory_receipt")==inventory_facts
-            and strict_id(receipt.get("release_id")),"Public readback identity differs")
+            and strict_id(release_id) and strict_id(receipt.get("release_id")) and receipt.get("release_id")==release_id,"Public readback identity differs from approved draft")
     att=receipt.get("attestation",{})
     require(att.get("release_verified") is True and att.get("assets_verified")==5 and att.get("commands")==6,
             "Incomplete release/asset attestation evidence")
