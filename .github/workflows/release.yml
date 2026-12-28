@@ -1,10 +1,11 @@
 name: release
-# One owner-authorized draft-only transition for the qualified 0.16.3.
-# Exact candidate tag remains separate from this orchestration ref.
+# Owner-authorized one-shot continuation from exact private draft.
+# npm OIDC remains direct in release.yml. Ref identifies the separate control
+# commit; the immutable release tag continues to name the qualified candidate.
 on:
   push:
     branches: [codex/lean-0163-release-control]
-    paths: ['docs/benchmark/lean-source-first-implementation/publication-draft.request.json']
+    paths: ['docs/benchmark/lean-source-first-implementation/publication-publish.request.json']
 permissions:
   contents: read
   actions: read
@@ -12,9 +13,9 @@ concurrency:
   group: lean-0163-official-source-first
   cancel-in-progress: false
 jobs:
-  draft:
+  github:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 30
     permissions:
       contents: write
       actions: read
@@ -23,13 +24,69 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Exact authorized private source-complete draft only
+      - name: Publish exact source-complete draft and verify anonymous bytes and attestations
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -B scripts/agent-tasks/lean-launch-distribution/release_control_0163.py --out "$RUNNER_TEMP/release-0163"
+        run: python3 -B scripts/agent-tasks/lean-launch-distribution/release_publish_0163.py --phase github --out "$RUNNER_TEMP/release-0163"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: official-0163-draft-proof
-          path: ${{ runner.temp }}/release-0163/draft-proof.json
+          name: official-0163-github-readback
+          path: |
+            ${{ runner.temp }}/release-0163/immutable-policy-check.json
+            ${{ runner.temp }}/release-0163/actual-public-readback.json
+          if-no-files-found: error
+          retention-days: 30
+  npm:
+    needs: github
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm install --global --ignore-scripts npm@11.21.0
+      - name: Fresh public source-first proof then one existing OIDC publish and verified registry readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/lean-launch-distribution/release_publish_0163.py --phase npm --out "$RUNNER_TEMP/release-0163"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: official-0163-npm-readback
+          path: |
+            ${{ runner.temp }}/release-0163/actual-public-readback.json
+            ${{ runner.temp }}/release-0163/npm-public-proof.json
+          if-no-files-found: error
+          retention-days: 30
+  mcp:
+    needs: npm
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Recheck exact release and npm provenance then dispatch existing tag-bound MCP workflow once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/lean-launch-distribution/release_publish_0163.py --phase mcp --out "$RUNNER_TEMP/release-0163"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: official-0163-mcp-dispatch
+          path: ${{ runner.temp }}/release-0163/mcp-dispatch-proof.json
           if-no-files-found: error
           retention-days: 30
