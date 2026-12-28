@@ -1,0 +1,37 @@
+name: Lean OpenCode Nemotron competency stopped audit
+on:
+  push:
+    branches: [codex/lean-opencode-nemotron-competency]
+    paths:
+      - 'scripts/agent-tasks/competency-nemotron/audit.py'
+      - '.github/workflows/lean-opencode-nemotron-competency-audit.yml'
+      - 'docs/benchmark/opencode-nemotron-competency/**'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Independently fetch immutable sanitized artifacts and verify exact results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/agent-tasks/competency-nemotron/audit.py
+      - name: Confirm versioned audit and delivery checksums
+        shell: bash
+        run: |
+          if test -f docs/benchmark/opencode-nemotron-competency/results/audit.json; then
+            cmp audit-output/audit.json docs/benchmark/opencode-nemotron-competency/results/audit.json
+            sha256sum docs/benchmark/opencode-nemotron-competency/results/audit.json docs/benchmark/opencode-nemotron-competency/stopped-report.md
+            if test -f docs/benchmark/opencode-nemotron-competency/results/SHA256SUMS; then sha256sum -c docs/benchmark/opencode-nemotron-competency/results/SHA256SUMS; fi
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nemotron-competency-stopped-audit-${{ github.run_id }}
+          path: audit-output/audit.json
+          if-no-files-found: error
+          retention-days: 90
