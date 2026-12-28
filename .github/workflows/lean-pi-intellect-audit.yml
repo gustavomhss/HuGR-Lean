@@ -1,0 +1,33 @@
+name: Lean Pi INTELLECT-4 stopped audit
+on:
+  push:
+    branches: [codex/lean-pi-intellect-competency]
+    paths: ['scripts/agent-tasks/competency-pi-intellect/audit.py','.github/workflows/lean-pi-intellect-audit.yml','docs/benchmark/pi-intellect-competency/**']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reconstruct independently from immutable sanitized artifact ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/agent-tasks/competency-pi-intellect/audit.py
+      - name: Verify versioned audit and report checksums
+        run: |
+          if test -f docs/benchmark/pi-intellect-competency/results/audit.json; then
+            cmp audit-output/audit.json docs/benchmark/pi-intellect-competency/results/audit.json
+            sha256sum docs/benchmark/pi-intellect-competency/results/audit.json docs/benchmark/pi-intellect-competency/stopped-report.md
+            if test -f docs/benchmark/pi-intellect-competency/results/SHA256SUMS; then sha256sum -c docs/benchmark/pi-intellect-competency/results/SHA256SUMS; fi
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pi-intellect-stopped-audit-${{ github.run_id }}
+          path: audit-output/audit.json
+          if-no-files-found: error
+          retention-days: 90

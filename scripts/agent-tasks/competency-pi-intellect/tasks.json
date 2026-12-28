@@ -1,0 +1,61 @@
+[
+  {
+    "id": "orch-context-navigation",
+    "repo": "gustavomhss/hugr-orchestra",
+    "pr": 2071,
+    "base": "a40521cbd0e057ccc9b932a6d3f22fdf03da857e",
+    "fixed": "7fc94dfc373e84a410eaae680146a0ee80f894ee",
+    "language": "bun",
+    "cwd": "packages/core",
+    "title": "Respect exact admitted tools and one useful prerequisite in the context budget selector",
+    "prompt": "A narrow advisory context budget can spend an unnecessary inference reopening an admitted skill loader or a cheap relevant prerequisite. Update the context-budget tool selector to prefer one admitted anchor dependency while preserving exact identities and meaningfully matching admitted MCP catalog labels. Role priority should resolve broad ties only, never replace explicit intent. Preserve explicit opened schemas, authorization boundary, capacity and deterministic order. Scope is the selector itself; don't widen tool registration or change the caller's authorization policies.",
+    "write_roots": [
+      "packages/core/src/session/context-budget.ts"
+    ],
+    "reference_sources": [
+      "packages/core/src/session/context-budget.ts"
+    ],
+    "visible": [
+      {
+        "base": "packages/core/test/context-budget.test.ts",
+        "target": "packages/core/test/benchmark-visible-budget.test.ts",
+        "snippet": "budget-visible.ts"
+      }
+    ],
+    "oracle": [
+      {
+        "ref": "packages/core/test/context-budget.test.ts",
+        "target": "packages/core/test/benchmark-oracle-budget.test.ts",
+        "snippet": "budget-hidden.ts"
+      }
+    ],
+    "repro": [
+      "bun",
+      "test",
+      "test/benchmark-visible-budget.test.ts",
+      "--timeout",
+      "30000",
+      "-t",
+      "preferred broad tie"
+    ],
+    "regression": [
+      "bun",
+      "test",
+      "test/benchmark-visible-budget.test.ts",
+      "test/context-budget.test.ts",
+      "test/prompt-estimate.test.ts",
+      "--timeout",
+      "30000"
+    ],
+    "grade": [
+      "bun",
+      "test",
+      "test/benchmark-oracle-budget.test.ts",
+      "test/context-budget.test.ts",
+      "test/prompt-estimate.test.ts",
+      "--timeout",
+      "30000"
+    ],
+    "qualification_min_tests": 8
+  }
+]

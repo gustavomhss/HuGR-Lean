@@ -1,0 +1,113 @@
+name: Lean Pi INTELLECT-4 competency (independent)
+on:
+  push:
+    branches: [codex/lean-pi-intellect-competency]
+    paths: ['scripts/agent-tasks/competency-pi-intellect/**','.github/workflows/lean-pi-intellect-competency.yml']
+permissions:
+  contents: read
+concurrency:
+  group: lean-pi-intellect-competency
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - id: request
+        name: Inspect sealed request
+        run: |
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          mode=$(python3 -c 'import json; print(json.load(open("scripts/agent-tasks/competency-pi-intellect/request.json"))["mode"])')
+          test "$mode" = offline || test "$mode" = live || test "$mode" = stopped
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.request.outputs.mode != 'stopped'
+        with:
+          repository: gustavomhss/hugr-orchestra
+          ref: a40521cbd0e057ccc9b932a6d3f22fdf03da857e
+          path: source-base
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/checkout@v4
+        if: steps.request.outputs.mode != 'stopped'
+        with:
+          repository: gustavomhss/hugr-orchestra
+          ref: 7fc94dfc373e84a410eaae680146a0ee80f894ee
+          path: source-fix
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: oven-sh/setup-bun@v2
+        if: steps.request.outputs.mode != 'stopped'
+        with:
+          bun-version: 1.3.14
+      - name: Secretless independent baseline, reference and native Pi controls
+        if: steps.request.outputs.mode != 'stopped'
+        run: |
+          export BENCH_BUN="$(command -v bun)"
+          python3 scripts/agent-tasks/competency-pi-intellect/controller.py qualify
+      - uses: actions/upload-artifact@v4
+        if: steps.request.outputs.mode != 'stopped' && always()
+        with:
+          name: pi-intellect-qualification-${{ github.run_id }}
+          path: ${{ runner.temp }}/lean-pi-intellect/results/qualification.json
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Authenticated exact free route gate and Raw start
+        if: steps.request.outputs.mode == 'live'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 scripts/agent-tasks/competency-pi-intellect/controller.py gate raw
+      - uses: actions/upload-artifact@v4
+        if: steps.request.outputs.mode == 'live'
+        with:
+          name: pi-intellect-raw-start-${{ github.run_id }}
+          path: ${{ runner.temp }}/lean-pi-intellect/results/raw-start.json
+          if-no-files-found: error
+          retention-days: 90
+      - id: raw
+        name: One actual Raw competency session
+        if: steps.request.outputs.mode == 'live'
+        run: |
+          export BENCH_BUN="$(command -v bun)"
+          python3 scripts/agent-tasks/competency-pi-intellect/controller.py live raw
+      - uses: actions/upload-artifact@v4
+        if: steps.request.outputs.mode == 'live' && always()
+        with:
+          name: pi-intellect-raw-outcome-${{ github.run_id }}
+          path: ${{ runner.temp }}/lean-pi-intellect/results/raw-outcome.json
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Authenticated exact free route gate and conditional Lean start
+        if: steps.request.outputs.mode == 'live' && steps.raw.outputs.passed == 'true'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 scripts/agent-tasks/competency-pi-intellect/controller.py gate lean
+      - uses: actions/upload-artifact@v4
+        if: steps.request.outputs.mode == 'live' && steps.raw.outputs.passed == 'true'
+        with:
+          name: pi-intellect-lean-start-${{ github.run_id }}
+          path: ${{ runner.temp }}/lean-pi-intellect/results/lean-start.json
+          if-no-files-found: error
+          retention-days: 90
+      - id: lean
+        name: One conditional Lean competency session
+        if: steps.request.outputs.mode == 'live' && steps.raw.outputs.passed == 'true'
+        run: |
+          export BENCH_BUN="$(command -v bun)"
+          python3 scripts/agent-tasks/competency-pi-intellect/controller.py live lean
+      - uses: actions/upload-artifact@v4
+        if: steps.request.outputs.mode != 'stopped' && always()
+        with:
+          name: pi-intellect-final-${{ github.run_id }}
+          path: ${{ runner.temp }}/lean-pi-intellect/results/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Require real competence if live
+        if: steps.request.outputs.mode == 'live' && always()
+        run: |
+          test "${{ steps.raw.outputs.passed }}" = true
+          test "${{ steps.lean.outputs.passed }}" = true
