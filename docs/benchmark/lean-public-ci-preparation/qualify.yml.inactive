@@ -1,0 +1,169 @@
+# INACTIVE PRIVATE TEMPLATE. No publication/tag/registry job.
+name: Public CI source-first final qualification (no release)
+on:
+  push:
+    branches: [codex/lean-0163-public-ci]
+    paths: ['docs/benchmark/lean-public-ci-preparation/resume.request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: public-lean-source-first-qualification
+  cancel-in-progress: false
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      candidate: ${{ steps.retain.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact prior source-only artifact and owner-controlled retention before any executable export
+        id: retain
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B scripts/agent-tasks/lean-launch-distribution/public_ci_source_first.py restore-source --request docs/benchmark/lean-public-ci-preparation/resume.request.json --out "$RUNNER_TEMP/retained-source"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        id: sourcekit
+        with:
+          name: native-launch-source-kit-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/retained-source/native-source-kit.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-launch-source-index-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/retained-source/source-index.json
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: retained-source-proof-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/retained-source/prepare-receipt.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Source access before any executable artifact, same workflow run
+        env:
+          KIT_ARTIFACT_URL: ${{ steps.sourcekit.outputs.artifact-url }}
+          KIT_ARTIFACT_ID: ${{ steps.sourcekit.outputs.artifact-id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$KIT_ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          test "$KIT_ARTIFACT_URL" = "https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts/$KIT_ARTIFACT_ID"
+          gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts/$KIT_ARTIFACT_ID/zip" > "$RUNNER_TEMP/source-readback.zip"
+          python3 - "$RUNNER_TEMP/retained-source/native-source-kit.tar.gz" "$RUNNER_TEMP/source-readback.zip" <<'PY'
+          import hashlib,sys,zipfile
+          with open(sys.argv[1],'rb') as f: expected=hashlib.file_digest(f,'sha256').hexdigest()
+          import os
+          with zipfile.ZipFile(sys.argv[2]) as z:
+              assert z.namelist()==['native-source-kit.tar.gz'] and z.getinfo('native-source-kit.tar.gz').file_size==os.path.getsize(sys.argv[1])
+              with z.open('native-source-kit.tar.gz') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==expected
+          PY
+          printf 'Corresponding source materials (same access as candidate artifacts): [exact source kit](%s). The shipped NOTICE supplies the independent no-charge written offer. The owner-retained copy is independent of Actions expiry.\n' "$KIT_ARTIFACT_URL" >> "$GITHUB_STEP_SUMMARY"
+  restore:
+    needs: gate
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    env:
+      CANDIDATE: ${{ needs.gate.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Exact same fresh pinned architecture and libc
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(node -p process.arch)" = "${{ matrix.arch }}"
+          test "$(getconf GNU_LIBC_VERSION)" = "glibc 2.39"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/toolchain_pin.py --arch "${{ matrix.arch }}" --out "$RUNNER_TEMP/security-pin.json"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: native-launch-source-kit-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/kit
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: native-launch-source-index-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/index
+      - name: Relink exact original helper and verify source-complete carrier before first executable upload
+        run: |
+          python3 -B scripts/agent-tasks/lean-launch-distribution/public_ci_source_first.py rehydrate --kit "$RUNNER_TEMP/kit/native-source-kit.tar.gz" --index "$RUNNER_TEMP/index/source-index.json" --arch "${{ matrix.arch }}" --candidate "$CANDIDATE" --work "$RUNNER_TEMP/relink-work" --carrier "$RUNNER_TEMP/complete-carrier"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: public-native-carrier-${{ matrix.arch }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/complete-carrier/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+  canonical:
+    needs: [gate, restore]
+    uses: ./.github/workflows/public-ci-release-checks.yml
+    with:
+      candidate_sha: ${{ needs.gate.outputs.candidate }}
+      macos_intel: true
+      linux_only: false
+  native:
+    needs: [gate, canonical]
+    uses: ./.github/workflows/public-ci-native-checks.yml
+    with:
+      candidate_sha: ${{ needs.gate.outputs.candidate }}
+      archive_name: ${{ needs.canonical.outputs.archive_name }}
+      archive_sha256: ${{ needs.canonical.outputs.archive_sha256 }}
+      version: ${{ needs.canonical.outputs.version }}
+  mutation:
+    needs: gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [bats, utf8, duplicate, argv0, self-alias, production, curl]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ needs.gate.outputs.candidate }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Authenticate and pin the same native toolchain before mutation proofs
+        run: python3 -B scripts/agent-tasks/lean-launch-distribution/toolchain_pin.py --arch x64 --out "$RUNNER_TEMP/mutation-security-pin.json"
+      - name: Reproduce the preserved mutation failure and restore exact source (isolated)
+        env:
+          MODE: ${{ matrix.mode }}
+          CANDIDATE: ${{ needs.gate.outputs.candidate }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          sudo -n unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$1" --regid="$2" --clear-groups env -i PATH="$3" HOME="$4" LANG=C.UTF-8 CI=1 MODE="$5" bash -euc "
+              if [ \"\$MODE\" = curl ]; then
+                test -x /usr/bin/ruby
+                python3 -B scripts/agent-tasks/curl-terminal-investigation/mutation.py
+              elif [ \"\$MODE\" = bats ]; then
+                node scripts/agent-tasks/lean-launch-bats/mutation.mjs
+              else
+                node scripts/agent-tasks/lean-launch-bats/review-mutation.mjs \"\$MODE\"
+              fi
+            "
+          ' bash "$(id -u)" "$(id -g)" "$PATH" "$HOME" "$MODE"
+          git diff --exit-code -- src/ scripts/curl-terminal-sigkill-smoke.py

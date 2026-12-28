@@ -227,7 +227,11 @@ if (args.at(-1).endsWith("failure")) {
   assert.deepEqual(calls, [argv, argv, argv, argv, ["-q", "-fsS", "https://example.com/failure"], ["-fsS", url]]);
 
   const smoke = execFileSync("python3", [join(root, "scripts/curl-terminal-sigkill-smoke.py"),
-    process.execPath, join(build, "cli/index.js")], { encoding: "utf8", timeout: 75_000 });
+    process.execPath, join(build, "cli/index.js")], { encoding: "utf8", timeout: 75_000,
+      // A direct invocation of the test must exercise the same inherited npm
+      // lifecycle contamination that the full npm-driven suite supplies.
+      env: { ...process.env, npm_lifecycle_event: "test",
+        npm_package_json: join(work, "package.json"), npm_lifecycle_script: "node --test" } });
   const proof = JSON.parse(smoke) as { normal_status: number; killed_collector_status: number; exact: string[] };
   assert.equal(proof.normal_status, 0);
   assert.equal(proof.killed_collector_status, 137);

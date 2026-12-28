@@ -1,0 +1,408 @@
+# INACTIVE REFERENCE FILE. It is NOT in .github/workflows.
+# All publication jobs hard-disabled. No approval record exists.
+# Remove neither hold nor false guards until separate owner/legal/technical review.
+name: release
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: Explicit one-time owner-approved phase, exact existing tag
+        type: choice
+        required: true
+        options: [prepare, github-draft, github-publish, npm-publish, post-readback]
+      tag:
+        description: Exact reviewed existing vX.Y.Z tag, dispatch on this tag ref
+        type: string
+        required: true
+      approval_sha:
+        description: SHA256 of actual reviewed final approval record (not a self-asserted legal approval)
+        type: string
+        required: true
+      prepare_run_id:
+        description: Exact earlier successful prepare run; required after prepare
+        type: string
+        required: false
+      prepare_attempt:
+        description: Exact prepare run attempt; required after prepare
+        type: string
+        required: false
+      inventory_sha:
+        description: Owner-reviewed frozen five-asset inventory SHA256; required after prepare
+        type: string
+        required: false
+      release_id:
+        description: Exact owner-reviewed GitHub release ID; required after github-draft
+        type: string
+        required: false
+      owner_immutable_receipt:
+        description: Fresh redacted owner settings observation JSON if live admin read unavailable; no personal data
+        type: string
+        required: false
+      owner_immutable_receipt_sha:
+        description: SHA256 of exact owner observation JSON; required if live admin read unavailable
+        type: string
+        required: false
+concurrency:
+  group: source-first-${{ inputs.tag }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      candidate: ${{ steps.bind.outputs.candidate }}
+      version: ${{ steps.bind.outputs.version }}
+    env:
+      PHASE: ${{ inputs.phase }}
+      RELEASE_TAG: ${{ inputs.tag }}
+      APPROVAL_SHA: ${{ inputs.approval_sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: INACTIVE reference hold; no authorized final legal record or release
+        run: |
+          echo "::error::This source-first workflow is an inactive reference. Releasing is unauthorized."
+          exit 1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Bind owner manual dispatch/tag and approved shipped terms
+        id: bind
+        run: |
+          set -euo pipefail
+          candidate=$(git rev-parse HEAD)
+          test "$GITHUB_SHA" = "$candidate"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_contract.py --phase "$PHASE" --tag "$RELEASE_TAG" --candidate "$candidate" --approval .github/native-source-release-approval.json --approval-sha "$APPROVAL_SHA"
+          node scripts/release-tag.mjs "$RELEASE_TAG"
+          bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$candidate"
+          echo "candidate=$candidate" >> "$GITHUB_OUTPUT"
+          echo "version=${RELEASE_TAG#v}" >> "$GITHUB_OUTPUT"
+  canonical:
+    needs: resolve
+    if: ${{ inputs.phase == 'prepare' }}
+    uses: ./.github/workflows/release-checks.yml
+    with:
+      candidate_sha: ${{ needs.resolve.outputs.candidate }}
+      macos_intel: true
+      linux_only: false
+  native:
+    needs: [resolve, canonical]
+    if: ${{ inputs.phase == 'prepare' }}
+    uses: ./.github/workflows/release-native-checks.yml
+    with:
+      candidate_sha: ${{ needs.resolve.outputs.candidate }}
+      archive_name: ${{ needs.canonical.outputs.archive_name }}
+      archive_sha256: ${{ needs.canonical.outputs.archive_sha256 }}
+      version: ${{ needs.canonical.outputs.version }}
+  mutation:
+    needs: resolve
+    if: ${{ inputs.phase == 'prepare' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [bats, utf8, duplicate, argv0, self-alias, production, curl]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Authenticate and pin the same native toolchain before mutation proofs
+        run: python3 -B scripts/agent-tasks/lean-launch-distribution/toolchain_pin.py --arch x64 --out "$RUNNER_TEMP/mutation-security-pin.json"
+      - name: Reproduce the preserved mutation failure and restore exact source (isolated)
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sudo -n unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$1" --regid="$2" --clear-groups env -i PATH="$3" HOME="$4" LANG=C.UTF-8 CI=1 MODE="$5" bash -euc "
+              if [ \"\$MODE\" = curl ]; then
+                test -x /usr/bin/ruby
+                python3 -B scripts/agent-tasks/curl-terminal-investigation/mutation.py
+              elif [ \"\$MODE\" = bats ]; then
+                node scripts/agent-tasks/lean-launch-bats/mutation.mjs
+              else
+                node scripts/agent-tasks/lean-launch-bats/review-mutation.mjs \"\$MODE\"
+              fi
+            "
+          ' bash "$(id -u)" "$(id -g)" "$PATH" "$HOME" "$MODE"
+          git diff --exit-code -- src/ scripts/curl-terminal-sigkill-smoke.py
+
+  freeze:
+    needs: [resolve, canonical, native, mutation]
+    if: ${{ inputs.phase == 'prepare' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CANDIDATE: ${{ needs.resolve.outputs.candidate }}
+      VERSION: ${{ needs.resolve.outputs.version }}
+      ARCHIVE_SHA: ${{ needs.canonical.outputs.archive_sha256 }}
+      APPROVAL_SHA: ${{ inputs.approval_sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ needs.canonical.outputs.archive_name }}
+          path: ${{ runner.temp }}/archive
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: native-launch-source-kit-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/kit
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: native-launch-source-index-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/index
+      - name: Freeze all five assets and bind approved record/actual prepare run
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/freeze"
+          python3 scripts/verify-release-archive.py "$RUNNER_TEMP/archive" "$CANDIDATE" "$VERSION" "$ARCHIVE_SHA"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_delivery_stage.py --archive "$RUNNER_TEMP/archive/hugr-lean-$VERSION.tgz" --kit "$RUNNER_TEMP/kit/native-source-kit.tar.gz" --index "$RUNNER_TEMP/index/source-index.json" --candidate "$CANDIDATE" --version "$VERSION" --archive-sha "$ARCHIVE_SHA" --stage "$RUNNER_TEMP/stage" --out "$RUNNER_TEMP/freeze/staging.json"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/release_readback.py --mode freeze --stage "$RUNNER_TEMP/stage" --receipt "$RUNNER_TEMP/freeze/staging.json" --out "$RUNNER_TEMP/freeze/frozen-inventory.json"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py record --root "$RUNNER_TEMP/freeze" --candidate "$CANDIDATE" --version "$VERSION" --approval-sha "$APPROVAL_SHA" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: source-first-freeze-${{ needs.resolve.outputs.candidate }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/freeze/*.json
+          if-no-files-found: error
+          retention-days: 7
+  github-draft:
+    needs: resolve
+    if: ${{ false && inputs.phase == 'github-draft' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      actions: read
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+      CANDIDATE: ${{ needs.resolve.outputs.candidate }}
+      VERSION: ${{ needs.resolve.outputs.version }}
+      APPROVAL_SHA: ${{ inputs.approval_sha }}
+      PREPARE_RUN_ID: ${{ inputs.prepare_run_id }}
+      PREPARE_ATTEMPT: ${{ inputs.prepare_attempt }}
+      INVENTORY_SHA: ${{ inputs.inventory_sha }}
+      RELEASE_ID: ${{ inputs.release_id }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Restore independently reviewed exact preparation (read only)
+        run: |
+          set -euo pipefail
+          bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$CANDIDATE"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_contract.py --phase "$PHASE" --tag "$RELEASE_TAG" --candidate "$CANDIDATE" --approval .github/native-source-release-approval.json --approval-sha "$APPROVAL_SHA"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py restore --root "$RUNNER_TEMP/prepared" --candidate "$CANDIDATE" --version "$VERSION" --approval-sha "$APPROVAL_SHA" --run-id "$PREPARE_RUN_ID" --attempt "$PREPARE_ATTEMPT" --inventory-sha "$INVENTORY_SHA"
+        env:
+          PHASE: ${{ inputs.phase }}
+      - name: FUTURE create single exact private draft after explicit owner dispatch
+        run: |
+          set -euo pipefail
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py state-check --root "$RUNNER_TEMP/prepared" --candidate "$CANDIDATE" --version "$VERSION" --inventory-sha "$INVENTORY_SHA" --phase no-release
+          bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$CANDIDATE"
+          node scripts/release-tag.mjs "$RELEASE_TAG" --notes "$RUNNER_TEMP/notes.md"
+          cd "$RUNNER_TEMP/prepared/stage"
+          gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "HuGR-Lean $VERSION" --notes-file "$RUNNER_TEMP/notes.md" \
+            "hugr-lean-$VERSION-native-source-kit.tar.gz" "hugr-lean-$VERSION-native-source-kit.tar.gz.sha256" \
+            "hugr-lean-$VERSION.tgz" "hugr-lean-$VERSION.tgz.sha256" source-delivery.json
+          # If creation/upload was partial, stop. No overwrite/delete or repeat.
+          id=$(gh api --method GET --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -er --arg tag "$RELEASE_TAG" '[.[][] | select(.tag_name==$tag)] | if length==1 and .[0].draft then .[0].id else error("ambiguous draft") end')
+          cd "$GITHUB_WORKSPACE"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py state-check --root "$RUNNER_TEMP/prepared" --candidate "$CANDIDATE" --version "$VERSION" --inventory-sha "$INVENTORY_SHA" --phase draft --release-id "$id" --notes "$RUNNER_TEMP/notes.md"
+          echo "Independent owner review required for draft release ID $id"
+  github-publish:
+    needs: resolve
+    if: ${{ false && inputs.phase == 'github-publish' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      actions: read
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+      CANDIDATE: ${{ needs.resolve.outputs.candidate }}
+      VERSION: ${{ needs.resolve.outputs.version }}
+      APPROVAL_SHA: ${{ inputs.approval_sha }}
+      PREPARE_RUN_ID: ${{ inputs.prepare_run_id }}
+      PREPARE_ATTEMPT: ${{ inputs.prepare_attempt }}
+      INVENTORY_SHA: ${{ inputs.inventory_sha }}
+      RELEASE_ID: ${{ inputs.release_id }}
+      GH_TOKEN: ${{ github.token }}
+      OWNER_IMMUTABLE_RECEIPT: ${{ inputs.owner_immutable_receipt }}
+      OWNER_IMMUTABLE_RECEIPT_SHA: ${{ inputs.owner_immutable_receipt_sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Restore independently reviewed exact preparation (read only)
+        run: |
+          set -euo pipefail
+          bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$CANDIDATE"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_contract.py --phase "$PHASE" --tag "$RELEASE_TAG" --candidate "$CANDIDATE" --approval .github/native-source-release-approval.json --approval-sha "$APPROVAL_SHA"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py restore --root "$RUNNER_TEMP/prepared" --candidate "$CANDIDATE" --version "$VERSION" --approval-sha "$APPROVAL_SHA" --run-id "$PREPARE_RUN_ID" --attempt "$PREPARE_ATTEMPT" --inventory-sha "$INVENTORY_SHA"
+        env:
+          PHASE: ${{ inputs.phase }}
+      - name: FUTURE publish exact reviewed draft then verify public source and binary
+        run: |
+          set -euo pipefail
+          bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$CANDIDATE"
+          [[ "$RELEASE_ID" =~ ^[0-9]+$ ]]
+          node scripts/release-tag.mjs "$RELEASE_TAG" --notes "$RUNNER_TEMP/notes.md"
+          # Last pre-write guard rereads the reviewed ID/title/body/assets and
+          # immutable policy. On unknown admin read, require exact fresh owner
+          # evidence bound to this dispatch; no setting changes or token probe.
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py state-check --root "$RUNNER_TEMP/prepared" --candidate "$CANDIDATE" --version "$VERSION" --inventory-sha "$INVENTORY_SHA" --phase publish-draft --release-id "$RELEASE_ID" --notes "$RUNNER_TEMP/notes.md" --approval-sha "$APPROVAL_SHA"
+          gh api --method PATCH --silent "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" -F draft=false
+          # Irreversible action done. If verification unavailable/fails, do not
+          # edit or republish the release and do not stage/publish npm.
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py state-check --root "$RUNNER_TEMP/prepared" --candidate "$CANDIDATE" --version "$VERSION" --inventory-sha "$INVENTORY_SHA" --phase public --release-id "$RELEASE_ID" --notes "$RUNNER_TEMP/notes.md"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: actual-github-source-readback-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/prepared/actual-public-readback.json
+            ${{ runner.temp }}/prepared/immutable-policy-check.json
+          if-no-files-found: error
+          retention-days: 30
+  npm-publish:
+    needs: resolve
+    if: ${{ false && inputs.phase == 'npm-publish' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+      CANDIDATE: ${{ needs.resolve.outputs.candidate }}
+      VERSION: ${{ needs.resolve.outputs.version }}
+      APPROVAL_SHA: ${{ inputs.approval_sha }}
+      PREPARE_RUN_ID: ${{ inputs.prepare_run_id }}
+      PREPARE_ATTEMPT: ${{ inputs.prepare_attempt }}
+      INVENTORY_SHA: ${{ inputs.inventory_sha }}
+      RELEASE_ID: ${{ inputs.release_id }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+          registry-url: https://registry.npmjs.org
+      - name: Restore independently reviewed exact preparation (read only)
+        run: |
+          set -euo pipefail
+          bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$CANDIDATE"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_contract.py --phase "$PHASE" --tag "$RELEASE_TAG" --candidate "$CANDIDATE" --approval .github/native-source-release-approval.json --approval-sha "$APPROVAL_SHA"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py restore --root "$RUNNER_TEMP/prepared" --candidate "$CANDIDATE" --version "$VERSION" --approval-sha "$APPROVAL_SHA" --run-id "$PREPARE_RUN_ID" --attempt "$PREPARE_ATTEMPT" --inventory-sha "$INVENTORY_SHA"
+        env:
+          PHASE: ${{ inputs.phase }}
+      - name: Preserve existing OIDC workflow binding and pinned npm CLI
+        run: npm install --global --ignore-scripts npm@11.21.0
+      - name: Fresh source-first public proof and exact npm absence
+        run: |
+          set -euo pipefail
+          node scripts/release-tag.mjs "$RELEASE_TAG" --notes "$RUNNER_TEMP/notes.md"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py state-check --root "$RUNNER_TEMP/prepared" --candidate "$CANDIDATE" --version "$VERSION" --inventory-sha "$INVENTORY_SHA" --phase public --before-npm --release-id "$RELEASE_ID" --notes "$RUNNER_TEMP/notes.md"
+          bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$CANDIDATE"
+      - name: FUTURE explicitly authorized one exact npm publish; never fallback
+        run: |
+          set -euo pipefail
+          bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$CANDIDATE"
+          root="$RUNNER_TEMP/prepared"
+          digest=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["asset_inventory"][sys.argv[2]]["sha256"])' "$root/freeze/frozen-inventory.json" "hugr-lean-$VERSION.tgz")
+          cd "$root/stage"
+          printf '%s  %s\n' "$digest" "hugr-lean-$VERSION.tgz" | sha256sum -c -
+          npm publish "./hugr-lean-$VERSION.tgz" --ignore-scripts --provenance --access public
+          # Unknown write result: query exact registry state, never repeat.
+          cd "$GITHUB_WORKSPACE"
+          bash scripts/npm-registry-readback.sh "$VERSION" "$digest" "$root/stage/hugr-lean-$VERSION.tgz"
+  post-readback:
+    needs: resolve
+    if: ${{ inputs.phase == 'post-readback' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+      CANDIDATE: ${{ needs.resolve.outputs.candidate }}
+      VERSION: ${{ needs.resolve.outputs.version }}
+      APPROVAL_SHA: ${{ inputs.approval_sha }}
+      PREPARE_RUN_ID: ${{ inputs.prepare_run_id }}
+      PREPARE_ATTEMPT: ${{ inputs.prepare_attempt }}
+      INVENTORY_SHA: ${{ inputs.inventory_sha }}
+      RELEASE_ID: ${{ inputs.release_id }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Restore independently reviewed exact preparation (read only)
+        run: |
+          set -euo pipefail
+          bash scripts/release-assert-tag.sh "$RELEASE_TAG" "$CANDIDATE"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_contract.py --phase "$PHASE" --tag "$RELEASE_TAG" --candidate "$CANDIDATE" --approval .github/native-source-release-approval.json --approval-sha "$APPROVAL_SHA"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py restore --root "$RUNNER_TEMP/prepared" --candidate "$CANDIDATE" --version "$VERSION" --approval-sha "$APPROVAL_SHA" --run-id "$PREPARE_RUN_ID" --attempt "$PREPARE_ATTEMPT" --inventory-sha "$INVENTORY_SHA"
+        env:
+          PHASE: ${{ inputs.phase }}
+      - name: Read-only exact public source/npm readback and collect actual provenance evidence
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/prepared"
+          node scripts/release-tag.mjs "$RELEASE_TAG" --notes "$RUNNER_TEMP/notes.md"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_first_hydrate.py state-check --root "$root" --candidate "$CANDIDATE" --version "$VERSION" --inventory-sha "$INVENTORY_SHA" --phase public --release-id "$RELEASE_ID" --notes "$RUNNER_TEMP/notes.md"
+          digest=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["asset_inventory"][sys.argv[2]]["sha256"])' "$root/freeze/frozen-inventory.json" "hugr-lean-$VERSION.tgz")
+          bash scripts/npm-registry-readback.sh "$VERSION" "$digest" "$root/stage/hugr-lean-$VERSION.tgz"
+          npm install --global --ignore-scripts npm@11.21.0
+          mkdir "$RUNNER_TEMP/consumer"
+          cd "$RUNNER_TEMP/consumer"
+          npm init -y
+          npm install --ignore-scripts --no-audit --no-fund --save-exact "hugr-lean@$VERSION"
+          npm audit signatures --json --include-attestations > "$RUNNER_TEMP/registry-attestation.json"
+          npm view "hugr-lean@$VERSION" dist.attestations --json --registry=https://registry.npmjs.org > "$RUNNER_TEMP/registry-attestation-metadata.json"
+          # Independent review of exact package/version/digest and attested
+          # candidate/ref/workflow identity is still required before MCP.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: actual-source-npm-readback-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/prepared/actual-public-readback.json
+            ${{ runner.temp }}/registry-attestation.json
+            ${{ runner.temp }}/registry-attestation-metadata.json
+          if-no-files-found: error
+          retention-days: 30

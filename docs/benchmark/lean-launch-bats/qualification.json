@@ -1,0 +1,90 @@
+{
+  "schema": "lean-launch-bats-qualification-v1",
+  "pr": 336,
+  "scope": "Linux x64 native launch boundary and installed Bats preservation",
+  "base": "d0518999bdf4c6414a072c5cf52c20af04e8bb92",
+  "candidate": "79ae48cb1333a64106978ffe3e670269906acd3e",
+  "full_check_admission": "ef607f9b36302ff754c420bd56d8bfde7776afbb",
+  "qualified_runs": {
+    "base": 52148629251,
+    "startup_options": 52149012566,
+    "installed_and_focal": {
+      "id": 52152329994,
+      "installed": "success",
+      "focal": "success",
+      "cli": 28,
+      "shell": 13,
+      "recall_profile": 12,
+      "failures": 0
+    },
+    "final": {
+      "id": 52152578823,
+      "general": {
+        "job_id": 161266716243,
+        "conclusion": "failure",
+        "structure": "pass",
+        "typecheck": "pass",
+        "tests": 3297,
+        "pass": 3291,
+        "skip": 5,
+        "fail": 1,
+        "cancelled": 0,
+        "build": "not reached in conjunctive check; built successfully in installed qualification",
+        "sole_failure": {
+          "test": "lean on compacts the same interactive curl and bypasses pipes, files, errors and unsupported calls",
+          "source": "tests/json-references.test.ts:229",
+          "script": "scripts/curl-terminal-sigkill-smoke.py:193",
+          "signature": "ValueError: not enough values to unpack (expected 1, got 0)",
+          "status": "historical signature; candidate causality not established"
+        }
+      },
+      "mutation": {
+        "job_id": 161266716528,
+        "conclusion": "success",
+        "mutated_regression": "expected failure",
+        "restored_regression": "pass",
+        "restored_source_sha256": "b3c9a27890fca3b6a048b0ada7207ebf6a8eb085d0369c4dd4482427443f8b3e"
+      },
+      "curl_control_base": {
+        "job_id": 161266716517,
+        "pass": 1,
+        "conclusion": "success"
+      },
+      "curl_control_candidate": {
+        "job_id": 161266716633,
+        "pass": 1,
+        "conclusion": "success"
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "run": 52149012566,
+      "id": 17992191024,
+      "name": "lean-bats-base-52149012566",
+      "digest": "sha256:18fe662cdec7f2f8b54c04ffeaafa42ad55297064e57eefb2d23ea34e79ce582",
+      "size": 1067,
+      "expires_at": "2027-03-27T18:00:32Z",
+      "head": "00cddaab96fabf567b7a0e8de03f3be8c773c776"
+    },
+    {
+      "run": 52152329994,
+      "id": 17993465403,
+      "name": "lean-bats-candidate-52152329994",
+      "digest": "sha256:284c3dcbef2f682225ac2c8bbdec54aaf86bc7221a58172dd628dd0be3b5b6c0",
+      "size": 816,
+      "expires_at": "2027-03-27T18:26:59Z",
+      "head": "79ae48cb1333a64106978ffe3e670269906acd3e"
+    },
+    {
+      "run": 52148629251,
+      "id": 17992085770,
+      "name": "lean-bats-base-52148629251",
+      "digest": "sha256:346218a3882a0bc16452d88e8b17d82cc2794d631358b7818a6ccdee680826ba",
+      "size": 844,
+      "expires_at": "2027-03-27T17:57:22Z",
+      "head": "23b58b4920267070b7662841b72f3c01cd664927"
+    }
+  ],
+  "release": "not qualified all platforms; draft only; no merge/npm/release"
+}

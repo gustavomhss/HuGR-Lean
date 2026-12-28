@@ -773,10 +773,34 @@ Each PATH entry delegates to the corresponding executable resolved from the abso
 the caller's PATH before any relative entries. Relative entries keep their normal resolution at tool runtime.
 Shell paths passed directly by a harness continue through the harness's existing execution path.
 Launch leaves the original shell selection in place if the parent exports `SHELLOPTS` or
-`BASHOPTS`. On hosts with Dash, the entry points also preserve these options when supplied by
-a child process. On other hosts, select the original shell by absolute path for per-call Bash
-startup options. The package-local entry points use the native shell when Node bootstrap or debug
-options are present. Standard Node startup signal handling applies to the launcher. A missing
+`BASHOPTS`. On Linux, the package-local entries use a static native bootstrap built with the
+existing optional compiler during package build. It checks inherited shell functions, startup
+options, runtime options, descriptors and signal state before any shell or Node bridge runs.
+For nested invocations, the native bridge admits only uniquely named, UTF-8-roundtrippable
+environment values and its existing literal argv subset. Malformed POSIX byte values or
+duplicate environment names retain native execution. The exact conventional
+`NODE_ENV=production` data setting remains eligible; other unqualified Node startup settings
+keep native execution. Custom explicit SHELL argv0 (including login markers) is retained.
+With launch metadata absent, the bridge removes only its own PATH directories and skips
+individual file aliases to its own native helpers during lookup, retaining unrelated directories.
+The Linux GNU-compatible libc search uses only a temporary lookup PATH for those file aliases, passing
+an unchanged copy of the actual post-strip environment to the native child. This delegates permission,
+empty/long component and executable-text behavior to libc; the tested platform is Linux x64 glibc.
+This retains native platform lookup quirks (including glibc 2.39 long-component behavior); it is not
+an additional PATH security policy or a claim about other libc builds.
+This is an unprivileged package entry; secure-execution or mismatched real/effective identity
+is unsupported and refused. Local helper hashes are consistency checks, not authentication.
+Unqualified child invocations execute the native shell with its original environment and output;
+no reduction or receipt is claimed for that path. If a matching, integrity-checked Linux helper
+is absent, launch retains the native process environment rather than install an unsafe shell
+interposition. The canonical distribution stages separately built x64 and arm64 helpers in one archive. Linux
+activation additionally requires the exact qualified glibc runtime header/manifest version (2.39);
+unknown, nonmatching or musl runtime selects original execution. Both known package-owned architecture
+routes are excluded when restoring prior PATH/SHELL; unrelated directories are retained. This does not
+repair arbitrary user-created aliases outside package-owned directories. Build/install qualification
+requires evidence for each shipped architecture and the same archive on each consumer. On macOS the existing shell entries remain unchanged;
+select the original shell by absolute path for per-call Bash startup options on non-Dash hosts.
+Standard Node startup signal handling applies to the launcher. A missing
 executable is reported before launch. On Node versions that abort
 when `execve` fails, an executable with an invalid interpreter can terminate the launcher.
 

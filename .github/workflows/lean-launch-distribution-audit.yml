@@ -1,0 +1,75 @@
+name: Audit exact native distribution rehearsal artifacts only
+on:
+  push:
+    branches: [codex/lean-launch-multiplatform-distribution]
+    paths: ['docs/benchmark/lean-launch-distribution/audit.request.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SOURCE_RUN: "52163198664"
+      CANDIDATE: "5d41f9e5d9ffa0ba1bcbd9d740d15731615ac68f"
+      ARCHIVE_SHA: "77b0a0afa7033da27fff90836ac29f131868fe0eb43c5cd9fe1bb7c165458a11"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Snapshot completed source-run identity, job and artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir "$RUNNER_TEMP/audit"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" > "$RUNNER_TEMP/audit/run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/jobs?per_page=100" > "$RUNNER_TEMP/audit/jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/artifacts?per_page=100" > "$RUNNER_TEMP/audit/artifacts.json"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52163198664
+          name: native-launch-helper-x64-1
+          path: ${{ runner.temp }}/audit/builders/native-launch-helper-x64
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52163198664
+          name: native-launch-helper-arm64-1
+          path: ${{ runner.temp }}/audit/builders/native-launch-helper-arm64
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52163198664
+          name: native-launch-source-index-1
+          path: ${{ runner.temp }}/audit/source-index
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52163198664
+          name: native-launch-source-kit-1
+          path: ${{ runner.temp }}/audit/source-kit
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52163198664
+          name: lean-release-5d41f9e5d9ffa0ba1bcbd9d740d15731615ac68f-1
+          path: ${{ runner.temp }}/audit/release-package
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52163198664
+          pattern: native-consumer-*-1
+          merge-multiple: false
+          path: ${{ runner.temp }}/audit/consumers
+      - name: Verify exact archive, source/relink kit and six lane readbacks
+        run: |
+          python3 scripts/verify-release-archive.py "$RUNNER_TEMP/audit/release-package" "$CANDIDATE" 0.16.2 "$ARCHIVE_SHA"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/audit.py --root "$RUNNER_TEMP/audit" --candidate "$CANDIDATE" --digest "$ARCHIVE_SHA" --run "$SOURCE_RUN" --out "$RUNNER_TEMP/distribution-audit.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-distribution-audit-52163198664
+          path: ${{ runner.temp }}/distribution-audit.json
+          retention-days: 7
+          if-no-files-found: error

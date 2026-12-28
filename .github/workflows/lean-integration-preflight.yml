@@ -1,0 +1,56 @@
+name: Integrated candidate frozen admission and security preflight
+on:
+  push:
+    branches: [codex/lean-integrated-release-candidate]
+    paths: ['docs/benchmark/lean-integration/preflight.request.json']
+permissions:
+  contents: read
+jobs:
+  historical-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Run the unchanged historical admission gate
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 scripts/kubectl-native-release-manifest-test.py -v
+  indexes:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            triplet: x86-64-linux-gnu
+            runner: ubuntu-24.04
+            uri: https://archive.ubuntu.com/ubuntu
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - name: Check official signed indexes and the pinned actual linked input package candidates
+        run: |
+          set -euo pipefail
+          test "$(dpkg --print-architecture)" = "${{ matrix.arch }}"
+          test "$(getconf GNU_LIBC_VERSION)" = "glibc 2.39"
+          d="$RUNNER_TEMP/native-apt"
+          mkdir -p "$d/lists/partial"
+          printf 'Types: deb\nURIs: %s\nSuites: noble noble-updates noble-security\nComponents: main universe\nArchitectures: %s\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' '${{ matrix.uri }}' '${{ matrix.arch }}' > "$d/ubuntu.sources"
+          cfg=(-o "Dir::Etc::SourceList=$d/ubuntu.sources" -o "Dir::Etc::SourceParts=-" -o "Dir::State::Lists=$d/lists" -o Acquire::AllowInsecureRepositories=false -o Acquire::AllowDowngradeToInsecureRepositories=false -o APT::Get::AllowUnauthenticated=false)
+          sudo apt-get "${cfg[@]}" --error-on=any update
+          sha256sum "$d/lists/"*InRelease
+          for p in libc6 libc6-dev libc-bin libc-dev-bin gcc-13 gcc-13-base cpp-13 libgcc-13-dev gcc-13-${{ matrix.triplet }} binutils binutils-common binutils-${{ matrix.triplet }}; do
+            apt-cache "${cfg[@]}" policy "$p"
+          done
+          if [ '${{ matrix.arch }}' = amd64 ]; then
+            apt-cache "${cfg[@]}" policy libobjc-13-dev
+            # Keep the solver from selecting removal of the existing Clang/Objective-C
+            # packages: the exact same patched GCC source also builds libobjc-13-dev.
+            sudo apt-get "${cfg[@]}" --simulate --no-remove --no-install-recommends --reinstall install \
+              libc6=2.39-0ubuntu8.14 libc6-dev=2.39-0ubuntu8.14 libc-bin=2.39-0ubuntu8.14 libc-dev-bin=2.39-0ubuntu8.14 \
+              gcc-13=13.3.0-6ubuntu2~24.04.2 gcc-13-base=13.3.0-6ubuntu2~24.04.2 cpp-13=13.3.0-6ubuntu2~24.04.2 \
+              libgcc-13-dev=13.3.0-6ubuntu2~24.04.2 gcc-13-x86-64-linux-gnu=13.3.0-6ubuntu2~24.04.2 cpp-13-x86-64-linux-gnu=13.3.0-6ubuntu2~24.04.2 \
+              libobjc-13-dev=13.3.0-6ubuntu2~24.04.2 binutils=2.42-4ubuntu2.12 binutils-common=2.42-4ubuntu2.12 binutils-x86-64-linux-gnu=2.42-4ubuntu2.12
+          fi

@@ -8,6 +8,6 @@ const result = spawnSync(process.execPath, [fileURLToPath(new URL("node_modules/
 if (result.error) throw result.error;
 if (result.status === 0) {
   const { stageLaunchShims } = await import(new URL("dist/cli/launch.js", root));
-  await stageLaunchShims();
+  await stageLaunchShims(process.env.HUGR_LEAN_NATIVE_BUILD_EVIDENCE);
 }
 process.exitCode = result.status ?? 1;

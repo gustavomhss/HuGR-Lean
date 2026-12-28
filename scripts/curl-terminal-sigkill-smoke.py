@@ -165,6 +165,11 @@ def prove(lean, directory):
     env = dict(os.environ, HOME=str(home), XDG_CONFIG_HOME=str(home / "config"), SHELL="/bin/bash",
                CURL_CA_BUNDLE=str(cert), NO_PROXY="127.0.0.1", no_proxy="127.0.0.1")
     env.pop("BASH_ENV", None)
+    # This PTY fixture launches a standalone interactive curl, not a command
+    # in the npm script that happens to drive the surrounding test suite.
+    # Retain the product's real package-lifecycle exclusion; isolate only the
+    # fixture's direct invocation from the inherited lifecycle marker.
+    env.pop("npm_lifecycle_event", None)
     base = f"https://127.0.0.1:{server.server_port}"
     success, failure = [["-q", "-fsS", base + path] for path in ("/body", "/missing")]
     native_ok = run([native, *success], env)

@@ -1,0 +1,54 @@
+name: Native distribution toolchain and public image preflight
+on:
+  push:
+    branches: [codex/lean-launch-multiplatform-distribution]
+    paths: ['.github/workflows/lean-launch-distribution-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  toolchain:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Record native compiler and runtime source identities
+        run: |
+          test "$(node -p process.arch)" = "${{ matrix.arch }}"
+          node -e 'const h=process.report.getReport().header;console.log(JSON.stringify({arch:process.arch,node:process.version,libc:h.glibcVersionRuntime||null}))'
+          getconf GNU_LIBC_VERSION
+          /usr/bin/cc --version | head -1
+          /usr/bin/ld --version | head -1
+          dpkg-query -W -f='${binary:Package}\t${Version}\t${Architecture}\t${source:Package}\t${source:Version}\n' libc6-dev gcc g++ binutils
+          for name in libc.a crt1.o crti.o crtn.o crtbeginT.o crtend.o libgcc.a libgcc_eh.a; do
+            path=$(/usr/bin/cc -print-file-name="$name")
+            test -f "$path"
+            printf '%s: ' "$name"
+            dpkg-query -S "$(realpath "$path")" || dpkg-query -S "$path"
+          done
+          cat > "$RUNNER_TEMP/probe.c" <<'C'
+          int main(void) { return 0; }
+          C
+          /usr/bin/cc -std=c11 -static -Wall -Wextra -Werror "$RUNNER_TEMP/probe.c" -o "$RUNNER_TEMP/probe"
+          file "$RUNNER_TEMP/probe"
+          "$RUNNER_TEMP/probe"
+  alpine-pin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Resolve official Node Alpine image to immutable digest (no benchmark)
+        run: |
+          docker pull --platform linux/amd64 node:22.17.1-alpine
+          docker image inspect node:22.17.1-alpine --format '{{json .RepoDigests}}'
+          digest=$(docker image inspect node:22.17.1-alpine --format '{{index .RepoDigests 0}}')
+          case "$digest" in node@sha256:*|docker.io/library/node@sha256:*) ;; *) exit 1;; esac
+          docker run --rm --network none --platform linux/amd64 "$digest" node -e 'const h=process.report.getReport().header;console.log(JSON.stringify({arch:process.arch,node:process.version,libc:h.glibcVersionRuntime||null}));if(process.arch!=="x64"||process.version!=="v22.17.1"||h.glibcVersionRuntime)process.exit(1)'

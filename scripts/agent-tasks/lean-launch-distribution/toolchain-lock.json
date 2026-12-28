@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "release": "noble",
+  "libc": "glibc 2.39",
+  "revisions": {
+    "glibc": "2.39-0ubuntu8.14",
+    "gcc-13": "13.3.0-6ubuntu2~24.04.2",
+    "binutils": "2.42-4ubuntu2.12"
+  },
+  "notices": {
+    "glibc": "https://ubuntu.com/security/notices/USN-9923-1",
+    "gcc-13": "https://ubuntu.com/security/notices/USN-9787-1",
+    "binutils": "https://ubuntu.com/security/notices/USN-9794-1"
+  },
+  "components": {
+    "x64": [
+      "main",
+      "universe"
+    ],
+    "arm64": [
+      "main"
+    ]
+  },
+  "solver_dependencies": {
+    "x64": {
+      "libobjc-13-dev": "gcc-13"
+    },
+    "arm64": {}
+  }
+}

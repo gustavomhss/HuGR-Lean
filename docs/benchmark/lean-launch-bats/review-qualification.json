@@ -1,0 +1,394 @@
+{
+  "schema": "lean-launch-bats-independent-review-v3",
+  "pr": 336,
+  "status": "scope-qualified Linux x64/glibc; final full check has pre-existing matched curl failure; draft not release-ready",
+  "base": "d0518999bdf4c6414a072c5cf52c20af04e8bb92",
+  "original_c5": "79ae48cb1333a64106978ffe3e670269906acd3e",
+  "original_seal": "4b970929a28e52cfc340c5b0268a7219e9d02458",
+  "runtime": "5a7f9454d7e057fdb5a5c7415771f9def2354f65",
+  "candidate": "48d9000d475452ac20cb92e47886bb77a83f8c7e",
+  "final_admission": "d5a12bdbaaadb06d6dddf704ce476f18d210844c",
+  "installed": {
+    "run": 52157529058,
+    "job": 161282563138,
+    "conclusion": "success",
+    "review_controls": 25,
+    "pass": 25,
+    "libc": "glibc 2.39",
+    "os": "Ubuntu Linux x64",
+    "node": "22.17.1",
+    "archive_sha256": "c0c2bf3762ce5251d1f17a3bf2e25001e8f51947ef22352d88b1fda24f7ea440",
+    "native_helper": {
+      "arch": "x64",
+      "bytes": 799520,
+      "schema": 1,
+      "sha256": "54075891d6a9040eddeae56363335f74e81a2ce03e53026d2c66d12b03060d1f"
+    },
+    "bats_exit": 0,
+    "bats_bytes": 488,
+    "bats_sha256": "0ebe55bb1ef786b863d9e4934fa2b6db225bdfad8bc747d844193071cb95859f",
+    "positive_capture_receipt": 1,
+    "positive_capture_exact_recall": true
+  },
+  "focal": {
+    "run": 52157529058,
+    "job": 161282562795,
+    "cli": 33,
+    "shell": 13,
+    "recall_profile": 12,
+    "pass": 58,
+    "fail": 0,
+    "skip": 0,
+    "conclusion": "success"
+  },
+  "matched_controls": {
+    "run": 52157529072,
+    "base": {
+      "job": 161282563527,
+      "pass": 8,
+      "total": 25
+    },
+    "c5": {
+      "job": 161282563372,
+      "pass": 10,
+      "total": 25
+    },
+    "c7": {
+      "job": 161282563034,
+      "pass": 21,
+      "total": 25
+    },
+    "c8r": {
+      "job": 161282563138,
+      "pass": 25,
+      "total": 25
+    }
+  },
+  "path_oracle": {
+    "run": 52157349278,
+    "job": 161281986769,
+    "candidate": "5a7f9454d7e057fdb5a5c7415771f9def2354f65",
+    "matched_pass": 5,
+    "total": 5,
+    "conclusion": "success",
+    "asymmetric_case_reproduced": true
+  },
+  "review_history": {
+    "initial_controls_run": 52155508742,
+    "c6_run": 52155892744,
+    "c7_run": 52156122858,
+    "c7_long_control_run": 52156614465,
+    "c8_initial_run": 52156864710,
+    "c8_initial_result": "22/23 installed, 32/33 CLI; mismatched Raw real-alias oracle retained"
+  },
+  "general": {
+    "run": 52157808640,
+    "job": 161283431841,
+    "conclusion": "failure",
+    "structure": "pass",
+    "typecheck": "pass",
+    "test": {
+      "total": 3302,
+      "pass": 3296,
+      "skip": 5,
+      "fail": 1,
+      "cancelled": 0
+    },
+    "build": "not reached in conjunctive check; exact installed build succeeded",
+    "sole_failure": {
+      "test": "lean on compacts the same interactive curl and bypasses pipes, files, errors and unsupported calls",
+      "file": "tests/json-references.test.ts:229",
+      "script": "scripts/curl-terminal-sigkill-smoke.py:193",
+      "signature": "ValueError: not enough values to unpack (expected 1, got 0)",
+      "preexisting_signature_reproduced_exact_base": true
+    }
+  },
+  "matched_prior_general": {
+    "run": 52156430025,
+    "base": {
+      "job": 161279064864,
+      "total": 3292,
+      "pass": 3286,
+      "skip": 5,
+      "fail": 1,
+      "cancelled": 0,
+      "signature_same": true
+    },
+    "c7": {
+      "job": 161279065098,
+      "total": 3302,
+      "pass": 3296,
+      "skip": 5,
+      "fail": 1,
+      "cancelled": 0,
+      "signature_same": true
+    }
+  },
+  "curl_controls": {
+    "base": {
+      "run": 52156430025,
+      "job": 161279065464,
+      "pass": 1,
+      "total": 1
+    },
+    "c7": {
+      "run": 52156430025,
+      "job": 161279065156,
+      "pass": 1,
+      "total": 1
+    },
+    "c8r": {
+      "run": 52157808640,
+      "job": 161283431885,
+      "pass": 1,
+      "total": 1
+    }
+  },
+  "mutations": {
+    "run": 52157808640,
+    "results": [
+      {
+        "name": "guard",
+        "job_id": 161283431635,
+        "expected_red": true,
+        "restored_green": true,
+        "restored_source_sha256": "f515f3e7e4d8a98949037d0977e5b32e967e207f2f8e9f2f632d160bcfc8667a",
+        "conclusion": "success"
+      },
+      {
+        "name": "self-alias",
+        "job_id": 161283431761,
+        "expected_red": true,
+        "restored_green": true,
+        "restored_source_sha256": "f515f3e7e4d8a98949037d0977e5b32e967e207f2f8e9f2f632d160bcfc8667a",
+        "conclusion": "success"
+      },
+      {
+        "name": "duplicate",
+        "job_id": 161283431787,
+        "expected_red": true,
+        "restored_green": true,
+        "restored_source_sha256": "f515f3e7e4d8a98949037d0977e5b32e967e207f2f8e9f2f632d160bcfc8667a",
+        "conclusion": "success"
+      },
+      {
+        "name": "utf8",
+        "job_id": 161283431830,
+        "expected_red": true,
+        "restored_green": true,
+        "restored_source_sha256": "f515f3e7e4d8a98949037d0977e5b32e967e207f2f8e9f2f632d160bcfc8667a",
+        "conclusion": "success"
+      },
+      {
+        "name": "argv0",
+        "job_id": 161283431894,
+        "expected_red": true,
+        "restored_green": true,
+        "restored_source_sha256": "f515f3e7e4d8a98949037d0977e5b32e967e207f2f8e9f2f632d160bcfc8667a",
+        "conclusion": "success"
+      },
+      {
+        "name": "production",
+        "job_id": 161283431962,
+        "expected_red": true,
+        "restored_green": true,
+        "restored_source_sha256": "f515f3e7e4d8a98949037d0977e5b32e967e207f2f8e9f2f632d160bcfc8667a",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "run": 52155508742,
+      "artifacts": [
+        {
+          "id": 17994785241,
+          "name": "lean-review-base-52155508742",
+          "digest": "sha256:f3c74dd5ee46c602605cfed0bf40988086571c2a2e94c500dbc9b84b6c114aac",
+          "size": 1489,
+          "expires_at": "2027-03-27T18:53:18Z"
+        },
+        {
+          "id": 17994361312,
+          "name": "lean-review-current-52155508742",
+          "digest": "sha256:3ea2165da98d57225ff3c751bee9818ac3709485cbfabba20526de0cec637f34",
+          "size": 1521,
+          "expires_at": "2027-03-27T18:53:18Z"
+        }
+      ]
+    },
+    {
+      "run": 52155892744,
+      "artifacts": [
+        {
+          "id": 17994920294,
+          "name": "lean-bats-candidate-52155892744",
+          "digest": "sha256:d12aeccefc2b07bda8a7bd93a23ef83b22b9007322c248310d19189a2b4cab34",
+          "size": 2130,
+          "expires_at": "2027-03-27T18:56:31Z"
+        }
+      ]
+    },
+    {
+      "run": 52156122858,
+      "artifacts": [
+        {
+          "id": 17994822149,
+          "name": "lean-bats-candidate-52156122858",
+          "digest": "sha256:e550e6ccade956164c77a455d571e82376952fc3cdd656f2d935826c47a47bd6",
+          "size": 2207,
+          "expires_at": "2027-03-27T18:58:35Z"
+        }
+      ]
+    },
+    {
+      "run": 52156122877,
+      "artifacts": [
+        {
+          "id": 17994587053,
+          "name": "lean-review-current-52156122877",
+          "digest": "sha256:d3c744bc7118a3a3bd67452dd62d5290084e9c7e3de0b6e9a99f788427b6b138",
+          "size": 1599,
+          "expires_at": "2027-03-27T18:58:35Z"
+        },
+        {
+          "id": 17994288313,
+          "name": "lean-review-base-52156122877",
+          "digest": "sha256:efd38fc604a11497cc4803c2d1cc90fcbb063fc9f7e2494d605216628c7a7e94",
+          "size": 1567,
+          "expires_at": "2027-03-27T18:58:35Z"
+        }
+      ]
+    },
+    {
+      "run": 52156614465,
+      "artifacts": [
+        {
+          "id": 17994562927,
+          "name": "lean-review-c7-52156614465",
+          "digest": "sha256:217817aeedfcbca9da9995c0663ddd724e6115a3aeef18fb0e8e4f70e91f95d2",
+          "size": 1534,
+          "expires_at": "2027-03-27T19:02:32Z"
+        },
+        {
+          "id": 17994447159,
+          "name": "lean-review-current-52156614465",
+          "digest": "sha256:d72ad7bc6ad84394de0c577cc20771aa894349bbd5aeac43eb8f857e85564ce8",
+          "size": 1710,
+          "expires_at": "2027-03-27T19:02:32Z"
+        },
+        {
+          "id": 17994252704,
+          "name": "lean-review-base-52156614465",
+          "digest": "sha256:e5ac863bd6a7f3450d0a9ca716b81a189f9b54e842379b181c18d90719763765",
+          "size": 1720,
+          "expires_at": "2027-03-27T19:02:32Z"
+        }
+      ]
+    },
+    {
+      "run": 52156864671,
+      "artifacts": [
+        {
+          "id": 17995410600,
+          "name": "lean-review-current-52156864671",
+          "digest": "sha256:9639552a0fee251e8ec4130124e1fd1109118970ea990ffb34fd6946bcf5f6f9",
+          "size": 1809,
+          "expires_at": "2027-03-27T19:04:30Z"
+        },
+        {
+          "id": 17995190522,
+          "name": "lean-review-c7-52156864671",
+          "digest": "sha256:ea77bb796452a2e0a00ae0c309c62ddcb9da4265ada79f3e6ee97497b7f10bcf",
+          "size": 1636,
+          "expires_at": "2027-03-27T19:04:30Z"
+        },
+        {
+          "id": 17993494869,
+          "name": "lean-review-base-52156864671",
+          "digest": "sha256:654e1ad634e9150a7b4b565fe91b237bfd7a39c737eaa57a0c73df6d892b2d1f",
+          "size": 1823,
+          "expires_at": "2027-03-27T19:04:30Z"
+        }
+      ]
+    },
+    {
+      "run": 52156864710,
+      "artifacts": [
+        {
+          "id": 17994778834,
+          "name": "lean-bats-candidate-52156864710",
+          "digest": "sha256:c8462a632a83be65a804b06f8957daf1642a6c6c0c9060d7a00b0f678afb3794",
+          "size": 2481,
+          "expires_at": "2027-03-27T19:04:30Z"
+        }
+      ]
+    },
+    {
+      "run": 52157349278,
+      "artifacts": [
+        {
+          "id": 17994829243,
+          "name": "lean-path-oracle-52157349278",
+          "digest": "sha256:c4c28282b057ff6d31d6ecacaa01c85c2bb7f850083b8aac19baa580d6dae95a",
+          "size": 838,
+          "expires_at": "2027-03-27T19:08:18Z"
+        }
+      ]
+    },
+    {
+      "run": 52157529058,
+      "artifacts": [
+        {
+          "id": 17995335824,
+          "name": "lean-bats-candidate-52157529058",
+          "digest": "sha256:7285df6aa9232ccc8de74d42edf3757d6517ca7d4fe9ee3aa0589f1ea28dc99e",
+          "size": 2596,
+          "expires_at": "2027-03-27T19:09:46Z"
+        }
+      ]
+    },
+    {
+      "run": 52157529072,
+      "artifacts": [
+        {
+          "id": 17995246623,
+          "name": "lean-review-current-52157529072",
+          "digest": "sha256:2ea189c21e867b2d9c3e28c00295b46f327553a89511cfadb2b9f14469a27d08",
+          "size": 1987,
+          "expires_at": "2027-03-27T19:09:46Z"
+        },
+        {
+          "id": 17994579017,
+          "name": "lean-review-base-52157529072",
+          "digest": "sha256:a3ea87027767ea5fe72d05f420475b84b3a2c1ff66b8cddc3f4ef2773e5d9453",
+          "size": 1953,
+          "expires_at": "2027-03-27T19:09:46Z"
+        },
+        {
+          "id": 17994439564,
+          "name": "lean-review-c7-52157529072",
+          "digest": "sha256:1817c4e3320fff4d4ad84c21f3e1dd3b2d84606a4ac0f66fa833522d9906277f",
+          "size": 1791,
+          "expires_at": "2027-03-27T19:09:46Z"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Linux x64 glibc only",
+    "No root/setuid/capability or secure-execution qualification",
+    "Independent technical review approved scoped C8r; no P0–P2 remaining, no release or security approval",
+    "No canonical multi-platform/research suite run",
+    "No static-runtime license/distribution qualification",
+    "General curl suite failure remains"
+  ],
+  "new_model_calls": 0,
+  "independent_review": {
+    "scope": "exact C8r Linux x64/glibc",
+    "disposition": "technical scope approved",
+    "remaining_p0_p2": 0,
+    "release_approved": false,
+    "full_general_green": false
+  }
+}
