@@ -14,7 +14,7 @@ def make_plan(version,candidate,index):
             "Invalid corresponding source identity")
     asset=f"hugr-lean-{version}-native-source-kit.tar.gz"
     base=f"https://github.com/gustavomhss/HuGR-Lean/releases/download/v{version}/"
-    return {"schema":1,"candidate":candidate,"version":version,
+    plan = {"schema":1,"candidate":candidate,"version":version,
             "source_asset":{"name":asset,"sha256":index["kit_sha256"],"bytes":index["kit_bytes"],
                             "planned_url":base+asset,
                             "planned_checksum_url":base+asset+".sha256"},
@@ -22,6 +22,12 @@ def make_plan(version,candidate,index):
             "public_access_verified":False,"written_offer_approved":False,
             "license_review_approved":False,"publication_blocked":True,
             "scope":"technical source/relink preparation; no legal conclusion, offer, tag or publication"}
+    if index.get("schema")==2:
+        plan.update(schema=2, delivery_status="versioned-source-materials",
+                    state_as_of="package assembly before publication",
+                    scope="immutable package-assembly record; public access and actual offer authorization are verified separately; see NOTICE for release terms")
+    else:require(index.get("schema")==1,"Unknown source index schema")
+    return plan
 def verify_plan(plan,version,candidate,index):
     require(plan==make_plan(version,candidate,index),"Source delivery plan differs or falsely claims readiness")
 def mutation_test(plan,version,candidate,index):

@@ -57,7 +57,9 @@ class Admission(unittest.TestCase):
         self.assertEqual(m.digest(n),m.NATIVE_NOTICE_SHA256)
         p["license"]=l["packages"][""]["license"]=m.NATIVE_NOTICE_LICENSE
         self.assertEqual(self.compare(p,l,notice=n)["licenseMode"],"exact native notice candidate")
-        for wrong in (None,n+b" ",n.replace(b"PUBLICATION HOLD",b"PUBLICATION APPROVED")):
+        changed_offer = n.replace(b"at least three years",b"at least two years",1)
+        self.assertNotEqual(changed_offer,n, "offer mutation must change the candidate bytes")
+        for wrong in (None,n+b" ",changed_offer):
             with self.assertRaisesRegex(AssertionError,"exact candidate version and notice"):
                 self.compare(p,l,notice=wrong)
         l["packages"][""]["license"]="MIT"

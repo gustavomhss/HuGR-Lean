@@ -82,29 +82,61 @@ binary release without durable access to the exact corresponding materials and
 an applicable license delivery route; temporary CI evidence does not establish
 legal compliance. Do not assume the MIT project license relicenses linked code.
 
-Native source/relink preparation for the provisional 0.16.3 candidate:
-the original HuGR-Lean code remains MIT (LICENSE). This package's native
-static helpers include GNU libc, startup and GCC runtime objects under
-their own license terms. Per-architecture Ubuntu copyright notices and
-complete applicable license texts, including the GCC Runtime Library
-Exception 3.1 text in the GCC/libgcc copyright, are under
-licenses/native-launch/. The package license metadata refers to this
-NOTICE rather than claiming that the embedded linked code is MIT.
+Native Linux helper licenses and corresponding materials — HuGR-Lean 0.16.3
 
-The exact corresponding source kit and checksums are bound by
-licenses/native-launch/source-index.json and source-delivery.json.
-The latter names the planned immutable, version-specific source asset,
-not a current public download or a written offer. The accompanying kit
-includes source materialization and local relink instructions, actual
-generated C/object/map and exact vendor source packages with patches and
-notices. An owner may relink an ABI-compatible modified library for their
-own private installation; the local manifest is a consistency check,
-not an authorization signature. No publisher key is needed for that
-owner-controlled local operation.
+The original HuGR-Lean code, including the generated native bridge source,
+remains licensed under the MIT License (LICENSE). The distributed Linux x64
+and arm64 static helper executables incorporate GNU libc and startup/runtime
+objects from GNU libc and GCC. Those third-party components remain under
+their applicable license and exception terms, not the MIT License merely
+because they are part of this package. GNU libc includes material governed
+by the GNU Lesser General Public License, version 2.1 or later. The
+per-architecture copyright notices, applicable license texts and GCC Runtime
+Library Exception version 3.1 text are provided in licenses/native-launch/.
+The exception applies only to the material to which its terms apply. The
+package license metadata refers to this NOTICE.
 
-PUBLICATION HOLD: this is prepublication technical preparation only.
-A durable, publicly verifiable corresponding-source delivery route for
-each binary distribution channel, applicable license review and any
-written offer (including authorized responsible party/contact/retention)
-must be approved and fulfilled before distribution. No such offer or
-public availability is asserted by this draft notice.
+You may modify the combined native helper for your own use and reverse
+engineer it to debug your modifications. HuGR-Lean's terms do not restrict
+these rights under the LGPL.
+
+For released copies of HuGR-Lean 0.16.3, the version-specific corresponding
+source and relink materials are provided separately from the binary archive
+at the following public download location, at no additional charge or account
+requirement:
+https://github.com/gustavomhss/HuGR-Lean/releases/download/v0.16.3/hugr-lean-0.16.3-native-source-kit.tar.gz
+
+SHA-256 checksum:
+https://github.com/gustavomhss/HuGR-Lean/releases/download/v0.16.3/hugr-lean-0.16.3-native-source-kit.tar.gz.sha256
+
+The installed licenses/native-launch/source-index.json and source-delivery.json
+record the exact corresponding kit and package version. The kit contains the
+corresponding vendor source packages and patches, retained native bridge
+source/object and linker map, actual linked-input/toolchain provenance and
+notices, source materialization and local relink instructions. The local
+manifest used when replacing an ABI-compatible helper is a byte/architecture
+consistency check, not a publisher signature; no publisher signing key is
+required to exercise the local relinking rights.
+
+Written offer for corresponding materials — LGPL 2.1 section 6(c)
+
+Distributor: HUMAN GUARDRAIL LTDA (Brazilian CNPJ 66.103.400/0001-30).
+
+To each recipient of a HuGR-Lean 0.16.3 combined executable distributed by
+HUMAN GUARDRAIL LTDA, we offer the machine-readable materials required by
+LGPL 2.1 section 6(a), including the complete corresponding library source
+and applicable changes used in the executable, the source and/or relinkable
+object code of the work using that library, and any additional data,
+utilities and instructions required by the applicable license for
+relinking.
+
+We will supply those materials electronically without charge. Direct
+version-specific downloads above do not require a request to us. To
+request a copy or assistance obtaining the materials, contact
+helmold9@gmail.com; please identify the version and architecture if known.
+
+This written offer takes effect upon our first actual distribution of
+HuGR-Lean 0.16.3 and remains valid for at least three years following our
+last distribution of this version. Continued distribution extends that
+minimum period. Nothing in this offer limits the recipients' rights under
+the applicable licenses.

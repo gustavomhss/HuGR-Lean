@@ -18,16 +18,21 @@ def audit_kit(kit,index,archive):
         for f in src["file_inventory"]:
             expected["sources/blobs/"+f["sha256"]]={"sha256":f["sha256"],"bytes":f["bytes"]}
     require(len(expected)==index["unique_source_files"] and sum(x["bytes"] for x in expected.values())==index["source_unique_bytes"],"Source blob inventory differs")
+    source_only=index.get("kit_format")=="source-only-v1"
     package_index=None;proofs=[]
     with tarfile.open(archive,"r:gz") as t:
         for arch in ARCHES:
             name=f"package/licenses/native-launch/{arch}/build-provenance.json"
             p=t.extractfile(name).read();proof=json.loads(p);proofs.append(proof);base=f"builders/{arch}/"
             expected[base+"build-provenance.json"]=facts(p)
-            for filename,meta in proof["bridge_files"].items():expected[base+"relink/"+filename]=meta
+            for filename,meta in proof["bridge_files"].items():
+                if not (source_only and filename=="bridge"):expected[base+"relink/"+filename]=meta
             for row in proof["notices"]:
                 expected[base+"notices/"+row["file"]]={"bytes":row["bytes"],"sha256":row["sha256"]}
         package_index=json.loads(t.extractfile("package/licenses/native-launch/source-index.json").read())
+        if source_only:
+            for n,key in (("NOTICE","notice_sha256"),("LICENSE","license_sha256")):
+                body=t.extractfile("package/"+n).read();require(facts(body)["sha256"]==index[key],"Source-only terms differ from archive");expected[n]=facts(body)
     require(package_index==index,"Packaged source index differs")
     validate_source_index(index,proofs,index["candidate"])
     seen=set();instructions={}
@@ -43,6 +48,10 @@ def audit_kit(kit,index,archive):
             else:require(name in expected and stream(body)==expected[name],"Source/relink kit member differs "+name)
     names=set(expected)|{"sources.json","README.md","materialize_sources.py","relink-helper.py"}
     require(seen==names,"Missing/extra kit members")
+    if source_only:
+        require(instructions["materialize_sources.py"]["sha256"]==index["materialize_sha256"],"Source materializer differs")
+    if index.get("schema")==2:
+        require(instructions["README.md"]["sha256"]==index["kit_readme_sha256"],"Versioned source-kit README differs")
     require(instructions["relink-helper.py"]["sha256"]==index["relink_helper_sha256"] and
             file_facts(P(__file__).with_name("user_relink.py"))==instructions["relink-helper.py"],"Bundled user relink recipe differs")
     return {"verified_members":len(seen),"source_blobs":index["unique_source_files"],"instructions":instructions}

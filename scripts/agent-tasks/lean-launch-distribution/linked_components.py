@@ -23,7 +23,7 @@ def main():
         for arch in ARCHES:
             base=f"licenses/native-launch/{arch}/"
             b=json.loads(read(base+"build-provenance.json"))
-            require(b["candidate"]==candidate and b["arch"]==arch,"Wrong provenance identity")
+            require(b["candidate"]==index.get("native_build_candidate",candidate) and b["arch"]==arch,"Wrong provenance identity")
             owners={q["binary"]:q for q in b["packages"]}
             linked=[]
             for x in b["linked_inputs"]:

@@ -173,9 +173,14 @@ def tar_kit(root,destination):
 def main():
     a=argparse.ArgumentParser()
     for name in ("builders","out","candidate"):a.add_argument("--"+name,required=True)
+    a.add_argument("--source-only",action="store_true")
     args=a.parse_args();require(CANDIDATE.fullmatch(args.candidate),"Invalid candidate")
     builders=P(args.builders);out=P(args.out);out.mkdir()
-    proofs=[validate_builder(builders/("native-launch-helper-"+arch),arch,args.candidate) for arch in ARCHES]
+    if args.source_only:
+        from public_ci_source_first import source_builder
+        proofs=[source_builder(builders/("native-launch-helper-"+arch),arch,args.candidate) for arch in ARCHES]
+    else:
+        proofs=[validate_builder(builders/("native-launch-helper-"+arch),arch,args.candidate) for arch in ARCHES]
     pairs=sorted(source_pairs(proofs));require(pairs,"No linked source requirements")
     with tempfile.TemporaryDirectory(prefix="native-source-material-") as td:
         temp=P(td);kit=temp/"kit";kit.mkdir();sources=temp/"downloads";sources.mkdir()
@@ -227,7 +232,7 @@ def main():
         recipe=P(__file__).with_name("user_relink.py")
         shutil.copyfile(recipe,kit/"relink-helper.py");recipe_facts=file_facts(kit/"relink-helper.py")
         (kit/"README.md").write_text(
-            "# Exact native source/relink evidence (unpublished rehearsal)\n\n"
+            "# Native Linux corresponding source and relink materials\n\n"
             "Source package identities and vendor patch archives are in sources.json and content-addressed sources/blobs/. "
             "Run python3 materialize_sources.py /new/source-dir to reconstruct every complete DSC source directory; this reconstruction was exercised and verified. "
             "Run dpkg-source -x /new/source-dir/<directory>/<exact-file>.dsc /new/extracted-source to unpack each vendor package and patches. "
@@ -246,16 +251,26 @@ def main():
             "The original generated C and actual linked object/map accompany these sources. "
             "The exact Ubuntu source archives contain their build/patch instructions. "
             "Notices and applicable package license texts accompany each architecture. "
-            "This temporary kit is not durable license delivery; no release until reviewed, durable source/relink access "
-            "is established for every publication channel. Current or snapshot signed APT index proof is mandatory.\n")
+            "This kit is bound to the version-specific source index. Package-assembly records describe preparation, not later availability. "
+            "See the shipped NOTICE for distribution terms and fulfillment. Current or snapshot signed APT index proof is mandatory.\n")
+        if args.source_only:
+            from public_ci_source_first import text_terms
+            notice,license=text_terms()
+            (kit/"NOTICE").write_bytes(notice);(kit/"LICENSE").write_bytes(license)
         dest=out/"native-source-kit.tar.gz";tar_kit(kit,dest);facts=file_facts(dest)
         require(facts["bytes"]<=200*1024*1024,"Source evidence kit exceeds bounded rehearsal storage budget")
-        idx={"schema":1,"candidate":args.candidate,"complete":True,"sources":records,
+        idx={"schema":2,"candidate":args.candidate,"native_build_candidate":args.candidate,
+             "kit_readme_sha256":file_facts(kit/"README.md")["sha256"],"complete":True,"sources":records,
              "kit_sha256":facts["sha256"],"kit_bytes":facts["bytes"],"durable_delivery_verified":False,
              "signed_index_all":all(x["signed_index_verified"] for x in records),
              "materialization_verified":True,"source_extraction_verified":True,"relink_helper_sha256":recipe_facts["sha256"],"unique_source_files":len(list(blobs.iterdir())),
              "source_unique_bytes":sum(p.stat().st_size for p in blobs.iterdir()),
              "source_original_bytes":sum(f["bytes"] for r in records for f in r["file_inventory"])}
+        if args.source_only:
+            idx.update(kit_format="source-only-v1", notice_sha256=file_facts(kit/"NOTICE")["sha256"],
+                       license_sha256=file_facts(kit/"LICENSE")["sha256"], materialize_sha256=file_facts(kit/"materialize_sources.py")["sha256"])
+            from public_ci_source_first import kit_audit
+            kit_audit(dest,idx,args.candidate)
         write_json(out/"source-index.json",idx)
         print("NATIVE SOURCE KIT "+json.dumps({"candidate":args.candidate,"kit_sha256":facts["sha256"],"kit_bytes":facts["bytes"],"source_packages":len(records),"signed_index_all":idx["signed_index_all"],"durable_delivery_verified":False},separators=(",",":")),flush=True)
 if __name__=="__main__":main()

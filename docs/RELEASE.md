@@ -51,11 +51,16 @@ One canonical archive carries Linux x64 and ARM64 glibc 2.39 helpers;
 unsupported libc/architecture remains native. Existing macOS and Windows
 routes are unchanged.
 
-The native static objects use their own license terms; the original Lean
-code remains MIT. The provisional package metadata points to NOTICE,
-with exact per-architecture notices and a planned immutable versioned
-corresponding-source/relink asset. No source offer, durable delivery,
-publication, tag or license compliance is asserted by this candidate.
+The original HuGR-Lean code remains MIT licensed. Linux static helper
+components remain under their applicable third-party license and exception
+terms; see `NOTICE` and the packaged per-architecture notices.
+
+For distributed copies of this release, the
+[corresponding source and relink kit](https://github.com/gustavomhss/HuGR-Lean/releases/download/v0.16.3/hugr-lean-0.16.3-native-source-kit.tar.gz)
+and [SHA-256 checksum](https://github.com/gustavomhss/HuGR-Lean/releases/download/v0.16.3/hugr-lean-0.16.3-native-source-kit.tar.gz.sha256)
+are offered alongside the binary on this version's release. The written offer
+in NOTICE identifies HUMAN GUARDRAIL LTDA as distributor and provides
+no-charge electronic fulfillment of the materials under the applicable terms.
 See [native delivery preparation](benchmark/lean-release-preparation/protocol.md).
 The release workflow's hold remains active pending separate authorization.
 

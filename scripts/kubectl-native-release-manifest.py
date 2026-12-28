@@ -21,7 +21,7 @@ def digest(body):
 # The original MIT source/codec and all dependency/configuration pins remain.
 NATIVE_NOTICE_VERSION = "0.16.3"
 NATIVE_NOTICE_LICENSE = "SEE LICENSE IN NOTICE"
-NATIVE_NOTICE_SHA256 = "d836c3bb66c1a36f3176ae12917e07e57e8611606a5a64fef254d6bb13e9c174"
+NATIVE_NOTICE_SHA256 = "87e297c7e9042cc2f873421b0e7e329bfd6bd2d0951f503ddea8f6ff7c19b6d6"
 
 def compare_manifests(historical, current, installed, notice=None):
     """Admit version identities, reviewed test scripts and the fixed MCP ownership marker."""

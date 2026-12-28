@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Strict same-archive native helper assembly and archive verification."""
-import argparse, hashlib, json, os, pathlib, re, shutil, struct, tarfile, tempfile, io
+import argparse, hashlib, json, os, pathlib, re, shutil, struct, tarfile, tempfile, io, subprocess
 from delivery_contract import make_plan, verify_plan, mutation_test as delivery_mutations
 P=pathlib.Path
 ARCHES={"x64":62,"arm64":183}
@@ -101,8 +101,45 @@ def validate_builder(root,arch,candidate):
 def source_pairs(proofs):
     return {(x["source"],x["version"]) for p in proofs for x in p["source_requirements"]}
 
+# Historical objects may be reused ONLY for the exact privately preserved Q2
+# native build, and only after a local Git equality proof at assembly. The
+# original build-candidate identity and raw provenance bytes remain unchanged.
+Q2_NATIVE = "1d69bdaba9c41c0d09a9327df67d411f9bc99e09"
+Q2_PROVENANCE = {"x64":"a42ff8e5f33abc2bf97adb17e943aee392eab0fae5d20ea6b8933bca4230a892",
+                 "arm64":"79a213057ff7d05590c4bc28c5689895508a136215da88648a54d4c2cddce655"}
+NATIVE_INPUTS = ["src", "tests", "package.json", "package-lock.json", "tsconfig.json", "tsconfig.build.json",
+                 "scripts/build.mjs", "scripts/agent-tasks/lean-launch-distribution/build_provenance.py",
+                 "scripts/agent-tasks/lean-launch-distribution/toolchain-lock.json",
+                 "scripts/agent-tasks/lean-launch-distribution/toolchain_pin.py",
+                 "scripts/agent-tasks/lean-launch-distribution/user_relink.py",
+                 ".github/workflows/native-launch-build.yml"]
+def build_candidate(index,candidate):
+    require(index.get("candidate")==candidate,"Source-kit candidate mismatch")
+    schema=index.get("schema")
+    if schema==1:return candidate
+    require(schema==2 and SHA.fullmatch(index.get("kit_readme_sha256","")),"Unknown/incomplete source index schema")
+    actual=index.get("native_build_candidate")
+    require(actual in (candidate,Q2_NATIVE),"Unqualified native build origin")
+    if actual!=candidate:
+        require(os.environ.get("HUGR_LEAN_PRIVATE_Q2_REUSE")=="1" and os.environ.get("GITHUB_ACTIONS")!="true",
+                "Reused Q2 native evidence is a private qualification mode only")
+    return actual
+def verify_prior_provenance(index,candidate,raw):
+    actual=build_candidate(index,candidate)
+    if actual!=candidate:
+        require(set(raw)==set(Q2_PROVENANCE) and all(facts(raw[a])["sha256"]==h for a,h in Q2_PROVENANCE.items()),"Reused build provenance differs from exact Q2")
+    return actual
+def verify_reuse_inputs(checkout,candidate,actual):
+    if actual==candidate:return
+    require(actual==Q2_NATIVE,"Unexpected reuse origin")
+    def git(*args):return subprocess.check_output(["git","-C",str(checkout),*args])
+    require(git("rev-parse","HEAD").decode().strip()==candidate,"Wrong private candidate checkout")
+    git("merge-base","--is-ancestor",actual,candidate)
+    git("diff","--exit-code",actual,candidate,"--",*NATIVE_INPUTS)
+    git("diff","--exit-code",candidate,"--",*NATIVE_INPUTS)
 def validate_source_index(index,proofs,candidate):
-    require(index.get("schema")==1 and index.get("candidate")==candidate and index.get("complete") is True,"Missing source kit proof")
+    actual=build_candidate(index,candidate)
+    require(index.get("complete") is True and all(p["candidate"]==actual for p in proofs),"Missing source kit proof or native origin mismatch")
     require(SHA.fullmatch(index.get("kit_sha256","")) and type(index.get("kit_bytes")) is int and index["kit_bytes"]>0,"Invalid kit identity")
     src=index["sources"]
     pairs={(r["source"],r["version"]) for r in src}
@@ -141,8 +178,11 @@ def assemble(builders,index_path,checkout,candidate):
     require(CANDIDATE.fullmatch(candidate),"Invalid candidate identity")
     roots={arch:builders/("native-launch-helper-"+arch) for arch in ARCHES}
     require({p.name for p in builders.iterdir()}=={p.name for p in roots.values()},"Missing or unexpected native builder artifacts")
-    proofs=[validate_builder(roots[arch],arch,candidate) for arch in ARCHES]
-    index=json_file(index_path);validate_source_index(index,proofs,candidate)
+    index=json_file(index_path)
+    actual=verify_prior_provenance(index,candidate,{a:read(roots[a]/"build-provenance.json") for a in ARCHES})
+    verify_reuse_inputs(checkout,candidate,actual)
+    proofs=[validate_builder(roots[arch],arch,actual) for arch in ARCHES]
+    validate_source_index(index,proofs,candidate)
     security_mutations(proofs,index,candidate)
     native=checkout/NATIVE;licenses=checkout/LICENSE
     require(native.exists() and not native.is_symlink(),"Expected source build staging")
@@ -168,12 +208,12 @@ def assemble(builders,index_path,checkout,candidate):
         "and notices for the exact native static link inputs and Ubuntu source identities. "
         "source-index.json binds the corresponding source/relink kit, which includes the actual "
         "generated C, object, linker map, source packages and relink instructions. "
-        "The exact version-specific planned asset and checksum are recorded in source-delivery.json; "
-        "it is not yet a public download or an authorized written offer. The GCC package copyright contains "
+        "The exact version-specific asset and checksum are recorded in source-delivery.json. "
+        "The GCC package copyright contains "
         "the GCC Runtime Library Exception 3.1. See the kit's README and relink-helper.py for original or "
         "local ABI-compatible modified-library relink, without requiring a publisher key. "
-        "This is an unpublished rehearsal: durable delivery and license review remain prerequisites "
-        "before distributing a release. Temporary Actions evidence is not a durable source offer.\n")
+        "Package-assembly metadata is an immutable snapshot, not a live availability statement; "
+        "see the shipped NOTICE for release terms and fulfillment. Public delivery receipts are separate.\n")
     inventory={p:facts(read(f)) for p,f in sorted(regular_inventory(licenses).items())}
     write_json(licenses/"manifest.json",{"schema":1,"candidate":candidate,"architectures":list(ARCHES),
                 "files":inventory,"source_kit_sha256":index["kit_sha256"],"durable_delivery_verified":False})
@@ -205,16 +245,18 @@ def verify_archive(path,candidate):
     require(manifest.get("schema")==1 and manifest.get("candidate")==candidate and manifest.get("architectures")==list(ARCHES) and manifest.get("durable_delivery_verified") is False,"Native archive provenance identity mismatch")
     require(licenses.keys()==set(manifest["files"])|{"manifest.json"},"Missing/extra packaged native notices")
     for key,meta in manifest["files"].items():require(facts(licenses[key])==meta,"Packaged notice/provenance differs")
+    index=json.loads(licenses["source-index.json"])
+    actual=verify_prior_provenance(index,candidate,{a:licenses[f"{a}/build-provenance.json"] for a in ARCHES})
     proofs=[]
     for arch in ARCHES:
         proof=json.loads(licenses[f"{arch}/build-provenance.json"]);proofs.append(proof)
-        require(proof["candidate"]==candidate and proof["arch"]==arch and proof["relink"]["exact"] is True,"Packaged builder identity mismatch")
+        require(proof["candidate"]==actual and proof["arch"]==arch and proof["relink"]["exact"] is True,"Packaged builder identity mismatch")
         validate_security(proof,arch)
         validate_native(lambda p:native[p],arch,proof["manifest"],lambda p:modes[p])
         for row in proof["notices"]:
             key=f"{arch}/notices/"+row["file"]
             require(key in licenses and facts(licenses[key])=={"sha256":row["sha256"],"bytes":row["bytes"]},"Packaged linked-component notice missing/different")
-    index=json.loads(licenses["source-index.json"]);validate_source_index(index,proofs,candidate)
+    validate_source_index(index,proofs,candidate)
     require(index["kit_sha256"]==manifest["source_kit_sha256"],"Source kit binding differs")
     delivery=json.loads(licenses["source-delivery.json"]);verify_plan(delivery,pkg["version"],candidate,index)
     return {"candidate":candidate,"source_delivery":delivery,"helpers":{a:json.loads(native[f"{a}/manifest.json"]) for a in ARCHES},"source_kit_sha256":index["kit_sha256"],"native_notice_files":len(licenses),"durable_delivery_verified":False}

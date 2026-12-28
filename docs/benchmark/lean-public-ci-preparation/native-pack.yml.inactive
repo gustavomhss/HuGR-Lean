@@ -1,0 +1,103 @@
+# INACTIVE PRIVATE TEMPLATE
+name: Public CI canonical source-first single-archive pack
+on:
+  workflow_call:
+    inputs:
+      candidate_sha:
+        required: true
+        type: string
+    outputs:
+      archive_name:
+        value: ${{ jobs.pack.outputs.archive_name }}
+      archive_sha256:
+        value: ${{ jobs.pack.outputs.archive_sha256 }}
+      version:
+        value: ${{ jobs.pack.outputs.version }}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      archive_name: ${{ steps.pack.outputs.archive_name }}
+      archive_sha256: ${{ steps.pack.outputs.archive_sha256 }}
+      version: ${{ steps.pack.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ inputs.candidate_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify immutable source and build TypeScript artifact
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ inputs.candidate_sha }}"
+          npm ci --ignore-scripts --no-audit --no-fund
+          python3 scripts/verify-npm-readback-test.py -v
+          npm run build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: public-native-carrier-x64-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/carrier-x64
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: public-native-carrier-arm64-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/carrier-arm64
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: native-launch-source-index-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-index
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: native-launch-source-kit-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-kit
+      - name: Admit only complete source-bound carriers, then assemble exact native subtrees
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/builders"
+          for arch in x64 arm64; do
+            python3 -B scripts/agent-tasks/lean-launch-distribution/public_ci_source_first.py unwrap --carrier "$RUNNER_TEMP/carrier-$arch" --kit "$RUNNER_TEMP/source-kit/native-source-kit.tar.gz" --index "$RUNNER_TEMP/source-index/source-index.json" --arch "$arch" --candidate "${{ inputs.candidate_sha }}" --out "$RUNNER_TEMP/builders/native-launch-helper-$arch"
+          done
+          python3 -B scripts/agent-tasks/lean-launch-distribution/native_archive.py assemble --candidate "${{ inputs.candidate_sha }}" --builders "$RUNNER_TEMP/builders" --source-index "$RUNNER_TEMP/source-index/source-index.json" --checkout "$GITHUB_WORKSPACE"
+      - name: Pack once and verify the exact closed archive
+        id: pack
+        env:
+          CANDIDATE: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          version=$(node -p 'require("./package.json").version')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          stage="$RUNNER_TEMP/release-package"
+          bash scripts/pack-release-candidate.sh "$stage" "$CANDIDATE"
+          digest=$(cut -d' ' -f1 "$stage/hugr-lean-$version.tgz.sha256")
+          python3 -B scripts/agent-tasks/lean-launch-distribution/native_archive.py mutations --candidate "$CANDIDATE" --archive "$stage/hugr-lean-$version.tgz"
+          # Source kit already uploaded successfully by the phase-2 gate. The
+          # exact binary is not exported before this independent package/kit audit.
+          python3 -B scripts/agent-tasks/lean-launch-distribution/source_delivery_stage.py --archive "$stage/hugr-lean-$version.tgz" --kit "$RUNNER_TEMP/source-kit/native-source-kit.tar.gz" --index "$RUNNER_TEMP/source-index/source-index.json" --candidate "$CANDIDATE" --version "$version" --archive-sha "$digest" --stage "$RUNNER_TEMP/staged-assets" --out "$RUNNER_TEMP/staging.json"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/release_readback.py --mode freeze --stage "$RUNNER_TEMP/staged-assets" --receipt "$RUNNER_TEMP/staging.json" --out "$RUNNER_TEMP/frozen-inventory.json"
+          python3 -B scripts/agent-tasks/lean-launch-distribution/release_readback.py --mode rehearsal --stage "$RUNNER_TEMP/staged-assets" --receipt "$RUNNER_TEMP/staging.json" --inventory "$RUNNER_TEMP/frozen-inventory.json" --out "$RUNNER_TEMP/readback-rehearsal.json"
+          archive_name="lean-release-$CANDIDATE-${GITHUB_RUN_ATTEMPT}"
+          printf '%s  %s\n' "$digest" "$stage/hugr-lean-$version.tgz" | sha256sum -c -
+          {
+            echo "archive_name=$archive_name"
+            echo "archive_sha256=$digest"
+            echo "version=$version"
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ steps.pack.outputs.archive_name }}
+          path: ${{ runner.temp }}/release-package/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: public-source-first-frozen-proof-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/staging.json
+            ${{ runner.temp }}/frozen-inventory.json
+            ${{ runner.temp }}/readback-rehearsal.json
+          if-no-files-found: error
+          retention-days: 30
