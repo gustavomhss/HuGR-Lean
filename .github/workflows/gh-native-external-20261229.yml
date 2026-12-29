@@ -1,0 +1,59 @@
+name: External native GH log benchmark (8 frozen public runs)
+on:
+  push:
+    branches: [codex/lean-gh-native-benchmark-20261229]
+    paths:
+      - '.github/workflows/gh-native-external-20261229.yml'
+      - 'docs/benchmark/gh-native-external-20261229/**'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gh-native-external-20261229-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  native-case:
+    name: Frozen case ${{ matrix.ordinal }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        ordinal: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.24.0
+      - name: Verify frozen exact head and install pinned tools without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_REF_NAME" = codex/lean-gh-native-benchmark-20261229
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cd docs/benchmark/gh-native-external-20261229
+          sha256sum -c SHA256SUMS
+          bash setup-tools.sh
+      - name: Capture and score once; sanitized metrics only
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CASE_ORDINAL: ${{ matrix.ordinal }}
+          SANITIZED_OUT: ${{ runner.temp }}/gh-native-sanitized/record.json
+        run: |
+          set -euo pipefail
+          node docs/benchmark/gh-native-external-20261229/run.mjs "$CASE_ORDINAL"
+      - name: Retain only sanitized case evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gh-native-frozen-case-${{ matrix.ordinal }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/gh-native-sanitized/record.json
+          if-no-files-found: error
+          retention-days: 7
+

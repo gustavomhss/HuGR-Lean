@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "frozen_at_utc": "2026-12-29T01:14Z",
+  "sampling_protocol_sha256": "e1f381d854138f5196e26b4d89bb3647ab5bdb12cc4ec480b55f149f2f26e911",
+  "sampling_amendment_sha256": "59a3e4efd83ab081c205b4a955ab2d21a5b3945caf87ce06d447296523c7c216",
+  "metadata_selection": [
+    {
+      "project": "jqlang/jq",
+      "ecosystem": "C",
+      "metadata_sha256": "19b3c84d670c04c6fd31d16df7c4e8865d933db99503cdc27745d77ab012a9a3",
+      "n_returned": 100,
+      "eligible_pair_count": 1
+    },
+    {
+      "project": "cli/cli",
+      "ecosystem": "Go",
+      "metadata_sha256": "b97ea2cc2b1bcf03f082f4690c619b6d56edb997b03f01dd68cb20fd3431d469",
+      "n_returned": 100,
+      "eligible_pair_count": 0
+    },
+    {
+      "project": "golangci/golangci-lint",
+      "ecosystem": "Go",
+      "metadata_sha256": "d6f95001627f69e5f8d8777f54dd9cc4ca8fef64027c4c5fa32d57a2ec0ebda7",
+      "n_returned": 100,
+      "eligible_pair_count": 0
+    },
+    {
+      "project": "go-gitea/gitea",
+      "ecosystem": "Go",
+      "metadata_sha256": "542e4221f6596cb038a8cac2056564a4feab932e322de31f307e9803033e7c45",
+      "n_returned": 100,
+      "eligible_pair_count": 0
+    },
+    {
+      "project": "prometheus/prometheus",
+      "ecosystem": "Go",
+      "metadata_sha256": "33ed41b5fc2fa14d237e90f92f678ca9ed6eb5f5c010c572000b1f94d4ed105b",
+      "n_returned": 100,
+      "eligible_pair_count": 1
+    },
+    {
+      "project": "pallets/flask",
+      "ecosystem": "Python",
+      "metadata_sha256": "95dd4aed3dcba7ce0ec5b5895ff3f2ce7bec8e41bdef5fd806734195b8695d32",
+      "n_returned": 14,
+      "eligible_pair_count": 0
+    },
+    {
+      "project": "pytest-dev/pytest",
+      "ecosystem": "Python",
+      "metadata_sha256": "781349355de020375cd18e955b40bc7caf021a0facd1dce619ecf36cd86f2240",
+      "n_returned": 100,
+      "eligible_pair_count": 1
+    },
+    {
+      "project": "prettier/prettier",
+      "ecosystem": "JavaScript",
+      "metadata_sha256": "dd1de8146c5ca179f1063662e5a22e6ad05adacd2c0c2438663594a4054718ad",
+      "n_returned": 100,
+      "eligible_pair_count": 4
+    }
+  ],
+  "cases": [
+    {
+      "case": "jq-success",
+      "ecosystem": "C",
+      "repo": "jqlang/jq",
+      "run_id": "52360193152",
+      "attempt": 1,
+      "conclusion": "success",
+      "path": ".github/workflows/ci.yml",
+      "workflow_id": 60570609,
+      "event": "pull_request",
+      "created_at": "2026-12-28T18:39:33Z",
+      "updated_at": "2026-12-28T18:58:36Z",
+      "head_sha": "68d6966a5d0496e8903cbd2fa2a8e0e046b7a2cc",
+      "html_url": "https://github.com/jqlang/jq/actions/runs/52360193152"
+    },
+    {
+      "case": "jq-failure",
+      "ecosystem": "C",
+      "repo": "jqlang/jq",
+      "run_id": "52243252441",
+      "attempt": 1,
+      "conclusion": "failure",
+      "path": ".github/workflows/ci.yml",
+      "workflow_id": 60570609,
+      "event": "pull_request",
+      "created_at": "2026-12-28T06:54:23Z",
+      "updated_at": "2026-12-28T06:57:57Z",
+      "head_sha": "83d4b2aaa1728ca153fd4bcca6e9f1fb519259a5",
+      "html_url": "https://github.com/jqlang/jq/actions/runs/52243252441"
+    },
+    {
+      "case": "prometheus-success",
+      "ecosystem": "Go",
+      "repo": "prometheus/prometheus",
+      "run_id": "52382837565",
+      "attempt": 1,
+      "conclusion": "success",
+      "path": ".github/workflows/ci.yml",
+      "workflow_id": 34174364,
+      "event": "pull_request",
+      "created_at": "2026-12-28T20:50:02Z",
+      "updated_at": "2026-12-28T21:10:30Z",
+      "head_sha": "7379d009b8e78ec229797387ff263e7d21ccee39",
+      "html_url": "https://github.com/prometheus/prometheus/actions/runs/52382837565"
+    },
+    {
+      "case": "prometheus-failure",
+      "ecosystem": "Go",
+      "repo": "prometheus/prometheus",
+      "run_id": "52382882920",
+      "attempt": 1,
+      "conclusion": "failure",
+      "path": ".github/workflows/ci.yml",
+      "workflow_id": 34174364,
+      "event": "pull_request",
+      "created_at": "2026-12-28T20:50:18Z",
+      "updated_at": "2026-12-28T21:18:13Z",
+      "head_sha": "86a527039ef1b473d8970f48ed7c0fbcf7087b99",
+      "html_url": "https://github.com/prometheus/prometheus/actions/runs/52382882920"
+    },
+    {
+      "case": "pytest-success",
+      "ecosystem": "Python",
+      "repo": "pytest-dev/pytest",
+      "run_id": "52406342145",
+      "attempt": 1,
+      "conclusion": "success",
+      "path": ".github/workflows/test.yml",
+      "workflow_id": 22158026,
+      "event": "pull_request",
+      "created_at": "2026-12-28T23:14:22Z",
+      "updated_at": "2026-12-28T23:29:11Z",
+      "head_sha": "af4ec4fe2fb783e5167e60d2659682a8ef94f75d",
+      "html_url": "https://github.com/pytest-dev/pytest/actions/runs/52406342145"
+    },
+    {
+      "case": "pytest-failure",
+      "ecosystem": "Python",
+      "repo": "pytest-dev/pytest",
+      "run_id": "52272472606",
+      "attempt": 1,
+      "conclusion": "failure",
+      "path": ".github/workflows/test.yml",
+      "workflow_id": 22158026,
+      "event": "pull_request",
+      "created_at": "2026-12-28T10:07:00Z",
+      "updated_at": "2026-12-28T10:19:32Z",
+      "head_sha": "d6c467f53ef73a325caa34770e43377ad8597f16",
+      "html_url": "https://github.com/pytest-dev/pytest/actions/runs/52272472606"
+    },
+    {
+      "case": "prettier-success",
+      "ecosystem": "JavaScript",
+      "repo": "prettier/prettier",
+      "run_id": "52365355220",
+      "attempt": 1,
+      "conclusion": "success",
+      "path": ".github/workflows/dev-test.yml",
+      "workflow_id": 439698,
+      "event": "pull_request",
+      "created_at": "2026-12-28T19:08:56Z",
+      "updated_at": "2026-12-28T19:16:26Z",
+      "head_sha": "b9292b4620bf86a0463954e858f03315a2ed8046",
+      "html_url": "https://github.com/prettier/prettier/actions/runs/52365355220"
+    },
+    {
+      "case": "prettier-failure",
+      "ecosystem": "JavaScript",
+      "repo": "prettier/prettier",
+      "run_id": "52366530563",
+      "attempt": 1,
+      "conclusion": "failure",
+      "path": ".github/workflows/dev-test.yml",
+      "workflow_id": 439698,
+      "event": "pull_request",
+      "created_at": "2026-12-28T19:15:33Z",
+      "updated_at": "2026-12-28T19:17:33Z",
+      "head_sha": "e93a35d3f942de8856b44a52c108894f13a1c942",
+      "html_url": "https://github.com/prettier/prettier/actions/runs/52366530563"
+    }
+  ],
+  "download_pins": {
+    "lean": {
+      "version": "0.16.3",
+      "url": "https://registry.npmjs.org/hugr-lean/-/hugr-lean-0.16.3.tgz",
+      "sha256": "ecc7b122312ef6f65dd018c262f03cce1708a64addb5ecba62498c63cba6002f"
+    },
+    "rtk": {
+      "version": "1.4.0",
+      "url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-oss-x86_64-unknown-linux-musl.tar.gz",
+      "sha256": "73a40ba6c7a1c4d2dc92f59976dfb043203e52d714d20efc906297a254a7a838"
+    },
+    "gh": {
+      "version": "2.79.0",
+      "url": "https://github.com/cli/cli/releases/download/v2.79.0/gh_2.79.0_linux_amd64.tar.gz",
+      "sha256": "e7af0c72a607c0528fda1989f7c8e3be85e67d321889002af0e2938ad9c8fb68"
+    },
+    "tokenizer": {
+      "version": "1.0.22",
+      "encoding": "o200k_base",
+      "url": "https://registry.npmjs.org/@dqbd/tiktoken/-/tiktoken-1.0.22.tgz",
+      "sha256": "67ae64fbbe889ff19b74d4e95a16da403b24aee6a506b74a9b84908a5d6f15a1"
+    }
+  }
+}
