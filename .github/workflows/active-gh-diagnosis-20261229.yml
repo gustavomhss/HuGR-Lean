@@ -1,0 +1,62 @@
+name: Capture three frozen failure logs for matched diagnosis (encrypted)
+on:
+  push:
+    branches: [research/active-gh-diagnosis-20261229]
+    paths:
+      - '.github/workflows/active-gh-diagnosis-20261229.yml'
+      - 'docs/benchmark/gh-native-external-20261229/**'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: active-gh-diagnosis-20261229-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  native-case:
+    name: Frozen case ${{ matrix.ordinal }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        ordinal: [1, 3, 5]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.24.0
+      - name: Verify pinned historical harness, exact capture files and tool packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_REF_NAME" = research/active-gh-diagnosis-20261229
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cd docs/benchmark/gh-native-external-20261229
+          sha256sum -c SHA256SUMS
+          sha256sum -c diagnosis-capture-SHA256SUMS
+          bash setup-tools.sh
+      - name: Match historical SHA, capture native arms and seal allowlisted views
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CASE_ORDINAL: ${{ matrix.ordinal }}
+          SANITIZED_OUT: ${{ runner.temp }}/active-gh-sealed/record.json
+        run: |
+          set -euo pipefail
+          node docs/benchmark/gh-native-external-20261229/diagnosis-capture.mjs "$CASE_ORDINAL"
+      - name: Retain only encrypted views and sanitized evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: active-gh-sealed-case-${{ matrix.ordinal }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/active-gh-sealed/record.json
+            ${{ runner.temp }}/active-gh-sealed/views.cms
+          if-no-files-found: error
+          retention-days: 1
+
