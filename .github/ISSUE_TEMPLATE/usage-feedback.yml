@@ -1,0 +1,90 @@
+name: Usage feedback
+description: Share a brief, voluntary report of how Lean behaved in a real task.
+title: "Usage feedback: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tried Lean on a real task? Reports of unchanged output, errors and
+        unclear results are just as useful as reports of reduction.
+
+        **This is optional and creates a public GitHub issue.** Your GitHub
+        username and answers will be visible. This is not telemetry or a
+        count of unique users. Please do not paste or attach logs, credentials,
+        access tokens, secrets, receipt IDs, personal information, private
+        source code, or sensitive project details. General descriptions suffice.
+        For security concerns, please use the [security policy](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/SECURITY.md).
+  - type: input
+    id: harness
+    attributes:
+      label: Agent or harness (if any)
+      description: Public tool name only; standalone terminal use is welcome.
+      placeholder: "Example: OpenCode, Claude Code, shell only, unknown"
+    validations:
+      required: false
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - WSL
+        - Other or unknown
+    validations:
+      required: false
+  - type: input
+    id: lean-version
+    attributes:
+      label: Lean version (if known)
+      description: The version number only, not command output.
+      placeholder: "Example: 0.16.3"
+    validations:
+      required: false
+  - type: input
+    id: task
+    attributes:
+      label: Task or command type
+      description: A general description; no actual command arguments or private paths.
+      placeholder: "Example: test diagnosis, CI log inspection, search"
+    validations:
+      required: false
+  - type: dropdown
+    id: activation
+    attributes:
+      label: Did Lean reduce the output?
+      options:
+        - Active reduction observed
+        - Original output unchanged or passthrough
+        - Error or inconclusive
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: result
+    attributes:
+      label: Observed result
+      description: What happened in the task, including no change or a problem? A numerical result is optional.
+      placeholder: "Example: found the diagnostic without recall; needed original; no visible change"
+    validations:
+      required: false
+  - type: dropdown
+    id: measurement
+    attributes:
+      label: How did you assess the result?
+      options:
+        - Observation or estimate only
+        - Measured output size before and after
+        - Measured whole-task interaction or token usage
+        - Other measurement
+        - Not measured or not sure
+    validations:
+      required: false
+  - type: input
+    id: feedback
+    attributes:
+      label: Anything else? (optional)
+      description: A brief problem, suggestion or question. Do not include logs, secrets, or sensitive details.
+    validations:
+      required: false

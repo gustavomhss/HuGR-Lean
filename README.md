@@ -341,6 +341,10 @@ varies by command. Direct non-interactive `gh` calls keep the original log.
 See the [diagnostic details](https://github.com/gustavomhss/HuGR-Lean/blob/delivery/github-ready/src/cli/MANUAL.md#agent-activation-check)
 for machine-readable output and limitations.
 
+Tried Lean on a real task? [Share optional usage feedback](https://github.com/gustavomhss/HuGR-Lean/issues/new?template=usage-feedback.yml)
+as a public GitHub issue. Unchanged output and uncertain results are welcome too.
+Please do not share logs or sensitive details.
+
 ## Two-minute agent check
 
 Run the [six-test demo](#try-lean) in your agent’s shell and inspect the tool
