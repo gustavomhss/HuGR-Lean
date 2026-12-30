@@ -1,0 +1,34 @@
+name: Exact 0.16.4 preparation premerge
+on:
+  push:
+    branches: [audit/patch-0164-premerge]
+    paths: ['.github/workflows/patch-0164-premerge.yml']
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 20530a8526a9ea2e126b1c4d367a833cc08b9536
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: |
+          test "$(git rev-parse HEAD)" = "20530a8526a9ea2e126b1c4d367a833cc08b9536"
+          test "$(git rev-parse HEAD^{tree})" = "f64ab344d4feb1eacc48d08bc5a9677cfb161a46"
+          git diff --exit-code 8d5514e3a3e4b6946874e8e6d8782f7f2fe2e936 HEAD -- src tests LICENSE .github/workflows/release.yml
+          test ! -e docs/benchmark/lean-public-ci-0164/prepare.request.json
+          test ! -e docs/benchmark/lean-public-ci-0164/resume.request.json
+          node scripts/release-tag.mjs v0.16.4
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run structure
+      - run: npm run typecheck
+      - run: node --import tsx --test tests/mcp-recall.test.ts tests/perf-mcp-equivalence.test.ts tests/documentation-current.test.ts tests/architecture-ledger.test.ts
+      - run: python3 -B scripts/kubectl-native-release-manifest-test.py -v
+      - run: python3 -B scripts/agent-tasks/lean-launch-distribution/public_ci_source_first_0164_test.py -v
+      - run: npm run build
