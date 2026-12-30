@@ -4,6 +4,8 @@ const modern = "2026-07-28";
 const legacy = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const prefix = "io.modelcontextprotocol/";
 const capabilities = { tools: {} };
+// Local catalog responses must not be shared or assumed fresh across requests.
+const cache = { ttlMs: 0, cacheScope: "private" };
 type ObjectMap = Record<string, unknown>;
 type ID = string | number | null;
 function object(value: unknown): value is ObjectMap {
@@ -34,18 +36,24 @@ function session(version: string) {
     }
     const invalid = () => error(id, -32602, "Invalid params");
     if (!object(params) || (params._meta !== undefined && !object(params._meta))) return invalid();
-    const revision = params._meta?.[prefix + "protocolVersion"];
+    const meta = params._meta;
+    const revision = meta?.[prefix + "protocolVersion"];
+    const clientCapabilities = meta?.[prefix + "clientCapabilities"];
+    const clientInfo = meta?.[prefix + "clientInfo"];
+    if (revision === undefined && (clientCapabilities !== undefined || clientInfo !== undefined)) return invalid();
     const current = revision === modern;
     if (revision !== undefined && !current) {
       if (typeof revision !== "string") return invalid();
       return error(id, -32022, "Unsupported protocol version", { supported: [modern], requested: revision });
     }
+    if (current && (!object(clientCapabilities) || (clientInfo !== undefined &&
+      (!object(clientInfo) || typeof clientInfo.name !== "string" || typeof clientInfo.version !== "string")))) return invalid();
     const result = (value: object) => ({ jsonrpc: "2.0", id, result: current
-      ? { ...value, _meta: { [prefix + "serverInfo"]: serverInfo } } : value });
-    if (method === "ping") return result({});
+      ? { ...value, resultType: "complete", _meta: { [prefix + "serverInfo"]: serverInfo } } : value });
+    if (method === "ping") return current ? error(id, -32601, "Method not found") : result({});
     if (method === "server/discover") {
       if (!current) return invalid();
-      return result({ supportedVersions: [modern], capabilities });
+      return result({ supportedVersions: [modern], capabilities, ...cache });
     }
     if (method === "initialize") {
       if (current || phase !== "new" || typeof params.protocolVersion !== "string" ||
@@ -57,10 +65,14 @@ function session(version: string) {
     }
     if (method !== "tools/list" && method !== "tools/call") return error(id, -32601, "Method not found");
     if (!current && phase !== "ready") return error(id, -32002, "Initialize first");
-    if (method === "tools/list") return result({ tools: [tool] });
-    if (params.name !== tool.name || !object(params.arguments) ||
+    if (method === "tools/list") {
+      if (current && params.cursor !== undefined) return invalid();
+      return result(current ? { tools: [tool], ...cache } : { tools: [tool] });
+    }
+    const args = current && params.arguments === undefined ? {} : params.arguments;
+    if (params.name !== tool.name || !object(args) ||
       Object.keys(params).some(k => !["name", "arguments", "_meta"].includes(k))) return invalid();
-    return result(await recall(params.arguments));
+    return result(await recall(args));
   };
 }
 
