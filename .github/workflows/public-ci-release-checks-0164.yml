@@ -1,0 +1,126 @@
+# INACTIVE PRIVATE TEMPLATE
+name: 0.16.4 Public CI exact source-first release candidate checks
+on:
+  workflow_call:
+    inputs:
+      candidate_sha:
+        required: true
+        type: string
+      macos_intel:
+        type: boolean
+        default: false
+      linux_only:
+        required: false
+        type: boolean
+        default: false
+    outputs:
+      archive_name:
+        value: ${{ jobs.pack.outputs.archive_name }}
+      archive_sha256:
+        value: ${{ jobs.pack.outputs.archive_sha256 }}
+      version:
+        value: ${{ jobs.pack.outputs.version }}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  general:
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.linux_only && '["ubuntu-24.04"]' || inputs.macos_intel && '["ubuntu-24.04","macos-15-intel","windows-latest"]' || '["ubuntu-24.04","macos-latest","windows-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ inputs.candidate_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify immutable source
+        env:
+          CANDIDATE: ${{ inputs.candidate_sha }}
+        run: test "$(git rev-parse HEAD)" = "$CANDIDATE"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+          cache: npm
+      - name: Use the fixed authenticated native security inputs for Linux general proofs
+        if: runner.os == 'Linux'
+        run: python3 -B scripts/agent-tasks/lean-launch-distribution/toolchain_pin.py --arch x64 --out "$RUNNER_TEMP/general-security-pin.json"
+      - run: npm ci
+      - name: Check frozen CLI and kubectl source admission before platform tests
+        if: runner.os == 'Linux'
+        run: python3 scripts/kubectl-native-release-manifest-test.py -v
+      - run: npm run structure
+      - run: npm run typecheck
+      # Establish the ordinary caller these positive source fixtures specify.
+      # The Actions shell can inherit fd142/fd145 FIFOs. Close only the
+      # subprocess's extra descriptors; preserve env/argv/std{in,out,err}.
+      # Tests that deliberately attach descriptors still exercise fail-open.
+      - name: General product partition (ordinary Linux test caller)
+        if: runner.os == 'Linux'
+        run: |
+          bash -euc '
+            for path in /proc/$$/fd/[0-9]*; do
+              fd=${path##*/}
+              [[ "$fd" =~ ^[0-9]+$ ]] || exit 9
+              case "$fd" in 0|1|2) continue ;; esac
+              if [ -e "$path" ]; then exec {fd}>&-; fi
+            done
+            exec "$@"
+          ' ordinary-ci-test-caller node scripts/ci-test-partition.mjs general
+      - if: runner.os != 'Linux'
+        run: node scripts/ci-test-partition.mjs general
+      - run: npm run build
+      - name: Source archive smoke (ordinary Linux test caller)
+        if: runner.os == 'Linux'
+        run: |
+          bash -euc '
+            for path in /proc/$$/fd/[0-9]*; do
+              fd=${path##*/}
+              [[ "$fd" =~ ^[0-9]+$ ]] || exit 9
+              case "$fd" in 0|1|2) continue ;; esac
+              if [ -e "$path" ]; then exec {fd}>&-; fi
+            done
+            exec "$@"
+          ' ordinary-ci-test-caller npm run smoke
+      - if: runner.os != 'Linux'
+        run: npm run smoke
+      # The actual archive is created by the closed staging pack job, not the source tree.
+  retained:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ inputs.candidate_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify immutable source
+        env:
+          CANDIDATE: ${{ inputs.candidate_sha }}
+        run: test "$(git rev-parse HEAD)" = "$CANDIDATE"
+      - name: Install exact retained Node runtime
+        env:
+          INTEGRATION_EVIDENCE: ${{ runner.temp }}/release-retained
+        run: bash scripts/observed-output/integration-runtime.sh
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/ci-test-partition.mjs research
+  pack:
+    needs: [general, retained]
+    uses: ./.github/workflows/public-ci-native-pack-0164.yml
+    with:
+      candidate_sha: ${{ inputs.candidate_sha }}
+  native-consumers:
+    needs: pack
+    uses: ./.github/workflows/native-launch-consumers.yml
+    with:
+      candidate_sha: ${{ inputs.candidate_sha }}
+      archive_name: ${{ needs.pack.outputs.archive_name }}
+      archive_sha256: ${{ needs.pack.outputs.archive_sha256 }}
+      version: ${{ needs.pack.outputs.version }}
+      linux_only: ${{ inputs.linux_only }}

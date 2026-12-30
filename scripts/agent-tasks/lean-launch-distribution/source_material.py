@@ -174,10 +174,15 @@ def main():
     a=argparse.ArgumentParser()
     for name in ("builders","out","candidate"):a.add_argument("--"+name,required=True)
     a.add_argument("--source-only",action="store_true")
+    a.add_argument("--source-only-version",choices=("0.16.3","0.16.4"),default="0.16.3")
     args=a.parse_args();require(CANDIDATE.fullmatch(args.candidate),"Invalid candidate")
+    require(args.source_only or args.source_only_version=="0.16.3","Version selection applies only to source-only mode")
     builders=P(args.builders);out=P(args.out);out.mkdir()
     if args.source_only:
-        from public_ci_source_first import source_builder
+        if args.source_only_version=="0.16.4":
+            from public_ci_source_first_0164 import source_builder,text_terms,kit_audit
+        else:
+            from public_ci_source_first import source_builder,text_terms,kit_audit
         proofs=[source_builder(builders/("native-launch-helper-"+arch),arch,args.candidate) for arch in ARCHES]
     else:
         proofs=[validate_builder(builders/("native-launch-helper-"+arch),arch,args.candidate) for arch in ARCHES]
@@ -254,7 +259,6 @@ def main():
             "This kit is bound to the version-specific source index. Package-assembly records describe preparation, not later availability. "
             "See the shipped NOTICE for distribution terms and fulfillment. Current or snapshot signed APT index proof is mandatory.\n")
         if args.source_only:
-            from public_ci_source_first import text_terms
             notice,license=text_terms()
             (kit/"NOTICE").write_bytes(notice);(kit/"LICENSE").write_bytes(license)
         dest=out/"native-source-kit.tar.gz";tar_kit(kit,dest);facts=file_facts(dest)
@@ -269,7 +273,6 @@ def main():
         if args.source_only:
             idx.update(kit_format="source-only-v1", notice_sha256=file_facts(kit/"NOTICE")["sha256"],
                        license_sha256=file_facts(kit/"LICENSE")["sha256"], materialize_sha256=file_facts(kit/"materialize_sources.py")["sha256"])
-            from public_ci_source_first import kit_audit
             kit_audit(dest,idx,args.candidate)
         write_json(out/"source-index.json",idx)
         print("NATIVE SOURCE KIT "+json.dumps({"candidate":args.candidate,"kit_sha256":facts["sha256"],"kit_bytes":facts["bytes"],"source_packages":len(records),"signed_index_all":idx["signed_index_all"],"durable_delivery_verified":False},separators=(",",":")),flush=True)

@@ -176,8 +176,8 @@ class CLIAdmission(unittest.TestCase):
     def test_current_candidate_cli(self):
         freeze = json.loads((ROOT/"docs/benchmark/kubectl-pods-json-v2-k3-freeze.json").read_text())
         receipt = m.verify_release_cli(ROOT,freeze)
-        self.assertEqual(receipt["mode"],m.NATIVE_LAUNCH_MODE)
-        self.assertEqual(receipt["agentDependencySha256"],m.NATIVE_LAUNCH_DEPENDENCIES)
+        self.assertEqual(receipt["mode"],m.MODERN_MCP_MODE)
+        self.assertEqual(receipt["agentDependencySha256"],m.MODERN_MCP_DEPENDENCIES)
         self.assertEqual(receipt["rawEntryMode"],"verified-recovery-configurable-retention")
 
     def test_native_launch_exact_revision_keeps_previous_mcp_contract(self):
@@ -204,11 +204,38 @@ class CLIAdmission(unittest.TestCase):
                 with self.subTest(mixed=path),self.assertRaisesRegex(AssertionError,"scoped dependencies differ"):
                     compare(mixed)
         for path in new:
-            actual=(ROOT/path).read_bytes()
-            self.assertEqual(actual,new[path],"Integrated source differs from independent sealed blob: "+path)
             for altered in ({k:v for k,v in new.items() if k!=path},{**new,path:new[path]+b" "}):
                 with self.subTest(altered=path),self.assertRaisesRegex(AssertionError,"scoped dependencies differ"):
                     compare(altered)
+
+    def test_modern_mcp_exact_revision_preserves_native_launch_pins(self):
+        sealed_rev = "3ace7d758b99fe059ab63ad387ec1e0e2f16fe21"
+        sealed={path:subprocess.check_output(["git","show",sealed_rev+":"+path],cwd=ROOT)
+                for path in m.NATIVE_LAUNCH_DEPENDENCIES}
+        current={path:(ROOT/path).read_bytes() for path in m.MODERN_MCP_DEPENDENCIES}
+        self.assertEqual({k:m.digest(v) for k,v in sealed.items()},m.NATIVE_LAUNCH_DEPENDENCIES)
+        self.assertEqual({k:m.digest(v) for k,v in current.items()},m.MODERN_MCP_DEPENDENCIES)
+        self.assertEqual({k for k in sealed if current[k]!=sealed[k]},{"src/cli/mcp.ts"})
+        reviewed_mcp=subprocess.check_output(["git","show","8d5514e3a3e4b6946874e8e6d8782f7f2fe2e936:src/cli/mcp.ts"],cwd=ROOT)
+        self.assertEqual(current["src/cli/mcp.ts"],reviewed_mcp)
+        entry,raw=[(ROOT/path).read_bytes() for path in (m.CLI_ENTRY,m.RAW_ENTRY)]
+        renderer=(ROOT/m.RECALL_FIND_HELPER).read_bytes()
+        def compare(sources):
+            return self.compare_find(entry,raw_entry=raw,agent_sources=sources,find_helper=renderer)
+        self.assertEqual(compare(sealed)["mode"],m.NATIVE_LAUNCH_MODE)
+        self.assertEqual(compare(current)["mode"],m.MODERN_MCP_MODE)
+        for path,body in current.items():
+            for altered in ({k:v for k,v in current.items() if k!=path},{**current,path:body+b" "}):
+                with self.subTest(altered=path),self.assertRaisesRegex(AssertionError,"scoped dependencies differ"):
+                    compare(altered)
+        # The modern handshake does not independently admit older launchers.
+        old_rev="d0518999bdf4c6414a072c5cf52c20af04e8bb92"
+        old={path:subprocess.check_output(["git","show",old_rev+":"+path],cwd=ROOT)
+             for path in m.MCP_DEPENDENCIES}
+        for path in sealed:
+            if old[path]!=sealed[path]:
+                with self.subTest(mixed=path),self.assertRaisesRegex(AssertionError,"scoped dependencies differ"):
+                    compare({**current,path:old[path]})
 
     def test_executor_requires_reviewed_callers(self):
         entry,raw=[(ROOT/path).read_bytes() for path in (m.CLI_ENTRY,m.RAW_ENTRY)]
@@ -385,7 +412,7 @@ class FrozenSourceAdmission(unittest.TestCase):
             with self.assertRaisesRegex(AssertionError,"installed native notice differs"):
                 proof.frozen_sources(lean,True)
             (package/"NOTICE").write_bytes((ROOT/"NOTICE").read_bytes())
-            self.assertEqual(receipt["releaseCLIComparison"]["mode"],m.NATIVE_LAUNCH_MODE)
+            self.assertEqual(receipt["releaseCLIComparison"]["mode"],m.MODERN_MCP_MODE)
             self.assertEqual(receipt["releaseCLIComparison"]["rawEntryMode"],"verified-recovery-configurable-retention")
             self.assertTrue(receipt["allFrozenNonManifestAndNonEntrySourceHashesMatch"])
             with self.assertRaisesRegex(AssertionError,"historical frozen source differs: src/cli/index.ts"):

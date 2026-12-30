@@ -2,12 +2,12 @@
 
 ## Current version and delivery source
 
-Lean 0.16.2 keeps the standalone install. Standard CI and
+Lean 0.16.3 keeps the standalone install. Standard CI and
 release checks require no Omni installation, version, artifact or workflow.
 Users of the optional `omni` command install Omni separately in the same npm
 prefix or project. The two packages can be upgraded or removed independently.
 
-The latest verified publication is [v0.16.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.16.2). Run `hugr-lean doctor --agent` in
+The latest verified publication is [v0.16.3](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.16.3). Run `hugr-lean doctor --agent` in
 the agent’s normal shell tool and run the printed command in a separate call.
 The [repository study](benchmark/agent-tasks/repository/README.md) used the
 Node spec candidate. The [earlier CI studies](benchmark/agent-tasks/README.md)
@@ -15,6 +15,25 @@ used saved 0.11.0 reports.
 
 The [0.12.0 candidate](https://github.com/gustavomhss/HuGR-Lean/actions/runs/49466968613)
 stopped at native CLI identity checks before publication. Its tag remains unchanged.
+
+## Published 0.16.3 — artifact identity
+
+- [v0.16.3](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.16.3)
+  points to [59c4666d0effcfd79cfe9ae0a66be5c16c86d05b](https://github.com/gustavomhss/HuGR-Lean/commit/59c4666d0effcfd79cfe9ae0a66be5c16c86d05b).
+- The separately authorized source-first [publication controller](https://github.com/gustavomhss/HuGR-Lean/actions/runs/52376077517)
+  completed all three jobs, after the checked source/relink kit, release assets
+  and integrity attestation were verified. The [npm package](https://www.npmjs.com/package/hugr-lean/v/0.16.3)
+  archive and GitHub release archive matched at 2,582,683 bytes, SHA-256
+  `ecc7b122312ef6f65dd018c262f03cce1708a64addb5ecba62498c63cba6002f`.
+- [Official MCP registry publication](https://github.com/gustavomhss/HuGR-Lean/actions/runs/52377174269)
+  was successful; the [0.16.3 entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.gustavomhss%2Fhugr-lean/versions/0.16.3)
+  was verified. The GitHub release was not marked immutable; its recorded
+  integrity attestation authenticates subjects but does not prevent later changes.
+- The [corresponding source/relink kit](https://github.com/gustavomhss/HuGR-Lean/releases/download/v0.16.3/hugr-lean-0.16.3-native-source-kit.tar.gz)
+  and its checksum remain version-specific.
+
+0.16.4 is a candidate, not yet a verified publication. Version-specific
+artifacts and publication receipts must be verified separately.
 
 ## Published 0.16.2 — artifact identity
 
