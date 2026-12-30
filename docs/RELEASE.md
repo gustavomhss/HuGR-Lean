@@ -5,7 +5,7 @@ Each `## X.Y.Z — date` section is the GitHub release body for tag `vX.Y.Z`
 not publication evidence; the distribution ledger records actual release receipts.
 Published sections retain their release-time claims, not verification of later changes.
 
-Version [v0.16.2](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.16.2) is published and verified. See the [publication receipt](DISTRIBUTION.md#published-0162--artifact-identity).
+Version [v0.16.3](https://github.com/gustavomhss/HuGR-Lean/releases/tag/v0.16.3) is published and verified. See the [publication receipt](DISTRIBUTION.md#published-0163--artifact-identity).
 The [fixed-cohort comparison](benchmark/READABLE-REPORTS-REDUCTION.md) records the
 70.44% test-report and 71.79% IaC byte reductions with their individual exceptions.
 
@@ -42,7 +42,32 @@ only the local stdio entry. It never publishes npm packages. Repeating this
 step accepts an identical active record. Confirm the exact registry version
 and run the advertised command before updating the distribution ledger.
 
-## 0.16.3 — 2026-12-27 (candidate, unpublished)
+## 0.16.4 — 2026-12-30 (candidate)
+
+Correct MCP stdio result envelopes for the 2026-07-28 protocol. Completed
+results carry `resultType: "complete"`; discovery and tool listing provide
+private zero-TTL cache hints. Legacy handshakes and recall results are retained.
+
+The tested OpenCode 2.7.0 Linux x64 host can connect in automatic, explicitly
+modern and legacy modes to the source-built MCP correction, and invoke
+selective and full recall through its manual MCP Apps endpoint. This
+model-free qualification neither proves model-facing behavior nor ports
+the V1 plugin. See [host qualification](OPENCODE.md#opencode-270-model-free-host-qualification)
+and [PR #348](https://github.com/gustavomhss/HuGR-Lean/pull/348).
+The same bounded host checks passed on a private source-built 0.16.4 package;
+this is not qualification of the canonical release archive. No native process
+launcher, recovery store or filtering algorithm changes.
+
+The original project remains MIT licensed. Static Linux helpers remain
+subject to applicable third-party license and exception terms. For released
+copies of this version, the [corresponding source and relink kit](https://github.com/gustavomhss/HuGR-Lean/releases/download/v0.16.4/hugr-lean-0.16.4-native-source-kit.tar.gz)
+and [SHA-256 checksum](https://github.com/gustavomhss/HuGR-Lean/releases/download/v0.16.4/hugr-lean-0.16.4-native-source-kit.tar.gz.sha256)
+are offered separately at no charge. The version-specific written offer in
+NOTICE remains independent of the public download. Publication requires the
+reviewed source-first gates and durable retention; these notes alone are not
+publication evidence.
+
+## 0.16.3 — 2026-12-28
 
 Preserve the native process boundary for exported Bash functions, opaque
 inherited data and custom shell identity; use exact native fallback when
@@ -62,9 +87,9 @@ are offered alongside the binary on this version's release. The written offer
 in NOTICE identifies HUMAN GUARDRAIL LTDA as distributor and provides
 no-charge electronic fulfillment of the materials under the applicable terms.
 See [native delivery preparation](benchmark/lean-release-preparation/protocol.md).
-The release workflow's hold remains active pending separate authorization.
+The default release workflow's hold was preserved; the separate [authorized source-first controller](https://github.com/gustavomhss/HuGR-Lean/actions/runs/52376077517) completed publication.
 
-## Current publication — 0.16.2
+## Historical 0.16.2 publication
 
 The [publication receipt](DISTRIBUTION.md#published-0162--artifact-identity)
 covers npm, GitHub and the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.gustavomhss%2Fhugr-lean/versions/0.16.2).

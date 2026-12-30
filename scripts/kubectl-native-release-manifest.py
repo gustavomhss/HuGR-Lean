@@ -19,9 +19,9 @@ def digest(body):
 
 # Exact prospective metadata for the reviewed native static candidate.
 # The original MIT source/codec and all dependency/configuration pins remain.
-NATIVE_NOTICE_VERSION = "0.16.3"
+NATIVE_NOTICE_VERSION = "0.16.4"
 NATIVE_NOTICE_LICENSE = "SEE LICENSE IN NOTICE"
-NATIVE_NOTICE_SHA256 = "87e297c7e9042cc2f873421b0e7e329bfd6bd2d0951f503ddea8f6ff7c19b6d6"
+NATIVE_NOTICE_SHA256 = "49f96cda6e2cb25f74f1f03f93073d4d3092246856bd1b5a072fbef15fd54512"
 
 def compare_manifests(historical, current, installed, notice=None):
     """Admit version identities, reviewed test scripts and the fixed MCP ownership marker."""
@@ -218,6 +218,15 @@ NATIVE_LAUNCH_DEPENDENCIES = {
 }
 NATIVE_LAUNCH_MODE = "optional-mcp-recall-native-launch-preservation"
 
+# The reviewed modern MCP handshake at 8d5514e3a3e4b6946874e8e6d8782f7f2fe2e936
+# is a separate composition: only mcp.ts differs from the sealed native-launch
+# variant. Retain old admissions.
+MODERN_MCP_DEPENDENCIES = {
+    **NATIVE_LAUNCH_DEPENDENCIES,
+    "src/cli/mcp.ts": "c2d59f6e09b16c9ccd06f0dedd651a13e015028dc9f24226075546d750c8c83d",
+}
+MODERN_MCP_MODE = "optional-modern-mcp-recall-native-launch-preservation"
+
 def git_blob(body):
     return hashlib.sha1(b"blob "+str(len(body)).encode()+b"\0"+body).hexdigest()
 
@@ -259,6 +268,8 @@ def compare_cli(historical, current, recovery_helper, raw_entry=None, find_helpe
         hashes = {k:digest(v) for k,v in agent_sources.items()}
         if candidate == MCP_CLI_SHA256 and hashes == NATIVE_LAUNCH_DEPENDENCIES:
             required, mode = NATIVE_LAUNCH_DEPENDENCIES, NATIVE_LAUNCH_MODE
+        elif candidate == MCP_CLI_SHA256 and hashes == MODERN_MCP_DEPENDENCIES:
+            required, mode = MODERN_MCP_DEPENDENCIES, MODERN_MCP_MODE
         assert hashes == required, "scoped dependencies differ"
         assert find_helper is not None and git_blob(find_helper) == renderer, "reviewed recall-find helper differs"
         assert recovery_helper is not None and git_blob(recovery_helper) == GH_RECALL_HELPER_BLOB, "reviewed GH recall helper differs"

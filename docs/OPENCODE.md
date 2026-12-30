@@ -10,12 +10,44 @@ in [DISTRIBUTION.md](DISTRIBUTION.md).
 For optional storage through the real host runtime, run `node scripts/opencode-raw-smoke.mjs`
 after building. This verifies raw off/on, material retention, Unicode and exact Node CLI recovery.
 
+## OpenCode 2.7.0 model-free host qualification
+
+The actual OpenCode 2.7.0 Linux x64 executable was tested in isolated homes,
+projects and configurations without a model or external inference.
+
+- A native shell call made via the host session-shell endpoint qualified the
+  explicitly selected `hugr-lean-shell` (published Lean 0.16.3). The observed
+  benign 20-line ripgrep result shrank from 1,211 to 984 UTF-8 bytes, with exact
+  reconstruction of all 20 matched lines; unsupported nonzero Python output remained
+  byte-identical at the host boundary, exit 7. This is an endpoint observation,
+  not proof of every command, child argv or separate stream.
+- Published Lean 0.16.3's local MCP server failed the modern tool list in
+  automatic and explicit 2026-07-28 modes (missing resultType). Explicit
+  legacy protocol connected. The isolated source-built fix in
+  [PR #348](https://github.com/gustavomhss/HuGR-Lean/pull/348) passed automatic,
+  explicit 2026-07-28 without fallback, and legacy connections. Host manual MCP
+  Apps calls (with the required experimental option and tool-scoped permission)
+  selected the requested single line and recovered the exact full 1,242-byte
+  benign TAP original in each candidate mode. A separate private source-built 0.16.4
+  package (not the canonical release archive) repeated the same three MCP
+  routes and both shell controls successfully.
+- The V1 plugin did not load in the V2 plugin loader. It is not ported to V2.
+
+For the local stdio route use OpenCode's documented [local MCP configuration](https://opencode.ai/docs/mcp-servers#local),
+with the `mcp.servers.lean` entry `{"type":"local","command":["hugr-lean","mcp"]}`
+after installing the compatible candidate. Automatic protocol selection was
+tested without special flags. The separate manual MCP Apps call is not
+evidence of model invocation, model-facing traffic, billed tokens, universal
+host compatibility, or compatibility of an untested released artifact.
+See [OpenCode V2 migration](https://opencode.ai/docs/migrate-v1#breaking-changes)
+before using legacy plugin configuration.
+
 ## Tested host
 
 The installed **OpenCode 1.18.17** macOS x86_64 binary supports the legacy
 `tool.execute.after` hook on `opencode run`. Bun 1.3.14, Node 22.17.1.
 No downgrade is needed. Compatibility claims apply to this tested CLI route;
-the separate V2 core is not proven compatible.
+the legacy hook does not establish V2 compatibility. See the bounded V2 host qualification above.
 
 Run the proof with your actual binary:
 
