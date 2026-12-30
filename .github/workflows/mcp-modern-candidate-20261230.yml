@@ -1,0 +1,55 @@
+name: Modern MCP exact candidate qualification
+on:
+  push:
+    branches: [audit/mcp-modern-candidate-20261230]
+    paths: ['.github/workflows/mcp-modern-candidate-20261230.yml']
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22.17.1', '24.24.0']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7ce3003e866a1bc74fa2eef59877cd7f5f1fc421
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: ${{ matrix.node }}
+      - run: test "$(git rev-parse HEAD)" = 7ce3003e866a1bc74fa2eef59877cd7f5f1fc421
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --import tsx --test tests/mcp-recall.test.ts tests/perf-mcp-equivalence.test.ts tests/documentation-current.test.ts tests/architecture-ledger.test.ts
+      - run: npm run structure
+      - run: npm run typecheck
+      - run: npm run build
+  general:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7ce3003e866a1bc74fa2eef59877cd7f5f1fc421
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.17.1'
+      - run: test "$(git rev-parse HEAD)" = 7ce3003e866a1bc74fa2eef59877cd7f5f1fc421
+      - run: python3 -B scripts/agent-tasks/lean-launch-distribution/toolchain_pin.py --arch x64 --out "$RUNNER_TEMP/general-security-pin.json"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: General partition as ordinary Linux test caller
+        shell: bash
+        run: |
+          bash -euc '
+            for path in /proc/$$/fd/[0-9]*; do
+              fd=${path##*/}
+              [[ "$fd" =~ ^[0-9]+$ ]] || exit 9
+              case "$fd" in 0|1|2) continue ;; esac
+              if [ -e "$path" ]; then exec {fd}>&-; fi
+            done
+            exec "$@"
+          ' ordinary-ci-test-caller node scripts/ci-test-partition.mjs general
