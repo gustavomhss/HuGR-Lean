@@ -1,0 +1,39 @@
+name: Evidence Atlas M2 native exit diagnosis (unscored, no model)
+on:
+  push:
+    branches: [codex/lean-evidence-atlas]
+    paths: ['.github/workflows/lean-evidence-atlas-m2-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [lean, leanctx]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify exact locked tool
+        run: python3 -B scripts/agent-tasks/evidence-atlas/tool_setup.py --locked --arm ${{ matrix.arm }} --root "$RUNNER_TEMP/atlas-tool"
+      - name: Fetch pinned public Bats source
+        run: |
+          mkdir "$RUNNER_TEMP/native-source"
+          git -C "$RUNNER_TEMP/native-source" init
+          git -C "$RUNNER_TEMP/native-source" -c credential.helper= fetch --no-tags --depth=21 https://github.com/bats-core/bats-core.git 713504bc0224a19b3d7c7958c18dc07f64f54b44
+          git -C "$RUNNER_TEMP/native-source" checkout --detach FETCH_HEAD
+      - name: Diagnose only novel transport control (original M2 remains immutable)
+        run: |
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" env -i PATH="$PATH" HOME="$RUNNER_TEMP/atlas-tool/home" LANG=C.UTF-8 GITHUB_WORKSPACE="$GITHUB_WORKSPACE" ATLAS_PARENT_NETNS="$(readlink /proc/self/ns/net)" python3 -B scripts/agent-tasks/evidence-atlas/m2_diagnostic.py --arm ${{ matrix.arm }} --tools "$RUNNER_TEMP/atlas-tool" --source "$RUNNER_TEMP/native-source" --out "$RUNNER_TEMP/diagnosis.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-m2-diagnosis-${{ matrix.arm }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/diagnosis.json
+          if-no-files-found: error
+          retention-days: 90

@@ -1,0 +1,109 @@
+{
+  "schema": "evidence-atlas-tool-pins-v1",
+  "tokenizer": {
+    "pkg": "@dqbd/tiktoken",
+    "version": "1.0.22",
+    "sha": "67ae64fbbe889ff19b74d4e95a16da403b24aee6a506b74a9b84908a5d6f15a1",
+    "encoding": "o200k_base"
+  },
+  "arms": [
+    {
+      "arm": "raw",
+      "kind": "raw"
+    },
+    {
+      "arm": "lean",
+      "kind": "npm",
+      "pkg": "hugr-lean",
+      "version": "0.16.2",
+      "tarSha": "4b413a1fd3480ac5d3eb74b82c118cd52abf6fca339060472dd7b46119ada994",
+      "bin": "hugr-lean",
+      "key": "lean",
+      "r": "gustavomhss/HuGR-Lean",
+      "ref": "v0.16.2",
+      "h": "6bed8a3b48b596cb2071c9c533a148cc8a9d9716"
+    },
+    {
+      "arm": "rtk",
+      "kind": "archive",
+      "asset": "rtk-x86_64-unknown-linux-musl.tar.gz",
+      "sha": "de84bd34266d0bcf78b7a33c94e603611ad29df3eacf8cc24cec411466d141c9",
+      "bin": "rtk",
+      "key": "rtk",
+      "r": "rtk-ai/rtk",
+      "ref": "v1.4.0",
+      "h": "53db0fe8254ac6589b4c7f8ff8e4d00b880a3a56",
+      "url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-unknown-linux-musl.tar.gz"
+    },
+    {
+      "arm": "trs",
+      "kind": "binary",
+      "asset": "trs-linux-x64",
+      "sha": "0985ef2b34eac89b121e0b0a5647fa29d9066a5a4d852f10911cbdcec0333a36",
+      "bin": "trs",
+      "key": "trs",
+      "r": "dPeluChe/trs",
+      "ref": "v0.12.2",
+      "h": "b9c0af81965454fdd37dafdac706afcddc37560c",
+      "url": "https://github.com/dPeluChe/trs/releases/download/v0.12.2/trs-linux-x64"
+    },
+    {
+      "arm": "sift",
+      "kind": "binary",
+      "asset": "ctx-linux-x64",
+      "sha": "3fe550ca87c4f1a44bcae503d849886e44a1c80da6603230dfc2f78744890ce1",
+      "bin": "ctx",
+      "key": "sift",
+      "r": "ctxrs/ctx",
+      "ref": "v2.7.1",
+      "h": "ba0052855d72cfc4b4496ad3c39ca0767c2ab98b",
+      "url": "https://github.com/ctxrs/ctx/releases/download/v2.7.1/ctx-linux-x64"
+    },
+    {
+      "arm": "l0",
+      "kind": "archive",
+      "asset": "l0-compressor-x86_64-unknown-linux-musl.tar.gz",
+      "sha": "358d6d5e6a398591282e2a9585b067ac33ffeac40e28ad4d7f8a1faebd67c732",
+      "bin": "l0-compressor",
+      "key": "l0",
+      "r": "fabriziosalmi/l0-compressor",
+      "ref": "v0.3.1",
+      "h": "1e67a3fd547813a3e37cb9b8de996d1ff4019ea2",
+      "url": "https://github.com/fabriziosalmi/l0-compressor/releases/download/v0.3.1/l0-compressor-x86_64-unknown-linux-musl.tar.gz"
+    },
+    {
+      "arm": "cc",
+      "kind": "npm",
+      "pkg": "context-compress",
+      "version": "2026.8.3",
+      "bin": "context-compress",
+      "key": "cc",
+      "r": "Open330/context-compress",
+      "ref": "v2026.8.3",
+      "h": "4945807343301ffd3bee054cdffd65c80cec768c"
+    },
+    {
+      "arm": "leanctx",
+      "kind": "archive",
+      "asset": "lean-ctx-x86_64-unknown-linux-musl.tar.gz",
+      "sha": "86cd03cb92619a55f2856a11d43b7b019197af3a6d6a737e3a23c792ac1dc02f",
+      "bin": "lean-ctx",
+      "key": "leanctx",
+      "r": "yvgude/lean-ctx",
+      "ref": "v3.12.29",
+      "h": "f5a99a518c8a23554b25ef97287d6477bf756378",
+      "url": "https://github.com/yvgude/lean-ctx/releases/download/v3.12.29/lean-ctx-x86_64-unknown-linux-musl.tar.gz"
+    },
+    {
+      "arm": "cca",
+      "kind": "npm",
+      "pkg": "@linger-alpha/cca",
+      "version": "0.2.0",
+      "bin": "cca",
+      "key": "cca",
+      "r": "linger-alpha/command-compressor-agent",
+      "ref": "v0.2.0",
+      "h": "fd9c022d364643fd80413201fb51a537c9020a86"
+    }
+  ]
+}

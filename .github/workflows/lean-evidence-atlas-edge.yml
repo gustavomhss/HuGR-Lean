@@ -1,0 +1,66 @@
+name: Evidence Atlas synthetic edge qualification
+on:
+  push:
+    branches: [codex/lean-evidence-atlas]
+    paths: ['.github/workflows/lean-evidence-atlas-edge.yml','scripts/agent-tasks/evidence-atlas/worker.py','scripts/agent-tasks/evidence-atlas/adapters.py']
+permissions:
+  contents: read
+jobs:
+  edge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        arm: [raw, lean, rtk, trs, sift, l0, cc, leanctx, cca]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Acquire exact locked release
+        run: python3 -B scripts/agent-tasks/evidence-atlas/tool_setup.py --locked --arm ${{ matrix.arm }} --root "$RUNNER_TEMP/atlas-tool"
+      - name: Synthetic qualification offline only
+        run: |
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" env -i PATH="$PATH" HOME="$RUNNER_TEMP/atlas-tool/home" LANG=C.UTF-8 GITHUB_WORKSPACE="$GITHUB_WORKSPACE" ATLAS_PARENT_NETNS="$(readlink /proc/self/ns/net)" python3 -B scripts/agent-tasks/evidence-atlas/worker.py --mode edge --arm ${{ matrix.arm }} --tools "$RUNNER_TEMP/atlas-tool" --out "$RUNNER_TEMP/atlas-edge"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-edge-${{ matrix.arm }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/atlas-edge/result.json
+          if-no-files-found: error
+          retention-days: 90
+  aggregate:
+    needs: edge
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: atlas-edge-*-${{ github.run_id }}
+          path: edge
+      - name: Summarize synthetic qualification
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,hashlib
+          rs=[json.loads(p.read_text()) for p in pathlib.Path('edge').rglob('result.json')]
+          assert len(rs)==len({r['arm'] for r in rs})==9
+          paths=list(pathlib.Path('scripts/agent-tasks/evidence-atlas').glob('*.py'))+[pathlib.Path('scripts/agent-tasks/evidence-atlas/tokenize.cjs')]+[pathlib.Path('docs/benchmark/evidence-atlas')/n for n in ('protocol.md','plan.json','raw-manifest.json','raw-artifact.json','tools.json','tools-lock.json','measurement-protocol.md')]+[pathlib.Path('.github/workflows/lean-evidence-atlas-replay.yml')]
+          print('ATLAS FROZEN HASHES '+json.dumps({str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},sort_keys=True))
+          obj={r['arm']:{'status':r['status'],'reason':r.get('installation_reason'),'l0_parity':r.get('l0_cold_reverse_parity'),'rows':[{k:x.get(k) for k in ('id','status','reason','labels','initial_visible','initial','receipt_available','receipt_discoverability','discovery_probe','full_original_status','recovery')} for x in r['rows']]} for r in rs}
+          pathlib.Path('edge-summary.json').write_text(json.dumps(obj,indent=2,sort_keys=True)+'\n')
+          print('ATLAS EDGE SUMMARY '+json.dumps({a:{'status':v['status'],'reason':v['reason'],'l0_parity':v['l0_parity'],'rows':[{k:x.get(k) for k in ('id','status','reason','labels','initial_visible','receipt_available','receipt_discoverability','full_original_status')} for x in v['rows']]} for a,v in obj.items()},sort_keys=True,separators=(',',':')))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-edge-summary-${{ github.run_id }}
+          path: |
+            edge-summary.json
+            edge
+          if-no-files-found: error
+          retention-days: 90

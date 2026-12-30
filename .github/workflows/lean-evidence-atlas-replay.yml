@@ -1,0 +1,90 @@
+name: Evidence Atlas frozen mechanical replay (M1) and native smoke (M2)
+on:
+  push:
+    branches: [codex/lean-evidence-atlas]
+    paths: ['docs/benchmark/evidence-atlas/replay-request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: lean-evidence-atlas-frozen-replay
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        arm: [raw, lean, rtk, trs, sift, l0, cc, leanctx, cca]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Verify experiment admission
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          base=pathlib.Path('docs/benchmark/evidence-atlas');r=json.loads((base/'replay-request.json').read_text())
+          assert r['new_inference_calls']==0 and r['planned']==1080
+          for p,h in r['sha256'].items():assert hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()==h,p
+          assert json.loads((base/'raw-artifact.json').read_text())['id']==r['raw_artifact']
+          print('ATLAS ADMISSION frozen input hashes verified')
+          PY
+      - name: Acquire exact tool lock (no lifecycle scripts)
+        run: python3 -B scripts/agent-tasks/evidence-atlas/tool_setup.py --locked --arm ${{ matrix.arm }} --root "$RUNNER_TEMP/atlas-tool"
+      - name: Verify exact frozen raw artifact (read-only same-repository access)
+        env:
+          ATLAS_ARTIFACT_TOKEN: ${{ github.token }}
+          ATLAS_RAW_DIR: ${{ runner.temp }}/atlas-raw
+        run: python3 -B scripts/agent-tasks/evidence-atlas/fetch_corpus.py
+      - name: Acquire pinned native smoke source (no external agent)
+        run: |
+          mkdir "$RUNNER_TEMP/native-source"
+          git -C "$RUNNER_TEMP/native-source" init
+          git -C "$RUNNER_TEMP/native-source" -c credential.helper= fetch --no-tags --depth=21 https://github.com/bats-core/bats-core.git 713504bc0224a19b3d7c7958c18dc07f64f54b44
+          git -C "$RUNNER_TEMP/native-source" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/native-source" rev-parse HEAD)" = '713504bc0224a19b3d7c7958c18dc07f64f54b44'
+      - name: M1 sealed captures, strictly offline, one observation per slot
+        run: |
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" env -i PATH="$PATH" HOME="$RUNNER_TEMP/atlas-tool/home" LANG=C.UTF-8 GITHUB_WORKSPACE="$GITHUB_WORKSPACE" ATLAS_PARENT_NETNS="$(readlink /proc/self/ns/net)" python3 -B scripts/agent-tasks/evidence-atlas/worker.py --mode real --arm ${{ matrix.arm }} --tools "$RUNNER_TEMP/atlas-tool" --raw-dir "$RUNNER_TEMP/atlas-raw" --out "$RUNNER_TEMP/atlas-replay"
+      - name: M2 independent native smoke (not pooled; strictly offline)
+        run: |
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" env -i PATH="$PATH" HOME="$RUNNER_TEMP/atlas-tool/home" LANG=C.UTF-8 GITHUB_WORKSPACE="$GITHUB_WORKSPACE" ATLAS_PARENT_NETNS="$(readlink /proc/self/ns/net)" python3 -B scripts/agent-tasks/evidence-atlas/native.py --arm ${{ matrix.arm }} --tools "$RUNNER_TEMP/atlas-tool" --repo "$RUNNER_TEMP/native-source" --out "$RUNNER_TEMP/atlas-replay/native.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: atlas-measurement-${{ matrix.arm }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/atlas-replay/result.json
+            ${{ runner.temp }}/atlas-replay/native.json
+            ${{ runner.temp }}/atlas-replay/journal.jsonl
+            ${{ runner.temp }}/atlas-tool/install.json
+          if-no-files-found: error
+          retention-days: 90
+  aggregate:
+    needs: replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: atlas-measurement-*-${{ github.run_id }}
+          path: measurements
+      - name: Reconcile all 1080 reservations, verify frozen marker hashes, compute paired curves
+        run: |
+          python3 -B scripts/agent-tasks/evidence-atlas/aggregate.py --manifest docs/benchmark/evidence-atlas/raw-manifest.json --in measurements --out result
+          (cd result && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: evidence-atlas-report-${{ github.run_id }}
+          path: result
+          if-no-files-found: error
+          retention-days: 90

@@ -1,0 +1,326 @@
+{
+  "schema": "atlas-m2-diagnostic-v1",
+  "run": 52141434791,
+  "head": "9c8973a4afe4eb73322c2a25a4f2a2881e976f2f",
+  "scope": "separate non-scored transport diagnosis, original M2 unchanged",
+  "artifacts": [
+    {
+      "id": 17988189076,
+      "name": "atlas-m2-diagnosis-lean-52141434791",
+      "digest": "sha256:b9b246005963648832340565bf5e9790c1bc642d166ba946ecd9f32b628d8c5a",
+      "size": 948,
+      "expires_at": "2027-03-27T16:58:58Z"
+    },
+    {
+      "id": 17988039468,
+      "name": "atlas-m2-diagnosis-leanctx-52141434791",
+      "digest": "sha256:66fb31145c469c686051e9bba00d0e4a391571f3033d6f3992ae49ebfbd8ef6c",
+      "size": 1214,
+      "expires_at": "2027-03-27T16:58:58Z"
+    }
+  ],
+  "arms": {
+    "lean": {
+      "arm": "lean",
+      "inference": 0,
+      "rows": [
+        {
+          "after": {
+            "diff_bytes": 7931,
+            "diff_sha": "880513b3ddecacd55755c7e9bf68f25c1b47356d89198b9966d2ab825926d077",
+            "status_bytes": 643,
+            "status_sha": "6a21d6e01d8256b354a5d0fa07e8c58f1bd3895d305e39f99f195cf1f65bed44"
+          },
+          "arm": "lean",
+          "before": {
+            "diff_bytes": 7931,
+            "diff_sha": "880513b3ddecacd55755c7e9bf68f25c1b47356d89198b9966d2ab825926d077",
+            "status_bytes": 643,
+            "status_sha": "6a21d6e01d8256b354a5d0fa07e8c58f1bd3895d305e39f99f195cf1f65bed44"
+          },
+          "copy_symlinks": false,
+          "diagnostic": {
+            "classes": [],
+            "excerpt": []
+          },
+          "exit": 0,
+          "preserved_symlinks": 0,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 488,
+            "sha256": "0ebe55bb1ef786b863d9e4934fa2b6db225bdfad8bc747d844193071cb95859f"
+          },
+          "tracked_symlinks": 10,
+          "treated": false,
+          "worktree_unchanged": true
+        },
+        {
+          "after": {
+            "diff_bytes": 7931,
+            "diff_sha": "880513b3ddecacd55755c7e9bf68f25c1b47356d89198b9966d2ab825926d077",
+            "status_bytes": 643,
+            "status_sha": "6a21d6e01d8256b354a5d0fa07e8c58f1bd3895d305e39f99f195cf1f65bed44"
+          },
+          "arm": "lean",
+          "before": {
+            "diff_bytes": 7931,
+            "diff_sha": "880513b3ddecacd55755c7e9bf68f25c1b47356d89198b9966d2ab825926d077",
+            "status_bytes": 643,
+            "status_sha": "6a21d6e01d8256b354a5d0fa07e8c58f1bd3895d305e39f99f195cf1f65bed44"
+          },
+          "copy_symlinks": false,
+          "diagnostic": {
+            "classes": [
+              "not_found"
+            ],
+            "excerpt": [
+              "<workspace>/repo/libexec/bats-core/bats: line 113: bats_readlinkf: command not found",
+              "<workspace>/repo/libexec/bats-core/bats: line 513: exec: bats-exec-suite: not found",
+              "<workspace>/repo/libexec/bats-core/bats: line 515: bats-format-cat: command not found"
+            ]
+          },
+          "exit": 127,
+          "preserved_symlinks": 0,
+          "stderr": {
+            "bytes": 321,
+            "sha256": "46843786eb6d13a2ac1a234cdb65903f73c5da3377ed2273af83366e2f4d2d32"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "tracked_symlinks": 10,
+          "treated": true,
+          "worktree_unchanged": true
+        },
+        {
+          "after": {
+            "diff_bytes": 0,
+            "diff_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "status_bytes": 0,
+            "status_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "arm": "lean",
+          "before": {
+            "diff_bytes": 0,
+            "diff_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "status_bytes": 0,
+            "status_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "copy_symlinks": true,
+          "diagnostic": {
+            "classes": [],
+            "excerpt": []
+          },
+          "exit": 0,
+          "preserved_symlinks": 10,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 488,
+            "sha256": "0ebe55bb1ef786b863d9e4934fa2b6db225bdfad8bc747d844193071cb95859f"
+          },
+          "tracked_symlinks": 10,
+          "treated": false,
+          "worktree_unchanged": true
+        },
+        {
+          "after": {
+            "diff_bytes": 0,
+            "diff_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "status_bytes": 0,
+            "status_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "arm": "lean",
+          "before": {
+            "diff_bytes": 0,
+            "diff_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "status_bytes": 0,
+            "status_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "copy_symlinks": true,
+          "diagnostic": {
+            "classes": [
+              "not_found"
+            ],
+            "excerpt": [
+              "<workspace>/repo/libexec/bats-core/bats: line 113: bats_readlinkf: command not found",
+              "<workspace>/repo/libexec/bats-core/bats: line 513: exec: bats-exec-suite: not found",
+              "<workspace>/repo/libexec/bats-core/bats: line 515: bats-format-cat: command not found"
+            ]
+          },
+          "exit": 127,
+          "preserved_symlinks": 10,
+          "stderr": {
+            "bytes": 321,
+            "sha256": "fb75b8d768a93b845d993d70ca5017d8405e678cd644d541fd912eaef13efd16"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "tracked_symlinks": 10,
+          "treated": true,
+          "worktree_unchanged": true
+        }
+      ],
+      "scope": "M2 separate diagnostic only; never substitute original results",
+      "source_commit": "713504bc0224a19b3d7c7958c18dc07f64f54b44"
+    },
+    "leanctx": {
+      "arm": "leanctx",
+      "inference": 0,
+      "rows": [
+        {
+          "after": {
+            "diff_bytes": 7931,
+            "diff_sha": "880513b3ddecacd55755c7e9bf68f25c1b47356d89198b9966d2ab825926d077",
+            "status_bytes": 643,
+            "status_sha": "6a21d6e01d8256b354a5d0fa07e8c58f1bd3895d305e39f99f195cf1f65bed44"
+          },
+          "arm": "leanctx",
+          "before": {
+            "diff_bytes": 7931,
+            "diff_sha": "880513b3ddecacd55755c7e9bf68f25c1b47356d89198b9966d2ab825926d077",
+            "status_bytes": 643,
+            "status_sha": "6a21d6e01d8256b354a5d0fa07e8c58f1bd3895d305e39f99f195cf1f65bed44"
+          },
+          "copy_symlinks": false,
+          "diagnostic": {
+            "classes": [],
+            "excerpt": []
+          },
+          "exit": 0,
+          "preserved_symlinks": 0,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 488,
+            "sha256": "0ebe55bb1ef786b863d9e4934fa2b6db225bdfad8bc747d844193071cb95859f"
+          },
+          "tracked_symlinks": 10,
+          "treated": false,
+          "worktree_unchanged": true
+        },
+        {
+          "after": {
+            "diff_bytes": 7931,
+            "diff_sha": "880513b3ddecacd55755c7e9bf68f25c1b47356d89198b9966d2ab825926d077",
+            "status_bytes": 643,
+            "status_sha": "6a21d6e01d8256b354a5d0fa07e8c58f1bd3895d305e39f99f195cf1f65bed44"
+          },
+          "arm": "leanctx",
+          "before": {
+            "diff_bytes": 7931,
+            "diff_sha": "880513b3ddecacd55755c7e9bf68f25c1b47356d89198b9966d2ab825926d077",
+            "status_bytes": 643,
+            "status_sha": "6a21d6e01d8256b354a5d0fa07e8c58f1bd3895d305e39f99f195cf1f65bed44"
+          },
+          "copy_symlinks": false,
+          "diagnostic": {
+            "classes": [
+              "permission_or_policy",
+              "shell_or_launcher"
+            ],
+            "excerpt": [
+              "Nested bash blocked by LeanCTX shell allowlist (policy message explicitly forbids retrying/weakening the shell constraint)."
+            ]
+          },
+          "exit": 126,
+          "preserved_symlinks": 0,
+          "stderr": {
+            "bytes": 674,
+            "sha256": "356b774b777a362844bc6f0d741dbbe290b3762e90a445fe8a63adf491269ab6"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "tracked_symlinks": 10,
+          "treated": true,
+          "worktree_unchanged": true
+        },
+        {
+          "after": {
+            "diff_bytes": 0,
+            "diff_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "status_bytes": 0,
+            "status_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "arm": "leanctx",
+          "before": {
+            "diff_bytes": 0,
+            "diff_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "status_bytes": 0,
+            "status_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "copy_symlinks": true,
+          "diagnostic": {
+            "classes": [],
+            "excerpt": []
+          },
+          "exit": 0,
+          "preserved_symlinks": 10,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 488,
+            "sha256": "0ebe55bb1ef786b863d9e4934fa2b6db225bdfad8bc747d844193071cb95859f"
+          },
+          "tracked_symlinks": 10,
+          "treated": false,
+          "worktree_unchanged": true
+        },
+        {
+          "after": {
+            "diff_bytes": 0,
+            "diff_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "status_bytes": 0,
+            "status_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "arm": "leanctx",
+          "before": {
+            "diff_bytes": 0,
+            "diff_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "status_bytes": 0,
+            "status_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "copy_symlinks": true,
+          "diagnostic": {
+            "classes": [
+              "permission_or_policy",
+              "shell_or_launcher"
+            ],
+            "excerpt": [
+              "Nested bash blocked by LeanCTX shell allowlist (policy message explicitly forbids retrying/weakening the shell constraint)."
+            ]
+          },
+          "exit": 126,
+          "preserved_symlinks": 10,
+          "stderr": {
+            "bytes": 674,
+            "sha256": "356b774b777a362844bc6f0d741dbbe290b3762e90a445fe8a63adf491269ab6"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "tracked_symlinks": 10,
+          "treated": true,
+          "worktree_unchanged": true
+        }
+      ],
+      "scope": "M2 separate diagnostic only; never substitute original results",
+      "source_commit": "713504bc0224a19b3d7c7958c18dc07f64f54b44"
+    }
+  }
+}
