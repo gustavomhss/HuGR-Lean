@@ -1,0 +1,117 @@
+name: Conversation final audit and metric export (no inference)
+on:
+  push:
+    branches: [codex/lean-conversation-qualification]
+    paths: [docs/benchmark/conversation/audit-request.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: hugr-conversation-v1
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.repository == 'gustavomhss/HuGR-Lean' && github.ref == 'refs/heads/codex/lean-conversation-qualification' && github.actor == 'gustavomhss' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      archive_id: ${{ steps.publish.outputs.artifact-id }}
+      archive_sha: ${{ steps.publish.outputs.artifact-digest }}
+    env:
+      STUDY_MANIFEST_SHA256: ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471
+      PYTHONPATH: ${{ github.workspace }}/reference/scripts/agent-tasks/progressive
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9fa34a154b4771bcae4b0a8bbd0059212778d180
+          path: reference
+          persist-credentials: false
+          sparse-checkout: |
+            docs/benchmark/progressive
+            scripts/agent-tasks/progressive
+      - name: Reproduce checkpoint analysis from immutable evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/conversation-qualification-state/fixed"
+          cd "$RUNNER_TEMP/conversation-qualification-state/fixed"
+          gh api repos/gustavomhss/HuGR-Lean/actions/artifacts/17800352292/zip >pack.zip
+          echo '84d5cda6a9491408fc25880263b5abb8d45d09939c376602c4a041911a946a8e  pack.zip' | sha256sum -c -
+          unzip -q pack.zip
+          cd "$GITHUB_WORKSPACE"
+          python3 -B scripts/agent-tasks/conversation/audit.py
+          cd "$RUNNER_TEMP/conversation-qualification-state/audit"
+          sha256sum -c SHA256SUMS
+          cat audit-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        id: publish
+        with:
+          name: conversation-audit-${{ github.run_id }}
+          path: ${{ runner.temp }}/conversation-qualification-state/audit/
+          retention-days: 90
+          if-no-files-found: error
+  export:
+    name: export-${{ matrix.bundle }}
+    needs: audit
+    if: needs.audit.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - bundle: slots
+            files: slots.csv
+          - bundle: phases
+            files: phases.csv
+          - bundle: groups-and-blocks
+            files: groups.csv matched.csv
+          - bundle: contrasts
+            files: contrasts.csv relative-to-A.csv
+          - bundle: transition-and-BC
+            files: transitions.csv B-C-pairs.csv B-C-conversation-cost.csv
+          - bundle: manifest
+            files: artifact-manifest.csv
+          - bundle: summaries
+            files: audit-summary.md observed-report.md fact-mismatches.csv pending.csv SHA256SUMS
+    steps:
+      - name: Verify exact audit archive and emit only selected sanitized metrics
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVE_ID: ${{ needs.audit.outputs.archive_id }}
+          ARCHIVE_SHA: ${{ needs.audit.outputs.archive_sha }}
+          METRIC_FILES: ${{ matrix.files }}
+        run: |
+          set -euo pipefail
+          test -n "$ARCHIVE_ID"
+          python3 - <<'PY'
+          import os, hashlib, zipfile, base64, io, subprocess, time, re
+          aid = os.environ["ARCHIVE_ID"]
+          assert re.fullmatch("[1-9][0-9]*", aid)
+          end = time.monotonic() + 90
+          while True:
+              r = subprocess.run(["gh","api","repos/gustavomhss/HuGR-Lean/actions/artifacts/"+aid+"/zip"],capture_output=True,timeout=30)
+              if r.returncode == 0:
+                  raw = r.stdout
+                  break
+              if b"HTTP 404" not in r.stderr or time.monotonic()+3 > end:
+                  raise RuntimeError("audit archive readback failed")
+              time.sleep(3)
+          expected = os.environ["ARCHIVE_SHA"].removeprefix("sha256:")
+          assert hashlib.sha256(raw).hexdigest() == expected
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              sums = dict((name, value) for value, name in (line.split("  ",1) for line in z.read("SHA256SUMS").decode().splitlines()))
+              for name in os.environ["METRIC_FILES"].split():
+                  data = z.read(name)
+                  sha = hashlib.sha256(data).hexdigest()
+                  assert name == "SHA256SUMS" or sums[name] == sha
+                  body = base64.b64encode(data).decode()
+                  chunks = [body[k:k+2700] for k in range(0,len(body),2700)] or [""]
+                  for n, v in enumerate(chunks): print("EXPORT", name, sha, n+1, len(chunks), v)
+          PY
