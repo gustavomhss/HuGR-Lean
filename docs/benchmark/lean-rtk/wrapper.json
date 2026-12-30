@@ -1,0 +1,44 @@
+[
+  {
+    "case": "failure",
+    "args": [
+      "test",
+      "--color",
+      "never"
+    ],
+    "exit": 101,
+    "hint": true,
+    "verified": true
+  },
+  {
+    "case": "full",
+    "args": [
+      "test",
+      "--color",
+      "never"
+    ],
+    "exit": 0,
+    "hint": false
+  },
+  {
+    "case": "lib",
+    "args": [
+      "test",
+      "--lib",
+      "--color",
+      "never"
+    ],
+    "exit": 0,
+    "hint": false
+  },
+  {
+    "case": "warning",
+    "args": [
+      "test",
+      "--color",
+      "never"
+    ],
+    "exit": 0,
+    "hint": false
+  }
+]
