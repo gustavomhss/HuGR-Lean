@@ -5,6 +5,8 @@ for verified archive identities. Dated sections describe each release.
 
 ## Unreleased
 
+- Correct modern MCP stdio result envelopes and discovery/catalog cache hints for 2026-07-28 clients; retain legacy recall and initialization behavior.
+
 - Publish the exploratory engineering-task economy article, distinguishing context-transfer measurements, deterministic recovery replay and Evidence Atlas results from actual model billing.
 
 ## 0.16.3 — 2026-12-27 (candidate, unpublished)

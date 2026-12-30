@@ -868,6 +868,10 @@ See [setup and selectors](../../README.md#mcp-recall). The explicit
 It supports per-request 2026-07-28 metadata and discovery, and the 2025-11-25,
 2025-06-18, 2025-03-26 and 2024-11-05 initialization handshake. A tool result
 is one text block. Failed calls set `isError`. Invalid selectors never widen a read.
+Modern completed results include `resultType: "complete"`; discovery and tool
+listing include private, zero-TTL cache hints. Legacy handshakes and result shapes
+are unchanged. Modern requests carry client capabilities; the modern protocol
+does not define ping. See the [2026-07-28 specification](https://modelcontextprotocol.io/specification/2026-07-28/changelog).
 
 The server accepts the standard local 32-character lowercase hex ID, optionally
 prefixed with `gh-actions:` for that separate store. There is no arbitrary directory

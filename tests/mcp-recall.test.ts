@@ -83,6 +83,66 @@ test("legacy handshake and per-request discovery each expose only lean_recall", 
   assert.equal((await request("tools/call", { name: "raw_list", arguments: {} })).error.code, -32602);
 });
 
+test("modern results carry completion and private zero-TTL list metadata without changing legacy results", async t => {
+  const { request, notify, id } = await fixture(t);
+  const meta = { "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+    "io.modelcontextprotocol/clientCapabilities": {} };
+  const complete = (r: any) => {
+    assert.equal(r.result.resultType, "complete");
+    assert.equal(r.result._meta["io.modelcontextprotocol/serverInfo"].name, "hugr-lean");
+    assert.equal(typeof r.result._meta["io.modelcontextprotocol/serverInfo"].version, "string");
+    return r.result;
+  };
+  // A valid modern call can be first, without discovery or legacy initialization.
+  const selected = complete(await request("tools/call", {
+    name: "lean_recall", arguments: { id, find: "café", context: 0 }, _meta: meta }));
+  assert.equal(selected.content[0].text, recallQuery({ find: "café", context: 0 })(original));
+  assert.equal(selected.isError, false);
+  assert.equal("ttlMs" in selected, false);
+  assert.equal("cacheScope" in selected, false);
+  const full = complete(await request("tools/call", { name: "lean_recall", arguments: { id }, _meta: meta }));
+  assert.equal(full.content[0].text, original);
+
+  for (const method of ["server/discover", "tools/list"]) {
+    const r = complete(await request(method, { _meta: meta }));
+    assert.equal(r.ttlMs, 0);
+    assert.equal(r.cacheScope, "private");
+  }
+  const failed = complete(await request("tools/call", {
+    name: "lean_recall", arguments: { id: "a".repeat(32) }, _meta: meta }));
+  assert.equal(failed.isError, true);
+  assert.equal("ttlMs" in failed, false);
+  const noArgs = complete(await request("tools/call", { name: "lean_recall", _meta: meta }));
+  assert.equal(noArgs.isError, true);
+
+  for (const [method, params, code] of [
+    ["tools/list", { _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28" } }, -32602],
+    ["tools/list", { _meta: { ...meta, "io.modelcontextprotocol/clientCapabilities": [] } }, -32602],
+    ["tools/list", { _meta: { ...meta, "io.modelcontextprotocol/clientInfo": { name: "incomplete" } } }, -32602],
+    ["tools/list", { _meta: meta, cursor: "" }, -32602],
+    ["tools/call", { _meta: meta, name: "lean_recall", arguments: [] }, -32602],
+    ["tools/call", { _meta: meta, name: "unknown", arguments: {} }, -32602],
+    ["ping", { _meta: meta }, -32601],
+    ["server/discover", { _meta: { ...meta, "io.modelcontextprotocol/protocolVersion": "future" } }, -32022],
+  ] as const) {
+    const response = await request(method, params);
+    assert.equal(response.error.code, code);
+    assert.equal("result" in response, false);
+  }
+  const handshake = (await request("initialize", init)).result;
+  assert.equal("resultType" in handshake, false);
+  notify("notifications/initialized");
+  const missingVersion = await request("tools/call", { name: "lean_recall", arguments: { id },
+    _meta: { "io.modelcontextprotocol/clientCapabilities": {} } });
+  assert.equal(missingVersion.error.code, -32602);
+  assert.equal("result" in missingVersion, false);
+  const list = (await request("tools/list")).result;
+  assert.deepEqual(Object.keys(list), ["tools"]);
+  const legacyFull = (await request("tools/call", { name: "lean_recall", arguments: { id } })).result;
+  assert.deepEqual(legacyFull, { content: [{ type: "text", text: original }], isError: false });
+  assert.deepEqual((await request("ping")).result, {});
+});
+
 test("selectors reuse CLI semantics with exact rows and no accidental full fallback", async t => {
   const { id, get, store, tool, home } = await fixture(t);
   for (const args of [{ test: "café", context: 0 }, { test: "absent" }, { errors: true }, { find: "🔥" },
