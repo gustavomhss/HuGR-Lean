@@ -1,0 +1,714 @@
+name: Recall discovery controlled collection
+on:
+  push:
+    branches: [codex/lean-recall-discovery]
+    paths: [scripts/agent-tasks/discovery/collect-request.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: hugr-recall-discovery-v1
+  cancel-in-progress: false
+env:
+  STUDY_MANIFEST_SHA256: ec252fc8c085369e278678b5dad2df79c7da4b0f280340d34be3cf00694ec471
+  PYTHONPATH: ${{ github.workspace }}/reference/scripts/agent-tasks/progressive
+jobs:
+  plan:
+    if: github.repository == 'gustavomhss/HuGR-Lean' && github.ref == 'refs/heads/codex/lean-recall-discovery' && github.actor == 'gustavomhss' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      mode: ${{ steps.plan.outputs.mode }}
+      plan_id: ${{ steps.publish_plan.outputs.artifact-id }}
+      plan_sha: ${{ steps.publish_plan.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9fa34a154b4771bcae4b0a8bbd0059212778d180
+          path: reference
+          persist-credentials: false
+          sparse-checkout: |
+            docs/benchmark/progressive
+            scripts/agent-tasks/progressive
+      - name: Verify frozen input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/recall-discovery-state/fixed"
+          cd "$RUNNER_TEMP/recall-discovery-state/fixed"
+          gh api repos/gustavomhss/HuGR-Lean/actions/artifacts/17800352292/zip >pack.zip
+          echo '84d5cda6a9491408fc25880263b5abb8d45d09939c376602c4a041911a946a8e  pack.zip' | sha256sum -c -
+          unzip -q pack.zip
+          cd "$GITHUB_WORKSPACE"
+          python3 -B scripts/agent-tasks/discovery/infra.py verify-pack
+      - name: Verify request, qualified controller, immutable history and schedule
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/discovery/infra.py plan
+      - name: Reserve global free quota (no model generation)
+        if: steps.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py quota
+      - name: Persist immutable discovery plan
+        id: publish_plan
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-plan-${{ github.run_id }}
+          path: ${{ runner.temp }}/recall-discovery-state/wave-plan.json
+          retention-days: 90
+          if-no-files-found: error
+  worker:
+    needs: plan
+    name: discovery-shard-${{ matrix.shard }}
+    strategy:
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+      max-parallel: 20
+      fail-fast: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      DISCOVERY_SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9fa34a154b4771bcae4b0a8bbd0059212778d180
+          path: reference
+          persist-credentials: false
+          sparse-checkout: |
+            docs/benchmark/progressive
+            scripts/agent-tasks/progressive
+      - name: Retrieve input and verify sealed discovery plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCOVERY_PLAN_ID: ${{ needs.plan.outputs.plan_id }}
+          DISCOVERY_PLAN_SHA: ${{ needs.plan.outputs.plan_sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/recall-discovery-state/fixed"
+          cd "$RUNNER_TEMP/recall-discovery-state/fixed"
+          gh api repos/gustavomhss/HuGR-Lean/actions/artifacts/17800352292/zip >pack.zip
+          echo '84d5cda6a9491408fc25880263b5abb8d45d09939c376602c4a041911a946a8e  pack.zip' | sha256sum -c -
+          unzip -q pack.zip
+          cd "$GITHUB_WORKSPACE"
+          python3 -B scripts/agent-tasks/discovery/infra.py verify-pack
+          python3 -B scripts/agent-tasks/discovery/collect.py setup
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Install and verify exact published Lean
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          npm pack hugr-lean@0.16.2 --ignore-scripts --silent
+          echo '4b413a1fd3480ac5d3eb74b82c118cd52abf6fca339060472dd7b46119ada994  hugr-lean-0.16.2.tgz' | sha256sum -c -
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund ./hugr-lean-0.16.2.tgz
+          echo "LEAN=$RUNNER_TEMP/tools/node_modules/.bin/hugr-lean" >> "$GITHUB_ENV"
+          echo "RTK=/bin/false" >> "$GITHUB_ENV"
+      - name: Validate shared UTC dispatch clock
+        run: python3 -B scripts/agent-tasks/discovery/collect.py clock_check
+      - name: Prepare discovery slot 0
+        id: p0
+        run: python3 -B scripts/agent-tasks/discovery/collect.py prepare 0
+      - name: Gate route and quota for slot 0
+        if: success() && steps.p0.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py diagnose
+      - name: Persist discovery diagnostic 0
+        id: publish_d0
+        if: always() && steps.p0.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-diagnostic-${{ github.run_id }}-${{ matrix.shard }}-0
+          path: ${{ runner.temp }}/recall-discovery-state/diagnostic.json
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Persist discovery start 0
+        id: publish_s0
+        if: success() && steps.p0.outputs.active == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-start-${{ github.run_id }}-${{ matrix.shard }}-0
+          path: ${{ runner.temp }}/recall-discovery-state/start.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify discovery start 0
+        if: success() && steps.p0.outputs.active == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCOVERY_START_ID: ${{ steps.publish_s0.outputs.artifact-id }}
+          DISCOVERY_START_SHA: ${{ steps.publish_s0.outputs.artifact-digest }}
+          DISCOVERY_DIAG_ID: ${{ steps.publish_d0.outputs.artifact-id }}
+          DISCOVERY_DIAG_SHA: ${{ steps.publish_d0.outputs.artifact-digest }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py mark 0
+      - name: Deliberate secretless discovery interruption 0
+        if: success() && steps.p0.outputs.active == 'yes' && steps.p0.outputs.crash == 'yes'
+        run: |
+          echo "Deliberate discovery fake interruption after durable start"
+          exit 42
+      - name: Run discovery fake 0
+        if: success() && steps.p0.outputs.active == 'yes' && needs.plan.outputs.mode == 'fake'
+        run: python3 -B scripts/agent-tasks/discovery/collect.py fake
+      - name: Run discovery scored 0
+        if: success() && steps.p0.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py score
+      - name: Find discovery outcome 0
+        if: always() && steps.p0.outputs.active == 'yes'
+        id: o0
+        run: |
+          if test -f "$RUNNER_TEMP/recall-discovery-state/outcome.json"; then echo 'exists=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Persist discovery outcome 0
+        id: publish_o0
+        if: always() && steps.o0.outputs.exists == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-outcome-${{ github.run_id }}-${{ matrix.shard }}-0
+          path: ${{ runner.temp }}/recall-discovery-state/outcome.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify discovery outcome 0
+        if: always() && steps.o0.outputs.exists == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCOVERY_OUTCOME_ID: ${{ steps.publish_o0.outputs.artifact-id }}
+          DISCOVERY_OUTCOME_SHA: ${{ steps.publish_o0.outputs.artifact-digest }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py close 0
+      - name: Prepare discovery slot 1
+        id: p1
+        run: python3 -B scripts/agent-tasks/discovery/collect.py prepare 1
+      - name: Gate route and quota for slot 1
+        if: success() && steps.p1.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py diagnose
+      - name: Persist discovery diagnostic 1
+        id: publish_d1
+        if: always() && steps.p1.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-diagnostic-${{ github.run_id }}-${{ matrix.shard }}-1
+          path: ${{ runner.temp }}/recall-discovery-state/diagnostic.json
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Persist discovery start 1
+        id: publish_s1
+        if: success() && steps.p1.outputs.active == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-start-${{ github.run_id }}-${{ matrix.shard }}-1
+          path: ${{ runner.temp }}/recall-discovery-state/start.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify discovery start 1
+        if: success() && steps.p1.outputs.active == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCOVERY_START_ID: ${{ steps.publish_s1.outputs.artifact-id }}
+          DISCOVERY_START_SHA: ${{ steps.publish_s1.outputs.artifact-digest }}
+          DISCOVERY_DIAG_ID: ${{ steps.publish_d1.outputs.artifact-id }}
+          DISCOVERY_DIAG_SHA: ${{ steps.publish_d1.outputs.artifact-digest }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py mark 1
+      - name: Deliberate secretless discovery interruption 1
+        if: success() && steps.p1.outputs.active == 'yes' && steps.p1.outputs.crash == 'yes'
+        run: |
+          echo "Deliberate discovery fake interruption after durable start"
+          exit 42
+      - name: Run discovery fake 1
+        if: success() && steps.p1.outputs.active == 'yes' && needs.plan.outputs.mode == 'fake'
+        run: python3 -B scripts/agent-tasks/discovery/collect.py fake
+      - name: Run discovery scored 1
+        if: success() && steps.p1.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py score
+      - name: Find discovery outcome 1
+        if: always() && steps.p1.outputs.active == 'yes'
+        id: o1
+        run: |
+          if test -f "$RUNNER_TEMP/recall-discovery-state/outcome.json"; then echo 'exists=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Persist discovery outcome 1
+        id: publish_o1
+        if: always() && steps.o1.outputs.exists == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-outcome-${{ github.run_id }}-${{ matrix.shard }}-1
+          path: ${{ runner.temp }}/recall-discovery-state/outcome.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify discovery outcome 1
+        if: always() && steps.o1.outputs.exists == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCOVERY_OUTCOME_ID: ${{ steps.publish_o1.outputs.artifact-id }}
+          DISCOVERY_OUTCOME_SHA: ${{ steps.publish_o1.outputs.artifact-digest }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py close 1
+      - name: Prepare discovery slot 2
+        id: p2
+        run: python3 -B scripts/agent-tasks/discovery/collect.py prepare 2
+      - name: Gate route and quota for slot 2
+        if: success() && steps.p2.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py diagnose
+      - name: Persist discovery diagnostic 2
+        id: publish_d2
+        if: always() && steps.p2.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-diagnostic-${{ github.run_id }}-${{ matrix.shard }}-2
+          path: ${{ runner.temp }}/recall-discovery-state/diagnostic.json
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Persist discovery start 2
+        id: publish_s2
+        if: success() && steps.p2.outputs.active == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-start-${{ github.run_id }}-${{ matrix.shard }}-2
+          path: ${{ runner.temp }}/recall-discovery-state/start.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify discovery start 2
+        if: success() && steps.p2.outputs.active == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCOVERY_START_ID: ${{ steps.publish_s2.outputs.artifact-id }}
+          DISCOVERY_START_SHA: ${{ steps.publish_s2.outputs.artifact-digest }}
+          DISCOVERY_DIAG_ID: ${{ steps.publish_d2.outputs.artifact-id }}
+          DISCOVERY_DIAG_SHA: ${{ steps.publish_d2.outputs.artifact-digest }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py mark 2
+      - name: Deliberate secretless discovery interruption 2
+        if: success() && steps.p2.outputs.active == 'yes' && steps.p2.outputs.crash == 'yes'
+        run: |
+          echo "Deliberate discovery fake interruption after durable start"
+          exit 42
+      - name: Run discovery fake 2
+        if: success() && steps.p2.outputs.active == 'yes' && needs.plan.outputs.mode == 'fake'
+        run: python3 -B scripts/agent-tasks/discovery/collect.py fake
+      - name: Run discovery scored 2
+        if: success() && steps.p2.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py score
+      - name: Find discovery outcome 2
+        if: always() && steps.p2.outputs.active == 'yes'
+        id: o2
+        run: |
+          if test -f "$RUNNER_TEMP/recall-discovery-state/outcome.json"; then echo 'exists=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Persist discovery outcome 2
+        id: publish_o2
+        if: always() && steps.o2.outputs.exists == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-outcome-${{ github.run_id }}-${{ matrix.shard }}-2
+          path: ${{ runner.temp }}/recall-discovery-state/outcome.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify discovery outcome 2
+        if: always() && steps.o2.outputs.exists == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCOVERY_OUTCOME_ID: ${{ steps.publish_o2.outputs.artifact-id }}
+          DISCOVERY_OUTCOME_SHA: ${{ steps.publish_o2.outputs.artifact-digest }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py close 2
+      - name: Prepare discovery slot 3
+        id: p3
+        run: python3 -B scripts/agent-tasks/discovery/collect.py prepare 3
+      - name: Gate route and quota for slot 3
+        if: success() && steps.p3.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py diagnose
+      - name: Persist discovery diagnostic 3
+        id: publish_d3
+        if: always() && steps.p3.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-diagnostic-${{ github.run_id }}-${{ matrix.shard }}-3
+          path: ${{ runner.temp }}/recall-discovery-state/diagnostic.json
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Persist discovery start 3
+        id: publish_s3
+        if: success() && steps.p3.outputs.active == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-start-${{ github.run_id }}-${{ matrix.shard }}-3
+          path: ${{ runner.temp }}/recall-discovery-state/start.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify discovery start 3
+        if: success() && steps.p3.outputs.active == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCOVERY_START_ID: ${{ steps.publish_s3.outputs.artifact-id }}
+          DISCOVERY_START_SHA: ${{ steps.publish_s3.outputs.artifact-digest }}
+          DISCOVERY_DIAG_ID: ${{ steps.publish_d3.outputs.artifact-id }}
+          DISCOVERY_DIAG_SHA: ${{ steps.publish_d3.outputs.artifact-digest }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py mark 3
+      - name: Deliberate secretless discovery interruption 3
+        if: success() && steps.p3.outputs.active == 'yes' && steps.p3.outputs.crash == 'yes'
+        run: |
+          echo "Deliberate discovery fake interruption after durable start"
+          exit 42
+      - name: Run discovery fake 3
+        if: success() && steps.p3.outputs.active == 'yes' && needs.plan.outputs.mode == 'fake'
+        run: python3 -B scripts/agent-tasks/discovery/collect.py fake
+      - name: Run discovery scored 3
+        if: success() && steps.p3.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py score
+      - name: Find discovery outcome 3
+        if: always() && steps.p3.outputs.active == 'yes'
+        id: o3
+        run: |
+          if test -f "$RUNNER_TEMP/recall-discovery-state/outcome.json"; then echo 'exists=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Persist discovery outcome 3
+        id: publish_o3
+        if: always() && steps.o3.outputs.exists == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-outcome-${{ github.run_id }}-${{ matrix.shard }}-3
+          path: ${{ runner.temp }}/recall-discovery-state/outcome.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify discovery outcome 3
+        if: always() && steps.o3.outputs.exists == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCOVERY_OUTCOME_ID: ${{ steps.publish_o3.outputs.artifact-id }}
+          DISCOVERY_OUTCOME_SHA: ${{ steps.publish_o3.outputs.artifact-digest }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py close 3
+      - name: Prepare discovery slot 4
+        id: p4
+        run: python3 -B scripts/agent-tasks/discovery/collect.py prepare 4
+      - name: Gate route and quota for slot 4
+        if: success() && steps.p4.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py diagnose
+      - name: Persist discovery diagnostic 4
+        id: publish_d4
+        if: always() && steps.p4.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-diagnostic-${{ github.run_id }}-${{ matrix.shard }}-4
+          path: ${{ runner.temp }}/recall-discovery-state/diagnostic.json
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Persist discovery start 4
+        id: publish_s4
+        if: success() && steps.p4.outputs.active == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-start-${{ github.run_id }}-${{ matrix.shard }}-4
+          path: ${{ runner.temp }}/recall-discovery-state/start.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify discovery start 4
+        if: success() && steps.p4.outputs.active == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCOVERY_START_ID: ${{ steps.publish_s4.outputs.artifact-id }}
+          DISCOVERY_START_SHA: ${{ steps.publish_s4.outputs.artifact-digest }}
+          DISCOVERY_DIAG_ID: ${{ steps.publish_d4.outputs.artifact-id }}
+          DISCOVERY_DIAG_SHA: ${{ steps.publish_d4.outputs.artifact-digest }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py mark 4
+      - name: Deliberate secretless discovery interruption 4
+        if: success() && steps.p4.outputs.active == 'yes' && steps.p4.outputs.crash == 'yes'
+        run: |
+          echo "Deliberate discovery fake interruption after durable start"
+          exit 42
+      - name: Run discovery fake 4
+        if: success() && steps.p4.outputs.active == 'yes' && needs.plan.outputs.mode == 'fake'
+        run: python3 -B scripts/agent-tasks/discovery/collect.py fake
+      - name: Run discovery scored 4
+        if: success() && steps.p4.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py score
+      - name: Find discovery outcome 4
+        if: always() && steps.p4.outputs.active == 'yes'
+        id: o4
+        run: |
+          if test -f "$RUNNER_TEMP/recall-discovery-state/outcome.json"; then echo 'exists=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Persist discovery outcome 4
+        id: publish_o4
+        if: always() && steps.o4.outputs.exists == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-outcome-${{ github.run_id }}-${{ matrix.shard }}-4
+          path: ${{ runner.temp }}/recall-discovery-state/outcome.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify discovery outcome 4
+        if: always() && steps.o4.outputs.exists == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCOVERY_OUTCOME_ID: ${{ steps.publish_o4.outputs.artifact-id }}
+          DISCOVERY_OUTCOME_SHA: ${{ steps.publish_o4.outputs.artifact-digest }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py close 4
+      - name: Prepare discovery slot 5
+        id: p5
+        run: python3 -B scripts/agent-tasks/discovery/collect.py prepare 5
+      - name: Gate route and quota for slot 5
+        if: success() && steps.p5.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py diagnose
+      - name: Persist discovery diagnostic 5
+        id: publish_d5
+        if: always() && steps.p5.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-diagnostic-${{ github.run_id }}-${{ matrix.shard }}-5
+          path: ${{ runner.temp }}/recall-discovery-state/diagnostic.json
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Persist discovery start 5
+        id: publish_s5
+        if: success() && steps.p5.outputs.active == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-start-${{ github.run_id }}-${{ matrix.shard }}-5
+          path: ${{ runner.temp }}/recall-discovery-state/start.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify discovery start 5
+        if: success() && steps.p5.outputs.active == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCOVERY_START_ID: ${{ steps.publish_s5.outputs.artifact-id }}
+          DISCOVERY_START_SHA: ${{ steps.publish_s5.outputs.artifact-digest }}
+          DISCOVERY_DIAG_ID: ${{ steps.publish_d5.outputs.artifact-id }}
+          DISCOVERY_DIAG_SHA: ${{ steps.publish_d5.outputs.artifact-digest }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py mark 5
+      - name: Deliberate secretless discovery interruption 5
+        if: success() && steps.p5.outputs.active == 'yes' && steps.p5.outputs.crash == 'yes'
+        run: |
+          echo "Deliberate discovery fake interruption after durable start"
+          exit 42
+      - name: Run discovery fake 5
+        if: success() && steps.p5.outputs.active == 'yes' && needs.plan.outputs.mode == 'fake'
+        run: python3 -B scripts/agent-tasks/discovery/collect.py fake
+      - name: Run discovery scored 5
+        if: success() && steps.p5.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py score
+      - name: Find discovery outcome 5
+        if: always() && steps.p5.outputs.active == 'yes'
+        id: o5
+        run: |
+          if test -f "$RUNNER_TEMP/recall-discovery-state/outcome.json"; then echo 'exists=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Persist discovery outcome 5
+        id: publish_o5
+        if: always() && steps.o5.outputs.exists == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-outcome-${{ github.run_id }}-${{ matrix.shard }}-5
+          path: ${{ runner.temp }}/recall-discovery-state/outcome.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify discovery outcome 5
+        if: always() && steps.o5.outputs.exists == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCOVERY_OUTCOME_ID: ${{ steps.publish_o5.outputs.artifact-id }}
+          DISCOVERY_OUTCOME_SHA: ${{ steps.publish_o5.outputs.artifact-digest }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py close 5
+      - name: Prepare discovery slot 6
+        id: p6
+        run: python3 -B scripts/agent-tasks/discovery/collect.py prepare 6
+      - name: Gate route and quota for slot 6
+        if: success() && steps.p6.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py diagnose
+      - name: Persist discovery diagnostic 6
+        id: publish_d6
+        if: always() && steps.p6.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-diagnostic-${{ github.run_id }}-${{ matrix.shard }}-6
+          path: ${{ runner.temp }}/recall-discovery-state/diagnostic.json
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Persist discovery start 6
+        id: publish_s6
+        if: success() && steps.p6.outputs.active == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-start-${{ github.run_id }}-${{ matrix.shard }}-6
+          path: ${{ runner.temp }}/recall-discovery-state/start.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify discovery start 6
+        if: success() && steps.p6.outputs.active == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCOVERY_START_ID: ${{ steps.publish_s6.outputs.artifact-id }}
+          DISCOVERY_START_SHA: ${{ steps.publish_s6.outputs.artifact-digest }}
+          DISCOVERY_DIAG_ID: ${{ steps.publish_d6.outputs.artifact-id }}
+          DISCOVERY_DIAG_SHA: ${{ steps.publish_d6.outputs.artifact-digest }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py mark 6
+      - name: Deliberate secretless discovery interruption 6
+        if: success() && steps.p6.outputs.active == 'yes' && steps.p6.outputs.crash == 'yes'
+        run: |
+          echo "Deliberate discovery fake interruption after durable start"
+          exit 42
+      - name: Run discovery fake 6
+        if: success() && steps.p6.outputs.active == 'yes' && needs.plan.outputs.mode == 'fake'
+        run: python3 -B scripts/agent-tasks/discovery/collect.py fake
+      - name: Run discovery scored 6
+        if: success() && steps.p6.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py score
+      - name: Find discovery outcome 6
+        if: always() && steps.p6.outputs.active == 'yes'
+        id: o6
+        run: |
+          if test -f "$RUNNER_TEMP/recall-discovery-state/outcome.json"; then echo 'exists=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Persist discovery outcome 6
+        id: publish_o6
+        if: always() && steps.o6.outputs.exists == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-outcome-${{ github.run_id }}-${{ matrix.shard }}-6
+          path: ${{ runner.temp }}/recall-discovery-state/outcome.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify discovery outcome 6
+        if: always() && steps.o6.outputs.exists == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCOVERY_OUTCOME_ID: ${{ steps.publish_o6.outputs.artifact-id }}
+          DISCOVERY_OUTCOME_SHA: ${{ steps.publish_o6.outputs.artifact-digest }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py close 6
+      - name: Prepare discovery slot 7
+        id: p7
+        run: python3 -B scripts/agent-tasks/discovery/collect.py prepare 7
+      - name: Gate route and quota for slot 7
+        if: success() && steps.p7.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py diagnose
+      - name: Persist discovery diagnostic 7
+        id: publish_d7
+        if: always() && steps.p7.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-diagnostic-${{ github.run_id }}-${{ matrix.shard }}-7
+          path: ${{ runner.temp }}/recall-discovery-state/diagnostic.json
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Persist discovery start 7
+        id: publish_s7
+        if: success() && steps.p7.outputs.active == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-start-${{ github.run_id }}-${{ matrix.shard }}-7
+          path: ${{ runner.temp }}/recall-discovery-state/start.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify discovery start 7
+        if: success() && steps.p7.outputs.active == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCOVERY_START_ID: ${{ steps.publish_s7.outputs.artifact-id }}
+          DISCOVERY_START_SHA: ${{ steps.publish_s7.outputs.artifact-digest }}
+          DISCOVERY_DIAG_ID: ${{ steps.publish_d7.outputs.artifact-id }}
+          DISCOVERY_DIAG_SHA: ${{ steps.publish_d7.outputs.artifact-digest }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py mark 7
+      - name: Deliberate secretless discovery interruption 7
+        if: success() && steps.p7.outputs.active == 'yes' && steps.p7.outputs.crash == 'yes'
+        run: |
+          echo "Deliberate discovery fake interruption after durable start"
+          exit 42
+      - name: Run discovery fake 7
+        if: success() && steps.p7.outputs.active == 'yes' && needs.plan.outputs.mode == 'fake'
+        run: python3 -B scripts/agent-tasks/discovery/collect.py fake
+      - name: Run discovery scored 7
+        if: success() && steps.p7.outputs.active == 'yes' && needs.plan.outputs.mode == 'scored'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.LEAN_OPENROUTER_NATIVE_TEST_KEY }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py score
+      - name: Find discovery outcome 7
+        if: always() && steps.p7.outputs.active == 'yes'
+        id: o7
+        run: |
+          if test -f "$RUNNER_TEMP/recall-discovery-state/outcome.json"; then echo 'exists=yes' >> "$GITHUB_OUTPUT"; fi
+      - name: Persist discovery outcome 7
+        id: publish_o7
+        if: always() && steps.o7.outputs.exists == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-outcome-${{ github.run_id }}-${{ matrix.shard }}-7
+          path: ${{ runner.temp }}/recall-discovery-state/outcome.json
+          retention-days: 90
+          if-no-files-found: error
+      - name: Verify discovery outcome 7
+        if: always() && steps.o7.outputs.exists == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCOVERY_OUTCOME_ID: ${{ steps.publish_o7.outputs.artifact-id }}
+          DISCOVERY_OUTCOME_SHA: ${{ steps.publish_o7.outputs.artifact-digest }}
+        run: python3 -B scripts/agent-tasks/discovery/collect.py close 7
+  aggregate:
+    needs: [plan, worker]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9fa34a154b4771bcae4b0a8bbd0059212778d180
+          path: reference
+          persist-credentials: false
+          sparse-checkout: |
+            docs/benchmark/progressive
+            scripts/agent-tasks/progressive
+      - name: Reconstruct all durable discovery evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/recall-discovery-state/fixed"
+          cd "$RUNNER_TEMP/recall-discovery-state/fixed"
+          gh api repos/gustavomhss/HuGR-Lean/actions/artifacts/17800352292/zip >pack.zip
+          echo '84d5cda6a9491408fc25880263b5abb8d45d09939c376602c4a041911a946a8e  pack.zip' | sha256sum -c -
+          unzip -q pack.zip
+          cd "$GITHUB_WORKSPACE"
+          python3 -B scripts/agent-tasks/discovery/infra.py verify-pack
+          python3 -B scripts/agent-tasks/discovery/analyze.py
+          cat "$RUNNER_TEMP/recall-discovery-state/reports/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Persist sanitized discovery report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-report-${{ github.run_id }}
+          path: ${{ runner.temp }}/recall-discovery-state/reports/
+          retention-days: 90
+          if-no-files-found: error
