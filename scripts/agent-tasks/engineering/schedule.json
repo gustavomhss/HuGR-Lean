@@ -1,0 +1,614 @@
+{
+  "scored": [
+    {
+      "slot": "engineering-v1-orch-patch-settlement-r1-raw",
+      "task": "orch-patch-settlement",
+      "arm": "raw",
+      "repetition": 1,
+      "position": 1,
+      "block": 0
+    },
+    {
+      "slot": "engineering-v1-orch-patch-settlement-r1-rtk",
+      "task": "orch-patch-settlement",
+      "arm": "rtk",
+      "repetition": 1,
+      "position": 2,
+      "block": 0
+    },
+    {
+      "slot": "engineering-v1-orch-patch-settlement-r1-lean-mcp",
+      "task": "orch-patch-settlement",
+      "arm": "lean-mcp",
+      "repetition": 1,
+      "position": 3,
+      "block": 0
+    },
+    {
+      "slot": "engineering-v1-orch-patch-settlement-r1-lean-cli",
+      "task": "orch-patch-settlement",
+      "arm": "lean-cli",
+      "repetition": 1,
+      "position": 4,
+      "block": 0
+    },
+    {
+      "slot": "engineering-v1-orch-response-accounting-r1-rtk",
+      "task": "orch-response-accounting",
+      "arm": "rtk",
+      "repetition": 1,
+      "position": 1,
+      "block": 1
+    },
+    {
+      "slot": "engineering-v1-orch-response-accounting-r1-lean-cli",
+      "task": "orch-response-accounting",
+      "arm": "lean-cli",
+      "repetition": 1,
+      "position": 2,
+      "block": 1
+    },
+    {
+      "slot": "engineering-v1-orch-response-accounting-r1-raw",
+      "task": "orch-response-accounting",
+      "arm": "raw",
+      "repetition": 1,
+      "position": 3,
+      "block": 1
+    },
+    {
+      "slot": "engineering-v1-orch-response-accounting-r1-lean-mcp",
+      "task": "orch-response-accounting",
+      "arm": "lean-mcp",
+      "repetition": 1,
+      "position": 4,
+      "block": 1
+    },
+    {
+      "slot": "engineering-v1-orch-context-navigation-r1-lean-cli",
+      "task": "orch-context-navigation",
+      "arm": "lean-cli",
+      "repetition": 1,
+      "position": 1,
+      "block": 2
+    },
+    {
+      "slot": "engineering-v1-orch-context-navigation-r1-lean-mcp",
+      "task": "orch-context-navigation",
+      "arm": "lean-mcp",
+      "repetition": 1,
+      "position": 2,
+      "block": 2
+    },
+    {
+      "slot": "engineering-v1-orch-context-navigation-r1-rtk",
+      "task": "orch-context-navigation",
+      "arm": "rtk",
+      "repetition": 1,
+      "position": 3,
+      "block": 2
+    },
+    {
+      "slot": "engineering-v1-orch-context-navigation-r1-raw",
+      "task": "orch-context-navigation",
+      "arm": "raw",
+      "repetition": 1,
+      "position": 4,
+      "block": 2
+    },
+    {
+      "slot": "engineering-v1-orch-genesis-deletion-r1-lean-mcp",
+      "task": "orch-genesis-deletion",
+      "arm": "lean-mcp",
+      "repetition": 1,
+      "position": 1,
+      "block": 3
+    },
+    {
+      "slot": "engineering-v1-orch-genesis-deletion-r1-raw",
+      "task": "orch-genesis-deletion",
+      "arm": "raw",
+      "repetition": 1,
+      "position": 2,
+      "block": 3
+    },
+    {
+      "slot": "engineering-v1-orch-genesis-deletion-r1-lean-cli",
+      "task": "orch-genesis-deletion",
+      "arm": "lean-cli",
+      "repetition": 1,
+      "position": 3,
+      "block": 3
+    },
+    {
+      "slot": "engineering-v1-orch-genesis-deletion-r1-rtk",
+      "task": "orch-genesis-deletion",
+      "arm": "rtk",
+      "repetition": 1,
+      "position": 4,
+      "block": 3
+    },
+    {
+      "slot": "engineering-v1-lean-json-reference-r1-raw",
+      "task": "lean-json-reference",
+      "arm": "raw",
+      "repetition": 1,
+      "position": 1,
+      "block": 4
+    },
+    {
+      "slot": "engineering-v1-lean-json-reference-r1-rtk",
+      "task": "lean-json-reference",
+      "arm": "rtk",
+      "repetition": 1,
+      "position": 2,
+      "block": 4
+    },
+    {
+      "slot": "engineering-v1-lean-json-reference-r1-lean-mcp",
+      "task": "lean-json-reference",
+      "arm": "lean-mcp",
+      "repetition": 1,
+      "position": 3,
+      "block": 4
+    },
+    {
+      "slot": "engineering-v1-lean-json-reference-r1-lean-cli",
+      "task": "lean-json-reference",
+      "arm": "lean-cli",
+      "repetition": 1,
+      "position": 4,
+      "block": 4
+    },
+    {
+      "slot": "engineering-v1-lean-tap-admission-r1-rtk",
+      "task": "lean-tap-admission",
+      "arm": "rtk",
+      "repetition": 1,
+      "position": 1,
+      "block": 5
+    },
+    {
+      "slot": "engineering-v1-lean-tap-admission-r1-lean-cli",
+      "task": "lean-tap-admission",
+      "arm": "lean-cli",
+      "repetition": 1,
+      "position": 2,
+      "block": 5
+    },
+    {
+      "slot": "engineering-v1-lean-tap-admission-r1-raw",
+      "task": "lean-tap-admission",
+      "arm": "raw",
+      "repetition": 1,
+      "position": 3,
+      "block": 5
+    },
+    {
+      "slot": "engineering-v1-lean-tap-admission-r1-lean-mcp",
+      "task": "lean-tap-admission",
+      "arm": "lean-mcp",
+      "repetition": 1,
+      "position": 4,
+      "block": 5
+    },
+    {
+      "slot": "engineering-v1-orch-patch-settlement-r2-rtk",
+      "task": "orch-patch-settlement",
+      "arm": "rtk",
+      "repetition": 2,
+      "position": 1,
+      "block": 6
+    },
+    {
+      "slot": "engineering-v1-orch-patch-settlement-r2-lean-cli",
+      "task": "orch-patch-settlement",
+      "arm": "lean-cli",
+      "repetition": 2,
+      "position": 2,
+      "block": 6
+    },
+    {
+      "slot": "engineering-v1-orch-patch-settlement-r2-raw",
+      "task": "orch-patch-settlement",
+      "arm": "raw",
+      "repetition": 2,
+      "position": 3,
+      "block": 6
+    },
+    {
+      "slot": "engineering-v1-orch-patch-settlement-r2-lean-mcp",
+      "task": "orch-patch-settlement",
+      "arm": "lean-mcp",
+      "repetition": 2,
+      "position": 4,
+      "block": 6
+    },
+    {
+      "slot": "engineering-v1-orch-response-accounting-r2-lean-cli",
+      "task": "orch-response-accounting",
+      "arm": "lean-cli",
+      "repetition": 2,
+      "position": 1,
+      "block": 7
+    },
+    {
+      "slot": "engineering-v1-orch-response-accounting-r2-lean-mcp",
+      "task": "orch-response-accounting",
+      "arm": "lean-mcp",
+      "repetition": 2,
+      "position": 2,
+      "block": 7
+    },
+    {
+      "slot": "engineering-v1-orch-response-accounting-r2-rtk",
+      "task": "orch-response-accounting",
+      "arm": "rtk",
+      "repetition": 2,
+      "position": 3,
+      "block": 7
+    },
+    {
+      "slot": "engineering-v1-orch-response-accounting-r2-raw",
+      "task": "orch-response-accounting",
+      "arm": "raw",
+      "repetition": 2,
+      "position": 4,
+      "block": 7
+    },
+    {
+      "slot": "engineering-v1-orch-context-navigation-r2-lean-mcp",
+      "task": "orch-context-navigation",
+      "arm": "lean-mcp",
+      "repetition": 2,
+      "position": 1,
+      "block": 8
+    },
+    {
+      "slot": "engineering-v1-orch-context-navigation-r2-raw",
+      "task": "orch-context-navigation",
+      "arm": "raw",
+      "repetition": 2,
+      "position": 2,
+      "block": 8
+    },
+    {
+      "slot": "engineering-v1-orch-context-navigation-r2-lean-cli",
+      "task": "orch-context-navigation",
+      "arm": "lean-cli",
+      "repetition": 2,
+      "position": 3,
+      "block": 8
+    },
+    {
+      "slot": "engineering-v1-orch-context-navigation-r2-rtk",
+      "task": "orch-context-navigation",
+      "arm": "rtk",
+      "repetition": 2,
+      "position": 4,
+      "block": 8
+    },
+    {
+      "slot": "engineering-v1-orch-genesis-deletion-r2-raw",
+      "task": "orch-genesis-deletion",
+      "arm": "raw",
+      "repetition": 2,
+      "position": 1,
+      "block": 9
+    },
+    {
+      "slot": "engineering-v1-orch-genesis-deletion-r2-rtk",
+      "task": "orch-genesis-deletion",
+      "arm": "rtk",
+      "repetition": 2,
+      "position": 2,
+      "block": 9
+    },
+    {
+      "slot": "engineering-v1-orch-genesis-deletion-r2-lean-mcp",
+      "task": "orch-genesis-deletion",
+      "arm": "lean-mcp",
+      "repetition": 2,
+      "position": 3,
+      "block": 9
+    },
+    {
+      "slot": "engineering-v1-orch-genesis-deletion-r2-lean-cli",
+      "task": "orch-genesis-deletion",
+      "arm": "lean-cli",
+      "repetition": 2,
+      "position": 4,
+      "block": 9
+    },
+    {
+      "slot": "engineering-v1-lean-json-reference-r2-rtk",
+      "task": "lean-json-reference",
+      "arm": "rtk",
+      "repetition": 2,
+      "position": 1,
+      "block": 10
+    },
+    {
+      "slot": "engineering-v1-lean-json-reference-r2-lean-cli",
+      "task": "lean-json-reference",
+      "arm": "lean-cli",
+      "repetition": 2,
+      "position": 2,
+      "block": 10
+    },
+    {
+      "slot": "engineering-v1-lean-json-reference-r2-raw",
+      "task": "lean-json-reference",
+      "arm": "raw",
+      "repetition": 2,
+      "position": 3,
+      "block": 10
+    },
+    {
+      "slot": "engineering-v1-lean-json-reference-r2-lean-mcp",
+      "task": "lean-json-reference",
+      "arm": "lean-mcp",
+      "repetition": 2,
+      "position": 4,
+      "block": 10
+    },
+    {
+      "slot": "engineering-v1-lean-tap-admission-r2-lean-cli",
+      "task": "lean-tap-admission",
+      "arm": "lean-cli",
+      "repetition": 2,
+      "position": 1,
+      "block": 11
+    },
+    {
+      "slot": "engineering-v1-lean-tap-admission-r2-lean-mcp",
+      "task": "lean-tap-admission",
+      "arm": "lean-mcp",
+      "repetition": 2,
+      "position": 2,
+      "block": 11
+    },
+    {
+      "slot": "engineering-v1-lean-tap-admission-r2-rtk",
+      "task": "lean-tap-admission",
+      "arm": "rtk",
+      "repetition": 2,
+      "position": 3,
+      "block": 11
+    },
+    {
+      "slot": "engineering-v1-lean-tap-admission-r2-raw",
+      "task": "lean-tap-admission",
+      "arm": "raw",
+      "repetition": 2,
+      "position": 4,
+      "block": 11
+    },
+    {
+      "slot": "engineering-v1-orch-patch-settlement-r3-lean-cli",
+      "task": "orch-patch-settlement",
+      "arm": "lean-cli",
+      "repetition": 3,
+      "position": 1,
+      "block": 12
+    },
+    {
+      "slot": "engineering-v1-orch-patch-settlement-r3-lean-mcp",
+      "task": "orch-patch-settlement",
+      "arm": "lean-mcp",
+      "repetition": 3,
+      "position": 2,
+      "block": 12
+    },
+    {
+      "slot": "engineering-v1-orch-patch-settlement-r3-rtk",
+      "task": "orch-patch-settlement",
+      "arm": "rtk",
+      "repetition": 3,
+      "position": 3,
+      "block": 12
+    },
+    {
+      "slot": "engineering-v1-orch-patch-settlement-r3-raw",
+      "task": "orch-patch-settlement",
+      "arm": "raw",
+      "repetition": 3,
+      "position": 4,
+      "block": 12
+    },
+    {
+      "slot": "engineering-v1-orch-response-accounting-r3-lean-mcp",
+      "task": "orch-response-accounting",
+      "arm": "lean-mcp",
+      "repetition": 3,
+      "position": 1,
+      "block": 13
+    },
+    {
+      "slot": "engineering-v1-orch-response-accounting-r3-raw",
+      "task": "orch-response-accounting",
+      "arm": "raw",
+      "repetition": 3,
+      "position": 2,
+      "block": 13
+    },
+    {
+      "slot": "engineering-v1-orch-response-accounting-r3-lean-cli",
+      "task": "orch-response-accounting",
+      "arm": "lean-cli",
+      "repetition": 3,
+      "position": 3,
+      "block": 13
+    },
+    {
+      "slot": "engineering-v1-orch-response-accounting-r3-rtk",
+      "task": "orch-response-accounting",
+      "arm": "rtk",
+      "repetition": 3,
+      "position": 4,
+      "block": 13
+    },
+    {
+      "slot": "engineering-v1-orch-context-navigation-r3-raw",
+      "task": "orch-context-navigation",
+      "arm": "raw",
+      "repetition": 3,
+      "position": 1,
+      "block": 14
+    },
+    {
+      "slot": "engineering-v1-orch-context-navigation-r3-rtk",
+      "task": "orch-context-navigation",
+      "arm": "rtk",
+      "repetition": 3,
+      "position": 2,
+      "block": 14
+    },
+    {
+      "slot": "engineering-v1-orch-context-navigation-r3-lean-mcp",
+      "task": "orch-context-navigation",
+      "arm": "lean-mcp",
+      "repetition": 3,
+      "position": 3,
+      "block": 14
+    },
+    {
+      "slot": "engineering-v1-orch-context-navigation-r3-lean-cli",
+      "task": "orch-context-navigation",
+      "arm": "lean-cli",
+      "repetition": 3,
+      "position": 4,
+      "block": 14
+    },
+    {
+      "slot": "engineering-v1-orch-genesis-deletion-r3-rtk",
+      "task": "orch-genesis-deletion",
+      "arm": "rtk",
+      "repetition": 3,
+      "position": 1,
+      "block": 15
+    },
+    {
+      "slot": "engineering-v1-orch-genesis-deletion-r3-lean-cli",
+      "task": "orch-genesis-deletion",
+      "arm": "lean-cli",
+      "repetition": 3,
+      "position": 2,
+      "block": 15
+    },
+    {
+      "slot": "engineering-v1-orch-genesis-deletion-r3-raw",
+      "task": "orch-genesis-deletion",
+      "arm": "raw",
+      "repetition": 3,
+      "position": 3,
+      "block": 15
+    },
+    {
+      "slot": "engineering-v1-orch-genesis-deletion-r3-lean-mcp",
+      "task": "orch-genesis-deletion",
+      "arm": "lean-mcp",
+      "repetition": 3,
+      "position": 4,
+      "block": 15
+    },
+    {
+      "slot": "engineering-v1-lean-json-reference-r3-lean-cli",
+      "task": "lean-json-reference",
+      "arm": "lean-cli",
+      "repetition": 3,
+      "position": 1,
+      "block": 16
+    },
+    {
+      "slot": "engineering-v1-lean-json-reference-r3-lean-mcp",
+      "task": "lean-json-reference",
+      "arm": "lean-mcp",
+      "repetition": 3,
+      "position": 2,
+      "block": 16
+    },
+    {
+      "slot": "engineering-v1-lean-json-reference-r3-rtk",
+      "task": "lean-json-reference",
+      "arm": "rtk",
+      "repetition": 3,
+      "position": 3,
+      "block": 16
+    },
+    {
+      "slot": "engineering-v1-lean-json-reference-r3-raw",
+      "task": "lean-json-reference",
+      "arm": "raw",
+      "repetition": 3,
+      "position": 4,
+      "block": 16
+    },
+    {
+      "slot": "engineering-v1-lean-tap-admission-r3-lean-mcp",
+      "task": "lean-tap-admission",
+      "arm": "lean-mcp",
+      "repetition": 3,
+      "position": 1,
+      "block": 17
+    },
+    {
+      "slot": "engineering-v1-lean-tap-admission-r3-raw",
+      "task": "lean-tap-admission",
+      "arm": "raw",
+      "repetition": 3,
+      "position": 2,
+      "block": 17
+    },
+    {
+      "slot": "engineering-v1-lean-tap-admission-r3-lean-cli",
+      "task": "lean-tap-admission",
+      "arm": "lean-cli",
+      "repetition": 3,
+      "position": 3,
+      "block": 17
+    },
+    {
+      "slot": "engineering-v1-lean-tap-admission-r3-rtk",
+      "task": "lean-tap-admission",
+      "arm": "rtk",
+      "repetition": 3,
+      "position": 4,
+      "block": 17
+    }
+  ],
+  "pilot": [
+    {
+      "slot": "engineering-v1-pilot-ready-pid-r0-raw",
+      "task": "pilot-ready-pid",
+      "arm": "raw",
+      "repetition": 0,
+      "position": 1,
+      "block": 0
+    },
+    {
+      "slot": "engineering-v1-pilot-ready-pid-r0-rtk",
+      "task": "pilot-ready-pid",
+      "arm": "rtk",
+      "repetition": 0,
+      "position": 2,
+      "block": 0
+    },
+    {
+      "slot": "engineering-v1-pilot-ready-pid-r0-lean-mcp",
+      "task": "pilot-ready-pid",
+      "arm": "lean-mcp",
+      "repetition": 0,
+      "position": 3,
+      "block": 0
+    },
+    {
+      "slot": "engineering-v1-pilot-ready-pid-r0-lean-cli",
+      "task": "pilot-ready-pid",
+      "arm": "lean-cli",
+      "repetition": 0,
+      "position": 4,
+      "block": 0
+    }
+  ]
+}
