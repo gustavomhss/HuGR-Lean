@@ -1,0 +1,51 @@
+{
+  "status": "stopped_platform_admission_block",
+  "pr": 329,
+  "admission_run": 52031994028,
+  "admitted_tasks": 3,
+  "planned_slots": 20,
+  "pre_spawn_reservations": 4,
+  "attempted_admissions": 1,
+  "admission_blocked": 1,
+  "actual_scored_solver_admissions": 0,
+  "scored_outcomes": 0,
+  "unattempted_reserved": 3,
+  "other_untouched": 16,
+  "artifact_manifest": [
+    {
+      "task": "lean-event-occurrence",
+      "id": 17945056262,
+      "name": "task-repl-admit-lean-event-occurrence-admit-52031994028",
+      "digest": "sha256:cce7db04c14113bec12410dc627acf3048eac0f86005ffa16eb3641f69e9b890",
+      "size": 1558338,
+      "expires": "2027-03-27T00:32:20Z",
+      "source_pack_sha": "918d74bb82cce75f4feb174bc8f5fb2a7d433c8af30b6b625cf4d925b4f72ac0"
+    },
+    {
+      "task": "G02-event-limit",
+      "id": 17944459202,
+      "name": "task-repl-admit-G02-event-limit-admit-52031994028",
+      "digest": "sha256:c59b83710088d7e571c9524c662acb01a54639678566dd603bf4bf54c162e295",
+      "size": 109034,
+      "expires": "2027-03-27T00:32:20Z",
+      "source_pack_sha": "f58b2519c464f497a863bfedfef482bb9af00ffa31e1a16622958c753059cad0"
+    },
+    {
+      "task": "lean-tap-admission",
+      "id": 17944089193,
+      "name": "task-repl-admit-lean-tap-admission-admit-52031994028",
+      "digest": "sha256:23326940d82242864c4de087d40c0549269496072aa6308962ff20117497e4e2",
+      "size": 1698127,
+      "expires": "2027-03-27T00:32:20Z",
+      "source_pack_sha": "b46721e4416fc0d3c32b163d3f1c1d6707575536af59cda84cc14b14325da875"
+    }
+  ],
+  "temporary_data_cleanup": {
+    "broker_closed": true,
+    "source_pack_removed": true,
+    "tokenizer_temp_removed": true
+  },
+  "native_billing": null,
+  "native_tokens": null,
+  "task_level_proxy": null
+}
