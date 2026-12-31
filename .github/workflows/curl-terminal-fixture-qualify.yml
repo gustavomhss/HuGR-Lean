@@ -1,0 +1,75 @@
+name: Curl terminal fixture qualification
+on:
+  push:
+    branches: [dot/curl-foreground-lifecycle-investigation]
+    paths: ['scripts/curl-terminal-sigkill-smoke.py','tests/json-references.test.ts','scripts/agent-tasks/curl-terminal-investigation/mutation.py','.github/workflows/curl-terminal-fixture-qualify.yml']
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build
+      - name: Focused real terminal regression, inherited lifecycle and genuine lifecycle bypass
+        run: |
+          test -x /usr/bin/ruby
+          sudo -n unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$1" --regid="$2" --clear-groups env -i PATH="$3" HOME="$4" LANG=C.UTF-8 CI=1 node --import tsx --test tests/json-references.test.ts
+          ' bash "$(id -u)" "$(id -g)" "$PATH" "$HOME"
+          sudo -n unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$1" --regid="$2" --clear-groups env -i PATH="$3" HOME="$4" LANG=C.UTF-8 CI=1 npm_lifecycle_event=test npm_package_json=/fixture/package.json npm_lifecycle_script=fixture python3 -B scripts/agent-tasks/curl-terminal-investigation/diagnose.py --inner --passthrough --root . --cli dist/cli/index.js
+          ' bash "$(id -u)" "$(id -g)" "$PATH" "$HOME" | tee "$RUNNER_TEMP/curl-negative.jsonline"
+          python3 -c 'import json,sys; row=json.loads(open(sys.argv[1]).read().split("CURL_DIAG ")[-1]); assert row["proof"]=="pass" and row["in_package_script"] and row["passthrough"]["exact_output"] and row["passthrough"]["direct_native"] and row["passthrough"]["status"]==0 and row["passthrough"]["child_count"]==0' "$RUNNER_TEMP/curl-negative.jsonline"
+  mutation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Reject removed fixture isolation and restore exact bytes
+        run: |
+          test -x /usr/bin/ruby
+          sudo -n unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$1" --regid="$2" --clear-groups env -i PATH="$3" HOME="$4" LANG=C.UTF-8 CI=1 python3 -B scripts/agent-tasks/curl-terminal-investigation/mutation.py
+          ' bash "$(id -u)" "$(id -g)" "$PATH" "$HOME"
+          git diff --exit-code -- scripts/curl-terminal-sigkill-smoke.py
+  general:
+    needs: [focal, mutation]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Native local prerequisites
+        run: |
+          if ! command -v strace >/dev/null || ! command -v rg >/dev/null || ! test -x /usr/bin/ruby || ! test -x /bin/zsh; then
+            sudo apt-get update -qq
+            sudo apt-get install -y strace ripgrep ruby zsh
+          fi
+      - name: Full Linux general partition through npm with loopback only
+        run: |
+          sudo -n unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$1" --regid="$2" --clear-groups env -i PATH="$3" HOME="$4" LANG=C.UTF-8 CI=1 npm run check
+          ' bash "$(id -u)" "$(id -g)" "$PATH" "$HOME"

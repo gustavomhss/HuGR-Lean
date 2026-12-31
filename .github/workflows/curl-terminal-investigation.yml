@@ -1,0 +1,44 @@
+name: Curl terminal lifecycle causal investigation
+on:
+  push:
+    branches: [dot/curl-foreground-lifecycle-investigation]
+    paths: ['.github/workflows/curl-terminal-investigation.yml','scripts/agent-tasks/curl-terminal-investigation/diagnose.py']
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d0518999bdf4c6414a072c5cf52c20af04e8bb92
+          path: frozen-base
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Build exact frozen base
+        working-directory: frozen-base
+        run: |
+          test "$(git rev-parse HEAD)" = 'd0518999bdf4c6414a072c5cf52c20af04e8bb92'
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          git diff --exit-code
+      - name: Diagnose real PTY transfer under clean and npm lifecycle environments
+        run: |
+          test -x /usr/bin/ruby
+          sudo -n unshare --net bash -euc '
+            ip link set lo up
+            exec setpriv --reuid="$1" --regid="$2" --clear-groups env -i PATH="$3" HOME="$4" LANG=C.UTF-8 CI=1 LEAN_DIAG_PARENT_NS="$5" python3 -B scripts/agent-tasks/curl-terminal-investigation/diagnose.py --root frozen-base --cli frozen-base/dist/cli/index.js --out "$6"
+          ' bash "$(id -u)" "$(id -g)" "$PATH" "$HOME" "$(readlink /proc/self/ns/net)" "$RUNNER_TEMP/curl-causal.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: curl-causal-${{ github.run_id }}
+          path: ${{ runner.temp }}/curl-causal.json
+          if-no-files-found: warn
+          retention-days: 90
