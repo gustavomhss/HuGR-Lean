@@ -1,0 +1,63 @@
+name: Historical native Dot broker traffic reconstruction
+on:
+  push:
+    branches: [codex/lean-dot-task-traffic-reconstruction]
+    paths: ['.github/workflows/lean-dot-task-traffic-reconstruction.yml','scripts/agent-tasks/dot-task-traffic-reconstruction/**','docs/benchmark/dot-task-traffic-reconstruction/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b1010713f544f20f604f9d89fa6f314967b79c71
+          path: prior325
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3d54afe06f101d6a9d34025d79c89d50856373c3
+          path: prior326
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9fe3a25e3937ab764c3bc3f83a459571acc1dded
+          path: prior327
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 81995cfec5d834f6c752f3d977c7949ccc12aa83
+          path: base325
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.17.1
+      - name: Install pinned verified public tokenizer
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          npm pack @dqbd/tiktoken@1.0.22 --ignore-scripts --silent
+          echo '67ae64fbbe889ff19b74d4e95a16da403b24aee6a506b74a9b84908a5d6f15a1  dqbd-tiktoken-1.0.22.tgz' | sha256sum -c -
+          npm install --prefix "$RUNNER_TEMP/token-tools" --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/dqbd-tiktoken-1.0.22.tgz"
+      - name: Reconstruct only authorized recorded traffic with exact evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/agent-tasks/dot-task-traffic-reconstruction/reconstruct.py
+      - name: Verify original sealed artifact, fresh deterministic reconstruction, and checksums
+        if: ${{ hashFiles('docs/benchmark/dot-task-traffic-reconstruction/results/SHA256SUMS') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B scripts/agent-tasks/dot-task-traffic-reconstruction/verify.py
+          sha256sum -c docs/benchmark/dot-task-traffic-reconstruction/results/SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: historical-native-dot-traffic-${{ github.run_id }}
+          path: historical-reconstruction-output/results.json
+          if-no-files-found: error
+          retention-days: 90
